@@ -1,0 +1,8 @@
+{
+  "folder": "27_dexpie__sambungdesa",
+  "result": "no",
+  "evidence": "All external calls go through transport(fetch) with AbortSignal.timeout: MAGMA/VSI magma.mjs:174-175 (8 s) and visual image magma.mjs:539-542 (8 s); magma-public.mjs:258-262 (8 s) and WMS proxy magma-public.mjs:525-529 (8 s); Supabase REST magma-supabase-state.mjs:16-26 (6 s); api/handler.mjs:48-50 (6 s). Browser fetches in public/app.mjs and public/terima.mjs go only to the team's own /api.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

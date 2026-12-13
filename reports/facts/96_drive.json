@@ -1,389 +1,390 @@
 {
- "team": "Meletop",
- "folder": "96_drive",
- "row_original": 96,
- "live_row": 95,
- "commit": "drive/zip",
- "source_url": "https://drive.google.com/drive/folders/1oRymXj-i7qbzxWzCkegMEBlpTMwNwlvB?usp=drive_link",
- "app_url": "https://menanjak.com/",
- "parts": [
-  {
-   "path": "menanjak/apps/web",
-   "stack": "node",
-   "role": "frontend"
-  },
-  {
-   "path": "menanjak/services/api",
-   "stack": "go",
-   "role": "backend"
-  },
-  {
-   "path": "menanjak/packages",
-   "stack": "node",
-   "role": "other"
-  },
-  {
-   "path": "menanjak/deploy",
-   "stack": "other",
-   "role": "other"
-  }
- ],
- "size": {
-  "own_code_files": 400,
-  "own_code_lines": 60000,
-  "generated_or_vendored_excluded": [
-   "services/api/**/queries.sql.go, db.go, models.go (sqlc generated)",
-   "package-lock.json",
-   "data/ JSON assets",
-   "Markdown docs",
-   ".claude/ .agents/ skill folders"
-  ]
- },
- "largest_files": [
-  {
-   "path": "menanjak/services/api/internal/volcano/store.go",
-   "lines": 1882,
-   "scc_code": 1743
-  },
-  {
-   "path": "menanjak/apps/web/app/_sections/cek-jalur/cek-jalur-client.tsx",
-   "lines": 1508,
-   "scc_code": 1385
-  },
-  {
-   "path": "menanjak/services/api/internal/volcano/queries.sql.go",
-   "lines": 1176,
-   "note": "sqlc generated"
-  },
-  {
-   "path": "menanjak/services/api/internal/konten/store.go",
-   "lines": 909,
-   "scc_code": 832
-  },
-  {
-   "path": "menanjak/apps/web/app/_sections/darurat/guide-viewer.tsx",
-   "lines": 868
-  }
- ],
- "tests": {
-  "present": true,
-  "files": 74,
-  "covers_core_logic": true,
-  "go_test_funcs": 131,
-  "go_assertions_t_error_fatal": 889,
-  "web_test_files": 41,
-  "web_test_cases": 224
- },
- "ci_or_lint": {
-  "ci": true,
-  "lint_or_format_config": true,
-  "evidence": "menanjak/.github/workflows/ci.yml (npm typecheck/test/build; gofmt, go vet, staticcheck, go test -race, integration tests, gitleaks, npm audit, govulncheck)"
- },
- "lockfile": {
-  "present": true,
-  "paths": [
-   "menanjak/package-lock.json",
-   "menanjak/services/api/go.sum"
-  ]
- },
- "env_template": {
-  "present": true,
-  "path": "menanjak/.env.example; menanjak/deploy/.env.example"
- },
- "secrets": {
-  "tool": "gitleaks",
-  "hits": [],
-  "notes": "gitleaks 0. .env.example has empty MAGMA_APP_ID/SECRET_KEY; POSTGRES_PASSWORD=menanjak_dev_only is a labelled dev default (placeholder). No demo login in README."
- },
- "client_side_magma": {
-  "found": false,
-  "evidence": [
-   "apps/web/app/rencana/rencana-api.ts:2 server-only loader reads own API; deploy/compose.yaml web service gets no MAGMA creds; only worker logs in (cmd/api/main.go:40-43 drops secret)"
-  ]
- },
- "public_admin_routes": [],
- "public_upload_routes": [],
- "input_validation": {
-  "where": [
-   "services/api/internal/httpapi/server.go:200 volcano code regex",
-   "server.go:253-256 hari bounds 1..120",
-   "server.go:294 report id regex",
-   "server.go:350 MaxBytesReader on ingest",
-   "internal/httpapi/tripwatch.go:31 apicommon.DecodeStrictJSON with size cap",
-   "internal/httpapi/konten.go:133 MaxBytesReader"
+  "team": "Meletop",
+  "folder": "96_drive",
+  "row_original": 96,
+  "live_row": 95,
+  "commit": "drive/zip",
+  "source_url": "https://drive.google.com/drive/folders/1oRymXj-i7qbzxWzCkegMEBlpTMwNwlvB?usp=drive_link",
+  "app_url": "https://menanjak.com/",
+  "parts": [
+    {
+      "path": "menanjak/apps/web",
+      "stack": "node",
+      "role": "frontend"
+    },
+    {
+      "path": "menanjak/services/api",
+      "stack": "go",
+      "role": "backend"
+    },
+    {
+      "path": "menanjak/packages",
+      "stack": "node",
+      "role": "other"
+    },
+    {
+      "path": "menanjak/deploy",
+      "stack": "other",
+      "role": "other"
+    }
   ],
-  "upload_limits": "n/a"
- },
- "outbound_calls": [
-  {
-   "file": "menanjak/services/api/internal/magma/client.go",
-   "line": 430,
-   "timeout": true,
-   "error_handled": true,
-   "response_checked": true,
-   "note": "http.Client{Timeout: RequestTimeout} client.go:112; 401/403/429/non-2xx handled 441-475"
+  "size": {
+    "own_code_files": 400,
+    "own_code_lines": 60000,
+    "generated_or_vendored_excluded": [
+      "services/api/**/queries.sql.go, db.go, models.go (sqlc generated)",
+      "package-lock.json",
+      "data/ JSON assets",
+      "Markdown docs",
+      ".claude/ .agents/ skill folders"
+    ]
   },
-  {
-   "file": "menanjak/services/api/internal/magma/client.go",
-   "line": 627,
-   "timeout": true,
-   "error_handled": true,
-   "response_checked": true,
-   "note": "login with context.WithTimeout(LoginTimeout) :623"
-  },
-  {
-   "file": "menanjak/services/api/internal/weather/openmeteo.go",
-   "line": 48,
-   "timeout": true,
-   "error_handled": true,
-   "response_checked": true,
-   "note": "client Timeout 10s app/deps.go:99, shape checks openmeteo.go:84-88"
-  },
-  {
-   "file": "menanjak/services/api/internal/kamera/kamera.go",
-   "line": 91,
-   "timeout": true,
-   "error_handled": true,
-   "response_checked": true,
-   "note": "Timeout 20s kamera.go:76"
-  },
-  {
-   "file": "menanjak/services/api/internal/changes/service.go",
-   "line": 423,
-   "timeout": true,
-   "error_handled": true,
-   "response_checked": true,
-   "note": "3s timeout service.go:60,421"
-  },
-  {
-   "file": "menanjak/apps/web/app/_lib/volcano-list.ts",
-   "line": 26,
-   "timeout": true,
-   "error_handled": true,
-   "response_checked": true,
-   "note": "AbortSignal.timeout(3000), isValidListResponse"
-  },
-  {
-   "file": "menanjak/apps/web/app/api/trip-watches/proxy.ts",
-   "line": 13,
-   "timeout": false,
-   "error_handled": true,
-   "response_checked": true,
-   "note": "dev-only proxy to own API; in production Caddy routes /api/* to Go directly"
-  }
- ],
- "empty_catch_sites": [
-  {
-   "file": "menanjak/apps/web/app/_lib/volcano-list.ts",
-   "line": 32,
-   "note": "outage -> last list marked is_stale or labelled sample; not I13"
-  },
-  {
-   "file": "menanjak/apps/web/app/_lib/change-source.ts",
-   "line": 146,
-   "note": "same pattern, pickChangeData marks stale"
-  },
-  {
-   "file": "menanjak/apps/web/app/_lib/trail-source.ts",
-   "line": 19,
-   "note": "null -> trailAccessFor returns unknownAccess (trail-status.ts:74), visible unknown state"
-  },
-  {
-   "file": "menanjak/apps/web/app/_lib/camera-source.ts",
-   "line": 31,
-   "note": "optional camera enrichment"
-  },
-  {
-   "file": "menanjak/apps/web/app/_sections/cek-jalur/cek-jalur-client.tsx",
-   "line": 757,
-   "note": "optional HD terrain, best effort"
-  }
- ],
- "architecture": {
-  "layers_present": [
-   "handlers (internal/httpapi, briefing/http.go, pantau/http.go)",
-   "services (briefing/service.go, pantau/service.go, changes/service.go, tripwatch/service.go)",
-   "stores (sqlc queries + store.go)",
-   "MAGMA client + worker",
-   "web _lib data loaders"
+  "largest_files": [
+    {
+      "path": "menanjak/services/api/internal/volcano/store.go",
+      "lines": 1882,
+      "scc_code": 1743
+    },
+    {
+      "path": "menanjak/apps/web/app/_sections/cek-jalur/cek-jalur-client.tsx",
+      "lines": 1508,
+      "scc_code": 1385
+    },
+    {
+      "path": "menanjak/services/api/internal/volcano/queries.sql.go",
+      "lines": 1176,
+      "note": "sqlc generated"
+    },
+    {
+      "path": "menanjak/services/api/internal/konten/store.go",
+      "lines": 909,
+      "scc_code": 832
+    },
+    {
+      "path": "menanjak/apps/web/app/_sections/darurat/guide-viewer.tsx",
+      "lines": 868
+    }
   ],
-  "data_logic_inside_ui_or_routes": false,
-  "evidence": [
-   "services/api/internal/httpapi/server.go:224-247 handler delegates to volcano Store",
-   "apps/web/app/_lib/volcano-list.ts data layer for pages"
+  "tests": {
+    "present": true,
+    "files": 74,
+    "covers_core_logic": true,
+    "go_test_funcs": 131,
+    "go_assertions_t_error_fatal": 889,
+    "web_test_files": 41,
+    "web_test_cases": 224
+  },
+  "ci_or_lint": {
+    "ci": true,
+    "lint_or_format_config": true,
+    "evidence": "menanjak/.github/workflows/ci.yml (npm typecheck/test/build; gofmt, go vet, staticcheck, go test -race, integration tests, gitleaks, npm audit, govulncheck)"
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "menanjak/package-lock.json",
+      "menanjak/services/api/go.sum"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": "menanjak/.env.example; menanjak/deploy/.env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [],
+    "notes": "gitleaks 0. .env.example has empty MAGMA_APP_ID/SECRET_KEY; POSTGRES_PASSWORD=menanjak_dev_only is a labelled dev default (placeholder). No demo login in README."
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "apps/web/app/rencana/rencana-api.ts:2 server-only loader reads own API; deploy/compose.yaml web service gets no MAGMA creds; only worker logs in (cmd/api/main.go:40-43 drops secret)"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "services/api/internal/httpapi/server.go:200 volcano code regex",
+      "server.go:253-256 hari bounds 1..120",
+      "server.go:294 report id regex",
+      "server.go:350 MaxBytesReader on ingest",
+      "internal/httpapi/tripwatch.go:31 apicommon.DecodeStrictJSON with size cap",
+      "internal/httpapi/konten.go:133 MaxBytesReader"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "menanjak/services/api/internal/magma/client.go",
+      "line": 430,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "http.Client{Timeout: RequestTimeout} client.go:112; 401/403/429/non-2xx handled 441-475"
+    },
+    {
+      "file": "menanjak/services/api/internal/magma/client.go",
+      "line": 627,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "login with context.WithTimeout(LoginTimeout) :623"
+    },
+    {
+      "file": "menanjak/services/api/internal/weather/openmeteo.go",
+      "line": 48,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "client Timeout 10s app/deps.go:99, shape checks openmeteo.go:84-88"
+    },
+    {
+      "file": "menanjak/services/api/internal/kamera/kamera.go",
+      "line": 91,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "Timeout 20s kamera.go:76"
+    },
+    {
+      "file": "menanjak/services/api/internal/changes/service.go",
+      "line": 423,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "3s timeout service.go:60,421"
+    },
+    {
+      "file": "menanjak/apps/web/app/_lib/volcano-list.ts",
+      "line": 26,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "AbortSignal.timeout(3000), isValidListResponse"
+    },
+    {
+      "file": "menanjak/apps/web/app/api/trip-watches/proxy.ts",
+      "line": 13,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "dev-only proxy to own API; in production Caddy routes /api/* to Go directly"
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "menanjak/apps/web/app/_lib/volcano-list.ts",
+      "line": 32,
+      "note": "outage -> last list marked is_stale or labelled sample; not I13"
+    },
+    {
+      "file": "menanjak/apps/web/app/_lib/change-source.ts",
+      "line": 146,
+      "note": "same pattern, pickChangeData marks stale"
+    },
+    {
+      "file": "menanjak/apps/web/app/_lib/trail-source.ts",
+      "line": 19,
+      "note": "null -> trailAccessFor returns unknownAccess (trail-status.ts:74), visible unknown state"
+    },
+    {
+      "file": "menanjak/apps/web/app/_lib/camera-source.ts",
+      "line": 31,
+      "note": "optional camera enrichment"
+    },
+    {
+      "file": "menanjak/apps/web/app/_sections/cek-jalur/cek-jalur-client.tsx",
+      "line": 757,
+      "note": "optional HD terrain, best effort"
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "handlers (internal/httpapi, briefing/http.go, pantau/http.go)",
+      "services (briefing/service.go, pantau/service.go, changes/service.go, tripwatch/service.go)",
+      "stores (sqlc queries + store.go)",
+      "MAGMA client + worker",
+      "web _lib data loaders"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "services/api/internal/httpapi/server.go:224-247 handler delegates to volcano Store",
+      "apps/web/app/_lib/volcano-list.ts data layer for pages"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "menanjak/services/api/internal/config/config.go",
+      "line": 38,
+      "value_kind": "DefaultMagmaBaseURL, overridden by MAGMA_BASE_URL (config.go:246); not I18"
+    },
+    {
+      "file": "menanjak/apps/web/app/api/trip-watches/proxy.ts",
+      "line": 3,
+      "value_kind": "127.0.0.1:8080 fallback for API_BASE_URL env; not I18"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": [],
+    "notes": "package.json scripts -> next dev/build/start; Makefile targets; web.Dockerfile COPY sources exist (data/fixture, data/kontak.json, docs/panduan-darurat, data/assets/cutouts.json); services/api/Dockerfile builds ./cmd/api and ./cmd/worker (exist); all data/sample JSON imports present"
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": [
+      {
+        "rule": "tempfile-without-flush",
+        "file": "menanjak/scripts/rencana-hero-assets.py",
+        "line": 27,
+        "severity": "ERROR",
+        "note": "asset tooling script"
+      },
+      {
+        "rule": "dangerous-subprocess-use-audit",
+        "file": "menanjak/scripts/rencana-hero-frame.py",
+        "line": 36,
+        "severity": "ERROR",
+        "note": "list args, sys.executable -I own script; tooling, not deployed"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline",
+    "high_or_critical_direct": [],
+    "other": [
+      "golang.org/x/crypto 0.58.0 GO-2026-5932 (no high/critical severity)"
+    ]
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": false,
+  "deploy_config": "menanjak/deploy/compose.yaml (caddy+web+api+worker+postgres+valkey), used by .github/workflows/cd.yml (docker compose -f deploy/compose.yaml up)",
+  "notes": [
+    "Drive zip; no git history (NO-HISTORY).",
+    "README run: npm ci / npm run dev; make check/up.",
+    "Very mature codebase: ADRs, specs, CI/CD, fail-closed limiters, MAGMA quota guardrails, token reuse, 403 halt.",
+    "CI generates npm audit/govulncheck artifacts but no scan result is included in the submitted docs (docs/ci-cd.md:11,13 only describe the workflow)."
+  ],
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 0 hits; .env.example MAGMA_APP_ID/SECRET_KEY empty; POSTGRES_PASSWORD 'menanjak_dev_only' is a labelled dev placeholder; README has no demo login"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": "menanjak/.env.example and deploy/.env.example list all variables with empty secrets"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "internal write routes /api/internal/* require Bearer INTERNAL_SYNC_SECRET via authorizeSync (server.go:329-342, 345; konten.go:124,153,222); simulate route only mounted when ENABLE_SIMULATE_API, refused in production (config.go:364)"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "no file upload routes; all routes listed in server.go:99-129, konten.go:13-24, tripwatch.go:22-26, briefing/http.go:29-33, pantau/http.go:28-33"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "regex on path params server.go:200,285, bounds server.go:253-256, strict JSON decode with size cap tripwatch.go:31 (apicommon.DecodeStrictJSON), MaxBytesReader server.go:350, konten.go:133"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://menanjak.com/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "browser never calls MAGMA; rencana-api.ts:2 server-only loader reads own API; magma.esdm.go.id only as attribution link sections.tsx:239; compose.yaml web service has no MAGMA creds"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv: 1 vuln (golang.org/x/crypto GO-2026-5932) with no high/critical severity"
+    },
+    "I9": {
+      "result": "yes",
+      "evidence": "no dependency scan result in docs; docs/ci-cd.md:11,13 only describe that CI runs npm audit/govulncheck, no result attached"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "2 semgrep ERRORs in asset tooling scripts (scripts/rencana-hero-frame.py:36 subprocess with list args, rencana-hero-assets.py:27 tempfile), not injection in deployed code; no wildcard CORS"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "magma/client.go:441-475 handles transport errors, 401 retry, 403 halt, 429 backoff, non-2xx; handlers return 503 with stale info server.go:240-246"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "External calls all timed: Go MAGMA client http.Client{Timeout: RequestTimeout 15s} services/api/internal/magma/client.go:112 (data call :439) and login context.WithTimeout(LoginTimeout) :623/:633; Open-Meteo http.Client{Timeout:10s} internal/app/deps.go:99 used by weather/openmeteo.go:53 (plus 8s ctx weather/service.go:164); kamera http.Client{Timeout:20s} internal/kamera/kamera.go:76/:95; webhook http.Client{Timeout:3s} + ctx changes/service.go:60/:421/:428; S3 asset bucket HEAD AbortSignal.timeout(2000) apps/web/app/_lib/asset-base.ts:22. Web fetches go to own API or same origin (volcano-list.ts:26, change-source.ts:67, camera-source.ts:48, trail-source.ts:12 all with 3s timeouts; offline-brief.ts, darurat/offline.ts, cek-jalur fetches are same-origin). public/sw.js:82 returns early for cross-origin requests, so it never fetches external hosts. apps/web/app/api/trip-watches/proxy.ts:13 is a dev proxy to the team's own Go API, not external.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "web catches volcano-list.ts:32 / change-source.ts:146 fall back to last data marked is_stale (volcano-list.ts:42) or labelled sample with stale banner; trail-source.ts:19 null -> unknownAccess (trail-status.ts:74) visible unknown; Go errors are logged and returned as 500/503 (server.go:227-230)"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "magma/validate.go validators; openmeteo.go:84-88 checks shape; web isValidListResponse volcano-list.ts:28, mapCameraFrames type checks camera-source.ts:27-40"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "handlers delegate to service/store packages (server.go:226 s.volcano.ListVolcanoSummaries; briefing/service.go, pantau/service.go); web data loaders in app/_lib"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "services/api/internal/volcano/store.go 1743 scc code lines (logic: 61 funcs, PostgresStore); Go = 27932 of ~60k own code lines (>=25%). Also cek-jalur-client.tsx 1385 code lines TS"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "no node_modules, .next, dist, binaries, logs or archives in the extracted tree; data/assets are app assets; .claude/.agents are AI-tool folders (UNLISTED)"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "MAGMA base URL default config.go:38 overridable by MAGMA_BASE_URL config.go:246; API_BASE_URL env with localhost fallback proxy.ts:3; PUBLIC_BASE_URL env"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json (web workspace) and services/api/go.sum present"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "npm scripts -> next dev/build/start; Dockerfiles build ./cmd/api, ./cmd/worker (exist); web.Dockerfile COPY paths exist; imported data/sample/*.json and app/_data/kamera.json present"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "limits only on create endpoints: briefing creation briefing/store.go:348 (20/day), pantau creation pantau/service.go:291-297 (30/day), trip-watch create tripwatch/limiter.go:26; GET API (volcanoes, weather, perubahan, konten) has no limiter, and deploy/caddy/Caddyfile has no rate_limit. Not general API"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "deploy/caddy/Caddyfile:16-23 X-Content-Type-Options, Referrer-Policy, CSP frame-ancestors, HSTS for public host; Go API services/api/internal/httpapi/server.go:139-141 nosniff, no-referrer, CSP default-src 'none'. Deploy config: deploy/compose.yaml (caddy service mounts Caddyfile), used by .github/workflows/cd.yml"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "apicommon.DecodeStrictJSON into typed structs internal/httpapi/tripwatch.go:31; regex/bounds server.go:200,253-256,294; changes.ValidateCode server.go:404"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "slog JSON logger cmd/api/main.go:114-119; central handler services/api/internal/httpapi/server.go:135-165 (panic recovery -> writeError JSON 500, request log), consistent writeError server.go:521-528. Deployed via deploy/compose.yaml api service"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "Go: 33 *_test.go, 131 func Test, ~889 t.Error/Fatal assertions (e.g. internal/briefing/briefing_test.go, pantau/pantau_test.go call own packages); web: 41 *.test.ts files, ~224 test cases (e.g. app/rencana/rencana-api.test.ts)"
+    },
+    "P6": {
+      "result": "yes",
+      "evidence": ".github/workflows/ci.yml: npm test + typecheck (web job), go vet/staticcheck/go test -race and integration tests (server job)"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "services/api/internal/httpapi/server.go:99 GET /healthz and :100 /api/health with dependency checks (172-194); used by compose healthcheck deploy/compose.yaml (api -healthcheck)"
+    }
+  },
+  "unlisted": [
+    "Dev-only Next proxy apps/web/app/api/trip-watches/proxy.ts:13 has no fetch timeout (not on deployed path).",
+    "Rate limiting only on create endpoints, not on GET API (P1 not awarded).",
+    "AI-tool folders .claude/ and .agents/ committed (UNLISTED by ruling)."
+  ],
+  "flags": [
+    "NO-HISTORY"
   ]
- },
- "hardcoded_env_values": [
-  {
-   "file": "menanjak/services/api/internal/config/config.go",
-   "line": 38,
-   "value_kind": "DefaultMagmaBaseURL, overridden by MAGMA_BASE_URL (config.go:246); not I18"
-  },
-  {
-   "file": "menanjak/apps/web/app/api/trip-watches/proxy.ts",
-   "line": 3,
-   "value_kind": "127.0.0.1:8080 fallback for API_BASE_URL env; not I18"
-  }
- ],
- "junk_committed": [],
- "entry_points_resolve": {
-  "ok": true,
-  "broken": [],
-  "notes": "package.json scripts -> next dev/build/start; Makefile targets; web.Dockerfile COPY sources exist (data/fixture, data/kontak.json, docs/panduan-darurat, data/assets/cutouts.json); services/api/Dockerfile builds ./cmd/api and ./cmd/worker (exist); all data/sample JSON imports present"
- },
- "semgrep": {
-  "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
-  "findings": [
-   {
-    "rule": "tempfile-without-flush",
-    "file": "menanjak/scripts/rencana-hero-assets.py",
-    "line": 27,
-    "severity": "ERROR",
-    "note": "asset tooling script"
-   },
-   {
-    "rule": "dangerous-subprocess-use-audit",
-    "file": "menanjak/scripts/rencana-hero-frame.py",
-    "line": 36,
-    "severity": "ERROR",
-    "note": "list args, sys.executable -I own script; tooling, not deployed"
-   }
-  ]
- },
- "osv": {
-  "db_version": "pinned offline",
-  "high_or_critical_direct": [],
-  "other": [
-   "golang.org/x/crypto 0.58.0 GO-2026-5932 (no high/critical severity)"
-  ]
- },
- "demo_url_scheme": "https",
- "docs_dependency_scan_present": false,
- "deploy_config": "menanjak/deploy/compose.yaml (caddy+web+api+worker+postgres+valkey), used by .github/workflows/cd.yml (docker compose -f deploy/compose.yaml up)",
- "notes": [
-  "Drive zip; no git history (NO-HISTORY).",
-  "README run: npm ci / npm run dev; make check/up.",
-  "Very mature codebase: ADRs, specs, CI/CD, fail-closed limiters, MAGMA quota guardrails, token reuse, 403 halt.",
-  "CI generates npm audit/govulncheck artifacts but no scan result is included in the submitted docs (docs/ci-cd.md:11,13 only describe the workflow)."
- ],
- "mistakes_checked": {
-  "I1": {
-   "result": "no",
-   "evidence": "gitleaks 0 hits; .env.example MAGMA_APP_ID/SECRET_KEY empty; POSTGRES_PASSWORD 'menanjak_dev_only' is a labelled dev placeholder; README has no demo login"
-  },
-  "I2": {
-   "result": "no",
-   "evidence": "menanjak/.env.example and deploy/.env.example list all variables with empty secrets"
-  },
-  "I3": {
-   "result": "no",
-   "evidence": "internal write routes /api/internal/* require Bearer INTERNAL_SYNC_SECRET via authorizeSync (server.go:329-342, 345; konten.go:124,153,222); simulate route only mounted when ENABLE_SIMULATE_API, refused in production (config.go:364)"
-  },
-  "I4": {
-   "result": "no",
-   "evidence": "no file upload routes; all routes listed in server.go:99-129, konten.go:13-24, tripwatch.go:22-26, briefing/http.go:29-33, pantau/http.go:28-33"
-  },
-  "I5": {
-   "result": "no",
-   "evidence": "regex on path params server.go:200,285, bounds server.go:253-256, strict JSON decode with size cap tripwatch.go:31 (apicommon.DecodeStrictJSON), MaxBytesReader server.go:350, konten.go:133"
-  },
-  "I6": {
-   "result": "no",
-   "evidence": "APP_URL https://menanjak.com/"
-  },
-  "I7": {
-   "result": "no",
-   "evidence": "browser never calls MAGMA; rencana-api.ts:2 server-only loader reads own API; magma.esdm.go.id only as attribution link sections.tsx:239; compose.yaml web service has no MAGMA creds"
-  },
-  "I8": {
-   "result": "no",
-   "evidence": "osv: 1 vuln (golang.org/x/crypto GO-2026-5932) with no high/critical severity"
-  },
-  "I9": {
-   "result": "yes",
-   "evidence": "no dependency scan result in docs; docs/ci-cd.md:11,13 only describe that CI runs npm audit/govulncheck, no result attached"
-  },
-  "I10": {
-   "result": "no",
-   "evidence": "2 semgrep ERRORs in asset tooling scripts (scripts/rencana-hero-frame.py:36 subprocess with list args, rencana-hero-assets.py:27 tempfile), not injection in deployed code; no wildcard CORS"
-  },
-  "I11": {
-   "result": "no",
-   "evidence": "magma/client.go:441-475 handles transport errors, 401 retry, 403 halt, 429 backoff, non-2xx; handlers return 503 with stale info server.go:240-246"
-  },
-  "I12": {
-   "result": "no",
-   "evidence": "magma client Timeout client.go:112, login timeout :623, Open-Meteo 10s deps.go:99, kamera 20s kamera.go:76, webhook 3s changes/service.go:60; web loaders AbortSignal.timeout(3000) volcano-list.ts:26. Only the dev-only Next proxy apps/web/app/api/trip-watches/proxy.ts:13 lacks one (not on the deployed path: Caddyfile handle /api/* -> api)"
-  },
-  "I13": {
-   "result": "no",
-   "evidence": "web catches volcano-list.ts:32 / change-source.ts:146 fall back to last data marked is_stale (volcano-list.ts:42) or labelled sample with stale banner; trail-source.ts:19 null -> unknownAccess (trail-status.ts:74) visible unknown; Go errors are logged and returned as 500/503 (server.go:227-230)"
-  },
-  "I14": {
-   "result": "no",
-   "evidence": "magma/validate.go validators; openmeteo.go:84-88 checks shape; web isValidListResponse volcano-list.ts:28, mapCameraFrames type checks camera-source.ts:27-40"
-  },
-  "I15": {
-   "result": "no",
-   "evidence": "handlers delegate to service/store packages (server.go:226 s.volcano.ListVolcanoSummaries; briefing/service.go, pantau/service.go); web data loaders in app/_lib"
-  },
-  "I16": {
-   "result": "yes",
-   "evidence": "services/api/internal/volcano/store.go 1743 scc code lines (logic: 61 funcs, PostgresStore); Go = 27932 of ~60k own code lines (>=25%). Also cek-jalur-client.tsx 1385 code lines TS"
-  },
-  "I17": {
-   "result": "no",
-   "evidence": "no node_modules, .next, dist, binaries, logs or archives in the extracted tree; data/assets are app assets; .claude/.agents are AI-tool folders (UNLISTED)"
-  },
-  "I18": {
-   "result": "no",
-   "evidence": "MAGMA base URL default config.go:38 overridable by MAGMA_BASE_URL config.go:246; API_BASE_URL env with localhost fallback proxy.ts:3; PUBLIC_BASE_URL env"
-  },
-  "I19": {
-   "result": "no",
-   "evidence": "package-lock.json (web workspace) and services/api/go.sum present"
-  },
-  "I20": {
-   "result": "no",
-   "evidence": "npm scripts -> next dev/build/start; Dockerfiles build ./cmd/api, ./cmd/worker (exist); web.Dockerfile COPY paths exist; imported data/sample/*.json and app/_data/kamera.json present"
-  }
- },
- "practices_checked": {
-  "P1": {
-   "result": "no",
-   "evidence": "limits only on create endpoints: briefing creation briefing/store.go:348 (20/day), pantau creation pantau/service.go:291-297 (30/day), trip-watch create tripwatch/limiter.go:26; GET API (volcanoes, weather, perubahan, konten) has no limiter, and deploy/caddy/Caddyfile has no rate_limit. Not general API"
-  },
-  "P2": {
-   "result": "yes",
-   "evidence": "deploy/caddy/Caddyfile:16-23 X-Content-Type-Options, Referrer-Policy, CSP frame-ancestors, HSTS for public host; Go API services/api/internal/httpapi/server.go:139-141 nosniff, no-referrer, CSP default-src 'none'. Deploy config: deploy/compose.yaml (caddy service mounts Caddyfile), used by .github/workflows/cd.yml"
-  },
-  "P3": {
-   "result": "yes",
-   "evidence": "apicommon.DecodeStrictJSON into typed structs internal/httpapi/tripwatch.go:31; regex/bounds server.go:200,253-256,294; changes.ValidateCode server.go:404"
-  },
-  "P4": {
-   "result": "yes",
-   "evidence": "slog JSON logger cmd/api/main.go:114-119; central handler services/api/internal/httpapi/server.go:135-165 (panic recovery -> writeError JSON 500, request log), consistent writeError server.go:521-528. Deployed via deploy/compose.yaml api service"
-  },
-  "P5": {
-   "result": "yes",
-   "evidence": "Go: 33 *_test.go, 131 func Test, ~889 t.Error/Fatal assertions (e.g. internal/briefing/briefing_test.go, pantau/pantau_test.go call own packages); web: 41 *.test.ts files, ~224 test cases (e.g. app/rencana/rencana-api.test.ts)"
-  },
-  "P6": {
-   "result": "yes",
-   "evidence": ".github/workflows/ci.yml: npm test + typecheck (web job), go vet/staticcheck/go test -race and integration tests (server job)"
-  },
-  "P7": {
-   "result": "yes",
-   "evidence": "services/api/internal/httpapi/server.go:99 GET /healthz and :100 /api/health with dependency checks (172-194); used by compose healthcheck deploy/compose.yaml (api -healthcheck)"
-  }
- },
- "unlisted": [
-  "Dev-only Next proxy apps/web/app/api/trip-watches/proxy.ts:13 has no fetch timeout (not on deployed path).",
-  "Rate limiting only on create endpoints, not on GET API (P1 not awarded).",
-  "AI-tool folders .claude/ and .agents/ committed (UNLISTED by ruling)."
- ],
- "flags": [
-  "NO-HISTORY"
- ]
 }

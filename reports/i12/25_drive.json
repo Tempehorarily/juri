@@ -1,0 +1,8 @@
+{
+  "folder": "25_drive",
+  "result": "yes",
+  "evidence": "yes: SRAWUNG_CODE-main/public/sw.js:45 `const res = await fetch(req)` in cacheFirst(), which the service-worker fetch handler uses for every tile.openstreetmap.org request (sw.js:60-61); explicit team-code fetch to an external host with no AbortSignal/timeout (browser fetch has no default). SW registered at src/components/PwaRegister.tsx:8. All server-side external calls are timed: magma-client.ts:172/175, 388-393, 487/491; cap-feed.ts:46; osm-client.ts:84/91; osm-tiles.ts:47/49; route-support.ts:96/100; route-zoning.ts:408/410; app/api/wms/route.ts:68-69; scripts/refresh_snapshot.ts:85.",
+  "old": "no",
+  "reason_if_changed": "Earlier run checked only server-side fetches and missed the service worker's explicit re-fetch of external OSM tiles at public/sw.js:45.",
+  "notes": "BORDERLINE: the SW only passes through a tile request the map library already made, but it is an explicit fetch in team code, so the strict ruling ('no explicit call in team code' is the only tile exception) makes it yes. Toni may want to confirm."
+}

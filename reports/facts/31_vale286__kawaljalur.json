@@ -255,7 +255,8 @@
     },
     "I12": {
       "result": "yes",
-      "evidence": "src/app/api/wms/feature-info/route.ts:41 server-side fetch to MAGMA WMS has no AbortSignal/timeout (magma-client.ts:254 has one)"
+      "evidence": "src/app/api/wms/feature-info/route.ts:41 server-side fetch to https://vsi.esdm.go.id/.../wms (WMS_URL, line 3) with only headers+cache options: Node fetch has no default timeout and no signal is passed. Also scripts/sample-corridors.mjs:100 (OSRM) and :275 (MAGMA) fetch without timeout; README.md:85 tells operators to run `npm run sample-corridors`. MAGMA client src/lib/magma-client.ts:254 does use AbortSignal.timeout(4000).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=yes;"
     },
     "I13": {
       "result": "no",

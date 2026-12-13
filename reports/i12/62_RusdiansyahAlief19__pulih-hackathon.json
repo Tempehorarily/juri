@@ -1,0 +1,8 @@
+{
+  "folder": "62_RusdiansyahAlief19__pulih-hackathon",
+  "result": "no",
+  "evidence": "httpx clients all with explicit timeout: MAGMA app/magma/client.py:135 (15 s) and :374 (6 s); app/web/pusat_kendali.py:112 (15 s); notifier app/notifier.py:56,79 (15 s); scripts/cek_magma.py:70-73 timeout=15. Browser fetches are same-origin only (pulih.js:16, pusat-kendali.js:90,351,457, kartu-rumah.js:84, toa.html:87); sw.js returns early for cross-origin requests (sw.js:17). Map tiles loaded by Leaflet itself.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

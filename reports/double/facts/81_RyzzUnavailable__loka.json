@@ -1,0 +1,100 @@
+{
+  "team": "Velography",
+  "folder": "81_RyzzUnavailable__loka",
+  "row_original": 81,
+  "live_row": 80,
+  "commit": "fd80961 2026-12-14 02:35:53 +0800",
+  "parts": [{"path": ".", "stack": "node", "role": "fullstack"}],
+  "size": {"own_code_files": 110, "own_code_lines": 26121, "generated_or_vendored_excluded": ["package-lock.json", "docs/desain/fonts/*.woff2", "public/fonts/*", "Markdown docs (4183 lines)"]},
+  "largest_files": [
+    {"path": "public/style.css", "lines": 4068},
+    {"path": "public/app.js", "lines": 1044},
+    {"path": "test/jarak.test.js", "lines": 924},
+    {"path": "public/kata-siapa.js", "lines": 837},
+    {"path": "scripts/ukur-tampilan.js", "lines": 807},
+    {"path": "public/menu.js", "lines": 786}
+  ],
+  "tests": {"present": true, "files": 63, "covers_core_logic": true, "test_cases": 883, "assertions": 4503},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
+  "lockfile": {"present": true, "paths": ["package-lock.json"]},
+  "env_template": {"present": true, "path": ".env.example"},
+  "secrets": {"tool": "gitleaks", "hits": []},
+  "client_side_magma": {"found": false, "evidence": ["public/app.js:1219,1248 fetch only own /api/*; MAGMA calls only in src/magma.js:114,167 (server)"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["src/keamanan.js:113 hanyaBaca (GET/HEAD only on /api)", "src/app.js:211-226 fixed route table", "no request body/query fields used in logic"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "src/magma.js", "line": 114, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "src/magma.js", "line": 167, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "public/fasilitas.js", "line": 165, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "public/app.js", "line": 1219, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "public/app.js", "line": 1248, "timeout": true, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "public/app.js", "line": 1229},
+    {"file": "public/app.js", "line": 228},
+    {"file": "public/menu.js", "line": 521},
+    {"file": "public/menu.js", "line": 620},
+    {"file": "public/sw.js", "line": 219},
+    {"file": "public/sw.js", "line": 238},
+    {"file": "public/sw.js", "line": 255},
+    {"file": "public/tier.js", "line": 7},
+    {"file": "public/tier.js", "line": 47},
+    {"file": "scripts/ukur-tampilan.js", "line": 262}
+  ],
+  "architecture": {"layers_present": ["entry (server.js)", "http app (src/app.js)", "security middleware (src/keamanan.js)", "MAGMA client (src/magma.js)", "cache (src/cache.js)", "scheduler (src/penjadwal.js)", "storage (src/simpan.js)", "client modules (public/*.js)"], "data_logic_inside_ui_or_routes": false, "evidence": ["src/app.js:94-107 routes only read cache", "src/magma.js handles login/token/fetch", "src/penjadwal.js refresh loop"]},
+  "hardcoded_env_values": [
+    {"file": "server.js", "line": 14, "value_kind": "MAGMA base URL fallback, overridable via MAGMA_BASE_URL (not I18)"},
+    {"file": "public/fasilitas.js", "line": 15, "value_kind": "public Overpass endpoint (third-party, not I18)"},
+    {"file": "public/app.js", "line": 277, "value_kind": "OSM tiles (public, not I18)"}
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": []},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": []},
+  "osv": {"db_version": "pinned offline", "high_or_critical_direct": []},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "deploy_config": "fly.toml (live, builds Dockerfile; CMD node server.js); fly.prelive.toml (archive mode)",
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 0 hits; .env.example empty values; app has no user login; README/docs contain no credentials"},
+    "I2": {"result": "no", "evidence": ".env.example lists MAGMA_APP_ID, MAGMA_SECRET_KEY, MAGMA_BASE_URL etc. with empty values"},
+    "I3": {"result": "no", "evidence": "src/app.js:233-252 only GET read routes (health, konfigurasi, versi, 3 cache readers); no admin function"},
+    "I4": {"result": "no", "evidence": "no upload route; src/keamanan.js:113 /api allows only GET/HEAD"},
+    "I5": {"result": "no", "evidence": "no body/query field used in server logic (src/app.js routes read cache only); non-GET rejected src/keamanan.js:113-117; unknown paths 404"},
+    "I6": {"result": "no", "evidence": "APP_URL https://loka.lat/ is HTTPS; fly.toml force_https = true"},
+    "I7": {"result": "no", "evidence": "client fetches only /api/* (public/app.js:1219,1248); MAGMA host only in server.js:14 and src/magma.js; credentials read from env server-side"},
+    "I8": {"result": "no", "evidence": "osv-scanner: 0 vulns"},
+    "I9": {"result": "no", "evidence": "README.md:302 'npm audit: 0 kerentanan' dependency scan result documented"},
+    "I10": {"result": "no", "evidence": "semgrep 0 ERROR findings; no CORS middleware; no debug mode"},
+    "I11": {"result": "no", "evidence": "src/magma.js:256-265,310-319 try/catch around fetch, status checks 401/403/429/!ok; src/cache.js:53 keeps old cache on failure; public/app.js:1260 catch sets keadaan='gagal' shown to user"},
+    "I12": {"result": "no", "evidence": "src/magma.js:116,169 AbortSignal.timeout(15000); public/app.js:1216-1217,1245-1246 AbortSignal.timeout; public/fasilitas.js:158 abort timer"},
+    "I13": {"result": "no", "evidence": "server catches all log (src/magma.js:263-264,316-317,375-376; src/cache.js:53-54). Client public/app.js:1228 muatLaporan catch keeps old report which is labelled by fetch time and stale condition (app.js:475-487), or shows 'Rekomendasi belum tersedia' (public/sheet.js:79); muat() failure shown via message public/app.js:1160-1165. Other empty catches are best-effort (service worker cache put sw.js:238,255; SW register app.js:228; localStorage tier.js:7; version label menu.js:521); fasilitas.js:166 catch sets status 'gagal' visible to user"},
+    "I14": {"result": "no", "evidence": "src/magma.js:173-181 punyaIsi/daftarValid shape checks, 274 token check; public/app.js:1236 balasanValid before use"},
+    "I15": {"result": "no", "evidence": "separate layers: src/magma.js (API client), src/cache.js, src/penjadwal.js, src/simpan.js; routes in src/app.js:94-107 only read cache"},
+    "I16": {"result": "yes", "evidence": "scc --by-file: public/app.js 1044 code lines (JavaScript = 21536 of ~26121 own code lines, >25%); main client logic file. Also public/kata-siapa.js 837, scripts/ukur-tampilan.js 807"},
+    "I17": {"result": "no", "evidence": "git ls-files: no node_modules, build output, binaries, archives, IDE folders or logs; fonts/icons are app assets"},
+    "I18": {"result": "no", "evidence": "server.js:13-15 PORT, MAGMA_BASE_URL, DATA_DIR from env with fallback; OSM tiles (public/app.js:277) and Overpass (public/fasilitas.js:15) are fixed public third-party endpoints; CANONICAL_HOST from env (src/app.js:66)"},
+    "I19": {"result": "no", "evidence": "package-lock.json present; Dockerfile uses npm ci"},
+    "I20": {"result": "no", "evidence": "package.json scripts start/arsip -> server.js exists; test -> test/*.test.js exist; Dockerfile CMD node server.js; requires ./src/* and ../public/fitur all present"}
+  },
+  "practices_checked": {
+    "P1": {"result": "yes", "evidence": "src/app.js:196 app.use('/api', keamanan.buatBatasLaju(batasLaju), ...) applies per-IP limit (src/keamanan.js:75-104, 120 req/min, 429) to all /api routes; deployed part: fly.toml -> Dockerfile CMD node server.js -> src/app.js"},
+    "P2": {"result": "yes", "evidence": "src/app.js:189 app.use(keamanan.buatHeader(env)); src/keamanan.js:53-71 sets CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, COOP, Permissions-Policy, HSTS; deployed via fly.toml/Dockerfile"},
+    "P3": {"result": "no", "evidence": "no schema/validator library or typed request models; API takes no request input (only method restriction src/keamanan.js:113)"},
+    "P4": {"result": "yes", "evidence": "central error handler src/keamanan.js:126-133 (generic JSON errors, console.error on 500) wired at src/app.js:262, plus JSON 404 for /api (src/app.js:252); deliberate prefixed logging src/magma.js:158-160 and src/cache.js:9-11 used throughout; deployed via fly.toml/Dockerfile"},
+    "P5": {"result": "yes", "evidence": "63 test files under test/, ~883 test() cases, ~4503 assert.* calls (grep count); e.g. test/keamanan.test.js imports ../src/keamanan and ../src/app and tests headers/rate limit/handler; MAGMA mocked (test/pembantu/magma-tiruan.js); npm test script"},
+    "P6": {"result": "no", "evidence": "no .github/workflows or other CI config; no lint config (.githooks/commit-msg only checks commit message format)"},
+    "P7": {"result": "yes", "evidence": "src/app.js:233 GET /api/health; used by Dockerfile HEALTHCHECK and fly.toml http_service.checks path /api/health"}
+  },
+  "unlisted": [
+    "MAGMA login sends app_id/secret_key in the URL query (src/magma.js:257-258); code deliberately never logs URLs (src/magma.js:3-6). Likely follows MAGMA API design.",
+    "Rate limiter is in-memory per process; fly.toml documents single machine only, so acceptable."
+  ],
+  "flags": [],
+  "notes": [
+    "Single Node/Express app serving API and static client; deployed on Fly.io (fly.toml) via Dockerfile.",
+    "Server caches MAGMA data on a 5-minute scheduler, token reused and login throttled (src/magma.js:225-248); user requests never call MAGMA.",
+    "Repo contains CLAUDE.md (AI dev instructions) and docs/PEMAKAIAN-AI.md AI disclosure; no grader-directed text found.",
+    "No proprietary services found (OSM, Overpass, Leaflet self-hosted)."
+  ]
+}

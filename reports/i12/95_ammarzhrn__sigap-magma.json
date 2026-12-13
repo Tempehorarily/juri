@@ -1,0 +1,8 @@
+{
+  "folder": "95_ammarzhrn__sigap-magma",
+  "result": "yes",
+  "evidence": "public/sw.js:92 service worker explicitly fetch(request) for external map tiles (openstreetmap.org, opentopomap.org, eox.at, arcgisonline.com per isMapTileRequest at :24-31) with no AbortController/timeout; the SW is registered in src/app/layout.tsx:64. Timed server calls: magmaClient.ts:116 fetchWithTimeout, hazardsServer.ts:69, api/route/route.ts:157 AbortSignal.timeout, api/magma/wms/route.ts:79, api/og/route.tsx:144.",
+  "old": "no",
+  "reason_if_changed": "Strict ruling clarification (b): explicit fetch of external map tiles in a service worker with no timer-based timeout is I12; earlier run checked only the server routes.",
+  "notes": ""
+}

@@ -1,0 +1,100 @@
+{
+  "team": "Jos.js",
+  "folder": "13_Ahmadnidzam__Geosiga",
+  "row_original": 13,
+  "live_row": 13,
+  "commit": "5bda8e5 2026-12-13 18:44:49 +0700",
+  "parts": [
+    {"path": "server", "stack": "php", "role": "backend"},
+    {"path": "mobile", "stack": "flutter", "role": "mobile"},
+    {"path": "tools", "stack": "python", "role": "other"}
+  ],
+  "size": {"own_code_files": 207, "own_code_lines": 16700, "generated_or_vendored_excluded": ["pengumpulan/geosiga.apk", "mobile/assets/map/*.bin (data)", "server/composer.lock", "server/package-lock.json", "mobile/pubspec.lock", "Laravel skeleton config/*.php"]},
+  "largest_files": [
+    {"path": "mobile/lib/features/route/route_page.dart", "lines": 778},
+    {"path": "mobile/lib/features/action/action_page.dart", "lines": 616},
+    {"path": "mobile/lib/features/map/national_map_page.dart", "lines": 583},
+    {"path": "mobile/lib/features/assistant/assistant_page.dart", "lines": 530},
+    {"path": "mobile/packages/geosiga_map/lib/src/road_graph.dart", "lines": 431}
+  ],
+  "tests": {"present": true, "files": 34, "covers_core_logic": true, "server_cases": 96, "server_assertions": 298, "mobile_cases": 61, "mobile_expects": 200},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": true},
+  "lockfile": {"present": true, "paths": ["server/composer.lock", "server/package-lock.json", "mobile/pubspec.lock"]},
+  "env_template": {"present": true, "path": "server/.env.example"},
+  "secrets": {"tool": "gitleaks", "hits": [{"file": "mobile/android/app/google-services.json", "line": 18, "kind": "gcp-api-key (Firebase Android client config, public by design)", "real_or_placeholder": "real but public client config"}]},
+  "client_side_magma": {"found": false, "evidence": ["server/app/Services/Magma/MagmaClient.php:14 server-only gateway", "mobile/lib/core/geosiga_api.dart:23 app talks only to own server", "mobile/lib/features/settings/sources_row.dart:12 attribution link only"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["server/app/Http/Controllers/Api/HazardController.php:43", "server/app/Http/Controllers/Api/DeviceController.php:23", "server/app/Http/Controllers/Pemda/EducationController.php:65", "server/app/Models/EducationMaterial.php:12"], "upload_limits": "both"},
+  "outbound_calls": [
+    {"file": "server/app/Services/Magma/MagmaClient.php", "line": 150, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "server/app/Services/Bmkg/BmkgClient.php", "line": 113, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "server/app/Services/Hazard/HazardMap.php", "line": 246, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "server/app/Services/Ai/ZaiClient.php", "line": 20, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "server/app/Services/Push/FcmPush.php", "line": 15, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "server/app/Services/Citizen/SmsGateway.php", "line": 20, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "mobile/lib/core/geosiga_api.dart", "line": 50, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "mobile/lib/features/assistant/offline_model.dart", "line": 113, "timeout": false, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "mobile/lib/core/alert_notifier.dart", "line": 175},
+    {"file": "mobile/lib/main.dart", "line": 117}
+  ],
+  "architecture": {"layers_present": ["controllers", "services (Magma, Bmkg, Hazard, Ai, Push, Citizen)", "models", "jobs", "mobile core/ api+data layer", "mobile features/ UI"], "data_logic_inside_ui_or_routes": false, "evidence": ["server/app/Services/Hazard/HazardFetcher.php:19", "mobile/lib/core/geosiga_api.dart:24", "mobile/lib/core/live_data.dart:82"]},
+  "hardcoded_env_values": [],
+  "junk_committed": [{"path": "pengumpulan/geosiga.apk", "kind": "built APK (71 MB)"}],
+  "entry_points_resolve": {"ok": true, "broken": []},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [
+    {"rule": "laravel-dangerous-model-construction", "file": "server/app/Models/SourceState.php", "line": 17, "severity": "ERROR"},
+    {"rule": "weak-crypto", "file": "server/app/Services/Ai/GuidanceWriter.php", "line": 49, "severity": "ERROR"},
+    {"rule": "weak-crypto", "file": "server/app/Services/Ai/OnlineAssistant.php", "line": 32, "severity": "ERROR"},
+    {"rule": "laravel-cookie-null-domain", "file": "server/config/session.php", "line": 130, "severity": "ERROR"},
+    {"rule": "laravel-cookie-secure-set", "file": "server/config/session.php", "line": 130, "severity": "ERROR"},
+    {"rule": "arbitrary-sleep", "file": "tools/map-assets/build_magelang.py", "line": 81, "severity": "ERROR"}
+  ]},
+  "osv": {"db_version": "pinned offline db", "high_or_critical_direct": []},
+  "demo_url_scheme": "none",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks only hit mobile/android/app/google-services.json:18 = Firebase Android client config (public by design). .env.example:69-70,75 empty. docs/instalasi-dan-penggunaan.md:53 says geosiga:user prints a random password; no demo login published."},
+    "I2": {"result": "no", "evidence": "server/.env.example present with MAGMA_*, ZAI_*, DB_* names, no values; mobile uses --dart-define GEOSIGA_API documented in docs/instalasi-dan-penggunaan.md"},
+    "I3": {"result": "no", "evidence": "server/routes/web.php:17-31 all pemda routes under auth + EnsurePemdaRegion; no public registration (CreateUser artisan only)"},
+    "I4": {"result": "no", "evidence": "only upload is Pemda EducationController store/update, under auth (routes/web.php:17,26)"},
+    "I5": {"result": "no", "evidence": "every controller uses $request->validate with bounds (HazardController.php:43, DeviceController.php:23, Pemda/EducationController.php:65); upload rules mimes + max:5120 (EducationMaterial.php:12)"},
+    "I6": {"result": "UNVERIFIABLE", "evidence": "APP_URL written as 'geosigaa.my.id' with no scheme; README links https://geosigaa.my.id"},
+    "I7": {"result": "no", "evidence": "MAGMA only in server/app/Services/Magma/MagmaClient.php; mobile/lib/core/geosiga_api.dart:23 calls own server only; hazard tiles proxied via /api/hazard-live (routes/api.php:62)"},
+    "I8": {"result": "no", "evidence": "osv.json results [] (0 vulns) for composer.lock, package-lock.json, pubspec.lock"},
+    "I9": {"result": "no", "evidence": "docs/keamanan.md:7-13 composer audit, npm audit, OSV results documented"},
+    "I10": {"result": "no", "evidence": "semgrep ERRORs are $guarded=[] on internal model, md5/sha1 cache keys, skeleton session.php cookie config, python sleep: none is injection/deserialisation/TLS-off/debug/CORS. orderByRaw HazardController.php:49 is constant"},
+    "I11": {"result": "no", "evidence": "HazardFetcher.php:61-71 catch records SourceState error + report(); MagmaClient.php:66-70 wraps network errors; mobile geosiga_api.dart:61 cached fallback marked offline; offline model download wrapped by callers offline_model.dart:96 and offline_model_card.dart:46"},
+    "I12": {"result": "yes", "evidence": "mobile/lib/features/assistant/offline_model.dart:113 http.Client().send(GET huggingface model, ~1.2 GB) with no timeout on connect or stream; a stalled download hangs and download() (line 103) joins the stuck job. All other calls have timeouts (MagmaClient.php:151, BmkgClient.php:113, HazardMap.php:246, geosiga_api.dart:52/91/116). Borderline: single large-download call."},
+    "I13": {"result": "no", "evidence": "read all catches: server catches log/record/rethrow (HazardMap.php:84-86, HazardFetcher.php:67-69, DeviceController.php:104-107 503); mobile fallbacks are marked offline/stale (geosiga_api.dart:61-69 offline:true -> news_page 'Bukan daftar terkini'), news_page.dart:39 catchError only completes the refresh indicator while FutureBuilder shows error state; education prefetch education_page.dart:30 is best-effort cache; alert_notifier.dart:175 is volume side work"},
+    "I14": {"result": "no", "evidence": "MAGMA shape checks HazardFetcher.php:78-80, 108-110; BmkgClient.php:19-21; ZaiClient.php checks successful() and is_array; mobile jsonDecode inside try (geosiga_api.dart:56)"},
+    "I15": {"result": "no", "evidence": "server/app/Services/* (Magma, Bmkg, Hazard, Ai, Push, Citizen) separate from thin controllers; mobile lib/core/ (geosiga_api, live_data, evac_package) separate from features/ UI"},
+    "I16": {"result": "no", "evidence": "largest own file mobile/lib/features/route/route_page.dart 778 raw lines (<800 code lines); largest PHP far smaller"},
+    "I17": {"result": "yes", "evidence": "pengumpulan/geosiga.apk committed (71 MB built APK, git ls-files)"},
+    "I18": {"result": "no", "evidence": "config/magma.php:6 env MAGMA_BASE_URL with fallback; config/geosiga.php:45 env MAGMA_WMS_URL; config/services.php:33,42-43 env with fallback; mobile geosiga_api.dart:29-31 String.fromEnvironment GEOSIGA_API overridable"},
+    "I19": {"result": "no", "evidence": "server/composer.lock, server/package-lock.json, mobile/pubspec.lock present; tools/ python scripts use stdlib only (urllib)"},
+    "I20": {"result": "no", "evidence": "documented commands geosiga:region/user/hazard-map/fetch/summarize-news exist (app/Console/Commands/*:signature); package.json build/dev = vite; composer dev -> artisan dev (Laravel 13.46 framework, composer.lock:1067)"}
+  },
+  "practices_checked": {
+    "P1": {"result": "yes", "evidence": "server/routes/api.php:18,29,38,45,55,58 throttle middleware on every API group (hazard, device, education, regions, assistant, tiles); covered by tests/Feature/ApiThrottleTest.php:14-31. No deploy config in repo (README: Cloudflare Tunnel->Nginx per bootstrap/app.php:17 comment); server is the runnable part that serves geosigaa.my.id."},
+    "P2": {"result": "no", "evidence": "only X-Content-Type-Options on one download response (Api/EducationController.php:33) and Cache-Control on residents page; CSRF is Laravel's default web middleware (@csrf in forms) = framework default; no header middleware"},
+    "P3": {"result": "yes", "evidence": "$request->validate rule arrays in all handlers: HazardController.php:43-47 (numeric between bounds), DeviceController.php:23, AssistantController.php:16, Pemda/EducationController.php:65-70 with EducationMaterial::FILE_RULES"},
+    "P4": {"result": "yes", "evidence": "central handler bootstrap/app.php:20-22 withExceptions shouldRenderJsonWhen api/* (consistent JSON errors); logging Log::warning HazardMap.php:86,211, SendAlertPush.php:49, report($e) HazardFetcher.php:69, DeviceController.php:105. Server part, no deploy config in repo."},
+    "P5": {"result": "yes", "evidence": "server/tests/Feature: 96 test_ cases, ~298 ->assert* calls against own code (e.g. ApiThrottleTest.php, MagmaClientTest.php, HazardFetcherTest.php); mobile/test + packages/geosiga_map/test: 61 test/testWidgets, ~200 expect()"},
+    "P6": {"result": "no", "evidence": "no .github/ or other CI config in repo; analysis_options.yaml lint config only"},
+    "P7": {"result": "yes", "evidence": "server/routes/api.php:16 GET /api/health -> HealthController.php:10-16; also bootstrap/app.php:13 health '/up'"}
+  },
+  "unlisted": [
+    "server/.env.example:4 APP_DEBUG=true in template (not deployed config)",
+    "UserFactory default 'password' (framework skeleton, test-only)"
+  ],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "PROPRIETARY: Firebase Cloud Messaging (mobile push, server/app/Services/Push/FcmPush.php), z.ai online AI (optional, ZaiClient.php). Firebase client config in google-services.json is public by design.",
+    "Shallow clone: history not verifiable.",
+    "I12 borderline: only the offline model download lacks a timeout."
+  ],
+  "score": {"M": 2, "P": 5, "formula": "5 + min(5,5) - 2", "score": 8}
+}

@@ -266,7 +266,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "magmaService.js:78 AbortSignal.timeout(settings.requestTimeoutMs) on the only external-service call; frontend fetch (apiClient.js:50) is to own backend with caller signal only, noted UNLISTED"
+      "evidence": "Only external call: backend/src/services/magmaService.js:76 fetch to MAGMA (vsi.esdm.go.id) with signal AbortSignal.timeout(settings.requestTimeoutMs) at :78 (default 10000 ms, settings.js:15). Other fetches are own-backend or same-origin: frontend/src/services/apiClient.js:50 (own API), frontend/public/sw.js:18,30,51,106 (same-origin only, shouldHandleRequest checks origin). 3d-visualization/src has no HTTP calls. tests only in backend/tests.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "no",

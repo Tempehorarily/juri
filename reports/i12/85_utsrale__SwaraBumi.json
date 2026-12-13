@@ -1,0 +1,8 @@
+{
+  "folder": "85_utsrale__SwaraBumi",
+  "result": "no",
+  "evidence": "All external calls are httpx.AsyncClient with timeout=20.0: backend/app/magma_client.py:375-377, :434-436, :453-455, :648-650, :690-692. No requests/urllib/aiohttp. Frontend frontend/src/services/api.js:5 fetches only own backend (VITE_API_BASE_URL or same origin; WMS through own proxy /api/geohazard/wms) - not external.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

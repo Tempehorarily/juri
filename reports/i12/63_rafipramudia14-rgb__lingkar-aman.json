@@ -1,0 +1,8 @@
+{
+  "folder": "63_rafipramudia14-rgb__lingkar-aman",
+  "result": "no",
+  "evidence": "Only external calls: backend/magma_client.py:118 and :154 urllib.request.urlopen(req, timeout=20). Frontend getJSON fetch (frontend/app.js:64) used only with same-origin /api/... paths (app.js:72,107,250).",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

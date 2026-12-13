@@ -11,3 +11,8 @@ Strength: Clean server-side MAGMA proxy with token cache + 65-min login cooldown
 Weakness: Several MAGMA proxy routes swallow upstream failures and return empty 200 payloads; one 3k-line UI component; no tests, CI, rate limit, security headers, central error handler or health endpoint.
 Confidence: high   Not verified: exact scc code lines per file (scc.json has no per-file data; estimated by counting non-blank non-comment lines); live Vercel settings (no vercel.json in repo); history (shallow).
 Unlisted: MAGMA secret sent as login URL query params (magmaClient.ts:152-154); README clone URL owner mismatch; token cache in os.tmpdir() file.
+
+
+## I12 strict re-audit (14 Dec 2026)
+I12 changed no -> yes: public/sw.js:92 service worker explicitly fetch(request) for external map tiles (openstreetmap.org, opentopomap.org, eox.at, arcgisonline.com per isMapTileRequest at :24-31) with no AbortController/timeout; the SW is registered in src/app/layout.tsx:64. Timed server calls: magmaClient.ts:116 fetchWithTimeout, hazardsServer.ts:69, api/route/route.ts:157 AbortSignal.timeout, api/magma/wms/route.ts:79, api/og/route.tsx:144.
+**Nilai Implementasi: 4 -> 3.**

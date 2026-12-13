@@ -5,75 +5,284 @@
   "live_row": 108,
   "commit": "drive/zip",
   "parts": [
-    {"path": "NavigaSiaga-JalurAman/backend", "stack": "node", "role": "backend"},
-    {"path": "NavigaSiaga-JalurAman/frontend", "stack": "node", "role": "frontend"}
+    {
+      "path": "NavigaSiaga-JalurAman/backend",
+      "stack": "node",
+      "role": "backend"
+    },
+    {
+      "path": "NavigaSiaga-JalurAman/frontend",
+      "stack": "node",
+      "role": "frontend"
+    }
   ],
-  "size": {"own_code_files": 8, "own_code_lines": 1290, "generated_or_vendored_excluded": ["NavigaSiaga-JalurAman/page.js (byte-identical duplicate of frontend/src/app/page.js)", "109_drive/page.js (loose Drive copy, identical)", "semua-kode-jalur-aman.txt (concatenated code dump)", ".snapshots/ (Snapshots-for-AI tool folder)", "frontend/public/*.svg (create-next-app template)", "package-lock.json x2"]},
+  "size": {
+    "own_code_files": 8,
+    "own_code_lines": 1290,
+    "generated_or_vendored_excluded": [
+      "NavigaSiaga-JalurAman/page.js (byte-identical duplicate of frontend/src/app/page.js)",
+      "109_drive/page.js (loose Drive copy, identical)",
+      "semua-kode-jalur-aman.txt (concatenated code dump)",
+      ".snapshots/ (Snapshots-for-AI tool folder)",
+      "frontend/public/*.svg (create-next-app template)",
+      "package-lock.json x2"
+    ]
+  },
   "largest_files": [
-    {"path": "frontend/src/app/page.js", "lines": 521},
-    {"path": "frontend/src/components/EvacuationMap.jsx", "lines": 251},
-    {"path": "backend/src/services/magmaService.js", "lines": 219},
-    {"path": "frontend/src/components/FamilyTab.jsx", "lines": 173},
-    {"path": "backend/src/app.js", "lines": 105}
+    {
+      "path": "frontend/src/app/page.js",
+      "lines": 521
+    },
+    {
+      "path": "frontend/src/components/EvacuationMap.jsx",
+      "lines": 251
+    },
+    {
+      "path": "backend/src/services/magmaService.js",
+      "lines": 219
+    },
+    {
+      "path": "frontend/src/components/FamilyTab.jsx",
+      "lines": 173
+    },
+    {
+      "path": "backend/src/app.js",
+      "lines": 105
+    }
   ],
-  "tests": {"present": false, "files": 0, "covers_core_logic": false},
-  "ci_or_lint": {"ci": false, "lint_or_format_config": true},
-  "lockfile": {"present": true, "paths": ["backend/package-lock.json", "frontend/package-lock.json"]},
-  "env_template": {"present": true, "path": "backend/.env.example"},
-  "secrets": {"tool": "gitleaks", "hits": []},
-  "client_side_magma": {"found": false, "evidence": ["frontend/src/app/page.js:30,170 calls only own backend /api/hazards"]},
+  "tests": {
+    "present": false,
+    "files": 0,
+    "covers_core_logic": false
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": true
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "backend/package-lock.json",
+      "frontend/package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": "backend/.env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "frontend/src/app/page.js:30,170 calls only own backend /api/hazards"
+    ]
+  },
   "public_admin_routes": [],
   "public_upload_routes": [],
-  "input_validation": {"where": ["backend/src/app.js:20-23,85 zod schema on /api/safe-route", "backend/src/app.js:54 minimal presence check on POST /api/active-users (no length/charset/range checks)"], "upload_limits": "n/a"},
+  "input_validation": {
+    "where": [
+      "backend/src/app.js:20-23,85 zod schema on /api/safe-route",
+      "backend/src/app.js:54 minimal presence check on POST /api/active-users (no length/charset/range checks)"
+    ],
+    "upload_limits": "n/a"
+  },
   "outbound_calls": [
-    {"file": "backend/src/services/magmaService.js", "line": 25, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/src/services/magmaService.js", "line": 153, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/src/services/magmaService.js", "line": 154, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/src/services/routeService.js", "line": 34, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/src/services/routeService.js", "line": 66, "timeout": true, "error_handled": true, "response_checked": true}
+    {
+      "file": "backend/src/services/magmaService.js",
+      "line": 25,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/src/services/magmaService.js",
+      "line": 153,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/src/services/magmaService.js",
+      "line": 154,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/src/services/routeService.js",
+      "line": 34,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/src/services/routeService.js",
+      "line": 66,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
   ],
-  "empty_catch_sites": [{"file": "backend/src/services/magmaService.js", "line": 154}],
-  "architecture": {"layers_present": ["routes (app.js)", "services (magmaService, routeService)", "UI components"], "data_logic_inside_ui_or_routes": false, "evidence": ["backend/src/app.js:7-8 imports service layer", "active-users in-memory store is in app.js:18-81 (small)"]},
+  "empty_catch_sites": [
+    {
+      "file": "backend/src/services/magmaService.js",
+      "line": 154
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "routes (app.js)",
+      "services (magmaService, routeService)",
+      "UI components"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/src/app.js:7-8 imports service layer",
+      "active-users in-memory store is in app.js:18-81 (small)"
+    ]
+  },
   "hardcoded_env_values": [
-    {"file": "backend/src/services/magmaService.js", "line": 10, "value_kind": "MAGMA login URL hard-coded, no env override (BASE_URL at :9 has env override)"},
-    {"file": "frontend/src/app/page.js", "line": 30, "value_kind": "own backend URL http://localhost:5000, no env override"}
+    {
+      "file": "backend/src/services/magmaService.js",
+      "line": 10,
+      "value_kind": "MAGMA login URL hard-coded, no env override (BASE_URL at :9 has env override)"
+    },
+    {
+      "file": "frontend/src/app/page.js",
+      "line": 30,
+      "value_kind": "own backend URL http://localhost:5000, no env override"
+    }
   ],
   "junk_committed": [],
-  "entry_points_resolve": {"ok": true, "broken": []},
-  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": []},
-  "osv": {"db_version": "offline local db (pinned)", "high_or_critical_direct": []},
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": []
+  },
+  "osv": {
+    "db_version": "offline local db (pinned)",
+    "high_or_critical_direct": []
+  },
   "demo_url_scheme": "none",
   "docs_dependency_scan_present": false,
   "mistakes_checked": {
-    "I1": {"result": "no", "evidence": "gitleaks 0 hits; backend/.env.example:7-9 placeholders only; no password/login in client code or README"},
-    "I2": {"result": "no", "evidence": "backend/.env.example present with PORT, MAGMA_* and CACHE_TTL keys"},
-    "I3": {"result": "no", "evidence": "backend/src/app.js has no admin routes (health, hazards, active-users, safe-route only)"},
-    "I4": {"result": "no", "evidence": "no upload routes in backend/src/app.js; express.json limit 50kb at :15"},
-    "I5": {"result": "yes", "evidence": "backend/src/app.js:51-66 POST /api/active-users only checks presence of name/coords (:54); name/initial/phone stored unbounded with no charset/length check, coords Number() with no range/NaN check (:64); the user-supplied 'initial' of other users is inserted raw into Leaflet divIcon HTML at frontend/src/components/EvacuationMap.jsx:55 via :192 (stored XSS path)"},
-    "I6": {"result": "N/A", "evidence": "APP_URL is a Google Drive folder link (https), no deployed demo URL given"},
-    "I7": {"result": "no", "evidence": "frontend/src/app/page.js:30,170,183 only calls own backend; MAGMA calls are server-side in backend/src/services/magmaService.js"},
-    "I8": {"result": "no", "evidence": "osv.json results [] for both lockfiles (233 + 429 packages scanned)"},
-    "I9": {"result": "yes", "evidence": "README.md:1-15 only run steps; no dependency scan result anywhere in the docs"},
-    "I10": {"result": "no", "evidence": "semgrep 0 ERROR findings; app.js:14 cors() is wildcard but without credentials"},
-    "I11": {"result": "no", "evidence": "magmaService.js:145/210 try/catch; routeService errors propagate to app.js:98 which returns 500; app.js:33 returns 502"},
-    "I12": {"result": "no", "evidence": "all server outbound calls have timeouts: magmaService.js:34,153,154; routeService.js:34,66 (8000 ms)"},
-    "I13": {"result": "no", "evidence": "magmaService.js:210-211 catch logs console.error then serves fallback; the :154 vona .catch is optional enrichment. Frontend catches page.js:129,157,173,190 log console.error. A fallback that logs is excluded by the rule (but see MOCK-DATA flag)"},
-    "I14": {"result": "no", "evidence": "magmaService.js:38-46 token shape checked; :157-163 Array.isArray checks; :175 skips missing koordinat; routeService.js:255 checks routes length"},
-    "I15": {"result": "no", "evidence": "backend has a service layer (services/magmaService.js, services/routeService.js) used by app.js:7-8,31,90-91"},
-    "I16": {"result": "no", "evidence": "largest own file frontend/src/app/page.js 521 raw lines (<800)"},
-    "I17": {"result": "no", "evidence": "no node_modules/build/APK/logs; root page.js duplicate and semua-kode-jalur-aman.txt code dump are loose copies, not archives/build output (recorded UNLISTED); .snapshots/ is an AI-tool folder"},
-    "I18": {"result": "yes", "evidence": "frontend/src/app/page.js:30 BACKEND_URL = 'http://localhost:5000' hard-coded, no env override; backend/src/services/magmaService.js:10 LOGIN_URL MAGMA login host hard-coded with no override"},
-    "I19": {"result": "no", "evidence": "backend/package-lock.json and frontend/package-lock.json present"},
-    "I20": {"result": "no", "evidence": "README.md:9 'node src/app.js' -> backend/src/app.js exists; frontend scripts next dev/build/start valid; npm main index.js unused metadata (not counted)"}
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 0 hits; backend/.env.example:7-9 placeholders only; no password/login in client code or README"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": "backend/.env.example present with PORT, MAGMA_* and CACHE_TTL keys"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "backend/src/app.js has no admin routes (health, hazards, active-users, safe-route only)"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "no upload routes in backend/src/app.js; express.json limit 50kb at :15"
+    },
+    "I5": {
+      "result": "yes",
+      "evidence": "backend/src/app.js:51-66 POST /api/active-users only checks presence of name/coords (:54); name/initial/phone stored unbounded with no charset/length check, coords Number() with no range/NaN check (:64); the user-supplied 'initial' of other users is inserted raw into Leaflet divIcon HTML at frontend/src/components/EvacuationMap.jsx:55 via :192 (stored XSS path)"
+    },
+    "I6": {
+      "result": "N/A",
+      "evidence": "APP_URL is a Google Drive folder link (https), no deployed demo URL given"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "frontend/src/app/page.js:30,170,183 only calls own backend; MAGMA calls are server-side in backend/src/services/magmaService.js"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json results [] for both lockfiles (233 + 429 packages scanned)"
+    },
+    "I9": {
+      "result": "yes",
+      "evidence": "README.md:1-15 only run steps; no dependency scan result anywhere in the docs"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep 0 ERROR findings; app.js:14 cors() is wildcard but without credentials"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "magmaService.js:145/210 try/catch; routeService errors propagate to app.js:98 which returns 500; app.js:33 returns 502"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "External calls checked (backend): MAGMA login axios.post backend/src/services/magmaService.js:25 (timeout: 30000 at :34); MAGMA var/vona axios.get magmaService.js:153,154 (timeout: 30000); OSRM axios.get backend/src/services/routeService.js:34,66 (timeout: 8000). Frontend fetches frontend/src/app/page.js:126,142,170,183 (and duplicate root page.js) go to own backend BACKEND_URL (:30), not external. OSM tiles loaded by map library (EvacuationMap.jsx:103), no explicit fetch.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "magmaService.js:210-211 catch logs console.error then serves fallback; the :154 vona .catch is optional enrichment. Frontend catches page.js:129,157,173,190 log console.error. A fallback that logs is excluded by the rule (but see MOCK-DATA flag)"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "magmaService.js:38-46 token shape checked; :157-163 Array.isArray checks; :175 skips missing koordinat; routeService.js:255 checks routes length"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "backend has a service layer (services/magmaService.js, services/routeService.js) used by app.js:7-8,31,90-91"
+    },
+    "I16": {
+      "result": "no",
+      "evidence": "largest own file frontend/src/app/page.js 521 raw lines (<800)"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "no node_modules/build/APK/logs; root page.js duplicate and semua-kode-jalur-aman.txt code dump are loose copies, not archives/build output (recorded UNLISTED); .snapshots/ is an AI-tool folder"
+    },
+    "I18": {
+      "result": "yes",
+      "evidence": "frontend/src/app/page.js:30 BACKEND_URL = 'http://localhost:5000' hard-coded, no env override; backend/src/services/magmaService.js:10 LOGIN_URL MAGMA login host hard-coded with no override"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "backend/package-lock.json and frontend/package-lock.json present"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "README.md:9 'node src/app.js' -> backend/src/app.js exists; frontend scripts next dev/build/start valid; npm main index.js unused metadata (not counted)"
+    }
   },
   "practices_checked": {
-    "P1": {"result": "no", "evidence": "no rate limiter in backend/src/app.js or package.json"},
-    "P2": {"result": "yes", "evidence": "backend/src/app.js:13 app.use(helmet()) applied globally; no deploy config exists, backend is the wired runnable part (README.md:9)"},
-    "P3": {"result": "yes", "evidence": "backend/src/app.js:20-23 zod routeRequestSchema with lon/lat bounds, used at :85-87 with 400 on failure"},
-    "P4": {"result": "no", "evidence": "no central error middleware (no app.use((err,req,res,next))) in backend/src/app.js; per-route try/catch and scattered console.log only"},
-    "P5": {"result": "no", "evidence": "0 test files; backend/package.json:7 test script is the npm placeholder"},
-    "P6": {"result": "no", "evidence": "no CI workflow; frontend/eslint.config.mjs exists but is not run in CI"},
-    "P7": {"result": "yes", "evidence": "backend/src/app.js:25-27 GET /api/health"}
+    "P1": {
+      "result": "no",
+      "evidence": "no rate limiter in backend/src/app.js or package.json"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "backend/src/app.js:13 app.use(helmet()) applied globally; no deploy config exists, backend is the wired runnable part (README.md:9)"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "backend/src/app.js:20-23 zod routeRequestSchema with lon/lat bounds, used at :85-87 with 400 on failure"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "no central error middleware (no app.use((err,req,res,next))) in backend/src/app.js; per-route try/catch and scattered console.log only"
+    },
+    "P5": {
+      "result": "no",
+      "evidence": "0 test files; backend/package.json:7 test script is the npm placeholder"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no CI workflow; frontend/eslint.config.mjs exists but is not run in CI"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "backend/src/app.js:25-27 GET /api/health"
+    }
   },
   "unlisted": [
     "MAGMA login sends app_id/secret_key as URL query params (magmaService.js:29-31), may land in proxy logs",
@@ -83,7 +292,10 @@
     "Frontend fetch to own backend has no timeout and failures only console.error (page.js:173) leaving hazard list empty without visible error",
     "Frontend family members seeded with hard-coded demo people (page.js:56-73)"
   ],
-  "flags": ["MOCK-DATA", "NO-HISTORY"],
+  "flags": [
+    "MOCK-DATA",
+    "NO-HISTORY"
+  ],
   "notes": [
     "MOCK-DATA: magmaService.js:87-134 hard-coded volcano hazards (Sinabung/Marapi/Semeru with invented eruption heights/winds) labelled source 'MAGMA Indonesia, PVMBG' with lastUpdated = now; served when credentials are missing/'sim_' (:144) or when MAGMA fails (:142,:210-216) and cached as if live; fallback is not labelled as simulated to the user",
     "MAGMA URLs in source look sanitised (BASE_URL/LOGIN_URL 'https://esdm.go.id'); OSRM URL 'https://project-osrm.org/<coords>' lacks the /route/v1/driving path; endpoint conformance not verifiable",

@@ -1,0 +1,8 @@
+{
+  "folder": "36_LegarSuryantara__GEMA-TANGGUH-MAGMA-API-POLIWANGI",
+  "result": "no",
+  "evidence": "External calls checked: backend/api/service/magma.token.service.js:95 MAGMA login fetch with AbortSignal.timeout(15s) at :98; backend/api/service/magma.client.service.js:113 MAGMA data fetch with AbortSignal.timeout(10s) at :115; backend/api/service/push.sender.service.js:26 web-push sendNotification with timeout 10s option (plus 15s race in notification.dispatcher.service.js:47-52). src/lib/api.js:81 is the frontend calling the team's own backend (VITE_API_BASE_URL), not external. scripts/generate-licenses.mjs and generate-icons.ps1 are dev helpers.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

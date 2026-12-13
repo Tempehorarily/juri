@@ -4,58 +4,258 @@
   "row_original": 77,
   "live_row": 76,
   "commit": "6d1c545 2026-12-13 23:37:23 +0700",
-  "parts": [{"path": ".", "stack": "node", "role": "fullstack"}],
-  "size": {"own_code_files": 141, "own_code_lines": 20745, "generated_or_vendored_excluded": ["package-lock.json", "ui-kit/ (BundUI prototype kit, not used by the Next app)", "components/uistacks/* (UI Stacks registry components)"]},
-  "largest_files": [
-    {"path": "components/map-view.tsx", "lines": 1442, "scc_code": 1335},
-    {"path": "lib/magma-sync-core.ts", "lines": 1026, "scc_code": 899},
-    {"path": "components/official-data-view.tsx", "lines": 839, "scc_code": 791},
-    {"path": "lib/landslide-impact.ts", "lines": 634},
-    {"path": "components/critical-edge-inspector.tsx", "lines": 625}
+  "parts": [
+    {
+      "path": ".",
+      "stack": "node",
+      "role": "fullstack"
+    }
   ],
-  "tests": {"present": true, "files": 1, "covers_core_logic": true, "test_cases": 11, "assertions": 52},
-  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
-  "lockfile": {"present": true, "paths": ["package-lock.json"]},
-  "env_template": {"present": true, "path": ".env.example"},
-  "secrets": {"tool": "gitleaks", "hits": []},
-  "client_side_magma": {"found": false, "evidence": ["lib/magma-sync-core.ts:340,409 server-only (import 'server-only' chain); app/api/magma/wms/route.ts:45,150 and app/api/magma/location/route.ts:157 are server proxies"]},
+  "size": {
+    "own_code_files": 141,
+    "own_code_lines": 20745,
+    "generated_or_vendored_excluded": [
+      "package-lock.json",
+      "ui-kit/ (BundUI prototype kit, not used by the Next app)",
+      "components/uistacks/* (UI Stacks registry components)"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "components/map-view.tsx",
+      "lines": 1442,
+      "scc_code": 1335
+    },
+    {
+      "path": "lib/magma-sync-core.ts",
+      "lines": 1026,
+      "scc_code": 899
+    },
+    {
+      "path": "components/official-data-view.tsx",
+      "lines": 839,
+      "scc_code": 791
+    },
+    {
+      "path": "lib/landslide-impact.ts",
+      "lines": 634
+    },
+    {
+      "path": "components/critical-edge-inspector.tsx",
+      "lines": 625
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 1,
+    "covers_core_logic": true,
+    "test_cases": 11,
+    "assertions": 52
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "lib/magma-sync-core.ts:340,409 server-only (import 'server-only' chain); app/api/magma/wms/route.ts:45,150 and app/api/magma/location/route.ts:157 are server proxies"
+    ]
+  },
   "public_admin_routes": [],
   "public_upload_routes": [],
-  "input_validation": {"where": ["lib/validation.ts (zod schemas)", "app/api/reports/route.ts:74,131,135-143 size/type/pixel checks via sharp", "app/api/magma/location/route.ts:33-43 lat/lng bounds", "app/api/terrain/[z]/[x]/[y]/route.ts:41-53"], "upload_limits": "both"},
+  "input_validation": {
+    "where": [
+      "lib/validation.ts (zod schemas)",
+      "app/api/reports/route.ts:74,131,135-143 size/type/pixel checks via sharp",
+      "app/api/magma/location/route.ts:33-43 lat/lng bounds",
+      "app/api/terrain/[z]/[x]/[y]/route.ts:41-53"
+    ],
+    "upload_limits": "both"
+  },
   "outbound_calls": [
-    {"file": "lib/magma-sync-core.ts", "line": 340, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "lib/magma-sync-core.ts", "line": 409, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "app/api/magma/wms/route.ts", "line": 45, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "app/api/magma/wms/route.ts", "line": 150, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "app/api/magma/location/route.ts", "line": 157, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "app/api/terrain/[z]/[x]/[y]/route.ts", "line": 8, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "lib/landslide-impact.ts", "line": 231, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "map/engine.js", "line": 133, "timeout": true, "error_handled": true, "response_checked": true}
+    {
+      "file": "lib/magma-sync-core.ts",
+      "line": 340,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "lib/magma-sync-core.ts",
+      "line": 409,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "app/api/magma/wms/route.ts",
+      "line": 45,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "app/api/magma/wms/route.ts",
+      "line": 150,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "app/api/magma/location/route.ts",
+      "line": 157,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "app/api/terrain/[z]/[x]/[y]/route.ts",
+      "line": 8,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "lib/landslide-impact.ts",
+      "line": 231,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "map/engine.js",
+      "line": 133,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
   ],
   "empty_catch_sites": [
-    {"file": "lib/inspections.ts", "line": 80},
-    {"file": "lib/inspections.ts", "line": 64},
-    {"file": "lib/inspections.ts", "line": 112},
-    {"file": "lib/magma-sync.ts", "line": 68},
-    {"file": "components/map-layers-panel.tsx", "line": 69},
-    {"file": "components/providers.tsx", "line": 60}
+    {
+      "file": "lib/inspections.ts",
+      "line": 80
+    },
+    {
+      "file": "lib/inspections.ts",
+      "line": 64
+    },
+    {
+      "file": "lib/inspections.ts",
+      "line": 112
+    },
+    {
+      "file": "lib/magma-sync.ts",
+      "line": 68
+    },
+    {
+      "file": "components/map-layers-panel.tsx",
+      "line": 69
+    },
+    {
+      "file": "components/providers.tsx",
+      "line": 60
+    }
   ],
-  "architecture": {"layers_present": ["app/api routes", "lib/ service+data layer (data.ts, inspections.ts, magma-sync-core.ts, graph.ts)", "lib/api.ts central handler/auth", "components/ UI"], "data_logic_inside_ui_or_routes": false, "evidence": ["app/api/inspections/route.ts:18 uses lib/inspections.ts", "app/api/magma/sync/route.ts:24 uses lib/magma-sync.ts"]},
+  "architecture": {
+    "layers_present": [
+      "app/api routes",
+      "lib/ service+data layer (data.ts, inspections.ts, magma-sync-core.ts, graph.ts)",
+      "lib/api.ts central handler/auth",
+      "components/ UI"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "app/api/inspections/route.ts:18 uses lib/inspections.ts",
+      "app/api/magma/sync/route.ts:24 uses lib/magma-sync.ts"
+    ]
+  },
   "hardcoded_env_values": [],
   "junk_committed": [],
-  "entry_points_resolve": {"ok": false, "broken": ["package.json scripts check:ui -> ui-kit/check.mjs:7 reads ../index.html (not in repo)", "package.json scripts build:ui -> ui-kit/build.mjs:43-44 reads index.html (not in repo)"]},
-  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [
-    {"rule": "insecure-innerhtml / insecure-document-method", "file": "map/engine.js", "line": 179, "severity": "ERROR"},
-    {"rule": "insecure-innerhtml / insecure-document-method", "file": "map/route-ui.inc.js", "line": 45, "severity": "ERROR"},
-    {"rule": "insecure-innerhtml / insecure-document-method", "file": "map/route-ui.inc.js", "line": 53, "severity": "ERROR"},
-    {"rule": "insecure-innerhtml / insecure-document-method", "file": "ui-kit/runtime.js", "line": 15, "severity": "ERROR"},
-    {"rule": "insecure-innerhtml / insecure-document-method", "file": "ui-kit/runtime.js", "line": 49, "severity": "ERROR"},
-    {"rule": "insecure-innerhtml / insecure-document-method", "file": "ui-kit/runtime.js", "line": 87, "severity": "ERROR"},
-    {"rule": "insecure-innerhtml / insecure-document-method", "file": "ui-kit/workspace.js", "line": 30, "severity": "ERROR"},
-    {"rule": "insecure-innerhtml / insecure-document-method", "file": "ui-kit/workspace.js", "line": 51, "severity": "ERROR"},
-    {"rule": "insecure-innerhtml / insecure-document-method", "file": "ui-kit/workspace.js", "line": 56, "severity": "ERROR"}
-  ]},
-  "osv": {"db_version": "pinned offline db (reports/tool_output)", "high_or_critical_direct": []},
+  "entry_points_resolve": {
+    "ok": false,
+    "broken": [
+      "package.json scripts check:ui -> ui-kit/check.mjs:7 reads ../index.html (not in repo)",
+      "package.json scripts build:ui -> ui-kit/build.mjs:43-44 reads index.html (not in repo)"
+    ]
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": [
+      {
+        "rule": "insecure-innerhtml / insecure-document-method",
+        "file": "map/engine.js",
+        "line": 179,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "insecure-innerhtml / insecure-document-method",
+        "file": "map/route-ui.inc.js",
+        "line": 45,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "insecure-innerhtml / insecure-document-method",
+        "file": "map/route-ui.inc.js",
+        "line": 53,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "insecure-innerhtml / insecure-document-method",
+        "file": "ui-kit/runtime.js",
+        "line": 15,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "insecure-innerhtml / insecure-document-method",
+        "file": "ui-kit/runtime.js",
+        "line": 49,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "insecure-innerhtml / insecure-document-method",
+        "file": "ui-kit/runtime.js",
+        "line": 87,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "insecure-innerhtml / insecure-document-method",
+        "file": "ui-kit/workspace.js",
+        "line": 30,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "insecure-innerhtml / insecure-document-method",
+        "file": "ui-kit/workspace.js",
+        "line": 51,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "insecure-innerhtml / insecure-document-method",
+        "file": "ui-kit/workspace.js",
+        "line": 56,
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline db (reports/tool_output)",
+    "high_or_critical_direct": []
+  },
   "demo_url_scheme": "https",
   "docs_dependency_scan_present": true,
   "notes": [
@@ -66,40 +266,125 @@
     "Custom test harness tests/logic.test.ts run by scripts/run-tests.mjs (npm run test:logic)."
   ],
   "mistakes_checked": {
-    "I1": {"result": "no", "evidence": "gitleaks 0 hits; .env.example placeholders only; seed scripts take --password from CLI/env (scripts/seed-admin/index.mjs:50); docs use <password-lokal> placeholders"},
-    "I2": {"result": "no", "evidence": ".env.example present, lists all vars with placeholder values"},
-    "I3": {"result": "no", "evidence": "admin routes call authorize(request,true): app/api/accounts/route.ts:5,8,18; facilities/route.ts:6; audit/route.ts:4; sitrep/route.ts authorize(undefined,true); magma/sync/route.ts:21,33 cron secret or admin"},
-    "I4": {"result": "no", "evidence": "app/api/reports/route.ts:73 authorize(request) before formData/upload at :156-158"},
-    "I5": {"result": "no", "evidence": "zod schemas lib/validation.ts used in routes (reports/route.ts:79); photo size 5MB + sharp format check reports/route.ts:131-143; location bounds magma/location/route.ts:33-43"},
-    "I6": {"result": "no", "evidence": "APP_URL https://lokaakses.vercel.app/"},
-    "I7": {"result": "no", "evidence": "MAGMA calls only server-side (lib/magma-sync-core.ts imports server-only; app/api/magma/* routes); browser goes through /api/magma/wms proxy (components/map-layers-panel.tsx:62)"},
-    "I8": {"result": "no", "evidence": "osv: 0 vulns"},
-    "I9": {"result": "no", "evidence": "docs/DEPENDENCY-AUDIT.md: npm audit --omit=dev result table"},
-    "I10": {"result": "no", "evidence": "semgrep 18 ERROR innerHTML hits all in prototype map/ and ui-kit/ files not used by the deployed Next app; lines read insert static templates or escaped values (map/engine.js:179 escape(), map/route-ui.inc.js:45 esc(), ui-kit/workspace.js:30 static svg); no CORS/debug config"},
-    "I11": {"result": "no", "evidence": "every outbound call wrapped: magma-sync-core.ts:806,997 return degraded; wms/route.ts:79,185 return 502/504; location/route.ts:223 stale-or-throw; terrain route req.on('error') resolves 502"},
-    "I12": {"result": "no", "evidence": "AbortSignal.timeout on all server outbound calls: magma-sync-core.ts:347,417; wms/route.ts:51,155; location/route.ts:164; landslide-impact.ts:132,233; terrain route.ts:10"},
-    "I13": {"result": "yes", "evidence": "lib/inspections.ts:80 catch {/* Fall through */} (no log) after Supabase storage download, then local fs fallback (read-only on Vercel) and return [] at lib/inspections.ts:93; listInspections -> app/api/inspections/route.ts:18,26 returns {rows: []} with 200, so a storage failure shows 'no inspection tasks' as if real (same for listObservations merged in app/api/reports/route.ts:42). Also writeJsonList lib/inspections.ts:112 swallows upload failure while the create call reports success."},
-    "I14": {"result": "no", "evidence": "MAGMA payloads normalized with type checks (magma-sync-core.ts:500-560, 831-835, 878); location normalizeLocationPayload route.ts:49-; wms Array.isArray checks route.ts:62-67; OSRM checks map/engine.js:138"},
-    "I15": {"result": "no", "evidence": "separate lib/ service layer (lib/data.ts, lib/inspections.ts, lib/magma-sync-core.ts, lib/graph.ts) used by thin routes"},
-    "I16": {"result": "yes", "evidence": "scc: components/map-view.tsx 1335 code lines (also lib/magma-sync-core.ts 899); TypeScript 17312 of ~20745 own code lines (>25%)"},
-    "I17": {"result": "no", "evidence": "no node_modules/.next/build/logs/IDE folders/archives committed (git ls-files, 179 files); public/*.png are images"},
-    "I18": {"result": "no", "evidence": "MAGMA base URL from env with default lib/magma-sync-core.ts:71; Supabase from env lib/supabase/server.ts; remaining URLs are public third-party tiles (lib/map-layers.ts, terrain S3, open-meteo)"},
-    "I19": {"result": "no", "evidence": "package-lock.json present for single runtime part"},
-    "I20": {"result": "yes", "evidence": "package.json scripts check:ui -> ui-kit/check.mjs:7 readFileSync('../index.html') and build:ui -> ui-kit/build.mjs:43-44 readFile(index.html); index.html is not in the repo (git ls-files), so both scripts fail. Borderline: prototype tooling, main app scripts dev/build/start resolve."}
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 0 hits; .env.example placeholders only; seed scripts take --password from CLI/env (scripts/seed-admin/index.mjs:50); docs use <password-lokal> placeholders"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example present, lists all vars with placeholder values"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "admin routes call authorize(request,true): app/api/accounts/route.ts:5,8,18; facilities/route.ts:6; audit/route.ts:4; sitrep/route.ts authorize(undefined,true); magma/sync/route.ts:21,33 cron secret or admin"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "app/api/reports/route.ts:73 authorize(request) before formData/upload at :156-158"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "zod schemas lib/validation.ts used in routes (reports/route.ts:79); photo size 5MB + sharp format check reports/route.ts:131-143; location bounds magma/location/route.ts:33-43"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://lokaakses.vercel.app/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "MAGMA calls only server-side (lib/magma-sync-core.ts imports server-only; app/api/magma/* routes); browser goes through /api/magma/wms proxy (components/map-layers-panel.tsx:62)"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv: 0 vulns"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "docs/DEPENDENCY-AUDIT.md: npm audit --omit=dev result table"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep 18 ERROR innerHTML hits all in prototype map/ and ui-kit/ files not used by the deployed Next app; lines read insert static templates or escaped values (map/engine.js:179 escape(), map/route-ui.inc.js:45 esc(), ui-kit/workspace.js:30 static svg); no CORS/debug config"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "every outbound call wrapped: magma-sync-core.ts:806,997 return degraded; wms/route.ts:79,185 return 502/504; location/route.ts:223 stale-or-throw; terrain route req.on('error') resolves 502"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "External calls checked, all timed: lib/magma-sync-core.ts:340 (timeout :347) and :409 (:417); app/api/magma/wms/route.ts:45 (:51) and :150 (:155); app/api/magma/location/route.ts:157 (:164); lib/landslide-impact.ts:132 https.get timeout 6s and :231 (:233); app/api/terrain/[z]/[x]/[y]/route.ts:10 timeout 8s; browser map/engine.js:133 OSRM with AbortController 20s timer (:128). npm-script ingest tools are timed: fetch-osm-bandung.mjs:52 (:59), enrich-bandung-raya.mjs:108 (:110) and :140 (:147), enrich-population-worldpop.mjs:74,96. sync:magma reuses magma-sync-core. lib/client.ts, components/* and sw.js call only the team's own /api.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "lib/inspections.ts:80 catch {/* Fall through */} (no log) after Supabase storage download, then local fs fallback (read-only on Vercel) and return [] at lib/inspections.ts:93; listInspections -> app/api/inspections/route.ts:18,26 returns {rows: []} with 200, so a storage failure shows 'no inspection tasks' as if real (same for listObservations merged in app/api/reports/route.ts:42). Also writeJsonList lib/inspections.ts:112 swallows upload failure while the create call reports success."
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "MAGMA payloads normalized with type checks (magma-sync-core.ts:500-560, 831-835, 878); location normalizeLocationPayload route.ts:49-; wms Array.isArray checks route.ts:62-67; OSRM checks map/engine.js:138"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "separate lib/ service layer (lib/data.ts, lib/inspections.ts, lib/magma-sync-core.ts, lib/graph.ts) used by thin routes"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "scc: components/map-view.tsx 1335 code lines (also lib/magma-sync-core.ts 899); TypeScript 17312 of ~20745 own code lines (>25%)"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "no node_modules/.next/build/logs/IDE folders/archives committed (git ls-files, 179 files); public/*.png are images"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "MAGMA base URL from env with default lib/magma-sync-core.ts:71; Supabase from env lib/supabase/server.ts; remaining URLs are public third-party tiles (lib/map-layers.ts, terrain S3, open-meteo)"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json present for single runtime part"
+    },
+    "I20": {
+      "result": "yes",
+      "evidence": "package.json scripts check:ui -> ui-kit/check.mjs:7 readFileSync('../index.html') and build:ui -> ui-kit/build.mjs:43-44 readFile(index.html); index.html is not in the repo (git ls-files), so both scripts fail. Borderline: prototype tooling, main app scripts dev/build/start resolve."
+    }
   },
   "practices_checked": {
-    "P1": {"result": "no", "evidence": "no inbound rate limiting found (proxy.ts only refreshes session; 429 handling only for outbound MAGMA calls)"},
-    "P2": {"result": "yes", "evidence": "CSRF origin guard lib/api.ts:20-23 (non-GET requests must have Origin == request origin) applied via authorize(request) in all mutating routes (e.g. app/api/reports/route.ts:73, accounts/route.ts:8, facilities/route.ts:6) and app/api/auth/route.ts:6; app code of the deployed Next app (vercel.json)"},
-    "P3": {"result": "yes", "evidence": "zod schemas lib/validation.ts:3-37 used in routes: app/api/reports/route.ts:79, app/api/inspections/route.ts:40, app/api/reports/[id]/route.ts:15, app/api/magma/location/route.ts:124"},
-    "P4": {"result": "no", "evidence": "central handler lib/api.ts:11-17 exists (consistent JSON errors) but no server-side logging anywhere (grep console./logger in app, lib: none); unknown errors are returned as 500 without being logged"},
-    "P5": {"result": "yes", "evidence": "tests/logic.test.ts: 11 test cases (lines 55-192), 52 assert.* calls, imports own lib/graph, lib/domain, lib/validation, lib/csv, lib/simplify, scripts/ingest; run by scripts/run-tests.mjs (npm run test:logic)"},
-    "P6": {"result": "no", "evidence": "no CI workflow (.github absent), no lint config"},
-    "P7": {"result": "yes", "evidence": "app/api/health/route.ts:7-18 GET returns status ok + supabase/magma config state"}
+    "P1": {
+      "result": "no",
+      "evidence": "no inbound rate limiting found (proxy.ts only refreshes session; 429 handling only for outbound MAGMA calls)"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "CSRF origin guard lib/api.ts:20-23 (non-GET requests must have Origin == request origin) applied via authorize(request) in all mutating routes (e.g. app/api/reports/route.ts:73, accounts/route.ts:8, facilities/route.ts:6) and app/api/auth/route.ts:6; app code of the deployed Next app (vercel.json)"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "zod schemas lib/validation.ts:3-37 used in routes: app/api/reports/route.ts:79, app/api/inspections/route.ts:40, app/api/reports/[id]/route.ts:15, app/api/magma/location/route.ts:124"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "central handler lib/api.ts:11-17 exists (consistent JSON errors) but no server-side logging anywhere (grep console./logger in app, lib: none); unknown errors are returned as 500 without being logged"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "tests/logic.test.ts: 11 test cases (lines 55-192), 52 assert.* calls, imports own lib/graph, lib/domain, lib/validation, lib/csv, lib/simplify, scripts/ingest; run by scripts/run-tests.mjs (npm run test:logic)"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no CI workflow (.github absent), no lint config"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "app/api/health/route.ts:7-18 GET returns status ok + supabase/magma config state"
+    }
   },
   "unlisted": [
     "Central error handler swallows unknown server errors without any log (lib/api.ts:15-16): failures invisible to operators.",
     "Inspection/observation records stored as JSON blobs in Supabase Storage with read-modify-write (lib/inspections.ts) instead of DB tables: race-prone under concurrent writes.",
     "public/download (1).png (2.4 MB) unclear asset name."
   ],
-  "flags": ["PROPRIETARY", "NO-HISTORY"]
+  "flags": [
+    "PROPRIETARY",
+    "NO-HISTORY"
+  ]
 }

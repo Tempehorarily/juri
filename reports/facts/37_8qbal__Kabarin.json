@@ -310,7 +310,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "magma.rs:638-640 client 30s timeout; magma.rs:283 10s; krb.rs:57 10s; crosscheck.rs:187 8s; frontend api.ts:245 10s, offlineQueue.ts:96"
+      "evidence": "External calls checked (Rust reqwest has no default timeout, so each was traced): MAGMA poller client built with .timeout(30s) at backend/src/magma.rs:638-639, used by get_text (magma.rs:369) and TokenStore login (magma_auth.rs:169; TokenStore only constructed at magma.rs:648 with that client); BMKG fetch magma.rs:281 with .timeout(10s) at :283; USGS crosscheck crosscheck.rs:186 with .timeout(8s) at :187; KRB geohazard lookup krb.rs:55 with per-request .timeout(10s) at :57 (this is the only call made on the untimed reqwest::Client::new() at lib.rs:189 / main.rs:15, via people.rs:336, krb.rs:111 and run_krb_retry). Frontend fetches (frontend/src/api.ts:248, :274, offlineQueue.ts:98) go to the team's own backend; map tiles loaded by Leaflet. tools/*.py are offline data-prep scripts and all set timeout (fetch_radius.py:21, check_radius.py:15, worldpop_rings.py:59, fill_krb.py:44).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "no",

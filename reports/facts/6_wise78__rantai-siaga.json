@@ -246,7 +246,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "magma/client.py:102 timeout=20.0; ntfy.py:83 timeout=5; jobs.py:170 timeout=20. Frontend fetch to own same-origin API only."
+      "evidence": "External calls checked: backend/app/magma/client.py:162,202 via httpx.AsyncClient(timeout=20.0) at client.py:101-102; backend/app/worker/jobs.py:174,191 via httpx.AsyncClient(timeout=20) at jobs.py:170; backend/app/channels/ntfy.py:76-79 via httpx.Client(timeout=5) at ntfy.py:83; scripts/prepare_desa.py:34 timeout=120. Frontend fetches (lib/api.ts:33,38; DesaMap.tsx:65) go to the team's own same-origin /api. No requests/urllib/aiohttp use.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "yes",

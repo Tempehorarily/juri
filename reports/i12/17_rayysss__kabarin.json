@@ -1,0 +1,8 @@
+{
+  "folder": "17_rayysss__kabarin",
+  "result": "yes",
+  "evidence": "public/app.js:246 browser fetch directly to https://nominatim.openstreetmap.org with no AbortSignal/timer (browser fetch has no default timeout); server.js:66 webpush.sendNotification(..., { TTL }) with no timeout option (web-push has no default). MAGMA calls are timed: lib/magma.js:18 AbortSignal.timeout(20000).",
+  "old": "yes",
+  "reason_if_changed": "",
+  "notes": ""
+}

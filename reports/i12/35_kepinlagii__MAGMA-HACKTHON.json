@@ -1,0 +1,8 @@
+{
+  "folder": "35_kepinlagii__MAGMA-HACKTHON",
+  "result": "yes",
+  "evidence": "src/lib/magma/client.ts:40 (MAGMA login POST) and :65 (magmaGet) use server-side fetch with no signal/timeout (Node fetch has no default timeout); also src/components/magma/MagmaApp.tsx:1458 browser fetch to nominatim.openstreetmap.org whose AbortController (:1455) only aborts on effect cleanup, not on a timer.",
+  "old": "yes",
+  "reason_if_changed": "",
+  "notes": ""
+}

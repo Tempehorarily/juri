@@ -1,0 +1,8 @@
+{
+  "folder": "32_drive",
+  "result": "no",
+  "evidence": "Only outbound call: SiagaBumi-main/magma.py:77 urllib.request.urlopen(req, timeout=20) in _call, used by _login (:88) and _fetch (:110). Browser js/duel.js:48 fetches same-origin /api/duel/ (own backend). Other external URLs are plain links/iframes/img src, not code calls.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

@@ -1,0 +1,8 @@
+{
+  "folder": "57_naufalraihans__gladi",
+  "result": "no",
+  "evidence": "All external calls are timed. MAGMA: internal/source/magma.go:358 (login) and :446 (getRaw, all Fetch* incl. cmd/magmasnapshot) use context.WithTimeout 20 s (magma.go:58). BMKG: internal/source/bmkg.go:65 context.WithTimeout 15 s before DefaultClient Do at :83. LLM: usecase/scenario.go:623 ctx 60 s + http.Client{Timeout:60s} :634. Provider check: usecase/settings.go:279/282 10 s client+ctx for calls at :308/:331. Frontend proxy apps/src/routes/v1/[...path]/+server.ts:22 AbortSignal.timeout(40000) (own backend). apps/src/lib/api.ts:19 calls own /v1 only.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

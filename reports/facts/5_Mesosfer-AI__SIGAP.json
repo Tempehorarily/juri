@@ -358,7 +358,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "magma/client.rs:104 client timeout, :705 v2 timeout; roads.rs:260 timeout 22s; frontend bffClient.ts:93-94 AbortController 3.5s"
+      "evidence": "Backend (Rust): MAGMA client built with .timeout(10 s) at backend/src/magma/client.rs:103-104, used for calls at client.rs:332,385,481 and v2 calls with per-request .timeout(40 s) at client.rs:703-705; MAGMA login auth.rs:350-355 uses the same client (http.clone() passed at client.rs:117). Overpass call roads.rs:257 has .timeout(22 s) at roads.rs:260. Frontend: all fetches go through fetchJsonWithTimeout with AbortController timer (bffClient.ts:93-94,107) to the team's own BFF; bffClient.ts:240 PMTiles download targets the team's own backend (manifest pmtiles_url served by backend/src/routes/regions.rs), not external; posko/lan.ts:92 hits a local posko LAN server with an 8 s AbortController (lan.ts:80-81). Scripts: build_region_packs.py all downloads via fetch_bytes/opener.open with timeout (lines 330, 352, 375, 434, 638-643); import_pvmbg_krb.py:25 urlopen timeout=30. posko_meshtastic.py uses USB serial, no HTTP.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "yes",

@@ -1,0 +1,105 @@
+{
+  "team": "E-BANK",
+  "folder": "103_geosense-app__geosense-app;103_geosense-app__geosense-backend",
+  "row_original": 103,
+  "live_row": 102,
+  "commit": "app 1fa6456 2026-12-14 01:21:51 +0900; backend b9dbe50 2026-12-14 00:45:42 +0900 (both shallow)",
+  "parts": [
+    {"path": "103_geosense-app__geosense-app", "stack": "flutter", "role": "mobile"},
+    {"path": "103_geosense-app__geosense-backend", "stack": "node", "role": "backend"}
+  ],
+  "size": {"own_code_files": 175, "own_code_lines": 15850, "generated_or_vendored_excluded": ["Flutter platform runner folders (ios/macos/linux/windows/web C++/CMake/Swift template)", "pubspec.lock", "pnpm-lock.yaml"]},
+  "largest_files": [
+    {"path": "app/lib/screens/keluarga_screen.dart", "lines": 949, "scc_code": 895},
+    {"path": "app/lib/screens/panduan_screen.dart", "lines": 591, "scc_code": 568},
+    {"path": "app/lib/pages/guard_alert/disaster_alert_page.dart", "lines": 491},
+    {"path": "app/lib/screens/korelasi_screen.dart", "lines": 478},
+    {"path": "backend/src/domains/keluarga/keluarga.service.ts", "lines": 465}
+  ],
+  "tests": {"present": true, "files": 11, "covers_core_logic": true, "backend_cases": 22, "backend_assertions": 81, "app_cases_excl_template": 24, "app_assertions_excl_template": 132},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": true},
+  "lockfile": {"present": true, "paths": ["app/pubspec.lock", "backend/pnpm-lock.yaml"]},
+  "env_template": {"present": true, "path": "app/.env.example; backend/.env.example"},
+  "secrets": {"tool": "gitleaks", "hits": [
+    {"file": "app/lib/services/titik_pantau_storage.dart", "line": 13, "kind": "generic-api-key", "real_or_placeholder": "false positive: SharedPreferences storage key name"},
+    {"file": "backend/src/domains/keluarga/keluarga.service.spec.ts", "line": 190, "kind": "generic-api-key", "real_or_placeholder": "test fixture check-in token (tok_...)"},
+    {"file": "backend/README.md", "line": 5, "kind": "generic-api-key", "real_or_placeholder": "NestJS template CircleCI badge placeholder (abc1...)"}
+  ]},
+  "client_side_magma": {"found": false, "evidence": ["app talks only to own backend via ApiConfig.baseUrl (lib/config/api_config.dart:41); MAGMA calls only in backend src/magma/http/magma-http.service.ts:103 with token from server-side login magma-auth.service.ts:111"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["backend/src/main.ts:28 global ValidationPipe whitelist+transform", "backend/src/domains/keluarga/keluarga.dto.ts:33-141 class-validator DTOs", "backend/src/domains/korelasi/dto/korelasi-query.dto.ts", "backend/src/domains/panduan/dto/titik-kumpul-query.dto.ts"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "backend/src/magma/http/magma-http.service.ts", "line": 103, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/magma/auth/magma-auth.service.ts", "line": 111, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/domains/korelasi/korelasi.service.ts", "line": 191, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/domains/panduan/panduan.service.ts", "line": 62, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "app/lib/services/feed_service.dart", "line": 35, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "app/lib/services/geohazard_service.dart", "line": 51, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "app/lib/services/earthquake_service.dart", "line": 86, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "app/lib/services/keluarga_api.dart", "line": 42, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "app/lib/services/korelasi_api.dart", "line": 32, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "app/lib/services/titik_kumpul_api.dart", "line": 37, "timeout": true, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "backend/src/domains/geohazard/feed/feed.service.ts", "line": 158},
+    {"file": "backend/src/domains/keluarga/json-keluarga.repository.ts", "line": 109},
+    {"file": "backend/src/magma/auth/magma-auth.service.ts", "line": 203},
+    {"file": "app/lib/services/location_provider.dart", "line": 84},
+    {"file": "app/lib/services/location_provider.dart", "line": 97},
+    {"file": "app/lib/services/location_provider.dart", "line": 104}
+  ],
+  "architecture": {"layers_present": ["backend: controllers / services / DTOs / mappers / repository / MAGMA http+auth+cache module", "app: models / services / state / screens / components"], "data_logic_inside_ui_or_routes": false, "evidence": ["backend controllers delegate to services, e.g. feed.controller.ts:13", "app screens call service classes, e.g. keluarga_screen.dart:142 _api.fetchKorelasi()"]},
+  "hardcoded_env_values": [{"file": "app/lib/config/api_config.dart", "line": 44, "value_kind": "localhost / 10.0.2.2 fallback only; overridable via .env (not a mistake)"}],
+  "junk_committed": [{"path": "app/.vscode/c_cpp_properties.json", "kind": "IDE folder"}],
+  "entry_points_resolve": {"ok": true, "broken": [], "note": "pubspec.yaml:61 lists `.env` as an asset but .env is gitignored and not committed; README run commands do not say to create it (UNLISTED, not an own-code module)"},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": []},
+  "osv": {"db_version": "pinned offline db", "high_or_critical_direct": [], "high_or_critical_transitive_dev_only": [{"package": "undici 6.20.1", "id": "GHSA-2m5v-pch6-74hx et al.", "path": "@nestjs/mau (devDependency) pnpm-lock.yaml:2349"}, {"package": "tmp 0.0.33", "id": "GHSA-ph9p-34f9-6g65", "path": "@nestjs/mau -> inquirer -> external-editor (dev) pnpm-lock.yaml:3018"}]},
+  "demo_url_scheme": "none",
+  "docs_dependency_scan_present": false,
+  "notes": [
+    "Backend README.md is the unmodified NestJS starter README; backend AGENTS.md is NestJS-generated AI-agent guidance (not addressed to graders).",
+    "No deploy config in either repo (no Dockerfile, Procfile, railway/vercel/render). P1/P2/P4 judged on the runnable backend.",
+    "MAGMA integration is careful: single-flight login, token persisted, 1/hour login guard, >=3 s cache, timeouts, error mapping (magma-auth.service.ts, magma-cache.service.ts, magma-http.service.ts).",
+    "APP_URL is a Google Drive folder link, not a deployed web URL."
+  ],
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 3 hits all placeholders/false positives (titik_pantau_storage.dart:13 storage key name; keluarga.service.spec.ts:190 test token; backend README.md:5 template badge). No demo login in READMEs; .env.example values are placeholders."},
+    "I2": {"result": "no", "evidence": "app/.env.example (API_BASE_URL=) and backend/.env.example list all variables with placeholder values"},
+    "I3": {"result": "no", "evidence": "no admin routes; read all controllers; /magma/auth/status (magma-auth.controller.ts:9) returns only non-secret session status"},
+    "I4": {"result": "no", "evidence": "no upload routes in any controller (keluarga, geohazard, geospatial, cap, korelasi, panduan, magma)"},
+    "I5": {"result": "no", "evidence": "global ValidationPipe whitelist (main.ts:28) + class-validator DTOs with bounds (keluarga.dto.ts:33-141, korelasi/panduan DTOs); proxy paths checked (magma-proxy.controller.ts:20)"},
+    "I6": {"result": "UNVERIFIABLE", "evidence": "APP_URL is a Google Drive folder link, no deployed web demo URL"},
+    "I7": {"result": "no", "evidence": "no MAGMA host or credential in app/lib; app only calls own backend (api_config.dart:41); MAGMA login server-side magma-auth.service.ts:111"},
+    "I8": {"result": "no", "evidence": "osv 8 high hits (undici 6.20.1, tmp 0.0.33) are all reached only via @nestjs/mau devDependency (pnpm-lock.yaml:2349, 3018, 3181); app pubspec.lock 0 hits"},
+    "I9": {"result": "yes", "evidence": "no npm audit / osv / pub outdated result in either README (grep audit|osv|snyk on *.md: none); backend README is the NestJS template"},
+    "I10": {"result": "no", "evidence": "semgrep 0 ERROR findings both repos; CORS default '*' without credentials (main.ts:23)"},
+    "I11": {"result": "no", "evidence": "all MAGMA calls go through magma-http.service.ts:110-131 which maps errors to HttpExceptions; app services catch timeouts/format errors (feed_service.dart:47-52) and screens show error states (keluarga_screen.dart:150)"},
+    "I12": {"result": "no", "evidence": "axios HttpModule timeout magma.module.ts:17; rxjs timeout korelasi.service.ts:201, panduan.service.ts:71; every app http call has .timeout (feed_service.dart:35, keluarga_api.dart:44/74, korelasi_api.dart:34, titik_kumpul_api.dart:37)"},
+    "I13": {"result": "yes", "evidence": "backend/src/domains/geohazard/feed/feed.service.ts:158 `catch { // VAR gagal tidak boleh menggagalkan VEN. }` silently drops the official volcano status (VAR >= Waspada) items with no log and without adding 'gunung' to `unavailable`; result reaches the client as complete at feed.service.ts:58 (`unavailable: []` for category gunung) and feed.service.ts:79 (semua). Other catches (location_provider, json-keluarga load, token load) are best-effort side work."},
+    "I14": {"result": "no", "evidence": "upstream shape checked: korelasi.service.ts:132 success/data check, panduan.service.ts:73 Array check, volcano.nearby.ts:23-27 optional chaining + finite checks, feed.service.ts:157 Array.isArray; app models parsed with tryParse/type checks and errors caught"},
+    "I15": {"result": "no", "evidence": "backend controllers thin, services/mappers/repository separate (feed.controller.ts:13, keluarga.repository.ts); app has services/models/state layers"},
+    "I16": {"result": "yes", "evidence": "app/lib/screens/keluarga_screen.dart: 895 scc code lines (scc --by-file); Dart = 10202 of ~15850 own code lines (~64%)"},
+    "I17": {"result": "yes", "evidence": "app/.vscode/c_cpp_properties.json committed (IDE folder; .gitignore deliberately leaves .vscode/ unignored)"},
+    "I18": {"result": "no", "evidence": "backend URL from .env with localhost/10.0.2.2 dev fallback (api_config.dart:41-46); MAGMA_BASE_URL from env (configuration.ts:23); only fixed public endpoints hard-coded (Open-Meteo korelasi.service.ts:51, Overpass panduan.service.ts:33, OSM tiles)"},
+    "I19": {"result": "no", "evidence": "app/pubspec.lock and backend/pnpm-lock.yaml present"},
+    "I20": {"result": "no", "evidence": "backend scripts nest start/build, vitest configs exist; app lib/main.dart exists and all imports resolve. pubspec.yaml lists `.env` asset that is gitignored (UNLISTED; config file with template, not an own-code module)"}
+  },
+  "practices_checked": {
+    "P1": {"result": "no", "evidence": "ThrottlerGuard only on korelasi.controller.ts:8 and panduan.controller.ts:17 (ThrottlerModule in those modules); general API (geohazard, geospatial, cap, keluarga, magma proxy) has no limit. No deploy config: judged on runnable backend."},
+    "P2": {"result": "no", "evidence": "no helmet or security headers/CSRF in main.ts or elsewhere; only Cache-Control/Content-Type per route (keluarga.controller.ts:127, wms.controller.ts:18). No deploy config."},
+    "P3": {"result": "yes", "evidence": "backend/src/main.ts:28-36 global ValidationPipe(whitelist, transform) + class-validator DTOs used by handlers, e.g. keluarga.dto.ts:82-123 used at keluarga.controller.ts:102"},
+    "P4": {"result": "no", "evidence": "ApiExceptionFilter (common/api-exception.filter.ts:24) is applied only via @UseFilters on korelasi.controller.ts:9 and panduan.controller.ts:18, not globally (main.ts has no useGlobalFilters, no APP_FILTER); Nest Logger used in a few services only. No central handler for the app."},
+    "P5": {"result": "yes", "evidence": "backend vitest specs: 22 cases / 81 expect() calling own services (korelasi.service.spec.ts 7/15, keluarga.service.spec.ts 5/21, panduan.service.spec.ts 5/10, app.module.spec.ts, filter spec, mapper spec, dto spec); app widget tests 24 cases / 132 expects excl. template widget_test.dart (korelasi_screen_test.dart 13/63, keluarga_screen_test.dart 6/57, panduan_screen_test.dart 5/12)"},
+    "P6": {"result": "no", "evidence": "no .github/workflows or other CI file in either repo (lint configs .oxlintrc.json / analysis_options.yaml exist but no CI)"},
+    "P7": {"result": "yes", "evidence": "backend/src/health.controller.ts:3-8 GET /health, registered app.module.ts:43"}
+  },
+  "unlisted": [
+    "Backend README is the unmodified NestJS starter README: no project-specific run/config docs for the backend.",
+    "App pubspec.yaml lists `.env` as a bundled asset (pubspec.yaml:61) while .env is gitignored; README run commands (flutter run --dart-define=API_BASE_URL=...) do not mention creating .env, and the dart-define value is never read (api_config.dart reads dotenv only).",
+    "Unauthenticated passthrough proxy GET /magma/v2/*path (magma-proxy.controller.ts:14) lets any caller use the team's MAGMA token for any /api/v2 path (cached, prefix-restricted).",
+    "Leftover template files: android/app/src/main/kotlin/com/example/new_app/MainActivity.kt alongside id/geosense MainActivity; both build.gradle and build.gradle.kts in android/.",
+    "assets/mock_korelasi.json committed but not referenced by lib/ (unused)."
+  ],
+  "flags": ["NO-HISTORY"]
+}

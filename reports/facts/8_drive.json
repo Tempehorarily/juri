@@ -320,7 +320,8 @@
     },
     "I12": {
       "result": "yes",
-      "evidence": "magma-app/src/pages/Peta.jsx:260 and :275 fetch to Photon/Nominatim with no AbortController/timeout; client.js:136 login fetch without timeout"
+      "evidence": "Tim-Let Lumpoe/magma-app_extracted/magma-app/src/pages/Peta.jsx:260 browser fetch(photonUrl) to https://photon.komoot.io and Peta.jsx:275 fetch(nominatimUrl) to https://nominatim.openstreetmap.org: plain browser fetch with no signal/AbortController (fetch has no default timeout). Other external calls are timed: backend services/upstream.js:77,181,198 AbortSignal.timeout(20000/15000); services/bmkg.js:13,44 AbortSignal.timeout(8000/4000); app lib/windRouting.js:380 AbortController 3500 ms.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=yes;"
     },
     "I13": {
       "result": "yes",

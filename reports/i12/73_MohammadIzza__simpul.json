@@ -1,0 +1,8 @@
+{
+  "folder": "73_MohammadIzza__simpul",
+  "result": "no",
+  "evidence": "Only external call: MAGMA via httpx.AsyncClient at api/app/magma_client.py:262-264 with timeout=settings.magma_timeout_seconds (15 s, api/app/settings.py:37). etl/04_dampak_skor.py:25 urlopen(timeout=60) calls the team's own API (http://api:8000). etl/01-03 read local OSM PBF / WorldPop / admin files (pyrosm, osmnx simplify only, rasterio), not network. web/main.js:94,125 fetch own backend/same origin. deploy/auto-deploy.sh:55 curl --max-time 5 to local health.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

@@ -1,0 +1,8 @@
+{
+  "folder": "64_ayamedayoo__gethok-tular",
+  "result": "no",
+  "evidence": "All external calls are backend httpx with explicit timeouts (httpx also has a 5 s default): MAGMA client.py:231/277/283/309 via c.http built at client.py:355 (timeout=magma_timeout_s 15 s); kanal/kirim.py:46,66 SMS/WhatsApp timeout=15; evac/routing.py:120 Valhalla timeout; visual/service.py:82 timeout=20; sains/helicorder.py:520 timeout=20; sains/abu.py:165 Open-Meteo timeout_s 5; sains/lahar.py:281 Open-Meteo timeout; alerts/push.py:46 timeout=10; scripts/sar_change.py:224 timeout=60; scripts/verify_log.py:19 urlopen timeout=20. Browser fetches (frontend/src/api/client.ts:65,96,142; sains.ts:314; wmsBasi.ts:17 -> WMS_URL = own /api/public/peta/wms proxy, api/config.ts:6; pwa.ts same-origin) all go to the team's own backend. iot/ has no HTTP client.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

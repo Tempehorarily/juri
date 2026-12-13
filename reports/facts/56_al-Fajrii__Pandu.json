@@ -5,59 +5,239 @@
   "live_row": 55,
   "commit": "a80e769 2026-12-13 22:03:48 +0700",
   "parts": [
-    {"path": "src/", "stack": "node", "role": "frontend"},
-    {"path": "api/", "stack": "node", "role": "backend"}
+    {
+      "path": "src/",
+      "stack": "node",
+      "role": "frontend"
+    },
+    {
+      "path": "api/",
+      "stack": "node",
+      "role": "backend"
+    }
   ],
   "size": {
     "own_code_files": 116,
     "own_code_lines": 21154,
-    "generated_or_vendored_excluded": ["package-lock.json", "mocks/**/*.json (fixtures)", "src/data/krb/krb-zones.json (data)", "src/data/merapiOsmRoadGraph.ts (data table)", "src/data/verifiedEvacuationData.ts (data table)"]
+    "generated_or_vendored_excluded": [
+      "package-lock.json",
+      "mocks/**/*.json (fixtures)",
+      "src/data/krb/krb-zones.json (data)",
+      "src/data/merapiOsmRoadGraph.ts (data table)",
+      "src/data/verifiedEvacuationData.ts (data table)"
+    ]
   },
   "largest_files": [
-    {"path": "src/features/evacuation/components/EvacuationPage.tsx", "lines": 1621},
-    {"path": "src/components/TacticalMap.tsx", "lines": 1446, "scc_code": 1303},
-    {"path": "src/App.tsx", "lines": 1231, "scc_code": 1125},
-    {"path": "src/services/routingService.ts", "lines": 994, "scc_code": 850},
-    {"path": "src/features/hazard-map/schemas.ts", "lines": 930, "scc_code": 793},
-    {"path": "src/services/magmaService.ts", "lines": 903, "scc_code": 828}
+    {
+      "path": "src/features/evacuation/components/EvacuationPage.tsx",
+      "lines": 1621
+    },
+    {
+      "path": "src/components/TacticalMap.tsx",
+      "lines": 1446,
+      "scc_code": 1303
+    },
+    {
+      "path": "src/App.tsx",
+      "lines": 1231,
+      "scc_code": 1125
+    },
+    {
+      "path": "src/services/routingService.ts",
+      "lines": 994,
+      "scc_code": 850
+    },
+    {
+      "path": "src/features/hazard-map/schemas.ts",
+      "lines": 930,
+      "scc_code": 793
+    },
+    {
+      "path": "src/services/magmaService.ts",
+      "lines": 903,
+      "scc_code": 828
+    }
   ],
-  "tests": {"present": true, "files": 13, "covers_core_logic": true, "test_cases": 60, "assertions_approx": 334},
-  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
-  "lockfile": {"present": true, "paths": ["package-lock.json"]},
-  "env_template": {"present": true, "path": ".env.example"},
-  "secrets": {"tool": "gitleaks", "hits": [
-    {"file": "tests/unit/api/server-auth.test.ts", "line": 89, "kind": "generic-api-key (test AUTH_SECRET fixture)", "real_or_placeholder": "placeholder"}
-  ], "manual": [
-    {"file": "src/shared/lib/env.ts", "line": 10, "kind": "ADMIN invite code default (grants ADMIN role on register), client bundle via useAuth -> auth-service", "real_or_placeholder": "real (functional default)"},
-    {"file": "src/shared/lib/env.ts", "line": 9, "kind": "SAR invite code default, client bundle", "real_or_placeholder": "real (functional default)"},
-    {"file": "api/_lib/auth.mjs", "line": 27, "kind": "same ADMIN invite code as server fallback when ADMIN_INVITE_CODE unset", "real_or_placeholder": "real (functional default)"}
-  ]},
-  "client_side_magma": {"found": false, "evidence": ["client calls own /api/magma/* (src/services/magmaService.ts:630,661,695); MAGMA host only in api/magma/_auth.ts:28"]},
+  "tests": {
+    "present": true,
+    "files": 13,
+    "covers_core_logic": true,
+    "test_cases": 60,
+    "assertions_approx": 334
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [
+      {
+        "file": "tests/unit/api/server-auth.test.ts",
+        "line": 89,
+        "kind": "generic-api-key (test AUTH_SECRET fixture)",
+        "real_or_placeholder": "placeholder"
+      }
+    ],
+    "manual": [
+      {
+        "file": "src/shared/lib/env.ts",
+        "line": 10,
+        "kind": "ADMIN invite code default (grants ADMIN role on register), client bundle via useAuth -> auth-service",
+        "real_or_placeholder": "real (functional default)"
+      },
+      {
+        "file": "src/shared/lib/env.ts",
+        "line": 9,
+        "kind": "SAR invite code default, client bundle",
+        "real_or_placeholder": "real (functional default)"
+      },
+      {
+        "file": "api/_lib/auth.mjs",
+        "line": 27,
+        "kind": "same ADMIN invite code as server fallback when ADMIN_INVITE_CODE unset",
+        "real_or_placeholder": "real (functional default)"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "client calls own /api/magma/* (src/services/magmaService.ts:630,661,695); MAGMA host only in api/magma/_auth.ts:28"
+    ]
+  },
   "public_admin_routes": [],
   "public_upload_routes": [],
-  "input_validation": {"where": ["api/field-reports.ts:192-231 parseCreateBody (key whitelist, lat/lng and radius bounds)", "api/hazard-zones.ts parseManualZoneBody", "api/routes/_safe-routing.mjs parseSearchRoutesBody", "api/magma/_status.ts:50 code regex", "api/_lib/auth.mjs:331-344 register checks"], "upload_limits": "n/a"},
+  "input_validation": {
+    "where": [
+      "api/field-reports.ts:192-231 parseCreateBody (key whitelist, lat/lng and radius bounds)",
+      "api/hazard-zones.ts parseManualZoneBody",
+      "api/routes/_safe-routing.mjs parseSearchRoutesBody",
+      "api/magma/_status.ts:50 code regex",
+      "api/_lib/auth.mjs:331-344 register checks"
+    ],
+    "upload_limits": "n/a"
+  },
   "outbound_calls": [
-    {"file": "api/magma/_auth.ts", "line": 169, "timeout": false, "error_handled": true, "response_checked": true},
-    {"file": "api/magma/_auth.ts", "line": 218, "timeout": false, "error_handled": true, "response_checked": true},
-    {"file": "src/services/magmaService.ts", "line": 532, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "src/features/safe-routing/auto/osrm.ts", "line": 40, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "src/services/laharCorridorService.ts", "line": 277, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "src/shared/lib/sync-engine.ts", "line": 35, "timeout": false, "error_handled": true, "response_checked": true}
+    {
+      "file": "api/magma/_auth.ts",
+      "line": 169,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "api/magma/_auth.ts",
+      "line": 218,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/services/magmaService.ts",
+      "line": 532,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/features/safe-routing/auto/osrm.ts",
+      "line": 40,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/services/laharCorridorService.ts",
+      "line": 277,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/shared/lib/sync-engine.ts",
+      "line": 35,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    }
   ],
   "empty_catch_sites": [
-    {"file": "src/services/magmaService.ts", "line": 857},
-    {"file": "src/services/magmaService.ts", "line": 887},
-    {"file": "api/magma/_volcanoes.ts", "line": 234},
-    {"file": "api/magma/_status.ts", "line": 121},
-    {"file": "api/hazard-zones.ts", "line": 159},
-    {"file": "api/_lib/auth.mjs", "line": 296}
+    {
+      "file": "src/services/magmaService.ts",
+      "line": 857
+    },
+    {
+      "file": "src/services/magmaService.ts",
+      "line": 887
+    },
+    {
+      "file": "api/magma/_volcanoes.ts",
+      "line": 234
+    },
+    {
+      "file": "api/magma/_status.ts",
+      "line": 121
+    },
+    {
+      "file": "api/hazard-zones.ts",
+      "line": 159
+    },
+    {
+      "file": "api/_lib/auth.mjs",
+      "line": 296
+    }
   ],
-  "architecture": {"layers_present": ["api handlers", "api/_lib (auth, db)", "src/features/*/server services", "src/services", "src/features/*/schemas", "UI components"], "data_logic_inside_ui_or_routes": false, "evidence": ["src/features/field-reports/server/reports-service.ts", "src/features/safe-routing/server/route-service.ts", "src/services/magmaService.ts"]},
+  "architecture": {
+    "layers_present": [
+      "api handlers",
+      "api/_lib (auth, db)",
+      "src/features/*/server services",
+      "src/services",
+      "src/features/*/schemas",
+      "UI components"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "src/features/field-reports/server/reports-service.ts",
+      "src/features/safe-routing/server/route-service.ts",
+      "src/services/magmaService.ts"
+    ]
+  },
   "hardcoded_env_values": [],
-  "junk_committed": [{"path": ".vscode/settings.json", "kind": "IDE folder (file contains only {})"}],
-  "entry_points_resolve": {"ok": true, "broken": []},
-  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": []},
-  "osv": {"db_version": "pinned offline db", "high_or_critical_direct": [{"package": "maplibre-gl 4.7.1 (runtime dependency)", "id": "GHSA-jrc7-96c5-q579 CRITICAL"}]},
+  "junk_committed": [
+    {
+      "path": ".vscode/settings.json",
+      "kind": "IDE folder (file contains only {})"
+    }
+  ],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": []
+  },
+  "osv": {
+    "db_version": "pinned offline db",
+    "high_or_critical_direct": [
+      {
+        "package": "maplibre-gl 4.7.1 (runtime dependency)",
+        "id": "GHSA-jrc7-96c5-q579 CRITICAL"
+      }
+    ]
+  },
   "demo_url_scheme": "https",
   "docs_dependency_scan_present": false,
   "deploy_config": "vercel.json (Vercel serverless functions in api/ + Vite SPA); APP_URL pandu-wine.vercel.app",
@@ -70,35 +250,117 @@
     "Client submitRoadReport/flushOfflineSyncQueue post to /api/reports, which does not exist in api/."
   ],
   "mistakes_checked": {
-    "I1": {"result": "yes", "evidence": "src/shared/lib/env.ts:10 DEFAULT_DEV_ADMIN_CODE 'PAND...' used as admin invite code in client bundle (src/features/auth/server/auth-service.ts:198,236 via useAuth.ts:8) and same value as server fallback api/_lib/auth.mjs:27 -> registerUserInDb grants role ADMIN (auth.mjs:351-352) to anyone who enters this public code unless ADMIN_INVITE_CODE is set; ADMIN_INVITE_CODE is not in .env.example"},
-    "I2": {"result": "no", "evidence": ".env.example present with MAGMA_*, DATABASE_URL, AUTH_SECRET (empty values)"},
-    "I3": {"result": "no", "evidence": "admin data route api/me.ts:116 requireRole(['ADMIN','SAR']); hazard-zones POST api/hazard-zones.ts:401 requireRole SAR; cron api/cron/sync-magma.ts:45 CRON_SECRET. Publicly obtainable admin role is the I1 root cause, not counted twice"},
-    "I4": {"result": "N/A", "evidence": "no file upload routes in api/"},
-    "I5": {"result": "no", "evidence": "api/field-reports.ts:192-231 whitelist+bounds; api/_lib/auth.mjs:242 lat/lng bounds; api/magma/_status.ts:50 regex"},
-    "I6": {"result": "no", "evidence": "APP_URL https://pandu-wine.vercel.app/"},
-    "I7": {"result": "no", "evidence": "client uses own /api/magma/* (src/services/magmaService.ts:630); MAGMA host and credentials only server-side api/magma/_auth.ts:128-141"},
-    "I8": {"result": "yes", "evidence": "osv.json: maplibre-gl 4.7.1 GHSA-jrc7-96c5-q579 CRITICAL; package.json dependencies maplibre-gl ^4.7.1 (runtime)"},
-    "I9": {"result": "yes", "evidence": "README.md and docs/*.md contain no npm audit/osv/dependency scan result (grep audit|osv|snyk|vulnerab: none relevant)"},
-    "I10": {"result": "no", "evidence": "semgrep ERROR findings: 0; no wildcard CORS. Note db.mjs:42 rejectUnauthorized:false recorded as UNLISTED (no semgrep finding)"},
-    "I11": {"result": "no", "evidence": "MAGMA calls wrapped in try/catch with 502 responses api/magma/_status.ts:57-133, _volcanoes.ts:215-246, cron/sync-magma.ts:57-133"},
-    "I12": {"result": "yes", "evidence": "api/magma/_auth.ts:169 (login) and :218 (data GET) call globalThis.fetch with no signal/timeout (server-side MAGMA calls)"},
-    "I13": {"result": "yes", "evidence": "src/services/magmaService.ts:887 .catch(() => {}) on POST /api/reports then :892 markReportAsSynced + removeSyncItem, App.tsx:463 toast 'laporan offline berhasil dikirim'; also magmaService.ts:857 empty catch then :862 report saved as synced:true, queuedOffline:false -> App.tsx:676-681 success toast. Failure hidden, user told report was sent"},
-    "I14": {"result": "no", "evidence": "validators on every MAGMA response: api/magma/_auth.ts:176 validateMagmaLoginResponse, _status.ts:86 validateMagmaVarListResponse, _volcanoes.ts:225"},
-    "I15": {"result": "no", "evidence": "separate service layers: src/features/*/server/*-service.ts, src/services/magmaService.ts, api/_lib/*"},
-    "I16": {"result": "yes", "evidence": "scc by-file: src/components/TacticalMap.tsx 1303 code lines, src/App.tsx 1125, src/services/routingService.ts 850, magmaService.ts 828; TypeScript 19846 of ~21154 own code lines (>25%)"},
-    "I17": {"result": "yes", "evidence": "git ls-files: .vscode/settings.json committed (IDE folder; contents only {})"},
-    "I18": {"result": "no", "evidence": "API_BASE_URL from VITE_API_BASE_URL (src/services/magmaService.ts:49); MAGMA base from env with fallback (api/magma/_auth.ts:141); other URLs public third-party (OpenFreeMap, OSRM, Overpass, ORS)"},
-    "I19": {"result": "no", "evidence": "package-lock.json present for the single package (frontend + api)"},
-    "I20": {"result": "no", "evidence": "scripts dev/build/test resolve (tests/support/register-ts-resolver.mjs exists); index.html:22 -> src/main.tsx exists; api imports (mocks/magma/*.json, src/features/hazard-map/server.ts, api/_lib/db.ts) present"}
+    "I1": {
+      "result": "yes",
+      "evidence": "src/shared/lib/env.ts:10 DEFAULT_DEV_ADMIN_CODE 'PAND...' used as admin invite code in client bundle (src/features/auth/server/auth-service.ts:198,236 via useAuth.ts:8) and same value as server fallback api/_lib/auth.mjs:27 -> registerUserInDb grants role ADMIN (auth.mjs:351-352) to anyone who enters this public code unless ADMIN_INVITE_CODE is set; ADMIN_INVITE_CODE is not in .env.example"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example present with MAGMA_*, DATABASE_URL, AUTH_SECRET (empty values)"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "admin data route api/me.ts:116 requireRole(['ADMIN','SAR']); hazard-zones POST api/hazard-zones.ts:401 requireRole SAR; cron api/cron/sync-magma.ts:45 CRON_SECRET. Publicly obtainable admin role is the I1 root cause, not counted twice"
+    },
+    "I4": {
+      "result": "N/A",
+      "evidence": "no file upload routes in api/"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "api/field-reports.ts:192-231 whitelist+bounds; api/_lib/auth.mjs:242 lat/lng bounds; api/magma/_status.ts:50 regex"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://pandu-wine.vercel.app/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "client uses own /api/magma/* (src/services/magmaService.ts:630); MAGMA host and credentials only server-side api/magma/_auth.ts:128-141"
+    },
+    "I8": {
+      "result": "yes",
+      "evidence": "osv.json: maplibre-gl 4.7.1 GHSA-jrc7-96c5-q579 CRITICAL; package.json dependencies maplibre-gl ^4.7.1 (runtime)"
+    },
+    "I9": {
+      "result": "yes",
+      "evidence": "README.md and docs/*.md contain no npm audit/osv/dependency scan result (grep audit|osv|snyk|vulnerab: none relevant)"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep ERROR findings: 0; no wildcard CORS. Note db.mjs:42 rejectUnauthorized:false recorded as UNLISTED (no semgrep finding)"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "MAGMA calls wrapped in try/catch with 502 responses api/magma/_status.ts:57-133, _volcanoes.ts:215-246, cron/sync-magma.ts:57-133"
+    },
+    "I12": {
+      "result": "yes",
+      "evidence": "api/magma/_auth.ts:56 (MAGMA stakeholder login POST) and api/magma/_auth.ts:105 (MAGMA data GET in fetchMagmaWithBearerRetry) call input.fetcher with no signal; the fetcher is globalThis.fetch (api/cron/sync-magma.ts:52, api/magma/_my-location.ts:68, _status.ts:44, _volcanoes.ts:75), and fetch has no default timeout. Other external calls are timed: src/features/safe-routing/auto/osrm.ts:37-43 (6 s AbortController), src/services/laharCorridorService.ts:277-278 (12 s), src/features/hazard-map/server/magma-client.ts:59-65 (4 s).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=yes;"
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "src/services/magmaService.ts:887 .catch(() => {}) on POST /api/reports then :892 markReportAsSynced + removeSyncItem, App.tsx:463 toast 'laporan offline berhasil dikirim'; also magmaService.ts:857 empty catch then :862 report saved as synced:true, queuedOffline:false -> App.tsx:676-681 success toast. Failure hidden, user told report was sent"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "validators on every MAGMA response: api/magma/_auth.ts:176 validateMagmaLoginResponse, _status.ts:86 validateMagmaVarListResponse, _volcanoes.ts:225"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "separate service layers: src/features/*/server/*-service.ts, src/services/magmaService.ts, api/_lib/*"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "scc by-file: src/components/TacticalMap.tsx 1303 code lines, src/App.tsx 1125, src/services/routingService.ts 850, magmaService.ts 828; TypeScript 19846 of ~21154 own code lines (>25%)"
+    },
+    "I17": {
+      "result": "yes",
+      "evidence": "git ls-files: .vscode/settings.json committed (IDE folder; contents only {})"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "API_BASE_URL from VITE_API_BASE_URL (src/services/magmaService.ts:49); MAGMA base from env with fallback (api/magma/_auth.ts:141); other URLs public third-party (OpenFreeMap, OSRM, Overpass, ORS)"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json present for the single package (frontend + api)"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "scripts dev/build/test resolve (tests/support/register-ts-resolver.mjs exists); index.html:22 -> src/main.tsx exists; api imports (mocks/magma/*.json, src/features/hazard-map/server.ts, api/_lib/db.ts) present"
+    }
   },
   "practices_checked": {
-    "P1": {"result": "no", "evidence": "checkServerRateLimit only on register/login (api/auth/register.ts:17, login.ts:58), field-report create (api/field-reports.ts:336) and route search (api/routes/_safe-routing.mjs:723); MAGMA proxy, hazard-zones, evacuation-points, me and GET routes unlimited -> not general API coverage (borderline)"},
-    "P2": {"result": "yes", "evidence": "vercel.json (deploy config for APP_URL on Vercel) headers X-Content-Type-Options nosniff and Referrer-Policy for /(.*); plus Origin check assertSameOrigin api/_lib/auth.mjs:420-431 applied on POSTs (api/auth/login.ts:56, api/me.ts:134, api/field-reports.ts:325)"},
-    "P3": {"result": "yes", "evidence": "api/field-reports.ts:192-231 parseCreateBody (allowed keys, enum status, lat/lng range, integer radius 20-2000) used at :339; api/magma/_status.ts:50 code regex"},
-    "P4": {"result": "no", "evidence": "central handler handleServerApiError api/_lib/auth.mjs:451 exists, but no logging at all in api/ (grep console|logger: none)"},
-    "P5": {"result": "yes", "evidence": "13 test files, ~60 test cases, ~334 assert calls, import own code e.g. tests/unit/safe-routing/evaluate-route.test.ts:4, tests/unit/hazard-map/magma-adapter.test.ts (21 cases, 131 asserts); package.json test script"},
-    "P6": {"result": "no", "evidence": "no .github/workflows or other CI file"},
-    "P7": {"result": "yes", "evidence": "api/health.ts:4 GET returns status ok + DB check (api/_lib/db.mjs:64)"}
+    "P1": {
+      "result": "no",
+      "evidence": "checkServerRateLimit only on register/login (api/auth/register.ts:17, login.ts:58), field-report create (api/field-reports.ts:336) and route search (api/routes/_safe-routing.mjs:723); MAGMA proxy, hazard-zones, evacuation-points, me and GET routes unlimited -> not general API coverage (borderline)"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "vercel.json (deploy config for APP_URL on Vercel) headers X-Content-Type-Options nosniff and Referrer-Policy for /(.*); plus Origin check assertSameOrigin api/_lib/auth.mjs:420-431 applied on POSTs (api/auth/login.ts:56, api/me.ts:134, api/field-reports.ts:325)"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "api/field-reports.ts:192-231 parseCreateBody (allowed keys, enum status, lat/lng range, integer radius 20-2000) used at :339; api/magma/_status.ts:50 code regex"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "central handler handleServerApiError api/_lib/auth.mjs:451 exists, but no logging at all in api/ (grep console|logger: none)"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "13 test files, ~60 test cases, ~334 assert calls, import own code e.g. tests/unit/safe-routing/evaluate-route.test.ts:4, tests/unit/hazard-map/magma-adapter.test.ts (21 cases, 131 asserts); package.json test script"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/workflows or other CI file"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "api/health.ts:4 GET returns status ok + DB check (api/_lib/db.mjs:64)"
+    }
   },
   "unlisted": [
     "api/_lib/db.mjs:42 Postgres TLS with rejectUnauthorized:false (cert check disabled; semgrep did not flag)",
@@ -107,5 +369,7 @@
     "Client-side fallback auth in IndexedDB with local role assignment (src/features/auth/server/auth-service.ts:230-245)",
     "README instructs VITE_ADMIN_INVITE_CODE, which would ship the admin code in the browser bundle"
   ],
-  "flags": ["CRITICAL-SECURITY"]
+  "flags": [
+    "CRITICAL-SECURITY"
+  ]
 }

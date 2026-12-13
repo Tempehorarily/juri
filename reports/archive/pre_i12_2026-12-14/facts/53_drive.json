@@ -1,0 +1,426 @@
+{
+  "team": "tahu bulat dadakan",
+  "folder": "53_drive",
+  "folders": [
+    "53_drive"
+  ],
+  "row_original": 53,
+  "live_row": 52,
+  "commit": "drive/zip",
+  "source_url": "https://drive.google.com/drive/folders/1SRcNszr0obKHmpKJkqYhLecnpBEHThNy",
+  "app_url_as_written": "geosaga.vercel.app (general) geosaga.vercel.app (admin learning)",
+  "parts": [
+    {
+      "path": "GeoSAGA/backend",
+      "stack": "node",
+      "role": "backend"
+    },
+    {
+      "path": "GeoSAGA/apps/web",
+      "stack": "node",
+      "role": "frontend"
+    }
+  ],
+  "size": {
+    "own_code_files": 135,
+    "own_code_lines": 33227,
+    "generated_or_vendored_excluded": [
+      "Markdown docs",
+      "JSON incl. package-lock.json",
+      "backend/src/magma/geomap-snapshot.json (bundled tile snapshot data)",
+      "public/ images"
+    ],
+    "notes": "scc code lines: TypeScript 25419, CSS 5159, JavaScript 2348, SQL 179, Shell 97, HTML 25. TS includes ~5.9k raw lines of data tables (apps/web/src/data/*, backend/src/glossary-data.ts)."
+  },
+  "largest_files": [
+    {
+      "path": "apps/web/src/data/geoLearnModules.ts",
+      "lines": 1899,
+      "note": "content data table"
+    },
+    {
+      "path": "apps/web/src/data/magelangFacilities.ts",
+      "lines": 1198,
+      "note": "data table"
+    },
+    {
+      "path": "apps/web/src/data/glossaryData.ts",
+      "lines": 1041,
+      "note": "data table"
+    },
+    {
+      "path": "backend/src/glossary-data.ts",
+      "lines": 979,
+      "note": "data table"
+    },
+    {
+      "path": "apps/web/src/components/GeoLearnAdminForm.tsx",
+      "lines": 736,
+      "note": "largest logic file, raw lines < 800"
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 11,
+    "test_cases": 51,
+    "assertions": 389,
+    "covers_core_logic": true,
+    "runner": "node --test via backend npm test",
+    "evidence": "backend/test/*.test.mjs import ../dist/app.js, ../dist/magma/reports.js, auth.js, geoprofile.js; e.g. magma-reports.test.mjs 12 tests/93 asserts"
+  },
+  "ci_or_lint": {
+    "ci": true,
+    "trigger": "workflow_dispatch only (auto push/PR disabled, ci.yml:3-5)",
+    "runs": "npm test (backend), npm run build (frontend), npm audit --audit-level=high",
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "backend/package-lock.json",
+      "apps/web/package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": "backend/.env.example; apps/web/.env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [
+      {
+        "file": "apps/web/src/components/EmergencyPlanCard.tsx",
+        "line": 21,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "false positive: localStorage key name"
+      },
+      {
+        "file": "apps/web/src/services/gamificationService.ts",
+        "line": 4,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "false positive: localStorage key name"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "apps/web/src/services/hazardService.ts:215 uses VITE_MAGMA_PROXY_URL (own proxy), no MAGMA host or credentials in apps/web/src",
+      "MAGMA login only in backend/src/magma/auth.ts:92 via operator CLI"
+    ]
+  },
+  "public_admin_routes": [],
+  "admin_routes_auth": "backend/src/geolearn-admin.ts:71-75 editor onRequest hook requires session; login throttled geolearn-auth.ts (8 attempts/10 min); origin/CSRF check geolearn-admin.ts:35-37",
+  "public_upload_routes": [],
+  "upload_notes": "Article image upload (base64) only under authenticated editor scope geolearn-admin.ts:101-124, bodyLimit 3.5MB, schema maxLength, re-encoded with sharp (compressLearnImage)",
+  "input_validation": {
+    "where": [
+      "backend/src/app.ts:149-151,163-174,198-207,217-223 Fastify JSON schemas with additionalProperties:false and bounds",
+      "backend/src/geolearn-admin.ts:47-50,94-136 schemas",
+      "backend/src/app.ts:117 bodyLimit 1024"
+    ],
+    "upload_limits": "both"
+  },
+  "outbound_calls": [
+    {
+      "file": "backend/src/magma/auth.ts",
+      "line": 98,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/src/magma/reports.ts",
+      "line": 396,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/src/magma/geoprofile.ts",
+      "line": 273,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/src/resident-auth.ts",
+      "line": 32,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/src/alert-push.ts",
+      "line": 47,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/web/src/services/hazardService.ts",
+      "line": 135,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/web/src/services/hazardService.ts",
+      "line": 235,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/web/src/services/leaderboardService.ts",
+      "line": 159,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/web/src/services/geosagaApi.ts",
+      "line": 181,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": false
+    },
+    {
+      "file": "apps/web/src/services/packStore.ts",
+      "line": 163,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "same-origin own backend asset"
+    },
+    {
+      "file": "apps/web/src/App.tsx",
+      "line": 202,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "same-origin logout"
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "backend/app.ts",
+      "line": 17,
+      "note": "loadDefaultPackStore(...).catch(() => undefined): pack catalog load failure discarded with no log (next line logs map cache failure)"
+    },
+    {
+      "file": "backend/src/magma/reports.ts",
+      "line": 479,
+      "note": "cache.setCooldownUntil(...).catch(() => undefined): DB write error discarded"
+    },
+    {
+      "file": "backend/src/resident-auth.ts",
+      "line": 43,
+      "note": ".catch(() => false) on Supabase settings fetch"
+    },
+    {
+      "file": "backend/src/resident-auth.ts",
+      "line": 94,
+      "note": "catch with comment only"
+    },
+    {
+      "file": "backend/src/packs.ts",
+      "line": 105,
+      "note": "catch { // Try next candidate } no log"
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "routes (backend/src/app.ts)",
+      "MAGMA adapters (backend/src/magma/*)",
+      "stores (geolearn-store, packs, learn)",
+      "frontend services (apps/web/src/services/*)",
+      "frontend screens/components"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/src/magma/services.ts:10-37",
+      "apps/web/src/services/geosagaApi.ts:172"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "backend/src/magma/types.ts",
+      "line": 59,
+      "value_kind": "MAGMA base URL constant, used by services.ts with no env override (adapter baseUrl option never wired)"
+    },
+    {
+      "file": "backend/src/magma/auth.ts",
+      "line": 92,
+      "value_kind": "MAGMA login URL hard-coded"
+    },
+    {
+      "file": "apps/web/vercel.json",
+      "line": 6,
+      "value_kind": "own backend host geosaga-api.vercel.app in deploy rewrite (supporting)"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": false,
+    "broken": [
+      "backend/README.md:16 documents `docker compose up --build backend`; backend/Dockerfile:5 copies only tsconfig.json, then Dockerfile:7 `npm run build` = `tsc -p tsconfig.build.json` (backend/package.json:10), which is not copied into the image, so the build fails and CMD dist/server.js (Dockerfile:18) never exists. Dockerfile also does not copy data/packs."
+    ]
+  },
+  "semgrep": {
+    "rules_version": "pinned (tools/semgrep-rules)",
+    "findings": [],
+    "errors": [
+      "PartialParsing backend/src/magma/reports.ts:116 (warn)"
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline npm db",
+    "high_or_critical_direct": [],
+    "total_vulns": 0
+  },
+  "demo_url_scheme": "none",
+  "docs_dependency_scan_present": true,
+  "docs_dependency_scan_evidence": "docs/CI-CD.md:9 npm audit on both apps found no high/critical",
+  "proprietary_services": [
+    "Google OAuth sign-in via Supabase Auth (backend/src/resident-auth.ts:50-55)",
+    "Google Fonts (apps/web/index.html:14-17)",
+    "Vercel hosting (vercel.json)"
+  ],
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 2 hits read: apps/web/src/components/EmergencyPlanCard.tsx:21 and apps/web/src/services/gamificationService.ts:4 are localStorage key names (false positives). Only .env.example files (empty values). No demo email+password in README/docs (only editor@example.com placeholder in docs/architecture/GeoLearn-Admin.md:16); admin password read interactively geolearn-cli.ts:48.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": "backend/.env.example and apps/web/.env.example present with empty values"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "backend/src/geolearn-admin.ts:71-75 session hook guards all admin CRUD; only /login and /logout outside"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "image upload only in authenticated editor scope geolearn-admin.ts:101-124"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "Fastify schemas with bounds app.ts:198-207, 217-223; geolearn-admin.ts:47-50; bodyLimit app.ts:117; upload size via bodyLimit 3.5MB + sharp re-encode"
+    },
+    "I6": {
+      "result": "UNVERIFIABLE",
+      "evidence": "APP_URL written as 'geosaga.vercel.app' with no scheme"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "no MAGMA host/credential in apps/web/src; frontend uses own proxy hazardService.ts:205-235; MAGMA calls only in backend/src/magma/*"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json results [] for both lockfiles (115 + 424 packages)"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "docs/CI-CD.md:9 records npm audit result (no high/critical) for both apps"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep 0 findings; no wildcard CORS/debug; TLS verify-full enforced geolearn-runtime.ts:19-21"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "MAGMA/Supabase/BMKG calls wrapped in try/catch mapping to MagmaDataError/503: reports.ts:395-428, geoprofile.ts:273-299, auth.ts:96-111, resident-auth.ts:80-91, hazardService.ts:134-195"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "all external calls have timeouts: auth.ts:98, reports.ts:403, geoprofile.ts:277, resident-auth.ts:33, alert-push.ts:43, hazardService.ts:131-139, leaderboardService.ts:152, geosagaApi.ts:177. Only same-origin browser fetches packStore.ts:163, App.tsx:202 lack one (UNLISTED)"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "Old sites re-checked: backend/app.ts:17 loadDefaultPackStore(...).catch(() => undefined) (and packs.ts:105 candidate loop) -> src/app.ts:51 falls back to simulationPacks, whose only pack is titled 'SIMULASI — Paket latihan' (packs.ts:36-39), served at app.ts:184; the fallback is explicitly labelled simulation, not presented as real data. reports.ts:479 setCooldownUntil cache write = best-effort side work (cached/stale returned with markStale reports.ts:450-452). resident-auth.ts:43 .catch(() => false) makes Google login show as unavailable, frontend shows visible message App.tsx:188. resident-auth.ts:94 logout to identity provider, cookie still cleared (side work). Other catches: body cancel / ROLLBACK cleanup, localStorage, re-throws, 503 responses (app.ts:123-124, resident-auth.ts:86). Frontend fetch failures surface state: EmergencyAlertCenter.tsx:64-66 sets feedStatus 'error'; leaderboardService.ts:183-189 labels 'Mode Lokal / Data Tersimpan'; EmergencyAlertCenter.tsx:94 worker-message enrichment is best-effort (30 s refresh at :99 still runs).",
+      "reaudit_2026_12_14": "final rules; old=yes; Narrowed I13 rule: no site hides a failure behind data presented as real; the pack fallback is visibly labelled SIMULASI and the other sites are side work, visible error states, or re-throws."
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "MAGMA payloads parsed via isPlainObject/typed parsers (auth.ts:27-65, reports.ts parseReportsPayload, geoprofile.ts parseGeoProfilePayload); BMKG checked hazardService.ts:146-149; Supabase user checked resident-auth.ts:87"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "backend adapters in src/magma/*, stores separate; routes in app.ts delegate; frontend services/ layer (geosagaApi.ts, hazardService.ts)"
+    },
+    "I16": {
+      "result": "no",
+      "evidence": "largest logic file GeoLearnAdminForm.tsx 736 raw lines (<800); files over 800 are data tables (data/*.ts, glossary-data.ts)"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "no node_modules/dist/build/APK/logs/IDE folders in scan dir; apps/web/.agents is an AI-tool folder (UNLISTED)"
+    },
+    "I18": {
+      "result": "yes",
+      "evidence": "backend/src/magma/types.ts:59 MAGMA_BASE_URL and auth.ts:92 login URL hard-coded; services.ts:19-36 never passes baseUrl, no env var; also apps/web/vercel.json:6 own backend host"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "backend/package-lock.json and apps/web/package-lock.json present; CI uses npm ci"
+    },
+    "I20": {
+      "result": "yes",
+      "evidence": "backend/README.md:16 `docker compose up --build backend`; backend/Dockerfile:5 copies only tsconfig.json but Dockerfile:7 runs `npm run build` = `tsc -p tsconfig.build.json` (package.json:10), file absent in image -> build fails, CMD dist/server.js (Dockerfile:18) cannot start"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "No inbound limiter on the deployed backend's general API (src/app.ts, no rate-limit plugin in package.json). Only the push-test endpoint throttle src/app.ts:119 (single route) and admin login attempt limit geolearn-admin.ts:55 (login-only). postgres-api-budget.ts is outbound MAGMA budget.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "Deployed backend: backend/src/app.ts:63-71 onRequest hook sets HSTS, nosniff, X-Frame-Options DENY, Referrer-Policy, CSP on every response (buildApp used by Vercel entry backend/app.ts:23). Deployed frontend: apps/web/vercel.json:21-31 headers (HSTS, CSP frame-ancestors, XFO, nosniff, Referrer-Policy, Permissions-Policy).",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "Fastify JSON schemas used by handlers: app.ts:198-207 (lat/lng bounds, additionalProperties false), app.ts:217-223, app.ts:163-174, geolearn-admin.ts:47-50, 101-103"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "Central handler exists src/app.ts:73-79 (setErrorHandler -> fail()) but it logs nothing; Fastify created without logger (src/app.ts:55-61); in the deployed entry only startup console.error (backend/app.ts:20, :41). No request or error logging at runtime.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "backend/test/*.test.mjs: 11 files, 51 test cases, ~389 assert.* calls, importing own code ../dist/app.js, ../dist/magma/reports.js, auth.js, geoprofile.js (e.g. api.test.mjs:6-20)"
+    },
+    "P6": {
+      "result": "yes",
+      "evidence": ".github/workflows/ci.yml:23-42 runs `npm test` for backend and build for frontend, plus npm audit; trigger is workflow_dispatch only (ci.yml:3-5)"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "backend/src/app.ts:142 GET /health; compose.yaml:8-12 healthcheck uses it"
+    }
+  },
+  "unlisted": [
+    "CI auto-trigger disabled (workflow_dispatch only, ci.yml:3-5): tests only run when started by hand",
+    "Central error handler (app.ts:134-140) returns 503 without logging the error; Fastify logger off: production failures leave no trace",
+    "Dockerfile also omits data/packs, so the simulation pack catalog would be missing in the container (silently falls back)",
+    "Same-origin browser fetches without timeout: apps/web/src/services/packStore.ts:163, App.tsx:202, services/geolearnAdmin.ts:19, components/WebPushDemoControls.tsx:54",
+    "Non-null assertions sessions.get(request)! in geolearn-admin.ts:96-132 (panicking shortcut)",
+    "AI-tool folder apps/web/.agents committed",
+    "Duplicated docs (docs/*.md and docs/product/*.md, docs/architecture/*.md copies) and root README still says run instructions come after implementation (README.md:6)"
+  ],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "Drive zip, already extracted; no .git, history not verifiable.",
+    "Backend has simulation/live modes; live MAGMA reports use operator-issued token stored in Postgres with an outbound budget (60/min, 5000/day) and cache with stale fallback.",
+    "semgrep had one partial-parse warning on reports.ts:116 (regex literal), no findings.",
+    "PROPRIETARY: Google OAuth via Supabase Auth, Google Fonts, Vercel hosting. Record only."
+  ],
+  "deploy_part": "Both parts on Vercel. Frontend GeoSAGA/apps/web (apps/web/vercel.json:7-20 SPA rewrites, /api/* proxied to own backend host at vercel.json:10). Backend GeoSAGA/backend deployed as Vercel Fastify app (backend/vercel.json:3 \"framework\": \"fastify\"; entry backend/app.ts:12 'Vercel discovers this entrypoint', builds via buildApp from src/app.ts). Docker/compose path (Dockerfile, compose.yaml, src/server.ts) is not the live deploy."
+}

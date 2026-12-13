@@ -249,7 +249,8 @@
     },
     "I12": {
       "result": "yes",
-      "evidence": "src/app/api/poster/map-tile/route.ts:35 server-side fetch to OSM/ArcGIS tiles with no AbortSignal/timeout (other server calls have AbortSignal.timeout)."
+      "evidence": "src/app/api/poster/map-tile/route.ts:35 server-side fetch to tile.openstreetmap.org / server.arcgisonline.com with only headers, no signal/AbortSignal.timeout (Node fetch has no default timeout). Also src/components/shared/jagra-map.tsx:215 browser fetch to https://api.rainviewer.com/public/weather-maps.json with no signal. Timed calls: gemini.repository.ts:112, open-meteo.repository.ts:56, magma.repository.ts:159,280, poster.service.ts:287, overview.service.ts:148 (AbortSignal.timeout).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=yes;"
     },
     "I13": {
       "result": "yes",

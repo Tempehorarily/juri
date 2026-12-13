@@ -11,3 +11,8 @@ Strength: Strong upstream layer. ResilientUpstreamProxy has a timeout, a single-
 Weakness: There is no central error handler (the withExceptions closure is empty, so P4 = no). One 962-line sync service. A built APK is committed. The dependency-scan section is unfilled.
 Confidence: high   Not verified: the live deploy config (Caddy/Supervisor are mentioned but not in the repo), and whether the tests pass (static review only). History: shallow clone.
 Unlisted: README has many unfilled placeholders (§8, §13). It links docs/DEPENDENSI.md and docs/PENGGUNAAN_AI.md, which are missing. README §7.4 run steps point to mock-magma-provider-main, which is a separate repo.
+
+
+## I12 strict re-audit (14 Dec 2026)
+I12 changed no -> yes: resources/js/simulation/dem.js:11 browser fetch(url, { signal }) of external DEM tiles https://tiles.mapterhorn.com (URL built at dem.js:7, called via loadLand from sims.js:68 with signal from simulation/index.js:137/155). That AbortController is only aborted when the user starts a new run; there is no timer, and browser fetch has no default timeout. All PHP server calls use Laravel Http (explicit timeouts at ResilientUpstreamProxy.php:97, MagmaTokenManager.php:94, MagmaClient.php:239, OfficialTileStore.php:45, BmkgWarnings.php:47, QuestionReader.php:264, GroundedExplainerService.php:127, DrillService.php:60; Http::pool calls inherit the 30 s Laravel default), so the server side is clean.
+**Nilai Implementasi: 7 -> 6.**

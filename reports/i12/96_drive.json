@@ -1,0 +1,8 @@
+{
+  "folder": "96_drive",
+  "result": "no",
+  "evidence": "External calls all timed: Go MAGMA client http.Client{Timeout: RequestTimeout 15s} services/api/internal/magma/client.go:112 (data call :439) and login context.WithTimeout(LoginTimeout) :623/:633; Open-Meteo http.Client{Timeout:10s} internal/app/deps.go:99 used by weather/openmeteo.go:53 (plus 8s ctx weather/service.go:164); kamera http.Client{Timeout:20s} internal/kamera/kamera.go:76/:95; webhook http.Client{Timeout:3s} + ctx changes/service.go:60/:421/:428; S3 asset bucket HEAD AbortSignal.timeout(2000) apps/web/app/_lib/asset-base.ts:22. Web fetches go to own API or same origin (volcano-list.ts:26, change-source.ts:67, camera-source.ts:48, trail-source.ts:12 all with 3s timeouts; offline-brief.ts, darurat/offline.ts, cek-jalur fetches are same-origin). public/sw.js:82 returns early for cross-origin requests, so it never fetches external hosts. apps/web/app/api/trip-watches/proxy.ts:13 is a dev proxy to the team's own Go API, not external.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": "scripts/trail-krb.mjs:46 (untimed fetch) is a terrain/trail data-generation script (README: scripts/ = image, cutout, terrain generation pipelines), a one-off developer script, not I12."
+}

@@ -291,7 +291,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "all outbound fetch use AbortSignal.timeout: magma.mjs:175,543; magma-public.mjs:262,529; magma-supabase-state.mjs:208; api/handler.mjs:50"
+      "evidence": "All external calls go through transport(fetch) with AbortSignal.timeout: MAGMA/VSI magma.mjs:174-175 (8 s) and visual image magma.mjs:539-542 (8 s); magma-public.mjs:258-262 (8 s) and WMS proxy magma-public.mjs:525-529 (8 s); Supabase REST magma-supabase-state.mjs:16-26 (6 s); api/handler.mjs:48-50 (6 s). Browser fetches in public/app.mjs and public/terima.mjs go only to the team's own /api.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "no",

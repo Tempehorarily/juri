@@ -1,0 +1,8 @@
+{
+  "folder": "75_dennis-ny__vulkas",
+  "result": "yes",
+  "evidence": "apps/api/src/push/fcm.ts:113 fetchFn(GOOGLE_OAUTH_TOKEN_URL) and fcm.ts:176 fetchFn(https://fcm.googleapis.com/.../messages:send): fetchFn defaults to global fetch (fcm.ts:95,171; defaultFcmTransport fcm.ts:210-212 passes none) and no signal/timeout is set; Node fetch has no default timeout. Also apps/api/src/push/vapid.ts:346-358 web-push sendNotification with options {vapidDetails, TTL, urgency} and no timeout (web-push has none by default). MAGMA client (magma/client.ts:10-11), LLM (llm/client.ts:369-372), DEM (volcano3d/dem.ts:104-105) and volcano3d/service.ts:835 do have timeouts.",
+  "old": "yes",
+  "reason_if_changed": "",
+  "notes": ""
+}

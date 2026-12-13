@@ -1,0 +1,8 @@
+{
+  "folder": "67_AnakBaru1__MagmaTalk",
+  "result": "no",
+  "evidence": "Backend httpx clients all set explicit timeouts (httpx default 5 s besides): MAGMA magma_client.py:326-328, :1049-1050, WMS :2214-2216, :2324-2326; geocoder.py:155-156, :208-209; Valhalla routing_engine.py:436-437; Gemini ai_adapter.py:218 (12 s), :281-283; push_notifications.py:226 (httpx) and webpush() at :84-90 with timeout=. Browser: Photon reverse geocode stampReportPhoto.ts:102 uses AbortController with 2.5 s timer (:98-99); lib/api.ts:222 fetch goes to the team's own backend (API_BASE_URL, api.ts:60-76). backend/scripts/test_*.py are test scripts (ASGI transport / test_paket2.py timeout=25).",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

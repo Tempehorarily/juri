@@ -1,0 +1,8 @@
+{
+  "folder": "100_zevanyyaa__Rutantara",
+  "result": "no",
+  "evidence": "All external calls are backend httpx with explicit timeouts: MAGMA/geohazard backend/app/domain/geohazard/service.py:142-143 (asyncio.timeout + httpx.Timeout); FDSN/BMKG/USGS fetchers backend/app/ingestion/fetchers/base.py:30,50 (client + per-call timeout); OSRM engine.py:57; Overpass buildings.py:300, open_area.py:474, discovery.py:49; elevation elevation.py:46 (8 s); web push push.py:58 (timeout=10); SMTP email.py:35. Browser fetches (shared/js/core/api.js:191,317, public/js/index.js:49, admin/js/shell.js:145, pwa/sw.js:49-60) go only to the team's own same-origin API/pages (API_BASE '/api/v1', sw.js returns early for other origins) so they are not I12.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": "No direct browser calls to external services found; map tiles are loaded by Leaflet itself."
+}

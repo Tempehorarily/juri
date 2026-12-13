@@ -1,0 +1,8 @@
+{
+  "folder": "41_drive",
+  "result": "no",
+  "evidence": "No external outbound HTTP call in team code: web-app/template.html:345 (and generated index.html:1006) fetch same-origin static data/eq.json and data/provinces.json; Python scripts in web-app/ (build.py, prep.py, volrep.py) and ml/ make no HTTP calls; Leaflet loads tiles itself.",
+  "old": "N/A",
+  "reason_if_changed": "Output is yes|no only; no external call means no I12 mistake, so the old N/A becomes no (same meaning).",
+  "notes": ""
+}

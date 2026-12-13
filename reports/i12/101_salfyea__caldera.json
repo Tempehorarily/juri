@@ -1,0 +1,8 @@
+{
+  "folder": "101_salfyea__caldera",
+  "result": "yes",
+  "evidence": "src/lib/magma/client.ts:61 (MAGMA stakeholder login POST) and src/lib/magma/client.ts:130 (all MAGMA data calls via magmaFetch, used e.g. by src/app/api/var/route.ts:39): server-side fetch through fetchImpl (plain fetch; _pakaiFetch override only used in client.test.ts) with no signal/AbortSignal.timeout, and Node fetch has no default timeout. Also src/lib/sms/gateway.ts:40 (external SMS gateway POST, no signal) and src/lib/petaGoogle.ts:18 (Google tile createSession POST, no signal). Timed calls checked: cap.ts:57, lokasi.ts:18, notifikasi/kirim.ts:11, api/cuaca/route.ts:13, api/peta-krb/route.ts:25, lapisanPeta.ts:190.",
+  "old": "yes",
+  "reason_if_changed": "",
+  "notes": ""
+}

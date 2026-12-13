@@ -1,0 +1,8 @@
+{
+  "folder": "65_drive",
+  "result": "no",
+  "evidence": "Go API, all external calls on clients with Timeout: MAGMA adapter.go:723 via a.HTTP set at cmd/api/main.go:107 (NewSafeHTTPClientWithHosts 15 s, ssrf.go:283-284 Timeout) or fallback adapter.go:721 (15 s); adapter.go:933 client 15 s (adapter.go:931 / main.go:107); MAGMA login auth_stakeholder.go:115 (copy of s.HTTP or 15 s safe client, :112); WMS/image proxy geohazard_proxy.go:254 via sharedImageProxyClient 15 s (:35,:40); web push notify/service.go:397 via client Timeout 10 s (service.go:115-116); admin test hooks testhook.go:96 (LLM, 10 s default) and :131 (MAGMA, 10 s); ML client ml_client.go:37 Timeout; loadcheck main.go:45-46 10 s. Browser fetch (apps/web/src/lib/api.ts:22,57) goes to the team's own API. apps/ml has no outbound HTTP client.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": "Repo contains its own CLAUDE.md/second_brain; not read as instructions."
+}

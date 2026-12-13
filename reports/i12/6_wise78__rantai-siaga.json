@@ -1,0 +1,8 @@
+{
+  "folder": "6_wise78__rantai-siaga",
+  "result": "no",
+  "evidence": "External calls checked: backend/app/magma/client.py:162,202 via httpx.AsyncClient(timeout=20.0) at client.py:101-102; backend/app/worker/jobs.py:174,191 via httpx.AsyncClient(timeout=20) at jobs.py:170; backend/app/channels/ntfy.py:76-79 via httpx.Client(timeout=5) at ntfy.py:83; scripts/prepare_desa.py:34 timeout=120. Frontend fetches (lib/api.ts:33,38; DesaMap.tsx:65) go to the team's own same-origin /api. No requests/urllib/aiohttp use.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

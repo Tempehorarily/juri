@@ -5,78 +5,302 @@
   "live_row": 79,
   "commit": "228547e 2026-12-13 23:40:51 +0700 (shallow, 1 commit)",
   "parts": [
-    {"path": "api/", "stack": "python", "role": "backend"},
-    {"path": "frontend/", "stack": "node", "role": "frontend"},
-    {"path": "scripts/", "stack": "python", "role": "other"}
+    {
+      "path": "api/",
+      "stack": "python",
+      "role": "backend"
+    },
+    {
+      "path": "frontend/",
+      "stack": "node",
+      "role": "frontend"
+    },
+    {
+      "path": "scripts/",
+      "stack": "python",
+      "role": "other"
+    }
   ],
-  "size": {"own_code_files": 45, "own_code_lines": 7120, "generated_or_vendored_excluded": ["frontend/package-lock.json", "data/*.geojson/*.csv (data assets)", "docs/*.md"]},
+  "size": {
+    "own_code_files": 45,
+    "own_code_lines": 7120,
+    "generated_or_vendored_excluded": [
+      "frontend/package-lock.json",
+      "data/*.geojson/*.csv (data assets)",
+      "docs/*.md"
+    ]
+  },
   "largest_files": [
-    {"path": "frontend/src/pages/AdminPanelPage.tsx", "lines": 1546},
-    {"path": "frontend/src/components/SidebarPanel.tsx", "lines": 881},
-    {"path": "frontend/src/components/AdminShell.tsx", "lines": 683},
-    {"path": "frontend/src/components/DisasterMap.tsx", "lines": 545},
-    {"path": "api/adapters/magma_adapter.py", "lines": 348}
+    {
+      "path": "frontend/src/pages/AdminPanelPage.tsx",
+      "lines": 1546
+    },
+    {
+      "path": "frontend/src/components/SidebarPanel.tsx",
+      "lines": 881
+    },
+    {
+      "path": "frontend/src/components/AdminShell.tsx",
+      "lines": 683
+    },
+    {
+      "path": "frontend/src/components/DisasterMap.tsx",
+      "lines": 545
+    },
+    {
+      "path": "api/adapters/magma_adapter.py",
+      "lines": 348
+    }
   ],
-  "tests": {"present": true, "files": 2, "covers_core_logic": true, "test_cases": 13, "assertions": 66},
-  "ci_or_lint": {"ci": true, "lint_or_format_config": false},
-  "lockfile": {"present": true, "paths": ["frontend/package-lock.json"], "missing_for": ["Python backend api/ (requirements.txt ranges only)"]},
-  "env_template": {"present": true, "path": ".env.example"},
-  "secrets": {"tool": "gitleaks", "hits": []},
-  "client_side_magma": {"found": false, "evidence": ["frontend/src/components/DisasterMap.tsx:22-23 public MAGMA WMS URL only, no credentials"]},
+  "tests": {
+    "present": true,
+    "files": 2,
+    "covers_core_logic": true,
+    "test_cases": 13,
+    "assertions": 66
+  },
+  "ci_or_lint": {
+    "ci": true,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "frontend/package-lock.json"
+    ],
+    "missing_for": [
+      "Python backend api/ (requirements.txt ranges only)"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "frontend/src/components/DisasterMap.tsx:22-23 public MAGMA WMS URL only, no credentials"
+    ]
+  },
   "public_admin_routes": [],
   "public_upload_routes": [],
-  "input_validation": {"where": ["api/models/schemas.py:136-161 Pydantic Field bounds", "api/routers/analysis.py:20-23 Query bounds", "api/routers/evacuation.py:15-16 pattern/max_length"], "upload_limits": "n/a"},
+  "input_validation": {
+    "where": [
+      "api/models/schemas.py:136-161 Pydantic Field bounds",
+      "api/routers/analysis.py:20-23 Query bounds",
+      "api/routers/evacuation.py:15-16 pattern/max_length"
+    ],
+    "upload_limits": "n/a"
+  },
   "outbound_calls": [
-    {"file": "api/adapters/magma_adapter.py", "line": 100, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "api/adapters/magma_adapter.py", "line": 147, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "scripts/fetch_krb.py", "line": 96, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "scripts/geocode_bpbd.py", "line": 103, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "scripts/preprocess_magelang.py", "line": 179, "timeout": true, "error_handled": true, "response_checked": true}
+    {
+      "file": "api/adapters/magma_adapter.py",
+      "line": 100,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "api/adapters/magma_adapter.py",
+      "line": 147,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "scripts/fetch_krb.py",
+      "line": 96,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "scripts/geocode_bpbd.py",
+      "line": 103,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "scripts/preprocess_magelang.py",
+      "line": 179,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
   ],
   "empty_catch_sites": [
-    {"file": "frontend/src/api/client.ts", "line": 32},
-    {"file": "frontend/src/api/client.ts", "line": 24},
-    {"file": "frontend/src/components/TopBar.tsx", "line": 26},
-    {"file": "api/routers/health.py", "line": 16}
+    {
+      "file": "frontend/src/api/client.ts",
+      "line": 32
+    },
+    {
+      "file": "frontend/src/api/client.ts",
+      "line": 24
+    },
+    {
+      "file": "frontend/src/components/TopBar.tsx",
+      "line": 26
+    },
+    {
+      "file": "api/routers/health.py",
+      "line": 16
+    }
   ],
-  "architecture": {"layers_present": ["routers", "adapters", "services", "models/schemas", "core"], "data_logic_inside_ui_or_routes": false, "evidence": ["api/adapters/magma_adapter.py", "api/services/cache_service.py", "api/services/geo.py"]},
+  "architecture": {
+    "layers_present": [
+      "routers",
+      "adapters",
+      "services",
+      "models/schemas",
+      "core"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "api/adapters/magma_adapter.py",
+      "api/services/cache_service.py",
+      "api/services/geo.py"
+    ]
+  },
   "hardcoded_env_values": [],
   "junk_committed": [],
-  "entry_points_resolve": {"ok": true, "broken": []},
-  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [{"rule": "arbitrary-sleep", "file": "scripts/fetch_krb.py", "line": 79, "severity": "ERROR"}]},
-  "osv": {"db_version": "pinned offline", "high_or_critical_direct": []},
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": [
+      {
+        "rule": "arbitrary-sleep",
+        "file": "scripts/fetch_krb.py",
+        "line": 79,
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline",
+    "high_or_critical_direct": []
+  },
   "demo_url_scheme": "https",
   "docs_dependency_scan_present": true,
   "mistakes_checked": {
-    "I1": {"result": "no", "evidence": "gitleaks 0 hits; .env.example:3-13 placeholders; scripts/create_admin.py:28 reads password from env/getpass; no demo login in README/docs"},
-    "I2": {"result": "no", "evidence": ".env.example lists DATABASE_URL, JWT_SECRET, MAGMA_* with placeholders"},
-    "I3": {"result": "no", "evidence": "api/routers/admin_evacuation.py:43,61,81 all routes Depends(current_active_admin) (superuser); register router not mounted (api/index.py:31-40)"},
-    "I4": {"result": "N/A", "evidence": "no upload route in api/routers/*"},
-    "I5": {"result": "no", "evidence": "api/models/schemas.py:136-161 Field min/max/ge/le + Literal jenis; analysis.py:20-23 Query bounds; evacuation.py:15-16 pattern/max_length"},
-    "I6": {"result": "no", "evidence": "APP_URL https://lorek.solve.my.id"},
-    "I7": {"result": "no", "evidence": "frontend only calls own /api/v1 (client.ts:61-178); DisasterMap.tsx:22-23 public WMS tiles only, no credentials"},
-    "I8": {"result": "no", "evidence": "osv.json: 0 high/critical (package-lock scanned; Python requirements unpinned ranges)"},
-    "I9": {"result": "no", "evidence": "README.md 'Audit Keamanan' table: pip-audit and npm audit --omit=dev results with date"},
-    "I10": {"result": "no", "evidence": "only semgrep ERROR is arbitrary-sleep scripts/fetch_krb.py:79 (not injection/TLS); CORS api/index.py:14-20 origins from env list, not wildcard"},
-    "I11": {"result": "no", "evidence": "magma_adapter.py:107-109,148-149 httpx errors -> MagmaAdapterError; events.py:9-11 returns 503; cache_service.py:34-42 stale fallback with log"},
-    "I12": {"result": "no", "evidence": "magma_adapter.py:31,332 httpx.Client(timeout=15.0); scripts timeouts 15-30 s. Frontend fetch only to own same-origin API"},
-    "I13": {"result": "no", "evidence": "client.ts:24,32 sessionStorage best-effort cache; TopBar.tsx:26 date format fallback; health.py:16 sets db_connected False -> status 'degraded' (visible); cache_service.py:34-36 logs and marks is_stale"},
-    "I14": {"result": "no", "evidence": "magma_adapter.py:169-174 _extract_list isinstance checks; .get() with defaults and _to_float/_to_int throughout; 121-123 token presence checked"},
-    "I15": {"result": "no", "evidence": "MAGMA logic in api/adapters/magma_adapter.py, caching in api/services/cache_service.py, geo in api/services/geo.py; frontend uses api/client.ts + hooks"},
-    "I16": {"result": "yes", "evidence": "scc --by-file: frontend/src/pages/AdminPanelPage.tsx 1466 code lines = 32.6% of 4492 TypeScript code lines (CRUD, filter, sort, paging logic + UI in one component, lines 84-120 state)"},
-    "I17": {"result": "no", "evidence": "git ls-files: no node_modules/dist/build/logs/IDE/archives; data/*.csv/geojson are data assets the seed script reads"},
-    "I18": {"result": "no", "evidence": "config.py:14-20 MAGMA_BASE_URL/CORS_ORIGINS from env with defaults; vite.config.ts:7 localhost proxy is dev-server only; frontend uses relative /api paths"},
-    "I19": {"result": "yes", "evidence": "requirements.txt:1-8 Python backend (deployed by vercel.json:6) only >=,< ranges, no lockfile/pins; frontend has package-lock.json"},
-    "I20": {"result": "no", "evidence": "README commands: scripts/init_db.py, seed_db.py, create_admin.py, api.index:app all exist; data files referenced in seed_db.py:24-28 present; package.json scripts dev/build valid; vercel.json api/index.py exists"}
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 0 hits; .env.example:3-13 placeholders; scripts/create_admin.py:28 reads password from env/getpass; no demo login in README/docs"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example lists DATABASE_URL, JWT_SECRET, MAGMA_* with placeholders"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "api/routers/admin_evacuation.py:43,61,81 all routes Depends(current_active_admin) (superuser); register router not mounted (api/index.py:31-40)"
+    },
+    "I4": {
+      "result": "N/A",
+      "evidence": "no upload route in api/routers/*"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "api/models/schemas.py:136-161 Field min/max/ge/le + Literal jenis; analysis.py:20-23 Query bounds; evacuation.py:15-16 pattern/max_length"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://lorek.solve.my.id"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "frontend only calls own /api/v1 (client.ts:61-178); DisasterMap.tsx:22-23 public WMS tiles only, no credentials"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json: 0 high/critical (package-lock scanned; Python requirements unpinned ranges)"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "README.md 'Audit Keamanan' table: pip-audit and npm audit --omit=dev results with date"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "only semgrep ERROR is arbitrary-sleep scripts/fetch_krb.py:79 (not injection/TLS); CORS api/index.py:14-20 origins from env list, not wildcard"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "magma_adapter.py:107-109,148-149 httpx errors -> MagmaAdapterError; events.py:9-11 returns 503; cache_service.py:34-42 stale fallback with log"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "External calls checked: api/adapters/magma_adapter.py:332 httpx.Client(timeout=HTTP_TIMEOUT) with HTTP_TIMEOUT=15.0 at :31, used for MAGMA login (:100 client.post) and all endpoint GETs (_magma_get via the same client); scripts/fetch_krb.py:81 client.get on httpx.Client(timeout=15.0) at :96; scripts/geocode_bpbd.py:61 Nominatim on httpx.Client(timeout=20.0) at :103; scripts/preprocess_magelang.py:68,84 on httpx.Client(timeout=30.0) at :179. Frontend frontend/src/api/client.ts:48,178 fetch only relative /api/v1/* (own backend). MAGMA WMS/OSM tiles in DisasterMap.tsx are loaded by Leaflet itself. scripts/extract_bpbd.py only stores URLs, no network call.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "client.ts:24,32 sessionStorage best-effort cache; TopBar.tsx:26 date format fallback; health.py:16 sets db_connected False -> status 'degraded' (visible); cache_service.py:34-36 logs and marks is_stale"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "magma_adapter.py:169-174 _extract_list isinstance checks; .get() with defaults and _to_float/_to_int throughout; 121-123 token presence checked"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "MAGMA logic in api/adapters/magma_adapter.py, caching in api/services/cache_service.py, geo in api/services/geo.py; frontend uses api/client.ts + hooks"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "scc --by-file: frontend/src/pages/AdminPanelPage.tsx 1466 code lines = 32.6% of 4492 TypeScript code lines (CRUD, filter, sort, paging logic + UI in one component, lines 84-120 state)"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "git ls-files: no node_modules/dist/build/logs/IDE/archives; data/*.csv/geojson are data assets the seed script reads"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "config.py:14-20 MAGMA_BASE_URL/CORS_ORIGINS from env with defaults; vite.config.ts:7 localhost proxy is dev-server only; frontend uses relative /api paths"
+    },
+    "I19": {
+      "result": "yes",
+      "evidence": "requirements.txt:1-8 Python backend (deployed by vercel.json:6) only >=,< ranges, no lockfile/pins; frontend has package-lock.json"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "README commands: scripts/init_db.py, seed_db.py, create_admin.py, api.index:app all exist; data files referenced in seed_db.py:24-28 present; package.json scripts dev/build valid; vercel.json api/index.py exists"
+    }
   },
   "practices_checked": {
-    "P1": {"result": "no", "evidence": "api/core/auth.py:29-49 in-memory limiter applied only to auth router (api/index.py:31-36); general API routes have no limit"},
-    "P2": {"result": "yes", "evidence": "api/index.py:23-28 middleware sets X-Content-Type-Options nosniff and X-Frame-Options DENY on all responses; deployed via vercel.json:6,12-13 (api/index.py)"},
-    "P3": {"result": "yes", "evidence": "api/models/schemas.py:136-161 Pydantic models used by admin_evacuation.py:41,59; analysis.py:20-23 Query bounds"},
-    "P4": {"result": "no", "evidence": "logging in magma_adapter.py:24, cache_service.py:13 but no central exception handler in api/index.py (no exception_handler anywhere in api/)"},
-    "P5": {"result": "yes", "evidence": "tests/test_api_day1.py (8 cases) + tests/test_api_day2.py (5 cases) = 13 cases, 66 asserts; import api.index, adapter mappers, geo, auth (test_api_day1.py:8-18)"},
-    "P6": {"result": "yes", "evidence": ".github/workflows/ci.yml:45 'python -m pytest tests/ -v' + pip-audit + gitleaks + frontend build"},
-    "P7": {"result": "yes", "evidence": "api/routers/health.py:12-25 GET /api/v1/health with DB check, included api/index.py:26"}
+    "P1": {
+      "result": "no",
+      "evidence": "api/core/auth.py:29-49 in-memory limiter applied only to auth router (api/index.py:31-36); general API routes have no limit"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "api/index.py:23-28 middleware sets X-Content-Type-Options nosniff and X-Frame-Options DENY on all responses; deployed via vercel.json:6,12-13 (api/index.py)"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "api/models/schemas.py:136-161 Pydantic models used by admin_evacuation.py:41,59; analysis.py:20-23 Query bounds"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "logging in magma_adapter.py:24, cache_service.py:13 but no central exception handler in api/index.py (no exception_handler anywhere in api/)"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "tests/test_api_day1.py (8 cases) + tests/test_api_day2.py (5 cases) = 13 cases, 66 asserts; import api.index, adapter mappers, geo, auth (test_api_day1.py:8-18)"
+    },
+    "P6": {
+      "result": "yes",
+      "evidence": ".github/workflows/ci.yml:45 'python -m pytest tests/ -v' + pip-audit + gitleaks + frontend build"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "api/routers/health.py:12-25 GET /api/v1/health with DB check, included api/index.py:26"
+    }
   },
   "unlisted": [
     "api/core/config.py:18 JWT_SECRET default 'dev-secret-change-me' used if env missing (forgeable admin tokens if unset)",
@@ -84,7 +308,9 @@
     "Admin JWT stored in localStorage (AdminPanelPage.tsx:84-86)",
     "api/routers/analysis.py:50 loads all evacuation points per request (fine at current data size)"
   ],
-  "flags": ["NO-HISTORY"],
+  "flags": [
+    "NO-HISTORY"
+  ],
   "notes": [
     "Deploy: vercel.json builds frontend and routes /api/* to api/index.py (FastAPI). Neon Postgres + Vercel are hosting platforms.",
     "MAGMA token stored in DB and reused; 1 login/hour guard magma_adapter.py:89-92.",

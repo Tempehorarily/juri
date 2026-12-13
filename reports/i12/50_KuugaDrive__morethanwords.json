@@ -1,0 +1,8 @@
+{
+  "folder": "50_KuugaDrive__morethanwords",
+  "result": "no",
+  "evidence": "All external calls are timed: backend/app/magma_client.py httpx.AsyncClient(timeout=...) at :150 (20s), :772 (20s), :866 (15s), :970 (20s), :1066 (20s), :1148 (25s); the helper at :644 receives one of these clients. scripts/enrich_bogor_pvmbg.py:75 urlopen timeout=20. Frontend frontend/src/api/clusterApi.js:50-226 fetches only the team's own API (API_BASE_URL + /api/v1/..., :1).",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": "Scan dir contains a nested folder morethanwords-7ecf36ef0ca5b0099343153880968f1f7aedf153/."
+}

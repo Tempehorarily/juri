@@ -1,0 +1,294 @@
+{
+  "team": "Jos Gandos",
+  "folder": "4_MHAFIDR__magma-hackaton-jos-gandos",
+  "row_original": 4,
+  "live_row": 4,
+  "commit": "0388dd6 2026-12-13 07:07:13 +0700 (shallow, 1 commit)",
+  "app_url": "https://siagawarga.up.railway.app",
+  "source_url": "https://github.com/MHAFIDR/magma-hackaton-jos-gandos.git",
+  "parts": [
+    {
+      "path": "server.js",
+      "stack": "node",
+      "role": "backend"
+    },
+    {
+      "path": "public/",
+      "stack": "node",
+      "role": "frontend"
+    }
+  ],
+  "size": {
+    "own_code_files": 8,
+    "own_code_lines": 4125,
+    "generated_or_vendored_excluded": [
+      "package-lock.json",
+      "docs/Peraturan_MAGMA_API_Hack_2026.pdf (competition rules copy)",
+      ".claude/ (AI tool folder)"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "public/scene.js",
+      "lines": 2542,
+      "scc_code": 2212
+    },
+    {
+      "path": "public/app.js",
+      "lines": 572,
+      "scc_code": 490
+    },
+    {
+      "path": "public/content.js",
+      "lines": 436,
+      "scc_code": 410
+    },
+    {
+      "path": "server.js",
+      "lines": 234,
+      "scc_code": 172
+    },
+    {
+      "path": "public/sound.js",
+      "lines": 148,
+      "scc_code": 125
+    }
+  ],
+  "tests": {
+    "present": false,
+    "files": 0,
+    "covers_core_logic": false
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "public/app.js:13 only calls own /api/disasters proxy"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "server.js:194-200 allowlist for query param type"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "server.js",
+      "line": 95,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server.js",
+      "line": 125,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "public/app.js",
+      "line": 508,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "own same-origin proxy, not external"
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "public/sound.js",
+      "line": 36,
+      "note": "localStorage in UI, commented, not data layer"
+    },
+    {
+      "file": "public/scene.js",
+      "line": 2390,
+      "note": "WebGL unavailable -> returns null, handled by app.js:313-319"
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "server proxy with separate token/fetch/cache functions",
+      "client util (parsing) / content / scene / sound modules"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "server.js:79-187 token/fetch/cache functions outside route",
+      "server.js:196-220 thin route reading cache",
+      "public/util.js:66-84 response normalisation"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "server.js",
+      "line": 21,
+      "value_kind": "MAGMA login URL hard-coded, no env override (BASE_URL at :16 has env override but login URL ignores it)"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "semgrep 1.180.0 (pinned rules)",
+    "findings": []
+  },
+  "osv": {
+    "db_version": "pinned offline",
+    "high_or_critical_direct": []
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks.json = [] ; .env.example values empty; server.js:17-18 read MAGMA_APP_ID/SECRET_KEY from env with '' default; docs/api-magma.md:4 uses {{app-id}}/{{app-secret}} placeholders; README/docs contain no demo email/password; public/ has no credentials",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example:1-5 lists PORT, MAGMA_API_BASE_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY, CACHE_REFRESH_MS"
+    },
+    "I3": {
+      "result": "N/A",
+      "evidence": "server.js: only GET /api/disasters and static; no admin function"
+    },
+    "I4": {
+      "result": "N/A",
+      "evidence": "server.js: no upload route"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "server.js:197-200 only user input (type) checked against allowlist; no body/upload"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://siagawarga.up.railway.app"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "public/app.js:13,508 fetch only /api/disasters; MAGMA calls only in server.js:95,125"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json results [] (67 packages scanned in package-lock.json)"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "README.md:54 'npm audit: 0 kerentanan'"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep.json 0 results; no CORS/debug config"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "server.js:164-178 Promise.allSettled keeps old cache, logs error; server.js:100-101,129-136 status handling; public/app.js:507-521 try/catch"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "server.js:98,127 AbortSignal.timeout(15000) on both MAGMA calls"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "server.js:52 readTokenCache catch returns empty token state -> only triggers a fresh login, nothing reaches user; server.js:60-61 logs; server.js:174-176 upstream failure stored in cache[key].error, logged, and returned to client (503 with error at :215-217 when no data); public/app.js:509 json().catch(null) then :510-511 throws visible error -> :516-520 state.error shown; app.js:312 scene import failure -> :315-318 visible 'Animasi tidak bisa ditampilkan' message; sound.js:12,29,36,146 localStorage/audio resume = best-effort UI side work; scene.js:2390 WebGL unavailable -> null handled by app.js:315",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "server.js:104 token type check, :152-160 pickVolcano/pickEarthquake shape checks; public/util.js:66-84 normalisation"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "server.js:79-187 token/fetch/cache functions separate from thin route :196-220; public/util.js parsing separate from app.js UI"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "public/scene.js 2212 scc code lines (scc --by-file), JavaScript own code 3474 -> 64%; animation logic file, not data"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "no node_modules/build/zip/logs committed; docs PDF is documentation; .claude/ not junk"
+    },
+    "I18": {
+      "result": "yes",
+      "evidence": "server.js:21 LOGIN_URL = MAGMA login URL hard-coded, no env override (BASE_URL :16 is overridable but login ignores it)"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json present"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "package.json scripts.start 'node server.js' exists; README.md:20-22 commands valid; no test script counted beyond default npm placeholder"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "server.js read fully (234 lines): no inbound rate limiter; LOGIN_MIN_GAP_MS (server.js:27,81-83) is outbound MAGMA login throttling, which does not count",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "server.js:192 only app.disable('x-powered-by'); no helmet, no security headers, no CSRF; no deploy config with headers",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "server.js:194-200 VALID_TYPES allowlist bounds the only query parameter, 400 on invalid"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "server.js:227-230 central Express 5 error handler (console.error + consistent JSON 500), server.js:222 consistent JSON 404 for /api; deliberate console logging server.js:61,108,176,228",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P5": {
+      "result": "no",
+      "evidence": "0 test files, 0 cases, 0 assertions; package.json test script is npm placeholder"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/workflows or other CI"
+    },
+    "P7": {
+      "result": "no",
+      "evidence": "server.js routes: only /api/disasters; no health endpoint"
+    }
+  },
+  "unlisted": [
+    "Token cache persisted to .token-cache.json on local disk (server.js:30,59) - ephemeral on Railway, fine but noted",
+    "package.json test script is the npm placeholder that exits 1"
+  ],
+  "flags": [
+    "NO-HISTORY"
+  ],
+  "notes": [
+    "scc.json pinned output has no per-file data; per-file code lines from scc --by-file (static, read only).",
+    "No PROMPT-INJECTION found; CLAUDE.md and .claude/skills are the team's own AI instructions.",
+    "Shallow clone with 1 commit."
+  ],
+  "deploy_part": "No deploy config file (no railway.json/Procfile/Dockerfile/nixpacks.toml). Single runnable part wired up: package.json scripts.start 'node server.js' (Railway default start), README.md:13 live URL siagawarga.up.railway.app; server.js serves /api/disasters and public/ static. Counted as the deployed part (no deploy config)."
+}

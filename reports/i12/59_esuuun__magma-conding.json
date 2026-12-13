@@ -1,0 +1,8 @@
+{
+  "folder": "59_esuuun__magma-conding",
+  "result": "no",
+  "evidence": "Runtime external calls all timed: apps/server/src/services/magmaClient.ts:70 and :141-143 AbortSignal.timeout(10000); apps/server/src/routes/tilesHealth.ts:59 AbortSignal.timeout(8000) (MAGMA WMS); apps/server/src/services/webhookService.ts:20-28 AbortSignal.timeout(3000). Web frontend fetches only own /api. scripts/magma-token.mjs:17 has no timeout but is a manual token-fetch helper (run once on the operator's own machine to obtain MAGMA_CACHED_TOKEN), which the ruling lists as not I12.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": "Borderline: README.md:80 tells the deployer to run `npm run magma:token` once on their own computer. Judged a manual token-fetch helper (explicitly excluded), not a product CLI/ingest tool. If the committee reads README-instructed helpers as counting, this would flip to yes at scripts/magma-token.mjs:17."
+}

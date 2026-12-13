@@ -1,0 +1,347 @@
+{
+  "team": "One and Only",
+  "folder": "31_vale286__kawaljalur",
+  "row_original": 31,
+  "live_row": 30,
+  "commit": "49b460a 2026-12-13 20:49:26 +0700 (shallow clone, 1 commit)",
+  "app_url": "https://kawal-jalur.vercel.app/",
+  "source_url": "https://github.com/vale286/kawaljalur",
+  "parts": [
+    {
+      "path": ".",
+      "stack": "node",
+      "role": "fullstack"
+    }
+  ],
+  "size": {
+    "own_code_files": 37,
+    "own_code_lines": 7612,
+    "generated_or_vendored_excluded": [
+      "package-lock.json",
+      "data/*.json and data/corridors/*.geojson (data assets, 24880 JSON lines)",
+      "next-env.d.ts"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "src/components/MapCanvas.tsx",
+      "lines": 962
+    },
+    {
+      "path": "src/components/KawalJalurApp.tsx",
+      "lines": 897
+    },
+    {
+      "path": "src/components/SimulationJourneyPanel.tsx",
+      "lines": 645
+    },
+    {
+      "path": "src/components/DispatchModal.tsx",
+      "lines": 562
+    },
+    {
+      "path": "src/components/DetailPanel.tsx",
+      "lines": 556
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 1,
+    "covers_core_logic": true,
+    "test_cases": 9,
+    "assertions": 27
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [
+      {
+        "file": "src/lib/local-store.ts",
+        "line": 4,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "placeholder (localStorage key name constant)"
+      },
+      {
+        "file": "src/lib/local-store.ts",
+        "line": 5,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "placeholder (localStorage key name constant)"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "src/components/MapCanvas.tsx:33 public WMS endpoint only (no credentials) - not I7",
+      "token read server-side only in src/lib/magma-client.ts:66-97"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "src/app/api/auth/login/route.ts:42-53 type+length checks",
+      "src/app/api/shipments/route.ts:70-89 allowlist corridor/route, length bounds, date parse",
+      "src/app/api/decisions/route.ts:267-284 action allowlist, length bounds, id regex",
+      "src/app/api/wms/feature-info/route.ts:18 layer name regex"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "src/lib/magma-client.ts",
+      "line": 247,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/app/api/wms/feature-info/route.ts",
+      "line": 41,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "scripts/warm-cache.mjs",
+      "line": 98,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "tooling script"
+    },
+    {
+      "file": "scripts/sample-corridors.mjs",
+      "line": 100,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "tooling script"
+    },
+    {
+      "file": "fetch-samples.js",
+      "line": 102,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "tooling script"
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "src/lib/magma-client.ts",
+      "line": 148
+    },
+    {
+      "file": "src/lib/magma-client.ts",
+      "line": 262
+    },
+    {
+      "file": "src/app/api/wms/feature-info/route.ts",
+      "line": 65
+    },
+    {
+      "file": "src/components/KawalJalurApp.tsx",
+      "line": 144
+    },
+    {
+      "file": "src/lib/local-store.ts",
+      "line": 13
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "route handlers (src/app/api)",
+      "service/lib (magma-client, corridors, rules, auth, db)",
+      "UI components"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "src/lib/magma-client.ts fetch+cache layer",
+      "src/lib/rules.ts evaluation logic",
+      "SQL statements inline in src/app/api/shipments/route.ts and decisions/route.ts (minor)"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "src/lib/magma-client.ts",
+      "line": 14,
+      "value_kind": "MAGMA base URL, no env override"
+    },
+    {
+      "file": "src/app/api/wms/feature-info/route.ts",
+      "line": 3,
+      "value_kind": "MAGMA WMS URL, no env override"
+    },
+    {
+      "file": "src/components/MapCanvas.tsx",
+      "line": 33,
+      "value_kind": "MAGMA public WMS URL, no env override"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "pinned (reports/tools.json)",
+    "findings": []
+  },
+  "osv": {
+    "db_version": "pinned offline (reports/tools.json)",
+    "high_or_critical_direct": []
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 2 hits src/lib/local-store.ts:4-5 are localStorage key-name constants (not secrets); demo login and secrets read from env only (src/lib/env.ts:56-62); .env.example:8 DEMO_DISPATCHER_PASSWORD empty; README.md:61,92 names variables only, no values; no hard-coded password/token found in src or README",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example lists all variables with empty values"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "no admin routes; write routes check session (shipments/route.ts:51, decisions/route.ts:248)"
+    },
+    "I4": {
+      "result": "N/A",
+      "evidence": "no upload routes in src/app/api"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "manual type/length/allowlist checks in login/route.ts:42-53, shipments/route.ts:70-89, decisions/route.ts:267-284, wms layer regex feature-info/route.ts:18"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://kawal-jalur.vercel.app/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "MAGMA token only server-side (magma-client.ts:66-97); client loads only public WMS (MapCanvas.tsx:33), allowed"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json results: [] (0 vulns)"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "README.md section 'Hasil npm audit': found 0 vulnerabilities"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep.json 0 results; no wildcard CORS/debug config found"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "magma-client.ts:246-300 try/catch with fallback to cache/snapshot; feature-info/route.ts:40-79 try/catch returns 502"
+    },
+    "I12": {
+      "result": "yes",
+      "evidence": "src/app/api/wms/feature-info/route.ts:41 server-side fetch to MAGMA WMS has no AbortSignal/timeout (magma-client.ts:254 has one)"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "magma-client.ts:148 snapshot parse failure -> row null, but buildFallbackResult (magma-client.ts:191-205) still returns meta.error with the MAGMA error, shown in UI via KawalJalurApp.tsx:371-375 and HeaderBar.tsx:117-121 'Bukan data terkini' -> visible error state; magma-client.ts:262 only ignores parsing of the error body, the HTTP error is still reported (:269-271); feature-info/route.ts:65 JSON parse failure falls through to returning the real text body (:69-74), not fake data; KawalJalurApp.tsx:144 ignores non-JSON error body then throws (:146); local-store.ts:13 localStorage read (excluded side storage)",
+      "reaudit_2026_12_14": "final rules; old=yes; Narrowed rule: no site hides a failure behind fake/empty data; errors reach the user via meta.error / thrown errors."
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "magma-client.ts:100-125 checks object/'data' and `obj.data || []`; :330-333 Array.isArray guards"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "service layer in src/lib (magma-client.ts, corridors.ts, rules.ts, auth.ts, db.ts); routes call it. Inline SQL in shipments/decisions routes is minor"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "src/components/MapCanvas.tsx:1 has 862 scc code lines (scc 4.1.0 --by-file); TypeScript is 86% of own code (programming languages only) -> I16 under the 14 Dec 2026 ruling (language >=25% of own code).",
+      "i16_ruling_2026_12_14": "old=no: largest MapCanvas.tsx 962 raw lines; TS own code 6542 scc lines, 25% = 1635 > file size"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "git ls-files: no node_modules/.next/build/logs/archives; logo PNG duplicated 3x is an asset"
+    },
+    "I18": {
+      "result": "yes",
+      "evidence": "src/lib/magma-client.ts:14 `const BASE_URL = 'https://vsi.esdm.go.id/data'` MAGMA base URL with no env override (same in feature-info/route.ts:3)"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json committed; Dockerfile uses npm ci"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "scripts test/sample-corridors/warm-cache files exist (tests/rules.test.mjs, scripts/*.mjs, tsconfig.test.json); Dockerfile CMD npm run start; all imports in src resolve"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "only login lockout src/lib/auth.ts:62 checkLoginRateLimit used in src/app/api/auth/login/route.ts:21; no limit on general API routes (overview, shipments, decisions, wms)",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "Live app is on Vercel: no vercel.json, no headers() in next.config.mjs, no middleware/proxy, no headers set in route handlers; Caddyfile:4-9 headers apply only to the Docker+Caddy alternative which does not serve the live app. Cookie sameSite 'lax' (login/route.ts:67) is not a CSRF guard.",
+      "reaudit_2026_12_14": "final rules; old=yes; Final rule: P2 counts only in deploy config actually used; Caddy is not the live deploy (Vercel)."
+    },
+    "P3": {
+      "result": "no",
+      "evidence": "no schema/validator library; inline typeof/length checks only (shipments/route.ts:70-89) - counted under I5 not as schema validation"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "no logger and no console logging in src; no central error handler, only per-route try/catch (e.g. src/app/api/overview/route.ts:44-47)",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "tests/rules.test.mjs: 9 test() cases, 27 assert.* calls, imports own compiled src/lib/rules.ts and sanitize.ts (lines 7-13); script `npm test` in package.json"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/workflows or other CI files"
+    },
+    "P7": {
+      "result": "no",
+      "evidence": "no health route; docker-compose healthcheck probes /api/auth/session (docker-compose.yml:22-28), not a health endpoint"
+    }
+  },
+  "unlisted": [
+    "GET /api/shipments and GET /api/decisions (incl. CSV export) return all records without authentication (shipments/route.ts:15, decisions/route.ts:20)",
+    "package.json script `lint: next lint` - the `next lint` command was removed in Next.js 16 (dependency ^16.5.1); not verifiable statically from source",
+    "Login rate limit keyed on client-supplied X-Forwarded-For (login/route.ts:10-16), can be bypassed by spoofing the header",
+    "feature-info/route.ts:4-16 bbox/width/height/x/y/srs forwarded to MAGMA WMS with only a non-empty check",
+    "Session cookie `secure` only when x-forwarded-proto=https (login/route.ts:62)",
+    "Tooling scripts (scripts/*.mjs, fetch-samples.js) also hard-code MAGMA base URL and have no fetch timeout (tooling, not counted)"
+  ],
+  "flags": [
+    "NO-HISTORY"
+  ],
+  "notes": [
+    "Single Next.js 16 fullstack app, SQLite via node:sqlite, Vercel fallback to snapshots/localStorage.",
+    "Live demo hosted on Vercel (proprietary hosting); Docker+Caddy open-source alternative documented in README. Not flagged PROPRIETARY (hosting, not a map/push component); juror may decide.",
+    "next/font/google used for Plus Jakarta Sans (build-time font download).",
+    "AI assistants disclosed in README (Antigravity, Claude).",
+    "Repo AGENTS.md is the standard Next.js generated agent-rules block; not a grading prompt injection."
+  ],
+  "deploy_part": "Single Next.js fullstack app at '.', live on Vercel (APP_URL kawal-jalur.vercel.app; README.md:88-92 'Demo Publik Cepat (Vercel)'). No vercel.json; next.config.mjs has no headers. Docker+Caddy (docker-compose.yml, Caddyfile) is only the documented alternative, not the live deploy."
+}

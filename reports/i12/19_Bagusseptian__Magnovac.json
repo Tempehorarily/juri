@@ -1,0 +1,8 @@
+{
+  "folder": "19_Bagusseptian__Magnovac",
+  "result": "no",
+  "evidence": "All external calls are in the backend via httpx.AsyncClient with explicit timeouts: backend/app/sources/magma.py:220-221 (MAGMA, 8s/connect 4s), magma_v2.py:292 (5s), :320 (10s), :391-392, :539-540 (magma_timeout_seconds 8s), :644-645 (BMKG, 8s), weather.py:85 (6s), :175 (met.no, 8s), main.py:746 (20s). Frontend fetches use API_BASE=\"\" (App.tsx:41) or relative /api paths, so own backend. Firmware (firmware/src/main.cpp) uses MQTT only, not HTTP.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

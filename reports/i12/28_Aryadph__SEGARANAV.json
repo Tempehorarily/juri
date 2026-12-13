@@ -1,0 +1,8 @@
+{
+  "folder": "28_Aryadph__SEGARANAV",
+  "result": "no",
+  "evidence": "External calls are only in backend/main.py: httpx.AsyncClient(timeout=20.0) at 135, (timeout=25.0) at 171, Overpass (timeout=18.0) at 339. Browser/mobile-webview fetches frontend/script.js:324,414,415 (and identical mobile/Resources/Raw/wwwroot/script.js) go to the team's own backend API_BASE_URL (script.js:1, segaranav-api on Vercel). MAUI C# code has no HttpClient calls.",
+  "old": "yes",
+  "reason_if_changed": "Old yes cited untimed fetch from own frontend to own backend; under the strict ruling calls to the team's own backend are not I12, and all external backend httpx calls have timeouts.",
+  "notes": ""
+}

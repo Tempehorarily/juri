@@ -1,0 +1,8 @@
+{
+  "folder": "87_etdpremium__team-magma-guard",
+  "result": "no",
+  "evidence": "All server external calls have AbortSignal.timeout: apps/server/src/magma/client.ts:201 MAGMA (30 s), routing/osrm.ts:20-21 OSRM (20 s), notify/tts.ts:42-49 (120 s), notify/telegram.ts:57-61 (30 s), notify/groq.ts:31-44 (45 s), notify/whatsapp.ts:45-54 (30 s), http/app.ts:704-705 (20 s). Web apps/web/src/api.ts:8,14 (BASE='') and pages/Admin.tsx fetches (/api/admin/...) go to own backend only. blobs.ts is filesystem / R2 binding.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

@@ -1,0 +1,8 @@
+{
+  "folder": "29_usernamenuh__Lava",
+  "result": "no",
+  "evidence": "Checked: MAGMA session calls magma_client.py:223-246 (timeout=request_timeout, set 202-204); magma_auth.py:202-205 (timeout=10); LLM providers llm_client.py:149-153 (tuple timeout); ai_config_service.py:480 (timeout=15); rag_embeddings.py:132 (timeout=20); Google translate regional_language.py:488-491 (timeout=8); whisper_transcriber.py:390 urlopen timeout=30; Evolution WhatsApp API evolution_client.py:54,81,98,108,120,144 (httpx timeouts); geopy Nominatim geo_location.py:447-452 (timeout=10), whatsapp_location.py:114 (timeout=3). Frontend axios client.ts:72-74 baseURL '/' with timeout 12000 (own backend).",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": "backend/scripts/benchmark_regional_languages.py is a dev benchmark (has timeout=45 anyway)."
+}

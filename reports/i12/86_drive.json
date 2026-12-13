@@ -1,0 +1,8 @@
+{
+  "folder": "86_drive",
+  "result": "no",
+  "evidence": "Go backend: all outbound requests go through clients with Timeout: magma/auth.go:43-44 (12 s; used at auth.go:106 and magma/sync_worker.go:244 via s.tokens.client), geo/live.go:55-56 (12 s; used at live.go:174 for Valhalla/Open-Meteo/WMS/mylocation, plus context deadlines valhalla.go:55, wms.go:49, mylocation.go:48), magma/mirror.go:38-39 (4 s, used at :77). Mobile: core/network/api_client.dart:17-22 dio connect/receive/send timeouts (own backend); features/map/atlas_basemap.dart:18-21 dio connectTimeout 8 s + receiveTimeout 10 s for tile fetches. Frontend lib/api/http.ts:21-23 AbortSignal.timeout(30 s); lib/server/tapakgeo.ts:8 8 s. frontend/public/sw.js:37,54 fetch only same-origin requests (:31 returns for other origins) - not external. deploy/vps/worker.mjs:24-26 has AbortSignal.timeout; :11,:35 fetch(request) passes to the team's own origin - not external.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

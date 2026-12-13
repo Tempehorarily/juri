@@ -6,45 +6,194 @@
   "commit": "backend afeadc6 2026-12-12 06:15:43 +0700; frontend 92d1d79 2026-12-14 00:30:58 +0700",
   "app_url_as_written": "https://github.com/firjaabiyu/starterJagaJalur (a GitHub link, not a deployed app URL; not fetched)",
   "parts": [
-    {"path": "89_Nandra-png__jagajalur-backend", "stack": "other", "role": "backend", "note": "repo holds only README.md (1 line, '# JagaJalur Backend'); no code, no manifest"},
-    {"path": "89_Nandra-png__jagajalur-frontend", "stack": "node", "role": "fullstack", "note": "Next.js 16 app with Route Handlers (BFF) that proxy to a Fastify API via BACKEND_URL, or fall back to an in-memory demo store"}
+    {
+      "path": "89_Nandra-png__jagajalur-backend",
+      "stack": "other",
+      "role": "backend",
+      "note": "repo holds only README.md (1 line, '# JagaJalur Backend'); no code, no manifest"
+    },
+    {
+      "path": "89_Nandra-png__jagajalur-frontend",
+      "stack": "node",
+      "role": "fullstack",
+      "note": "Next.js 16 app with Route Handlers (BFF) that proxy to a Fastify API via BACKEND_URL, or fall back to an in-memory demo store"
+    }
   ],
-  "size": {"own_code_files": 121, "own_code_lines": 15616, "generated_or_vendored_excluded": ["Markdown/docs", "docs/*.html design previews (902 lines)", "JSON data (public/data/*.geojson, jalur-semeru-osm.json)", "package-lock.json", "SVG"]},
+  "size": {
+    "own_code_files": 121,
+    "own_code_lines": 15616,
+    "generated_or_vendored_excluded": [
+      "Markdown/docs",
+      "docs/*.html design previews (902 lines)",
+      "JSON data (public/data/*.geojson, jalur-semeru-osm.json)",
+      "package-lock.json",
+      "SVG"
+    ]
+  },
   "largest_files": [
-    {"path": "src/lib/store.ts", "lines": 1812, "scc_code": 1692},
-    {"path": "src/app/papan/[gateId]/GateBoardClient.tsx", "lines": 855, "scc_code": 788},
-    {"path": "src/lib/backend/adapt.ts", "lines": 783},
-    {"path": "src/components/unggah-gpx/UnggahGpxDialog.tsx", "lines": 723},
-    {"path": "src/lib/backend/source.ts", "lines": 596}
+    {
+      "path": "src/lib/store.ts",
+      "lines": 1812,
+      "scc_code": 1692
+    },
+    {
+      "path": "src/app/papan/[gateId]/GateBoardClient.tsx",
+      "lines": 855,
+      "scc_code": 788
+    },
+    {
+      "path": "src/lib/backend/adapt.ts",
+      "lines": 783
+    },
+    {
+      "path": "src/components/unggah-gpx/UnggahGpxDialog.tsx",
+      "lines": 723
+    },
+    {
+      "path": "src/lib/backend/source.ts",
+      "lines": 596
+    }
   ],
-  "tests": {"present": true, "files": 13, "covers_core_logic": true, "test_cases": 93, "assertions": 168, "note": "vitest; e.g. tests/backend-adapter.test.ts imports @/lib/backend/adapt (15 cases, 52 expects); session, crypto, trip-dates, decision-basis, status-forwarding call own code. Some files (infra-fixes, ui-fixes, claims) are source-text regex checks."},
-  "ci_or_lint": {"ci": false, "lint_or_format_config": true},
-  "lockfile": {"present": true, "paths": ["89_Nandra-png__jagajalur-frontend/package-lock.json"]},
-  "env_template": {"present": true, "path": "89_Nandra-png__jagajalur-frontend/.env.example"},
-  "secrets": {"tool": "gitleaks", "hits": [], "manual": [{"file": "src/lib/auth/users.server.ts", "line": 17, "kind": "server-only demo-store password for a .test account (sand...)", "real_or_placeholder": "demo-store test login, server-only, used only when BACKEND_URL is empty; README says the live demo account is in the backend DB"}]},
-  "client_side_magma": {"found": false, "evidence": ["no MAGMA host refs in frontend (survey); README: 'Aplikasi tidak memanggil MAGMA sendiri'"]},
+  "tests": {
+    "present": true,
+    "files": 13,
+    "covers_core_logic": true,
+    "test_cases": 93,
+    "assertions": 168,
+    "note": "vitest; e.g. tests/backend-adapter.test.ts imports @/lib/backend/adapt (15 cases, 52 expects); session, crypto, trip-dates, decision-basis, status-forwarding call own code. Some files (infra-fixes, ui-fixes, claims) are source-text regex checks."
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": true
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "89_Nandra-png__jagajalur-frontend/package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": "89_Nandra-png__jagajalur-frontend/.env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [],
+    "manual": [
+      {
+        "file": "src/lib/auth/users.server.ts",
+        "line": 17,
+        "kind": "server-only demo-store password for a .test account (sand...)",
+        "real_or_placeholder": "demo-store test login, server-only, used only when BACKEND_URL is empty; README says the live demo account is in the backend DB"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "no MAGMA host refs in frontend (survey); README: 'Aplikasi tidak memanggil MAGMA sendiri'"
+    ]
+  },
   "public_admin_routes": [],
   "public_upload_routes": [],
-  "input_validation": {"where": ["src/app/api/gates/[id]/trips/route.ts:10-21 zod", "src/app/api/gates/[id]/checks/route.ts:9-15 zod", "src/app/api/auth/login/route.ts:12-15 zod", "src/app/api/trips/[id]/status/route.ts:9-11 zod", "src/app/api/dev/sim/route.ts:13-31 zod", "src/app/api/gates/[id]/trails/route.ts:25-45 content-type + 1 MB limit", "src/app/api/cards/[kode]/route.ts:7 code regex"], "upload_limits": "both"},
+  "input_validation": {
+    "where": [
+      "src/app/api/gates/[id]/trips/route.ts:10-21 zod",
+      "src/app/api/gates/[id]/checks/route.ts:9-15 zod",
+      "src/app/api/auth/login/route.ts:12-15 zod",
+      "src/app/api/trips/[id]/status/route.ts:9-11 zod",
+      "src/app/api/dev/sim/route.ts:13-31 zod",
+      "src/app/api/gates/[id]/trails/route.ts:25-45 content-type + 1 MB limit",
+      "src/app/api/cards/[kode]/route.ts:7 code regex"
+    ],
+    "upload_limits": "both"
+  },
   "outbound_calls": [
-    {"file": "src/lib/backend/client.ts", "line": 93, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "src/app/api/ack/[kode]/route.ts", "line": 19, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "src/app/api/auth/login/route.ts", "line": 94, "timeout": true, "error_handled": true, "response_checked": true}
+    {
+      "file": "src/lib/backend/client.ts",
+      "line": 93,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/app/api/ack/[kode]/route.ts",
+      "line": 19,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/app/api/auth/login/route.ts",
+      "line": 94,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
   ],
   "empty_catch_sites": [
-    {"file": "src/lib/backend/source.ts", "line": 150, "note": "listGates returns [] on any backend failure (503/500), error discarded, no log"},
-    {"file": "src/components/peta-nyata/PetaNyata.tsx", "line": 110, "note": "map.remove cleanup (best-effort, not I13)"},
-    {"file": "src/app/papan/[gateId]/GateBoardClient.tsx", "line": 849, "note": "best-effort refresh after upload (not I13)"}
+    {
+      "file": "src/lib/backend/source.ts",
+      "line": 150,
+      "note": "listGates returns [] on any backend failure (503/500), error discarded, no log"
+    },
+    {
+      "file": "src/components/peta-nyata/PetaNyata.tsx",
+      "line": 110,
+      "note": "map.remove cleanup (best-effort, not I13)"
+    },
+    {
+      "file": "src/app/papan/[gateId]/GateBoardClient.tsx",
+      "line": 849,
+      "note": "best-effort refresh after upload (not I13)"
+    }
   ],
-  "architecture": {"layers_present": ["route handlers (thin)", "lib/backend/source.ts (data source switch)", "lib/backend/adapt.ts (wire adapters)", "lib/backend/client.ts (HTTP client)", "lib/store.ts (demo store)", "components"], "data_logic_inside_ui_or_routes": false, "evidence": ["src/app/api/gates/[id]/checks/route.ts:44-60 delegates to saveGateDecision"]},
+  "architecture": {
+    "layers_present": [
+      "route handlers (thin)",
+      "lib/backend/source.ts (data source switch)",
+      "lib/backend/adapt.ts (wire adapters)",
+      "lib/backend/client.ts (HTTP client)",
+      "lib/store.ts (demo store)",
+      "components"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "src/app/api/gates/[id]/checks/route.ts:44-60 delegates to saveGateDecision"
+    ]
+  },
   "hardcoded_env_values": [],
   "junk_committed": [],
-  "entry_points_resolve": {"ok": false, "broken": ["README.md:46 and docs/setup-and-running.md:124 document `cd ../jagajalur-backend && bash scripts/dev-backend.sh`; the submitted jagajalur-backend repo has only README.md, no scripts/ folder"]},
-  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [
-    {"rule": "javascript.browser.security.insecure-document-method", "file": "src/components/peta/peta-engine.js", "line": 186, "severity": "ERROR (audit, LOW confidence)", "verdict": "false positive: all interpolated values pass esc() defined at peta-engine.js:12"},
-    {"rule": "javascript.browser.security.insecure-innerhtml", "file": "src/components/peta/peta-engine.js", "line": 186, "severity": "ERROR (audit, LOW confidence)", "verdict": "same line, escaped"}
-  ]},
-  "osv": {"db_version": "pinned offline", "high_or_critical_direct": [], "note": "frontend osv results: []; backend has no package sources"},
+  "entry_points_resolve": {
+    "ok": false,
+    "broken": [
+      "README.md:46 and docs/setup-and-running.md:124 document `cd ../jagajalur-backend && bash scripts/dev-backend.sh`; the submitted jagajalur-backend repo has only README.md, no scripts/ folder"
+    ]
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": [
+      {
+        "rule": "javascript.browser.security.insecure-document-method",
+        "file": "src/components/peta/peta-engine.js",
+        "line": 186,
+        "severity": "ERROR (audit, LOW confidence)",
+        "verdict": "false positive: all interpolated values pass esc() defined at peta-engine.js:12"
+      },
+      {
+        "rule": "javascript.browser.security.insecure-innerhtml",
+        "file": "src/components/peta/peta-engine.js",
+        "line": 186,
+        "severity": "ERROR (audit, LOW confidence)",
+        "verdict": "same line, escaped"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline",
+    "high_or_critical_direct": [],
+    "note": "frontend osv results: []; backend has no package sources"
+  },
   "demo_url_scheme": "https",
   "docs_dependency_scan_present": true,
   "regulation_checks": {
@@ -58,35 +207,117 @@
     "3.5_required_items": "PARTIAL: backend source missing"
   },
   "mistakes_checked": {
-    "I1": {"result": "no", "evidence": "gitleaks 0 hits in both repos. Read src/lib/auth/users.server.ts:15-20: server-only demo-store account (.test domain), not client code, used only with BACKEND_URL empty; README.md:51-53 says the live demo account is in the backend DB. No real login published in README/docs. Recorded as UNLISTED."},
-    "I2": {"result": "no", "evidence": "89_Nandra-png__jagajalur-frontend/.env.example lists SESSION_SECRET, PHONE_ENC_KEY, PHONE_HMAC_KEY, BACKEND_URL etc. with empty values. Backend has no code (N/A)."},
-    "I3": {"result": "no", "evidence": "Read every route.ts: src/app/api/dev/sim/route.ts:37-45 needs non-prod or DEMO_MODE AND a session; all other mutating routes check getSessionUser()."},
-    "I4": {"result": "no", "evidence": "src/app/api/gates/[id]/trails/route.ts:12-23 requires session and role pengelola before reading the body."},
-    "I5": {"result": "no", "evidence": "zod schemas on all body routes (trips/route.ts:10-21, checks/route.ts:9-15, login/route.ts:12-15, status/route.ts:9-11); upload type+size check trails/route.ts:25-45; code regex cards/route.ts:7, ack/route.ts:8."},
-    "I6": {"result": "no", "evidence": "APP_URL is https://github.com/firjaabiyu/starterJagaJalur (https, but a GitHub link, not a deployed app)."},
-    "I7": {"result": "no", "evidence": "No MAGMA host in frontend; API client is server-only (src/lib/backend/client.ts:1 import 'server-only')."},
-    "I8": {"result": "no", "evidence": "reports/tool_output/89_Nandra-png__jagajalur-frontend/osv.json results: []; backend: no package sources."},
-    "I9": {"result": "no", "evidence": "docs/audit/npm-audit.txt:1-14 (npm audit, 0 vulnerabilities, 2026-12-13) + docs/audit/npm-audit.json."},
-    "I10": {"result": "no", "evidence": "Only semgrep hits are peta-engine.js:186 innerHTML (audit, LOW confidence); values escaped via esc() at peta-engine.js:12. No CORS/debug config."},
-    "I11": {"result": "no", "evidence": "src/lib/backend/client.ts:92-113 try/catch turns network failure into 503 result; ack/route.ts:18-41 and login/route.ts:93-107 same."},
-    "I12": {"result": "no", "evidence": "AbortSignal.timeout(10_000) at src/lib/backend/client.ts:98, src/app/api/ack/[kode]/route.ts:24, src/app/api/auth/login/route.ts:99 (all server outbound calls)."},
-    "I13": {"result": "yes", "evidence": "src/lib/backend/source.ts:145-150 listGates: any non-ok backend result (incl. the 503 that client.ts:100-112 builds on network failure) falls to `return [];` with no log and no error state; reaches the API client at src/app/api/gates/route.ts:14-21 as HTTP 200 {gates: [], total: 0}; and via resolveGateId (source.ts:132-141) a backend outage makes /papan/[gateId] call notFound() (page.tsx:26-28) i.e. 'gate not registered' instead of an error."},
-    "I14": {"result": "no", "evidence": "src/lib/backend/adapt.ts uses null checks and ?? defaults throughout (e.g. 251-261, 292, 318-322, 337, 357, 644); source.ts checks res.ok && res.data before use."},
-    "I15": {"result": "no", "evidence": "Route handlers delegate to src/lib/backend/source.ts / src/lib/store.ts (e.g. checks/route.ts:44-60); adapters in lib/backend/adapt.ts."},
-    "I16": {"result": "yes", "evidence": "scc --by-file: src/lib/store.ts 1692 code lines (TypeScript = 11322 of ~15616 own code lines, >25%). Even excluding seed data in buildInitialState (164-626) the logic part (saveGateDecision 1024, registerTrip 1128, uploadGateTrail 1678 ...) exceeds 800 code lines."},
-    "I17": {"result": "no", "evidence": "No node_modules, .next, build, logs, archives; .gitignore covers them; public/ is 52K (svg, sw.js, geojson data)."},
-    "I18": {"result": "no", "evidence": "BACKEND_URL read from env (client.ts:53); CSP hosts in middleware.ts:19-21 are public tile endpoints; 127.0.0.1 in http.ts:47-51 is a rate-limit key fallback, not a host."},
-    "I19": {"result": "no", "evidence": "package-lock.json present for the only part with code; backend has no code (N/A)."},
-    "I20": {"result": "yes", "evidence": "README.md:46 and docs/setup-and-running.md:124 document `cd ../jagajalur-backend && bash scripts/dev-backend.sh`; the submitted jagajalur-backend repo contains only README.md (no scripts/dev-backend.sh). .env.example:27 sets BACKEND_URL to that backend 'yang dipakai untuk demo'."}
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 0 hits in both repos. Read src/lib/auth/users.server.ts:15-20: server-only demo-store account (.test domain), not client code, used only with BACKEND_URL empty; README.md:51-53 says the live demo account is in the backend DB. No real login published in README/docs. Recorded as UNLISTED."
+    },
+    "I2": {
+      "result": "no",
+      "evidence": "89_Nandra-png__jagajalur-frontend/.env.example lists SESSION_SECRET, PHONE_ENC_KEY, PHONE_HMAC_KEY, BACKEND_URL etc. with empty values. Backend has no code (N/A)."
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "Read every route.ts: src/app/api/dev/sim/route.ts:37-45 needs non-prod or DEMO_MODE AND a session; all other mutating routes check getSessionUser()."
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "src/app/api/gates/[id]/trails/route.ts:12-23 requires session and role pengelola before reading the body."
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "zod schemas on all body routes (trips/route.ts:10-21, checks/route.ts:9-15, login/route.ts:12-15, status/route.ts:9-11); upload type+size check trails/route.ts:25-45; code regex cards/route.ts:7, ack/route.ts:8."
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL is https://github.com/firjaabiyu/starterJagaJalur (https, but a GitHub link, not a deployed app)."
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "No MAGMA host in frontend; API client is server-only (src/lib/backend/client.ts:1 import 'server-only')."
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "reports/tool_output/89_Nandra-png__jagajalur-frontend/osv.json results: []; backend: no package sources."
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "docs/audit/npm-audit.txt:1-14 (npm audit, 0 vulnerabilities, 2026-12-13) + docs/audit/npm-audit.json."
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "Only semgrep hits are peta-engine.js:186 innerHTML (audit, LOW confidence); values escaped via esc() at peta-engine.js:12. No CORS/debug config."
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "src/lib/backend/client.ts:92-113 try/catch turns network failure into 503 result; ack/route.ts:18-41 and login/route.ts:93-107 same."
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "Backend repo holds only a README (no code). Frontend: server outbound calls go to the team's own Fastify backend via BACKEND_URL and all carry AbortSignal.timeout(10_000): src/lib/backend/client.ts:55/60, src/app/api/ack/[kode]/route.ts:19/24, src/app/api/auth/login/route.ts:94/99. Browser fetches are same-origin /api/*. public/sw.js:79,95 fetch only same-origin static/card pages (map tile hosts are returned early at :66). External tiles/DEM (OpenFreeMap, AWS terrarium, EOX) are loaded by maplibre / maplibre-contour from source URLs in PetaNyata.tsx:96,124-126, no explicit team fetch. scripts/sim.mjs:16 calls the app's own /api/dev/sim (dev tool).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "src/lib/backend/source.ts:145-150 listGates: any non-ok backend result (incl. the 503 that client.ts:100-112 builds on network failure) falls to `return [];` with no log and no error state; reaches the API client at src/app/api/gates/route.ts:14-21 as HTTP 200 {gates: [], total: 0}; and via resolveGateId (source.ts:132-141) a backend outage makes /papan/[gateId] call notFound() (page.tsx:26-28) i.e. 'gate not registered' instead of an error."
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "src/lib/backend/adapt.ts uses null checks and ?? defaults throughout (e.g. 251-261, 292, 318-322, 337, 357, 644); source.ts checks res.ok && res.data before use."
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "Route handlers delegate to src/lib/backend/source.ts / src/lib/store.ts (e.g. checks/route.ts:44-60); adapters in lib/backend/adapt.ts."
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "scc --by-file: src/lib/store.ts 1692 code lines (TypeScript = 11322 of ~15616 own code lines, >25%). Even excluding seed data in buildInitialState (164-626) the logic part (saveGateDecision 1024, registerTrip 1128, uploadGateTrail 1678 ...) exceeds 800 code lines."
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "No node_modules, .next, build, logs, archives; .gitignore covers them; public/ is 52K (svg, sw.js, geojson data)."
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "BACKEND_URL read from env (client.ts:53); CSP hosts in middleware.ts:19-21 are public tile endpoints; 127.0.0.1 in http.ts:47-51 is a rate-limit key fallback, not a host."
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json present for the only part with code; backend has no code (N/A)."
+    },
+    "I20": {
+      "result": "yes",
+      "evidence": "README.md:46 and docs/setup-and-running.md:124 document `cd ../jagajalur-backend && bash scripts/dev-backend.sh`; the submitted jagajalur-backend repo contains only README.md (no scripts/dev-backend.sh). .env.example:27 sets BACKEND_URL to that backend 'yang dipakai untuk demo'."
+    }
   },
   "practices_checked": {
-    "P1": {"result": "no", "evidence": "checkRateLimit (src/lib/session.ts:216) is applied only to login (login/route.ts:19), public card read (cards/route.ts:14) and public ack (ack/route.ts:96); general authenticated API (gates, board, checks, trips, trails, status) has no limit."},
-    "P2": {"result": "yes", "evidence": "src/middleware.ts:14-36 sets a per-request nonce CSP (frame-ancestors 'none', object-src 'none'); next.config.ts:9-22 headers() sets X-Content-Type-Options, Referrer-Policy, Permissions-Policy. No deploy config in repo; the Next app is the runnable wired part."},
-    "P3": {"result": "yes", "evidence": "zod safeParse in route handlers: src/app/api/gates/[id]/trips/route.ts:10-21,39; checks/route.ts:9-15,33; login/route.ts:12-15,37."},
-    "P4": {"result": "no", "evidence": "No logging at all (grep console./logger in src: 0 hits). problemJson (src/lib/http.ts:11-34) gives consistent problem+json bodies but there is no central error handler and no log."},
-    "P5": {"result": "yes", "evidence": "13 vitest files, ~93 cases, ~168 expect() calls; tests/backend-adapter.test.ts imports @/lib/backend/adapt (15 cases, 52 expects); tests/session.test.ts, crypto.test.ts, trip-dates.test.ts, decision-basis.test.ts, status-forwarding.test.ts call own modules."},
-    "P6": {"result": "no", "evidence": "No .github/workflows or other CI file in either repo (eslint config only)."},
-    "P7": {"result": "no", "evidence": "src/app/api/ops/health/route.ts:7-18 is an auth-gated ops screen of upstream data freshness (401 without session), not a liveness/readiness endpoint."}
+    "P1": {
+      "result": "no",
+      "evidence": "checkRateLimit (src/lib/session.ts:216) is applied only to login (login/route.ts:19), public card read (cards/route.ts:14) and public ack (ack/route.ts:96); general authenticated API (gates, board, checks, trips, trails, status) has no limit."
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "src/middleware.ts:14-36 sets a per-request nonce CSP (frame-ancestors 'none', object-src 'none'); next.config.ts:9-22 headers() sets X-Content-Type-Options, Referrer-Policy, Permissions-Policy. No deploy config in repo; the Next app is the runnable wired part."
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "zod safeParse in route handlers: src/app/api/gates/[id]/trips/route.ts:10-21,39; checks/route.ts:9-15,33; login/route.ts:12-15,37."
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "No logging at all (grep console./logger in src: 0 hits). problemJson (src/lib/http.ts:11-34) gives consistent problem+json bodies but there is no central error handler and no log."
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "13 vitest files, ~93 cases, ~168 expect() calls; tests/backend-adapter.test.ts imports @/lib/backend/adapt (15 cases, 52 expects); tests/session.test.ts, crypto.test.ts, trip-dates.test.ts, decision-basis.test.ts, status-forwarding.test.ts call own modules."
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "No .github/workflows or other CI file in either repo (eslint config only)."
+    },
+    "P7": {
+      "result": "no",
+      "evidence": "src/app/api/ops/health/route.ts:7-18 is an auth-gated ops screen of upstream data freshness (401 without session), not a liveness/readiness endpoint."
+    }
   },
   "unlisted": [
     "Backend repo submitted empty (README only): the Fastify API, DB, MAGMA integration and its security cannot be reviewed; the frontend's demo-store mode is what is scored.",
@@ -95,7 +326,9 @@
     "getSessionInfo (source.ts:186-198) treats a backend outage as 'not authenticated' (same root cause as I13, counted once).",
     "Frontend's latest commit 2026-12-14 00:30 +0700 (after the 13 Dec build window); not checked per rules, noted only."
   ],
-  "flags": ["PARTIAL-SOURCE"],
+  "flags": [
+    "PARTIAL-SOURCE"
+  ],
   "notes": [
     "APP_URL in the sheet is a GitHub repo link (firjaabiyu/starterJagaJalur), not a deployed URL; not fetched.",
     "docs/AUDIT-MERGE.md and docs/AUDIT-STATUS.md are the team's own audit notes; AGENTS.md is the Next.js generated agent file (no grader-directed text).",

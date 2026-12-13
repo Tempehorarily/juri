@@ -1,0 +1,8 @@
+{
+  "folder": "47_RanzyahAdinata__ESDM-TaniLereng",
+  "result": "yes",
+  "evidence": "backend/src/services/magmaService.js:122 (MAGMA login) and :214/:220 (MAGMA data GET) use bare Node fetch with no signal; backend/src/routes/magma.js:109 (Nominatim), :915 (MAGMA WMS proxy), :1035 (Open-Meteo) also bare fetch with no signal. Node fetch has no default timeout. Timed calls: magma.js:211 (signal :219, 7s), :310 (:318, 9s), :954 (:958, 6s).",
+  "old": "yes",
+  "reason_if_changed": "",
+  "notes": ""
+}

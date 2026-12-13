@@ -1,0 +1,8 @@
+{
+  "folder": "14_NagataRafi__sigap-posko",
+  "result": "no",
+  "evidence": "External calls checked: MAGMA/ESDM via shared httpx.AsyncClient at server/app/services/magma_client.py:416-417 (timeout=15.0; WAF warmup, login and data calls all use _get_http_client); OSRM routing at server/app/api/v1/route.py:36 (httpx.AsyncClient timeout=10.0). Flutter app only calls own backend via Dio (app/lib/core/network/dio_client.dart:18-22, baseUrl=apiBaseUrl, connect/receive 15 s). OSM tiles and MAGMA WMS/legend images are loaded by flutter_map/image widgets, no explicit call.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

@@ -5,87 +5,362 @@
   "live_row": 64,
   "commit": "drive/zip (zip contains .git: 4d3a80b 2026-12-13 13:39:17 +0700)",
   "parts": [
-    {"path": "rantara/apps/api", "stack": "go", "role": "backend"},
-    {"path": "rantara/apps/web", "stack": "node", "role": "frontend"},
-    {"path": "rantara/apps/ml", "stack": "python", "role": "backend"}
+    {
+      "path": "rantara/apps/api",
+      "stack": "go",
+      "role": "backend"
+    },
+    {
+      "path": "rantara/apps/web",
+      "stack": "node",
+      "role": "frontend"
+    },
+    {
+      "path": "rantara/apps/ml",
+      "stack": "python",
+      "role": "backend"
+    }
   ],
-  "size": {"own_code_files": 203, "own_code_lines": 41227, "generated_or_vendored_excluded": ["node_modules (587 MB, in zip)", "apps/web/.next (build output)", ".turbo cache", "packages/contracts/src/schema.d.ts (generated from openapi.yaml)", "Markdown/YAML/JSON"]},
+  "size": {
+    "own_code_files": 203,
+    "own_code_lines": 41227,
+    "generated_or_vendored_excluded": [
+      "node_modules (587 MB, in zip)",
+      "apps/web/.next (build output)",
+      ".turbo cache",
+      "packages/contracts/src/schema.d.ts (generated from openapi.yaml)",
+      "Markdown/YAML/JSON"
+    ]
+  },
   "largest_files": [
-    {"path": "packages/contracts/src/schema.d.ts (generated)", "lines": 3728},
-    {"path": "apps/web/src/components/magma-admin-panel.tsx", "lines": 1412},
-    {"path": "apps/api/internal/magma/adapter.go", "lines": 1209},
-    {"path": "apps/web/src/lib/types.ts", "lines": 950},
-    {"path": "apps/web/src/components/admin/config-panel.tsx", "lines": 946}
+    {
+      "path": "packages/contracts/src/schema.d.ts (generated)",
+      "lines": 3728
+    },
+    {
+      "path": "apps/web/src/components/magma-admin-panel.tsx",
+      "lines": 1412
+    },
+    {
+      "path": "apps/api/internal/magma/adapter.go",
+      "lines": 1209
+    },
+    {
+      "path": "apps/web/src/lib/types.ts",
+      "lines": 950
+    },
+    {
+      "path": "apps/web/src/components/admin/config-panel.tsx",
+      "lines": 946
+    }
   ],
-  "tests": {"present": true, "files": 61, "covers_core_logic": true, "go_test_funcs": 180, "go_assertions_t_error_fatal": 908, "vitest_cases": 31, "vitest_expects": 92, "pytest_cases": 4, "pytest_asserts": 8},
-  "ci_or_lint": {"ci": true, "lint_or_format_config": true},
-  "lockfile": {"present": true, "paths": ["pnpm-lock.yaml", "apps/api/go.sum"], "missing": ["apps/ml (pyproject.toml with >= ranges only, no lock)"]},
-  "env_template": {"present": true, "path": "deploy/.env.example; apps/api/.env.example; apps/web/.env.example"},
-  "secrets": {"tool": "gitleaks", "hits": [
-    {"file": "apps/api/.env.example", "line": 13, "kind": "generic-api-key", "real_or_placeholder": "placeholder (empty MAGMA_SECRET_KEY=)"},
-    {"file": "apps/api/internal/http/auth_test.go", "line": 158, "kind": "generic-api-key", "real_or_placeholder": "test fixture"},
-    {"file": "apps/web/.next/cache/.previewinfo, .rscinfo, prerender-manifest.json, server-reference-manifest.json", "line": 1, "kind": "Next.js build-generated preview/encryption keys", "real_or_placeholder": "build artifact (counted under I17)"},
-    {"file": "docs/admin/demo-script.md", "line": 24, "kind": "demo login email+password (not found by gitleaks; read by hand), 3 accounts lines 24-26", "real_or_placeholder": "real-looking non-placeholder passwords (13-16 chars, digits+symbols), admin email matches seeded user db/seeds/0001_demo.sql:195"}
-  ]},
-  "client_side_magma": {"found": false, "evidence": ["apps/web/src/lib/api.ts:1-2 browser only calls own API (NEXT_PUBLIC_API_URL); all MAGMA calls in apps/api/internal/magma/adapter.go"]},
+  "tests": {
+    "present": true,
+    "files": 61,
+    "covers_core_logic": true,
+    "go_test_funcs": 180,
+    "go_assertions_t_error_fatal": 908,
+    "vitest_cases": 31,
+    "vitest_expects": 92,
+    "pytest_cases": 4,
+    "pytest_asserts": 8
+  },
+  "ci_or_lint": {
+    "ci": true,
+    "lint_or_format_config": true
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "pnpm-lock.yaml",
+      "apps/api/go.sum"
+    ],
+    "missing": [
+      "apps/ml (pyproject.toml with >= ranges only, no lock)"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": "deploy/.env.example; apps/api/.env.example; apps/web/.env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [
+      {
+        "file": "apps/api/.env.example",
+        "line": 13,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "placeholder (empty MAGMA_SECRET_KEY=)"
+      },
+      {
+        "file": "apps/api/internal/http/auth_test.go",
+        "line": 158,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "test fixture"
+      },
+      {
+        "file": "apps/web/.next/cache/.previewinfo, .rscinfo, prerender-manifest.json, server-reference-manifest.json",
+        "line": 1,
+        "kind": "Next.js build-generated preview/encryption keys",
+        "real_or_placeholder": "build artifact (counted under I17)"
+      },
+      {
+        "file": "docs/admin/demo-script.md",
+        "line": 24,
+        "kind": "demo login email+password (not found by gitleaks; read by hand), 3 accounts lines 24-26",
+        "real_or_placeholder": "real-looking non-placeholder passwords (13-16 chars, digits+symbols), admin email matches seeded user db/seeds/0001_demo.sql:195"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "apps/web/src/lib/api.ts:1-2 browser only calls own API (NEXT_PUBLIC_API_URL); all MAGMA calls in apps/api/internal/magma/adapter.go"
+    ]
+  },
   "public_admin_routes": [],
   "public_upload_routes": [],
-  "input_validation": {"where": ["apps/api/internal/http/query.go:28-77 parseListQuery bounds/allowlists", "apps/api/internal/http/action_workflow.go:454-455 LimitReader + DisallowUnknownFields", "apps/api/internal/http/action_workflow.go:533-552 MaxBytesReader + ValidateUpload", "apps/ml/app/main.py:11-13 pydantic Field bounds"], "upload_limits": "both"},
+  "input_validation": {
+    "where": [
+      "apps/api/internal/http/query.go:28-77 parseListQuery bounds/allowlists",
+      "apps/api/internal/http/action_workflow.go:454-455 LimitReader + DisallowUnknownFields",
+      "apps/api/internal/http/action_workflow.go:533-552 MaxBytesReader + ValidateUpload",
+      "apps/ml/app/main.py:11-13 pydantic Field bounds"
+    ],
+    "upload_limits": "both"
+  },
   "outbound_calls": [
-    {"file": "apps/api/internal/magma/adapter.go", "line": 703, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "apps/api/internal/magma/auth_stakeholder.go", "line": 97, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "apps/api/internal/domain/integration/testhook.go", "line": 122, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "apps/api/internal/domain/notify/service.go", "line": 388, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "apps/api/internal/domain/extraction/ml_client.go", "line": 58, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "apps/api/internal/http/geohazard_proxy.go", "line": 248, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "apps/web/src/lib/api.ts", "line": 22, "timeout": false, "error_handled": true, "response_checked": true}
+    {
+      "file": "apps/api/internal/magma/adapter.go",
+      "line": 703,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/api/internal/magma/auth_stakeholder.go",
+      "line": 97,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/api/internal/domain/integration/testhook.go",
+      "line": 122,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/api/internal/domain/notify/service.go",
+      "line": 388,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/api/internal/domain/extraction/ml_client.go",
+      "line": 58,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/api/internal/http/geohazard_proxy.go",
+      "line": 248,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/web/src/lib/api.ts",
+      "line": 22,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    }
   ],
-  "empty_catch_sites": [{"file": "apps/api/internal/http/action_workflow.go", "line": 365, "note": "optional ML enrichment error discarded (best-effort, not I13)"}],
-  "architecture": {"layers_present": ["http handlers", "domain services", "store (pgx)", "magma adapter", "realtime"], "data_logic_inside_ui_or_routes": false, "evidence": ["apps/api/internal/http/router.go:50", "apps/api/internal/domain/*", "apps/api/internal/store/*"]},
+  "empty_catch_sites": [
+    {
+      "file": "apps/api/internal/http/action_workflow.go",
+      "line": 365,
+      "note": "optional ML enrichment error discarded (best-effort, not I13)"
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "http handlers",
+      "domain services",
+      "store (pgx)",
+      "magma adapter",
+      "realtime"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "apps/api/internal/http/router.go:50",
+      "apps/api/internal/domain/*",
+      "apps/api/internal/store/*"
+    ]
+  },
   "hardcoded_env_values": [],
   "junk_committed": [
-    {"path": "rantara/node_modules (587 MB, incl. .exe/.dll binaries)", "kind": "node_modules"},
-    {"path": "rantara/apps/web/.next (148 MB)", "kind": "build output"},
-    {"path": "rantara/.turbo/cache, apps/web/.turbo/*.log", "kind": "build cache/logs"},
-    {"path": "rantara/apps/ml/.pytest_cache", "kind": "cache"},
-    {"path": "rantara/apps/web/tsconfig.tsbuildinfo", "kind": "build artifact"}
+    {
+      "path": "rantara/node_modules (587 MB, incl. .exe/.dll binaries)",
+      "kind": "node_modules"
+    },
+    {
+      "path": "rantara/apps/web/.next (148 MB)",
+      "kind": "build output"
+    },
+    {
+      "path": "rantara/.turbo/cache, apps/web/.turbo/*.log",
+      "kind": "build cache/logs"
+    },
+    {
+      "path": "rantara/apps/ml/.pytest_cache",
+      "kind": "cache"
+    },
+    {
+      "path": "rantara/apps/web/tsconfig.tsbuildinfo",
+      "kind": "build artifact"
+    }
   ],
-  "entry_points_resolve": {"ok": true, "broken": []},
-  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": []},
-  "osv": {"db_version": "pinned offline", "high_or_critical_direct": [{"package": "github.com/jackc/pgx/v5@5.7.1", "id": "GHSA-9jj7-4m8r-rfcm (CRITICAL)"}, {"package": "golang.org/x/crypto@0.27.0", "id": "GHSA-v778-237x-gjrc (CRITICAL) +10 more"}]},
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": []
+  },
+  "osv": {
+    "db_version": "pinned offline",
+    "high_or_critical_direct": [
+      {
+        "package": "github.com/jackc/pgx/v5@5.7.1",
+        "id": "GHSA-9jj7-4m8r-rfcm (CRITICAL)"
+      },
+      {
+        "package": "golang.org/x/crypto@0.27.0",
+        "id": "GHSA-v778-237x-gjrc (CRITICAL) +10 more"
+      }
+    ]
+  },
   "demo_url_scheme": "https",
   "docs_dependency_scan_present": true,
   "deploy_config": "deploy/docker-compose.yml + deploy/Caddyfile (api, web, ml, caddy)",
   "mistakes_checked": {
-    "I1": {"result": "yes", "evidence": "docs/admin/demo-script.md:24-26 table lists demo account emails with non-placeholder passwords (Adm****, Ope****, Rel****); admin@rantara.id matches seeded user db/seeds/0001_demo.sql:195 whose password is set on server from env (cmd/api/main.go:68-80). Whether they work on the live app is not verified (juror: compare with Google Form)."},
-    "I2": {"result": "no", "evidence": "deploy/.env.example, apps/api/.env.example, apps/web/.env.example present with empty values"},
-    "I3": {"result": "no", "evidence": "apps/api/internal/http/router.go:148-174 every /admin route wrapped in d.RequirePerm(...); RequirePerm auth.go:80-99 returns 401/403"},
-    "I4": {"result": "no", "evidence": "router.go:128 evidence upload behind RequirePerm(PermActionUpdate); action_workflow.go:533-552 size and type validation"},
-    "I5": {"result": "no", "evidence": "query.go:28-77 bounds/allowlist on query params; action_workflow.go:454-455 body limit + DisallowUnknownFields; upload MaxBytesReader + ValidateUpload action_workflow.go:533-552; ML pydantic main.py:11-13"},
-    "I6": {"result": "no", "evidence": "APP_URL https://rantara.anggimaulana.my.id"},
-    "I7": {"result": "no", "evidence": "apps/web/src/lib/api.ts:1-22 browser calls only own API; MAGMA only in apps/api/internal/magma/adapter.go:703"},
-    "I8": {"result": "yes", "evidence": "osv.json apps/api/go.mod: github.com/jackc/pgx/v5 5.7.1 GHSA-9jj7-4m8r-rfcm CRITICAL; golang.org/x/crypto 0.27.0 GHSA-v778-237x-gjrc CRITICAL (direct runtime requires, go.mod:7-13; pgx used in internal/store/store.go)"},
-    "I9": {"result": "no", "evidence": "docs/audit-dependensi.md:1-60 pnpm audit, govulncheck, pip-audit results documented"},
-    "I10": {"result": "no", "evidence": "semgrep ERROR findings 0; CORS middleware.go:111-134 uses allowlist (not wildcard) with credentials"},
-    "I11": {"result": "no", "evidence": "adapter.go:722-745 client.Do error, 401/403/429/non-200 all returned as errors; ml_client, notify, testhook check err/status"},
-    "I12": {"result": "no", "evidence": "all server outbound calls have timeouts: ssrf.go:245-284 SafeHTTPClient Timeout; main.go:116 15s; testhook.go:96,131 10s; notify/service.go:116 10s; ml client main.go:224 10s. Browser fetch to own API (web/src/lib/api.ts:22) has no AbortController (own API, not external)"},
-    "I13": {"result": "no", "evidence": "catches.sh: no hits in own code; Go handlers log + writeError (overview.go:93-110); only silent discard is optional ML enrichment action_workflow.go:362-368 (best-effort, excluded); web catch blocks re-throw or set error state (api.ts:44-47, auth-status.tsx:64)"},
-    "I14": {"result": "no", "evidence": "adapter.go:757-780 validateResponseBody checks empty/HTML/invalid JSON; parsers.go uses type switches and comma-ok assertions (parsers.go:182,329)"},
-    "I15": {"result": "no", "evidence": "separate layers: internal/http (handlers), internal/domain/*, internal/store (pgx), internal/magma (adapter); router.go:50"},
-    "I16": {"result": "yes", "evidence": "apps/api/internal/magma/adapter.go ~1069 code lines (non-blank, non-comment count; scc per-file not stored) > 800; Go = 27191 of ~41k own code lines (~66%). Also apps/web/src/components/magma-admin-panel.tsx ~1354 code lines, TS ~31%"},
-    "I17": {"result": "yes", "evidence": "submitted zip contains rantara/node_modules (587 MB incl. esbuild.exe, turbo.exe, libvips dll), rantara/apps/web/.next build output (148 MB), .turbo cache + logs, apps/ml/.pytest_cache (all gitignored in .gitignore but shipped in the zip)"},
-    "I18": {"result": "no", "evidence": "config.go:44-64 all values from env with fallbacks; compose uses ${VAR:-default}; web api.ts:1-5 NEXT_PUBLIC_API_URL override; MAGMA host allowlist config.go:55 is deliberate"},
-    "I19": {"result": "yes", "evidence": "apps/ml/pyproject.toml dependencies fastapi>=0.115.0, uvicorn>=0.32.0, pydantic>=2.10.0, httpx>=0.28.0 only ranges, no lockfile; ml is a runtime service in deploy/docker-compose.yml (ml: build ../apps/ml) installed by Dockerfile 'pip install .'"},
-    "I20": {"result": "no", "evidence": "package.json scripts: dev:api cmd/api exists, dev:ml app.main exists, contracts:generate openapi.yaml exists; Dockerfiles: api ENTRYPOINT /app/api built from ./cmd/api, web CMD pnpm start (apps/web/package.json start), ml CMD uvicorn app.main:app (apps/ml/app/main.py)"}
+    "I1": {
+      "result": "yes",
+      "evidence": "docs/admin/demo-script.md:24-26 table lists demo account emails with non-placeholder passwords (Adm****, Ope****, Rel****); admin@rantara.id matches seeded user db/seeds/0001_demo.sql:195 whose password is set on server from env (cmd/api/main.go:68-80). Whether they work on the live app is not verified (juror: compare with Google Form)."
+    },
+    "I2": {
+      "result": "no",
+      "evidence": "deploy/.env.example, apps/api/.env.example, apps/web/.env.example present with empty values"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "apps/api/internal/http/router.go:148-174 every /admin route wrapped in d.RequirePerm(...); RequirePerm auth.go:80-99 returns 401/403"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "router.go:128 evidence upload behind RequirePerm(PermActionUpdate); action_workflow.go:533-552 size and type validation"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "query.go:28-77 bounds/allowlist on query params; action_workflow.go:454-455 body limit + DisallowUnknownFields; upload MaxBytesReader + ValidateUpload action_workflow.go:533-552; ML pydantic main.py:11-13"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://rantara.anggimaulana.my.id"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "apps/web/src/lib/api.ts:1-22 browser calls only own API; MAGMA only in apps/api/internal/magma/adapter.go:703"
+    },
+    "I8": {
+      "result": "yes",
+      "evidence": "osv.json apps/api/go.mod: github.com/jackc/pgx/v5 5.7.1 GHSA-9jj7-4m8r-rfcm CRITICAL; golang.org/x/crypto 0.27.0 GHSA-v778-237x-gjrc CRITICAL (direct runtime requires, go.mod:7-13; pgx used in internal/store/store.go)"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "docs/audit-dependensi.md:1-60 pnpm audit, govulncheck, pip-audit results documented"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep ERROR findings 0; CORS middleware.go:111-134 uses allowlist (not wildcard) with credentials"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "adapter.go:722-745 client.Do error, 401/403/429/non-200 all returned as errors; ml_client, notify, testhook check err/status"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "Go API, all external calls on clients with Timeout: MAGMA adapter.go:723 via a.HTTP set at cmd/api/main.go:107 (NewSafeHTTPClientWithHosts 15 s, ssrf.go:283-284 Timeout) or fallback adapter.go:721 (15 s); adapter.go:933 client 15 s (adapter.go:931 / main.go:107); MAGMA login auth_stakeholder.go:115 (copy of s.HTTP or 15 s safe client, :112); WMS/image proxy geohazard_proxy.go:254 via sharedImageProxyClient 15 s (:35,:40); web push notify/service.go:397 via client Timeout 10 s (service.go:115-116); admin test hooks testhook.go:96 (LLM, 10 s default) and :131 (MAGMA, 10 s); ML client ml_client.go:37 Timeout; loadcheck main.go:45-46 10 s. Browser fetch (apps/web/src/lib/api.ts:22,57) goes to the team's own API. apps/ml has no outbound HTTP client.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "catches.sh: no hits in own code; Go handlers log + writeError (overview.go:93-110); only silent discard is optional ML enrichment action_workflow.go:362-368 (best-effort, excluded); web catch blocks re-throw or set error state (api.ts:44-47, auth-status.tsx:64)"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "adapter.go:757-780 validateResponseBody checks empty/HTML/invalid JSON; parsers.go uses type switches and comma-ok assertions (parsers.go:182,329)"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "separate layers: internal/http (handlers), internal/domain/*, internal/store (pgx), internal/magma (adapter); router.go:50"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "apps/api/internal/magma/adapter.go ~1069 code lines (non-blank, non-comment count; scc per-file not stored) > 800; Go = 27191 of ~41k own code lines (~66%). Also apps/web/src/components/magma-admin-panel.tsx ~1354 code lines, TS ~31%"
+    },
+    "I17": {
+      "result": "yes",
+      "evidence": "submitted zip contains rantara/node_modules (587 MB incl. esbuild.exe, turbo.exe, libvips dll), rantara/apps/web/.next build output (148 MB), .turbo cache + logs, apps/ml/.pytest_cache (all gitignored in .gitignore but shipped in the zip)"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "config.go:44-64 all values from env with fallbacks; compose uses ${VAR:-default}; web api.ts:1-5 NEXT_PUBLIC_API_URL override; MAGMA host allowlist config.go:55 is deliberate"
+    },
+    "I19": {
+      "result": "yes",
+      "evidence": "apps/ml/pyproject.toml dependencies fastapi>=0.115.0, uvicorn>=0.32.0, pydantic>=2.10.0, httpx>=0.28.0 only ranges, no lockfile; ml is a runtime service in deploy/docker-compose.yml (ml: build ../apps/ml) installed by Dockerfile 'pip install .'"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "package.json scripts: dev:api cmd/api exists, dev:ml app.main exists, contracts:generate openapi.yaml exists; Dockerfiles: api ENTRYPOINT /app/api built from ./cmd/api, web CMD pnpm start (apps/web/package.json start), ml CMD uvicorn app.main:app (apps/ml/app/main.py)"
+    }
   },
   "practices_checked": {
-    "P1": {"result": "no", "evidence": "ratelimit.go:21 RateLimit applied only per selected routes (router.go:113 login, 133-136 geohazard proxy, 140 scenario, 146 extract, 165-166 admin tests); general API routes /overview, /volcanoes, /reports, /rantai/*, /actions (router.go:117-141) have no limit; no limit in Caddyfile. Borderline."},
-    "P2": {"result": "yes", "evidence": "apps/api/internal/http/middleware.go:93-100 SecureHeaders (nosniff, Referrer-Policy, X-Frame-Options) applied router.go:56; deploy/Caddyfile:24-31 HSTS, CSP frame-ancestors etc., Caddy is the front proxy in deploy/docker-compose.yml"},
-    "P3": {"result": "yes", "evidence": "apps/api/internal/http/query.go:28-77 parseListQuery bounds page/page_size/sort allowlist used by volcanoes.go:40, action_workflow.go:168, rantai.go:353; action_workflow.go:453-455 typed struct decode with DisallowUnknownFields; apps/ml/app/main.py:11-13 pydantic Field bounds"},
-    "P4": {"result": "yes", "evidence": "cmd/api/main.go:31-34 slog JSON logger; middleware.go:32-46 Recover central panic handler with consistent JSON error; middleware.go:76-90 AccessLog; router.go:54-55 applied; router.go:187 writeError consistent error shape. Deployed via deploy/docker-compose.yml api service"},
-    "P5": {"result": "yes", "evidence": "Go: 180 func Test across ~50 *_test.go, 908 t.Error/t.Fatal assertions (e.g. internal/http/ratelimit_test.go:10-32 tests own RateLimit); web vitest: 31 cases, 92 expect (apps/web/src/lib/*.test.ts); ML pytest: 4 cases, 8 asserts"},
-    "P6": {"result": "yes", "evidence": ".github/workflows/ci.yml: web lint/typecheck/test, api go vet/go test, ml pytest, audits (on push to main)"},
-    "P7": {"result": "yes", "evidence": "apps/api/internal/http/router.go:59 /healthz and router.go:63-85 /readyz (DB + Redis ping); compose healthcheck uses /app/api --healthcheck (main.go:476-495)"}
+    "P1": {
+      "result": "no",
+      "evidence": "ratelimit.go:21 RateLimit applied only per selected routes (router.go:113 login, 133-136 geohazard proxy, 140 scenario, 146 extract, 165-166 admin tests); general API routes /overview, /volcanoes, /reports, /rantai/*, /actions (router.go:117-141) have no limit; no limit in Caddyfile. Borderline."
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "apps/api/internal/http/middleware.go:93-100 SecureHeaders (nosniff, Referrer-Policy, X-Frame-Options) applied router.go:56; deploy/Caddyfile:24-31 HSTS, CSP frame-ancestors etc., Caddy is the front proxy in deploy/docker-compose.yml"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "apps/api/internal/http/query.go:28-77 parseListQuery bounds page/page_size/sort allowlist used by volcanoes.go:40, action_workflow.go:168, rantai.go:353; action_workflow.go:453-455 typed struct decode with DisallowUnknownFields; apps/ml/app/main.py:11-13 pydantic Field bounds"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "cmd/api/main.go:31-34 slog JSON logger; middleware.go:32-46 Recover central panic handler with consistent JSON error; middleware.go:76-90 AccessLog; router.go:54-55 applied; router.go:187 writeError consistent error shape. Deployed via deploy/docker-compose.yml api service"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "Go: 180 func Test across ~50 *_test.go, 908 t.Error/t.Fatal assertions (e.g. internal/http/ratelimit_test.go:10-32 tests own RateLimit); web vitest: 31 cases, 92 expect (apps/web/src/lib/*.test.ts); ML pytest: 4 cases, 8 asserts"
+    },
+    "P6": {
+      "result": "yes",
+      "evidence": ".github/workflows/ci.yml: web lint/typecheck/test, api go vet/go test, ml pytest, audits (on push to main)"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "apps/api/internal/http/router.go:59 /healthz and router.go:63-85 /readyz (DB + Redis ping); compose healthcheck uses /app/api --healthcheck (main.go:476-495)"
+    }
   },
   "unlisted": [
     "AI-tool files committed (.agents/, CLAUDE.md, .cursorrules, .windsurfrules) - no point per ruling",
@@ -95,7 +370,9 @@
     "Browser fetch to own API without timeout (apps/web/src/lib/api.ts:22)",
     "Peraturan_MAGMA_API_Hack_2026.md (competition rules) copied into repo"
   ],
-  "flags": ["CRITICAL-SECURITY"],
+  "flags": [
+    "CRITICAL-SECURITY"
+  ],
   "notes": [
     "Drive submission rantara.zip, scanned rantara_extracted/rantara; contains a .git folder (HEAD 4d3a80b, 2026-12-13).",
     "Dokumentasi_Aplikasi_RANTARA.docx next to the zip not read (outside SCAN_DIRS).",

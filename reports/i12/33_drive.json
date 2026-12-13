@@ -1,0 +1,8 @@
+{
+  "folder": "33_drive",
+  "result": "no",
+  "evidence": "Backend MAGMA calls: backend/src/magma/upstream-client.ts:229 this.fetcher(..., signal) with signal = AbortSignal.timeout(this.timeoutMs) at :201-202 (default 10000 at :139). Frontend: frontend/src/services/api/transport.ts:81 own /api with AbortController timer at :73-77. Service worker (frontend/scripts/generate-sw.mjs:128) returns early for cross-origin, so only same-origin fetches. HazardMap WMS is Leaflet tileLayer.wms / legend img src (library/no explicit call). Operator scripts scripts/magma-login.mjs:93 and magma-discovery.mjs:90 use AbortSignal.timeout(20000); magma-live-http-acceptance.mjs:54 and magma-http-process-acceptance.mjs:131 have timeouts; magma-integrated-smoke.mjs:148 is a smoke test (not product).",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

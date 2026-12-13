@@ -15,3 +15,8 @@ Flags: none
 Unlisted: in-memory rate limiter (single machine, documented); public/app.js:1220 laporan fetch returns silently on non-OK (old data kept and marked stale, otherwise "Rekomendasi belum tersedia").
 Strength: clean layered server (service/cache/scheduler/security middleware), careful MAGMA handling and a very large real test suite.   Weakness: one oversized client file (public/app.js) and no CI.
 Confidence: high   Not verified: test pass status (not run), runtime behaviour of the live app; P5 counts are grep-based approximations (far above the threshold).
+
+
+## I12 strict re-audit (14 Dec 2026)
+I12 changed no -> yes: yes: public/sw.js:226-235 tanganiTile() fetches tile.openstreetmap.org tiles (HOST_TILE sw.js:35, strategy at :97) via sw.fetch (:299) with no timer; only the API strategy races a timeout (:262). Same class as row 25 (service-worker passthrough of external tiles).
+**Nilai Implementasi: 9 -> 8.**

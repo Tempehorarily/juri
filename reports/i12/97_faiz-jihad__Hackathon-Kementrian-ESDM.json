@@ -1,0 +1,8 @@
+{
+  "folder": "97_faiz-jihad__Hackathon-Kementrian-ESDM",
+  "result": "no",
+  "evidence": "Server external calls all timed: MAGMA var report server/utils/magma.ts:623 AbortSignal.timeout(MAGMA_TIMEOUT_MS) :630; MAGMA location remark :445 timeout :448; MAGMA login server/utils/magmaTokenStore.ts:244 timeout :248; WMS tiles server/utils/wmsCache.ts:359 timeout :362; OSM/ArcGIS basemap tiles wmsCache.ts:584 timeout :590; LLM model catalog server/utils/aiSimplifier.ts:438 timeout :444; OpenAI client timeout aiSimplifier.ts:1254-1257 plus per-attempt AbortSignal.timeout :972/:976; Edge TTS wrapped in withHardTimeout server/utils/edgeTts.ts:272. Browser fetches (app/composables/useMerapiTts.ts:203, useMerapiReport.ts:24, useAccessibilityMode.ts:13) and public/sw.js go to the team's own Nuxt server routes.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": "scripts/fetch-magma-token.mjs is a manual MAGMA token-fetch helper (clarification a), not I12."
+}

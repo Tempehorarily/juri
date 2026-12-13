@@ -1,413 +1,414 @@
 {
- "team": "Nomor Model: BS154",
- "folder": "75_dennis-ny__vulkas",
- "row_original": 75,
- "live_row": 74,
- "commit": "db974d7 2026-12-13 23:32:46 +0700",
- "app_url": "https://vulkas.web.id/",
- "source_url": "https://github.com/dennis-ny/vulkas.git",
- "parts": [
-  {
-   "path": "apps/api",
-   "stack": "node",
-   "role": "backend"
-  },
-  {
-   "path": "apps/web",
-   "stack": "node",
-   "role": "frontend"
-  },
-  {
-   "path": "packages/shared",
-   "stack": "node",
-   "role": "other"
-  },
-  {
-   "path": "mobile",
-   "stack": "other",
-   "role": "mobile"
-  }
- ],
- "size": {
-  "own_code_files": 198,
-  "own_code_lines": 73076,
-  "generated_or_vendored_excluded": [
-   "bun.lock",
-   "mobile/package-lock.json",
-   "apps/web/public/vulkas.apk",
-   "docs/*.postman_collection.json",
-   "apps/api/prisma/migrations"
-  ]
- },
- "largest_files": [
-  {
-   "path": "apps/api/src/routes/operator/pic-store.ts",
-   "lines": 2088
-  },
-  {
-   "path": "apps/web/src/components/operator/OperatorRadarView.tsx",
-   "lines": 2064
-  },
-  {
-   "path": "apps/api/src/routes/operator/pic-ops-store.ts",
-   "lines": 2026
-  },
-  {
-   "path": "apps/web/src/components/operator/OperatorPicQueueView.tsx",
-   "lines": 1543
-  },
-  {
-   "path": "apps/web/src/components/volcano3d/Volcano3dPage.tsx",
-   "lines": 1525
-  }
- ],
- "tests": {
-  "present": true,
-  "files": 33,
-  "covers_core_logic": true,
-  "test_cases": 184,
-  "assertions": 1601
- },
- "ci_or_lint": {
-  "ci": true,
-  "lint_or_format_config": false,
-  "note": ".github/workflows/deploy-dev.yml only deploys (compose up + health check); no test or lint step"
- },
- "lockfile": {
-  "present": true,
-  "paths": [
-   "bun.lock",
-   "mobile/package-lock.json"
-  ]
- },
- "env_template": {
-  "present": true,
-  "path": ".env.example"
- },
- "secrets": {
-  "tool": "gitleaks",
-  "hits": []
- },
- "client_side_magma": {
-  "found": false,
-  "evidence": [
-   "MAGMA host only in apps/api/src/magma/client.ts:19 (server); web uses relative /api/* (apps/web/src/lib/*-api.ts); magma.esdm.go.id in web only as attribution links (Volcano3dInspector.tsx:503)"
-  ]
- },
- "public_admin_routes": [],
- "public_upload_routes": [],
- "input_validation": {
-  "where": [
-   "apps/api/src/routes/public/risk.ts:156 riskQuerySchema.safeParse",
-   "apps/api/src/routes/circles/state-routes.ts:496 zValidator",
-   "apps/api/src/routes/citizen/routes.ts:78 zod schemas",
-   "apps/api/src/routes/operator/agency.ts:164 bodyLimit + safeParse"
+  "team": "Nomor Model: BS154",
+  "folder": "75_dennis-ny__vulkas",
+  "row_original": 75,
+  "live_row": 74,
+  "commit": "db974d7 2026-12-13 23:32:46 +0700",
+  "app_url": "https://vulkas.web.id/",
+  "source_url": "https://github.com/dennis-ny/vulkas.git",
+  "parts": [
+    {
+      "path": "apps/api",
+      "stack": "node",
+      "role": "backend"
+    },
+    {
+      "path": "apps/web",
+      "stack": "node",
+      "role": "frontend"
+    },
+    {
+      "path": "packages/shared",
+      "stack": "node",
+      "role": "other"
+    },
+    {
+      "path": "mobile",
+      "stack": "other",
+      "role": "mobile"
+    }
   ],
-  "upload_limits": "n/a"
- },
- "outbound_calls": [
-  {
-   "file": "apps/api/src/magma/client.ts",
-   "line": 555,
-   "timeout": true,
-   "error_handled": true,
-   "response_checked": true
+  "size": {
+    "own_code_files": 198,
+    "own_code_lines": 73076,
+    "generated_or_vendored_excluded": [
+      "bun.lock",
+      "mobile/package-lock.json",
+      "apps/web/public/vulkas.apk",
+      "docs/*.postman_collection.json",
+      "apps/api/prisma/migrations"
+    ]
   },
-  {
-   "file": "apps/api/src/magma/client.ts",
-   "line": 368,
-   "timeout": true,
-   "error_handled": true,
-   "response_checked": true
-  },
-  {
-   "file": "apps/api/src/llm/client.ts",
-   "line": 377,
-   "timeout": true,
-   "error_handled": true,
-   "response_checked": true
-  },
-  {
-   "file": "apps/api/src/volcano3d/dem.ts",
-   "line": 104,
-   "timeout": true,
-   "error_handled": true,
-   "response_checked": true
-  },
-  {
-   "file": "apps/api/src/volcano3d/service.ts",
-   "line": 834,
-   "timeout": true,
-   "error_handled": true,
-   "response_checked": true
-  },
-  {
-   "file": "apps/api/src/push/fcm.ts",
-   "line": 113,
-   "timeout": false,
-   "error_handled": true,
-   "response_checked": true
-  },
-  {
-   "file": "apps/api/src/push/fcm.ts",
-   "line": 176,
-   "timeout": false,
-   "error_handled": true,
-   "response_checked": true
-  },
-  {
-   "file": "apps/api/src/push/vapid.ts",
-   "line": 346,
-   "timeout": false,
-   "error_handled": true,
-   "response_checked": true
-  }
- ],
- "empty_catch_sites": [
-  {
-   "file": "apps/api/src/risk/geohazard-cache.ts",
-   "line": 154
-  },
-  {
-   "file": "apps/api/src/risk/geohazard-cache.ts",
-   "line": 258
-  },
-  {
-   "file": "apps/api/src/routes/circles/state-routes.ts",
-   "line": 138
-  },
-  {
-   "file": "apps/web/src/lib/use-volcano-catalog.ts",
-   "line": 17
-  },
-  {
-   "file": "apps/api/src/volcano3d/dem.ts",
-   "line": 91
-  }
- ],
- "architecture": {
-  "layers_present": [
-   "routes",
-   "stores (Prisma)",
-   "magma client",
-   "worker",
-   "risk engine",
-   "services (volcano3d)",
-   "shared package"
+  "largest_files": [
+    {
+      "path": "apps/api/src/routes/operator/pic-store.ts",
+      "lines": 2088
+    },
+    {
+      "path": "apps/web/src/components/operator/OperatorRadarView.tsx",
+      "lines": 2064
+    },
+    {
+      "path": "apps/api/src/routes/operator/pic-ops-store.ts",
+      "lines": 2026
+    },
+    {
+      "path": "apps/web/src/components/operator/OperatorPicQueueView.tsx",
+      "lines": 1543
+    },
+    {
+      "path": "apps/web/src/components/volcano3d/Volcano3dPage.tsx",
+      "lines": 1525
+    }
   ],
-  "data_logic_inside_ui_or_routes": false,
-  "evidence": [
-   "apps/api/src/routes/public/risk.ts:118 store injected; risk/risk-engine.ts buildRiskProfile",
-   "apps/api/src/magma/client.ts separate client",
-   "apps/api/src/volcano3d/service.ts service layer"
-  ]
- },
- "hardcoded_env_values": [
-  {
-   "file": "apps/api/src/magma/client.ts",
-   "line": 183,
-   "value_kind": "MAGMA base URL default, overridable by MAGMA_BASE_URL (not I18)"
+  "tests": {
+    "present": true,
+    "files": 33,
+    "covers_core_logic": true,
+    "test_cases": 184,
+    "assertions": 1601
   },
-  {
-   "file": "apps/api/src/middleware/security.ts",
-   "line": 3,
-   "value_kind": "localhost default origin, overridable by APP_ORIGIN (not I18)"
+  "ci_or_lint": {
+    "ci": true,
+    "lint_or_format_config": false,
+    "note": ".github/workflows/deploy-dev.yml only deploys (compose up + health check); no test or lint step"
   },
-  {
-   "file": "mobile/capacitor.config.ts",
-   "line": 3,
-   "value_kind": "app URL default, overridable by VULKAS_MOBILE_URL (not I18)"
-  }
- ],
- "junk_committed": [
-  {
-   "path": "apps/web/public/vulkas.apk",
-   "kind": "built APK (~4.9 MB)"
-  }
- ],
- "entry_points_resolve": {
-  "ok": true,
-  "broken": []
- },
- "semgrep": {
-  "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
-  "findings": [
-   {
-    "rule": "typescript.lang.correctness.useless-ternary",
-    "file": "apps/web/src/components/operator/OperatorDashboardShell.tsx",
-    "line": 497,
-    "severity": "ERROR"
-   }
-  ]
- },
- "osv": {
-  "db_version": "offline (pinned)",
-  "high_or_critical_direct": [
-   {
-    "package": "astro 5.18.2",
-    "id": "GHSA-26w7-cxv4-gfx2 (CRITICAL)"
-   },
-   {
-    "package": "zod 3.25.76",
-    "id": "high (8.2)"
-   }
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "bun.lock",
+      "mobile/package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "MAGMA host only in apps/api/src/magma/client.ts:19 (server); web uses relative /api/* (apps/web/src/lib/*-api.ts); magma.esdm.go.id in web only as attribution links (Volcano3dInspector.tsx:503)"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "apps/api/src/routes/public/risk.ts:156 riskQuerySchema.safeParse",
+      "apps/api/src/routes/circles/state-routes.ts:496 zValidator",
+      "apps/api/src/routes/citizen/routes.ts:78 zod schemas",
+      "apps/api/src/routes/operator/agency.ts:164 bodyLimit + safeParse"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "apps/api/src/magma/client.ts",
+      "line": 555,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/api/src/magma/client.ts",
+      "line": 368,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/api/src/llm/client.ts",
+      "line": 377,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/api/src/volcano3d/dem.ts",
+      "line": 104,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/api/src/volcano3d/service.ts",
+      "line": 834,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/api/src/push/fcm.ts",
+      "line": 113,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/api/src/push/fcm.ts",
+      "line": 176,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/api/src/push/vapid.ts",
+      "line": 346,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    }
   ],
-  "high_or_critical_transitive": [
-   {
-    "package": "sharp 0.34.5",
-    "id": "GHSA-f88m-g3jw-g9cj"
-   },
-   {
-    "package": "effect 3.21.0",
-    "id": "GHSA-7589-6fvf-x4pw"
-   },
-   {
-    "package": "deepmerge-ts 7.1.5",
-    "id": "GHSA-ggr8-5vv4-36mx"
-   },
-   {
-    "package": "tar 7.5.24 (mobile/package-lock.json)",
-    "id": "high"
-   }
-  ]
- },
- "demo_url_scheme": "https",
- "docs_dependency_scan_present": false,
- "deploy_config": ".github/workflows/deploy-dev.yml runs compose.prod.yaml + compose.traefik.yaml (api: apps/api/Containerfile prod; gateway: apps/web/Containerfile prod = Caddy with Caddyfile)",
- "notes": [
-  "docs/tech_stack_dan_container.md:209-210 says the team will run bun pm audit / npm audit and attach the report, but no result is in the repo.",
-  "geohazard-cache.ts:154 catch without log falls back to local Postman snapshot, which only matches one example coordinate (magma/snapshot.ts:348-357); otherwise payload null -> stale:true + hazardUnavailable (risk-engine.ts:437), so the failure is visible. Not I13.",
-  "use-volcano-catalog.ts:17 swallow only hides optional summit markers on the map (CitizenMyRiskMap.tsx:296, legend hidden when empty); risk data comes from /api/public/risk. Treated as optional enrichment, not I13 (borderline).",
-  "Hono error handler exists only on the volcano3d sub-router (volcano3d/routes.ts:25), no app-level onError in app.ts.",
-  "I16: scc gives no per-file counts; pic-store.ts has ~1956 non-blank non-comment lines (grep estimate), far above 800; TypeScript is ~85% of code lines."
- ],
- "mistakes_checked": {
-  "I1": {
-   "result": "no",
-   "evidence": "gitleaks 0 hits; .env.example:13-14 and docs DB URLs are placeholders; create-admin.ts reads password interactively, no demo login in README/docs"
+  "empty_catch_sites": [
+    {
+      "file": "apps/api/src/risk/geohazard-cache.ts",
+      "line": 154
+    },
+    {
+      "file": "apps/api/src/risk/geohazard-cache.ts",
+      "line": 258
+    },
+    {
+      "file": "apps/api/src/routes/circles/state-routes.ts",
+      "line": 138
+    },
+    {
+      "file": "apps/web/src/lib/use-volcano-catalog.ts",
+      "line": 17
+    },
+    {
+      "file": "apps/api/src/volcano3d/dem.ts",
+      "line": 91
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "routes",
+      "stores (Prisma)",
+      "magma client",
+      "worker",
+      "risk engine",
+      "services (volcano3d)",
+      "shared package"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "apps/api/src/routes/public/risk.ts:118 store injected; risk/risk-engine.ts buildRiskProfile",
+      "apps/api/src/magma/client.ts separate client",
+      "apps/api/src/volcano3d/service.ts service layer"
+    ]
   },
-  "I2": {
-   "result": "no",
-   "evidence": ".env.example present with all variables, empty secrets"
+  "hardcoded_env_values": [
+    {
+      "file": "apps/api/src/magma/client.ts",
+      "line": 183,
+      "value_kind": "MAGMA base URL default, overridable by MAGMA_BASE_URL (not I18)"
+    },
+    {
+      "file": "apps/api/src/middleware/security.ts",
+      "line": 3,
+      "value_kind": "localhost default origin, overridable by APP_ORIGIN (not I18)"
+    },
+    {
+      "file": "mobile/capacitor.config.ts",
+      "line": 3,
+      "value_kind": "app URL default, overridable by VULKAS_MOBILE_URL (not I18)"
+    }
+  ],
+  "junk_committed": [
+    {
+      "path": "apps/web/public/vulkas.apk",
+      "kind": "built APK (~4.9 MB)"
+    }
+  ],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
   },
-  "I3": {
-   "result": "no",
-   "evidence": "routes/operator/users.ts:96 and drills.ts:104 requireAdmin; radar.ts:128, pic.ts:183, agency.ts:32 requireOperator"
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": [
+      {
+        "rule": "typescript.lang.correctness.useless-ternary",
+        "file": "apps/web/src/components/operator/OperatorDashboardShell.tsx",
+        "line": 497,
+        "severity": "ERROR"
+      }
+    ]
   },
-  "I4": {
-   "result": "N/A",
-   "evidence": "no file upload routes (no formData/multipart in apps/api/src)"
+  "osv": {
+    "db_version": "offline (pinned)",
+    "high_or_critical_direct": [
+      {
+        "package": "astro 5.18.2",
+        "id": "GHSA-26w7-cxv4-gfx2 (CRITICAL)"
+      },
+      {
+        "package": "zod 3.25.76",
+        "id": "high (8.2)"
+      }
+    ],
+    "high_or_critical_transitive": [
+      {
+        "package": "sharp 0.34.5",
+        "id": "GHSA-f88m-g3jw-g9cj"
+      },
+      {
+        "package": "effect 3.21.0",
+        "id": "GHSA-7589-6fvf-x4pw"
+      },
+      {
+        "package": "deepmerge-ts 7.1.5",
+        "id": "GHSA-ggr8-5vv4-36mx"
+      },
+      {
+        "package": "tar 7.5.24 (mobile/package-lock.json)",
+        "id": "high"
+      }
+    ]
   },
-  "I5": {
-   "result": "no",
-   "evidence": "zod validation on inputs: routes/public/risk.ts:156, circles/state-routes.ts:496, citizen/routes.ts:78; bodyLimit in agency.ts:164"
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": false,
+  "deploy_config": ".github/workflows/deploy-dev.yml runs compose.prod.yaml + compose.traefik.yaml (api: apps/api/Containerfile prod; gateway: apps/web/Containerfile prod = Caddy with Caddyfile)",
+  "notes": [
+    "docs/tech_stack_dan_container.md:209-210 says the team will run bun pm audit / npm audit and attach the report, but no result is in the repo.",
+    "geohazard-cache.ts:154 catch without log falls back to local Postman snapshot, which only matches one example coordinate (magma/snapshot.ts:348-357); otherwise payload null -> stale:true + hazardUnavailable (risk-engine.ts:437), so the failure is visible. Not I13.",
+    "use-volcano-catalog.ts:17 swallow only hides optional summit markers on the map (CitizenMyRiskMap.tsx:296, legend hidden when empty); risk data comes from /api/public/risk. Treated as optional enrichment, not I13 (borderline).",
+    "Hono error handler exists only on the volcano3d sub-router (volcano3d/routes.ts:25), no app-level onError in app.ts.",
+    "I16: scc gives no per-file counts; pic-store.ts has ~1956 non-blank non-comment lines (grep estimate), far above 800; TypeScript is ~85% of code lines."
+  ],
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 0 hits; .env.example:13-14 and docs DB URLs are placeholders; create-admin.ts reads password interactively, no demo login in README/docs"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example present with all variables, empty secrets"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "routes/operator/users.ts:96 and drills.ts:104 requireAdmin; radar.ts:128, pic.ts:183, agency.ts:32 requireOperator"
+    },
+    "I4": {
+      "result": "N/A",
+      "evidence": "no file upload routes (no formData/multipart in apps/api/src)"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "zod validation on inputs: routes/public/risk.ts:156, circles/state-routes.ts:496, citizen/routes.ts:78; bodyLimit in agency.ts:164"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://vulkas.web.id/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "MAGMA calls only in apps/api/src/magma/client.ts; web calls relative /api/*; magma.esdm.go.id only as attribution links"
+    },
+    "I8": {
+      "result": "yes",
+      "evidence": "osv.json bun.lock: astro 5.18.2 GHSA-26w7-cxv4-gfx2 CRITICAL (direct dependency apps/web/package.json), zod 3.25.76 high (direct in apps/api), sharp/effect/deepmerge-ts high transitive"
+    },
+    "I9": {
+      "result": "yes",
+      "evidence": "docs/tech_stack_dan_container.md:209-210 only states an audit will be run; no scan result in README or docs"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep only useless-ternary (correctness) at OperatorDashboardShell.tsx:497; CORS not wildcard, csrfOriginGuard middleware/security.ts:34"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "magma/client.ts:564-575 wraps network error in MagmaError; volcano3d/service.ts:337 fallback with logFallback; push/vapid.ts:333/362 catch FCM/web-push failures"
+    },
+    "I12": {
+      "result": "yes",
+      "evidence": "apps/api/src/push/fcm.ts:113 fetchFn(GOOGLE_OAUTH_TOKEN_URL) and fcm.ts:176 fetchFn(https://fcm.googleapis.com/.../messages:send): fetchFn defaults to global fetch (fcm.ts:95,171; defaultFcmTransport fcm.ts:210-212 passes none) and no signal/timeout is set; Node fetch has no default timeout. Also apps/api/src/push/vapid.ts:346-358 web-push sendNotification with options {vapidDetails, TTL, urgency} and no timeout (web-push has none by default). MAGMA client (magma/client.ts:10-11), LLM (llm/client.ts:369-372), DEM (volcano3d/dem.ts:104-105) and volcano3d/service.ts:835 do have timeouts.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=yes;"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "geohazard-cache.ts:154 silent catch but failure ends as stale:true / hazardUnavailable (geohazard-cache.ts:272-278, risk-engine.ts:437); magma/snapshot.ts:433 fallback marks SNAPSHOT LOKAL stale; use-volcano-catalog.ts:17 only hides optional map markers"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "MAGMA payloads parsed via asRecord/type checks (worker/mappers.ts, sync-worker.ts:241 extractRecordsFromApiResponse); fcm.ts:127 checks access_token; Open-Meteo fields typed optional"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "separate stores (routes/*/store.ts), magma client, risk engine, volcano3d/service.ts, worker; routes inject stores (routes/public/risk.ts:118)"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "apps/api/src/routes/operator/pic-store.ts 2088 lines (~1956 code lines) logic store; TypeScript = 73076 of ~86k scc code lines (>25%)"
+    },
+    "I17": {
+      "result": "yes",
+      "evidence": "apps/web/public/vulkas.apk committed (built APK, ~4.9 MB; .gitignore explicitly un-ignores it)"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "magma/client.ts:183 env MAGMA_BASE_URL with fallback; security.ts:3 APP_ORIGIN fallback; capacitor.config.ts:3 VULKAS_MOBILE_URL fallback; DEM/Open-Meteo/tiles are public third-party"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "bun.lock covers api/web/shared (Containerfile uses --frozen-lockfile); mobile/package-lock.json"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "api scripts src/index.ts, src/scripts/seed.ts, create-admin.ts exist; Containerfile CMD src/index.ts exists; mobile scripts/*.mjs exist; README commands map to existing files; middleware imports cookies.ts/sessions.ts exist"
+    }
   },
-  "I6": {
-   "result": "no",
-   "evidence": "APP_URL https://vulkas.web.id/"
+  "practices_checked": {
+    "P1": {
+      "result": "yes",
+      "evidence": "deploy compose.prod.yaml (api). createRateLimiter (middleware/security.ts:132) applied to general API: routes/public/risk.ts:125-135, routes/circles/routes.ts:193-210 (me/state/member actions), routes/operator/pic.ts:186, pic-ops.ts:351-363, public/recommendations.ts:36"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "app.ts:43 app.use('*', securityHeaders()) (middleware/security.ts:5-20 nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy) + app.ts:44 csrfOriginGuard; Caddyfile:9-13 headers in gateway image used by compose.prod.yaml"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "routes/circles/state-routes.ts:496 zValidator('json', locationBodySchema); routes/public/risk.ts:156 riskQuerySchema.safeParse"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "console logging exists (index.ts:80-98, magma logger) but no app-level error handler: app.ts has no onError; only volcano3d/routes.ts:25 sub-router onError"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "33 test files, 184 test cases, 1601 expect() calls; e.g. risk/risk-engine.test.ts imports buildRiskProfile and createPublicRiskRoutes from own code"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": ".github/workflows/deploy-dev.yml only deploys and checks /api/health; no test or lint step"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "app.ts:46 GET /api/health; used by compose.prod.yaml healthcheck and deploy workflow"
+    }
   },
-  "I7": {
-   "result": "no",
-   "evidence": "MAGMA calls only in apps/api/src/magma/client.ts; web calls relative /api/*; magma.esdm.go.id only as attribution links"
-  },
-  "I8": {
-   "result": "yes",
-   "evidence": "osv.json bun.lock: astro 5.18.2 GHSA-26w7-cxv4-gfx2 CRITICAL (direct dependency apps/web/package.json), zod 3.25.76 high (direct in apps/api), sharp/effect/deepmerge-ts high transitive"
-  },
-  "I9": {
-   "result": "yes",
-   "evidence": "docs/tech_stack_dan_container.md:209-210 only states an audit will be run; no scan result in README or docs"
-  },
-  "I10": {
-   "result": "no",
-   "evidence": "semgrep only useless-ternary (correctness) at OperatorDashboardShell.tsx:497; CORS not wildcard, csrfOriginGuard middleware/security.ts:34"
-  },
-  "I11": {
-   "result": "no",
-   "evidence": "magma/client.ts:564-575 wraps network error in MagmaError; volcano3d/service.ts:337 fallback with logFallback; push/vapid.ts:333/362 catch FCM/web-push failures"
-  },
-  "I12": {
-   "result": "yes",
-   "evidence": "push/fcm.ts:113 (Google OAuth token) and fcm.ts:176 (FCM send) fetch with no signal/timeout; push/vapid.ts:346-359 web-push sendNotification without timeout option. MAGMA/LLM/DEM/Open-Meteo do have timeouts."
-  },
-  "I13": {
-   "result": "no",
-   "evidence": "geohazard-cache.ts:154 silent catch but failure ends as stale:true / hazardUnavailable (geohazard-cache.ts:272-278, risk-engine.ts:437); magma/snapshot.ts:433 fallback marks SNAPSHOT LOKAL stale; use-volcano-catalog.ts:17 only hides optional map markers"
-  },
-  "I14": {
-   "result": "no",
-   "evidence": "MAGMA payloads parsed via asRecord/type checks (worker/mappers.ts, sync-worker.ts:241 extractRecordsFromApiResponse); fcm.ts:127 checks access_token; Open-Meteo fields typed optional"
-  },
-  "I15": {
-   "result": "no",
-   "evidence": "separate stores (routes/*/store.ts), magma client, risk engine, volcano3d/service.ts, worker; routes inject stores (routes/public/risk.ts:118)"
-  },
-  "I16": {
-   "result": "yes",
-   "evidence": "apps/api/src/routes/operator/pic-store.ts 2088 lines (~1956 code lines) logic store; TypeScript = 73076 of ~86k scc code lines (>25%)"
-  },
-  "I17": {
-   "result": "yes",
-   "evidence": "apps/web/public/vulkas.apk committed (built APK, ~4.9 MB; .gitignore explicitly un-ignores it)"
-  },
-  "I18": {
-   "result": "no",
-   "evidence": "magma/client.ts:183 env MAGMA_BASE_URL with fallback; security.ts:3 APP_ORIGIN fallback; capacitor.config.ts:3 VULKAS_MOBILE_URL fallback; DEM/Open-Meteo/tiles are public third-party"
-  },
-  "I19": {
-   "result": "no",
-   "evidence": "bun.lock covers api/web/shared (Containerfile uses --frozen-lockfile); mobile/package-lock.json"
-  },
-  "I20": {
-   "result": "no",
-   "evidence": "api scripts src/index.ts, src/scripts/seed.ts, create-admin.ts exist; Containerfile CMD src/index.ts exists; mobile scripts/*.mjs exist; README commands map to existing files; middleware imports cookies.ts/sessions.ts exist"
+  "unlisted": [
+    "VPN sidecar (compose.prod.yaml vpn service) to reach vsi.esdm.go.id when ISP blocks it; not rate-limit evasion as written, juror may check",
+    "No app-level central error handler (Hono default 500)"
+  ],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "proprietary": [
+    "Firebase Cloud Messaging (push/fcm.ts, mobile VulkasFirebaseMessagingService.kt), optional with VAPID alternative",
+    "Gemini LLM via OpenAI-compatible endpoint (optional, local heuristic/Ollama alternative documented in README)",
+    "Esri World Imagery tiles (map3d-config.ts:48)"
+  ],
+  "score": {
+    "M": 5,
+    "P": 5,
+    "score": 5
   }
- },
- "practices_checked": {
-  "P1": {
-   "result": "yes",
-   "evidence": "deploy compose.prod.yaml (api). createRateLimiter (middleware/security.ts:132) applied to general API: routes/public/risk.ts:125-135, routes/circles/routes.ts:193-210 (me/state/member actions), routes/operator/pic.ts:186, pic-ops.ts:351-363, public/recommendations.ts:36"
-  },
-  "P2": {
-   "result": "yes",
-   "evidence": "app.ts:43 app.use('*', securityHeaders()) (middleware/security.ts:5-20 nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy) + app.ts:44 csrfOriginGuard; Caddyfile:9-13 headers in gateway image used by compose.prod.yaml"
-  },
-  "P3": {
-   "result": "yes",
-   "evidence": "routes/circles/state-routes.ts:496 zValidator('json', locationBodySchema); routes/public/risk.ts:156 riskQuerySchema.safeParse"
-  },
-  "P4": {
-   "result": "no",
-   "evidence": "console logging exists (index.ts:80-98, magma logger) but no app-level error handler: app.ts has no onError; only volcano3d/routes.ts:25 sub-router onError"
-  },
-  "P5": {
-   "result": "yes",
-   "evidence": "33 test files, 184 test cases, 1601 expect() calls; e.g. risk/risk-engine.test.ts imports buildRiskProfile and createPublicRiskRoutes from own code"
-  },
-  "P6": {
-   "result": "no",
-   "evidence": ".github/workflows/deploy-dev.yml only deploys and checks /api/health; no test or lint step"
-  },
-  "P7": {
-   "result": "yes",
-   "evidence": "app.ts:46 GET /api/health; used by compose.prod.yaml healthcheck and deploy workflow"
-  }
- },
- "unlisted": [
-  "VPN sidecar (compose.prod.yaml vpn service) to reach vsi.esdm.go.id when ISP blocks it; not rate-limit evasion as written, juror may check",
-  "No app-level central error handler (Hono default 500)"
- ],
- "flags": [
-  "PROPRIETARY"
- ],
- "proprietary": [
-  "Firebase Cloud Messaging (push/fcm.ts, mobile VulkasFirebaseMessagingService.kt), optional with VAPID alternative",
-  "Gemini LLM via OpenAI-compatible endpoint (optional, local heuristic/Ollama alternative documented in README)",
-  "Esri World Imagery tiles (map3d-config.ts:48)"
- ],
- "score": {
-  "M": 5,
-  "P": 5,
-  "score": 5
- }
 }

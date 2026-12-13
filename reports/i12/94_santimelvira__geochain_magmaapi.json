@@ -1,0 +1,8 @@
+{
+  "folder": "94_santimelvira__geochain_magmaapi",
+  "result": "no",
+  "evidence": "All external calls are timed with AbortController+setTimeout and pass the signal: MAGMA via fetchWithTimeout backend/src/services/magmaService.ts:36-55 (used at :119,:193,:536); ORS routingService.ts:84/94; OSRM routingService.ts:131/135; elevation elevationService.ts:141/145; Overpass osmService.ts:398/407; dispatch webhook dispatchService.ts:199/210. Frontend fetches only relative /api/* (own backend); frontend/src/proxy.ts:24 calls the team's own backend. scripts/smoke-test-live.mjs hits own BASE and is a test script.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

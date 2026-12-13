@@ -1,0 +1,8 @@
+{
+  "folder": "91_dapa20__waskita-magma-hack-2026",
+  "result": "no",
+  "evidence": "Backend external calls: MAGMA via httpx.Client with timeout=httpx.Timeout(30.0, connect=10.0) at backend/app/magma/client.py:52-54 (used by _post_login :122 and get :182); geo ingest httpx.Client(timeout=20.0) at backend/app/ingest/geo.py:40. No other HTTP clients in Python. Frontend: src/api.js:16 fetches own API (VITE_API_BASE); src/components/MapView.jsx:165 fetches same-origin static /geo/*.json files (layer urls :7-16).",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

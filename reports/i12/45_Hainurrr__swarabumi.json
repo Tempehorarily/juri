@@ -1,0 +1,8 @@
+{
+  "folder": "45_Hainurrr__swarabumi",
+  "result": "yes",
+  "evidence": "yes: public/sw.js:131 fetch(request) for unpkg.com Leaflet CDN assets (hostname check :124) in a cache-first handler with no timer; browser fetch has no default timeout. Same class as row 25 (service-worker passthrough to an external host).",
+  "old": "no",
+  "reason_if_changed": "juror consistency check: SW/tile class",
+  "notes": "JUROR CHECK after the sweep: the agent said no; changed to yes for consistency with rows 25/49/72 (explicit external fetch in team service-worker/tile code, no timer). Old evidence: Server external calls all use Laravel Http::timeout: MagmaApiService.php:388,529,737 (getTimeout default 10, :1335); LocalAiAudioService.php:344,775 (<=25 s / <=5 s); DisasterEducationService.php:185 (<=5 s). No Guzzle/curl/file_get_contents to remote hosts (file_get_contents at MagmaApiService.php:"
+}

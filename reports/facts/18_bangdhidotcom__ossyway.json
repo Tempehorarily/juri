@@ -327,7 +327,8 @@
     },
     "I12": {
       "result": "yes",
-      "evidence": "workers/ai-proxy.ts:173, 412, 457, 584 MAGMA fetches, :1020 FIRMS, :1095 Open-Meteo have no AbortController/timeout (only LLM calls :756, :781 have one)"
+      "evidence": "workers/ai-proxy.ts:173 MAGMA login fetch, :412, :457, :584 MAGMA data fetches, :1020 NASA FIRMS fetch, :1095 Open-Meteo fetch: all plain fetch in the Cloudflare Worker with no AbortController/signal (fetch has no default timeout). Only the LLM calls are timed (:755-756 7 s, :780-781 12 s). Frontend magmaClient.ts:99 uses an AbortController signal.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=yes;"
     },
     "I13": {
       "result": "yes",

@@ -1,0 +1,8 @@
+{
+  "folder": "78_ryanmaulanabp__GEO-GUARD",
+  "result": "no",
+  "evidence": "External calls checked: lib/magma-client.ts:214 inside fetchWithTimeout (AbortController 12s at :211-212), used by all MAGMA calls (:260,401,483,538); lib/ai-client.ts:54 with AbortSignal.timeout(25000) at :64; app/api/assistant/route.ts:432 OpenRouter with an AbortController timer at :427-428. All component fetches go to the team's own /api/magma/* and /api/assistant. public/maplibre/* is vendored library code.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

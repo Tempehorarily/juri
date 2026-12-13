@@ -1,0 +1,8 @@
+{
+  "folder": "42_drive",
+  "result": "no",
+  "evidence": "backend/app/magma/client.py:101-102 httpx.AsyncClient(timeout=httpx.Timeout(20.0, connect=10.0)) used by :174 post and :238 get; backend/magma_api.py:60,122 urlopen(..., timeout=20) (also used by sync.py via self.api.get); backend/telegram_bot.py:104-106 post() urlopen(timeout=timeout) default 40, Exa :201 timeout=60, LLM :314 timeout=90, Telegram getUpdates :434 via post(). Frontend fetches (lib/api.ts:150, pages/CekFakta.tsx:67 -> /api/factcheck/.../card.png) go to own backend.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

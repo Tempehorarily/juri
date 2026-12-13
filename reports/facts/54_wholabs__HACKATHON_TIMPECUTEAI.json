@@ -268,7 +268,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "AbortSignal.timeout(15_000) lib/magma/client.ts:92,230, lib/kentong-api.ts:775,963; AbortController 20s lib/ai-assistant.ts:160-161"
+      "evidence": "External calls: lib/magma/client.ts:87-92 and :222-230 AbortSignal.timeout(15_000) (MAGMA; also used by scripts/obtain-magma-token.ts), lib/kentong-api.ts:770-775 and :958-963 AbortSignal.timeout(15_000), lib/ai-assistant.ts:160-164 AbortController 20s (LLM). Push via Firebase Admin messaging (lib/notifications.ts:104) is a vendor SDK, excluded. All other browser fetches are to the app's own /api routes.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "no",

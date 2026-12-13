@@ -304,7 +304,8 @@
     },
     "I12": {
       "result": "yes",
-      "evidence": "frontend/src/features/map_view/wms_query_service.js:110 fetch to external MAGMA WMS with no timeout (AbortController only cancels on new click/unmount, use_leaflet_map.js:153-157); shared_api_client.js:104,124 fetch with no timeout. Backend calls all have httpx timeouts"
+      "evidence": "frontend/src/features/map_view/wms_query_service.js:110 browser fetch of WMS GetFeatureInfo directly to MAGMA/VSI (URL from build_feature_info_url, wms_query_service.js:71, base https://vsi.esdm.go.id/... in wms_layers_config.js:1-3) with only an AbortController signal that is aborted on a new click (use_leaflet_map.js:153-156), no timer, so no timeout. Backend external calls all have httpx timeouts (magma/service.py:149,171; core/token_vault.py:203; external_geo/service.py:117,180,228,295,365). shared_api_client.js:104,124 go to own backend (not counted).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=yes;"
     },
     "I13": {
       "result": "yes",

@@ -1,0 +1,8 @@
+{
+  "folder": "82_rivzee__VolcaAlert",
+  "result": "no",
+  "evidence": "External calls checked: app/magma_client.py:141 and :172 httpx.AsyncClient(timeout=12.0) (MAGMA); app/notifiers.py:51 and :88 httpx.AsyncClient(timeout=6.0) (notification channels); app/poster_generator.py:70 httpx.AsyncClient(timeout=3.0) used by _get_tile (:60) for OSM tiles. No requests/urllib/aiohttp in app/ or scripts/. Frontend app/static/index.html:783,979,996 fetch only own /api/* endpoints.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

@@ -1,0 +1,8 @@
+{
+  "folder": "89_Nandra-png__jagajalur-backend",
+  "result": "no",
+  "evidence": "Backend repo holds only a README (no code). Frontend: server outbound calls go to the team's own Fastify backend via BACKEND_URL and all carry AbortSignal.timeout(10_000): src/lib/backend/client.ts:55/60, src/app/api/ack/[kode]/route.ts:19/24, src/app/api/auth/login/route.ts:94/99. Browser fetches are same-origin /api/*. public/sw.js:79,95 fetch only same-origin static/card pages (map tile hosts are returned early at :66). External tiles/DEM (OpenFreeMap, AWS terrarium, EOX) are loaded by maplibre / maplibre-contour from source URLs in PetaNyata.tsx:96,124-126, no explicit team fetch. scripts/sim.mjs:16 calls the app's own /api/dev/sim (dev tool).",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

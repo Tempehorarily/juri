@@ -290,7 +290,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "AbortSignal.timeout in magma.js:64,97, app.js:74,282, bmkg.js:68, cadangan.js:42, gemini.js:82; Dio timeouts api_client.dart:67-68"
+      "evidence": "sigap-api: magma.js:61-64 and :97 (AbortSignal.timeout(timeoutMs=20000)), gemini.js:79-82 (AbortSignal.timeout 15000), bmkg.js:68 (10000), cadangan.js:42 and :116, app.js:74 (image, 25000), app.js:280-282 (Smithsonian, 10000). Flutter app: Dio client to own API with connectTimeout/receiveTimeout api_client.dart:28-31, per-call timeouts :83-84, :99, :111; shelter_map_screen.dart:70 Dio with connect 8s/receive 12s. Helpers scripts/login-once.mjs:60-63 (has AbortSignal.timeout) and sigap_app/tool/build_fallback.py:17 (timeout=30) also timed.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "no",

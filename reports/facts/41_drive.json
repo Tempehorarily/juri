@@ -247,8 +247,9 @@
       "evidence": "template.html:355 .catch shows 'Could not load data'; no external service calls at runtime"
     },
     "I12": {
-      "result": "N/A",
-      "evidence": "only same-origin static file fetches (template.html:345); no external outbound HTTP"
+      "result": "no",
+      "evidence": "No external outbound HTTP call in team code: web-app/template.html:345 (and generated index.html:1006) fetch same-origin static data/eq.json and data/provinces.json; Python scripts in web-app/ (build.py, prep.py, volrep.py) and ml/ make no HTTP calls; Leaflet loads tiles itself.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=N/A; Output is yes|no only; no external call means no I12 mistake, so the old N/A becomes no (same meaning)."
     },
     "I13": {
       "result": "no",

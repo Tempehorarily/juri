@@ -1,0 +1,8 @@
+{
+  "folder": "4_MHAFIDR__magma-hackaton-jos-gandos",
+  "result": "no",
+  "evidence": "External calls: server.js:95 MAGMA login fetch with AbortSignal.timeout(15000) at server.js:98; server.js:125 MAGMA data fetch with AbortSignal.timeout at server.js:127. public/app.js:508 fetches own backend '/api/disasters' (same origin, not external). No other outbound calls in own code.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

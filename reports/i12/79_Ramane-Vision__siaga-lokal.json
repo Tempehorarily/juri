@@ -1,0 +1,8 @@
+{
+  "folder": "79_Ramane-Vision__siaga-lokal",
+  "result": "no",
+  "evidence": "Backend external calls are all timed: magma/client.ts:34 (:36 15s), magma/auth.ts:97 15s, external.ts:86 10s, photo.ts:22 10s, safepoints.ts:73 (:75 25s), map_layer.ts:238 (:240 12s), inarisk_tile.ts:159 (:160 25s). C# safepoints: HttpClient Timeout in Program.cs:22,27,30 for OverpassClient, OsrmClient and NodeZoneClient (Clients.cs:98,147,177). Flutter callers use .timeout: repository.dart:57,70,83,100,125; external_repository.dart:45; safe_points_repository.dart:42; map_card.dart:93; event_notifier.dart:72; archive_client.dart:104. Scripts are timed: warm-map-tiles.mjs:67, capture-snapshot.mjs:21.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": "archive_client.dart:93 passes non-API requests through without its own timeout, but every caller adds a .timeout."
+}

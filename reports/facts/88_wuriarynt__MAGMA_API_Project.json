@@ -4,41 +4,162 @@
   "row_original": 88,
   "live_row": 87,
   "commit": "792a78c 2026-12-13 23:59:17 +0700",
-  "parts": [{"path": ".", "stack": "python", "role": "fullstack"}],
-  "deploy": "Streamlit Community Cloud (APP_URL magmara.streamlit.app); no deploy config in repo besides .streamlit/config.toml (theme only). Runtime app reads archived data from data/; MAGMA calls only in offline scripts src/export_data.py, src/download_ven_all.py, src/fetch_extra.py, src/check_ven_coverage.py via src/magma_client.py",
-  "size": {"own_code_files": 33, "own_code_lines": 2954, "generated_or_vendored_excluded": ["data/**/*.json,csv (data assets)", "dashboard/data/*.csv", "magma_data/clean_data", "*.png figures", "tampilan/fonts/*.woff2"]},
-  "largest_files": [
-    {"path": "tampilan/gaya.py", "lines": 309},
-    {"path": "src/penjelasan_awam.py", "lines": 307},
-    {"path": "tampilan/beranda.py", "lines": 287},
-    {"path": "src/analysis.py", "lines": 266},
-    {"path": "tampilan/komponen.py", "lines": 244}
+  "parts": [
+    {
+      "path": ".",
+      "stack": "python",
+      "role": "fullstack"
+    }
   ],
-  "tests": {"present": false, "files": 0, "covers_core_logic": false},
-  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
-  "lockfile": {"present": true, "paths": ["requirements.txt (all == pins)"]},
-  "env_template": {"present": false, "path": "README.md:26 says copy .env.example but the file is not in the repo"},
-  "secrets": {"tool": "gitleaks", "hits": []},
-  "client_side_magma": {"found": false, "evidence": ["Streamlit server-side Python; MAGMA calls only in src/magma_client.py used by offline scripts"]},
+  "deploy": "Streamlit Community Cloud (APP_URL magmara.streamlit.app); no deploy config in repo besides .streamlit/config.toml (theme only). Runtime app reads archived data from data/; MAGMA calls only in offline scripts src/export_data.py, src/download_ven_all.py, src/fetch_extra.py, src/check_ven_coverage.py via src/magma_client.py",
+  "size": {
+    "own_code_files": 33,
+    "own_code_lines": 2954,
+    "generated_or_vendored_excluded": [
+      "data/**/*.json,csv (data assets)",
+      "dashboard/data/*.csv",
+      "magma_data/clean_data",
+      "*.png figures",
+      "tampilan/fonts/*.woff2"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "tampilan/gaya.py",
+      "lines": 309
+    },
+    {
+      "path": "src/penjelasan_awam.py",
+      "lines": 307
+    },
+    {
+      "path": "tampilan/beranda.py",
+      "lines": 287
+    },
+    {
+      "path": "src/analysis.py",
+      "lines": 266
+    },
+    {
+      "path": "tampilan/komponen.py",
+      "lines": 244
+    }
+  ],
+  "tests": {
+    "present": false,
+    "files": 0,
+    "covers_core_logic": false
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "requirements.txt (all == pins)"
+    ]
+  },
+  "env_template": {
+    "present": false,
+    "path": "README.md:26 says copy .env.example but the file is not in the repo"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "Streamlit server-side Python; MAGMA calls only in src/magma_client.py used by offline scripts"
+    ]
+  },
   "public_admin_routes": [],
   "public_upload_routes": [],
-  "input_validation": {"where": ["app.py:93-105 inputs are st.selectbox with fixed option lists only"], "upload_limits": "n/a"},
+  "input_validation": {
+    "where": [
+      "app.py:93-105 inputs are st.selectbox with fixed option lists only"
+    ],
+    "upload_limits": "n/a"
+  },
   "outbound_calls": [
-    {"file": "src/magma_client.py", "line": 27, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "src/magma_client.py", "line": 141, "timeout": true, "error_handled": true, "response_checked": true}
+    {
+      "file": "src/magma_client.py",
+      "line": 27,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/magma_client.py",
+      "line": 141,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
   ],
   "empty_catch_sites": [],
-  "architecture": {"layers_present": ["src/ (client, services, stats)", "tampilan/ (UI)", "magma_data/ (offline analysis scripts)"], "data_logic_inside_ui_or_routes": false, "evidence": ["src/var_service.py, src/ven_service.py, src/dashboard_stats.py are separate data/service modules used by tampilan/*.py"]},
-  "hardcoded_env_values": [{"file": "src/magma_client.py", "line": 11, "value_kind": "MAGMA base URL, no env override"}],
+  "architecture": {
+    "layers_present": [
+      "src/ (client, services, stats)",
+      "tampilan/ (UI)",
+      "magma_data/ (offline analysis scripts)"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "src/var_service.py, src/ven_service.py, src/dashboard_stats.py are separate data/service modules used by tampilan/*.py"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "src/magma_client.py",
+      "line": 11,
+      "value_kind": "MAGMA base URL, no env override"
+    }
+  ],
   "junk_committed": [],
-  "entry_points_resolve": {"ok": true, "broken": []},
-  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [
-    {"rule": "tempfile-without-flush", "file": "src/cache_manager.py", "line": 91, "severity": "ERROR"},
-    {"rule": "arbitrary-sleep", "file": "src/check_ven_coverage.py", "line": 25, "severity": "ERROR"},
-    {"rule": "arbitrary-sleep", "file": "src/download_ven_all.py", "line": 63, "severity": "ERROR"},
-    {"rule": "arbitrary-sleep", "file": "src/fetch_extra.py", "line": 43, "severity": "ERROR"}
-  ]},
-  "osv": {"db_version": "pinned offline db", "high_or_critical_direct": [{"package": "pillow 12.3.0 (requirements.txt)", "id": "GHSA-332p-7hrc-92wf (CRITICAL), GHSA-5x8w-8jj5-q52h (CRITICAL), GHSA-22hg-r758-rrw9 (HIGH) and others; 29 high/crit total"}]},
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": [
+      {
+        "rule": "tempfile-without-flush",
+        "file": "src/cache_manager.py",
+        "line": 91,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "arbitrary-sleep",
+        "file": "src/check_ven_coverage.py",
+        "line": 25,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "arbitrary-sleep",
+        "file": "src/download_ven_all.py",
+        "line": 63,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "arbitrary-sleep",
+        "file": "src/fetch_extra.py",
+        "line": 43,
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline db",
+    "high_or_critical_direct": [
+      {
+        "package": "pillow 12.3.0 (requirements.txt)",
+        "id": "GHSA-332p-7hrc-92wf (CRITICAL), GHSA-5x8w-8jj5-q52h (CRITICAL), GHSA-22hg-r758-rrw9 (HIGH) and others; 29 high/crit total"
+      }
+    ]
+  },
   "demo_url_scheme": "https",
   "docs_dependency_scan_present": false,
   "notes": [
@@ -48,35 +169,117 @@
     "Shallow clone: history not verifiable"
   ],
   "mistakes_checked": {
-    "I1": {"result": "no", "evidence": "gitleaks 0 hits; src/config.py reads MAGMA_APP_ID/SECRET_KEY from env; .env and .token.json gitignored; no logins in README/docs"},
-    "I2": {"result": "yes", "evidence": "no .env.example (or any env template) in the repo although README.md:26 tells users to copy .env.example; src/config.py:9-10 needs MAGMA_APP_ID, MAGMA_SECRET_KEY"},
-    "I3": {"result": "N/A", "evidence": "Streamlit app, no admin function or routes"},
-    "I4": {"result": "N/A", "evidence": "no upload widget (no st.file_uploader) anywhere"},
-    "I5": {"result": "no", "evidence": "only user inputs are st.selectbox/st.radio with fixed option lists (app.py:60-105); nothing free-form reaches logic"},
-    "I6": {"result": "no", "evidence": "APP_URL https://magmara.streamlit.app/"},
-    "I7": {"result": "no", "evidence": "server-side Python only; MAGMA calls in src/magma_client.py run in offline scripts, no credentials sent to browser"},
-    "I8": {"result": "yes", "evidence": "osv.json: requirements.txt pillow==12.3.0 (runtime, Streamlit dependency) GHSA-332p-7hrc-92wf CRITICAL, GHSA-5x8w-8jj5-q52h CRITICAL, plus HIGH ones"},
-    "I9": {"result": "yes", "evidence": "docs/pip-audit.txt is 0 bytes (README.md:35 points to it); docs/index.html and docs/PANDUAN_ANALISIS.md contain no scan result"},
-    "I10": {"result": "no", "evidence": "semgrep findings are tempfile-without-flush and arbitrary-sleep only; no injection/TLS/debug findings"},
-    "I11": {"result": "no", "evidence": "src/magma_client.py:29-35,148-183 handles 429/401/403 and raise_for_status with clear RuntimeError; callers catch and stop (download_ven_all.py:100-104, check_ven_coverage.py:55-57, fetch_extra.py:66-70); app.py:34-40 wraps data load in try with st.error"},
-    "I12": {"result": "no", "evidence": "src/magma_client.py:27 timeout=30, :145 timeout=60 (only outbound calls)"},
-    "I13": {"result": "no", "evidence": "cache_manager.py:63 returns None on bad cache = cache miss (best-effort); var_service.py:72 falls back to file mtime; dashboard_stats.py:124 records error in hasil['analisis_galat']; build_ven_dataset.py:35 offline parse helper. None hides a failure as real data"},
-    "I14": {"result": "no", "evidence": "login response checked (magma_client.py:39-40); direct field access in offline scripts (download_ven_all.py:74, check_ven_coverage.py:40-41, fetch_extra.py:53) sits inside try/except that reports and stops; runtime reads local archive with .get() (var_service.py:33-43)"},
-    "I15": {"result": "no", "evidence": "data/service layer in src/var_service.py, src/ven_service.py, src/dashboard_stats.py; UI in tampilan/*.py calls them"},
-    "I16": {"result": "no", "evidence": "largest own file tampilan/gaya.py 309 lines (<800)"},
-    "I17": {"result": "no", "evidence": "no node_modules/build/pyc/zip/logs/IDE folders; data/ and figures are data assets"},
-    "I18": {"result": "yes", "evidence": "src/magma_client.py:11 BASE_URL = MAGMA base URL hard-coded, no env/config override"},
-    "I19": {"result": "no", "evidence": "requirements.txt pins every package with =="},
-    "I20": {"result": "no", "evidence": "README.md:24 `streamlit run app.py` (app.py exists), README.md:27 src.export_data exists; all app.py imports resolve (src/*, tampilan/*, data/var_data.json, data/ven_all_combined.csv, data/kota.csv present)"}
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 0 hits; src/config.py reads MAGMA_APP_ID/SECRET_KEY from env; .env and .token.json gitignored; no logins in README/docs"
+    },
+    "I2": {
+      "result": "yes",
+      "evidence": "no .env.example (or any env template) in the repo although README.md:26 tells users to copy .env.example; src/config.py:9-10 needs MAGMA_APP_ID, MAGMA_SECRET_KEY"
+    },
+    "I3": {
+      "result": "N/A",
+      "evidence": "Streamlit app, no admin function or routes"
+    },
+    "I4": {
+      "result": "N/A",
+      "evidence": "no upload widget (no st.file_uploader) anywhere"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "only user inputs are st.selectbox/st.radio with fixed option lists (app.py:60-105); nothing free-form reaches logic"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://magmara.streamlit.app/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "server-side Python only; MAGMA calls in src/magma_client.py run in offline scripts, no credentials sent to browser"
+    },
+    "I8": {
+      "result": "yes",
+      "evidence": "osv.json: requirements.txt pillow==12.3.0 (runtime, Streamlit dependency) GHSA-332p-7hrc-92wf CRITICAL, GHSA-5x8w-8jj5-q52h CRITICAL, plus HIGH ones"
+    },
+    "I9": {
+      "result": "yes",
+      "evidence": "docs/pip-audit.txt is 0 bytes (README.md:35 points to it); docs/index.html and docs/PANDUAN_ANALISIS.md contain no scan result"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep findings are tempfile-without-flush and arbitrary-sleep only; no injection/TLS/debug findings"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "src/magma_client.py:29-35,148-183 handles 429/401/403 and raise_for_status with clear RuntimeError; callers catch and stop (download_ven_all.py:100-104, check_ven_coverage.py:55-57, fetch_extra.py:66-70); app.py:34-40 wraps data load in try with st.error"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "Only outbound calls are to MAGMA in src/magma_client.py: :27 requests.post(..., timeout=30) (login) and :141 requests.get(..., timeout=60 at :145). No other HTTP clients in .py/.html (grep requests/httpx/urllib/fetch); tampilan/darurat.py:103 is only a wa.me link string.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "cache_manager.py:63 returns None on bad cache = cache miss (best-effort); var_service.py:72 falls back to file mtime; dashboard_stats.py:124 records error in hasil['analisis_galat']; build_ven_dataset.py:35 offline parse helper. None hides a failure as real data"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "login response checked (magma_client.py:39-40); direct field access in offline scripts (download_ven_all.py:74, check_ven_coverage.py:40-41, fetch_extra.py:53) sits inside try/except that reports and stops; runtime reads local archive with .get() (var_service.py:33-43)"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "data/service layer in src/var_service.py, src/ven_service.py, src/dashboard_stats.py; UI in tampilan/*.py calls them"
+    },
+    "I16": {
+      "result": "no",
+      "evidence": "largest own file tampilan/gaya.py 309 lines (<800)"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "no node_modules/build/pyc/zip/logs/IDE folders; data/ and figures are data assets"
+    },
+    "I18": {
+      "result": "yes",
+      "evidence": "src/magma_client.py:11 BASE_URL = MAGMA base URL hard-coded, no env/config override"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "requirements.txt pins every package with =="
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "README.md:24 `streamlit run app.py` (app.py exists), README.md:27 src.export_data exists; all app.py imports resolve (src/*, tampilan/*, data/var_data.json, data/ven_all_combined.csv, data/kota.csv present)"
+    }
   },
   "practices_checked": {
-    "P1": {"result": "no", "evidence": "no rate limiting on own app (Streamlit Cloud, no deploy config)"},
-    "P2": {"result": "no", "evidence": "no headers/CSRF config; .streamlit/config.toml only sets theme"},
-    "P3": {"result": "no", "evidence": "no schema validation; inputs are selectboxes only"},
-    "P4": {"result": "no", "evidence": "no logging module use (print only in scripts) and no central error handler beyond app.py:38-40 try around initial load"},
-    "P5": {"result": "no", "evidence": "no test files: 0 cases, 0 assertions"},
-    "P6": {"result": "no", "evidence": "no CI workflow"},
-    "P7": {"result": "no", "evidence": "no health endpoint"}
+    "P1": {
+      "result": "no",
+      "evidence": "no rate limiting on own app (Streamlit Cloud, no deploy config)"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "no headers/CSRF config; .streamlit/config.toml only sets theme"
+    },
+    "P3": {
+      "result": "no",
+      "evidence": "no schema validation; inputs are selectboxes only"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "no logging module use (print only in scripts) and no central error handler beyond app.py:38-40 try around initial load"
+    },
+    "P5": {
+      "result": "no",
+      "evidence": "no test files: 0 cases, 0 assertions"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no CI workflow"
+    },
+    "P7": {
+      "result": "no",
+      "evidence": "no health endpoint"
+    }
   },
   "unlisted": [
     "README references missing docs/KOMPONEN.md and has unfilled placeholders (README.md:36-38, 46)",

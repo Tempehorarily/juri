@@ -1,0 +1,97 @@
+{
+  "team": "Tim Mundur",
+  "folder": "9_Maetrea-Hub__Geo-Sentinel",
+  "row_original": 9,
+  "live_row": 9,
+  "commit": "d8db0f8 2026-12-13 17:21:35 +0700",
+  "parts": [
+    {"path": "server", "stack": "node", "role": "backend"},
+    {"path": "web", "stack": "node", "role": "frontend"}
+  ],
+  "size": {"own_code_files": 72, "own_code_lines": 14286, "generated_or_vendored_excluded": ["server/package-lock.json", "web/package-lock.json", "server/assets/places-id.json (data)", "server/assets/wms-layers.json (data)", "THIRD_PARTY_LICENSES.md"]},
+  "largest_files": [
+    {"path": "server/src/alerts.js", "lines": 758},
+    {"path": "web/src/AlertsPage.jsx", "lines": 720},
+    {"path": "web/src/AnalysisSummary.jsx", "lines": 652},
+    {"path": "web/src/AnalysisPage.jsx", "lines": 624},
+    {"path": "server/src/history.js", "lines": 578}
+  ],
+  "tests": {"present": true, "files": 8, "covers_core_logic": true, "test_cases": 68, "assertions": 231},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": true},
+  "lockfile": {"present": true, "paths": ["server/package-lock.json", "web/package-lock.json"]},
+  "env_template": {"present": true, "path": "server/.env.example"},
+  "secrets": {"tool": "gitleaks", "hits": []},
+  "client_side_magma": {"found": false, "evidence": ["web/src/api.js:1-12 all fetches go to own backend; web only links to magma.esdm.go.id pages (AboutPage.jsx:259, VolcanoPage.jsx:445)"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["server/src/index.js:110-114 latLng schema", "server/src/index.js:200-217 points body schema with bounds", "server/src/index.js:297-310 push subscribe schema + host allowlist", "server/src/index.js:31 bodyLimit 16KB", "server/src/routes-analysis.js tile/legend params schemas"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "server/src/magma.js", "line": 187, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "server/src/magma.js", "line": 110, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "server/src/wms.js", "line": 53, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "server/src/exposure.js", "line": 80, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "server/src/external.js", "line": 36, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "server/src/ntfy.js", "line": 61, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "server/src/media.js", "line": 64, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "server/src/places.js", "line": 26, "timeout": false, "error_handled": true, "response_checked": true},
+    {"file": "server/src/alerts.js", "line": 120, "timeout": false, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "server/src/routes-analysis.js", "line": 227},
+    {"file": "server/src/services.js", "line": 469},
+    {"file": "server/src/index.js", "line": 441},
+    {"file": "server/src/alerts.js", "line": 736}
+  ],
+  "architecture": {"layers_present": ["routes (index.js, routes-analysis.js)", "MAGMA client (magma.js)", "services/domain (services.js, history.js, advice.js, alerts.js, cap.js, wms.js)", "db (db.js)", "web api client (web/src/api.js)"], "data_logic_inside_ui_or_routes": false, "evidence": ["server/src/index.js:127-155 routes delegate to services.js", "server/src/magma.js:226 cached() client"]},
+  "hardcoded_env_values": [],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": []},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [], "notes": "3 JSX parse errors (AnalysisPage.jsx:446, Dashboard.jsx:272, VolcanoPage.jsx:424), not findings"},
+  "osv": {"db_version": "offline local db", "high_or_critical_direct": [], "notes": "0 vulns; scanned server (87 pkgs) and web (68 pkgs) lockfiles"},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "deploy_config": "none committed; docs/menjalankan.md describes VPS deploy: `npm start` in server (server/src/index.js serves API + web/dist) behind Caddy reverse_proxy, or app host with `npm start --prefix server`",
+  "notes": [
+    "Deploy: no deploy config file; server/src/index.js is the single runnable part serving API and built web (index.js:419-431), documented in docs/menjalankan.md as the deployed process. P1/P2/P4 judged there.",
+    "MAGMA client: login <=1/h, token persisted, local quota 50/min 4500/day, 429/403/401 handling, stale cache labelled (magma.js).",
+    "Failures are surfaced as explicit 'unchecked' states (services.js meta.checks, wms.js:272 comment, web/src/Explain.jsx:219-228, Dashboard.jsx:41 shows '–' for null counts)."
+  ],
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 0 hits; server/.env.example has empty MAGMA_APP_ID/SECRET; test/env.js uses dummy 'uji'; no demo login (app has no accounts, README 'tanpa akun')"},
+    "I2": {"result": "no", "evidence": "server/.env.example present, lists all vars with no real values"},
+    "I3": {"result": "no", "evidence": "No admin routes in server/src/index.js or routes-analysis.js; user routes require X-User-Id (index.js:96-108), demo simulate limited to own points (index.js:348-359)"},
+    "I4": {"result": "no", "evidence": "No upload route; bodyLimit 16KB (index.js:31)"},
+    "I5": {"result": "no", "evidence": "Fastify JSON schemas with bounds on routes (index.js:110-114, 200-217, 254-256, 297-310); validLatLng checks (index.js:153); cleanLabel (routes-analysis.js:18)"},
+    "I6": {"result": "no", "evidence": "APP_URL https://geosentinel.my.id"},
+    "I7": {"result": "no", "evidence": "web/src/api.js:12 calls only own backend paths; WMS tiles proxied via server (routes-analysis.js:218); magma.esdm.go.id only as text links"},
+    "I8": {"result": "no", "evidence": "osv.json results [] for both lockfiles"},
+    "I9": {"result": "no", "evidence": "README 'Hasil pemindaian dependensi, 13 Desember 2026': npm audit server & web, 0 vulnerabilities"},
+    "I10": {"result": "no", "evidence": "semgrep 0 ERROR findings; CORS origin from config list (index.js:32, config.js:29), not wildcard"},
+    "I11": {"result": "no", "evidence": "magma.js:109-118, 195-202 handle network/429/403/401; refresh() falls back to labelled stale cache (magma.js:265-271); central error handler maps MagmaError to 502/503 (index.js:79-92)"},
+    "I12": {"result": "no", "evidence": "AbortSignal.timeout on MAGMA (magma.js:110,187), WMS (wms.js:53,98,251), Overpass (exposure.js:84), externalJson (external.js:36), ntfy (ntfy.js:65), media (media.js:64). Gaps only in places.js:26 (fallback used only if committed assets/places-id.json is missing; query has server-side [timeout:120]) and web-push sendNotification (alerts.js:120) -> recorded UNLISTED, not systemic"},
+    "I13": {"result": "no", "evidence": "Read catches: services.js:469 CAP catch leaves capCheck='failed' (set at 459) reported in meta.checks (services.js:505) and shown in Explain.jsx:219-228; services.js:404 pointZones null -> checks false -> 'Belum bisa diperiksa'; routes-analysis.js:91-92 / history.js:207-208 counts -> null shown as '–' (Dashboard.jsx:41); services.js:57 optional enrichment; routes-analysis.js:227 WMS tile catch -> 204 empty overlay tile after stale-cache fallback (wms.js:60) is map rendering, not data presented as real; alerts.js:736, index.js:441/449 best-effort"},
+    "I14": {"result": "no", "evidence": "Optional chaining and defaults on MAGMA data (services.js:67-74 `vars.data || []`, `statusDate.data?.latest || []`; services.js:396 `r.data?.data || null`); rawFetch checks res.ok and XML shape (magma.js:202-206); Overpass remark check (exposure.js:90)"},
+    "I15": {"result": "no", "evidence": "Routes delegate to services.js/history.js/advice.js; MAGMA client in magma.js; web uses api.js"},
+    "I16": {"result": "no", "evidence": "Largest own file server/src/alerts.js is 758 raw lines (<800 code lines)"},
+    "I17": {"result": "no", "evidence": "git ls-files: no node_modules/dist/logs/archives/IDE folders; .gitignore excludes them; docs/img are screenshots"},
+    "I18": {"result": "no", "evidence": "config.js:20-47 all env-overridable with fallbacks; Overpass public endpoint (exposure.js:14) is fixed third-party; web uses relative paths; vite.config.js dev proxy only"},
+    "I19": {"result": "no", "evidence": "server/package-lock.json and web/package-lock.json present"},
+    "I20": {"result": "no", "evidence": "server start -> src/index.js exists; test -> test/env.js and test/*.test.js exist; build:places/build:facilities scripts exist; all relative imports in src resolve; missing assets/facilities-id.json is optional (exposure.js:39-44 ENOENT handled)"}
+  },
+  "practices_checked": {
+    "P1": {"result": "yes", "evidence": "server/src/index.js:57-72 onRequest hook limits every /api/ route per IP (240/min, tiles 900/min) -> 429. Deployed part: server (no deploy config file; docs/menjalankan.md 'npm start' behind Caddy)"},
+    "P2": {"result": "yes", "evidence": "server/src/index.js:36-55 onSend hook sets CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, HSTS on https. Same deployed server process"},
+    "P3": {"result": "yes", "evidence": "Fastify JSON schemas on handlers: index.js:110-114 latLngQuery used at 151/158/170, index.js:203-216 points body with min/max, index.js:256 limit bounds, routes-analysis.js:20-21 param schemas"},
+    "P4": {"result": "yes", "evidence": "Fastify logger (index.js:31) + central app.setErrorHandler (index.js:79-92) with consistent error JSON and req.log.error for 500s; tagged console.warn in magma.js:268, places.js:65, exposure.js:64. Deployed server process"},
+    "P5": {"result": "yes", "evidence": "server/test/*.test.js: 8 files, 68 test cases, ~231 assert calls; import own modules (e.g. advice.test.js:3 imports ../src/advice.js buildAdvice/RULES); npm test script in server/package.json"},
+    "P6": {"result": "no", "evidence": "No .github/workflows or other CI file; only web/.oxlintrc.json lint config"},
+    "P7": {"result": "yes", "evidence": "server/src/index.js:117-125 GET /api/health returns ok + token/usage status"}
+  },
+  "unlisted": [
+    "Two outbound calls without client-side timeout: server/src/places.js:26 (Overpass fallback, only when committed asset missing) and server/src/alerts.js:120 web-push sendNotification (no timeout option)",
+    "In-memory per-IP rate limit map (index.js:61) resets on restart and is per-process; fine for single-server deploy",
+    "semgrep could not parse 3 JSX files (AnalysisPage.jsx:446, Dashboard.jsx:272, VolcanoPage.jsx:424): those files were not scanned by semgrep",
+    "AI disclosure present (README 'Penggunaan asisten AI': Claude Code, ElevenLabs)"
+  ],
+  "flags": []
+}

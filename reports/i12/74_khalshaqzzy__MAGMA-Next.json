@@ -1,0 +1,8 @@
+{
+  "folder": "74_khalshaqzzy__MAGMA-Next",
+  "result": "no",
+  "evidence": "All external calls have timeouts: MAGMA magma-http.client.ts:210-212 and magma-auth.service.ts:160-163 (AbortSignal.timeout); Google Maps/Places/Routes/Weather/AirQuality google-maps.client.ts:105-110 and Earth Engine gee.client.ts:60-66,105-110 via fetchWithTimeout (common/external-errors.ts:34 AbortSignal.timeout); Resend email notification-providers.ts:120-123 and citizen-auth-providers.ts:22,39 (AbortSignal.timeout); Telegram notification-providers.ts:223-228 (AbortSignal.timeout 12 s); web-push sendNotification notification-providers.ts:176,199 (timeout: 12_000); LLM llm.client.ts:75-76; recommendation-diff.service.ts:267 AbortSignal.timeout. Google OAuth/JWT and Vertex use google-auth-library / vendor SDK. Web frontend fetches only own /api paths (http.ts:29, wms.ts:51 -> /api/wms, etc.). CLI copilot-provider-smoke.ts:53 has a 90 s deadline; capture-fixtures scripts are developer fixture tools.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

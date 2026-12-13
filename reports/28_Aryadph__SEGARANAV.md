@@ -27,3 +27,8 @@ Deploy part: API: backend/ on Vercel (backend/vercel.json:5-6 builds main.py wit
 
 ## I16 ruling applied (14 Dec 2026)
 Toni ruled that I16 means: an own logic file over 800 scc code lines, in a language that is at least 25% of the team's own code. frontend/script.js has 1073 code lines and JavaScript is 80% of own code, so I16 = yes. **Nilai Implementasi: 1 -> 1.**
+
+
+## I12 strict re-audit (14 Dec 2026)
+I12 changed yes -> no: External calls are only in backend/main.py: httpx.AsyncClient(timeout=20.0) at 135, (timeout=25.0) at 171, Overpass (timeout=18.0) at 339. Browser/mobile-webview fetches frontend/script.js:324,414,415 (and identical mobile/Resources/Raw/wwwroot/script.js) go to the team's own backend API_BASE_URL (script.js:1, segaranav-api on Vercel). MAUI C# code has no HttpClient calls.
+**Nilai Implementasi: 1 -> 1.**

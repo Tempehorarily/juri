@@ -1,0 +1,8 @@
+{
+  "folder": "80_ZakiLearn__lorek",
+  "result": "no",
+  "evidence": "External calls checked: api/adapters/magma_adapter.py:332 httpx.Client(timeout=HTTP_TIMEOUT) with HTTP_TIMEOUT=15.0 at :31, used for MAGMA login (:100 client.post) and all endpoint GETs (_magma_get via the same client); scripts/fetch_krb.py:81 client.get on httpx.Client(timeout=15.0) at :96; scripts/geocode_bpbd.py:61 Nominatim on httpx.Client(timeout=20.0) at :103; scripts/preprocess_magelang.py:68,84 on httpx.Client(timeout=30.0) at :179. Frontend frontend/src/api/client.ts:48,178 fetch only relative /api/v1/* (own backend). MAGMA WMS/OSM tiles in DisasterMap.tsx are loaded by Leaflet itself. scripts/extract_bpbd.py only stores URLs, no network call.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

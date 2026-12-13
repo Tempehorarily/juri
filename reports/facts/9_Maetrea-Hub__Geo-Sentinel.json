@@ -278,8 +278,9 @@
       "evidence": "All outbound calls wrapped: magma.js:109-118,195-202 and refresh() 265-270 fall back to stale cache; external.js:44-50; global setErrorHandler index.js:79-92 maps MagmaError/timeout to 502/503; route-level .catch index.js:162-167."
     },
     "I12": {
-      "result": "no",
-      "evidence": "AbortSignal.timeout on magma.js:110,187; external.js:36; ntfy.js:65; exposure.js:84; wms.js:53,98; media.js:64. Only places.js:26 lacks one, and it is a fallback reached only if the committed asset server/assets/places-id.json is missing (places.js:46-49) -- recorded as UNLISTED."
+      "result": "yes",
+      "evidence": "server/src/places.js:26 fetch() POST to Overpass mirrors (overpass-api.de, overpass.kumi.systems, places.js:10) with no signal/AbortSignal; Node fetch has no default timeout (the [timeout:120] in the query is a server-side Overpass setting, not a client timeout). Reached from getPlaces() (places.js:53) when assets/places-id.json is missing, and used by the operator script npm run build:places (package.json:12). Other external calls are timed: magma.js:110,187 AbortSignal.timeout(60000); external.js:36; ntfy.js:65; exposure.js:84; wms.js:53,98,251; media.js:64.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no; Strict ruling of 14 Dec 2026 has no exception for fallback paths; the earlier run treated the places.js fallback as UNLISTED."
     },
     "I13": {
       "result": "yes",

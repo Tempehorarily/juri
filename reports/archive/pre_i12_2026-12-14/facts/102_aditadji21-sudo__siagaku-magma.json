@@ -1,0 +1,102 @@
+{
+  "team": "Hamba Allah",
+  "folder": "102_aditadji21-sudo__siagaku-magma",
+  "row_original": 102,
+  "live_row": 101,
+  "commit": "e35d9e4 2026-12-13 18:25:20 +0700",
+  "parts": [
+    {"path": "backend/ + worker_entry.py", "stack": "python", "role": "backend"},
+    {"path": "frontend/", "stack": "other", "role": "frontend"}
+  ],
+  "deploy": "wrangler.jsonc (Cloudflare Python Worker, main worker_entry.py -> backend.app; ASSETS binding serves frontend/). README: 'dipakai untuk demo lomba'. Dockerfile is an alternative path.",
+  "size": {
+    "own_code_files": 20,
+    "own_code_lines": 2764,
+    "generated_or_vendored_excluded": ["backend/data_embed.py (generated base64, 1101 code lines)", "frontend/vendor/leaflet (Leaflet)", "frontend/kit (Taste Skill 2.5.1 copy, MIT)", "JSON data/fixtures", "tests"]
+  },
+  "largest_files": [
+    {"path": "backend/data_embed.py", "lines": 1105},
+    {"path": "frontend/js/app.js", "lines": 971},
+    {"path": "backend/domain.py", "lines": 353},
+    {"path": "backend/runtime.py", "lines": 288},
+    {"path": "backend/app.py", "lines": 222}
+  ],
+  "tests": {"present": true, "files": 2, "covers_core_logic": true, "cases": 12, "assertions": 29},
+  "ci_or_lint": {"ci": true, "lint_or_format_config": false},
+  "lockfile": {"present": true, "paths": ["uv.lock", "package-lock.json"]},
+  "env_template": {"present": true, "path": ".env.example"},
+  "secrets": {"tool": "gitleaks", "hits": []},
+  "client_side_magma": {"found": false, "evidence": ["frontend/js/app.js only links to magma.esdm.go.id; data from own /api/*"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["backend/app.py:92-93 lat/lon bounds", "backend/app.py:85-89 _kode", "backend/wms.py:109 valid()"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "backend/magma.py", "line": 83, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/magma.py", "line": 104, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/magma.py", "line": 126, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/wms.py", "line": 86, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/wms.py", "line": 162, "timeout": true, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "backend/domain.py", "line": 244},
+    {"file": "frontend/js/papan.js", "line": 94},
+    {"file": "frontend/js/papan.js", "line": 135},
+    {"file": "frontend/js/papan.js", "line": 54}
+  ],
+  "architecture": {"layers_present": ["routes (app.py)", "domain/service (domain.py)", "MAGMA client (magma.py)", "store (store.py)", "scheduler (sync.py)", "runtime adapter (runtime.py)", "WMS proxy (wms.py)"], "data_logic_inside_ui_or_routes": false, "evidence": ["backend/app.py:103-147 routes delegate to domain.*"]},
+  "hardcoded_env_values": [
+    {"file": "backend/wms.py", "line": 17, "value_kind": "public PVMBG WMS endpoint (vsi.esdm.go.id/data/...) not read from MAGMA_BASE_URL; public endpoint, not counted"}
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": false, "broken": ["Dockerfile:5-6 COPY/pip install requirements.txt, file not in repo; README 'docker build -t siagaku .' fails"]},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [
+    {"rule": "insecure-innerhtml / insecure-document-method", "file": "frontend/js/app.js", "line": 800, "severity": "ERROR (false positive: svgSimbol with constant args)"},
+    {"rule": "insecure-innerhtml / insecure-document-method", "file": "frontend/js/app.js", "line": 824, "severity": "ERROR (false positive: constant list of symbol kinds)"}
+  ]},
+  "osv": {"db_version": "pinned offline", "high_or_critical_direct": []},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 0 hits; .env.example values empty; wrangler.jsonc has only account_id/KV id (not secrets), MAGMA secrets via wrangler secret put"},
+    "I2": {"result": "no", "evidence": ".env.example present with MAGMA_BASE_URL/APP_ID/SECRET_KEY/RATE_PER_MIN"},
+    "I3": {"result": "no", "evidence": "backend/app.py: all routes read-only GET, no admin function"},
+    "I4": {"result": "no", "evidence": "backend/app.py: no upload route"},
+    "I5": {"result": "no", "evidence": "backend/app.py:92-93,118 Query ge/le bounds; app.py:85-89 _kode check; wms.py:109 valid() on tile coords"},
+    "I6": {"result": "no", "evidence": "APP_URL https://siagaku.my.id/"},
+    "I7": {"result": "no", "evidence": "frontend calls only own /api/*; MAGMA calls server-side in backend/magma.py; client only links/public images"},
+    "I8": {"result": "no", "evidence": "osv.json results [] (uv.lock 34 pkgs, package-lock 137 pkgs)"},
+    "I9": {"result": "no", "evidence": "README.md:61-68 pip-audit + npm audit results documented"},
+    "I10": {"result": "no", "evidence": "semgrep innerHTML hits app.js:800,824 read: svgSimbol() with constant args, not user/API data; no other ERROR"},
+    "I11": {"result": "no", "evidence": "magma.py:82-90,103-116,125-132 HttpError->MagmaError, status checks; sync.py:43-44 catches+logs; app.py:119-124 503"},
+    "I12": {"result": "no", "evidence": "runtime.py:136-137 AbortController timer, runtime.py:161,183 httpx timeout; callers pass timeout=15/20"},
+    "I13": {"result": "no", "evidence": "domain.py:244 except Exception: loc=cached (no log) is optional enrichment: main zone from WMS (domain.py:263), and if WMS also fails frontend app.js:465,469 shows 'belum bisa dicek'; wms.py:87/163 return None -> 502 (app.py:162) or tersedia:False message (domain.py:166) / 'gagal' list (domain.py:223); papan.js:94/135/54 optional read-aloud/evacuation panel"},
+    "I14": {"result": "no", "evidence": "domain.py uses .get() with defaults throughout (67-76, 86-104, 134-149, 246-279); magma.py:91-92 data['token'] inside sync try/except that logs (sync.py:43)"},
+    "I15": {"result": "no", "evidence": "routes in app.py delegate to domain.py/magma.py/wms.py/store.py service modules"},
+    "I16": {"result": "yes", "evidence": "frontend/js/app.js 873 scc code lines (>800); own JS 1094 of ~2764 own code lines (~40%)"},
+    "I17": {"result": "no", "evidence": "file list: no node_modules/dist/APK/zips/IDE/logs; vendored leaflet and kit are source libs"},
+    "I18": {"result": "no", "evidence": "magma.py:36 base URL from config; wms.py:17 hard-codes public PVMBG WMS endpoint (public endpoint, not counted); runtime.py:170-174 synthetic internal cache URLs"},
+    "I19": {"result": "no", "evidence": "uv.lock (Python), package-lock.json (JS) present"},
+    "I20": {"result": "yes", "evidence": "Dockerfile:5-6 COPY requirements.txt + pip install -r requirements.txt, no requirements.txt in repo; README.md 'Deploy (Docker)' documents docker build -t siagaku ."}
+  },
+  "practices_checked": {
+    "P1": {"result": "no", "evidence": "backend/app.py:54,65-72 per-IP limit only on /api/cek-titik, /api/arah-ungsi, /api/geologi-titik (3 of ~14 API routes; /api/gunung, /api/naskah, /api/wms/* etc. unlimited) - not general API. wms.py:35,48-55 is an outbound limit. Borderline."},
+    "P2": {"result": "yes", "evidence": "backend/app.py:58-77 middleware sets CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy; live via wrangler.jsonc main worker_entry.py -> backend.app (worker_entry.py:17,24). Static files via ASSETS binding do not pass this middleware."},
+    "P3": {"result": "yes", "evidence": "backend/app.py:92-93 LAT/LON bounds used in Query at app.py:118,128,133; app.py:85-89 _kode"},
+    "P4": {"result": "no", "evidence": "logging present (app.py:27, magma.py:21, sync.py:44) but no central error handler (no exception_handler/global middleware for errors in app.py); per-route HTTPException only"},
+    "P5": {"result": "yes", "evidence": "tests/test_aturan.py: 12 test cases, 29 assert lines, call backend.app via TestClient and domain/wms functions (e.g. :31-36, :68-71, :121-123)"},
+    "P6": {"result": "yes", "evidence": ".github/workflows/uji.yml job test runs pytest -q tests; job audit runs pip-audit + npm audit"},
+    "P7": {"result": "yes", "evidence": "backend/app.py:196-200 GET /health with magma_terhubung, cache_age_s"}
+  },
+  "unlisted": [
+    "backend/app.py:53,65-72 rate-limit dict RATE keyed by IP never pruned (memory growth) and per-isolate in Workers",
+    "Security headers not applied to static assets served by Cloudflare ASSETS binding (no _headers file)",
+    ".env.example MAGMA_MODE=mock is unused by code (stale config)",
+    "README: digitised evacuation symbols 'STATUS: belum diperiksa tim' (data accuracy, other aspect)"
+  ],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "PROPRIETARY: Cloudflare Workers + KV + Cron Triggers used for the live demo; disclosed in README section 10.5, approval said to be requested, not shown.",
+    "Live deploy is wrangler.jsonc (Cloudflare Python Worker); README says python_modules/ must be vendored before deploy (gitignored, documented build step, not counted).",
+    "No history check (shallow clone)."
+  ]
+}

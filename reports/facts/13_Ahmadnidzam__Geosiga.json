@@ -315,8 +315,9 @@
       "evidence": "MagmaClient.php:66-70,89-104 wraps failures in MagmaException; HazardFetcher.php:63-72 try/catch records error in SourceState; BmkgClient.php:289-293; ZaiClient.php:19-33; mobile geosiga_api.dart:49-70 falls back to cache"
     },
     "I12": {
-      "result": "no",
-      "evidence": "MagmaClient.php:151 timeout(config); BmkgClient.php:290; HazardMap.php:246 timeout(12); ZaiClient.php:20; SmsGateway.php:62; FcmPush.php:15,60; geosiga_api.dart:52,91,116. Only exception: offline_model.dart:113 large model download (UNLISTED)"
+      "result": "yes",
+      "evidence": "mobile/lib/features/assistant/offline_model.dart:113 http.Client().send(GET) to the Hugging Face model URL (default at :26-30) and the stream loop at :118 have no .timeout(); Dart http has no default timeout. All other external calls are timed: server MagmaClient.php:150-151 timeout(config magma.timeout=30), BmkgClient.php:113, HazardMap.php:246 timeout(12), ZaiClient.php:20, SmsGateway.php:20, FcmPush.php:15,60 (Laravel Http also has a 30 s default); mobile geosiga_api.dart:52,80,91,116 (own backend, timed); tools/map-assets/build_magelang.py:74 urlopen timeout=180.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=yes;"
     },
     "I13": {
       "result": "no",

@@ -4,91 +4,352 @@
   "row_original": 97,
   "live_row": 96,
   "commit": "80929af 2026-12-13 23:43:37 +0700 (shallow clone)",
-  "parts": [{"path": ".", "stack": "node", "role": "fullstack"}],
-  "deploy_config": "vercel.json (Vercel; Nuxt 4 / Nitro server routes + cron schedule for token refresh)",
-  "size": {"own_code_files": 58, "own_code_lines": 14774, "generated_or_vendored_excluded": ["package-lock.json"], "note": "scc: TypeScript 7821, JavaScript 5176 (mostly tests/*.mjs), Vue 1405, CSS 204"},
-  "largest_files": [
-    {"path": "server/utils/aiSimplifier.ts", "lines": 1455},
-    {"path": "app/composables/useMerapiTts.ts", "lines": 952},
-    {"path": "server/utils/wmsCache.ts", "lines": 839},
-    {"path": "server/utils/magma.ts", "lines": 807},
-    {"path": "server/utils/magmaTokenStore.ts", "lines": 646}
+  "parts": [
+    {
+      "path": ".",
+      "stack": "node",
+      "role": "fullstack"
+    }
   ],
-  "tests": {"present": true, "files": 10, "covers_core_logic": true, "test_cases": 76, "assertions": 753},
-  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
-  "lockfile": {"present": true, "paths": ["package-lock.json"]},
-  "env_template": {"present": true, "path": ".env.example"},
-  "secrets": {"tool": "gitleaks", "hits": [{"file": "tests/external-logger.test.mjs", "line": 511, "kind": "jwt", "real_or_placeholder": "placeholder (well-known jwt.io sample token used as a redaction test fixture)"}]},
-  "client_side_magma": {"found": false, "evidence": ["app/ has no MAGMA host refs; client calls only /api/merapi/* (app/composables/useMerapiReport.ts:103, useMerapiTts.ts:203)"]},
+  "deploy_config": "vercel.json (Vercel; Nuxt 4 / Nitro server routes + cron schedule for token refresh)",
+  "size": {
+    "own_code_files": 58,
+    "own_code_lines": 14774,
+    "generated_or_vendored_excluded": [
+      "package-lock.json"
+    ],
+    "note": "scc: TypeScript 7821, JavaScript 5176 (mostly tests/*.mjs), Vue 1405, CSS 204"
+  },
+  "largest_files": [
+    {
+      "path": "server/utils/aiSimplifier.ts",
+      "lines": 1455
+    },
+    {
+      "path": "app/composables/useMerapiTts.ts",
+      "lines": 952
+    },
+    {
+      "path": "server/utils/wmsCache.ts",
+      "lines": 839
+    },
+    {
+      "path": "server/utils/magma.ts",
+      "lines": 807
+    },
+    {
+      "path": "server/utils/magmaTokenStore.ts",
+      "lines": 646
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 10,
+    "covers_core_logic": true,
+    "test_cases": 76,
+    "assertions": 753
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [
+      {
+        "file": "tests/external-logger.test.mjs",
+        "line": 511,
+        "kind": "jwt",
+        "real_or_placeholder": "placeholder (well-known jwt.io sample token used as a redaction test fixture)"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "app/ has no MAGMA host refs; client calls only /api/merapi/* (app/composables/useMerapiReport.ts:103, useMerapiTts.ts:203)"
+    ]
+  },
   "public_admin_routes": [],
   "public_upload_routes": [],
-  "input_validation": {"where": ["server/api/merapi/report.get.ts:15 (cachedReportId regex)", "server/utils/wmsHttp.ts:10 + server/api/merapi/wms/tile.get.ts:10 (integer coords, grid bounds, layer allowlist)", "server/api/merapi/tts.post.ts:54-100 (16 KB body cap, JSON object check)", "server/utils/edgeTts.ts:177-200 (voice allowlist, text type and length)", "server/utils/telemetry.ts:29-61 (exact-key schema)"], "upload_limits": "n/a"},
+  "input_validation": {
+    "where": [
+      "server/api/merapi/report.get.ts:15 (cachedReportId regex)",
+      "server/utils/wmsHttp.ts:10 + server/api/merapi/wms/tile.get.ts:10 (integer coords, grid bounds, layer allowlist)",
+      "server/api/merapi/tts.post.ts:54-100 (16 KB body cap, JSON object check)",
+      "server/utils/edgeTts.ts:177-200 (voice allowlist, text type and length)",
+      "server/utils/telemetry.ts:29-61 (exact-key schema)"
+    ],
+    "upload_limits": "n/a"
+  },
   "outbound_calls": [
-    {"file": "server/utils/magma.ts", "line": 623, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "server/utils/magma.ts", "line": 445, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "server/utils/magmaTokenStore.ts", "line": 244, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "server/utils/wmsCache.ts", "line": 362, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "server/utils/wmsCache.ts", "line": 590, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "server/utils/aiSimplifier.ts", "line": 1254, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "server/utils/edgeTts.ts", "line": 272, "timeout": true, "error_handled": true, "response_checked": true}
+    {
+      "file": "server/utils/magma.ts",
+      "line": 623,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server/utils/magma.ts",
+      "line": 445,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server/utils/magmaTokenStore.ts",
+      "line": 244,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server/utils/wmsCache.ts",
+      "line": 362,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server/utils/wmsCache.ts",
+      "line": 590,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server/utils/aiSimplifier.ts",
+      "line": 1254,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server/utils/edgeTts.ts",
+      "line": 272,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
   ],
   "empty_catch_sites": [
-    {"file": "server/utils/wmsCache.ts", "line": 188, "note": "stream cancel, best-effort"},
-    {"file": "server/utils/externalLogger.ts", "line": 413, "note": "stream cancel, best-effort"},
-    {"file": "app/composables/useMerapiReport.ts", "line": 28, "note": "telemetry POST, best-effort"},
-    {"file": "app/composables/useAccessibilityMode.ts", "line": 17, "note": "telemetry POST, best-effort"},
-    {"file": "public/sw.js", "line": 118, "note": "cache.put, best-effort"},
-    {"file": "server/utils/aiSimplifier.ts", "line": 689, "note": "ignore non-JSON model metadata, optional enrichment"}
+    {
+      "file": "server/utils/wmsCache.ts",
+      "line": 188,
+      "note": "stream cancel, best-effort"
+    },
+    {
+      "file": "server/utils/externalLogger.ts",
+      "line": 413,
+      "note": "stream cancel, best-effort"
+    },
+    {
+      "file": "app/composables/useMerapiReport.ts",
+      "line": 28,
+      "note": "telemetry POST, best-effort"
+    },
+    {
+      "file": "app/composables/useAccessibilityMode.ts",
+      "line": 17,
+      "note": "telemetry POST, best-effort"
+    },
+    {
+      "file": "public/sw.js",
+      "line": 118,
+      "note": "cache.put, best-effort"
+    },
+    {
+      "file": "server/utils/aiSimplifier.ts",
+      "line": 689,
+      "note": "ignore non-JSON model metadata, optional enrichment"
+    }
   ],
-  "architecture": {"layers_present": ["server/api routes (thin)", "server/utils services (magma, token store, AI simplifier, guardrail, WMS cache, TTS, logger)", "app/composables (client data/cache)", "app/components (UI)", "shared types/constants"], "data_logic_inside_ui_or_routes": false, "evidence": ["server/api/merapi/report.get.ts:30-44 delegates to server/utils/magmaTokenStore.ts and server/utils/magma.ts"]},
+  "architecture": {
+    "layers_present": [
+      "server/api routes (thin)",
+      "server/utils services (magma, token store, AI simplifier, guardrail, WMS cache, TTS, logger)",
+      "app/composables (client data/cache)",
+      "app/components (UI)",
+      "shared types/constants"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "server/api/merapi/report.get.ts:30-44 delegates to server/utils/magmaTokenStore.ts and server/utils/magma.ts"
+    ]
+  },
   "hardcoded_env_values": [
-    {"file": "nuxt.config.ts", "line": 41, "value_kind": "MAGMA base URL default, overridable by MAGMA_API_BASE_URL (not I18)"},
-    {"file": "server/utils/wmsCache.ts", "line": 229, "value_kind": "public OSM tile URL (not I18)"},
-    {"file": "server/utils/wmsCache.ts", "line": 236, "value_kind": "public Esri ArcGIS tile URL (not I18)"}
+    {
+      "file": "nuxt.config.ts",
+      "line": 41,
+      "value_kind": "MAGMA base URL default, overridable by MAGMA_API_BASE_URL (not I18)"
+    },
+    {
+      "file": "server/utils/wmsCache.ts",
+      "line": 229,
+      "value_kind": "public OSM tile URL (not I18)"
+    },
+    {
+      "file": "server/utils/wmsCache.ts",
+      "line": 236,
+      "value_kind": "public Esri ArcGIS tile URL (not I18)"
+    }
   ],
   "junk_committed": [],
-  "entry_points_resolve": {"ok": true, "broken": []},
-  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": []},
-  "osv": {"db_version": "pinned offline db", "high_or_critical_direct": [], "high_or_critical_transitive_runtime": [{"package": "zod 4.1.11", "id": "GHSA-mrhx-c7xc-m3w5", "path": "@vercel/blob (dependency) -> @vercel/oidc -> @vercel/cli-config -> zod; package-lock.json:2909-2917, 8660; not marked dev"}], "other": "nuxt 4.7.1 / @nuxt/nitro-server 4.7.1 medium-only"},
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": []
+  },
+  "osv": {
+    "db_version": "pinned offline db",
+    "high_or_critical_direct": [],
+    "high_or_critical_transitive_runtime": [
+      {
+        "package": "zod 4.1.11",
+        "id": "GHSA-mrhx-c7xc-m3w5",
+        "path": "@vercel/blob (dependency) -> @vercel/oidc -> @vercel/cli-config -> zod; package-lock.json:2909-2917, 8660; not marked dev"
+      }
+    ],
+    "other": "nuxt 4.7.1 / @nuxt/nitro-server 4.7.1 medium-only"
+  },
   "demo_url_scheme": "https",
   "docs_dependency_scan_present": false,
   "mistakes_checked": {
-    "I1": {"result": "no", "evidence": "gitleaks only hit tests/external-logger.test.mjs:511 = jwt.io sample token in a redaction test; .env.example values empty; no demo login in README.md/AGENTS.md"},
-    "I2": {"result": "no", "evidence": ".env.example:1-22 lists MAGMA/AI/CRON/LOG variables with empty values"},
-    "I3": {"result": "no", "evidence": "only privileged route server/api/internal/refresh-magma-token.post.ts:13 checks CRON_SECRET bearer via timingSafeEqual (magmaTokenStore.ts:74-96); telemetry.get.ts returns anonymous counters only"},
-    "I4": {"result": "N/A", "evidence": "no upload routes in server/api/"},
-    "I5": {"result": "no", "evidence": "report.get.ts:15 regex on cachedReportId; wmsHttp.ts:10 integer coords + tile.get.ts:10 grid/layer allowlist; tts.post.ts:54-100 body size cap; edgeTts.ts:177-200 voice allowlist and text length; telemetry.ts:29-61 exact schema"},
-    "I6": {"result": "no", "evidence": "APP_URL https://hackathon-kementrian-esdm.vercel.app/"},
-    "I7": {"result": "no", "evidence": "MAGMA calls only in server/utils/magma.ts and magmaTokenStore.ts; client uses /api/merapi/report (app/composables/useMerapiReport.ts:103,141); WMS tiles proxied via server (server/api/merapi/wms/tile.get.ts)"},
-    "I8": {"result": "yes", "evidence": "osv.json: zod 4.1.11 GHSA-mrhx-c7xc-m3w5 HIGH (8.2); runtime transitive via @vercel/blob -> @vercel/oidc -> @vercel/cli-config (package-lock.json:2889, 2963, 2909-2917, 8660), not dev"},
-    "I9": {"result": "yes", "evidence": "README.md (Nuxt starter template) and AGENTS.md contain no npm audit / osv / dependency scan result; grep audit|vulnerab|osv|snyk returned nothing"},
-    "I10": {"result": "no", "evidence": "semgrep ERROR findings 0; no CORS config; nuxt devtools only in dev"},
-    "I11": {"result": "no", "evidence": "magma.ts:622-652, 654-757 try/catch + status handling mapped to MagmaUpstreamError; report.get.ts:45-69 converts to createError; AI and TTS failures fall back with logs (aiSimplifier.ts:1419, edgeTts.ts:282)"},
-    "I12": {"result": "no", "evidence": "AbortSignal.timeout on magma.ts:630, 448, magmaTokenStore.ts:248, wmsCache.ts:362, 590; OpenAI client timeout aiSimplifier.ts:1257; edgeTts.ts:272 withHardTimeout; client fetch timeouts useMerapiReport.ts:142, useMerapiTts.ts:195"},
-    "I13": {"result": "no", "evidence": "silent catches are best-effort only: stream cancel (wmsCache.ts:188, externalLogger.ts:413), telemetry POST (useMerapiReport.ts:28), SW cache.put (public/sw.js:118), optional model metadata parse (aiSimplifier.ts:689). Report fetch failure on client sets visible notice (useMerapiReport.ts:116,126,130) and labelled simulation origin; server catches log + error status"},
-    "I14": {"result": "no", "evidence": "magma.ts:273-310 normalizeMagmaVarItem checks object shape and required fields, throws 502 otherwise; location remark uses optional chaining (magma.ts:470)"},
-    "I15": {"result": "no", "evidence": "routes are thin (report.get.ts) and delegate to server/utils/* service modules; client logic in app/composables/*"},
-    "I16": {"result": "yes", "evidence": "server/utils/aiSimplifier.ts: 1455 lines, ~1312 non-blank non-comment lines (scc.json has no per-file data; counted by line filter), TypeScript = 7821 of 14774 scc code lines (>50%, more excluding JS tests); also app/composables/useMerapiTts.ts ~842"},
-    "I17": {"result": "no", "evidence": "git ls-files: no node_modules/.nuxt/.output/dist/logs/IDE folders/binaries; .gitignore:1-26 excludes them"},
-    "I18": {"result": "no", "evidence": "MAGMA base URL is default overridable via MAGMA_API_BASE_URL (report.get.ts:24-26, nuxt.config.ts:41); OSM/Esri tile URLs are public third-party endpoints (wmsCache.ts:229,236)"},
-    "I19": {"result": "no", "evidence": "package-lock.json present for the single runtime part"},
-    "I20": {"result": "no", "evidence": "package.json scripts: nuxt build/dev/generate/preview, magma:gettoken -> scripts/fetch-magma-token.mjs (exists), test -> node --test (tests/ exists); #shared imports resolve to shared/"}
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks only hit tests/external-logger.test.mjs:511 = jwt.io sample token in a redaction test; .env.example values empty; no demo login in README.md/AGENTS.md"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example:1-22 lists MAGMA/AI/CRON/LOG variables with empty values"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "only privileged route server/api/internal/refresh-magma-token.post.ts:13 checks CRON_SECRET bearer via timingSafeEqual (magmaTokenStore.ts:74-96); telemetry.get.ts returns anonymous counters only"
+    },
+    "I4": {
+      "result": "N/A",
+      "evidence": "no upload routes in server/api/"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "report.get.ts:15 regex on cachedReportId; wmsHttp.ts:10 integer coords + tile.get.ts:10 grid/layer allowlist; tts.post.ts:54-100 body size cap; edgeTts.ts:177-200 voice allowlist and text length; telemetry.ts:29-61 exact schema"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://hackathon-kementrian-esdm.vercel.app/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "MAGMA calls only in server/utils/magma.ts and magmaTokenStore.ts; client uses /api/merapi/report (app/composables/useMerapiReport.ts:103,141); WMS tiles proxied via server (server/api/merapi/wms/tile.get.ts)"
+    },
+    "I8": {
+      "result": "yes",
+      "evidence": "osv.json: zod 4.1.11 GHSA-mrhx-c7xc-m3w5 HIGH (8.2); runtime transitive via @vercel/blob -> @vercel/oidc -> @vercel/cli-config (package-lock.json:2889, 2963, 2909-2917, 8660), not dev"
+    },
+    "I9": {
+      "result": "yes",
+      "evidence": "README.md (Nuxt starter template) and AGENTS.md contain no npm audit / osv / dependency scan result; grep audit|vulnerab|osv|snyk returned nothing"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep ERROR findings 0; no CORS config; nuxt devtools only in dev"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "magma.ts:622-652, 654-757 try/catch + status handling mapped to MagmaUpstreamError; report.get.ts:45-69 converts to createError; AI and TTS failures fall back with logs (aiSimplifier.ts:1419, edgeTts.ts:282)"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "Server external calls all timed: MAGMA var report server/utils/magma.ts:623 AbortSignal.timeout(MAGMA_TIMEOUT_MS) :630; MAGMA location remark :445 timeout :448; MAGMA login server/utils/magmaTokenStore.ts:244 timeout :248; WMS tiles server/utils/wmsCache.ts:359 timeout :362; OSM/ArcGIS basemap tiles wmsCache.ts:584 timeout :590; LLM model catalog server/utils/aiSimplifier.ts:438 timeout :444; OpenAI client timeout aiSimplifier.ts:1254-1257 plus per-attempt AbortSignal.timeout :972/:976; Edge TTS wrapped in withHardTimeout server/utils/edgeTts.ts:272. Browser fetches (app/composables/useMerapiTts.ts:203, useMerapiReport.ts:24, useAccessibilityMode.ts:13) and public/sw.js go to the team's own Nuxt server routes.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "silent catches are best-effort only: stream cancel (wmsCache.ts:188, externalLogger.ts:413), telemetry POST (useMerapiReport.ts:28), SW cache.put (public/sw.js:118), optional model metadata parse (aiSimplifier.ts:689). Report fetch failure on client sets visible notice (useMerapiReport.ts:116,126,130) and labelled simulation origin; server catches log + error status"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "magma.ts:273-310 normalizeMagmaVarItem checks object shape and required fields, throws 502 otherwise; location remark uses optional chaining (magma.ts:470)"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "routes are thin (report.get.ts) and delegate to server/utils/* service modules; client logic in app/composables/*"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "server/utils/aiSimplifier.ts: 1455 lines, ~1312 non-blank non-comment lines (scc.json has no per-file data; counted by line filter), TypeScript = 7821 of 14774 scc code lines (>50%, more excluding JS tests); also app/composables/useMerapiTts.ts ~842"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "git ls-files: no node_modules/.nuxt/.output/dist/logs/IDE folders/binaries; .gitignore:1-26 excludes them"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "MAGMA base URL is default overridable via MAGMA_API_BASE_URL (report.get.ts:24-26, nuxt.config.ts:41); OSM/Esri tile URLs are public third-party endpoints (wmsCache.ts:229,236)"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json present for the single runtime part"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "package.json scripts: nuxt build/dev/generate/preview, magma:gettoken -> scripts/fetch-magma-token.mjs (exists), test -> node --test (tests/ exists); #shared imports resolve to shared/"
+    }
   },
   "practices_checked": {
-    "P1": {"result": "no", "evidence": "deploy = vercel.json; only rate limit is per-IP on TTS route (server/api/merapi/tts.post.ts:17-52,104); report/WMS/telemetry routes have no inbound limit (magma.ts:589 cooldown is outbound MAGMA throttling)"},
-    "P2": {"result": "no", "evidence": "deploy = vercel.json (no headers); nuxt.config.ts:52-63 routeRules only Cache-Control/Content-Type; only X-Content-Type-Options nosniff on WMS tile responses (server/utils/wmsHttp.ts:34) - no app-wide security headers or CSRF; borderline"},
-    "P3": {"result": "yes", "evidence": "deploy = vercel.json (Nuxt server routes); bounds/schema checks wired in handlers: server/api/merapi/report.get.ts:15 regex, server/utils/wmsHttp.ts:10 + server/api/merapi/wms/tile.get.ts:10 grid/layer allowlist, server/api/telemetry.post.ts:14 -> server/utils/telemetry.ts:29-61 exact schema, server/utils/edgeTts.ts:177-200 voice allowlist + length bounds"},
-    "P4": {"result": "no", "evidence": "deploy = vercel.json; structured logger exists (server/utils/externalLogger.ts, used e.g. report.get.ts:58) but no own central error handler (no nitro errorHandler, no server/plugins or middleware); each route maps errors itself"},
-    "P5": {"result": "yes", "evidence": "tests/*.test.mjs: 10 files, 76 test cases, ~753 assert.* calls; import own code e.g. tests/magma-normalizer.test.mjs:3-11 imports server/utils/magma.ts; package.json:15 test = node --test"},
-    "P6": {"result": "no", "evidence": "no .github/ or other CI config; no lint config"},
-    "P7": {"result": "no", "evidence": "server/api has no health/readiness route (only merapi/*, telemetry, internal/refresh-magma-token)"}
+    "P1": {
+      "result": "no",
+      "evidence": "deploy = vercel.json; only rate limit is per-IP on TTS route (server/api/merapi/tts.post.ts:17-52,104); report/WMS/telemetry routes have no inbound limit (magma.ts:589 cooldown is outbound MAGMA throttling)"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "deploy = vercel.json (no headers); nuxt.config.ts:52-63 routeRules only Cache-Control/Content-Type; only X-Content-Type-Options nosniff on WMS tile responses (server/utils/wmsHttp.ts:34) - no app-wide security headers or CSRF; borderline"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "deploy = vercel.json (Nuxt server routes); bounds/schema checks wired in handlers: server/api/merapi/report.get.ts:15 regex, server/utils/wmsHttp.ts:10 + server/api/merapi/wms/tile.get.ts:10 grid/layer allowlist, server/api/telemetry.post.ts:14 -> server/utils/telemetry.ts:29-61 exact schema, server/utils/edgeTts.ts:177-200 voice allowlist + length bounds"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "deploy = vercel.json; structured logger exists (server/utils/externalLogger.ts, used e.g. report.get.ts:58) but no own central error handler (no nitro errorHandler, no server/plugins or middleware); each route maps errors itself"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "tests/*.test.mjs: 10 files, 76 test cases, ~753 assert.* calls; import own code e.g. tests/magma-normalizer.test.mjs:3-11 imports server/utils/magma.ts; package.json:15 test = node --test"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/ or other CI config; no lint config"
+    },
+    "P7": {
+      "result": "no",
+      "evidence": "server/api has no health/readiness route (only merapi/*, telemetry, internal/refresh-magma-token)"
+    }
   },
   "unlisted": [
     "README.md is the unchanged Nuxt Minimal Starter template; real project docs live in AGENTS.md (documentation aspect)",
     "In-memory rate-limit, caches and telemetry counters per serverless instance on Vercel (not shared across instances)",
     "app/composables/useMerapiTts.ts ~842 non-blank lines (second large file)"
   ],
-  "flags": ["PROPRIETARY", "NO-HISTORY"],
+  "flags": [
+    "PROPRIETARY",
+    "NO-HISTORY"
+  ],
   "flag_notes": {
     "PROPRIETARY": "Microsoft Edge read-aloud TTS via node-edge-tts (server/utils/edgeTts.ts:2); Esri ArcGIS World_Topo_Map basemap fallback (server/utils/wmsCache.ts:236); Vercel Blob token storage (server/utils/magmaTokenStore.ts:2); OpenAI-compatible AI endpoint configurable via AI_BASE_URL. No alternative/approval documentation checked beyond AGENTS.md (none stated).",
     "NO-HISTORY": "shallow clone (.git/shallow)"

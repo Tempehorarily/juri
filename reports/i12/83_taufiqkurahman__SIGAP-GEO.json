@@ -1,0 +1,8 @@
+{
+  "folder": "83_taufiqkurahman__SIGAP-GEO",
+  "result": "yes",
+  "evidence": "server.js:131 fetch(loginUrl, {method: 'POST'}) to https://vsi.esdm.go.id/data/api/login/stakeholder (MAGMA) with no signal/AbortSignal; server.js:273-274 fetch() to data.bmkg.go.id gempaterkini/gempadirasakan with no options; also server.js:68 (api.ipify.org), :164, :199, :235 (MAGMA data) the same. Node global fetch has no default timeout and no timeout setting exists anywhere in server.js.",
+  "old": "yes",
+  "reason_if_changed": "",
+  "notes": ""
+}

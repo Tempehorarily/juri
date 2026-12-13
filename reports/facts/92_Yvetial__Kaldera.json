@@ -5,61 +5,279 @@
   "live_row": 91,
   "commit": "55d1aa6 2026-12-13 23:52:43 +0700",
   "parts": [
-    {"path": "backend", "stack": "python", "role": "backend"},
-    {"path": "frontend", "stack": "node", "role": "frontend"}
+    {
+      "path": "backend",
+      "stack": "python",
+      "role": "backend"
+    },
+    {
+      "path": "frontend",
+      "stack": "node",
+      "role": "frontend"
+    }
   ],
-  "size": {"own_code_files": 300, "own_code_lines": 28900, "generated_or_vendored_excluded": ["frontend/package-lock.json", "backend/tests/fixtures/magma (fixtures)", "backend/data/trails/catalog.json (data)", "backend/app/ml/hypothermia_hgb.joblib (model artifact)"]},
+  "size": {
+    "own_code_files": 300,
+    "own_code_lines": 28900,
+    "generated_or_vendored_excluded": [
+      "frontend/package-lock.json",
+      "backend/tests/fixtures/magma (fixtures)",
+      "backend/data/trails/catalog.json (data)",
+      "backend/app/ml/hypothermia_hgb.joblib (model artifact)"
+    ]
+  },
   "largest_files": [
-    {"path": "frontend/src/pages/account-page.tsx", "lines": 771},
-    {"path": "frontend/src/types/api.ts", "lines": 674},
-    {"path": "frontend/src/pages/hiking-mode-page.tsx", "lines": 643},
-    {"path": "backend/app/api/analysis.py", "lines": 524},
-    {"path": "backend/app/magma/client.py", "lines": 509}
+    {
+      "path": "frontend/src/pages/account-page.tsx",
+      "lines": 771
+    },
+    {
+      "path": "frontend/src/types/api.ts",
+      "lines": 674
+    },
+    {
+      "path": "frontend/src/pages/hiking-mode-page.tsx",
+      "lines": 643
+    },
+    {
+      "path": "backend/app/api/analysis.py",
+      "lines": 524
+    },
+    {
+      "path": "backend/app/magma/client.py",
+      "lines": 509
+    }
   ],
-  "tests": {"present": true, "files": 28, "covers_core_logic": true, "py_cases": 93, "py_asserts": 319, "ts_cases": 77, "ts_expects": 226},
-  "ci_or_lint": {"ci": false, "lint_or_format_config": true},
-  "lockfile": {"present": true, "paths": ["frontend/package-lock.json"], "missing": ["requirements.txt (python backend) uses only >= ranges, no lock"]},
-  "env_template": {"present": true, "path": ".env.example"},
-  "secrets": {"tool": "gitleaks", "hits": [
-    {"file": "frontend/src/lib/notification-center.ts", "line": 22, "kind": "generic-api-key", "real_or_placeholder": "false positive: localStorage key name"},
-    {"file": "frontend/src/lib/notification-center.ts", "line": 23, "kind": "generic-api-key", "real_or_placeholder": "false positive: localStorage key name"},
-    {"file": "frontend/src/lib/plan-store.ts", "line": 150, "kind": "generic-api-key", "real_or_placeholder": "false positive: localStorage key name"},
-    {"file": "frontend/src/hooks/use-hazard-watch.ts", "line": 29, "kind": "generic-api-key", "real_or_placeholder": "false positive: localStorage key name"}
-  ]},
-  "client_side_magma": {"found": false, "evidence": ["frontend only calls same-origin /api (frontend/src/services/api.ts:95); MAGMA host appears only as a help link frontend/src/pages/help-page.tsx:142"]},
+  "tests": {
+    "present": true,
+    "files": 28,
+    "covers_core_logic": true,
+    "py_cases": 93,
+    "py_asserts": 319,
+    "ts_cases": 77,
+    "ts_expects": 226
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": true
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "frontend/package-lock.json"
+    ],
+    "missing": [
+      "requirements.txt (python backend) uses only >= ranges, no lock"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [
+      {
+        "file": "frontend/src/lib/notification-center.ts",
+        "line": 22,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "false positive: localStorage key name"
+      },
+      {
+        "file": "frontend/src/lib/notification-center.ts",
+        "line": 23,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "false positive: localStorage key name"
+      },
+      {
+        "file": "frontend/src/lib/plan-store.ts",
+        "line": 150,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "false positive: localStorage key name"
+      },
+      {
+        "file": "frontend/src/hooks/use-hazard-watch.ts",
+        "line": 29,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "false positive: localStorage key name"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "frontend only calls same-origin /api (frontend/src/services/api.ts:95); MAGMA host appears only as a help link frontend/src/pages/help-page.tsx:142"
+    ]
+  },
   "public_admin_routes": [],
   "public_upload_routes": [],
-  "input_validation": {"where": ["backend/app/security/validators.py (pydantic StrictModel extra=forbid, bounds)", "backend/app/plans/routes.py:65 validate(PlanCreate)", "backend/app/api/account.py:158 validate(HikeRecordInput)", "backend/app/api/terrain.py:219-223 tile bounds", "backend/app/api/geo.py:196-201 clamped query params"], "upload_limits": "both"},
+  "input_validation": {
+    "where": [
+      "backend/app/security/validators.py (pydantic StrictModel extra=forbid, bounds)",
+      "backend/app/plans/routes.py:65 validate(PlanCreate)",
+      "backend/app/api/account.py:158 validate(HikeRecordInput)",
+      "backend/app/api/terrain.py:219-223 tile bounds",
+      "backend/app/api/geo.py:196-201 clamped query params"
+    ],
+    "upload_limits": "both"
+  },
   "outbound_calls": [
-    {"file": "backend/app/magma/client.py", "line": 356, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/app/magma/client.py", "line": 203, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/app/weather/openmeteo.py", "line": 74, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/app/weather/bmkg.py", "line": 50, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/app/services/weather_client.py", "line": 161, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/app/api/terrain.py", "line": 196, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/app/push/sender.py", "line": 62, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "frontend/src/services/api.ts", "line": 95, "timeout": true, "error_handled": true, "response_checked": true}
+    {
+      "file": "backend/app/magma/client.py",
+      "line": 356,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/magma/client.py",
+      "line": 203,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/weather/openmeteo.py",
+      "line": 74,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/weather/bmkg.py",
+      "line": 50,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/services/weather_client.py",
+      "line": 161,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/api/terrain.py",
+      "line": 196,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/push/sender.py",
+      "line": 62,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "frontend/src/services/api.ts",
+      "line": 95,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
   ],
   "empty_catch_sites": [
-    {"file": "backend/app/__init__.py", "line": 100},
-    {"file": "backend/app/magma/client.py", "line": 324},
-    {"file": "backend/app/trails/elevation.py", "line": 152},
-    {"file": "frontend/src/pages/hiking-mode-page.tsx", "line": 182},
-    {"file": "frontend/src/pages/home-page.tsx", "line": 139}
+    {
+      "file": "backend/app/__init__.py",
+      "line": 100
+    },
+    {
+      "file": "backend/app/magma/client.py",
+      "line": 324
+    },
+    {
+      "file": "backend/app/trails/elevation.py",
+      "line": 152
+    },
+    {
+      "file": "frontend/src/pages/hiking-mode-page.tsx",
+      "line": 182
+    },
+    {
+      "file": "frontend/src/pages/home-page.tsx",
+      "line": 139
+    }
   ],
-  "architecture": {"layers_present": ["api blueprints", "magma client/poller/parsers", "services", "orchestrator", "decision", "ml", "models", "frontend services/hooks/pages"], "data_logic_inside_ui_or_routes": false, "evidence": ["backend/app/magma/client.py", "backend/app/magma/poller.py", "backend/app/orchestrator/bundle_builder.py", "frontend/src/hooks/use-api.ts", "frontend/src/services/api.ts"]},
+  "architecture": {
+    "layers_present": [
+      "api blueprints",
+      "magma client/poller/parsers",
+      "services",
+      "orchestrator",
+      "decision",
+      "ml",
+      "models",
+      "frontend services/hooks/pages"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/app/magma/client.py",
+      "backend/app/magma/poller.py",
+      "backend/app/orchestrator/bundle_builder.py",
+      "frontend/src/hooks/use-api.ts",
+      "frontend/src/services/api.ts"
+    ]
+  },
   "hardcoded_env_values": [],
   "junk_committed": [],
-  "entry_points_resolve": {"ok": true, "broken": []},
-  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [
-    {"rule": "use-defused-xml", "file": "backend/app/magma/cap.py", "line": 5, "severity": "ERROR"},
-    {"rule": "dangerous-subprocess-use-audit", "file": "tools/fetch_volcano_photos.py", "line": 193, "severity": "ERROR"},
-    {"rule": "useless-inner-function (x6)", "file": "backend/app/__init__.py", "line": 215, "severity": "ERROR"},
-    {"rule": "useless-ternary (x2)", "file": "frontend/src/components/account/profile-header.tsx", "line": 59, "severity": "ERROR"},
-    {"rule": "arbitrary-sleep", "file": "tools/fetch_osm.py", "line": 46, "severity": "ERROR"},
-    {"rule": "tempfile-without-flush", "file": "tools/fetch_volcano_photos.py", "line": 191, "severity": "ERROR"}
-  ]},
-  "osv": {"db_version": "pinned offline", "high_or_critical_direct": [], "high_or_critical_transitive": [{"package": "aiohttp 3.9.5 (requirements.txt, via pywebpush; version resolved by osv since unpinned)", "id": "GHSA-24c4-3p7v-29cm and others (HIGH)"}]},
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": [
+      {
+        "rule": "use-defused-xml",
+        "file": "backend/app/magma/cap.py",
+        "line": 5,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "dangerous-subprocess-use-audit",
+        "file": "tools/fetch_volcano_photos.py",
+        "line": 193,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "useless-inner-function (x6)",
+        "file": "backend/app/__init__.py",
+        "line": 215,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "useless-ternary (x2)",
+        "file": "frontend/src/components/account/profile-header.tsx",
+        "line": 59,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "arbitrary-sleep",
+        "file": "tools/fetch_osm.py",
+        "line": 46,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "tempfile-without-flush",
+        "file": "tools/fetch_volcano_photos.py",
+        "line": 191,
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline",
+    "high_or_critical_direct": [],
+    "high_or_critical_transitive": [
+      {
+        "package": "aiohttp 3.9.5 (requirements.txt, via pywebpush; version resolved by osv since unpinned)",
+        "id": "GHSA-24c4-3p7v-29cm and others (HIGH)"
+      }
+    ]
+  },
   "demo_url_scheme": "https",
   "docs_dependency_scan_present": true,
   "notes": [
@@ -69,35 +287,117 @@
     "README claims pip-audit clean; osv disagrees (aiohttp high). Covered by I8."
   ],
   "mistakes_checked": {
-    "I1": {"result": "no", "evidence": "gitleaks 4 hits are localStorage key names (frontend/src/lib/notification-center.ts:22 etc.); .env.example has empty secrets; README.md:274 demo login is a local seed-demo account (.local domain), README.md:288 warns not to seed on public server"},
-    "I2": {"result": "no", "evidence": ".env.example present with all keys, secrets blank"},
-    "I3": {"result": "no", "evidence": "all /api/manager/* routes use @require_manager (backend/app/api/manager.py:94,169,196,212,227); auth.py:58-67 verifies signed token"},
-    "I4": {"result": "no", "evidence": "no file upload route; hike JSON upload requires @require_hiker (backend/app/api/account.py:149-150); MAX_CONTENT_LENGTH 2MB config.py:73"},
-    "I5": {"result": "no", "evidence": "pydantic StrictModel extra=forbid with bounds (backend/app/security/validators.py:25-60), used by routes (plans/routes.py:65, account.py:158); query params clamped (geo.py:196-201, terrain.py:219-223)"},
-    "I6": {"result": "no", "evidence": "APP_URL https://kaldera.attacking.my.id/"},
-    "I7": {"result": "no", "evidence": "frontend calls only same-origin /api (frontend/src/services/api.ts:95); MAGMA login only in backend/app/magma/client.py:203; MAGMA host in frontend only as help link help-page.tsx:142"},
-    "I8": {"result": "yes", "evidence": "osv.json: requirements.txt aiohttp 3.9.5 (transitive runtime dep of pywebpush, used by backend/app/push/sender.py) with HIGH advisories e.g. GHSA-24c4-3p7v-29cm"},
-    "I9": {"result": "no", "evidence": "README.md section 11.4 (pip-audit + npm audit results) and docs/security_audit.txt"},
-    "I10": {"result": "no", "evidence": "semgrep use-defused-xml backend/app/magma/cap.py:5 is CWE-611 XXE (OWASP misconfiguration), stdlib ElementTree on MAGMA feed, not injection/deserialisation/TLS; subprocess audit in offline tool tools/fetch_volcano_photos.py:193 uses arg list, no shell; no CORS, debug only via env (run.py:20)"},
-    "I11": {"result": "no", "evidence": "MAGMA errors mapped to typed exceptions (client.py:208-247,363-431); poller job catches and logs (poller.py:414-422); weather fallback + WeatherError (openmeteo.py:79-86); terrain 502 (terrain.py:239-245)"},
-    "I12": {"result": "no", "evidence": "shared httpx.Client with Timeout (backend/app/http.py:28) plus per-call timeout (client.py:206,361; terrain.py:197,209; openmeteo.py:75); frontend apiFetch AbortController 20s (services/api.ts:86-87)"},
-    "I13": {"result": "no", "evidence": "read catches.sh hits and backend except blocks: elevation.py:152 is optional enrichment (interpolation fallback); home-page.tsx:139 hover-preview enrichment; hiking-mode-page.tsx:182 periodic autosave; push unsubscribes cleanup; frontend data hook surfaces errors (hooks/use-api.ts:37-39); backend fallbacks log (poller.py:56,419)"},
-    "I14": {"result": "no", "evidence": "parsers check shapes with isinstance/.get (backend/app/magma/parsers.py:16-35); login token checked (client.py:249-252); open-meteo points checked (openmeteo.py:88-89)"},
-    "I15": {"result": "no", "evidence": "separate magma/ client+poller+parsers, services/, orchestrator/, decision/, ml/ layers; routes read DB cache; frontend services/ + hooks/"},
-    "I16": {"result": "no", "evidence": "scc.json: no own file over 500 code lines; largest raw file account-page.tsx 771 lines"},
-    "I17": {"result": "no", "evidence": "git ls-files: no node_modules/dist/APK/zips/IDE/logs; opener.mp4 (demo video), Frame 2278.png, volcano photos and model .joblib are assets/data"},
-    "I18": {"result": "no", "evidence": "MAGMA_BASE_URL and weather URLs from env with fallback (config.py:76,109-114); frontend uses relative /api; vite proxy target overridable (vite.config.ts VITE_API_TARGET); openfreemap/DEMNAS are public third-party endpoints"},
-    "I19": {"result": "yes", "evidence": "requirements.txt (Python backend runtime) only >= ranges (Flask>=3.0,<4, httpx>=0.27, pywebpush>=2.0 ...), no lockfile/pins; frontend has package-lock.json"},
-    "I20": {"result": "no", "evidence": "README commands resolve: backend/run.py exists; flask CLI commands registered (backend/app/cli.py:25-39); app/ml/train_hypothermia.py and tools/check_model_env.py exist; npm scripts dev/build/lint/test valid (frontend/package.json)"}
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 4 hits are localStorage key names (frontend/src/lib/notification-center.ts:22 etc.); .env.example has empty secrets; README.md:274 demo login is a local seed-demo account (.local domain), README.md:288 warns not to seed on public server"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example present with all keys, secrets blank"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "all /api/manager/* routes use @require_manager (backend/app/api/manager.py:94,169,196,212,227); auth.py:58-67 verifies signed token"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "no file upload route; hike JSON upload requires @require_hiker (backend/app/api/account.py:149-150); MAX_CONTENT_LENGTH 2MB config.py:73"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "pydantic StrictModel extra=forbid with bounds (backend/app/security/validators.py:25-60), used by routes (plans/routes.py:65, account.py:158); query params clamped (geo.py:196-201, terrain.py:219-223)"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://kaldera.attacking.my.id/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "frontend calls only same-origin /api (frontend/src/services/api.ts:95); MAGMA login only in backend/app/magma/client.py:203; MAGMA host in frontend only as help link help-page.tsx:142"
+    },
+    "I8": {
+      "result": "yes",
+      "evidence": "osv.json: requirements.txt aiohttp 3.9.5 (transitive runtime dep of pywebpush, used by backend/app/push/sender.py) with HIGH advisories e.g. GHSA-24c4-3p7v-29cm"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "README.md section 11.4 (pip-audit + npm audit results) and docs/security_audit.txt"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep use-defused-xml backend/app/magma/cap.py:5 is CWE-611 XXE (OWASP misconfiguration), stdlib ElementTree on MAGMA feed, not injection/deserialisation/TLS; subprocess audit in offline tool tools/fetch_volcano_photos.py:193 uses arg list, no shell; no CORS, debug only via env (run.py:20)"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "MAGMA errors mapped to typed exceptions (client.py:208-247,363-431); poller job catches and logs (poller.py:414-422); weather fallback + WeatherError (openmeteo.py:79-86); terrain 502 (terrain.py:239-245)"
+    },
+    "I12": {
+      "result": "yes",
+      "evidence": "frontend/src/offline/package-manager.ts:45 browser fetch of external TileJSON https://tiles.openfreemap.org/planet (line 7) and :81 fetch of each external OpenFreeMap tile URL, both with only an optional `signal`; the only caller frontend/src/pages/offline-packages-page.tsx:39 passes no signal, so there is no timer-based timeout (browser fetch has none by default). Other external calls do have timeouts: shared httpx.Client timeout backend/app/http.py:28, MAGMA client.py:206,361, terrain.py:197,209, bmkg.py:51, openmeteo.py:75, weather_client.py:161, push/sender.py:62; frontend apiFetch (own backend) AbortController services/api.ts:86.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no; Strict ruling + clarification (b): explicit team-code fetch of external map tiles/TileJSON for the offline package has no timeout; the earlier run only checked the backend and apiFetch."
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "read catches.sh hits and backend except blocks: elevation.py:152 is optional enrichment (interpolation fallback); home-page.tsx:139 hover-preview enrichment; hiking-mode-page.tsx:182 periodic autosave; push unsubscribes cleanup; frontend data hook surfaces errors (hooks/use-api.ts:37-39); backend fallbacks log (poller.py:56,419)"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "parsers check shapes with isinstance/.get (backend/app/magma/parsers.py:16-35); login token checked (client.py:249-252); open-meteo points checked (openmeteo.py:88-89)"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "separate magma/ client+poller+parsers, services/, orchestrator/, decision/, ml/ layers; routes read DB cache; frontend services/ + hooks/"
+    },
+    "I16": {
+      "result": "no",
+      "evidence": "scc.json: no own file over 500 code lines; largest raw file account-page.tsx 771 lines"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "git ls-files: no node_modules/dist/APK/zips/IDE/logs; opener.mp4 (demo video), Frame 2278.png, volcano photos and model .joblib are assets/data"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "MAGMA_BASE_URL and weather URLs from env with fallback (config.py:76,109-114); frontend uses relative /api; vite proxy target overridable (vite.config.ts VITE_API_TARGET); openfreemap/DEMNAS are public third-party endpoints"
+    },
+    "I19": {
+      "result": "yes",
+      "evidence": "requirements.txt (Python backend runtime) only >= ranges (Flask>=3.0,<4, httpx>=0.27, pywebpush>=2.0 ...), no lockfile/pins; frontend has package-lock.json"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "README commands resolve: backend/run.py exists; flask CLI commands registered (backend/app/cli.py:25-39); app/ml/train_hypothermia.py and tools/check_model_env.py exist; npm scripts dev/build/lint/test valid (frontend/package.json)"
+    }
   },
   "practices_checked": {
-    "P1": {"result": "yes", "evidence": "no deploy config in repo; Flask backend is the runnable part (README gunicorn/systemd). Global default limit RATELIMIT_DEFAULT '200 per minute' (backend/app/config.py:189) applied by Flask-Limiter (extensions.py:42, __init__.py:60), plus per-route limits (plans/routes.py:63,169,210; analysis.py:502; trails/routes.py:279)"},
-    "P2": {"result": "yes", "evidence": "backend/app/__init__.py:258-269 after_request sets X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, HSTS (no deploy config; backend wired via create_app run.py:15)"},
-    "P3": {"result": "yes", "evidence": "pydantic schemas backend/app/security/validators.py:25-60 used by route handlers plans/routes.py:65, account.py:158"},
-    "P4": {"result": "yes", "evidence": "central error handlers backend/app/__init__.py:214-254 (400/404/405/413/429/500 uniform error()), 500 handler logs log.error at :253; logging configured __init__.py:164-172; module loggers used (poller.py:419-422)"},
-    "P5": {"result": "yes", "evidence": "backend/tests: 93 pytest cases, 319 asserts on own code (e.g. test_parsers.py:23-40); frontend 77 vitest cases, 226 expect() in 15 files"},
-    "P6": {"result": "no", "evidence": "no .github/workflows or other CI file; oxlint config only"},
-    "P7": {"result": "yes", "evidence": "backend/app/api/health.py:22-23 /api/health checks DB, data freshness, jobs"}
+    "P1": {
+      "result": "yes",
+      "evidence": "no deploy config in repo; Flask backend is the runnable part (README gunicorn/systemd). Global default limit RATELIMIT_DEFAULT '200 per minute' (backend/app/config.py:189) applied by Flask-Limiter (extensions.py:42, __init__.py:60), plus per-route limits (plans/routes.py:63,169,210; analysis.py:502; trails/routes.py:279)"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "backend/app/__init__.py:258-269 after_request sets X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, HSTS (no deploy config; backend wired via create_app run.py:15)"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "pydantic schemas backend/app/security/validators.py:25-60 used by route handlers plans/routes.py:65, account.py:158"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "central error handlers backend/app/__init__.py:214-254 (400/404/405/413/429/500 uniform error()), 500 handler logs log.error at :253; logging configured __init__.py:164-172; module loggers used (poller.py:419-422)"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "backend/tests: 93 pytest cases, 319 asserts on own code (e.g. test_parsers.py:23-40); frontend 77 vitest cases, 226 expect() in 15 files"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/workflows or other CI file; oxlint config only"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "backend/app/api/health.py:22-23 /api/health checks DB, data freshness, jobs"
+    }
   },
   "unlisted": [
     "semgrep use-defused-xml: stdlib xml.etree on MAGMA CAP feed (backend/app/magma/cap.py:5)",

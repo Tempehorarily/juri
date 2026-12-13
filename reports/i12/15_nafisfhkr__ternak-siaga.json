@@ -1,0 +1,8 @@
+{
+  "folder": "15_nafisfhkr__ternak-siaga",
+  "result": "no",
+  "evidence": "External calls checked: all MAGMA calls go through MagmaTransport -> HttpxTransport, backend/app/services/magma_transport.py:86-88 httpx.AsyncClient(timeout=httpx.Timeout(timeout_sec)), timeout passed at :170 from config magma_timeout_sec (backend/app/config.py:38, 10 s); location_awareness.py:106 builds the same transport with timeout_sec. Frontend fetch frontend/src/lib/api.ts:147 goes to own backend (baseUrl, api.ts:43). Cloudfront video (page.tsx:13) is a <video> source, not an explicit call.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

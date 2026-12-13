@@ -1,0 +1,97 @@
+{
+  "team": "DOA IBU",
+  "folder": "21_dhimpi__geoforcecare",
+  "row_original": 21,
+  "live_row": 20,
+  "commit": "b8b7f37 2026-12-13 20:37:19 +0700",
+  "parts": [
+    {"path": "apps/web", "stack": "other", "role": "fullstack"},
+    {"path": "crates/", "stack": "other", "role": "backend"},
+    {"path": "ml/", "stack": "python", "role": "backend"},
+    {"path": "android/", "stack": "kotlin", "role": "mobile"},
+    {"path": "apps/site", "stack": "node", "role": "frontend"}
+  ],
+  "size": {"own_code_files": 201, "own_code_lines": 29963, "generated_or_vendored_excluded": ["ml/src/gfc (generated gRPC stubs, gitignored)", "UniFFI Kotlin bindings (generated, not committed)", "Markdown/JSON/SVG not counted as code", "android/gradle/wrapper"]},
+  "largest_files": [
+    {"path": "crates/gfc-magma/src/hub.rs", "lines": 2096},
+    {"path": "apps/web/src/http/handlers/gfc.rs", "lines": 1825},
+    {"path": "apps/web/tests/api.rs", "lines": 1392},
+    {"path": "crates/gfc-ffi/src/bindings.rs", "lines": 1139},
+    {"path": "crates/gfc-ledger/src/ingest.rs", "lines": 1044}
+  ],
+  "tests": {"present": true, "files": 30, "covers_core_logic": true, "rust_test_cases": 253, "rust_assertions": 1018, "python_test_cases": 14, "android_test_cases": 20},
+  "ci_or_lint": {"ci": true, "lint_or_format_config": true},
+  "lockfile": {"present": true, "paths": ["Cargo.lock", "apps/web/Cargo.lock", "apps/web/package-lock.json", "ml/uv.lock", "android: pinned versions in build.gradle.kts"]},
+  "env_template": {"present": true, "path": ".env.example; deploy/.env.example; apps/web/.env.example"},
+  "secrets": {"tool": "gitleaks", "hits": []},
+  "client_side_magma": {"found": false, "evidence": ["only crates/gfc-magma calls MAGMA (server); android talks to own backend via sync/GfcApi.kt; apps/site only links magma.esdm.go.id"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["apps/web/src/http/handlers/gfc.rs:153-198 (#[laravel::input] structs, waypoint bounds)", "apps/web/src/routes/api.rs:145-225 (LimitBody per route)", "gfc.rs:1142-1215 activation checks"], "upload_limits": "both"},
+  "outbound_calls": [
+    {"file": "crates/gfc-magma/src/client.rs", "line": 193, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "android/app/src/main/java/id/geoforcecare/sync/GfcApi.kt", "line": 166, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "crates/gfc-rpc/src/lib.rs", "line": 69, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "apps/web/src/ml_battery.rs", "line": 252, "timeout": true, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "android/app/src/main/java/id/geoforcecare/data/GfcRepository.kt", "line": 639}
+  ],
+  "architecture": {"layers_present": ["routes", "handlers", "repositories", "domain crates (gfc-magma, gfc-ledger, gfc-trust, gfc-exposure, gfc-protocol)", "ml service via gRPC"], "data_logic_inside_ui_or_routes": false, "evidence": ["apps/web/src/repositories/*.rs", "crates/*"]},
+  "hardcoded_env_values": [],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": []},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [
+    {"rule": "javascript.browser.security.insecure-innerhtml", "file": "apps/web/resources/js/components/VolcanoMap.tsx", "line": 235, "severity": "ERROR"},
+    {"rule": "javascript.browser.security.insecure-document-method", "file": "apps/web/resources/js/components/VolcanoMap.tsx", "line": 235, "severity": "ERROR"}
+  ]},
+  "osv": {"db_version": "pinned offline", "high_or_critical_direct": []},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "deploy_config": "deploy/cloudflare-tunnel.md + docs/adr/0009: live demo = apps/web release binary behind Cloudflare quick tunnel; deploy/compose.yml + deploy/docker/web.Dockerfile as alternative; Caddyfile marked 'TEMPLAT - belum diuji'",
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 0 hits; .env.example files have empty MAGMA_APP_ID/SECRET; docker-compose.yml:9 gfc/gfc is local-dev DB only (127.0.0.1); CI seeds 1111.. are test values; README 'Akun demo per peran' says no demo accounts"},
+    "I2": {"result": "no", "evidence": ".env.example, deploy/.env.example, apps/web/.env.example present"},
+    "I3": {"result": "no", "evidence": "apps/web/src/http/handlers/gfc.rs:112-135 admin_authorized (constant-time bearer) applied at gfc.rs:512 register_trip, :806 issue_alert, :1497 publish_revocation, :1144 operator activation"},
+    "I4": {"result": "no", "evidence": "POST /v1/gfc/bundles (gfc.rs:644-668) requires an activated, non-revoked relay device and signature verification via ledger.ingest_bundle; body capped 256 KB (routes/api.rs:174-177)"},
+    "I5": {"result": "no", "evidence": "typed #[laravel::input] structs gfc.rs:153-167; parse_waypoints bounds gfc.rs:178-198; LimitBody on every POST routes/api.rs; activation length/kind checks gfc.rs:1155-1170"},
+    "I6": {"result": "no", "evidence": "APP_URL is https"},
+    "I7": {"result": "no", "evidence": "no MAGMA host or credential in apps/web/resources/js, android/, apps/site (only a link at apps/site/index.html:369); MAGMA only in crates/gfc-magma/src/client.rs"},
+    "I8": {"result": "no", "evidence": "osv.json: 1 vuln (Cargo.lock basic-toml RUSTSEC-2026-0374), no high/critical severity"},
+    "I9": {"result": "no", "evidence": "docs/audits/2026-12-12-cargo-audit.txt, -npm-audit.txt, -pip-audit.txt, -cargo-deny.txt"},
+    "I10": {"result": "no", "evidence": "semgrep innerHTML VolcanoMap.tsx:235 is a false positive: only static SVG plus escapeHtml(volcano.name) is interpolated; CORS api/* wildcard but credentials:false (src/config/cors.rs); Dockerfile APP_DEBUG=false"},
+    "I11": {"result": "no", "evidence": "crates/gfc-magma/src/client.rs:203-235 returns MagmaError on non-2xx; hub.rs:777-782 apply backoff + job_failed records last_error (hub.rs:875-886); stale-if-error hub.rs:1114-1117"},
+    "I12": {"result": "no", "evidence": "client.rs:21,80 reqwest timeout 30s; GfcApi.kt:169-170 connect/read timeouts; gfc-rpc/src/lib.rs:69-70; ml_battery.rs:252 tokio timeout. Browser fetch only to same-origin own API (noted)"},
+    "I13": {"result": "no", "evidence": "Rust handlers return err_json/500 on errors; pages.rs:279-291 log + omit list; frontend catches (OperatorPanel.tsx:135, Posko/Index.tsx:128) show visible error; android GfcApi.kt:189-191 logs and returns failure. Borderline GfcRepository.kt:639-646 loadAlerts returns empty list on corrupt local prefs written by the app itself, not an external failure: recorded as UNLISTED"},
+    "I14": {"result": "no", "evidence": "MAGMA bodies parsed into typed serde models (crates/gfc-magma/src/models.rs), status checked client.rs:212; android uses optJSONObject/optString with error() for missing cert/receipt GfcApi.kt:73-74,154-155"},
+    "I15": {"result": "no", "evidence": "routes/api.rs -> handlers -> repositories (apps/web/src/repositories/*.rs) + domain crates (gfc-ledger, gfc-exposure, gfc-trust, gfc-magma)"},
+    "I16": {"result": "yes", "evidence": "scc --by-file: apps/web/src/http/handlers/gfc.rs 1607 code lines (tests only from line 1780), crates/gfc-magma/src/hub.rs 1797 code lines (tests from 1263, non-test part >800); Rust = 19540 of ~29963 own code lines (~65%)"},
+    "I17": {"result": "no", "evidence": "no node_modules/target/dist/APK/IDE/logs committed; demo-video/*.mp4/.mp3 are demo videos (excluded); gradle-wrapper.jar is the standard wrapper"},
+    "I18": {"result": "no", "evidence": "MAGMA_BASE_URL required from env (crates/gfc-magma/src/config.rs:55, https enforced); android server address entered by user (ActivationScreen.kt:244); Welcome.tsx:8-9 APK release links overridable via VITE_APK_* (web.Dockerfile ARG)"},
+    "I19": {"result": "no", "evidence": "Cargo.lock (root + apps/web), apps/web/package-lock.json, ml/uv.lock; android/app/build.gradle.kts:87-108 exact versions"},
+    "I20": {"result": "no", "evidence": "web.Dockerfile builds target/release/backend-rust (apps/web/Cargo.toml name backend-rust); ml entry gfc_ml.server:main exists (ml/src/gfc_ml/server.py:120), ml/src/gfc stubs generated by codegen in ml.Dockerfile; justfile recipes exist ('just demo' exists but deliberately exits 1, README says 'belum tersedia')"}
+  },
+  "practices_checked": {
+    "P1": {"result": "yes", "evidence": "apps/web/src/routes/api.rs:153-225 Throttle::per_minute on every API route (status, booking, bundles, alerts, sync, live, audit, ml); live part = apps/web run per deploy/cloudflare-tunnel.md step 6, with GFC_TRUSTED_PROXIES read at src/app.rs:65"},
+    "P2": {"result": "no", "evidence": "no security headers or CSRF guard in apps/web/src (grep); deploy/Caddyfile:1 headers are marked 'TEMPLAT - belum diuji' and the live demo uses Cloudflare tunnel (deploy/cloudflare-tunnel.md), not Caddy"},
+    "P3": {"result": "yes", "evidence": "apps/web/src/http/handlers/gfc.rs:153-167 #[laravel::input] typed request structs used by handlers (gfc.rs:422 Json<BookingCheckRequest>, :644 Json<BundleIngestHttpRequest>); bounds gfc.rs:178-198"},
+    "P4": {"result": "no", "evidence": "tracing used in only 8 places (e.g. pages.rs:282, gfc.rs:1719); no team-written global error handler: err_json (gfc.rs:50) is a per-handler helper and Error.tsx/error_page (handle_inertia_requests.rs) is the starter-kit default; many 500 paths return error.to_string() without logging"},
+    "P5": {"result": "yes", "evidence": "253 Rust #[test]/#[tokio::test] cases, ~1018 assert macros across crates/*/tests, apps/web/tests/api.rs etc. calling own crates/handlers; plus ml/tests (14 cases) and android/app/src/test (unit tests)"},
+    "P6": {"result": "yes", "evidence": ".github/workflows/ci.yml: job check runs 'just check' (fmt, clippy, ruff, gitleaks), job test runs 'just test' with PostGIS service"},
+    "P7": {"result": "yes", "evidence": "apps/web/src/app.rs:59 .health(\"/up\"), used by deploy/docker/web.Dockerfile HEALTHCHECK; also GET /v1/gfc/ml/health routes/api.rs:216"}
+  },
+  "unlisted": [
+    "android/app/src/main/java/id/geoforcecare/data/GfcRepository.kt:639-646 loadAlerts returns emptyList on corrupt stored JSON without logging (local prefs only)",
+    "Browser fetch calls to own same-origin API have no AbortController timeout (OperatorPanel.tsx:120, Posko/Index.tsx:110, Booking/Index.tsx:76)",
+    "apps/web/src/config/cors.rs: wildcard origins on api/* (credentials false)",
+    "apps/web/.agents/ AI skill folder committed (not junk per ruling)",
+    "'just demo' documented but deliberately exits 1 (README says not yet available)",
+    "deploy/Caddyfile security headers are an untested template"
+  ],
+  "flags": ["PROPRIETARY"],
+  "flags_notes": {"PROPRIETARY": "Cloudflare Tunnel used for the live demo (docs/adr/0009, documented as committee direction, listed in docs/THIRD_PARTY.md)"},
+  "notes": [
+    "Live app = apps/web (Laravel Rust / Axum + Inertia React) behind Cloudflare quick tunnel per deploy/cloudflare-tunnel.md; P1/P2/P4 judged on apps/web.",
+    "History: shallow clone, history not verifiable."
+  ]
+}

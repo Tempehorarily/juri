@@ -5,56 +5,222 @@
   "live_row": 86,
   "commit": "56ebf9e 2026-12-13 23:05:17 +0700",
   "parts": [
-    {"path": "apps/server", "stack": "node", "role": "backend"},
-    {"path": "apps/web", "stack": "node", "role": "frontend"},
-    {"path": "packages/shared", "stack": "node", "role": "other"}
+    {
+      "path": "apps/server",
+      "stack": "node",
+      "role": "backend"
+    },
+    {
+      "path": "apps/web",
+      "stack": "node",
+      "role": "frontend"
+    },
+    {
+      "path": "packages/shared",
+      "stack": "node",
+      "role": "other"
+    }
   ],
-  "size": {"own_code_files": 58, "own_code_lines": 7819, "generated_or_vendored_excluded": ["package-lock.json"]},
+  "size": {
+    "own_code_files": 58,
+    "own_code_lines": 7819,
+    "generated_or_vendored_excluded": [
+      "package-lock.json"
+    ]
+  },
   "largest_files": [
-    {"path": "apps/web/src/pages/Admin.tsx", "lines": 1503},
-    {"path": "apps/server/src/http/app.ts", "lines": 904},
-    {"path": "apps/web/src/pages/Pantau.tsx", "lines": 707},
-    {"path": "apps/server/src/db/repo.ts", "lines": 390},
-    {"path": "apps/web/src/pages/Auth.tsx", "lines": 363}
+    {
+      "path": "apps/web/src/pages/Admin.tsx",
+      "lines": 1503
+    },
+    {
+      "path": "apps/server/src/http/app.ts",
+      "lines": 904
+    },
+    {
+      "path": "apps/web/src/pages/Pantau.tsx",
+      "lines": 707
+    },
+    {
+      "path": "apps/server/src/db/repo.ts",
+      "lines": 390
+    },
+    {
+      "path": "apps/web/src/pages/Auth.tsx",
+      "lines": 363
+    }
   ],
-  "tests": {"present": false, "files": 0, "covers_core_logic": false},
-  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
-  "lockfile": {"present": true, "paths": ["package-lock.json (npm workspaces: shared, server, web)"]},
-  "env_template": {"present": true, "path": ".env.example"},
-  "secrets": {"tool": "gitleaks", "hits": [
-    {"file": "apps/server/src/scripts/seed.ts", "line": 79, "kind": "fixed demo resident access token (bbb7...) used for /evakuasi/<token> links", "real_or_placeholder": "real demo token (seed data)"},
-    {"file": "README.md", "line": 131, "kind": "admin demo password for live /admin published in README (also line 340), value magm...", "real_or_placeholder": "real (presented as the working demo admin login)"}
-  ]},
-  "client_side_magma": {"found": false, "evidence": ["apps/server/src/magma/client.ts is server-only; web uses own /api only (apps/web/src/api.ts:5-23); map tiles are OSM (LeafletMap.tsx:81)"]},
+  "tests": {
+    "present": false,
+    "files": 0,
+    "covers_core_logic": false
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "package-lock.json (npm workspaces: shared, server, web)"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [
+      {
+        "file": "apps/server/src/scripts/seed.ts",
+        "line": 79,
+        "kind": "fixed demo resident access token (bbb7...) used for /evakuasi/<token> links",
+        "real_or_placeholder": "real demo token (seed data)"
+      },
+      {
+        "file": "README.md",
+        "line": 131,
+        "kind": "admin demo password for live /admin published in README (also line 340), value magm...",
+        "real_or_placeholder": "real (presented as the working demo admin login)"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "apps/server/src/magma/client.ts is server-only; web uses own /api only (apps/web/src/api.ts:5-23); map tiles are OSM (LeafletMap.tsx:81)"
+    ]
+  },
   "public_admin_routes": [],
   "public_upload_routes": [],
-  "input_validation": {"where": ["packages/shared/src/schemas.ts (zod) used at apps/server/src/http/app.ts:47,250,382,408,439,465", "app.ts:73 phone regex", "app.ts:673 WMS layer regex"], "upload_limits": "n/a"},
+  "input_validation": {
+    "where": [
+      "packages/shared/src/schemas.ts (zod) used at apps/server/src/http/app.ts:47,250,382,408,439,465",
+      "app.ts:73 phone regex",
+      "app.ts:673 WMS layer regex"
+    ],
+    "upload_limits": "n/a"
+  },
   "outbound_calls": [
-    {"file": "apps/server/src/magma/client.ts", "line": 201, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "apps/server/src/http/app.ts", "line": 704, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "apps/server/src/routing/osrm.ts", "line": 20, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "apps/server/src/notify/groq.ts", "line": 31, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "apps/server/src/notify/whatsapp.ts", "line": 45, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "apps/server/src/notify/telegram.ts", "line": 57, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "apps/server/src/notify/tts.ts", "line": 42, "timeout": true, "error_handled": true, "response_checked": true}
+    {
+      "file": "apps/server/src/magma/client.ts",
+      "line": 201,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/server/src/http/app.ts",
+      "line": 704,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/server/src/routing/osrm.ts",
+      "line": 20,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/server/src/notify/groq.ts",
+      "line": 31,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/server/src/notify/whatsapp.ts",
+      "line": 45,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/server/src/notify/telegram.ts",
+      "line": 57,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/server/src/notify/tts.ts",
+      "line": 42,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
   ],
   "empty_catch_sites": [
-    {"file": "apps/server/src/magma/source.ts", "line": 123},
-    {"file": "apps/server/src/magma/source.ts", "line": 124},
-    {"file": "apps/server/src/magma/source.ts", "line": 125},
-    {"file": "apps/server/src/engine/sse.ts", "line": 22},
-    {"file": "apps/web/src/pages/Pantau.tsx", "line": 32},
-    {"file": "apps/web/src/pages/Pantau.tsx", "line": 53}
+    {
+      "file": "apps/server/src/magma/source.ts",
+      "line": 123
+    },
+    {
+      "file": "apps/server/src/magma/source.ts",
+      "line": 124
+    },
+    {
+      "file": "apps/server/src/magma/source.ts",
+      "line": 125
+    },
+    {
+      "file": "apps/server/src/engine/sse.ts",
+      "line": 22
+    },
+    {
+      "file": "apps/web/src/pages/Pantau.tsx",
+      "line": 32
+    },
+    {
+      "file": "apps/web/src/pages/Pantau.tsx",
+      "line": 53
+    }
   ],
-  "architecture": {"layers_present": ["magma client/source", "engine (state, poller, dispatcher)", "db repo", "notify providers", "routing", "shared domain package", "http routes"], "data_logic_inside_ui_or_routes": false, "evidence": ["apps/server/src/db/repo.ts", "apps/server/src/engine/state.ts", "apps/server/src/magma/source.ts"]},
+  "architecture": {
+    "layers_present": [
+      "magma client/source",
+      "engine (state, poller, dispatcher)",
+      "db repo",
+      "notify providers",
+      "routing",
+      "shared domain package",
+      "http routes"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "apps/server/src/db/repo.ts",
+      "apps/server/src/engine/state.ts",
+      "apps/server/src/magma/source.ts"
+    ]
+  },
   "hardcoded_env_values": [
-    {"file": "apps/server/src/magma/client.ts", "line": 11, "value_kind": "MAGMA base URL const BASE; MAGMA_BASE_URL (env.ts:66) is read but never used"},
-    {"file": "apps/server/src/http/app.ts", "line": 698, "value_kind": "MAGMA WMS legend URL on the MAGMA host, bypasses config"}
+    {
+      "file": "apps/server/src/magma/client.ts",
+      "line": 11,
+      "value_kind": "MAGMA base URL const BASE; MAGMA_BASE_URL (env.ts:66) is read but never used"
+    },
+    {
+      "file": "apps/server/src/http/app.ts",
+      "line": 698,
+      "value_kind": "MAGMA WMS legend URL on the MAGMA host, bypasses config"
+    }
   ],
   "junk_committed": [],
-  "entry_points_resolve": {"ok": true, "broken": []},
-  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": []},
-  "osv": {"db_version": "pinned offline", "high_or_critical_direct": []},
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": []
+  },
+  "osv": {
+    "db_version": "pinned offline",
+    "high_or_critical_direct": []
+  },
   "demo_url_scheme": "https",
   "docs_dependency_scan_present": true,
   "deploy_config": "Dockerfile + docker-compose.yml (CMD node apps/server/dist/index.js); DEPLOYMENT.md also documents Cloudflare Tunnel over npm start. Both run apps/server.",
@@ -66,35 +232,117 @@
     "Shallow clone: history not verifiable."
   ],
   "mistakes_checked": {
-    "I1": {"result": "yes", "evidence": "README.md:131 (repeated :340) publishes the working admin demo password for live /admin (value redacted magm...); also seed.ts:79 fixed demo resident token (gitleaks generic-api-key). Safe channel was the Google Form."},
-    "I2": {"result": "no", "evidence": ".env.example:1-49 lists all keys with placeholders"},
-    "I3": {"result": "no", "evidence": "every /api/admin/* route except login checks isAdmin (app.ts:216,239,268,285,291,337,380,406,429,437,463,487,500); isAdmin returns false without token (app.ts:738)"},
-    "I4": {"result": "no", "evidence": "no upload route in app.ts/index.ts (read all routes)"},
-    "I5": {"result": "no", "evidence": "zod schemas packages/shared/src/schemas.ts applied at app.ts:47,250,382,408,439,465; phone regex app.ts:73; mode/status whitelists app.ts:202,293. Only teaId (app.ts:202) is stored unchecked via parameterized query (minor, noted)"},
-    "I6": {"result": "no", "evidence": "APP_URL https://magma-guard.wpx.my.id/"},
-    "I7": {"result": "no", "evidence": "MAGMA calls only in apps/server/src/magma/client.ts; web calls own /api (apps/web/src/api.ts:8,14); no MAGMA host in apps/web/src"},
-    "I8": {"result": "no", "evidence": "osv.json: 0 results for package-lock.json"},
-    "I9": {"result": "no", "evidence": "README.md:151 and :201 report npm audit result (0 vulnerabilities)"},
-    "I10": {"result": "no", "evidence": "semgrep 0 ERROR findings; CORS default '*' (env.ts:90) without credentials, not I10"},
-    "I11": {"result": "no", "evidence": "MAGMA fetchJson retries and throws (client.ts:199-225), poller catches and falls back with log (poller.ts:101-111, 88-89); notify providers catch and return ok:false (whatsapp.ts:62); OSRM failure -> straight-line fallback with warning (routing/engine.ts:93-104)"},
-    "I12": {"result": "no", "evidence": "AbortSignal.timeout on every server fetch: client.ts:201, app.ts:705, osrm.ts:21, groq.ts:44, whatsapp.ts:54, telegram.ts:61, tts.ts:49"},
-    "I13": {"result": "yes", "evidence": "apps/server/src/magma/source.ts:123-125 VEN/VONA/VAR fetch errors swallowed to null / {data:[]} with no log, while the bundle is still treated as live (poller.ts:103,113). state.ts:80-98 then computes the escalation index from these empty inputs (pressRecent false, vonaColor UNKNOWN, no trend), persists it, and app.ts:109-110 (/api/pantau indexScore/indexFactors) shows it to residents with the LIVE badge as if real"},
-    "I14": {"result": "no", "evidence": "responses accessed with optional chaining (state.ts:75-98, poller.ts:141-150, osrm.ts:29-30, groq.ts:53-54, client login checks res.token). Only bundle.status.latest (poller.ts:131) is unchecked, and that throw is caught and logged in tick (poller.ts:88)"},
-    "I15": {"result": "no", "evidence": "separate layers: db/repo.ts, engine/state.ts, magma/source.ts, routing/engine.ts, notify/*; routes call them"},
-    "I16": {"result": "yes", "evidence": "apps/web/src/pages/Admin.tsx ~1414 code lines (non-blank, non-comment) > 800; TypeScript is 7041/7819 (90%) of own code per scc.json"},
-    "I17": {"result": "no", "evidence": "git ls-files: no node_modules, dist, binaries, IDE folders or logs"},
-    "I18": {"result": "yes", "evidence": "apps/server/src/magma/client.ts:11 const BASE = MAGMA base URL, used by all calls (client.ts:143,229-249); MAGMA_BASE_URL is loaded (env.ts:66) but never used, so no override. Also app.ts:698 hard-codes the MAGMA WMS URL"},
-    "I19": {"result": "no", "evidence": "package-lock.json covers all npm workspaces"},
-    "I20": {"result": "no", "evidence": "root/workspace scripts point to existing files (apps/server/src/index.ts, scripts/seed.ts, migrate.ts, demo.ts); Dockerfile CMD apps/server/dist/index.js is build output of npm run build"}
+    "I1": {
+      "result": "yes",
+      "evidence": "README.md:131 (repeated :340) publishes the working admin demo password for live /admin (value redacted magm...); also seed.ts:79 fixed demo resident token (gitleaks generic-api-key). Safe channel was the Google Form."
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example:1-49 lists all keys with placeholders"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "every /api/admin/* route except login checks isAdmin (app.ts:216,239,268,285,291,337,380,406,429,437,463,487,500); isAdmin returns false without token (app.ts:738)"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "no upload route in app.ts/index.ts (read all routes)"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "zod schemas packages/shared/src/schemas.ts applied at app.ts:47,250,382,408,439,465; phone regex app.ts:73; mode/status whitelists app.ts:202,293. Only teaId (app.ts:202) is stored unchecked via parameterized query (minor, noted)"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://magma-guard.wpx.my.id/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "MAGMA calls only in apps/server/src/magma/client.ts; web calls own /api (apps/web/src/api.ts:8,14); no MAGMA host in apps/web/src"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json: 0 results for package-lock.json"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "README.md:151 and :201 report npm audit result (0 vulnerabilities)"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep 0 ERROR findings; CORS default '*' (env.ts:90) without credentials, not I10"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "MAGMA fetchJson retries and throws (client.ts:199-225), poller catches and falls back with log (poller.ts:101-111, 88-89); notify providers catch and return ok:false (whatsapp.ts:62); OSRM failure -> straight-line fallback with warning (routing/engine.ts:93-104)"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "All server external calls have AbortSignal.timeout: apps/server/src/magma/client.ts:201 MAGMA (30 s), routing/osrm.ts:20-21 OSRM (20 s), notify/tts.ts:42-49 (120 s), notify/telegram.ts:57-61 (30 s), notify/groq.ts:31-44 (45 s), notify/whatsapp.ts:45-54 (30 s), http/app.ts:704-705 (20 s). Web apps/web/src/api.ts:8,14 (BASE='') and pages/Admin.tsx fetches (/api/admin/...) go to own backend only. blobs.ts is filesystem / R2 binding.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "apps/server/src/magma/source.ts:123-125 VEN/VONA/VAR fetch errors swallowed to null / {data:[]} with no log, while the bundle is still treated as live (poller.ts:103,113). state.ts:80-98 then computes the escalation index from these empty inputs (pressRecent false, vonaColor UNKNOWN, no trend), persists it, and app.ts:109-110 (/api/pantau indexScore/indexFactors) shows it to residents with the LIVE badge as if real"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "responses accessed with optional chaining (state.ts:75-98, poller.ts:141-150, osrm.ts:29-30, groq.ts:53-54, client login checks res.token). Only bundle.status.latest (poller.ts:131) is unchecked, and that throw is caught and logged in tick (poller.ts:88)"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "separate layers: db/repo.ts, engine/state.ts, magma/source.ts, routing/engine.ts, notify/*; routes call them"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "apps/web/src/pages/Admin.tsx ~1414 code lines (non-blank, non-comment) > 800; TypeScript is 7041/7819 (90%) of own code per scc.json"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "git ls-files: no node_modules, dist, binaries, IDE folders or logs"
+    },
+    "I18": {
+      "result": "yes",
+      "evidence": "apps/server/src/magma/client.ts:11 const BASE = MAGMA base URL, used by all calls (client.ts:143,229-249); MAGMA_BASE_URL is loaded (env.ts:66) but never used, so no override. Also app.ts:698 hard-codes the MAGMA WMS URL"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json covers all npm workspaces"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "root/workspace scripts point to existing files (apps/server/src/index.ts, scripts/seed.ts, migrate.ts, demo.ts); Dockerfile CMD apps/server/dist/index.js is build output of npm run build"
+    }
   },
   "practices_checked": {
-    "P1": {"result": "no", "evidence": "no inbound rate limiting in apps/server/src (grep + read app.ts middleware: only cors at app.ts:37)"},
-    "P2": {"result": "no", "evidence": "no security headers or CSRF middleware in app.ts/index.ts; Dockerfile/compose set none"},
-    "P3": {"result": "yes", "evidence": "zod schemas packages/shared/src/schemas.ts:3-60 used by handlers app.ts:47 (registerSchema.parse), 250, 382, 408, 439, 465; ZodError -> 400 at app.ts:748-749"},
-    "P4": {"result": "no", "evidence": "no app.onError or global handler; zErrorResponse (app.ts:747) is called per route; logging is scattered console.error"},
-    "P5": {"result": "no", "evidence": "0 test files, 0 cases, 0 assertions"},
-    "P6": {"result": "no", "evidence": "no CI workflow, no lint config"},
-    "P7": {"result": "yes", "evidence": "GET /api/health app.ts:40-42, used by docker-compose.yml healthcheck"}
+    "P1": {
+      "result": "no",
+      "evidence": "no inbound rate limiting in apps/server/src (grep + read app.ts middleware: only cors at app.ts:37)"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "no security headers or CSRF middleware in app.ts/index.ts; Dockerfile/compose set none"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "zod schemas packages/shared/src/schemas.ts:3-60 used by handlers app.ts:47 (registerSchema.parse), 250, 382, 408, 439, 465; ZodError -> 400 at app.ts:748-749"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "no app.onError or global handler; zErrorResponse (app.ts:747) is called per route; logging is scattered console.error"
+    },
+    "P5": {
+      "result": "no",
+      "evidence": "0 test files, 0 cases, 0 assertions"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no CI workflow, no lint config"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "GET /api/health app.ts:40-42, used by docker-compose.yml healthcheck"
+    }
   },
   "unlisted": [
     "Admin token is base64(sessionSecret:timestamp), never expires and embeds the session secret (app.ts:211, 741)",
@@ -103,5 +351,9 @@
     "README mentions docs/ npm audit report, but docs/ is absent",
     "Comment refers to worker-entry.ts that is not in the repo (index.ts:3); not used by any script"
   ],
-  "flags": ["CRITICAL-SECURITY", "NO-HISTORY", "PROPRIETARY"]
+  "flags": [
+    "CRITICAL-SECURITY",
+    "NO-HISTORY",
+    "PROPRIETARY"
+  ]
 }

@@ -5,54 +5,222 @@
   "live_row": 68,
   "commit": "4d06252 2026-12-13 23:12:37 +0700",
   "parts": [
-    {"path": "kamasi/", "stack": "node", "role": "fullstack"},
-    {"path": "kamasi/scripts/*.py", "stack": "python", "role": "other"}
+    {
+      "path": "kamasi/",
+      "stack": "node",
+      "role": "fullstack"
+    },
+    {
+      "path": "kamasi/scripts/*.py",
+      "stack": "python",
+      "role": "other"
+    }
   ],
-  "size": {"own_code_files": 170, "own_code_lines": 29685, "generated_or_vendored_excluded": ["package-lock.json (both)", "data/**/*.csv/json/jsonl (data)", "data/worldpop/*.tif (data)", "docs/audit/*.json (scan output)"]},
+  "size": {
+    "own_code_files": 170,
+    "own_code_lines": 29685,
+    "generated_or_vendored_excluded": [
+      "package-lock.json (both)",
+      "data/**/*.csv/json/jsonl (data)",
+      "data/worldpop/*.tif (data)",
+      "docs/audit/*.json (scan output)"
+    ]
+  },
   "largest_files": [
-    {"path": "kamasi/src/lib/db/seed.ts", "lines": 1114},
-    {"path": "kamasi/src/lib/pipeline/jobs.ts", "lines": 1078},
-    {"path": "kamasi/src/components/copilot/CopilotOverlay.tsx", "lines": 1031},
-    {"path": "kamasi/src/components/peta/PetaView.tsx", "lines": 1017},
-    {"path": "kamasi/src/components/penugasan/PenugasanBoard.tsx", "lines": 937}
+    {
+      "path": "kamasi/src/lib/db/seed.ts",
+      "lines": 1114
+    },
+    {
+      "path": "kamasi/src/lib/pipeline/jobs.ts",
+      "lines": 1078
+    },
+    {
+      "path": "kamasi/src/components/copilot/CopilotOverlay.tsx",
+      "lines": 1031
+    },
+    {
+      "path": "kamasi/src/components/peta/PetaView.tsx",
+      "lines": 1017
+    },
+    {
+      "path": "kamasi/src/components/penugasan/PenugasanBoard.tsx",
+      "lines": 937
+    }
   ],
-  "tests": {"present": true, "files": 4, "covers_core_logic": true, "cases": 45, "assertions": 99, "e2e": "tests/verify_e2e.mjs (against running server)"},
-  "ci_or_lint": {"ci": false, "lint_or_format_config": true},
-  "lockfile": {"present": true, "paths": ["kamasi/package-lock.json", "package-lock.json (empty stub)", "kamasi/scripts/requirements.txt (all == pins)"]},
-  "env_template": {"present": true, "path": "kamasi/.env.example"},
-  "secrets": {"tool": "gitleaks", "hits": [], "manual": [
-    {"file": "kamasi/src/lib/env.ts", "line": 37, "kind": "demo account password fallback (siag...)", "real_or_placeholder": "real default; README documents it with all demo emails"},
-    {"file": "kamasi/README.md", "line": 67, "kind": "demo logins (emails + default password) published", "real_or_placeholder": "real demo login"},
-    {"file": "kamasi/src/lib/env.ts", "line": 35, "kind": "AUTH_SECRET fallback string", "real_or_placeholder": "placeholder-named fallback (must-be-changed)"}
-  ]},
-  "client_side_magma": {"found": false, "evidence": ["MAGMA only via server lib/magma/client.ts; WMS via /api/proxy/wms; client only has portal links"]},
+  "tests": {
+    "present": true,
+    "files": 4,
+    "covers_core_logic": true,
+    "cases": 45,
+    "assertions": 99,
+    "e2e": "tests/verify_e2e.mjs (against running server)"
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": true
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "kamasi/package-lock.json",
+      "package-lock.json (empty stub)",
+      "kamasi/scripts/requirements.txt (all == pins)"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": "kamasi/.env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [],
+    "manual": [
+      {
+        "file": "kamasi/src/lib/env.ts",
+        "line": 37,
+        "kind": "demo account password fallback (siag...)",
+        "real_or_placeholder": "real default; README documents it with all demo emails"
+      },
+      {
+        "file": "kamasi/README.md",
+        "line": 67,
+        "kind": "demo logins (emails + default password) published",
+        "real_or_placeholder": "real demo login"
+      },
+      {
+        "file": "kamasi/src/lib/env.ts",
+        "line": 35,
+        "kind": "AUTH_SECRET fallback string",
+        "real_or_placeholder": "placeholder-named fallback (must-be-changed)"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "MAGMA only via server lib/magma/client.ts; WMS via /api/proxy/wms; client only has portal links"
+    ]
+  },
   "public_admin_routes": [],
   "public_upload_routes": [],
-  "input_validation": {"where": ["zod schemas in every mutating route, e.g. src/app/api/laporan/route.ts:17-28", "src/app/api/auth/login/route.ts:11-14"], "upload_limits": "both"},
+  "input_validation": {
+    "where": [
+      "zod schemas in every mutating route, e.g. src/app/api/laporan/route.ts:17-28",
+      "src/app/api/auth/login/route.ts:11-14"
+    ],
+    "upload_limits": "both"
+  },
   "outbound_calls": [
-    {"file": "kamasi/src/lib/magma/client.ts", "line": 177, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "kamasi/src/lib/magma/client.ts", "line": 220, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "kamasi/src/lib/magma/client.ts", "line": 263, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "kamasi/src/lib/pipeline/jobs.ts", "line": 102, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "kamasi/src/app/api/proxy/wms/route.ts", "line": 56, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "kamasi/src/app/api/proxy/media/route.ts", "line": 21, "timeout": true, "error_handled": true, "response_checked": true}
+    {
+      "file": "kamasi/src/lib/magma/client.ts",
+      "line": 177,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "kamasi/src/lib/magma/client.ts",
+      "line": 220,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "kamasi/src/lib/magma/client.ts",
+      "line": 263,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "kamasi/src/lib/pipeline/jobs.ts",
+      "line": 102,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "kamasi/src/app/api/proxy/wms/route.ts",
+      "line": 56,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "kamasi/src/app/api/proxy/media/route.ts",
+      "line": 21,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
   ],
   "empty_catch_sites": [
-    {"file": "kamasi/src/lib/pipeline/geoBatch.ts", "line": 212},
-    {"file": "kamasi/src/lib/pipeline/jobs.ts", "line": 838},
-    {"file": "kamasi/src/lib/geo/mylocation.ts", "line": 132},
-    {"file": "kamasi/src/app/api/stream/route.ts", "line": 28}
+    {
+      "file": "kamasi/src/lib/pipeline/geoBatch.ts",
+      "line": 212
+    },
+    {
+      "file": "kamasi/src/lib/pipeline/jobs.ts",
+      "line": 838
+    },
+    {
+      "file": "kamasi/src/lib/geo/mylocation.ts",
+      "line": 132
+    },
+    {
+      "file": "kamasi/src/app/api/stream/route.ts",
+      "line": 28
+    }
   ],
-  "architecture": {"layers_present": ["app/api route handlers", "lib/ops services", "lib/magma client", "lib/pipeline jobs", "lib/db"], "data_logic_inside_ui_or_routes": false, "evidence": ["src/lib/ops/*", "src/lib/magma/client.ts", "some SQL inline in routes, e.g. src/app/api/laporan/route.ts:76"]},
+  "architecture": {
+    "layers_present": [
+      "app/api route handlers",
+      "lib/ops services",
+      "lib/magma client",
+      "lib/pipeline jobs",
+      "lib/db"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "src/lib/ops/*",
+      "src/lib/magma/client.ts",
+      "some SQL inline in routes, e.g. src/app/api/laporan/route.ts:76"
+    ]
+  },
   "hardcoded_env_values": [],
   "junk_committed": [],
-  "entry_points_resolve": {"ok": true, "broken": []},
-  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [
-    {"rule": "insecure-innerhtml", "file": "kamasi/src/components/penugasan/TugasMap.tsx", "line": 42, "severity": "ERROR"},
-    {"rule": "insecure-document-method", "file": "kamasi/src/components/penugasan/TugasMap.tsx", "line": 42, "severity": "ERROR"},
-    {"rule": "arbitrary-sleep", "file": "kamasi/scripts/sampel_zona_krb.py", "line": 166, "severity": "ERROR"}
-  ]},
-  "osv": {"db_version": "local offline db (pinned)", "high_or_critical_direct": []},
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": [
+      {
+        "rule": "insecure-innerhtml",
+        "file": "kamasi/src/components/penugasan/TugasMap.tsx",
+        "line": 42,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "insecure-document-method",
+        "file": "kamasi/src/components/penugasan/TugasMap.tsx",
+        "line": 42,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "arbitrary-sleep",
+        "file": "kamasi/scripts/sampel_zona_krb.py",
+        "line": 166,
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "local offline db (pinned)",
+    "high_or_critical_direct": []
+  },
   "demo_url_scheme": "https",
   "docs_dependency_scan_present": true,
   "notes": [
@@ -62,35 +230,117 @@
     "AGENTS.md in kamasi/ is Next.js generated agent-rules block, not addressed to graders."
   ],
   "mistakes_checked": {
-    "I1": {"result": "yes", "evidence": "kamasi/README.md:65-78 publishes all demo account emails incl. admin@... with default password (siag...) that kamasi/src/lib/env.ts:37 hard-codes as fallback and kamasi/src/lib/db/seed.ts:607-608 seeds into every demo account; real working demo login published in repo"},
-    "I2": {"result": "no", "evidence": "kamasi/.env.example present with all keys, MAGMA values blank"},
-    "I3": {"result": "no", "evidence": "every /api/admin/* route calls requireApi(req,[\"admin\"...]) e.g. src/app/api/admin/kontak/route.ts:12; requireApi src/lib/auth.ts:235-255"},
-    "I4": {"result": "no", "evidence": "upload src/app/api/laporan/route.ts:35 requireApi(req,[\"relawan\"])"},
-    "I5": {"result": "no", "evidence": "zod schemas in routes (src/app/api/laporan/route.ts:17-28), photo size 5 MB + magic bytes (route.ts:120-123)"},
-    "I6": {"result": "no", "evidence": "APP_URL https://kompak-esdm.vercel.app/"},
-    "I7": {"result": "no", "evidence": "MAGMA calls only in server lib/magma/client.ts; client uses /api/proxy/wms (requireApi); only magma.esdm.go.id portal links in client"},
-    "I8": {"result": "no", "evidence": "osv.json: 0 vulns over kamasi/package-lock.json (461 pkgs) and scripts/requirements.txt"},
-    "I9": {"result": "no", "evidence": "kamasi/docs/SECURITY_AUDIT.md:11-13 npm audit + pip-audit results, raw in docs/audit/"},
-    "I10": {"result": "no", "evidence": "semgrep innerHTML TugasMap.tsx:42 uses color from ZONE_VISUAL constant (TugasMap.tsx:183): not injectable; arbitrary-sleep not in scope"},
-    "I11": {"result": "no", "evidence": "fetchMagmaV2 throws on non-ok (client.ts:229-254); jobs wrap in try/catch recording error state (jobs.ts:948-958); proxy routes catch -> 504"},
-    "I12": {"result": "no", "evidence": "AbortSignal.timeout on every server fetch: client.ts:180,226,237,266; jobs.ts:103; proxy/wms:57; proxy/media:21"},
-    "I13": {"result": "yes", "evidence": "src/lib/pipeline/geoBatch.ts:212 catch{break} discards MAGMA my-location error with no log/record, then geoBatch.ts:217-221 returns ok:true 'Berhasil memperbarui N titik', sent as 200 by src/app/api/pipeline/status/route.ts:37-38: upstream failure reported as success (borderline: count is honest)"},
-    "I14": {"result": "no", "evidence": "responses read with ?? [] / optional chaining (jobs.ts:225,822,878; simpanVarList jobs.ts:708-710 skips items without code); volcano list jobs.ts:572 lacks Array.isArray but failure is caught at job level"},
-    "I15": {"result": "no", "evidence": "separate service layer src/lib/ops, lib/magma, lib/pipeline, lib/db; routes call them (some inline SQL in routes)"},
-    "I16": {"result": "yes", "evidence": "scc --by-file: src/lib/pipeline/jobs.ts 981 code lines (logic); TypeScript ~94% of own code"},
-    "I17": {"result": "no", "evidence": "no node_modules/.next/build/IDE/logs; data/worldpop/*.tif are data read by scripts/sampel_zona_krb.py:64"},
-    "I18": {"result": "no", "evidence": "env.ts:31-45 all values from env with fallback; aturanB.ts:106 localhost in eval harness only; magma portal links are public"},
-    "I19": {"result": "no", "evidence": "kamasi/package-lock.json present; scripts/requirements.txt all == pins (offline, not runtime)"},
-    "I20": {"result": "no", "evidence": "package.json scripts -> tests/run-unit.mjs, tests/verify_e2e.mjs exist; Docker CMD server.js from standalone output (next.config.ts output standalone); all @/ imports resolve"}
+    "I1": {
+      "result": "yes",
+      "evidence": "kamasi/README.md:65-78 publishes all demo account emails incl. admin@... with default password (siag...) that kamasi/src/lib/env.ts:37 hard-codes as fallback and kamasi/src/lib/db/seed.ts:607-608 seeds into every demo account; real working demo login published in repo"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": "kamasi/.env.example present with all keys, MAGMA values blank"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "every /api/admin/* route calls requireApi(req,[\"admin\"...]) e.g. src/app/api/admin/kontak/route.ts:12; requireApi src/lib/auth.ts:235-255"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "upload src/app/api/laporan/route.ts:35 requireApi(req,[\"relawan\"])"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "zod schemas in routes (src/app/api/laporan/route.ts:17-28), photo size 5 MB + magic bytes (route.ts:120-123)"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://kompak-esdm.vercel.app/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "MAGMA calls only in server lib/magma/client.ts; client uses /api/proxy/wms (requireApi); only magma.esdm.go.id portal links in client"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json: 0 vulns over kamasi/package-lock.json (461 pkgs) and scripts/requirements.txt"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "kamasi/docs/SECURITY_AUDIT.md:11-13 npm audit + pip-audit results, raw in docs/audit/"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep innerHTML TugasMap.tsx:42 uses color from ZONE_VISUAL constant (TugasMap.tsx:183): not injectable; arbitrary-sleep not in scope"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "fetchMagmaV2 throws on non-ok (client.ts:229-254); jobs wrap in try/catch recording error state (jobs.ts:948-958); proxy routes catch -> 504"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "External calls checked, all timed: magma/client.ts:177/180 (12 s), 220/226 and 231/237 (15 s), 263/266 fetchMagmaPublic (10 s, also used by pipeline/geoBatch.ts:186); pipeline/jobs.ts:102-103 (10 s); api/proxy/wms/route.ts:56-57 (10 s); api/proxy/media/route.ts:21 (10 s); scripts/sampel_zona_krb.py:138 urlopen timeout=20. Browser fetches (penugasan/types.ts:54 callApi, admin/shared.tsx:60 sendJson, components) go to own /api routes. potong_worldpop.py / bangun_gazetir_nasional.py make no HTTP calls (local raster/GDB processing).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "src/lib/pipeline/geoBatch.ts:212 catch{break} discards MAGMA my-location error with no log/record, then geoBatch.ts:217-221 returns ok:true 'Berhasil memperbarui N titik', sent as 200 by src/app/api/pipeline/status/route.ts:37-38: upstream failure reported as success (borderline: count is honest)"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "responses read with ?? [] / optional chaining (jobs.ts:225,822,878; simpanVarList jobs.ts:708-710 skips items without code); volcano list jobs.ts:572 lacks Array.isArray but failure is caught at job level"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "separate service layer src/lib/ops, lib/magma, lib/pipeline, lib/db; routes call them (some inline SQL in routes)"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "scc --by-file: src/lib/pipeline/jobs.ts 981 code lines (logic); TypeScript ~94% of own code"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "no node_modules/.next/build/IDE/logs; data/worldpop/*.tif are data read by scripts/sampel_zona_krb.py:64"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "env.ts:31-45 all values from env with fallback; aturanB.ts:106 localhost in eval harness only; magma portal links are public"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "kamasi/package-lock.json present; scripts/requirements.txt all == pins (offline, not runtime)"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "package.json scripts -> tests/run-unit.mjs, tests/verify_e2e.mjs exist; Docker CMD server.js from standalone output (next.config.ts output standalone); all @/ imports resolve"
+    }
   },
   "practices_checked": {
-    "P1": {"result": "no", "evidence": "only login throttle src/lib/ops/loginThrottle.ts used in src/app/api/auth/login/route.ts:57; MAGMA quota in client.ts is outbound; no general inbound limit"},
-    "P2": {"result": "yes", "evidence": "kamasi/next.config.ts:12-27 headers() sets X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy on all paths (used by next build on Vercel and Dockerfile); plus same-origin CSRF check src/lib/auth.ts:236-238"},
-    "P3": {"result": "yes", "evidence": "zod schemas used by handlers: src/app/api/laporan/route.ts:17-28,54; src/app/api/auth/login/route.ts:11-14,24"},
-    "P4": {"result": "no", "evidence": "no central error handler (no middleware/error wrapper/error.tsx); ~5 console.error calls only"},
-    "P5": {"result": "yes", "evidence": "tests/unit/*.test.ts: 45 node:test cases, 99 assertions, importing own code (antrean.test.ts:3-4 imports @/lib/ops/queue, escalation)"},
-    "P6": {"result": "no", "evidence": "no .github/ or other CI config; eslint config only"},
-    "P7": {"result": "no", "evidence": "no health endpoint; /api/pipeline/status needs esdm/admin login; compose healthcheck only for postgres"}
+    "P1": {
+      "result": "no",
+      "evidence": "only login throttle src/lib/ops/loginThrottle.ts used in src/app/api/auth/login/route.ts:57; MAGMA quota in client.ts is outbound; no general inbound limit"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "kamasi/next.config.ts:12-27 headers() sets X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy on all paths (used by next build on Vercel and Dockerfile); plus same-origin CSRF check src/lib/auth.ts:236-238"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "zod schemas used by handlers: src/app/api/laporan/route.ts:17-28,54; src/app/api/auth/login/route.ts:11-14,24"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "no central error handler (no middleware/error wrapper/error.tsx); ~5 console.error calls only"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "tests/unit/*.test.ts: 45 node:test cases, 99 assertions, importing own code (antrean.test.ts:3-4 imports @/lib/ops/queue, escalation)"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/ or other CI config; eslint config only"
+    },
+    "P7": {
+      "result": "no",
+      "evidence": "no health endpoint; /api/pipeline/status needs esdm/admin login; compose healthcheck only for postgres"
+    }
   },
   "unlisted": [
     "AUTH_SECRET and PHONE_PEPPER have hard-coded fallbacks (src/lib/env.ts:35-36): session tokens forgeable if env unset in deployment",
@@ -99,10 +349,18 @@
     "volcano list response iterated without Array.isArray (jobs.ts:572)",
     "empty root package-lock.json stub"
   ],
-  "flags": ["CRITICAL-SECURITY", "PROPRIETARY"],
+  "flags": [
+    "CRITICAL-SECURITY",
+    "PROPRIETARY"
+  ],
   "flag_notes": {
     "CRITICAL-SECURITY": "I1: demo logins (all role emails + default password) published in README; password hard-coded as server fallback",
     "PROPRIETARY": "Mapbox GL JS v3 + Mapbox tiles; documented as proprietary in docs/DEPENDENCIES.md:62-75, no open alternative/approval documented"
   },
-  "score": {"M": 3, "P": 3, "formula": "5 + min(3,5) - 3", "value": 5}
+  "score": {
+    "M": 3,
+    "P": 3,
+    "formula": "5 + min(3,5) - 3",
+    "value": 5
+  }
 }

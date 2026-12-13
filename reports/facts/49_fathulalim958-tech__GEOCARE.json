@@ -345,8 +345,9 @@
       "evidence": "MAGMA errors handled with stale cache/mock fallback client.ts:668-700, 807-830; route try/catch geology/route.ts:76, wms/route.ts:175; openSky.ts:609"
     },
     "I12": {
-      "result": "no",
-      "evidence": "all server outbound calls have timeouts: http.ts:86/147, openSky.ts:134/276/437, orchestrator.ts:298, geographicDataService.ts:9-13, metadata/route.ts:52, analyze/route.ts:152, wind/route.ts:114, reverse/route.ts:48"
+      "result": "yes",
+      "evidence": "src/components/map/hypsometricProtocol.ts:161 browser fetch directly to external https://s3.amazonaws.com/elevation-tiles-prod/terrarium tiles (:160) inside a custom maplibre protocol handler registered by the team (wired in GeologicalMapCanvas.tsx:98 and SimulatorMapCanvas.tsx:145); the only signal is maplibre's tile-cancel abortController, no timer, and browser fetch has no default timeout. All server-side external calls are timed: services/magma/http.ts:73/134 (https.request timeout :86/:147), openSky.ts:125/270/431 (AbortSignal.timeout :134/:276/:437), orchestrator.ts:302/369 (controller with 16s timer :298, signal :381), geographicDataService.ts:13 (6.5s), flights/metadata/route.ts:49 (6s), simulator/analyze/route.ts:145 (7s), weather/wind/route.ts:117 (8s), geocode/reverse/route.ts:43 (5s).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no; Earlier run checked only server calls; the browser's explicit fetch to the external S3 terrarium DEM tiles in team code has no timeout, and the strict ruling counts browser calls directly to external services."
     },
     "I13": {
       "result": "no",

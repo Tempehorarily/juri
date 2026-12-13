@@ -26,3 +26,8 @@ Deploy part: geo-guard-source/web-app static site (index.html built by build.py)
 - P1: no -> no (same). deployed part is a static GitHub Pages site; no own inbound API exists, so no rate limiting
 - P2: no -> no (same). no server code and no used deploy config setting headers; template.html head has no CSP meta; GitHub Pages defaults only
 - P4: no -> no (same). static client only; no logger and no central error handler (only a single data-load .catch at template.html:355)
+
+
+## I12 strict re-audit (14 Dec 2026)
+I12 changed N/A -> no: No external outbound HTTP call in team code: web-app/template.html:345 (and generated index.html:1006) fetch same-origin static data/eq.json and data/provinces.json; Python scripts in web-app/ (build.py, prep.py, volrep.py) and ml/ make no HTTP calls; Leaflet loads tiles itself.
+**Nilai Implementasi: 1 -> 1.**

@@ -323,7 +323,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "all outbound clients set timeouts: gateway.py:98 FETCH_TIMEOUT, foto.py:91, peta.py:58 (10s), geokode.py:44 (8s), push.py:72 (10s), lensa/magma_client.py:144, lensa/gateway.py:66, lensa/feed_cap.py:161 (30s)"
+      "evidence": "All outbound calls use httpx with explicit timeouts (httpx also has a finite 5 s default): backend/app/gateway.py:96-98 (FETCH_TIMEOUT 30, config.py:47), backend/app/routers/foto.py:91, backend/app/routers/peta.py:58 (10s), backend/app/services/geokode.py:40-44 (8s), backend/app/services/push.py:63-72 pywebpush timeout=10, lensa/magma_client.py:144, lensa/gateway.py:66 (60s, also used by gerakantanah/lokasi.py:96), lensa/feed_cap.py:161 (30s), lensa/osm_tarik.py:63 (180s), backend/scripts/fetch_osm_facilities.py:102 (180s). No requests/urllib calls found. Frontend fetches (frontend/src/lib/api.ts:11, ikuti.ts, admin.ts, LaporanBpbd.tsx:18) all go to the team's own API_BASE backend; external URLs in frontend are only <a href> links.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "no",

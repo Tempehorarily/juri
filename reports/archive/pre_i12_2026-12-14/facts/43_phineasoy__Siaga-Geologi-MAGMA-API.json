@@ -1,0 +1,370 @@
+{
+  "team": "Trio Unyu",
+  "folder": "43_phineasoy__Siaga-Geologi-MAGMA-API",
+  "row_original": 43,
+  "live_row": 42,
+  "commit": "ec4bd3b 2026-12-13 21:57:03 +0700 (shallow, 1 commit 'Add files via upload')",
+  "parts": [
+    {
+      "path": "index.html + script.js + style.css",
+      "stack": "node",
+      "role": "frontend"
+    },
+    {
+      "path": "index1.html + index1.js + index1.css",
+      "stack": "node",
+      "role": "frontend"
+    },
+    {
+      "path": "server.js",
+      "stack": "node",
+      "role": "backend"
+    }
+  ],
+  "size": {
+    "own_code_files": 6,
+    "own_code_lines": 655,
+    "generated_or_vendored_excluded": [
+      "*_node.js (11 files: JSON snapshots of MAGMA responses, data not code, counted by scc as JavaScript)",
+      "data.vona (JSON data, duplicate of datavona_node.js)",
+      "apaaja.json (unused config)",
+      "package-lock.json"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "script.js",
+      "lines": 312
+    },
+    {
+      "path": "index1.js",
+      "lines": 286
+    },
+    {
+      "path": "style.css",
+      "lines": 191
+    },
+    {
+      "path": "index.html",
+      "lines": 103
+    },
+    {
+      "path": "server.js",
+      "lines": 57
+    }
+  ],
+  "tests": {
+    "present": false,
+    "files": 0,
+    "covers_core_logic": false,
+    "cases": 0,
+    "assertions": 0
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": false,
+    "path": "",
+    "note": "no env vars or secrets read anywhere; config is the CONFIG object script.js:2-12"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": true,
+    "evidence": [
+      "script.js:4 API_BASES includes https://vsi.esdm.go.id/data/api/v2",
+      "script.js:5 MAGMA API paths /volcano/var, /ground-movement, /volcano/vona, /earthquake-tsunami",
+      "script.js:51 fetch from browser via loadApi script.js:100-110",
+      "no credentials or token in client"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "script.js:296-297 checks province/pos before render; text inputs only used in string comparison and escaped via esc()"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "script.js",
+      "line": 51,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "index1.js",
+      "line": 77,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "same-origin static file fetch, not external"
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "script.js",
+      "line": 120,
+      "note": "VONA load error discarded (and JSON_FILES.vona points to missing datavona.js)"
+    },
+    {
+      "file": "script.js",
+      "line": 130,
+      "note": "sessionStorage cache read, non-data path"
+    },
+    {
+      "file": "script.js",
+      "line": 133,
+      "note": "sessionStorage cache write"
+    },
+    {
+      "file": "index1.js",
+      "line": 204,
+      "note": "localStorage write"
+    },
+    {
+      "file": "server.js",
+      "line": 7,
+      "note": "optional cors require"
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "fetch helpers (script.js:48-123)",
+      "evaluation logic evaluate() (script.js:191-230)",
+      "render (script.js:258-291)"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "single-file vanilla JS split into sections/functions; evaluate() reads DOM inputs directly (script.js:192)"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "script.js",
+      "line": 4,
+      "value_kind": "MAGMA base URL in client constant, no override"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": false,
+    "broken": [
+      "index1.html:100 <script src=\"app.js\"> - app.js not in source (logic is in index1.js)",
+      "index1.js:4-11 expects data/ folder - missing (falls back to labelled demo data)",
+      "script.js:6 JSON_FILES.vona 'datavona.js' missing",
+      "server.js:27 require() of *_node.js files that contain raw JSON objects (SyntaxError) or a bare array (exports {} -> throws at :33): /api routes would return 500"
+    ]
+  },
+  "semgrep": {
+    "rules_version": "pinned (tools/semgrep-rules)",
+    "findings": [
+      {
+        "rule": "insecure-innerhtml / insecure-document-method",
+        "file": "script.js",
+        "line": 45,
+        "severity": "ERROR",
+        "assessment": "constants only"
+      },
+      {
+        "rule": "insecure-innerhtml",
+        "file": "script.js",
+        "line": 142,
+        "severity": "ERROR",
+        "assessment": "esc() applied"
+      },
+      {
+        "rule": "insecure-innerhtml",
+        "file": "script.js",
+        "line": 280,
+        "severity": "ERROR",
+        "assessment": "esc() applied"
+      },
+      {
+        "rule": "insecure-innerhtml",
+        "file": "script.js",
+        "line": 283,
+        "severity": "ERROR",
+        "assessment": "esc() applied; href from constant magmaUrl()"
+      },
+      {
+        "rule": "insecure-innerhtml",
+        "file": "index1.js",
+        "line": 154,
+        "severity": "ERROR",
+        "assessment": "esc() applied"
+      },
+      {
+        "rule": "insecure-innerhtml",
+        "file": "index1.js",
+        "line": 244,
+        "severity": "ERROR",
+        "assessment": "esc() applied"
+      },
+      {
+        "rule": "insecure-innerhtml",
+        "file": "index1.js",
+        "line": 263,
+        "severity": "ERROR",
+        "assessment": "esc() applied"
+      }
+    ],
+    "note": "28 hits total (14 sites x 2 rules) in script.js and index1.js; all read: interpolated external data passes esc(); others are constants"
+  },
+  "osv": {
+    "db_version": "pinned offline npm db",
+    "high_or_critical_direct": [],
+    "note": "65 packages scanned, 0 vulns"
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": false,
+  "notes": [
+    "No README or docs at all in the repo.",
+    "Two parallel front-ends (index.html/script.js and index1.html/index1.js); index1 page is broken (missing app.js).",
+    "server.js header comment documents 'npm install express cors' then 'node server.js'; cors not in package.json but wrapped in try.",
+    "package.json name 'coba2', main points to a data file; apaaja.json not referenced by any code.",
+    "Client calls MAGMA API v2 directly without any login/Bearer token; falls back to committed JSON snapshots (dated 2026-12-12)."
+  ],
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks.json = [] ; grep for password/secret/token/api_key in own .js/.html/.json found nothing; no README/docs exist, so no published demo login; client calls MAGMA without credentials (script.js:4-5).",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": "no env vars or secrets used anywhere; configuration is the documented CONFIG block script.js:1-12 (stack equivalent for a static page)"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "server.js:50-55 only GET data routes; no admin function"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "no upload route in server.js or client"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "only free-text kab/kec inputs used for string matching, escaped on output (script.js:192, 278-284); server.js:52 passes req.query to modules that export no functions"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://phineasoy.github.io/Siaga-Geologi-MAGMA-API/"
+    },
+    "I7": {
+      "result": "yes",
+      "evidence": "script.js:4 API_BASES 'https://vsi.esdm.go.id/data/api/v2', fetched from browser at script.js:51 via loadApi script.js:100-110 (MAGMA API endpoints, not WMS tiles; no credentials)"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json results [] (65 packages in package-lock.json)"
+    },
+    "I9": {
+      "result": "yes",
+      "evidence": "no README/docs in repo at all; no dependency scan result"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep 28 ERROR innerHTML hits read: script.js:45,142,265,276,280,281,283 and index1.js:154,173,209,244,250,263,265 use constants or esc(); no injection, no TLS/CORS config issue"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "script.js:155-168 try/catch per base with user message on failure; index1.js:126-129 and :249-251 catch and show banner"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "script.js:49 AbortController timeout CONFIG.TIMEOUT_MS=9000 (script.js:8) on all external fetches; index1.js:77 is same-origin static file fetch"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "script.js:120 catch {/* VONA opsional */} discards the VONA load error, but VN is never read after assignment (only script.js:19,111,122,136,165 assign it; no render/evaluate use), so the failure does not change what the user sees. script.js:130/133 sessionStorage cache read/write = best-effort side work. index1.js:203/204 localStorage = side work. server.js:7 optional cors require = setup, not data. Other data catches record the failure: script.js:104 bad++ -> failed list, :109/:110/:119/:121 failed.push, shown at :138-139; index1.js:80 keeps err and rethrows at :82; index1.js:126 logs and shows 'Data contoh' banner :132-133; index1.js:249/264 render an error banner.",
+      "reaudit_2026_12_14": "final rules; old=yes; Narrowed I13 rule: the only silent catch on a data path (script.js:120) feeds VN, which is never displayed or used in evaluation, so no empty/fake data reaches the user."
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "toArr script.js:56-61, pick script.js:62, fixGunung/fixGempa defaults, filter on name script.js:100; index1.js toList :85-90, normalize :99-112"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "script.js separates fetch (48-123), evaluate() (191-230), render (258-291) as functions; small vanilla app, not counted"
+    },
+    "I16": {
+      "result": "no",
+      "evidence": "largest own logic file script.js 312 raw lines (<800); scc's 3276 JS lines are mostly JSON data in *_node.js"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "no node_modules/build/IDE/logs; data.vona duplicate and *_node.js are data files the app reads"
+    },
+    "I18": {
+      "result": "yes",
+      "evidence": "script.js:4 MAGMA base URL 'https://vsi.esdm.go.id/data/api/v2' hard-coded in client constant with no override"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json present (express locked); frontend has no deps"
+    },
+    "I20": {
+      "result": "yes",
+      "evidence": "index1.html:100 <script src=\"app.js\"> but app.js is not in the source (only index1.js), so the index1 page cannot start"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "Deployed part is static GitHub Pages; no own inbound API is deployed. server.js has no rate limiter either.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "No headers/CSP/CSRF in index.html or any deploy config (none exists); GitHub Pages defaults only. server.js sets none.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P3": {
+      "result": "no",
+      "evidence": "no schema validation; server.js:52 passes raw req.query"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "Deployed static front-end has no central error handler; server.js:52-54 is a per-route try/catch with console.error, no app-level error middleware, and server.js is not the deployed part.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P5": {
+      "result": "no",
+      "evidence": "0 test files, 0 cases, 0 assertions; package.json test script is the npm placeholder"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/workflows or other CI, no lint config"
+    },
+    "P7": {
+      "result": "no",
+      "evidence": "no health route in server.js"
+    }
+  },
+  "unlisted": [
+    "server.js:27 require()s *_node.js files whose content is raw JSON: object-literal files throw SyntaxError, datagunung_node.js (bare array) exports {} and hits the throw at :33; every /api route would return 500 (caught, so not a startup failure)",
+    "cors used in server.js:7 and documented in server.js:2 but not declared in package.json",
+    "Committed JSON snapshots (2026-12-12) are served as fallback with source text but no data time (script.js:144, :122 'tanggal tidak dicantumkan' is not displayed) - stale data not clearly labelled (attribution aspect)",
+    "Two parallel front-ends; index1.js expects a data/ folder that is not committed (falls back to labelled demo data)",
+    "apaaja.json config file unused; package.json name 'coba2', main points to a data file",
+    "Client calls MAGMA API v2 without login/Bearer token (KTK §3 auth flow absent)"
+  ],
+  "flags": [
+    "CRITICAL-SECURITY (I7 rule: MAGMA API called from browser; no credentials exposed)",
+    "NO-HISTORY"
+  ],
+  "deploy_part": "Static front-end index.html + script.js on GitHub Pages (APP_URL https://phineasoy.github.io/Siaga-Geologi-MAGMA-API/). No deploy config file in repo; server.js (Express) is only a local helper per its header comment server.js:1-3 ('node server.js', localhost:3000) and cannot run on GitHub Pages."
+}

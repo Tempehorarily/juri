@@ -23,3 +23,8 @@ Deploy part: Root Laravel app on Heroku: Procfile:1 'web: vendor/bin/heroku-php-
 - P1: yes -> yes (same). routes/web.php:19-33 per-route throttle middleware on POST /siaran/terjemah (20/min), GET /audio/{hash} (30/min), POST /perisai-hoaks (15/min), POST /api/education/ask (15/min) in the deployed Heroku app; not login-only (no login exists). Gap: GET /api/lokasi-saya (routes/web.php:17) is unthrottled.
 - P2: no -> no (same). bootstrap/app.php:13-15 middleware only trustProxies; no security-header middleware; public/.htaccess (used by heroku-php-apache2) has only Laravel default rewrites, no Header directives; only X-Content-Type-Options on the audio response (BroadcastController.php:72), not general; CSRF is Laravel framework default only
 - P4: no -> no (same). Logging present (Log::warning in services, e.g. MagmaApiService.php:395) but no central error handler: bootstrap/app.php:16-18 withExceptions body empty; no app/Exceptions handler; hf-tts-space/app.py has no exception handler
+
+
+## I12 strict re-audit (14 Dec 2026)
+I12 changed no -> yes: yes: public/sw.js:131 fetch(request) for unpkg.com Leaflet CDN assets (hostname check :124) in a cache-first handler with no timer; browser fetch has no default timeout. Same class as row 25 (service-worker passthrough to an external host).
+**Nilai Implementasi: 7 -> 6.**

@@ -1,0 +1,98 @@
+{
+  "team": "Sahabat Selamanya",
+  "folder": "78_ryanmaulanabp__GEO-GUARD",
+  "row_original": 78,
+  "live_row": 77,
+  "commit": "a7dcdc5 2026-12-13 22:56:03 +0700 (shallow, 1 commit)",
+  "parts": [{"path": ".", "stack": "node", "role": "fullstack"}],
+  "size": {"own_code_files": 59, "own_code_lines": 16507, "generated_or_vendored_excluded": ["public/maplibre/* (copied maplibre-gl dist, ~30983 JS lines)", "lib/indonesia-geo.json (generated data)", "package-lock.json", "public/icons/*"]},
+  "largest_files": [
+    {"path": "components/GlobeMap.tsx", "lines": 2010, "scc_code": 1774},
+    {"path": "components/Map2DLeaflet.tsx", "lines": 1328, "scc_code": 1293},
+    {"path": "components/AppShell.tsx", "lines": 1088, "scc_code": 975},
+    {"path": "components/layout/DetailInspector.tsx", "lines": 923, "scc_code": 854},
+    {"path": "components/layout/TopBar.tsx", "lines": 911, "scc_code": 870}
+  ],
+  "tests": {"present": false, "files": 0, "covers_core_logic": false},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": true},
+  "lockfile": {"present": true, "paths": ["package-lock.json"]},
+  "env_template": {"present": true, "path": ".env.example"},
+  "secrets": {"tool": "gitleaks", "hits": []},
+  "client_side_magma": {"found": false, "evidence": ["components/AppShell.tsx:268-273 calls own /api/magma/* only; MAGMA calls in lib/magma-client.ts (import 'server-only' line 1)"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["app/api/magma/area/route.ts:14,22 regex ids", "app/api/magma/volcanoes/[code]/route.ts:33 regex code", "app/api/magma/my-location/route.ts:11-18 lat/lng bounds", "app/api/magma/wms/route.ts:32 layers regex + param allowlist", "app/api/assistant/route.ts:394-405 history filtered, 10 msgs, 2000 chars"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "lib/magma-client.ts", "line": 214, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "app/api/assistant/route.ts", "line": 432, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "lib/ai-client.ts", "line": 54, "timeout": true, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "app/api/magma/volcanoes/route.ts", "line": 88},
+    {"file": "app/api/magma/earthquakes/route.ts", "line": 50},
+    {"file": "app/api/magma/ground-movement/route.ts", "line": 57},
+    {"file": "app/api/magma/highlights/route.ts", "line": 31},
+    {"file": "app/api/magma/cap/route.ts", "line": 88},
+    {"file": "app/api/magma/press-release/[route]/route.ts", "line": 34},
+    {"file": "lib/magma-client.ts", "line": 438},
+    {"file": "components/layout/DetailInspector.tsx", "line": 127}
+  ],
+  "architecture": {"layers_present": ["route handlers (app/api)", "service/client (lib/magma-client.ts)", "types+normalizers (lib/magma-types.ts)", "UI components"], "data_logic_inside_ui_or_routes": false, "evidence": ["lib/magma-client.ts:369 magmaFetch with cache/token", "lib/magma-types.ts normalizeVarItem etc."]},
+  "hardcoded_env_values": [{"file": "next.config.ts", "line": 4, "value_kind": "allowedDevOrigins dev-server allowlist (private IPs, tailnet host) - allowlist, dev only, not I18"}, {"file": "lib/magma-client.ts", "line": 14, "value_kind": "MAGMA base URL default, overridable via MAGMA_BASE_URL (line 71)"}],
+  "junk_committed": [{"path": "public/maplibre/ (maplibre-gl-worker*.mjs + .mjs.map, ~7.8 MB)", "kind": "dependency dist files copied from node_modules by the copy:map-worker prebuild script (package.json:6-8), incl. source maps and dev builds"}],
+  "entry_points_resolve": {"ok": true, "broken": []},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [], "note": "1 parse error on vendored public/maplibre/maplibre-gl-worker.mjs"},
+  "osv": {"db_version": "pinned offline", "high_or_critical_direct": []},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": false,
+  "notes": [
+    "README.md section 7 has an npm audit block with only a placeholder text, no result.",
+    "On any MAGMA failure, several routes return invented sample data (lib/magma-fallback.ts, from lib/simulation-data.ts) with HTTP 200; the UI (components/AppShell.tsx:280-287) ignores the 'fallback' flag and shows it as live data.",
+    "Fallback press releases (lib/magma-fallback.ts:214-322) are fabricated PVMBG 'Laporan Khusus' with letter numbers, e.g. Lewotobi Level IV, and a fabricated hoax clarification.",
+    "/api/assistant is an unauthenticated LLM proxy with no rate limit.",
+    "lib/ai-client.ts appears unused (assistant route calls OpenRouter directly)."
+  ],
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 0 hits; .env.example and README contain only placeholders (your_..._here, isi-...)"},
+    "I2": {"result": "no", "evidence": ".env.example:1-15 lists MAGMA and OpenRouter vars with placeholders"},
+    "I3": {"result": "no", "evidence": "No admin functions; route list app/api/** is read-only GET proxies + /api/assistant POST"},
+    "I4": {"result": "no", "evidence": "No upload routes in app/api/**"},
+    "I5": {"result": "no", "evidence": "Route params validated: area/route.ts:14,22 regex; volcanoes/[code]/route.ts:33; my-location/route.ts:11-18 bounds; wms/route.ts:32 + param allowlist :4-25; assistant/route.ts:394-405 filters/limits messages. Minor gaps (page/date strings not checked, assistant body cast at :390) are passed as encoded query params only"},
+    "I6": {"result": "no", "evidence": "APP_URL https://geoguard-theta.vercel.app/"},
+    "I7": {"result": "no", "evidence": "Client fetches only own /api/magma/* (AppShell.tsx:268-273, DetailInspector.tsx:118); MAGMA host only in lib/magma-client.ts (server-only, line 1) and lib/magma-fallback.ts share links"},
+    "I8": {"result": "no", "evidence": "osv.json results [] for package-lock.json"},
+    "I9": {"result": "yes", "evidence": "README.md section 7 'Hasil npm audit': only a placeholder '<Tempel --omit=\"dev\" audit ...>' text, no scan result"},
+    "I10": {"result": "no", "evidence": "semgrep 0 ERROR findings; no CORS/debug config in next.config.ts or vercel.json"},
+    "I11": {"result": "no", "evidence": "lib/magma-client.ts:422-431 throws MagmaApiError on !ok, all routes wrap in try/catch; assistant/route.ts:462-486,519-530"},
+    "I12": {"result": "no", "evidence": "lib/magma-client.ts:211-212 AbortController 12 s; assistant/route.ts:427-428 35 s; lib/ai-client.ts:64 AbortSignal.timeout(25000)"},
+    "I13": {"result": "yes", "evidence": "app/api/magma/volcanoes/route.ts:88-94 catch {} with no log returns getFallbackVolcanoesPayload() (invented volcano levels from lib/simulation-data.ts, statusSince set to today, lib/magma-fallback.ts:19-76) with HTTP 200; components/AppShell.tsx:282-287 only checks res.ok and calls setVolcanoes(payload.volcanoes) as live data, ignoring the fallback flag. Same pattern earthquakes/route.ts:50, ground-movement/route.ts:57, highlights/route.ts:31, cap/route.ts:88"},
+    "I14": {"result": "no", "evidence": "Upstream data accessed with ?? and optional chaining (earthquakes/route.ts:33, volcanoes/[code]/route.ts:64,79-82, wms/layers/route.ts:23-24); failures inside try are caught"},
+    "I15": {"result": "no", "evidence": "Separate service layer lib/magma-client.ts:369 (magmaFetch, cache, token) and normalizers in lib/magma-types.ts; routes compose them"},
+    "I16": {"result": "yes", "evidence": "scc --by-file: components/GlobeMap.tsx 1774 code lines (also Map2DLeaflet.tsx 1293, AppShell.tsx 975, TopBar.tsx 870, DetailInspector.tsx 854); TypeScript = 16109 of 16507 own code lines (98%)"},
+    "I17": {"result": "yes", "evidence": "public/maplibre/maplibre-gl-worker.mjs, -worker-dev.mjs and two .mjs.map source maps (~7.8 MB) are maplibre-gl dist files copied from node_modules by package.json:6 copy:map-worker (run in predev/prebuild :8-9) and committed; dependency build output. Borderline (vendored lib in public/), juror may review"},
+    "I18": {"result": "no", "evidence": "lib/magma-client.ts:14,71 base URL overridable by MAGMA_BASE_URL; assistant/route.ts:20 OpenRouter is a fixed public third-party endpoint; next.config.ts:4 allowedDevOrigins is a dev allowlist"},
+    "I19": {"result": "no", "evidence": "package-lock.json present for the single runtime part"},
+    "I20": {"result": "no", "evidence": "package.json scripts: scripts/extract-indonesia.mjs exists; dev/build/start use next; all @/ imports resolve (checked)"}
+  },
+  "practices_checked": {
+    "P1": {"result": "no", "evidence": "No middleware/proxy file and no inbound rate limit; vercel.json only sets maxDuration. /api/assistant unlimited"},
+    "P2": {"result": "no", "evidence": "next.config.ts has no headers(); vercel.json (deploy config) has only functions.maxDuration; route responses set only Cache-Control/Content-Type"},
+    "P3": {"result": "no", "evidence": "Only ad-hoc regex/bounds checks per route (area/route.ts:14, my-location/route.ts:11-18); no schema/validator library; POST body cast with 'as' at assistant/route.ts:390"},
+    "P4": {"result": "no", "evidence": "No logger and no console logging in app/lib/components; no central error handler (each route has its own catch)"},
+    "P5": {"result": "no", "evidence": "0 test files, 0 test cases, 0 assertions"},
+    "P6": {"result": "no", "evidence": "No CI workflow (.github absent); eslint.config.mjs exists but no lint script or CI"},
+    "P7": {"result": "no", "evidence": "No health/readiness route in app/api/**"}
+  },
+  "unlisted": [
+    "/api/assistant (app/api/assistant/route.ts:377) is a public, unauthenticated, unrate-limited LLM proxy using the team's OpenRouter key (cost abuse risk)",
+    "lib/ai-client.ts is dead code (not imported)",
+    "package.json name is still 'test'; README project links and team section left as template placeholders"
+  ],
+  "flags": ["MOCK-DATA", "DISQUALIFY-REVIEW", "PROPRIETARY", "NO-HISTORY"],
+  "flag_evidence": {
+    "MOCK-DATA": "lib/magma-fallback.ts:19-391 invented volcano levels, earthquakes, landslides, CAP entries and press releases served with HTTP 200 by live routes on MAGMA failure; UI AppShell.tsx:282-287 does not show it is a fallback (only small 'Snapshot/Cadangan' text in some fields)",
+    "DISQUALIFY-REVIEW": "Possible misleading disaster information: lib/magma-fallback.ts:214-322 fabricates PVMBG 'Laporan Khusus' with official-looking letter numbers (e.g. 482.Lap/GL.03/BGV/2026, Lewotobi Level IV Awas) and a hoax clarification attributed to PVMBG, served by app/api/magma/press-release/[route]/route.ts:34-43 as real data. Committee to decide.",
+    "PROPRIETARY": "OpenRouter hosted API at runtime (app/api/assistant/route.ts:20); README section 4 documents Ollama as open-source alternative",
+    "NO-HISTORY": "shallow clone, 1 commit"
+  }
+}

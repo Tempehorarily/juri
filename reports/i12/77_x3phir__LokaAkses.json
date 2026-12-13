@@ -1,0 +1,8 @@
+{
+  "folder": "77_x3phir__LokaAkses",
+  "result": "no",
+  "evidence": "External calls checked, all timed: lib/magma-sync-core.ts:340 (timeout :347) and :409 (:417); app/api/magma/wms/route.ts:45 (:51) and :150 (:155); app/api/magma/location/route.ts:157 (:164); lib/landslide-impact.ts:132 https.get timeout 6s and :231 (:233); app/api/terrain/[z]/[x]/[y]/route.ts:10 timeout 8s; browser map/engine.js:133 OSRM with AbortController 20s timer (:128). npm-script ingest tools are timed: fetch-osm-bandung.mjs:52 (:59), enrich-bandung-raya.mjs:108 (:110) and :140 (:147), enrich-population-worldpop.mjs:74,96. sync:magma reuses magma-sync-core. lib/client.ts, components/* and sw.js call only the team's own /api.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": "scripts/ingest/fetch-osm-cisarua.mjs:263,269 fetch GitHub raw GeoJSON with no timeout, but this script is not an npm script, is not in the README, and is not in any deploy config; docs/COMPONENTS.md only names it as the source of the committed data snapshot. It is a one-off data-preparation script, so it is not I12. This is borderline under the strict ruling."
+}

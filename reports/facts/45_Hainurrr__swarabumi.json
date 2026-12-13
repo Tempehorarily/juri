@@ -278,8 +278,9 @@
       "evidence": "MagmaApiService.php:394,536,741 try/catch + non-success checks; LocalAiAudioService.php:358-810; DisasterEducationService.php:189-215"
     },
     "I12": {
-      "result": "no",
-      "evidence": "Http::timeout on every server call (MagmaApiService.php:388,529,737; LocalAiAudioService.php:344,775; DisasterEducationService.php:185); client WMS legend AbortController 4s wms-layers.js:266"
+      "result": "yes",
+      "evidence": "yes: public/sw.js:131 fetch(request) for unpkg.com Leaflet CDN assets (hostname check :124) in a cache-first handler with no timer; browser fetch has no default timeout. Same class as row 25 (service-worker passthrough to an external host).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no; juror consistency check: SW/tile class"
     },
     "I13": {
       "result": "no",

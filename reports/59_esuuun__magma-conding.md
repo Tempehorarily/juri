@@ -12,3 +12,7 @@ Weakness: One silent empty-state swallow in the client (sample orders list); rat
 Confidence: medium (P1 borderline: limiter on the partner API, demo booking and login only; I13 rests on a single client-side swallow).
 Not verified: git history (shallow clone; docs/SECURITY_AUDIT.md:20 says a demo password was once in history); live deploy env values.
 UNLISTED: semgrep gcm-no-tag-length tokenVault.ts:19; hard-coded fallback token expiry date magmaClient.ts:105; decryptSecret accepts plaintext (tokenVault.ts:15-17); SQLite in /tmp on Vercel (documented).
+
+
+## Juror check after double scoring (14 Dec 2026)
+I13 = no. MyOrdersPage.tsx:30 only loads demo SAMPLE orders when the phone has none; on failure the page shows "Belum ada pesanan", which is true for that phone, so no real data is hidden. TicketPage.tsx:56 is a quiet background re-check of a ticket that already loaded (best-effort refresh; offline state is shown at :88). Not I13. **Nilai Implementasi: 9 -> 10.**

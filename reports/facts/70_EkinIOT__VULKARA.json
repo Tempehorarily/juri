@@ -5,37 +5,135 @@
   "live_row": 69,
   "commit": "7a31cf4 2026-12-10 20:08:50 +0700",
   "parts": [
-    {"path": "backend", "stack": "python", "role": "backend"},
-    {"path": "web", "stack": "other", "role": "frontend"}
+    {
+      "path": "backend",
+      "stack": "python",
+      "role": "backend"
+    },
+    {
+      "path": "web",
+      "stack": "other",
+      "role": "frontend"
+    }
   ],
-  "size": {"own_code_files": 38, "own_code_lines": 2577, "generated_or_vendored_excluded": []},
+  "size": {
+    "own_code_files": 38,
+    "own_code_lines": 2577,
+    "generated_or_vendored_excluded": []
+  },
   "largest_files": [
-    {"path": "web/js/page-petugas.js", "lines": 251},
-    {"path": "backend/tests/test_api.py", "lines": 189},
-    {"path": "backend/app/models.py", "lines": 184},
-    {"path": "backend/app/services.py", "lines": 181},
-    {"path": "backend/app/api/petugas.py", "lines": 163}
+    {
+      "path": "web/js/page-petugas.js",
+      "lines": 251
+    },
+    {
+      "path": "backend/tests/test_api.py",
+      "lines": 189
+    },
+    {
+      "path": "backend/app/models.py",
+      "lines": 184
+    },
+    {
+      "path": "backend/app/services.py",
+      "lines": 181
+    },
+    {
+      "path": "backend/app/api/petugas.py",
+      "lines": 163
+    }
   ],
-  "tests": {"present": true, "files": 2, "covers_core_logic": true, "cases": 25, "assertions": 80},
-  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
-  "lockfile": {"present": true, "paths": ["backend/requirements.lock.txt"]},
-  "env_template": {"present": true, "path": ".env.example"},
-  "secrets": {"tool": "gitleaks", "hits": []},
-  "client_side_magma": {"found": false, "evidence": ["web/js/api.js:21 fetch only to same-origin /api paths; MAGMA only in backend/app/magma_client.py"]},
+  "tests": {
+    "present": true,
+    "files": 2,
+    "covers_core_logic": true,
+    "cases": 25,
+    "assertions": 80
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "backend/requirements.lock.txt"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "web/js/api.js:21 fetch only to same-origin /api paths; MAGMA only in backend/app/magma_client.py"
+    ]
+  },
   "public_admin_routes": [],
   "public_upload_routes": [],
-  "input_validation": {"where": ["backend/app/schemas.py:7 pydantic extra=forbid with length bounds", "backend/app/api/petugas.py:125 limit clamped", "backend/app/services.py:133-137 tindakan whitelist and catatan length"], "upload_limits": "n/a"},
+  "input_validation": {
+    "where": [
+      "backend/app/schemas.py:7 pydantic extra=forbid with length bounds",
+      "backend/app/api/petugas.py:125 limit clamped",
+      "backend/app/services.py:133-137 tindakan whitelist and catatan length"
+    ],
+    "upload_limits": "n/a"
+  },
   "outbound_calls": [],
   "empty_catch_sites": [
-    {"file": "web/js/page-petugas.js", "line": 250},
-    {"file": "web/js/layout.js", "line": 90}
+    {
+      "file": "web/js/page-petugas.js",
+      "line": 250
+    },
+    {
+      "file": "web/js/layout.js",
+      "line": 90
+    }
   ],
-  "architecture": {"layers_present": ["api routes", "services", "models", "magma_client", "ingest", "scheduler", "audit", "security"], "data_logic_inside_ui_or_routes": false, "evidence": ["backend/app/api/petugas.py:102-110 delegates to services.catat_keputusan", "backend/app/services.py:129-156"]},
+  "architecture": {
+    "layers_present": [
+      "api routes",
+      "services",
+      "models",
+      "magma_client",
+      "ingest",
+      "scheduler",
+      "audit",
+      "security"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/app/api/petugas.py:102-110 delegates to services.catat_keputusan",
+      "backend/app/services.py:129-156"
+    ]
+  },
   "hardcoded_env_values": [],
   "junk_committed": [],
-  "entry_points_resolve": {"ok": true, "broken": []},
-  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [{"rule": "useless-inner-function", "file": "backend/app/db.py", "line": 16, "severity": "ERROR"}]},
-  "osv": {"db_version": "offline PyPI db (pinned)", "high_or_critical_direct": [], "notes": "osv reports CRITICAL anyio 4.9.0 (GHSA-82r6-8w77-94w6, fixed 4.14.2) and certifi 2026.7.22 (GHSA-6q48-6c7w-9gw2, fixed 2026.10.18) only for its own resolution of the unpinned ranges in backend/requirements.txt and requirements-dev.txt. The submitted runtime lockfile backend/requirements.lock.txt (29 packages, scanned by osv per osv.err) pins anyio==4.16.0 (line 3) and certifi==2026.11.20 (line 6), both past the fix, and osv found no vulnerabilities in it."},
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": [
+      {
+        "rule": "useless-inner-function",
+        "file": "backend/app/db.py",
+        "line": 16,
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "offline PyPI db (pinned)",
+    "high_or_critical_direct": [],
+    "notes": "osv reports CRITICAL anyio 4.9.0 (GHSA-82r6-8w77-94w6, fixed 4.14.2) and certifi 2026.7.22 (GHSA-6q48-6c7w-9gw2, fixed 2026.10.18) only for its own resolution of the unpinned ranges in backend/requirements.txt and requirements-dev.txt. The submitted runtime lockfile backend/requirements.lock.txt (29 packages, scanned by osv per osv.err) pins anyio==4.16.0 (line 3) and certifi==2026.11.20 (line 6), both past the fix, and osv found no vulnerabilities in it."
+  },
   "demo_url_scheme": "http",
   "docs_dependency_scan_present": true,
   "notes": [
@@ -46,35 +144,117 @@
     "I8 decided no on the evidence of the lockfile; juror may want to confirm this reading against how other teams with range-only requirements.txt were treated."
   ],
   "mistakes_checked": {
-    "I1": {"result": "no", "evidence": "gitleaks 0 hits; config.py dev-only fallback secret refused outside APP_ENV=dev (config.py:77-81); seed-demo PINs random and printed once (cli.py:101); test PINs are fixtures (tests/conftest.py:19-21). No demo login in README."},
-    "I2": {"result": "no", "evidence": ".env.example:1-25 lists all variables with empty values"},
-    "I3": {"result": "no", "evidence": "admin routes need auth: api/petugas.py:113 objek_baru Depends(supervisor_wajib); petugas.py /dev/maju supervisor_wajib; deps.py:21-30"},
-    "I4": {"result": "no", "evidence": "no upload route anywhere in backend/app/api/*.py (read all three router files)"},
-    "I5": {"result": "no", "evidence": "schemas.py:7-24 pydantic extra=forbid with min/max lengths; services.py:133-137 whitelist; petugas.py:125 limit clamp; security.py normalize_hp/PIN regex"},
-    "I6": {"result": "yes", "evidence": "APP_URL http://brianmacrio.pythonanywhere.com/ is plain http"},
-    "I7": {"result": "no", "evidence": "web/js/api.js:21 fetches same-origin /api only; no MAGMA host, App ID or token in web/"},
-    "I8": {"result": "no", "evidence": "osv hits (anyio 4.9.0, certifi 2026.7.22 CRITICAL) come only from osv resolving unpinned ranges in backend/requirements.txt; runtime lockfile backend/requirements.lock.txt:3 anyio==4.16.0 and :6 certifi==2026.11.20 are past the fixed versions and osv found 0 vulns in that file (osv.err: lockfile scanned, 29 packages)"},
-    "I9": {"result": "no", "evidence": "docs/KOMPONEN.md:63-67 pip-audit command and result on requirements.lock.txt"},
-    "I10": {"result": "no", "evidence": "only semgrep ERROR is useless-inner-function backend/app/db.py:16 (SQLite pragma listener), not injection/TLS; no debug mode, no CORS config"},
-    "I11": {"result": "no", "evidence": "only external source call is client.fetch in scheduler.py:16, wrapped in try with log.warning/log.exception at scheduler.py:27-35; frontend fetch errors handled (api.js:35-37, page-publik.js:73-76)"},
-    "I12": {"result": "N/A", "evidence": "no outbound HTTP call in code: LiveMagmaClient.fetch only raises (magma_client.py:114-115); timeouts.sh lists only same-origin browser fetch api.js:21"},
-    "I13": {"result": "no", "evidence": "empty catches page-petugas.js:250 and layout.js:90 only after /api/me (401 redirected by api.js:26-28); no data shown as real on failure. Data loads show visible errors: page-petugas.js:82-84, page-publik.js:73-76, layout.js:73-74. Backend scheduler logs every failure."},
-    "I14": {"result": "N/A", "evidence": "no external response consumed; MockMagmaClient reads own fixture (magma_client.py:80-97); ingest.py validates level/kode/text before use (ingest.py:40-42)"},
-    "I15": {"result": "no", "evidence": "routes delegate to services.py (petugas.py:102-110 -> services.catat_keputusan services.py:129-156), ingest.py, audit.py; only read queries in publik.py routes"},
-    "I16": {"result": "no", "evidence": "largest own file 251 lines (web/js/page-petugas.js); scc Python 1522 code lines total over 21 files"},
-    "I17": {"result": "no", "evidence": "tree contains only backend/, web/, docs/, README, .env.example, .gitignore; no build output, archives, IDE folders, logs"},
-    "I18": {"result": "no", "evidence": "MAGMA_BASE_URL, DATABASE_URL, PUBLIC_BASE_URL from env (config.py:94-118); paths relative to repo (config.py:8-9); no hard-coded hosts in web/js (same-origin)"},
-    "I19": {"result": "no", "evidence": "backend/requirements.lock.txt:1-29 exact == pins for all runtime packages; frontend has no dependencies"},
-    "I20": {"result": "no", "evidence": "README run commands: python -m app.cli seed-demo (cli.py:81-127), uvicorn app.main:app_factory --factory (main.py app_factory exists), requirements-dev.txt exists; all own imports in main.py resolve"}
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 0 hits; config.py dev-only fallback secret refused outside APP_ENV=dev (config.py:77-81); seed-demo PINs random and printed once (cli.py:101); test PINs are fixtures (tests/conftest.py:19-21). No demo login in README."
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example:1-25 lists all variables with empty values"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "admin routes need auth: api/petugas.py:113 objek_baru Depends(supervisor_wajib); petugas.py /dev/maju supervisor_wajib; deps.py:21-30"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "no upload route anywhere in backend/app/api/*.py (read all three router files)"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "schemas.py:7-24 pydantic extra=forbid with min/max lengths; services.py:133-137 whitelist; petugas.py:125 limit clamp; security.py normalize_hp/PIN regex"
+    },
+    "I6": {
+      "result": "yes",
+      "evidence": "APP_URL http://brianmacrio.pythonanywhere.com/ is plain http"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "web/js/api.js:21 fetches same-origin /api only; no MAGMA host, App ID or token in web/"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv hits (anyio 4.9.0, certifi 2026.7.22 CRITICAL) come only from osv resolving unpinned ranges in backend/requirements.txt; runtime lockfile backend/requirements.lock.txt:3 anyio==4.16.0 and :6 certifi==2026.11.20 are past the fixed versions and osv found 0 vulns in that file (osv.err: lockfile scanned, 29 packages)"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "docs/KOMPONEN.md:63-67 pip-audit command and result on requirements.lock.txt"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "only semgrep ERROR is useless-inner-function backend/app/db.py:16 (SQLite pragma listener), not injection/TLS; no debug mode, no CORS config"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "only external source call is client.fetch in scheduler.py:16, wrapped in try with log.warning/log.exception at scheduler.py:27-35; frontend fetch errors handled (api.js:35-37, page-publik.js:73-76)"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "No outbound external HTTP call exists: LiveMagmaClient.fetch only raises MagmaNotConfigured (backend/app/magma_client.py:112-117); MockMagmaClient reads a fixture; no requests/httpx/urllib import in backend/app. Browser web/js/api.js:21 fetch is same-origin to the team's own backend.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=N/A; Old N/A (no external call) maps to no under the yes/no output."
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "empty catches page-petugas.js:250 and layout.js:90 only after /api/me (401 redirected by api.js:26-28); no data shown as real on failure. Data loads show visible errors: page-petugas.js:82-84, page-publik.js:73-76, layout.js:73-74. Backend scheduler logs every failure."
+    },
+    "I14": {
+      "result": "N/A",
+      "evidence": "no external response consumed; MockMagmaClient reads own fixture (magma_client.py:80-97); ingest.py validates level/kode/text before use (ingest.py:40-42)"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "routes delegate to services.py (petugas.py:102-110 -> services.catat_keputusan services.py:129-156), ingest.py, audit.py; only read queries in publik.py routes"
+    },
+    "I16": {
+      "result": "no",
+      "evidence": "largest own file 251 lines (web/js/page-petugas.js); scc Python 1522 code lines total over 21 files"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "tree contains only backend/, web/, docs/, README, .env.example, .gitignore; no build output, archives, IDE folders, logs"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "MAGMA_BASE_URL, DATABASE_URL, PUBLIC_BASE_URL from env (config.py:94-118); paths relative to repo (config.py:8-9); no hard-coded hosts in web/js (same-origin)"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "backend/requirements.lock.txt:1-29 exact == pins for all runtime packages; frontend has no dependencies"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "README run commands: python -m app.cli seed-demo (cli.py:81-127), uvicorn app.main:app_factory --factory (main.py app_factory exists), requirements-dev.txt exists; all own imports in main.py resolve"
+    }
   },
   "practices_checked": {
-    "P1": {"result": "no", "evidence": "only PembatasGagal on login (security.py:90-116, used in api/auth.py:27-34); no limit on general API routes"},
-    "P2": {"result": "yes", "evidence": "backend/app/main.py:30-44 KeamananMiddleware sets CSP, nosniff, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy and rejects mutating requests whose Origin != Host (main.py:32-36); registered at main.py:87. No deploy config exists; this is the only runnable part (README uvicorn app.main:app_factory)."},
-    "P3": {"result": "yes", "evidence": "schemas.py:6-24 pydantic models with extra=forbid and Field bounds, used by handlers api/auth.py:19 (LoginIn), api/petugas.py:102 (KeputusanIn), :113 (ObjekIn); petugas.py:125 bounds limit"},
-    "P4": {"result": "no", "evidence": "logging only in scheduler (scheduler.py:9, 27-35); no global exception handler (no exception_handler in main.py; AturanDilanggar mapped per route via petugas.py _atur)"},
-    "P5": {"result": "yes", "evidence": "backend/tests/test_api.py (15 tests, 63 asserts) and test_ingest_audit.py (10 tests, 17 asserts): 25 cases, ~80 assertions, use own app via conftest.py:11-17 create_app/TestClient; e.g. test_api.py:8-20, 23-28"},
-    "P6": {"result": "no", "evidence": "no .github/workflows or other CI config in tree"},
-    "P7": {"result": "no", "evidence": "no health/readiness route in api/*.py or main.py"}
+    "P1": {
+      "result": "no",
+      "evidence": "only PembatasGagal on login (security.py:90-116, used in api/auth.py:27-34); no limit on general API routes"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "backend/app/main.py:30-44 KeamananMiddleware sets CSP, nosniff, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy and rejects mutating requests whose Origin != Host (main.py:32-36); registered at main.py:87. No deploy config exists; this is the only runnable part (README uvicorn app.main:app_factory)."
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "schemas.py:6-24 pydantic models with extra=forbid and Field bounds, used by handlers api/auth.py:19 (LoginIn), api/petugas.py:102 (KeputusanIn), :113 (ObjekIn); petugas.py:125 bounds limit"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "logging only in scheduler (scheduler.py:9, 27-35); no global exception handler (no exception_handler in main.py; AturanDilanggar mapped per route via petugas.py _atur)"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "backend/tests/test_api.py (15 tests, 63 asserts) and test_ingest_audit.py (10 tests, 17 asserts): 25 cases, ~80 assertions, use own app via conftest.py:11-17 create_app/TestClient; e.g. test_api.py:8-20, 23-28"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/workflows or other CI config in tree"
+    },
+    "P7": {
+      "result": "no",
+      "evidence": "no health/readiness route in api/*.py or main.py"
+    }
   },
   "unlisted": [
     "MAGMA live client not implemented: LiveMagmaClient.fetch always raises (backend/app/magma_client.py:112-117); app works only on fictional mock data (relevant to the API aspect, not scored here).",

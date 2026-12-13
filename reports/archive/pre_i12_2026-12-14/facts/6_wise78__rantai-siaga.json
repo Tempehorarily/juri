@@ -1,0 +1,334 @@
+{
+  "team": "Magma Mia!",
+  "folder": "6_wise78__rantai-siaga",
+  "row_original": 6,
+  "live_row": 6,
+  "commit": "af75786 2026-12-13 12:27:01 +0700",
+  "app_url": "https://rantai-siaga.eastasia.cloudapp.azure.com",
+  "source_url": "https://github.com/wise78/rantai-siaga",
+  "parts": [
+    {
+      "path": "backend/app",
+      "stack": "python",
+      "role": "backend"
+    },
+    {
+      "path": "frontend",
+      "stack": "node",
+      "role": "frontend"
+    }
+  ],
+  "size": {
+    "own_code_files": 156,
+    "own_code_lines": 10104,
+    "generated_or_vendored_excluded": [
+      "frontend/package-lock.json",
+      "uv.lock",
+      "data/fixtures (recorded MAGMA/BMKG responses, JSON/XML)",
+      "backend/tests/fixtures",
+      "data/desa/*.geojson",
+      "docs/*.pdf",
+      "docs/demo/*.mp4"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "frontend/src/routes/BpbdDashboard.tsx",
+      "lines": 355
+    },
+    {
+      "path": "backend/app/domain/dashboard.py",
+      "lines": 313
+    },
+    {
+      "path": "backend/app/magma/client.py",
+      "lines": 272
+    },
+    {
+      "path": "frontend/src/routes/PetugasAdmin.tsx",
+      "lines": 265
+    },
+    {
+      "path": "backend/app/models.py",
+      "lines": 243
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 70,
+    "covers_core_logic": true,
+    "backend_cases": 216,
+    "backend_asserts": 514,
+    "frontend_cases": 47,
+    "frontend_expects": 109,
+    "e2e_files": 6
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": true,
+    "notes": "ruff config in pyproject.toml, frontend/.oxlintrc.json; no .github or other CI"
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "uv.lock",
+      "frontend/package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [
+      {
+        "file": "backend/tests/api/conftest.py",
+        "line": 28,
+        "kind": "generic-api-key (dummy SMS gateway token in test, listed in .gitleaksignore)",
+        "real_or_placeholder": "placeholder"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": true,
+    "evidence": [
+      "frontend/src/components/DesaMap.tsx:6 WMS_URL = MAGMA host /data/api/public/geohazard/map-layer/wms",
+      "frontend/src/components/DesaMap.tsx:158 L.tileLayer.wms(WMS_URL) loads MAGMA WMS GetMap tiles in the browser",
+      "frontend/src/components/DesaMap.tsx:194 GetLegendGraphic img src on MAGMA host",
+      "No App ID/secret/token in client; endpoint is public/unauthenticated"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "backend/app/api/routes_auth.py:24-26 LoginIn Field bounds",
+      "backend/app/api/routes_public.py:120-140 LokasiIn bounds, Query min/max_length, Path regex",
+      "backend/app/api/routes_sms.py:162-168 InboundIn bounds",
+      "backend/app/api/routes_bpbd.py:53,101-105 Literal/regex/StringConstraints",
+      "backend/app/api/routes_petugas.py:16-17 ActionIn Literal"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "backend/app/magma/client.py",
+      "line": 101,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/channels/ntfy.py",
+      "line": 83,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/worker/jobs.py",
+      "line": 170,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "frontend/src/lib/api.ts",
+      "line": 33,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [],
+  "architecture": {
+    "layers_present": [
+      "api routes",
+      "domain/service",
+      "magma client + parsers",
+      "channels",
+      "worker",
+      "models",
+      "frontend lib/api"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/app/domain/*.py",
+      "backend/app/magma/client.py",
+      "frontend/src/lib/api.ts"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "frontend/src/components/DesaMap.tsx",
+      "line": 6,
+      "value_kind": "MAGMA host WMS URL in browser code, no override (same root cause as I7)"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "pinned (reports/tools.json)",
+    "findings": [
+      {
+        "rule": "useless-inner-function",
+        "file": "backend/app/api/main.py",
+        "line": 70,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "useless-inner-function",
+        "file": "backend/app/db.py",
+        "line": 13,
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned (reports/tools.json)",
+    "high_or_critical_direct": [],
+    "moderate": [
+      "glob 11.1.0 GHSA-3g3m-2fjr-6pw4, GHSA-c6wh-w8c3-cv3g",
+      "minimatch 10.2.6 GHSA-c859-jr93-m5j4, GHSA-g3hv-75wg-m249 (frontend/package-lock.json, build tooling)"
+    ]
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks: 1 hit backend/tests/api/conftest.py:28 generic-api-key = dummy SMS gateway token in a test fixture (placeholder). scripts/run_local.sh:7 local-only overridable dev passwords for replay mode on localhost (juri-..., admin-...), not the live demo login. README.md:29 says the judge password is only in the submission form, not in the repo. backend seed passwords come from env/random. No real server secret, private key, DB credential or live demo login found in source or docs.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example lists all Settings fields (config.py:13-33) with empty secrets."
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "routes_bpbd.py:98-141 admin_router uses Depends(admin_only)+csrf_guard; all bpbd/gladi/sim routes use require_roles; routes_stream.py:20 current_user."
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "No upload routes (grep UploadFile/File( in backend/app: none)."
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "Pydantic models with bounds on every body/query/path read: routes_auth.py:24-26, routes_public.py:120-140, routes_sms.py:162-168, routes_bpbd.py:53,101-105, routes_petugas.py:16-17,37."
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://rantai-siaga.eastasia.cloudapp.azure.com"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "public WMS only (ruling 14 Dec): frontend/src/components/DesaMap.tsx:6,158,194 browser loads MAGMA WMS (GetMap/GetLegendGraphic) directly from the MAGMA host; no credentials, public endpoint."
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json: 4 MODERATE only (glob, minimatch in frontend/package-lock.json, build tooling); 0 high/critical."
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "docs/SECURITY.md:23-30 pip-audit and npm audit results."
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep: only useless-inner-function (main.py:70 middleware decorator, db.py:13 event listener), false positives. No wildcard CORS (no CORSMiddleware), no debug mode."
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "magma/client.py:161-168,201-226 HTTPError -> MagmaUnavailable; worker/runner.py:74-82 catches per job; ntfy.py:77-80; jobs.py:173-197."
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "magma/client.py:102 timeout=20.0; ntfy.py:83 timeout=5; jobs.py:170 timeout=20. Frontend fetch to own same-origin API only."
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "Catch: frontend/src/routes/BpbdDashboard.tsx:123 apiGet('/api/gladi/scenarios').then(setScenarios).catch(() => undefined) - no log, no error state (unlike refresh at :116 which sets loadError). Reaches user: BpbdDashboard.tsx:83 scenarios default [] rendered at :266-272 as the 'Latihan (Gladi)' section with an empty list, so a failed API call looks like 'no drill scenarios'. Second site: backend/app/domain/terbaru.py:44 except (KeyError, ValueError, TypeError): continue on the latest MAGMA earthquake snapshot (no log) leaves gempa=None, returned by the API and hidden silently at frontend/src/components/TerbaruMagma.tsx:32,40 (card simply not shown). Not counted: PublicHome.tsx:64 desa-zona colours (optional enrichment, map still works; borderline), BpbdDashboard.tsx:104,110 (setDrillId(0)/setRuns([]) fallbacks for UI convenience), targeting.py:65 magnitude parse default.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "magma/parsers.py typed parsers use .get with defaults for optional fields; required-field errors raise and are caught by worker/runner.py:80 (job error recorded, stale label shown). Frontend api.ts:18-29 checks res.ok."
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "Routes delegate to backend/app/domain/* (e.g. routes_public.py:89 public_status, :127 search_desa); frontend uses lib/api.ts."
+    },
+    "I16": {
+      "result": "no",
+      "evidence": "Largest own file 355 raw lines (BpbdDashboard.tsx); none >800 code lines."
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "git ls-files: no node_modules/dist/build/IDE/logs/binaries; .mp4 demo and PDF guide are allowed. frontend/frontend/public/icon-*.png stray duplicate icons (UNLISTED)."
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "config.py:17,31 env-overridable defaults; bmkg.py:19 fixed public third-party feed. DesaMap.tsx:6 hard-coded MAGMA WMS URL is the same root cause as I7, counted once there."
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "uv.lock and frontend/package-lock.json present."
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "pyproject.toml:20-24 scripts map to existing functions (worker/main.py:57 main with --once, cli.py init/seed, api/main.py:86 serve); package.json scripts use installed devDeps; run_local.sh commands resolve; systemd ExecStart uses rantai-api/rantai-worker."
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "yes",
+      "evidence": "backend/app/api/security.py:56-80 RateLimiter + rate_limit dependency raising 429, applied to the general public API of the deployed API: routes_public.py:17,23,32 (public 120/min), :56,61,70 (warga 60/min), routes_petugas.py:36 (ack), routes_sms.py:35 (gateway), routes_bpbd.py:108, plus routes_auth.py:29 login. Inbound, not MAGMA throttling.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "App code of the deployed API: backend/app/api/main.py:70-78 security_headers middleware (nosniff, X-Frame-Options DENY, Referrer-Policy, no-store on /api); security.py:83-95 csrf_guard (custom header + Origin check) applied e.g. routes_auth.py:21, routes_bpbd.py:57,98, routes_gladi.py:38. Deploy config actually used: deploy/Caddyfile:5-13 HSTS/CSP/etc., installed by deploy/setup_vps.sh:49.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "Pydantic request models with bounds: routes_auth.py:24-26, routes_public.py:120-126, routes_bpbd.py:101-105, routes_sms.py:162-168."
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "Deployed worker (rantai-worker.service): backend/app/worker/runner.py:74-82 central per-job handler (log.exception + persisted PollJob.last_error/consecutive_failures at :83-91) and :97-100 per-tick handler; logging configured worker/main.py:61. API: logging.basicConfig api/main.py:89, errors raised as HTTPException with consistent {detail} (FastAPI default handler, no custom exception_handler). Counted on the worker's real central handler + logging.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "backend/tests: 216 test functions, 514 assert lines, import own modules (e.g. tests/domain/test_escalation.py:3-6,25-31); frontend: 47 vitest cases, 109 expect."
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "No .github or other CI config in the repo; only local lint configs."
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "routes_public.py:113-117 GET /healthz (db, last poll, token state)."
+    }
+  },
+  "unlisted": [
+    "frontend/frontend/public/icon-192.png, icon-512.png: stray duplicate icon folder (differs from frontend/public).",
+    "terbaru.py:44,57,70 silently skip malformed snapshot records without logging.",
+    "Frontend fetch calls (lib/api.ts:33,38) have no timeout/AbortController (own same-origin API).",
+    "No custom FastAPI exception handler; unhandled exceptions fall back to framework 500."
+  ],
+  "flags": [],
+  "notes": [
+    "Shallow clone; history checks not verifiable (secret scan of history not done).",
+    "Hosting on Microsoft Azure VM documented in docs/COMPONENTS.md:88 as proprietary hosting only (not flagged as runtime component).",
+    "I7 is the only mistake and is a judgement call: the WMS endpoint is public and needs no token, but KTK §2 asks for server-side MAGMA calls only. README lists WMS GetMap 'dari peta' as MAGMA usage.",
+    "Docs PDF (69 pages) not read; I9 already satisfied by docs/SECURITY.md.",
+    "14 Dec ruling: public MAGMA WMS tiles in client are not I7.",
+    "14 Dec: strict I13 re-check by juror assistant (grep + read)."
+  ],
+  "deploy_part": "Azure VM set up by deploy/setup_vps.sh: :45 copies deploy/systemd/*.service (rantai-api.service ExecStart=/srv/rantai/.venv/bin/rantai-api = backend FastAPI app.api.main:serve; rantai-worker.service = backend worker), :49 installs deploy/Caddyfile (reverse proxy /api/* -> 127.0.0.1:8000, serves frontend/dist). Live parts: backend API + worker (backend/app) and the built frontend behind Caddy."
+}

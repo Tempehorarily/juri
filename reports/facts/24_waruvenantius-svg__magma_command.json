@@ -200,7 +200,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "MagmaService.php:48 Guzzle 'timeout' => 15, same client reused for WebPush at 365"
+      "evidence": "no: all outbound calls go through the Guzzle client built at app/Services/MagmaService.php:47-48 with 'timeout' => 15: MAGMA login (MagmaService.php:86) and data GETs (:157). Web push (MagmaService.php:365) uses Minishlink WebPush v11.0.1 (default 30 s timeout; the team passes $this->http). public/sw.js:70-113 only handles same-origin requests (sw.js:133 returns for other origins); blade fetches go to own /api/push/*.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "no",

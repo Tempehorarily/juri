@@ -27,3 +27,8 @@ Deploy part: No deploy config file (no Dockerfile/compose/Procfile/railway/verce
 - P1: yes -> yes (same). server/src/index.js:57-73 onRequest hook on every /api/* route: per-IP 240/min for general API, 900/min for tiles/media, returns 429; plus index.js new-user limit 30/hour. Applies to the deployed server part.
 - P2: yes -> yes (same). server/src/index.js:36-55 onSend hook in the deployed server sets Content-Security-Policy, X-Content-Type-Options, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, and HSTS on https; covers API and the served web/dist.
 - P4: yes -> yes (same). server/src/index.js:79-92 app.setErrorHandler gives consistent {error} JSON responses (400/502/503/4xx/500) and req.log.error(err) for 500s; Fastify logger configured index.js:31 (level warn); deliberate console.warn on upstream failure magma.js:268.
+
+
+## I12 strict re-audit (14 Dec 2026)
+I12 changed no -> yes: server/src/places.js:26 fetch() POST to Overpass mirrors (overpass-api.de, overpass.kumi.systems, places.js:10) with no signal/AbortSignal; Node fetch has no default timeout (the [timeout:120] in the query is a server-side Overpass setting, not a client timeout). Reached from getPlaces() (places.js:53) when assets/places-id.json is missing, and used by the operator script npm run build:places (package.json:12). Other external calls are timed: magma.js:110,187 AbortSignal.timeout(60000); external.js:36; ntfy.js:65; exposure.js:84; wms.js:53,98,251; media.js:64.
+**Nilai Implementasi: 9 -> 8.**

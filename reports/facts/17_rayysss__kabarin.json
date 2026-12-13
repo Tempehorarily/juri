@@ -245,7 +245,8 @@
     },
     "I12": {
       "result": "yes",
-      "evidence": "server.js:66 webpush.sendNotification with no timeout option (awaited sequentially per subscriber); public/app.js:246 Nominatim fetch with no AbortSignal. MAGMA calls do have timeout (lib/magma.js:18)"
+      "evidence": "public/app.js:246 browser fetch directly to https://nominatim.openstreetmap.org with no AbortSignal/timer (browser fetch has no default timeout); server.js:66 webpush.sendNotification(..., { TTL }) with no timeout option (web-push has no default). MAGMA calls are timed: lib/magma.js:18 AbortSignal.timeout(20000).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=yes;"
     },
     "I13": {
       "result": "yes",

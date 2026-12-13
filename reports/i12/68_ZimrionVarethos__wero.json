@@ -1,0 +1,8 @@
+{
+  "folder": "68_ZimrionVarethos__wero",
+  "result": "yes",
+  "evidence": "web/src/app/api/bmkg/cron/route.ts:28 server fetch to data.bmkg.go.id/DataMKG/TEWS/autogempa.json with only headers+cache, no signal/AbortSignal.timeout (Node fetch has no default timeout); route is run by .github/workflows/bmkg_cron.yml:15 (the curl --max-time 30 there limits the caller, not this outbound fetch). All other external calls are timed: bmkg/route.ts:34,75,125 AbortSignal.timeout(6000); weather/kemayoran/route.ts:7; assistant/chat/route.ts:34 (15 s); geocode/route.ts:74,98; magma/client.ts:63,108 (12 s); fcm.ts:189 (6 s); Flutter bmkg_alert_service.dart:41-42,84-85 .timeout(4s).",
+  "old": "yes",
+  "reason_if_changed": "",
+  "notes": "Old run called it borderline; under the strict ruling one untimed external call is enough."
+}

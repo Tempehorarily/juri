@@ -1,0 +1,349 @@
+{
+  "team": "tempest",
+  "folder": "23_ArchepikaXd__possiaga",
+  "row_original": 23,
+  "live_row": 22,
+  "commit": "719eca8 2026-12-13 19:30:54 +0700",
+  "parts": [
+    {
+      "path": ".",
+      "stack": "node",
+      "role": "fullstack"
+    }
+  ],
+  "size": {
+    "own_code_files": 14,
+    "own_code_lines": 1168,
+    "generated_or_vendored_excluded": [
+      "public/vendor/leaflet/ (Leaflet 1.9.4 vendored)",
+      "seed/*.json (MAGMA snapshot data the app reads)",
+      "package-lock.json"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "src/magma.mjs",
+      "lines": 270
+    },
+    {
+      "path": "src/server.mjs",
+      "lines": 215
+    },
+    {
+      "path": "public/app.js",
+      "lines": 131
+    },
+    {
+      "path": "src/hazard.mjs",
+      "lines": 114
+    },
+    {
+      "path": "public/admin.js",
+      "lines": 94
+    }
+  ],
+  "tests": {
+    "present": false,
+    "files": 0,
+    "covers_core_logic": false
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "MAGMA Bearer calls only in src/magma.mjs:217-230 (server). Browser loads public PVMBG WMS tiles/legends from vsi.esdm.go.id/data/api/public/geohazard/map-layer/wms (src/magma.mjs:159 base passed to client via /api/map, used in public/app.js:75-81); no credentials involved"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "src/server.mjs:26-27 str()/num() validators",
+      "src/server.mjs:30-36 body size limit 20000 + JSON parse",
+      "src/server.mjs:106-108 lat/lng bounds",
+      "src/server.mjs:161-166 village fields",
+      "src/server.mjs:127 channel allowlist",
+      "src/auth.mjs:19 password length"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "src/magma.mjs",
+      "line": 218,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/magma.mjs",
+      "line": 233,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/hazard.mjs",
+      "line": 73,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/server.mjs",
+      "line": 93,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/server.mjs",
+      "line": 94,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "cli.mjs",
+      "line": 16,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": false
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "src/magma.mjs",
+      "line": 27
+    },
+    {
+      "file": "src/magma.mjs",
+      "line": 259
+    },
+    {
+      "file": "src/magma.mjs",
+      "line": 265
+    },
+    {
+      "file": "src/magma.mjs",
+      "line": 266
+    },
+    {
+      "file": "src/hazard.mjs",
+      "line": 16
+    },
+    {
+      "file": "src/hazard.mjs",
+      "line": 100
+    },
+    {
+      "file": "src/server.mjs",
+      "line": 170
+    },
+    {
+      "file": "src/server.mjs",
+      "line": 215
+    },
+    {
+      "file": "public/common.js",
+      "line": 17
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "server/router (src/server.mjs)",
+      "MAGMA data service (src/magma.mjs)",
+      "hazard service (src/hazard.mjs)",
+      "text builder (src/packs.mjs)",
+      "store (src/store.mjs)",
+      "auth (src/auth.mjs)",
+      "config (src/config.mjs)",
+      "static frontend (public/)"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "src/server.mjs:186 delegates to magma.createBroadcast; some CRUD logic inline in routes (server.mjs:160-203) but a separate service/store layer exists"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "src/config.mjs",
+      "line": 16,
+      "value_kind": "MAGMA base URL hard-coded, no env override"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "semgrep 1.180.0 (pinned rules)",
+    "findings": []
+  },
+  "osv": {
+    "db_version": "pinned offline npm db",
+    "high_or_critical_direct": []
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "notes": [
+    "No framework: node:http server, zero runtime npm deps except leaflet (vendored copy served).",
+    "patch2.mjs is a leftover one-off source patch script; its edits are already applied in src/.",
+    "Docs: docs/DOKUMENTASI.md:33 npm audit 0 vulnerabilities; :36 AI disclosure; docs/KOMPONEN.md component list."
+  ],
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks.json shows 0 hits. .env.example:2,6,7 ADMIN_PASSWORD/APP_SECRET/MAGMA_TOKEN are empty. src/auth.mjs:9-13 reads the admin password from env or generates a random one at startup. README.md:7 points to the log or env, with no demo login published. cli.mjs:13-15 reads APP_ID/APP_SECRET from env. No hard-coded login in public/*.js.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example:1-12 lists PORT, ADMIN_PASSWORD, APP_ID, APP_SECRET, MAGMA_TOKEN etc. with empty values"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "src/server.mjs:147-148 every /api/admin/* route returns 401 unless validSession; /api/admin/me (121) only reports auth state"
+    },
+    "I4": {
+      "result": "N/A",
+      "evidence": "No upload route anywhere in src/server.mjs; docs/DOKUMENTASI.md:32 'tanpa unggah berkas'"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "src/server.mjs:26-27 str/num validators, 33 body size cap, 106-108 coordinate bounds, 161-166 village field checks, 127 channel allowlist, 82/112/189 route regexes"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://possiaga-production.up.railway.app/ is HTTPS"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "MAGMA Bearer calls only server-side (src/magma.mjs:218-221); token only from env/data/token.json (magma.mjs:39-42); public/*.js only calls own /api/*. Browser loads public no-auth PVMBG WMS tiles (public/app.js:75) - recorded as UNLISTED"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json results [] (package-lock.json, 1 package leaflet 1.9.4)"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "docs/DOKUMENTASI.md:33 'Hasil npm audit: found 0 vulnerabilities'"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep.json 0 results; no CORS headers set, no debug mode"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "magma.mjs:239-260 refreshOnce try/catch/finally; refreshCap .catch (265-266); hazardAt wrapped server.mjs:109-110; tile fetch try/catch server.mjs:92-100; top-level catch server.mjs:206"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "AbortSignal.timeout on magma.mjs:220, 233; hazard.mjs:74; server.mjs:93-94. Only the operator CLI login (cli.mjs:16) lacks a timeout - not the running app, noted as UNLISTED"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "None of the old sites hides a failure from the user. (1) magma.mjs:259: refreshOnce catch. A failed refresh leaves the old snapshot, which keeps its fetched_at. volcanoDetail marks it stale with its age (magma.mjs:115-131), and the UI shows 'DATA ARSIP: diambil N jam lalu' (public/common.js:24), the fetch times (common.js:51-52) and 'Mode arsip ... Bukan kondisi terkini' once lastRefresh is older than 30 min (public/app.js:9-14). (2) magma.mjs:265-266: refreshCap .catch. The old CAP snapshot is shown with 'Diambil <fetchedAt>' (public/app.js:120). (3) magma.mjs:27 and hazard.mjs:16: readSnap tries data dir, then seed. Seed files carry their own fetched_at, so they are labelled stale/archive. If both are missing, it returns null and the stale empty state (magma.mjs:67). (4) hazard.mjs:100 and server.mjs:170/215: village hazard profile is optional enrichment. When missing, profileLine returns '' (hazard.mjs:106), with no fake value. (5) public/common.js:17: JSON parse of the error body. A non-OK response still throws at :18. (6) server.mjs:100: returns 502, which is an error status.",
+      "reaudit_2026_12_14": "final rules; old=yes; Narrowed I13 rule. Every swallow is either best-effort/optional enrichment or a fallback whose staleness is shown to the user through fetched_at/ARSIP labels. None presents empty or fake data as real."
+    },
+    "I14": {
+      "result": "yes",
+      "evidence": "src/magma.mjs:70-71 iterates status.body.latest and lv.daftar_gunungapi from the stored MAGMA response (written as-is on any 200 at magma.mjs:228) with no shape check; unexpected shape throws in volcanoList, which startJobs->detectChanges calls unguarded at server start (server.mjs:214, magma.mjs:198/264). cli.mjs:19 also saves j.token unchecked"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "Separate modules: src/magma.mjs (data/fetch/broadcast), src/hazard.mjs, src/packs.mjs, src/store.mjs, src/auth.mjs; routes in server.mjs delegate (e.g. 186). Some small CRUD inline in routes (160-203)"
+    },
+    "I16": {
+      "result": "no",
+      "evidence": "Largest own file src/magma.mjs 270 lines (< 800)"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "No node_modules/dist/build/APK/zip/logs; .gitignore excludes node_modules, data/. seed/ is data the app reads; public/vendor/leaflet is a vendored runtime lib"
+    },
+    "I18": {
+      "result": "yes",
+      "evidence": "src/config.mjs:16 base: \"https://vsi.esdm.go.id/data\" - MAGMA base URL hard-coded, no env override (all other cfg values read env)"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json present (lockfileVersion 3), leaflet pinned 1.9.4"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "package.json:10-13 scripts point to src/server.mjs and cli.mjs (exist); Dockerfile:13 CMD node src/server.mjs exists and src copied (Dockerfile:5); all imports in server.mjs:4-8 resolve"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "yes",
+      "evidence": "src/server.mjs:61 limited('g:'+ip, 400, 60_000) runs on every inbound request before routing (all /api/* and static). Further limits are at :105 (hazard 20/min), :113 and :126 (volunteer links 60/min) and :139 (login 8/10 min). The limiter is in src/auth.mjs:38-45. This is the deployed part.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "src/server.mjs:13-20 SEC headers: CSP, X-Content-Type-Options, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, plus HSTS when secureCookie. They are applied to every response by send() at :24, which json() uses at :25. CSRF guard at :66-68 requires the X-PS: 1 header and a JSON content type on every POST. The client sends it at public/common.js:14. The cookie is SameSite=Strict at :142. All of this is app code of the deployed part.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "src/server.mjs:26-27 str()/num() validators with length/charset/range bounds used in :161-166, :175; query bounds :106-108; channel allowlist :127; body size limit :30-36"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "Central handler: src/server.mjs:56-57 wraps the whole request handler in try, and :206-208 catches with console.error('[error]', e.message) and a consistent JSON 500 via the json() helper. All error responses use json(res, code, {error}) (:25). Startup logs are at :213 and :216. Deliberate console logging plus a real central handler meets the rule.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P5": {
+      "result": "no",
+      "evidence": "No test files (survey: tests 0); 0 test cases, 0 assertions"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "No .github/workflows or other CI config; no lint config"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "Dockerfile:12 HEALTHCHECK wget http://127.0.0.1:3000/api/state, served at src/server.mjs:79 (returns app status JSON)"
+    }
+  },
+  "unlisted": [
+    "Browser loads public PVMBG WMS tiles and legend images directly from vsi.esdm.go.id/data/api/public/... (public/app.js:75-81, base from src/magma.mjs:159). Public, no credentials; juror may decide whether this counts as a client-side MAGMA call (I7).",
+    "cli.mjs:16 MAGMA login fetch has no timeout and cli.mjs:19 uses j.token without checking (operator CLI, not the running server).",
+    "patch2.mjs: leftover one-off source-patching script committed in repo root.",
+    "public/app.js:86,91,124 mojibake in attribution strings ('Â©', '©©'); attribution says CARTO while fallback tiles come from Esri ArcGIS (src/server.mjs:94).",
+    "In-memory sessions and rate-limit buckets (src/auth.mjs) reset on restart; JSON file store (src/store.mjs) not concurrency-safe across instances."
+  ],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "flag_notes": {
+    "PROPRIETARY": "src/server.mjs:94 fallback map tiles from server.arcgisonline.com (Esri World Street Map, proprietary); not listed in docs/KOMPONEN.md, no approval documented. Primary tiles are OSM."
+  },
+  "score": {
+    "M": 3,
+    "P": 5,
+    "formula": "5 + min(5,5) - 3",
+    "value": 7
+  },
+  "deploy_part": "Single Node part (root). Live app is on Railway (docs/DOKUMENTASI.md:3 https://possiaga-production.up.railway.app). There is no railway.json, so Railway builds the root Dockerfile: Dockerfile:13 CMD node src/server.mjs. docker-compose.yml runs the same image. All three practices are checked in src/server.mjs."
+}

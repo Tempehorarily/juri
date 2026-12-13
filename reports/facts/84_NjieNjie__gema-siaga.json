@@ -5,64 +5,267 @@
   "live_row": 83,
   "commit": "6149160 2026-12-13 23:45:03 +0700",
   "parts": [
-    {"path": "worker/", "stack": "node", "role": "backend (Cloudflare Worker, runs the live app at APP_URL workers.dev; built by npm run build:cf + scripts/build-cf-output.mjs)"},
-    {"path": "server/", "stack": "node", "role": "backend (Express alternative; Dockerfile/render.yaml; shared modules imported by worker)"},
-    {"path": "client/", "stack": "node", "role": "frontend (Vite vanilla JS + Leaflet)"}
+    {
+      "path": "worker/",
+      "stack": "node",
+      "role": "backend (Cloudflare Worker, runs the live app at APP_URL workers.dev; built by npm run build:cf + scripts/build-cf-output.mjs)"
+    },
+    {
+      "path": "server/",
+      "stack": "node",
+      "role": "backend (Express alternative; Dockerfile/render.yaml; shared modules imported by worker)"
+    },
+    {
+      "path": "client/",
+      "stack": "node",
+      "role": "frontend (Vite vanilla JS + Leaflet)"
+    }
   ],
-  "size": {"own_code_files": 38, "own_code_lines": 11359, "generated_or_vendored_excluded": ["package-lock.json", "client/public images (assets)"]},
+  "size": {
+    "own_code_files": 38,
+    "own_code_lines": 11359,
+    "generated_or_vendored_excluded": [
+      "package-lock.json",
+      "client/public images (assets)"
+    ]
+  },
   "largest_files": [
-    {"path": "client/src/main.js", "lines": 1892},
-    {"path": "server/magmaClient.js", "lines": 769},
-    {"path": "client/src/uxMetrics.js", "lines": 761},
-    {"path": "server/app.js", "lines": 725},
-    {"path": "worker/index.js", "lines": 697},
-    {"path": "worker/magmaKvGateway.js", "lines": 672}
+    {
+      "path": "client/src/main.js",
+      "lines": 1892
+    },
+    {
+      "path": "server/magmaClient.js",
+      "lines": 769
+    },
+    {
+      "path": "client/src/uxMetrics.js",
+      "lines": 761
+    },
+    {
+      "path": "server/app.js",
+      "lines": 725
+    },
+    {
+      "path": "worker/index.js",
+      "lines": 697
+    },
+    {
+      "path": "worker/magmaKvGateway.js",
+      "lines": 672
+    }
   ],
-  "tests": {"present": true, "files": 8, "covers_core_logic": true, "test_cases": 35, "assertions": 199},
-  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
-  "lockfile": {"present": true, "paths": ["package-lock.json"]},
-  "env_template": {"present": true, "path": ".env.example"},
-  "secrets": {"tool": "gitleaks", "hits": [
-    {"file": "tests/authAndUx.test.mjs", "line": 49, "kind": "generic-api-key (test fixture session secret)", "real_or_placeholder": "placeholder"},
-    {"file": "client/src/uxMetrics.js", "line": 52, "kind": "generic-api-key (localStorage key name)", "real_or_placeholder": "placeholder"},
-    {"file": "tests/securityPentest.test.mjs", "line": 34, "kind": "generic-api-key (test fixture session secret)", "real_or_placeholder": "placeholder"}
-  ]},
-  "client_side_magma": {"found": false, "evidence": ["client/src/api.js:2-29 calls only own /api/*; WMS via /api/wms proxy (worker/index.js:634); magma.esdm.go.id only as outbound links main.js:795,1173,1188"]},
+  "tests": {
+    "present": true,
+    "files": 8,
+    "covers_core_logic": true,
+    "test_cases": 35,
+    "assertions": 199
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [
+      {
+        "file": "tests/authAndUx.test.mjs",
+        "line": 49,
+        "kind": "generic-api-key (test fixture session secret)",
+        "real_or_placeholder": "placeholder"
+      },
+      {
+        "file": "client/src/uxMetrics.js",
+        "line": 52,
+        "kind": "generic-api-key (localStorage key name)",
+        "real_or_placeholder": "placeholder"
+      },
+      {
+        "file": "tests/securityPentest.test.mjs",
+        "line": 34,
+        "kind": "generic-api-key (test fixture session secret)",
+        "real_or_placeholder": "placeholder"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "client/src/api.js:2-29 calls only own /api/*; WMS via /api/wms proxy (worker/index.js:634); magma.esdm.go.id only as outbound links main.js:795,1173,1188"
+    ]
+  },
   "public_admin_routes": [],
   "public_upload_routes": [],
-  "input_validation": {"where": ["server/sanitizer.js:72-160 (coords bbox, date, identifier, page 1..100, search length, WMS whitelist) used in worker/index.js:485-494,552,627-629,636-647", "worker/index.js:81-96 16KB JSON body limit", "server/chatAssistant.js:14-29 chat payload validation", "worker/index.js:279 password length"], "upload_limits": "n/a"},
+  "input_validation": {
+    "where": [
+      "server/sanitizer.js:72-160 (coords bbox, date, identifier, page 1..100, search length, WMS whitelist) used in worker/index.js:485-494,552,627-629,636-647",
+      "worker/index.js:81-96 16KB JSON body limit",
+      "server/chatAssistant.js:14-29 chat payload validation",
+      "worker/index.js:279 password length"
+    ],
+    "upload_limits": "n/a"
+  },
   "outbound_calls": [
-    {"file": "worker/magmaKvGateway.js", "line": 178, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "worker/magmaKvGateway.js", "line": 302, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "worker/magmaKvGateway.js", "line": 617, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "server/magmaClient.js", "line": 330, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "server/impactEngine.js", "line": 380, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "server/chatAssistant.js", "line": 538, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "server/chatAssistant.js", "line": 604, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "server/authCore.js", "line": 235, "timeout": true, "error_handled": true, "response_checked": true}
+    {
+      "file": "worker/magmaKvGateway.js",
+      "line": 178,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "worker/magmaKvGateway.js",
+      "line": 302,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "worker/magmaKvGateway.js",
+      "line": 617,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server/magmaClient.js",
+      "line": 330,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server/impactEngine.js",
+      "line": 380,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server/chatAssistant.js",
+      "line": 538,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server/chatAssistant.js",
+      "line": 604,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server/authCore.js",
+      "line": 235,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
   ],
   "empty_catch_sites": [
-    {"file": "worker/magmaKvGateway.js", "line": 504},
-    {"file": "worker/magmaKvGateway.js", "line": 505},
-    {"file": "worker/magmaKvGateway.js", "line": 506},
-    {"file": "worker/magmaKvGateway.js", "line": 507},
-    {"file": "worker/magmaKvGateway.js", "line": 508},
-    {"file": "worker/index.js", "line": 443},
-    {"file": "worker/index.js", "line": 163},
-    {"file": "worker/magmaKvGateway.js", "line": 354},
-    {"file": "server/impactEngine.js", "line": 399},
-    {"file": "server/chatAssistant.js", "line": 568}
+    {
+      "file": "worker/magmaKvGateway.js",
+      "line": 504
+    },
+    {
+      "file": "worker/magmaKvGateway.js",
+      "line": 505
+    },
+    {
+      "file": "worker/magmaKvGateway.js",
+      "line": 506
+    },
+    {
+      "file": "worker/magmaKvGateway.js",
+      "line": 507
+    },
+    {
+      "file": "worker/magmaKvGateway.js",
+      "line": 508
+    },
+    {
+      "file": "worker/index.js",
+      "line": 443
+    },
+    {
+      "file": "worker/index.js",
+      "line": 163
+    },
+    {
+      "file": "worker/magmaKvGateway.js",
+      "line": 354
+    },
+    {
+      "file": "server/impactEngine.js",
+      "line": 399
+    },
+    {
+      "file": "server/chatAssistant.js",
+      "line": 568
+    }
   ],
-  "architecture": {"layers_present": ["routes (worker/index.js, server/app.js)", "MAGMA gateway (worker/magmaKvGateway.js, server/magmaClient.js)", "domain (server/impactEngine.js, chatAssistant.js, authCore.js, sanitizer.js)", "client api layer (client/src/api.js)"], "data_logic_inside_ui_or_routes": false, "evidence": ["worker/index.js routes call gateway.* and impactEngine functions"]},
+  "architecture": {
+    "layers_present": [
+      "routes (worker/index.js, server/app.js)",
+      "MAGMA gateway (worker/magmaKvGateway.js, server/magmaClient.js)",
+      "domain (server/impactEngine.js, chatAssistant.js, authCore.js, sanitizer.js)",
+      "client api layer (client/src/api.js)"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "worker/index.js routes call gateway.* and impactEngine functions"
+    ]
+  },
   "hardcoded_env_values": [
-    {"file": "server/constants.js", "line": 1, "value_kind": "MAGMA base URL constant, no env override (used worker/magmaKvGateway.js:172,302,609; server/magmaClient.js:176,330,710)"},
-    {"file": "server/chatAssistant.js", "line": 543, "value_kind": "own deployment URL as HTTP-Referer header"},
-    {"file": "scripts/build-cf-output.mjs", "line": 19, "value_kind": "Cloudflare KV namespace id fallback (overridable via CLOUDFLARE_KV_ID, not a mistake)"}
+    {
+      "file": "server/constants.js",
+      "line": 1,
+      "value_kind": "MAGMA base URL constant, no env override (used worker/magmaKvGateway.js:172,302,609; server/magmaClient.js:176,330,710)"
+    },
+    {
+      "file": "server/chatAssistant.js",
+      "line": 543,
+      "value_kind": "own deployment URL as HTTP-Referer header"
+    },
+    {
+      "file": "scripts/build-cf-output.mjs",
+      "line": 19,
+      "value_kind": "Cloudflare KV namespace id fallback (overridable via CLOUDFLARE_KV_ID, not a mistake)"
+    }
   ],
   "junk_committed": [],
-  "entry_points_resolve": {"ok": true, "broken": [], "note": "start -> server/index.js exists; build:worker uses node_modules/.bin/esbuild (transitive via vite, present in package-lock.json:1151); scripts/build-cf-output.mjs and scripts/magma-check.mjs exist; Dockerfile CMD server/index.js exists"},
-  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [{"rule": "javascript.express.security.audit.remote-property-injection", "file": "server/app.js", "line": 382, "severity": "ERROR"}]},
-  "osv": {"db_version": "pinned offline", "high_or_critical_direct": []},
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": [],
+    "note": "start -> server/index.js exists; build:worker uses node_modules/.bin/esbuild (transitive via vite, present in package-lock.json:1151); scripts/build-cf-output.mjs and scripts/magma-check.mjs exist; Dockerfile CMD server/index.js exists"
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": [
+      {
+        "rule": "javascript.express.security.audit.remote-property-injection",
+        "file": "server/app.js",
+        "line": 382,
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline",
+    "high_or_critical_direct": []
+  },
   "demo_url_scheme": "https",
   "docs_dependency_scan_present": true,
   "notes": [
@@ -73,40 +276,126 @@
     "AI disclosure present (README section 7: Google Antigravity)."
   ],
   "mistakes_checked": {
-    "I1": {"result": "no", "evidence": "gitleaks 3 hits all placeholders: tests/authAndUx.test.mjs:49 and tests/securityPentest.test.mjs:34 are test fixture secrets, client/src/uxMetrics.js:52 is a localStorage key name. No demo login in README/docs (grep password/kata sandi)."},
-    "I2": {"result": "no", "evidence": ".env.example present listing MAGMA_APP_ID, MAGMA_SECRET_KEY, SESSION_SECRET etc. with placeholders."},
-    "I3": {"result": "no", "evidence": "No admin routes in worker/index.js or server/app.js (read all route handlers)."},
-    "I4": {"result": "no", "evidence": "No upload routes; POST paths allowlisted at worker/index.js:71-79, all JSON body <=16KB."},
-    "I5": {"result": "no", "evidence": "Query params validated via server/sanitizer.js (worker/index.js:485-494, 552-553, 627-629, 636-649); body size limit worker/index.js:81-96; chat validateChatPayload chatAssistant.js:14-29."},
-    "I6": {"result": "no", "evidence": "APP_URL https://gema-siaga.panjiaji90.workers.dev/"},
-    "I7": {"result": "no", "evidence": "client/src/api.js:2-29 only calls own /api; MAGMA calls in worker/magmaKvGateway.js server-side; WMS proxied via /api/wms."},
-    "I8": {"result": "no", "evidence": "osv: 0 vulns."},
-    "I9": {"result": "no", "evidence": "docs/SECURITY_AUDIT.md section 2 contains npm audit result (found 0 vulnerabilities)."},
-    "I10": {"result": "no", "evidence": "Only semgrep ERROR is remote-property-injection server/app.js:382, false positive (key is sha256-based 'auth:user:<hex>', authCore.js:78-83). No wildcard CORS/debug in deploy config."},
-    "I11": {"result": "no", "evidence": "MAGMA calls wrapped: fetchMagmaJson try/catch magmaKvGateway.js:291-360, resolveWithFallback 385-413, central catch worker/index.js:679-691; OSRM/LLM/Google fetches in try/catch."},
-    "I12": {"result": "no", "evidence": "AbortSignal.timeout on all outbound fetches: magmaKvGateway.js:181,304,618; magmaClient.js:185,332,712; impactEngine.js:382; chatAssistant.js:553,616; authCore.js:237; client api.js:9."},
-    "I13": {"result": "yes", "evidence": "worker/magmaKvGateway.js:506 `.catch(() => ({ data: { data: [] } }))` on MAGMA ground-movement fetch (also 504-505,507-508 for VEN/VONA/press/CAP) discards the error with no log, while the snapshot is still labelled mode 'live' (resolveWithFallback 386-398, diagnostic null); the empty list reaches the user at client/src/main.js:1370 -> 1461 'Tidak ada laporan gerakan tanah pada filter ini.' (and gmCount 0 at main.js:1197)."},
-    "I14": {"result": "no", "evidence": "Responses normalised with optional chaining and type checks: magmaKvGateway.js:436-442, 513-517; magmaHelpers.js:55-75 normalizeEarthquakeItem; impactEngine.js:386-387; authCore.js:242."},
-    "I15": {"result": "no", "evidence": "Separate gateway (worker/magmaKvGateway.js, server/magmaClient.js) and domain modules (impactEngine.js, chatAssistant.js, sanitizer.js); routes in worker/index.js delegate."},
-    "I16": {"result": "yes", "evidence": "client/src/main.js 1892 lines, ~1734 non-blank non-comment code lines (>800); JavaScript is 11359 of 16247 scc code lines (~70%)."},
-    "I17": {"result": "no", "evidence": "No node_modules/dist/binaries/zips/logs committed; .gitignore excludes them. Images in client/public are app assets."},
-    "I18": {"result": "yes", "evidence": "server/constants.js:1 MAGMA_ORIGIN = MAGMA base URL hard-coded with no env override, used by worker/magmaKvGateway.js:172,302,609 and server/magmaClient.js:176,330,710 (OSRM and timeout are env-overridable, config.js:45-46)."},
-    "I19": {"result": "no", "evidence": "package-lock.json present for the single npm project (client, server, worker share it)."},
-    "I20": {"result": "no", "evidence": "package.json scripts point to existing files (server/index.js, scripts/build-cf-output.mjs, scripts/magma-check.mjs, worker/index.js); esbuild bin present via vite (package-lock.json:1151); Dockerfile CMD server/index.js exists; all worker imports resolve."}
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 3 hits all placeholders: tests/authAndUx.test.mjs:49 and tests/securityPentest.test.mjs:34 are test fixture secrets, client/src/uxMetrics.js:52 is a localStorage key name. No demo login in README/docs (grep password/kata sandi)."
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example present listing MAGMA_APP_ID, MAGMA_SECRET_KEY, SESSION_SECRET etc. with placeholders."
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "No admin routes in worker/index.js or server/app.js (read all route handlers)."
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "No upload routes; POST paths allowlisted at worker/index.js:71-79, all JSON body <=16KB."
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "Query params validated via server/sanitizer.js (worker/index.js:485-494, 552-553, 627-629, 636-649); body size limit worker/index.js:81-96; chat validateChatPayload chatAssistant.js:14-29."
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://gema-siaga.panjiaji90.workers.dev/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "client/src/api.js:2-29 only calls own /api; MAGMA calls in worker/magmaKvGateway.js server-side; WMS proxied via /api/wms."
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv: 0 vulns."
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "docs/SECURITY_AUDIT.md section 2 contains npm audit result (found 0 vulnerabilities)."
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "Only semgrep ERROR is remote-property-injection server/app.js:382, false positive (key is sha256-based 'auth:user:<hex>', authCore.js:78-83). No wildcard CORS/debug in deploy config."
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "MAGMA calls wrapped: fetchMagmaJson try/catch magmaKvGateway.js:291-360, resolveWithFallback 385-413, central catch worker/index.js:679-691; OSRM/LLM/Google fetches in try/catch."
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "All external calls have AbortSignal.timeout: worker/magmaKvGateway.js:178-181 (MAGMA login), :302-304 (MAGMA data), :617-618 (upstream proxy) with requestTimeoutMs (env or 8000, :69); server/magmaClient.js:182-185, :330-332, :711-712 (6500 ms, config.js:45); server/impactEngine.js:380-382 OSRM (3800 ms); server/chatAssistant.js:538-553 OpenRouter (9000 ms) and :604-616 Groq (8000 ms); server/authCore.js:235-237 Google JWKS (6000 ms); scripts/magma-check.mjs:26,36-37 (4000/6000 ms). Client client/src/api.js:2-9 calls own backend (also 12 s timeout). Map tiles are loaded by Leaflet itself.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "worker/magmaKvGateway.js:506 `.catch(() => ({ data: { data: [] } }))` on MAGMA ground-movement fetch (also 504-505,507-508 for VEN/VONA/press/CAP) discards the error with no log, while the snapshot is still labelled mode 'live' (resolveWithFallback 386-398, diagnostic null); the empty list reaches the user at client/src/main.js:1370 -> 1461 'Tidak ada laporan gerakan tanah pada filter ini.' (and gmCount 0 at main.js:1197)."
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "Responses normalised with optional chaining and type checks: magmaKvGateway.js:436-442, 513-517; magmaHelpers.js:55-75 normalizeEarthquakeItem; impactEngine.js:386-387; authCore.js:242."
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "Separate gateway (worker/magmaKvGateway.js, server/magmaClient.js) and domain modules (impactEngine.js, chatAssistant.js, sanitizer.js); routes in worker/index.js delegate."
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "client/src/main.js 1892 lines, ~1734 non-blank non-comment code lines (>800); JavaScript is 11359 of 16247 scc code lines (~70%)."
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "No node_modules/dist/binaries/zips/logs committed; .gitignore excludes them. Images in client/public are app assets."
+    },
+    "I18": {
+      "result": "yes",
+      "evidence": "server/constants.js:1 MAGMA_ORIGIN = MAGMA base URL hard-coded with no env override, used by worker/magmaKvGateway.js:172,302,609 and server/magmaClient.js:176,330,710 (OSRM and timeout are env-overridable, config.js:45-46)."
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json present for the single npm project (client, server, worker share it)."
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "package.json scripts point to existing files (server/index.js, scripts/build-cf-output.mjs, scripts/magma-check.mjs, worker/index.js); esbuild bin present via vite (package-lock.json:1151); Dockerfile CMD server/index.js exists; all worker imports resolve."
+    }
   },
   "practices_checked": {
-    "P1": {"result": "no", "evidence": "Live part = Cloudflare Worker (scripts/build-cf-output.mjs, APP_URL workers.dev): only /api/chat is limited (worker/index.js:137-179 applied at 429-438). The general /api limiter exists only in the Express server (server/app.js:167-193), which is not the live deployment."},
-    "P2": {"result": "yes", "evidence": "Live worker (deploy: scripts/build-cf-output.mjs): SECURITY_HEADERS (CSP, X-Frame-Options, nosniff, HSTS, etc.) worker/index.js:49-69 applied to every JSON response 111-121 and to static assets 123-133/190; same-origin CSRF check 201-206 used on all POSTs (273,309,331,372,402,416,428)."},
-    "P3": {"result": "yes", "evidence": "server/sanitizer.js validators (validateIndonesiaCoords:72, validateDateIso:95, validatePage:131 bounds 1..100, validateWmsLayer/Request:141-160) used in worker/index.js:485-494, 552-553, 627-629, 636-649; validateChatPayload chatAssistant.js:14-29 used at worker/index.js:440."},
-    "P4": {"result": "yes", "evidence": "Live worker: central try/catch around all API routes worker/index.js:233/679-691 logs structured JSON via console.error and returns a consistent error body; structured logger logStructured in worker/magmaKvGateway.js:42-49 used at 187,200,211,227,251,402. Cloudflare observability logs enabled in deploy config scripts/build-cf-output.mjs:51-63."},
-    "P5": {"result": "yes", "evidence": "8 test files under tests/, 35 test cases, ~199 assert.* calls, importing own modules (e.g. tests/impactEngine.test.mjs:3-10 imports server/impactEngine.js; tests/worker.test.mjs exercises worker/index.js). Run via npm test (package.json)."},
-    "P6": {"result": "no", "evidence": "No .github/workflows or other CI config; no lint config."},
-    "P7": {"result": "yes", "evidence": "worker/index.js:234-243 GET /api/health; also render.yaml healthCheckPath and Dockerfile HEALTHCHECK."}
+    "P1": {
+      "result": "no",
+      "evidence": "Live part = Cloudflare Worker (scripts/build-cf-output.mjs, APP_URL workers.dev): only /api/chat is limited (worker/index.js:137-179 applied at 429-438). The general /api limiter exists only in the Express server (server/app.js:167-193), which is not the live deployment."
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "Live worker (deploy: scripts/build-cf-output.mjs): SECURITY_HEADERS (CSP, X-Frame-Options, nosniff, HSTS, etc.) worker/index.js:49-69 applied to every JSON response 111-121 and to static assets 123-133/190; same-origin CSRF check 201-206 used on all POSTs (273,309,331,372,402,416,428)."
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "server/sanitizer.js validators (validateIndonesiaCoords:72, validateDateIso:95, validatePage:131 bounds 1..100, validateWmsLayer/Request:141-160) used in worker/index.js:485-494, 552-553, 627-629, 636-649; validateChatPayload chatAssistant.js:14-29 used at worker/index.js:440."
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "Live worker: central try/catch around all API routes worker/index.js:233/679-691 logs structured JSON via console.error and returns a consistent error body; structured logger logStructured in worker/magmaKvGateway.js:42-49 used at 187,200,211,227,251,402. Cloudflare observability logs enabled in deploy config scripts/build-cf-output.mjs:51-63."
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "8 test files under tests/, 35 test cases, ~199 assert.* calls, importing own modules (e.g. tests/impactEngine.test.mjs:3-10 imports server/impactEngine.js; tests/worker.test.mjs exercises worker/index.js). Run via npm test (package.json)."
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "No .github/workflows or other CI config; no lint config."
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "worker/index.js:234-243 GET /api/health; also render.yaml healthCheckPath and Dockerfile HEALTHCHECK."
+    }
   },
   "unlisted": [
     "worker/index.js:443-452: chat context swallows gateway errors with .catch(() => ({})) and falls back to DEMO_EARTHQUAKES[0] as 'latestEvent' for the chatbot (gateway itself already falls back to labelled demo data, so this is rarely reached).",
     "Worker in-memory caches/limits (memoryCache, workerChatBuckets, outboundTimestamps) are per isolate; KV used for cross-isolate state."
   ],
-  "flags": ["PROPRIETARY"],
-  "flag_details": {"PROPRIETARY": "Cloudflare Workers/KV/Workers AI runtime (scripts/build-cf-output.mjs:39-47), Google Sign-In (client/src/authUi.js:20), Esri World Imagery basemap (client/src/mapController.js:7), optional OpenRouter LLM (server/chatAssistant.js:538). Open alternatives documented: Express/Docker/Render path for runtime; OSM basemap available; no committee approval noted."}
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "flag_details": {
+    "PROPRIETARY": "Cloudflare Workers/KV/Workers AI runtime (scripts/build-cf-output.mjs:39-47), Google Sign-In (client/src/authUi.js:20), Esri World Imagery basemap (client/src/mapController.js:7), optional OpenRouter LLM (server/chatAssistant.js:538). Open alternatives documented: Express/Docker/Render path for runtime; OSM basemap available; no committee approval noted."
+  }
 }

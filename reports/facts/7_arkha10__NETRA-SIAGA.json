@@ -270,7 +270,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "client.py:314 timeout=15.0; token_provider.py:116 timeout=15.0; generator.py:129; ws_manager.py:87 timeout=5.0; http_api_client.dart:23-24 connect/receive timeouts"
+      "evidence": "External calls checked: services/api/app/services/magma/client.py:314 httpx.AsyncClient(timeout=15.0); magma/token_provider.py:116 httpx.AsyncClient(timeout=15.0); ai_content/generator.py:129 httpx.AsyncClient(timeout=settings.ai_timeout_seconds=30, config.py:42); notifications/ws_manager.py:87 httpx.AsyncClient(timeout=5.0) (httpx also has a finite default). Mobile apps/mobile/lib/core/api/http_api_client.dart talks only to the team's own API via Dio with connectTimeout/receiveTimeout (lines 23-24). No other HTTP clients found in product code.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "yes",

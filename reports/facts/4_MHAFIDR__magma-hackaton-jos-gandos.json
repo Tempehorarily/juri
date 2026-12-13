@@ -209,7 +209,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "server.js:98,127 AbortSignal.timeout(15000) on both MAGMA calls"
+      "evidence": "External calls: server.js:95 MAGMA login fetch with AbortSignal.timeout(15000) at server.js:98; server.js:125 MAGMA data fetch with AbortSignal.timeout at server.js:127. public/app.js:508 fetches own backend '/api/disasters' (same origin, not external). No other outbound calls in own code.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "no",

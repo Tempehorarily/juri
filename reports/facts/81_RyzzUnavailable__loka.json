@@ -267,8 +267,9 @@
       "evidence": "src/magma.js:112-121,166-175 try/catch with log; 401/403/429/!ok handled 177-190; client app.js:1257-1259 catch sets keadaan gagal"
     },
     "I12": {
-      "result": "no",
-      "evidence": "src/magma.js:116,169 AbortSignal.timeout(15000); public/app.js:1216-1218,1245-1247 AbortSignal.timeout; public/fasilitas.js:152-160 abort timer"
+      "result": "yes",
+      "evidence": "yes: public/sw.js:226-235 tanganiTile() fetches tile.openstreetmap.org tiles (HOST_TILE sw.js:35, strategy at :97) via sw.fetch (:299) with no timer; only the API strategy races a timeout (:262). Same class as row 25 (service-worker passthrough of external tiles).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no; juror consistency check: SW/tile class"
     },
     "I13": {
       "result": "no",

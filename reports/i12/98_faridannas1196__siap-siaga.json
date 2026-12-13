@@ -1,0 +1,8 @@
+{
+  "folder": "98_faridannas1196__siap-siaga",
+  "result": "yes",
+  "evidence": "Backend/services/bmkgService.js:5 fetch('https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json') with no signal or timeout (Node fetch has no default timeout), wired via Backend/routes/bmkgRoutes.js:5; Backend/services/gnewsService.js:190 fetch('https://gnews.io/api/v4/search?...') with no signal, used by newsController.js:4 and newsNotifier.js:3. Timed for comparison: magmaService.js:81,120,204,233,271 AbortSignal.timeout; weatherService.js:50-54 AbortController with 10s timer.",
+  "old": "yes",
+  "reason_if_changed": "",
+  "notes": "Root server.js (legacy prototype) also has untimed external fetches (server.js:232, 490, 529, 562), not needed for the result."
+}

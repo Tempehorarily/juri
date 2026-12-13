@@ -268,7 +268,8 @@
     },
     "I12": {
       "result": "yes",
-      "evidence": "backend/src/services/magmaClient.ts:162 MAGMA login fetch has no AbortController/timeout (other calls at 213, 290 have 10 s timeouts)"
+      "evidence": "backend/src/services/magmaClient.ts:162 `await fetch(url, { method: 'POST', ... })` to MAGMA /api/login/stakeholder (automatic server-side login inside the MAGMA client, not a manual helper) with no AbortController/signal; Node fetch has no default timeout. Other external calls are timed: magmaClient.ts:213-214 and :290-291 (AbortController 10 s), openMeteoClient.ts:63-64 (8 s); mobile apiClient.ts:83,130,161 (8 s, own backend).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=yes;"
     },
     "I13": {
       "result": "yes",

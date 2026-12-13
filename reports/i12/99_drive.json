@@ -1,0 +1,8 @@
+{
+  "folder": "99_drive",
+  "result": "yes",
+  "evidence": "Browser calls directly to Nominatim with no signal/timeout (browser fetch has no default timeout): HIMAFI-WAHANA-EXPRESS-HACKATHON-main/src/js/core/geo.js:51 (reverse, placeName) and :62 (search, searchPlaces), both used by src/js/components/location-picker.js:49 and :75. Backend external calls are timed: vsiClient.js:62 AbortSignal.timeout(8s), telegram.js:13 10s, translate.service.js:89,101 8s, push.service.js:57 web-push timeout option.",
+  "old": "yes",
+  "reason_if_changed": "",
+  "notes": "Old evidence also listed src/js/core/auth.js:60 and src/js/core/api.js:149; those call the team's own backend (CONFIG.API_BASE) and are not I12 under the strict ruling, but the result is unchanged. backend/scripts/set-telegram-webhook.js is a one-off setup script."
+}

@@ -1,0 +1,8 @@
+{
+  "folder": "70_EkinIOT__VULKARA",
+  "result": "no",
+  "evidence": "No outbound external HTTP call exists: LiveMagmaClient.fetch only raises MagmaNotConfigured (backend/app/magma_client.py:112-117); MockMagmaClient reads a fixture; no requests/httpx/urllib import in backend/app. Browser web/js/api.js:21 fetch is same-origin to the team's own backend.",
+  "old": "N/A",
+  "reason_if_changed": "Old N/A (no external call) maps to no under the yes/no output.",
+  "notes": ""
+}

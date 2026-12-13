@@ -1,446 +1,447 @@
 {
- "team": "penyelamat bumi",
- "folder": "71_Muhammad-Haikal-MH__penyelamat-bumi",
- "row_original": 71,
- "live_row": 70,
- "commit": "c24e517 2026-12-13 23:32:59 +0700 (shallow, 1 commit)",
- "app_url": "https://suarabumi.sikc.my.id/",
- "source_url": "https://github.com/Muhammad-Haikal-MH/penyelamat-bumi",
- "parts": [
-  {
-   "path": "backend/",
-   "stack": "python",
-   "role": "backend"
-  },
-  {
-   "path": "frontend/",
-   "stack": "node",
-   "role": "frontend"
-  },
-  {
-   "path": "ai/",
-   "stack": "python",
-   "role": "other"
-  },
-  {
-   "path": "tts/",
-   "stack": "python",
-   "role": "other"
-  },
-  {
-   "path": "docker/postgres/",
-   "stack": "other",
-   "role": "other"
-  }
- ],
- "size": {
-  "own_code_files": 110,
-  "own_code_lines": 18500,
-  "generated_or_vendored_excluded": [
-   "JSON (ai/artifacts model weights, lockfiles, backend/data centroids)",
-   "frontend/src/data/mockGeohazard.ts (data tables, ~1300 lines)"
-  ]
- },
- "largest_files": [
-  {
-   "path": "frontend/src/components/map/SuaraBumiMap.tsx",
-   "lines": 1424
-  },
-  {
-   "path": "frontend/src/data/mockGeohazard.ts",
-   "lines": 1312
-  },
-  {
-   "path": "frontend/src/components/directory/DirectoryPortal.tsx",
-   "lines": 1197
-  },
-  {
-   "path": "frontend/src/components/panels/UnifiedSidePanel.tsx",
-   "lines": 1175
-  },
-  {
-   "path": "frontend/src/components/directory/NewsUpdatesView.tsx",
-   "lines": 1155
-  }
- ],
- "tests": {
-  "present": true,
-  "files": 26,
-  "covers_core_logic": true,
-  "backend_test_cases": 90,
-  "backend_assertion_lines": 273,
-  "frontend_test_cases": 42,
-  "frontend_assertions": 149
- },
- "ci_or_lint": {
-  "ci": false,
-  "lint_or_format_config": false
- },
- "lockfile": {
-  "present": true,
-  "paths": [
-   "frontend/package-lock.json",
-   "package-lock.json (empty)",
-   "backend/package-lock.json (empty)"
+  "team": "penyelamat bumi",
+  "folder": "71_Muhammad-Haikal-MH__penyelamat-bumi",
+  "row_original": 71,
+  "live_row": 70,
+  "commit": "c24e517 2026-12-13 23:32:59 +0700 (shallow, 1 commit)",
+  "app_url": "https://suarabumi.sikc.my.id/",
+  "source_url": "https://github.com/Muhammad-Haikal-MH/penyelamat-bumi",
+  "parts": [
+    {
+      "path": "backend/",
+      "stack": "python",
+      "role": "backend"
+    },
+    {
+      "path": "frontend/",
+      "stack": "node",
+      "role": "frontend"
+    },
+    {
+      "path": "ai/",
+      "stack": "python",
+      "role": "other"
+    },
+    {
+      "path": "tts/",
+      "stack": "python",
+      "role": "other"
+    },
+    {
+      "path": "docker/postgres/",
+      "stack": "other",
+      "role": "other"
+    }
   ],
-  "note": "backend/requirements.txt and ai/requirements.txt use ranges only (>=x,<y), no Python lockfile"
- },
- "env_template": {
-  "present": true,
-  "path": "backend/.env.example; frontend/.env.example"
- },
- "secrets": {
-  "tool": "gitleaks",
-  "hits": []
- },
- "client_side_magma": {
-  "found": false,
-  "evidence": [
-   "frontend calls only own backend via getApiBase() (frontend/src/services/magma.ts:339); MAGMA creds only in backend/magma_service.py:53-54 from env"
-  ]
- },
- "public_admin_routes": [],
- "public_upload_routes": [],
- "input_validation": {
-  "where": [
-   "backend/main.py:181-184 Query regex/bounds",
-   "backend/routing/service.py:10-13 pydantic ExitRequest",
-   "backend/routing/risk_service.py:31-39 RiskRouteRequest",
-   "backend/voicestudio.py:108-109 NarrateRequest max_length"
+  "size": {
+    "own_code_files": 110,
+    "own_code_lines": 18500,
+    "generated_or_vendored_excluded": [
+      "JSON (ai/artifacts model weights, lockfiles, backend/data centroids)",
+      "frontend/src/data/mockGeohazard.ts (data tables, ~1300 lines)"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "frontend/src/components/map/SuaraBumiMap.tsx",
+      "lines": 1424
+    },
+    {
+      "path": "frontend/src/data/mockGeohazard.ts",
+      "lines": 1312
+    },
+    {
+      "path": "frontend/src/components/directory/DirectoryPortal.tsx",
+      "lines": 1197
+    },
+    {
+      "path": "frontend/src/components/panels/UnifiedSidePanel.tsx",
+      "lines": 1175
+    },
+    {
+      "path": "frontend/src/components/directory/NewsUpdatesView.tsx",
+      "lines": 1155
+    }
   ],
-  "upload_limits": "n/a"
- },
- "outbound_calls": [
-  {
-   "file": "backend/magma_transport.py",
-   "line": 118,
-   "timeout": true,
-   "error_handled": true,
-   "response_checked": true
+  "tests": {
+    "present": true,
+    "files": 26,
+    "covers_core_logic": true,
+    "backend_test_cases": 90,
+    "backend_assertion_lines": 273,
+    "frontend_test_cases": 42,
+    "frontend_assertions": 149
   },
-  {
-   "file": "backend/magma_auth.py",
-   "line": 44,
-   "timeout": true,
-   "error_handled": true,
-   "response_checked": true
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
   },
-  {
-   "file": "backend/magma_cap.py",
-   "line": 30,
-   "timeout": true,
-   "error_handled": true,
-   "response_checked": true
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "frontend/package-lock.json",
+      "package-lock.json (empty)",
+      "backend/package-lock.json (empty)"
+    ],
+    "note": "backend/requirements.txt and ai/requirements.txt use ranges only (>=x,<y), no Python lockfile"
   },
-  {
-   "file": "backend/magma_public.py",
-   "line": 52,
-   "timeout": true,
-   "error_handled": true,
-   "response_checked": true
+  "env_template": {
+    "present": true,
+    "path": "backend/.env.example; frontend/.env.example"
   },
-  {
-   "file": "backend/bmkg.py",
-   "line": 81,
-   "timeout": true,
-   "error_handled": true,
-   "response_checked": true
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
   },
-  {
-   "file": "backend/volcanic_wind.py",
-   "line": 41,
-   "timeout": true,
-   "error_handled": true,
-   "response_checked": true
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "frontend calls only own backend via getApiBase() (frontend/src/services/magma.ts:339); MAGMA creds only in backend/magma_service.py:53-54 from env"
+    ]
   },
-  {
-   "file": "backend/usgs_shakemap.py",
-   "line": 115,
-   "timeout": true,
-   "error_handled": true,
-   "response_checked": true
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "backend/main.py:181-184 Query regex/bounds",
+      "backend/routing/service.py:10-13 pydantic ExitRequest",
+      "backend/routing/risk_service.py:31-39 RiskRouteRequest",
+      "backend/voicestudio.py:108-109 NarrateRequest max_length"
+    ],
+    "upload_limits": "n/a"
   },
-  {
-   "file": "backend/usgs_catalog.py",
-   "line": 47,
-   "timeout": true,
-   "error_handled": true,
-   "response_checked": true
-  },
-  {
-   "file": "backend/voicestudio.py",
-   "line": 125,
-   "timeout": true,
-   "error_handled": true,
-   "response_checked": true
-  },
-  {
-   "file": "frontend/src/lib/geoUtils.ts",
-   "line": 206,
-   "timeout": false,
-   "error_handled": true,
-   "response_checked": true
-  },
-  {
-   "file": "frontend/src/services/magma.ts",
-   "line": 339,
-   "timeout": false,
-   "error_handled": true,
-   "response_checked": false
-  }
- ],
- "empty_catch_sites": [
-  {
-   "file": "frontend/src/lib/geoUtils.ts",
-   "line": 225
-  },
-  {
-   "file": "frontend/src/components/panels/RiskRoutePanel.tsx",
-   "line": 79
-  },
-  {
-   "file": "frontend/src/components/shell/FloatingPillNavbar.tsx",
-   "line": 149
-  },
-  {
-   "file": "backend/main.py",
-   "line": 50
-  },
-  {
-   "file": "backend/forecast.py",
-   "line": 142
-  },
-  {
-   "file": "backend/eruption_outlook.py",
-   "line": 88
-  }
- ],
- "architecture": {
-  "layers_present": [
-   "routes (main.py, routers)",
-   "service/transport (magma_transport.py, magma_auth.py, magma_state.py, bmkg.py, usgs_*.py)",
-   "routing engine package",
-   "frontend services/ + hooks/ + store/"
+  "outbound_calls": [
+    {
+      "file": "backend/magma_transport.py",
+      "line": 118,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/magma_auth.py",
+      "line": 44,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/magma_cap.py",
+      "line": 30,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/magma_public.py",
+      "line": 52,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/bmkg.py",
+      "line": 81,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/volcanic_wind.py",
+      "line": 41,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/usgs_shakemap.py",
+      "line": 115,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/usgs_catalog.py",
+      "line": 47,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/voicestudio.py",
+      "line": 125,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "frontend/src/lib/geoUtils.ts",
+      "line": 206,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "frontend/src/services/magma.ts",
+      "line": 339,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": false
+    }
   ],
-  "data_logic_inside_ui_or_routes": false,
-  "evidence": [
-   "backend/main.py:111-126 thin resource() wrapper over magma_transport",
-   "frontend/src/services/magma.ts:338-341"
-  ]
- },
- "hardcoded_env_values": [
-  {
-   "file": "backend/magma_service.py",
-   "line": 13,
-   "value_kind": "MAGMA base URL constant, no env override"
+  "empty_catch_sites": [
+    {
+      "file": "frontend/src/lib/geoUtils.ts",
+      "line": 225
+    },
+    {
+      "file": "frontend/src/components/panels/RiskRoutePanel.tsx",
+      "line": 79
+    },
+    {
+      "file": "frontend/src/components/shell/FloatingPillNavbar.tsx",
+      "line": 149
+    },
+    {
+      "file": "backend/main.py",
+      "line": 50
+    },
+    {
+      "file": "backend/forecast.py",
+      "line": 142
+    },
+    {
+      "file": "backend/eruption_outlook.py",
+      "line": 88
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "routes (main.py, routers)",
+      "service/transport (magma_transport.py, magma_auth.py, magma_state.py, bmkg.py, usgs_*.py)",
+      "routing engine package",
+      "frontend services/ + hooks/ + store/"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/main.py:111-126 thin resource() wrapper over magma_transport",
+      "frontend/src/services/magma.ts:338-341"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "backend/magma_service.py",
+      "line": 13,
+      "value_kind": "MAGMA base URL constant, no env override"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": [
+      {
+        "rule": "sqlalchemy-execute-raw-query",
+        "file": "backend/main.py",
+        "line": 207,
+        "severity": "ERROR",
+        "verdict": "false positive: constant WHERE clause, values bound as params"
+      },
+      {
+        "rule": "sqlalchemy-execute-raw-query",
+        "file": "backend/main.py",
+        "line": 212,
+        "severity": "ERROR",
+        "verdict": "false positive"
+      },
+      {
+        "rule": "sqlalchemy-execute-raw-query",
+        "file": "backend/magma_state.py",
+        "line": 48,
+        "severity": "ERROR",
+        "verdict": "false positive: psycopg sql.Identifier"
+      },
+      {
+        "rule": "use-defused-xml",
+        "file": "backend/magma_cap.py",
+        "line": 5,
+        "severity": "ERROR",
+        "verdict": "stdlib ElementTree on MAGMA CAP feed, size-capped (magma_cap.py:33); not counted"
+      },
+      {
+        "rule": "use-defused-xml(-parse)",
+        "file": "backend/routing/build_network.py / risk_store.py",
+        "line": 34,
+        "severity": "ERROR",
+        "verdict": "offline import of local files; not counted"
+      },
+      {
+        "rule": "insecure-innerhtml",
+        "file": "frontend/src/components/map/SuaraBumiMap.tsx",
+        "line": 740,
+        "severity": "ERROR",
+        "verdict": "numeric value only (Math.round), not injection"
+      },
+      {
+        "rule": "insecure-innerhtml",
+        "file": "frontend/src/components/icons/VolcanoAnimatedIcon.tsx",
+        "line": 143,
+        "severity": "ERROR",
+        "verdict": "internal colour/class constants"
+      },
+      {
+        "rule": "arbitrary-sleep",
+        "file": "frontend/scripts/browser_smoke.py",
+        "line": 31,
+        "severity": "ERROR",
+        "verdict": "dev script, not security"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline db (see reports/tools.json)",
+    "high_or_critical_direct": [],
+    "note": "osv results empty; requirements ranges cannot be resolved by osv"
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": false,
+  "notes": [
+    "No deploy config (no Dockerfile for app, no vercel/railway/Procfile); backend can serve exported frontend via STATIC_DIR (main.py:225-227)",
+    "MAGMA: login once per hour enforced (magma_state.py reserve_login), token encrypted at rest with Fernet, per-minute/day quota, endpoint allowlist, cache + stale flag",
+    "Mock simulation data in frontend/src/data/mockGeohazard.ts labelled 'SIMULASI AKTIF' (BottomChyron.tsx:28); hooks useVolcanoesQuery/useEarthquakesQuery/useDisasterFeedQuery are dead code",
+    "frontend package.json script lint=eslint but eslint not in deps/lockfile"
+  ],
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 0 hits; backend/.env.example values empty/CHANGE_ME; no demo login in README"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": "backend/.env.example and frontend/.env.example present"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "read all routes in main.py, routing/service.py, risk_service.py, voicestudio.py, forecast.py, eruption_outlook.py: no admin function"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "no upload route (no UploadFile/File anywhere in backend)"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "main.py:181-184 Query regex/bounds; routing/service.py:10-13, risk_service.py:31-39, voicestudio.py:108-109 pydantic Field limits"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://suarabumi.sikc.my.id/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "frontend fetches only own backend (services/magma.ts:339); no MAGMA host or creds in frontend/src"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json results [] (frontend lockfile 184 pkgs, requirements scanned)"
+    },
+    "I9": {
+      "result": "yes",
+      "evidence": "README.md (only doc) has no dependency scan result; grep audit/osv/snyk in *.md: none"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep ERROR hits read: SQL f-strings use constant clause + bound params (main.py:203-214), innerHTML only numeric/constant (SuaraBumiMap.tsx:740), XML stdlib parse of size-capped MAGMA feed/local files; CORS allow_credentials=False (main.py:76)"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "all backend outbound calls wrapped (magma_transport.py:201, bmkg.py:93, magma_cap.py:56...) and mapped to 503 in main.py; frontend throws on !ok (services/magma.ts:340) handled by react-query"
+    },
+    "I12": {
+      "result": "yes",
+      "evidence": "frontend/src/lib/geoUtils.ts:206 browser fetch directly to nominatim.openstreetmap.org/search with only an Accept-Language header, no AbortController/signal (browser fetch has no default timeout); called from components/shell/FloatingPillNavbar.tsx:193 (place search). Backend external calls are all timed with httpx (bmkg.py:81, usgs_catalog.py:47, magma_public.py:52, magma_cap.py:30,116, volcanic_wind.py:41,189,285, usgs_shakemap.py:115,149,221, magma_auth.py:44, magma_transport.py:118, voicestudio.py:125). frontend/src/services/magma.ts:339 etc. go to the team's own backend (apiBase), so not I12.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=yes;"
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "frontend/src/lib/geoUtils.ts:225 catch{return null} with no log on Nominatim failure; FloatingPillNavbar.tsx:195-196 then shows 'Alamat tidak ditemukan' as if the place does not exist (network failure hidden). Other catches not counted: RiskRoutePanel.tsx:79 leaves loading text, FloatingPillNavbar.tsx:149 -> UnifiedSidePanel.tsx:360 shows 'Data dampak resmi belum tersedia', backend forecast.py:142/eruption_outlook.py:88 best-effort refresh with freshness guard (503 if >3 days)"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "magma_auth.py:262-268 isinstance checks; magma_public.py:62 shape check; bmkg.py _normalize; hazardZones.ts:132 Number.isFinite guards"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "backend service/transport modules separate from routes (main.py:111 resource() -> magma_transport.py); frontend services/magma.ts, hooks/useDisasterQueries.ts, store/"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "frontend/src/components/map/SuaraBumiMap.tsx 1424 lines, ~1320 non-blank non-comment code lines (>800); TypeScript 13118 of ~19.8k own code lines (scc.json) >=25%; also DirectoryPortal.tsx ~1131, UnifiedSidePanel.tsx ~1101"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "git ls-files: no node_modules/build/.next/APK/zip/IDE/logs; video.mp4 is demo video, frontend/public/presenter.mp4 and models/presenter.glb are app assets (not junk); stray 'test,txt' files noted as UNLISTED"
+    },
+    "I18": {
+      "result": "yes",
+      "evidence": "backend/magma_service.py:13 MAGMA_BASE_URL = 'https://vsi.esdm.go.id/data' hard-coded constant, no env override (rule names the MAGMA base URL explicitly); frontend apiBase.ts:1 uses env with fallback (fine)"
+    },
+    "I19": {
+      "result": "yes",
+      "evidence": "backend/requirements.txt:1-8 only ranges (fastapi>=0.115,<1 ...), no Python lockfile for the backend runtime part"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "README commands resolve: backend/main.py (uvicorn main:app), frontend scripts dev/build/start (next in deps), docker/postgres/Dockerfile; all backend own imports exist; all frontend @/ imports exist; ai/artifacts files present"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "no inbound rate limit middleware; voicestudio.py _slots semaphore (2 concurrent TTS) is one route only; MAGMA quota is outbound"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "no security headers/CSRF in main.py; next.config.ts has no headers(); no deploy config"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "backend/main.py:181-184 Query(pattern, ge/le); backend/routing/service.py:10-13 ExitRequest pydantic used by route at :20; risk_service.py:31-39"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "logging present (magma_transport.py:86,203; magma_auth.py) but no central error handler (no exception_handler/middleware in backend; per-route HTTPException only)"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "backend/tests: 90 test cases (def test_) across 17 files, 273 assert/self.assert lines, e.g. tests/test_magma_transport.py:20-40 calls own MagmaTransport with httpx.MockTransport; frontend/src/lib/*.test.mjs 42 cases, 149 assertions"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/workflows or other CI file"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "backend/main.py:87-89 GET /api/health returns {status: ok} (no deploy config; backend is the runnable API part, README documents it)"
+    }
+  },
+  "unlisted": [
+    "frontend package.json:9 'lint': 'eslint' but eslint not in devDependencies/lockfile",
+    "stray files ai/test.txt, backend/test,txt, frontend/test,txt ('aaaa')",
+    "dead mock hooks in frontend/src/hooks/useDisasterQueries.ts:34-62",
+    "backend/forecast.py:92 psycopg.connect without connect_timeout",
+    "RiskRoutePanel.tsx:79 catch(()=>{}) leaves 'Memuat skenario…' forever on failure",
+    "tts/ part (piper_server.py imports piper) has no requirements file (optional local helper)"
+  ],
+  "flags": [
+    "NO-HISTORY"
+  ],
+  "score": {
+    "M": 6,
+    "P": 3,
+    "formula": "5+min(3,5)-6",
+    "score": 2
   }
- ],
- "junk_committed": [],
- "entry_points_resolve": {
-  "ok": true,
-  "broken": []
- },
- "semgrep": {
-  "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
-  "findings": [
-   {
-    "rule": "sqlalchemy-execute-raw-query",
-    "file": "backend/main.py",
-    "line": 207,
-    "severity": "ERROR",
-    "verdict": "false positive: constant WHERE clause, values bound as params"
-   },
-   {
-    "rule": "sqlalchemy-execute-raw-query",
-    "file": "backend/main.py",
-    "line": 212,
-    "severity": "ERROR",
-    "verdict": "false positive"
-   },
-   {
-    "rule": "sqlalchemy-execute-raw-query",
-    "file": "backend/magma_state.py",
-    "line": 48,
-    "severity": "ERROR",
-    "verdict": "false positive: psycopg sql.Identifier"
-   },
-   {
-    "rule": "use-defused-xml",
-    "file": "backend/magma_cap.py",
-    "line": 5,
-    "severity": "ERROR",
-    "verdict": "stdlib ElementTree on MAGMA CAP feed, size-capped (magma_cap.py:33); not counted"
-   },
-   {
-    "rule": "use-defused-xml(-parse)",
-    "file": "backend/routing/build_network.py / risk_store.py",
-    "line": 34,
-    "severity": "ERROR",
-    "verdict": "offline import of local files; not counted"
-   },
-   {
-    "rule": "insecure-innerhtml",
-    "file": "frontend/src/components/map/SuaraBumiMap.tsx",
-    "line": 740,
-    "severity": "ERROR",
-    "verdict": "numeric value only (Math.round), not injection"
-   },
-   {
-    "rule": "insecure-innerhtml",
-    "file": "frontend/src/components/icons/VolcanoAnimatedIcon.tsx",
-    "line": 143,
-    "severity": "ERROR",
-    "verdict": "internal colour/class constants"
-   },
-   {
-    "rule": "arbitrary-sleep",
-    "file": "frontend/scripts/browser_smoke.py",
-    "line": 31,
-    "severity": "ERROR",
-    "verdict": "dev script, not security"
-   }
-  ]
- },
- "osv": {
-  "db_version": "pinned offline db (see reports/tools.json)",
-  "high_or_critical_direct": [],
-  "note": "osv results empty; requirements ranges cannot be resolved by osv"
- },
- "demo_url_scheme": "https",
- "docs_dependency_scan_present": false,
- "notes": [
-  "No deploy config (no Dockerfile for app, no vercel/railway/Procfile); backend can serve exported frontend via STATIC_DIR (main.py:225-227)",
-  "MAGMA: login once per hour enforced (magma_state.py reserve_login), token encrypted at rest with Fernet, per-minute/day quota, endpoint allowlist, cache + stale flag",
-  "Mock simulation data in frontend/src/data/mockGeohazard.ts labelled 'SIMULASI AKTIF' (BottomChyron.tsx:28); hooks useVolcanoesQuery/useEarthquakesQuery/useDisasterFeedQuery are dead code",
-  "frontend package.json script lint=eslint but eslint not in deps/lockfile"
- ],
- "mistakes_checked": {
-  "I1": {
-   "result": "no",
-   "evidence": "gitleaks 0 hits; backend/.env.example values empty/CHANGE_ME; no demo login in README"
-  },
-  "I2": {
-   "result": "no",
-   "evidence": "backend/.env.example and frontend/.env.example present"
-  },
-  "I3": {
-   "result": "no",
-   "evidence": "read all routes in main.py, routing/service.py, risk_service.py, voicestudio.py, forecast.py, eruption_outlook.py: no admin function"
-  },
-  "I4": {
-   "result": "no",
-   "evidence": "no upload route (no UploadFile/File anywhere in backend)"
-  },
-  "I5": {
-   "result": "no",
-   "evidence": "main.py:181-184 Query regex/bounds; routing/service.py:10-13, risk_service.py:31-39, voicestudio.py:108-109 pydantic Field limits"
-  },
-  "I6": {
-   "result": "no",
-   "evidence": "APP_URL https://suarabumi.sikc.my.id/"
-  },
-  "I7": {
-   "result": "no",
-   "evidence": "frontend fetches only own backend (services/magma.ts:339); no MAGMA host or creds in frontend/src"
-  },
-  "I8": {
-   "result": "no",
-   "evidence": "osv.json results [] (frontend lockfile 184 pkgs, requirements scanned)"
-  },
-  "I9": {
-   "result": "yes",
-   "evidence": "README.md (only doc) has no dependency scan result; grep audit/osv/snyk in *.md: none"
-  },
-  "I10": {
-   "result": "no",
-   "evidence": "semgrep ERROR hits read: SQL f-strings use constant clause + bound params (main.py:203-214), innerHTML only numeric/constant (SuaraBumiMap.tsx:740), XML stdlib parse of size-capped MAGMA feed/local files; CORS allow_credentials=False (main.py:76)"
-  },
-  "I11": {
-   "result": "no",
-   "evidence": "all backend outbound calls wrapped (magma_transport.py:201, bmkg.py:93, magma_cap.py:56...) and mapped to 503 in main.py; frontend throws on !ok (services/magma.ts:340) handled by react-query"
-  },
-  "I12": {
-   "result": "yes",
-   "evidence": "frontend/src/lib/geoUtils.ts:206 fetch to nominatim.openstreetmap.org with no AbortController/timeout; also frontend/src/services/magma.ts:339 fetch without timeout (backend calls all have httpx timeout)"
-  },
-  "I13": {
-   "result": "yes",
-   "evidence": "frontend/src/lib/geoUtils.ts:225 catch{return null} with no log on Nominatim failure; FloatingPillNavbar.tsx:195-196 then shows 'Alamat tidak ditemukan' as if the place does not exist (network failure hidden). Other catches not counted: RiskRoutePanel.tsx:79 leaves loading text, FloatingPillNavbar.tsx:149 -> UnifiedSidePanel.tsx:360 shows 'Data dampak resmi belum tersedia', backend forecast.py:142/eruption_outlook.py:88 best-effort refresh with freshness guard (503 if >3 days)"
-  },
-  "I14": {
-   "result": "no",
-   "evidence": "magma_auth.py:262-268 isinstance checks; magma_public.py:62 shape check; bmkg.py _normalize; hazardZones.ts:132 Number.isFinite guards"
-  },
-  "I15": {
-   "result": "no",
-   "evidence": "backend service/transport modules separate from routes (main.py:111 resource() -> magma_transport.py); frontend services/magma.ts, hooks/useDisasterQueries.ts, store/"
-  },
-  "I16": {
-   "result": "yes",
-   "evidence": "frontend/src/components/map/SuaraBumiMap.tsx 1424 lines, ~1320 non-blank non-comment code lines (>800); TypeScript 13118 of ~19.8k own code lines (scc.json) >=25%; also DirectoryPortal.tsx ~1131, UnifiedSidePanel.tsx ~1101"
-  },
-  "I17": {
-   "result": "no",
-   "evidence": "git ls-files: no node_modules/build/.next/APK/zip/IDE/logs; video.mp4 is demo video, frontend/public/presenter.mp4 and models/presenter.glb are app assets (not junk); stray 'test,txt' files noted as UNLISTED"
-  },
-  "I18": {
-   "result": "yes",
-   "evidence": "backend/magma_service.py:13 MAGMA_BASE_URL = 'https://vsi.esdm.go.id/data' hard-coded constant, no env override (rule names the MAGMA base URL explicitly); frontend apiBase.ts:1 uses env with fallback (fine)"
-  },
-  "I19": {
-   "result": "yes",
-   "evidence": "backend/requirements.txt:1-8 only ranges (fastapi>=0.115,<1 ...), no Python lockfile for the backend runtime part"
-  },
-  "I20": {
-   "result": "no",
-   "evidence": "README commands resolve: backend/main.py (uvicorn main:app), frontend scripts dev/build/start (next in deps), docker/postgres/Dockerfile; all backend own imports exist; all frontend @/ imports exist; ai/artifacts files present"
-  }
- },
- "practices_checked": {
-  "P1": {
-   "result": "no",
-   "evidence": "no inbound rate limit middleware; voicestudio.py _slots semaphore (2 concurrent TTS) is one route only; MAGMA quota is outbound"
-  },
-  "P2": {
-   "result": "no",
-   "evidence": "no security headers/CSRF in main.py; next.config.ts has no headers(); no deploy config"
-  },
-  "P3": {
-   "result": "yes",
-   "evidence": "backend/main.py:181-184 Query(pattern, ge/le); backend/routing/service.py:10-13 ExitRequest pydantic used by route at :20; risk_service.py:31-39"
-  },
-  "P4": {
-   "result": "no",
-   "evidence": "logging present (magma_transport.py:86,203; magma_auth.py) but no central error handler (no exception_handler/middleware in backend; per-route HTTPException only)"
-  },
-  "P5": {
-   "result": "yes",
-   "evidence": "backend/tests: 90 test cases (def test_) across 17 files, 273 assert/self.assert lines, e.g. tests/test_magma_transport.py:20-40 calls own MagmaTransport with httpx.MockTransport; frontend/src/lib/*.test.mjs 42 cases, 149 assertions"
-  },
-  "P6": {
-   "result": "no",
-   "evidence": "no .github/workflows or other CI file"
-  },
-  "P7": {
-   "result": "yes",
-   "evidence": "backend/main.py:87-89 GET /api/health returns {status: ok} (no deploy config; backend is the runnable API part, README documents it)"
-  }
- },
- "unlisted": [
-  "frontend package.json:9 'lint': 'eslint' but eslint not in devDependencies/lockfile",
-  "stray files ai/test.txt, backend/test,txt, frontend/test,txt ('aaaa')",
-  "dead mock hooks in frontend/src/hooks/useDisasterQueries.ts:34-62",
-  "backend/forecast.py:92 psycopg.connect without connect_timeout",
-  "RiskRoutePanel.tsx:79 catch(()=>{}) leaves 'Memuat skenario…' forever on failure",
-  "tts/ part (piper_server.py imports piper) has no requirements file (optional local helper)"
- ],
- "flags": [
-  "NO-HISTORY"
- ],
- "score": {
-  "M": 6,
-  "P": 3,
-  "formula": "5+min(3,5)-6",
-  "score": 2
- }
 }

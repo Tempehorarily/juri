@@ -1,0 +1,8 @@
+{
+  "folder": "71_Muhammad-Haikal-MH__penyelamat-bumi",
+  "result": "yes",
+  "evidence": "frontend/src/lib/geoUtils.ts:206 browser fetch directly to nominatim.openstreetmap.org/search with only an Accept-Language header, no AbortController/signal (browser fetch has no default timeout); called from components/shell/FloatingPillNavbar.tsx:193 (place search). Backend external calls are all timed with httpx (bmkg.py:81, usgs_catalog.py:47, magma_public.py:52, magma_cap.py:30,116, volcanic_wind.py:41,189,285, usgs_shakemap.py:115,149,221, magma_auth.py:44, magma_transport.py:118, voicestudio.py:125). frontend/src/services/magma.ts:339 etc. go to the team's own backend (apiBase), so not I12.",
+  "old": "yes",
+  "reason_if_changed": "",
+  "notes": "Old evidence also cited services/magma.ts:339; that call targets the team's own backend and is not I12, but the Nominatim call alone keeps yes."
+}

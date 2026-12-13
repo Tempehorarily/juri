@@ -1,0 +1,8 @@
+{
+  "folder": "69_gitraya1400__KAMASI",
+  "result": "no",
+  "evidence": "External calls checked, all timed: magma/client.ts:177/180 (12 s), 220/226 and 231/237 (15 s), 263/266 fetchMagmaPublic (10 s, also used by pipeline/geoBatch.ts:186); pipeline/jobs.ts:102-103 (10 s); api/proxy/wms/route.ts:56-57 (10 s); api/proxy/media/route.ts:21 (10 s); scripts/sampel_zona_krb.py:138 urlopen timeout=20. Browser fetches (penugasan/types.ts:54 callApi, admin/shared.tsx:60 sendJson, components) go to own /api routes. potong_worldpop.py / bangun_gazetir_nasional.py make no HTTP calls (local raster/GDB processing).",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

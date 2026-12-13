@@ -324,7 +324,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "timeouts on every call: magma_client.py:202-229, magma_auth.py:205, llm_client.py:153, evolution_client.py:54-144, regional_language.py:491, client.ts:73"
+      "evidence": "Checked: MAGMA session calls magma_client.py:223-246 (timeout=request_timeout, set 202-204); magma_auth.py:202-205 (timeout=10); LLM providers llm_client.py:149-153 (tuple timeout); ai_config_service.py:480 (timeout=15); rag_embeddings.py:132 (timeout=20); Google translate regional_language.py:488-491 (timeout=8); whisper_transcriber.py:390 urlopen timeout=30; Evolution WhatsApp API evolution_client.py:54,81,98,108,120,144 (httpx timeouts); geopy Nominatim geo_location.py:447-452 (timeout=10), whatsapp_location.py:114 (timeout=3). Frontend axios client.ts:72-74 baseURL '/' with timeout 12000 (own backend).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "yes",

@@ -1,0 +1,8 @@
+{
+  "folder": "108_IkhsanDimas__magma",
+  "result": "no",
+  "evidence": "External calls checked: MAGMA data GET app/Services/MagmaApiService.php:124 (Http::timeout(self::REQUEST_TIMEOUT)=30 s, const at :15); MAGMA login POST app/Services/MagmaAuthService.php:67 (Http::timeout(10)). Browser fetches public/js/api-integration.js:34,85,106,125,144 go to own backend (API_BASE_URL='/api' at :13), not external. Http::fake only in tests.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

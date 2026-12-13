@@ -1,0 +1,8 @@
+{
+  "folder": "81_RyzzUnavailable__loka",
+  "result": "yes",
+  "evidence": "yes: public/sw.js:226-235 tanganiTile() fetches tile.openstreetmap.org tiles (HOST_TILE sw.js:35, strategy at :97) via sw.fetch (:299) with no timer; only the API strategy races a timeout (:262). Same class as row 25 (service-worker passthrough of external tiles).",
+  "old": "no",
+  "reason_if_changed": "juror consistency check: SW/tile class",
+  "notes": "JUROR CHECK after the sweep: the agent said no; changed to yes for consistency with rows 25/49/72 (explicit external fetch in team service-worker/tile code, no timer). Old evidence: External calls checked: src/magma.js:114 (MAGMA login) and :167 (MAGMA data) both with signal: AbortSignal.timeout(timeoutMs) at :116 and :169 (timeoutMs default 15000 at :55); public/fasilitas.js:165 Overpass query via ambilElemen with AbortController + setTimeout abort timer at :152-161. Own-backe"
+}

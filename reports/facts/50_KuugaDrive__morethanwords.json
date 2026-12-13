@@ -257,7 +257,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "all httpx clients have timeout: magma_client.py:150,772,866,970,1066,1148; scripts/enrich_bogor_pvmbg.py:75 timeout=20"
+      "evidence": "All external calls are timed: backend/app/magma_client.py httpx.AsyncClient(timeout=...) at :150 (20s), :772 (20s), :866 (15s), :970 (20s), :1066 (20s), :1148 (25s); the helper at :644 receives one of these clients. scripts/enrich_bogor_pvmbg.py:75 urlopen timeout=20. Frontend frontend/src/api/clusterApi.js:50-226 fetches only the team's own API (API_BASE_URL + /api/v1/..., :1).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "yes",

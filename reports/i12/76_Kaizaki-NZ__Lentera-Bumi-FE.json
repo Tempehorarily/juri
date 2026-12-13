@@ -1,0 +1,8 @@
+{
+  "folder": "76_Kaizaki-NZ__Lentera-Bumi-FE",
+  "result": "yes",
+  "evidence": "BE src/worker/pushWorker.ts:142 webPush.sendNotification(sub, payloadJson, { TTL: 3600 }) sends to external push-service endpoints with no timeout option (web-push has no default timeout); the worker is built in src/app.ts:244, enabled by default (src/config.ts:321) and called at pushWorker.ts:659. Other external calls are timed: evakuasi.ts:552,693,775,901; peta.ts:202; media.ts:180; bmkg.ts:496,513; FE proxy src/app/api/[...path]/route.ts:109.",
+  "old": "yes",
+  "reason_if_changed": "",
+  "notes": "FE client src/klien/api.ts:89 and public/sw.js only call the team's own backend or same origin."
+}

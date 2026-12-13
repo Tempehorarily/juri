@@ -287,7 +287,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "client.py:102 httpx.Timeout(20, connect=10); magma_api.py:60,122 timeout=20; telegram_bot.py:104-106 timeout 40/60/90"
+      "evidence": "backend/app/magma/client.py:101-102 httpx.AsyncClient(timeout=httpx.Timeout(20.0, connect=10.0)) used by :174 post and :238 get; backend/magma_api.py:60,122 urlopen(..., timeout=20) (also used by sync.py via self.api.get); backend/telegram_bot.py:104-106 post() urlopen(timeout=timeout) default 40, Exa :201 timeout=60, LLM :314 timeout=90, Telegram getUpdates :434 via post(). Frontend fetches (lib/api.ts:150, pages/CekFakta.tsx:67 -> /api/factcheck/.../card.png) go to own backend.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "yes",

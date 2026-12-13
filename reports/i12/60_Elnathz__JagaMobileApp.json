@@ -1,0 +1,8 @@
+{
+  "folder": "60_Elnathz__JagaMobileApp",
+  "result": "no",
+  "evidence": "reqwest MAGMA client built with .timeout(HTTP_TIMEOUT_SECONDS) at services/backend/src/magma/live.rs:174-175; WMS proxy client .timeout(WMS_HTTP_TIMEOUT_SECONDS) at services/backend/src/api/wms.rs:54-55 (only reqwest clients in backend). Mobile dio client (connect/receive timeouts api_client.dart:54-55) calls only the team's own backend (config.apiBaseUrl, core_providers.dart:47); SSE stream disables receive timeout but targets own backend. web/download.js:1 is same-origin. Ops script preflight.sh curl uses --max-time 8 (:116,:308); verify_release_fixture.sh curls localhost only.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": "wms.rs:59 falls back to reqwest::Client::new() only if the builder fails (TLS init failure, where Client::new would panic anyway); not counted as an untimed call."
+}

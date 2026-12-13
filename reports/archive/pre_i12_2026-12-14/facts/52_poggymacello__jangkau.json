@@ -1,0 +1,404 @@
+{
+  "team": "Tangkuban Tech",
+  "folder": "52_poggymacello__jangkau",
+  "row_original": 52,
+  "live_row": 51,
+  "commit": "669c939 2026-12-13 23:28:42 +0700",
+  "source_url": "https://github.com/poggymacello/jangkau",
+  "app_url": "https://jangkau-tangkuban.indonesiacentral.cloudapp.azure.com",
+  "parts": [
+    {
+      "path": "backend/",
+      "stack": "python",
+      "role": "backend"
+    },
+    {
+      "path": "web/dashboard/",
+      "stack": "node",
+      "role": "frontend"
+    },
+    {
+      "path": "web/prototype/",
+      "stack": "other",
+      "role": "frontend"
+    },
+    {
+      "path": "data/",
+      "stack": "python",
+      "role": "other"
+    }
+  ],
+  "size": {
+    "own_code_files": 290,
+    "own_code_lines": 31600,
+    "generated_or_vendored_excluded": [
+      "web/dashboard/src/routeTree.gen.ts (generated)",
+      "web/dashboard/src/components/ui/* (shadcn/mapcn base, licences LICENSE.shadcn-admin, LICENSE.mapcn)",
+      "pnpm-lock.yaml",
+      "JSON fixtures/korpus/geojson data (30196 scc JSON lines)",
+      "public/peta, public/models, public/tiles assets"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "web/dashboard/src/components/ui/map.tsx",
+      "lines": 2763
+    },
+    {
+      "path": "data/build.py",
+      "lines": 913
+    },
+    {
+      "path": "web/dashboard/src/features/jangkau/lapangan/pendaki.tsx",
+      "lines": 828
+    },
+    {
+      "path": "web/dashboard/src/components/ui/sidebar.tsx",
+      "lines": 728
+    },
+    {
+      "path": "web/dashboard/src/features/jangkau/lapangan/store.ts",
+      "lines": 660
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 15,
+    "covers_core_logic": true,
+    "test_cases": 164,
+    "assertions": 547,
+    "notes": "backend/tests/*.py pytest: parser, engine (zona/irisan/diff/paket), adapter, client kuota, auth, API, store, scheduler, notifications, deploy config; frontend has no tests"
+  },
+  "ci_or_lint": {
+    "ci": true,
+    "lint_or_format_config": true,
+    "evidence": ".github/workflows/ci.yml:335-341 (ruff, pytest, pip-audit), :359-365 (pnpm build, lint, audit), osv-scanner and gitleaks jobs; backend/ruff.toml, web/dashboard/eslint.config.js, .prettierrc"
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "web/dashboard/pnpm-lock.yaml",
+      "backend/requirements.txt (all direct deps pinned ==)",
+      "data/requirements.txt (pinned ==)"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example; web/dashboard/.env.example; deploy/jangkau.env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "web/dashboard/src/features/jangkau/api/client.ts:83 fetch only to relative /api/* of own backend",
+      "MAGMA login/token only in backend/app/gateway/client.py:106-136",
+      "backend/tests/test_kepatuhan.py guards UI against direct MAGMA calls"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "backend/app/api/umum.py:13-15 regex patterns for path params",
+      "backend/app/api/gunung.py:18-19 Path(pattern) and Query(ge=1, le=200)",
+      "backend/app/api/laporan.py:44-62 pydantic models with length/size bounds",
+      "backend/app/api/operator.py:14-16",
+      "backend/app/api/replay.py:29-32",
+      "backend/app/api/lembar.py:101-104,188",
+      "deploy/Caddyfile request_body max_size 1MB"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "backend/app/gateway/client.py",
+      "line": 81,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/llm.py",
+      "line": 85,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/notify/ntfy.py",
+      "line": 63,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/notify/webpush.py",
+      "line": 57,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "web/dashboard/src/features/jangkau/api/client.ts",
+      "line": 83,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "web/dashboard/src/features/jangkau/api/store.ts",
+      "line": 104
+    },
+    {
+      "file": "web/dashboard/src/features/jangkau/api/store.ts",
+      "line": 107
+    },
+    {
+      "file": "web/dashboard/src/features/beranda/latar.ts",
+      "line": 470
+    },
+    {
+      "file": "web/dashboard/src/features/jangkau/lembar.tsx",
+      "line": 87
+    },
+    {
+      "file": "web/dashboard/src/components/ui/map.tsx",
+      "line": 46
+    },
+    {
+      "file": "web/dashboard/src/features/jangkau/details-layer.ts",
+      "line": 115
+    },
+    {
+      "file": "web/dashboard/src/features/beranda/index.tsx",
+      "line": 37
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "api routers (backend/app/api)",
+      "gateway (MAGMA client + adapter + sumber)",
+      "engine (zona/irisan/diff/paket)",
+      "parser",
+      "store (SQLite)",
+      "notify",
+      "scheduler",
+      "frontend api client + stores + mappers separate from UI"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/app/api/__init__.py:1-14",
+      "backend/app/gateway/sumber.py",
+      "web/dashboard/src/features/jangkau/api/client.ts, store.ts, mappers.ts"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "web/dashboard/vercel.json",
+      "line": 6,
+      "value_kind": "own backend URL in Vercel rewrite (deploy config, not code; not counted)"
+    },
+    {
+      "file": "deploy/jangkau.service",
+      "line": 22,
+      "value_kind": "/opt/jangkau absolute path in systemd unit (deploy config, not counted)"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": [],
+    "notes": "uvicorn app.main:app (README, deploy/jangkau.service:26), python -m scripts.buat_operator exists, package.json scripts dev/build/lint use vite/tsc/eslint; all '@/...' imports in web/dashboard/src resolve"
+  },
+  "semgrep": {
+    "rules_version": "semgrep 1.180.0 (pinned rules)",
+    "findings": [
+      {
+        "rule": "dangerous-subprocess-use-audit",
+        "file": "backend/scripts/sbom.py",
+        "line": 65,
+        "severity": "ERROR (tooling script, fixed argv, not injection)"
+      },
+      {
+        "rule": "arbitrary-sleep",
+        "file": "data/build.py",
+        "line": 528,
+        "severity": "ERROR (not security)"
+      },
+      {
+        "rule": "insecure-innerhtml / insecure-document-method (24 hits)",
+        "file": "web/prototype/prototype.js",
+        "line": 81,
+        "severity": "ERROR (static prototype; user text passed through esc(), e.g. lines 81, 253, 314, 337; others are static templates)"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline osv-scalibr db (reports/tools.json)",
+    "high_or_critical_direct": [],
+    "high_or_critical_transitive_runtime": [
+      {
+        "package": "aiohttp 3.9.5 (transitive via pywebpush, resolved by osv)",
+        "id": "GHSA-63hf-3vf5-4wqf (9.1) and many 7.5"
+      },
+      {
+        "package": "anyio 4.9.0 (transitive via starlette/fastapi)",
+        "id": "max severity 9.3"
+      },
+      {
+        "package": "certifi 2026.7.22 (transitive via httpx)",
+        "id": "GHSA-6q48-6c7w-9gw2 (CRITICAL)"
+      }
+    ],
+    "dev_only_excluded": [
+      "pip 9.0.3, certifi, idna in backend/requirements-dev.txt",
+      "glob/minimatch (medium, dev-only via workbox-build)"
+    ],
+    "note": "backend/requirements.txt pins only direct deps; osv resolved transitive versions itself. Team argues (docs/KEAMANAN.md:80) these are not installed versions and scans pip freeze in CI. Pinned osv output still reports them for the runtime manifest."
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "docs_dependency_scan_evidence": "docs/KEAMANAN.md:5-13 (pip-audit, pnpm audit --prod, osv-scanner results), :80-81",
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "reports/tool_output gitleaks.json = [] (0 hits); no demo login or password in README/docs (README.md:228 and docs/DEPLOY.md:148 only describe creating an operator via script with a prompted password); operator accounts from env OPERATOR_AKUN (backend/app/auth.py:54-61); MAGMA creds only in env templates with empty values",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example:1-40 lists MAGMA_*, VAPID_*, NTFY_*, OPERATOR_AKUN, LLM_* with empty values; also deploy/jangkau.env.example, web/dashboard/.env.example"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "operator actions require auth.Operator dependency: zona.py:101,111 setujui/paket, lembar.py:107 kirim, kutipan.py:56,72, replay.py:36,42 (auth.py:136-150 operator_wajib)"
+    },
+    "I4": {
+      "result": "N/A",
+      "evidence": "no upload routes in backend/app/api (grep UploadFile/File none); only JSON bodies"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "Path(pattern=...) on all path params (umum.py:13-15), Query(ge,le) gunung.py:19, pydantic models with bounds laporan.py:44-62, operator.py:14-16, replay.py:29-32, lembar.py:101-104; Caddyfile request_body max_size 1MB"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://jangkau-tangkuban.indonesiacentral.cloudapp.azure.com"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "web/dashboard/src/features/jangkau/api/client.ts:83 calls only relative /api; no MAGMA host in web/dashboard/src or web/prototype; MAGMA login only backend/app/gateway/client.py:106-136"
+    },
+    "I8": {
+      "result": "yes",
+      "evidence": "osv.json, backend/requirements.txt (runtime): aiohttp 3.9.5 GHSA-63hf-3vf5-4wqf 9.1 and others 7.5 (transitive via pywebpush), anyio 4.9.0 max 9.3, certifi 2026.7.22 GHSA-6q48-6c7w-9gw2 CRITICAL; transitive versions resolved by osv because only direct deps are pinned (team disputes in docs/KEAMANAN.md:80)"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "docs/KEAMANAN.md:5-13 audit results table (pip-audit, pnpm audit, osv-scanner)"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep: subprocess in tooling backend/scripts/sbom.py:65 with fixed argv; innerHTML hits in static web/prototype/prototype.js use esc() for user text (lines 81, 253, 314, 337); CORS allow_credentials=False and env-driven origins (backend/app/main.py:30-33); no debug mode in deploy/jangkau.service:26"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "client.py:118-125,231-238 raises typed errors; sumber.py:73-80,112-116,151-155 catch+log; scheduler.py:49-56,88-96 log.exception; llm.py:86-95; ntfy.py:62-70; webpush.py:55-74"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "httpx timeouts: client.py:81 (20s), llm.py:85 (LLM_TIMEOUT 60), ntfy.py:63 (10), webpush.py:63 (10). Browser fetch to own same-origin /api (web/dashboard/src/features/jangkau/api/client.ts:83) has no AbortController; not counted as outbound service call"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "Old sites re-checked: web/dashboard/src/features/jangkau/api/store.ts:104 health .catch(()=>null): main data /api/gunung (:112) is not swallowed and errors reach galat state (:181-182); with health null the freshness hook marks data stale (api/umur.ts:11-13 stale when no timestamp), so the failure is not hidden as fresh data. store.ts:108-109 replay status catch: only in replay mode with operator session, optional status. beranda/latar.ts:470 and beranda/index.tsx:37: decorative landing background (static village JSON / WebGL fallback, comment 'tanpa WebGL: latar polos'). lembar.tsx:87, lapangan/tiket.tsx:79: offline map cache warming (best-effort). details-layer.ts:115, medan-3d.tsx:310: 3D model preload (optional enrichment). components/ui/map.tsx:46: library preload, real load re-throws (:41-43). Backend catches log (sumber.py:115,154,167; adapter.py:253; sungai.py:65); adapter.py:66-94 are value-parse helpers.",
+      "reaudit_2026_12_14": "final rules; old=yes; Narrowed I13 rule: no site hands the user empty/fake data as if real; old evidence sites are optional status/decorative/best-effort side work, and the primary data fetch surfaces errors."
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "backend/app/gateway/adapter.py:100-130,180-263 uses .get() with isinstance/default checks, skips items without required fields with log; llm.py:91-94 guarded; only login body['token'] (client.py:126-130) is direct, and its failure is caught by sumber/scheduler with logging"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "separate layers: backend/app/api (routers) -> engine/, gateway/, parser/, store.py; frontend features/jangkau/api/client.ts, store.ts, mappers.ts separate from ui/"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "web/dashboard/src/features/jangkau/lapangan/pendaki.tsx:1 has 804 scc code lines (scc 4.1.0 --by-file); TypeScript is 72% of own code (programming languages only) -> I16 under the 14 Dec 2026 ruling (language >=25% of own code).",
+      "i16_ruling_2026_12_14": "old=no: scc: TypeScript 21066 code lines, Python 6398; largest own logic files map.tsx 2763 raw lines (<25% of TS, and mapcn-based UI component), data/build.py 913 raw lines (<25% of Python 1600)"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "git ls-files: no node_modules, dist, build, APK, archives, logs or IDE folders; .gitignore excludes them; .glb models, pmtiles, fonts, geojson are data assets the app reads"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "backend/app/config.py:12 MAGMA_BASE_URL from env with fallback; frontend uses relative /api, vite.config.ts proxy target from JANGKAU_API_TARGET; own backend URL only in web/dashboard/vercel.json:6 (deploy config)"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "backend/requirements.txt:1-8 all ==; data/requirements.txt ==; web/dashboard/pnpm-lock.yaml"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "README:233 uvicorn app.main:app -> backend/app/main.py:27; README:228 scripts/buat_operator.py exists; package.json scripts vite/tsc/eslint; deploy/jangkau.service:22-27 WorkingDirectory backend, uvicorn app.main:app; all own imports resolve"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "backend/app/api/umum.py:50-66 per-IP limiter batasi applied only to lembar.py:156,193, notifikasi.py:60,78, laporan.py:203; general read routes (gunung.py, zona.py, /api/kuota main.py:70, /api/health) have no limit; Caddyfile has no rate_limit",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "backend/app/main.py:36-52 http middleware sets X-Content-Type-Options, Referrer-Policy, X-Frame-Options, Permissions-Policy, CSP on /api/*, HSTS on all backend responses (deployed part); deploy/Caddyfile:31-42 header block for static dashboard, installed by deploy/setup.sh:136",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "pydantic request models with bounds: backend/app/api/laporan.py:44-62, operator.py:14-16, replay.py:29-32, lembar.py:101-104,188; Path(pattern)/Query(ge,le) gunung.py:18-19"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "logging used (main.py:10,66; scheduler.py; sumber.py) but no central error handler: grep finds no exception_handler/add_exception_handler in backend/app; only middleware is the header middleware main.py:36-52 (no try/except); framework default error responses only",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "backend/tests/*.py: 164 test functions, 547 assert statements, importing own modules (e.g. tests/test_engine.py:10-14 app.engine, app.store; test_parser.py, test_kuota.py, test_auth.py)"
+    },
+    "P6": {
+      "result": "yes",
+      "evidence": ".github/workflows/ci.yml:335-339 ruff + pytest; :359-363 pnpm build + lint"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "backend/app/main.py:58-67 GET /api/health"
+    }
+  },
+  "unlisted": [
+    "Browser fetch wrapper (web/dashboard/src/features/jangkau/api/client.ts:83) has no timeout/AbortController for own API calls",
+    "backend/app/gateway/client.py:97 json.loads of .cache/token.json not guarded (corrupt file would break client init); login response fields accessed directly (client.py:127-129)",
+    "Rate limiter is in-memory per process (umum.py:50) and keyed on request.client.host behind Caddy reverse proxy (uvicorn proxy headers setting not verified)",
+    "Static prototype web/prototype/prototype.js uses innerHTML templates widely (escaped user text, low risk)"
+  ],
+  "flags": [],
+  "checks_notes": {
+    "magma_server_side": "PASS: backend/app/gateway/client.py only; token reuse, 1 login/hour, cache TTLs, 3s gap, 429 Retry-After handling, ALLOWED_PREFIXES",
+    "proprietary": "none found: OpenFreeMap, EOX Sentinel-2 cloudless, AWS open Terrain Tiles (open data), self-hosted LLM optional",
+    "mock_data": "Merapi simulation labelled SIMULASI per README:155-160",
+    "prompt_injection": "none; README 'Untuk juri' section is navigation help, not a score request"
+  },
+  "notes": [
+    "No network used; static review only.",
+    "I8 rests on osv-resolved transitive versions for backend/requirements.txt; team claims the installed versions differ (docs/KEAMANAN.md:80). Juror may want to check.",
+    "I13 rests on frontend data-store catches; backend catches all log."
+  ],
+  "deploy_part": "Azure VPS: backend/ (FastAPI via deploy/jangkau.service:26 ExecStart uvicorn app.main:app) behind Caddy, which also serves web/dashboard/dist (deploy/Caddyfile:13-23 /api/* -> 127.0.0.1:8000, :26-28 dashboard dist; installed by deploy/setup.sh:136). README.md:11,162 names this as the live demo. web/dashboard/vercel.json is a secondary/static host, not the live app; web/prototype is the separate Vercel simulation demo."
+}

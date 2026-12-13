@@ -366,7 +366,8 @@
     },
     "I12": {
       "result": "yes",
-      "evidence": "nominatimApi.js:135 fetch(url,{signal}) where signal is optional; InformationLeftPanel.vue:117 calls searchLocationId(clean) without a signal -> Nominatim search has no timeout"
+      "evidence": "magma-space-frontend/src/shared/api/modules/nominatimApi.js:135 browser fetch to https://nominatim.openstreetmap.org (nominatimApi.js:6) with only an optional caller signal; the caller magma-space-frontend/src/features/information/components/InformationLeftPanel.vue:117 calls searchLocationId(clean) with no signal, and browser fetch has no default timeout. Timed calls checked: reverseGeocodeId (nominatimApi.js:97) gets a 10 s abort signal from useInformationStore.js:626/659; api/magma.js:69 AbortSignal.timeout(12000); evacuationApi.js:53-57 AbortController timer; evacuationSecurity.js:245 controller signal; backend src/plugins/firebase.js:62 AbortSignal.timeout(8000).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=yes;"
     },
     "I13": {
       "result": "yes",

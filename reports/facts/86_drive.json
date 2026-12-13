@@ -5,86 +5,333 @@
   "live_row": 85,
   "commit": "drive/zip (REVISION.txt states commit 63472e96da19)",
   "parts": [
-    {"path": "TAPAKGEO/backend", "stack": "go", "role": "backend"},
-    {"path": "TAPAKGEO/frontend", "stack": "node", "role": "frontend"},
-    {"path": "TAPAKGEO/mobile", "stack": "flutter", "role": "mobile"},
-    {"path": "TAPAKGEO/deploy", "stack": "other", "role": "other"}
+    {
+      "path": "TAPAKGEO/backend",
+      "stack": "go",
+      "role": "backend"
+    },
+    {
+      "path": "TAPAKGEO/frontend",
+      "stack": "node",
+      "role": "frontend"
+    },
+    {
+      "path": "TAPAKGEO/mobile",
+      "stack": "flutter",
+      "role": "mobile"
+    },
+    {
+      "path": "TAPAKGEO/deploy",
+      "stack": "other",
+      "role": "other"
+    }
   ],
-  "size": {"own_code_files": 230, "own_code_lines": 27287, "generated_or_vendored_excluded": ["mobile/android generated Gradle/launcher resources (counted as platform boilerplate)", "lock files", "fonts/images"]},
+  "size": {
+    "own_code_files": 230,
+    "own_code_lines": 27287,
+    "generated_or_vendored_excluded": [
+      "mobile/android generated Gradle/launcher resources (counted as platform boilerplate)",
+      "lock files",
+      "fonts/images"
+    ]
+  },
   "largest_files": [
-    {"path": "mobile/lib/features/map/evacuation_map_screen.dart", "lines": 1909},
-    {"path": "mobile/lib/features/sar/sar_lost_contact_screen.dart", "lines": 1384},
-    {"path": "mobile/lib/features/operator/operator_console_screen.dart", "lines": 915},
-    {"path": "backend/internal/geo/reroute.go", "lines": 776},
-    {"path": "mobile/lib/core/providers/app_providers.dart", "lines": 773}
+    {
+      "path": "mobile/lib/features/map/evacuation_map_screen.dart",
+      "lines": 1909
+    },
+    {
+      "path": "mobile/lib/features/sar/sar_lost_contact_screen.dart",
+      "lines": 1384
+    },
+    {
+      "path": "mobile/lib/features/operator/operator_console_screen.dart",
+      "lines": 915
+    },
+    {
+      "path": "backend/internal/geo/reroute.go",
+      "lines": 776
+    },
+    {
+      "path": "mobile/lib/core/providers/app_providers.dart",
+      "lines": 773
+    }
   ],
-  "tests": {"present": true, "files": 26, "covers_core_logic": true, "go_test_funcs": 43, "go_assertions_approx": 238, "dart_test_cases": 37, "dart_expects": 259, "frontend_node_tests": 11},
-  "ci_or_lint": {"ci": true, "lint_or_format_config": true},
-  "lockfile": {"present": true, "paths": ["backend/go.sum", "frontend/pnpm-lock.yaml", "mobile/pubspec.lock"]},
-  "env_template": {"present": true, "path": "TAPAKGEO/.env.example; TAPAKGEO/frontend/.env.example"},
-  "secrets": {"tool": "gitleaks", "hits": []},
-  "client_side_magma": {"found": false, "evidence": ["mobile/lib/core/config/env.dart:6-9 only own backend base URL (dart-define override)", "frontend/next.config.ts:15-16 rewrites /api to backend; only magma.esdm.go.id QR/attribution links in clients"]},
+  "tests": {
+    "present": true,
+    "files": 26,
+    "covers_core_logic": true,
+    "go_test_funcs": 43,
+    "go_assertions_approx": 238,
+    "dart_test_cases": 37,
+    "dart_expects": 259,
+    "frontend_node_tests": 11
+  },
+  "ci_or_lint": {
+    "ci": true,
+    "lint_or_format_config": true
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "backend/go.sum",
+      "frontend/pnpm-lock.yaml",
+      "mobile/pubspec.lock"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": "TAPAKGEO/.env.example; TAPAKGEO/frontend/.env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "mobile/lib/core/config/env.dart:6-9 only own backend base URL (dart-define override)",
+      "frontend/next.config.ts:15-16 rewrites /api to backend; only magma.esdm.go.id QR/attribution links in clients"
+    ]
+  },
   "public_admin_routes": [],
   "public_upload_routes": [],
-  "input_validation": {"where": ["backend/internal/httpapi/json.go:28-41 (content-type, MaxBytesReader, DisallowUnknownFields)", "backend/cmd/server/main.go:288-342 coord checks", "backend/internal/sar/handlers.go:48-58", "backend/internal/operator/batch.go:20-25 batch limits", "backend/internal/magma/handlers.go:128-129,246 regex validation"], "upload_limits": "both"},
+  "input_validation": {
+    "where": [
+      "backend/internal/httpapi/json.go:28-41 (content-type, MaxBytesReader, DisallowUnknownFields)",
+      "backend/cmd/server/main.go:288-342 coord checks",
+      "backend/internal/sar/handlers.go:48-58",
+      "backend/internal/operator/batch.go:20-25 batch limits",
+      "backend/internal/magma/handlers.go:128-129,246 regex validation"
+    ],
+    "upload_limits": "both"
+  },
   "outbound_calls": [
-    {"file": "backend/internal/magma/sync_worker.go", "line": 244, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/internal/magma/auth.go", "line": 106, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/internal/geo/live.go", "line": 174, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/internal/magma/mirror.go", "line": 73, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "frontend/lib/api/http.ts", "line": 21, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "mobile/lib/core/network/api_client.dart", "line": 17, "timeout": true, "error_handled": true, "response_checked": true}
+    {
+      "file": "backend/internal/magma/sync_worker.go",
+      "line": 244,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/internal/magma/auth.go",
+      "line": 106,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/internal/geo/live.go",
+      "line": 174,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/internal/magma/mirror.go",
+      "line": 73,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "frontend/lib/api/http.ts",
+      "line": 21,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "mobile/lib/core/network/api_client.dart",
+      "line": 17,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
   ],
   "empty_catch_sites": [
-    {"file": "mobile/lib/core/providers/app_providers.dart", "line": 372},
-    {"file": "mobile/lib/features/map/evacuation_map_screen.dart", "line": 94},
-    {"file": "mobile/lib/features/map/evacuation_map_screen.dart", "line": 112},
-    {"file": "mobile/lib/features/operator/operator_console_screen.dart", "line": 541},
-    {"file": "mobile/lib/core/network/token_storage.dart", "line": 25},
-    {"file": "mobile/lib/features/sar/sos_beacon_service.dart", "line": 49}
+    {
+      "file": "mobile/lib/core/providers/app_providers.dart",
+      "line": 372
+    },
+    {
+      "file": "mobile/lib/features/map/evacuation_map_screen.dart",
+      "line": 94
+    },
+    {
+      "file": "mobile/lib/features/map/evacuation_map_screen.dart",
+      "line": 112
+    },
+    {
+      "file": "mobile/lib/features/operator/operator_console_screen.dart",
+      "line": 541
+    },
+    {
+      "file": "mobile/lib/core/network/token_storage.dart",
+      "line": 25
+    },
+    {
+      "file": "mobile/lib/features/sar/sos_beacon_service.dart",
+      "line": 49
+    }
   ],
-  "architecture": {"layers_present": ["Go internal packages (config, db, magma, geo, operator, sar, security, httpapi)", "Flutter repositories + riverpod providers + features UI", "Next.js modules/hooks/lib/api"], "data_logic_inside_ui_or_routes": false, "evidence": ["backend/cmd/server/main.go:151-268 routes delegate to services", "mobile/lib/data/repositories/magma_repository.dart", "frontend/lib/api/http.ts"]},
+  "architecture": {
+    "layers_present": [
+      "Go internal packages (config, db, magma, geo, operator, sar, security, httpapi)",
+      "Flutter repositories + riverpod providers + features UI",
+      "Next.js modules/hooks/lib/api"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/cmd/server/main.go:151-268 routes delegate to services",
+      "mobile/lib/data/repositories/magma_repository.dart",
+      "frontend/lib/api/http.ts"
+    ]
+  },
   "hardcoded_env_values": [
-    {"file": "frontend/app/demo/page.tsx", "line": 30, "value_kind": "own public demo host for demo video/link (public canonical link, judged not I18)"},
-    {"file": "mobile/lib/core/config/env.dart", "line": 8, "value_kind": "own backend URL default, overridable by --dart-define (not I18)"}
+    {
+      "file": "frontend/app/demo/page.tsx",
+      "line": 30,
+      "value_kind": "own public demo host for demo video/link (public canonical link, judged not I18)"
+    },
+    {
+      "file": "mobile/lib/core/config/env.dart",
+      "line": 8,
+      "value_kind": "own backend URL default, overridable by --dart-define (not I18)"
+    }
   ],
   "junk_committed": [],
-  "entry_points_resolve": {"ok": true, "broken": []},
-  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [], "errors": ["PartialParsing warning frontend/app/demo/page.tsx"]},
-  "osv": {"db_version": "pinned offline", "high_or_critical_direct": []},
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": [],
+    "errors": [
+      "PartialParsing warning frontend/app/demo/page.tsx"
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline",
+    "high_or_critical_direct": []
+  },
   "demo_url_scheme": "https",
   "docs_dependency_scan_present": true,
   "deploy_config": "deploy/vps/compose.yaml + deploy/vps/gateway.conf (CORS_ORIGIN https://tapakgeo.hafidz.ai.id, compose.yaml:21); image tapakgeo-demo-api built from deploy/Dockerfile.backend per deploy/vps/README.md step 1",
   "mistakes_checked": {
-    "I1": {"result": "no", "evidence": "gitleaks 0 hits; .env.example:19-30 placeholders only; README.md:70 says creds only in local .env; demo Posko uses passwordless guest session (operator/training.go:23-37), no published login"},
-    "I2": {"result": "no", "evidence": "TAPAKGEO/.env.example and frontend/.env.example present with all vars"},
-    "I3": {"result": "no", "evidence": "operator/handlers.go:63-66 batch-screen, beacons, quota wrapped by s.authorize (session + CSRF, :69-86); no admin route without auth"},
-    "I4": {"result": "no", "evidence": "only upload-like route /operator/batch-screen requires s.authorize (operator/handlers.go:63)"},
-    "I5": {"result": "no", "evidence": "httpapi/json.go:28-41 size limit + strict decode; main.go:336-342 lat/lng parse; sar/handlers.go:48-58 Validate; operator/batch.go:20-25 point/size limits; magma/handlers.go:128-129,246 regex checks"},
-    "I6": {"result": "no", "evidence": "APP_URL https://tapakgeo.hafidz.ai.id/"},
-    "I7": {"result": "no", "evidence": "clients call only own /api/v1 (mobile data/repositories/*.dart, frontend/lib/api/http.ts); MAGMA login/token only in backend/internal/magma/auth.go; magma.esdm.go.id appears only as QR/attribution link"},
-    "I8": {"result": "no", "evidence": "osv.json results [] (0 vulns)"},
-    "I9": {"result": "no", "evidence": "docs/SUBMISSION_AUDIT.md:30-31 govulncheck and pnpm audit --prod results recorded"},
-    "I10": {"result": "no", "evidence": "semgrep 0 ERROR findings; CORS AllowCredentials with single configured origin, not wildcard (main.go:119-125)"},
-    "I11": {"result": "no", "evidence": "magma/sync_worker.go:244-263 errors returned, status checked; geo/live.go:174-186; handlers map errors to 502/503 (main.go:196-204, magma/handlers.go:85-90)"},
-    "I12": {"result": "no", "evidence": "magma/auth.go:44 Timeout 12s; geo/live.go:56 Timeout 12s; magma/mirror.go:39 4s; frontend/lib/api/http.ts:23 AbortSignal.timeout; mobile api_client.dart:20-22 dio timeouts"},
-    "I13": {"result": "yes", "evidence": "mobile/lib/core/providers/app_providers.dart:362-372 fetchDossiers (MAGMA/PVMBG reports via backend) failure with no cache is swallowed by empty catch, dossierError stays '' and dossiers stay empty; mobile/lib/features/guidance/dossier_sheet.dart:433-447 then shows 'Belum ada laporan PVMBG untuk kategori ini.' as if there were no reports (contrast loadDossierType app_providers.dart:586-592 which sets an error)"},
-    "I14": {"result": "no", "evidence": "magma/normalizer.go:35-80 shape validation of MAGMA JSON; mobile models use null-safe casts (magma_models.dart VolcanoDetail.fromJson ?? defaults)"},
-    "I15": {"result": "no", "evidence": "backend services in internal/* packages, routes delegate; mobile repositories + providers; frontend lib/api + modules/hooks"},
-    "I16": {"result": "yes", "evidence": "mobile/lib/features/map/evacuation_map_screen.dart 1820 scc code lines (scc --by-file); Dart = 12741 of ~27.3k own code lines (~47%, >=25%); also sar_lost_contact_screen.dart 1332"},
-    "I17": {"result": "no", "evidence": "no node_modules/build/.next/apk/zip/logs/IDE folders inside the extracted scan dir"},
-    "I18": {"result": "no", "evidence": "backend config.go:56-67 env with fallbacks; frontend next.config.ts:3 and lib/server/tapakgeo.ts:5 BACKEND_URL env with default; mobile env.dart:6-9 dart-define override; frontend/app/demo/page.tsx:30 absolute own demo-video link is a public canonical link (noted)"},
-    "I19": {"result": "no", "evidence": "go.sum, pnpm-lock.yaml, pubspec.lock present for all three runtime parts"},
-    "I20": {"result": "no", "evidence": "Dockerfile.backend builds ./cmd/server (exists); Dockerfile.frontend CMD node server.js with next.config.ts output 'standalone'; package.json scripts and Makefile targets resolve; frontend '@/...' and Dart relative imports all resolve; mobile/lib/main.dart exists"}
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 0 hits; .env.example:19-30 placeholders only; README.md:70 says creds only in local .env; demo Posko uses passwordless guest session (operator/training.go:23-37), no published login"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": "TAPAKGEO/.env.example and frontend/.env.example present with all vars"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "operator/handlers.go:63-66 batch-screen, beacons, quota wrapped by s.authorize (session + CSRF, :69-86); no admin route without auth"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "only upload-like route /operator/batch-screen requires s.authorize (operator/handlers.go:63)"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "httpapi/json.go:28-41 size limit + strict decode; main.go:336-342 lat/lng parse; sar/handlers.go:48-58 Validate; operator/batch.go:20-25 point/size limits; magma/handlers.go:128-129,246 regex checks"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://tapakgeo.hafidz.ai.id/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "clients call only own /api/v1 (mobile data/repositories/*.dart, frontend/lib/api/http.ts); MAGMA login/token only in backend/internal/magma/auth.go; magma.esdm.go.id appears only as QR/attribution link"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json results [] (0 vulns)"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "docs/SUBMISSION_AUDIT.md:30-31 govulncheck and pnpm audit --prod results recorded"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep 0 ERROR findings; CORS AllowCredentials with single configured origin, not wildcard (main.go:119-125)"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "magma/sync_worker.go:244-263 errors returned, status checked; geo/live.go:174-186; handlers map errors to 502/503 (main.go:196-204, magma/handlers.go:85-90)"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "Go backend: all outbound requests go through clients with Timeout: magma/auth.go:43-44 (12 s; used at auth.go:106 and magma/sync_worker.go:244 via s.tokens.client), geo/live.go:55-56 (12 s; used at live.go:174 for Valhalla/Open-Meteo/WMS/mylocation, plus context deadlines valhalla.go:55, wms.go:49, mylocation.go:48), magma/mirror.go:38-39 (4 s, used at :77). Mobile: core/network/api_client.dart:17-22 dio connect/receive/send timeouts (own backend); features/map/atlas_basemap.dart:18-21 dio connectTimeout 8 s + receiveTimeout 10 s for tile fetches. Frontend lib/api/http.ts:21-23 AbortSignal.timeout(30 s); lib/server/tapakgeo.ts:8 8 s. frontend/public/sw.js:37,54 fetch only same-origin requests (:31 returns for other origins) - not external. deploy/vps/worker.mjs:24-26 has AbortSignal.timeout; :11,:35 fetch(request) passes to the team's own origin - not external.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "mobile/lib/core/providers/app_providers.dart:362-372 fetchDossiers (MAGMA/PVMBG reports via backend) failure with no cache is swallowed by empty catch, dossierError stays '' and dossiers stay empty; mobile/lib/features/guidance/dossier_sheet.dart:433-447 then shows 'Belum ada laporan PVMBG untuk kategori ini.' as if there were no reports (contrast loadDossierType app_providers.dart:586-592 which sets an error)"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "magma/normalizer.go:35-80 shape validation of MAGMA JSON; mobile models use null-safe casts (magma_models.dart VolcanoDetail.fromJson ?? defaults)"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "backend services in internal/* packages, routes delegate; mobile repositories + providers; frontend lib/api + modules/hooks"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "mobile/lib/features/map/evacuation_map_screen.dart 1820 scc code lines (scc --by-file); Dart = 12741 of ~27.3k own code lines (~47%, >=25%); also sar_lost_contact_screen.dart 1332"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "no node_modules/build/.next/apk/zip/logs/IDE folders inside the extracted scan dir"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "backend config.go:56-67 env with fallbacks; frontend next.config.ts:3 and lib/server/tapakgeo.ts:5 BACKEND_URL env with default; mobile env.dart:6-9 dart-define override; frontend/app/demo/page.tsx:30 absolute own demo-video link is a public canonical link (noted)"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "go.sum, pnpm-lock.yaml, pubspec.lock present for all three runtime parts"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "Dockerfile.backend builds ./cmd/server (exists); Dockerfile.frontend CMD node server.js with next.config.ts output 'standalone'; package.json scripts and Makefile targets resolve; frontend '@/...' and Dart relative imports all resolve; mobile/lib/main.dart exists"
+    }
   },
   "practices_checked": {
-    "P1": {"result": "yes", "evidence": "deploy/vps/compose.yaml (live host) runs Go API; backend/cmd/server/main.go:152-154,188,209,243 IP limiters on /geohazard/point, /route/audit, /wms; sar/handlers.go:30-37 on /sar/checkin; operator/training.go:14-20 on training routes; not only login. Borderline: /presets, /lifelines, /magma/* (cache-backed) have no limiter"},
-    "P2": {"result": "yes", "evidence": "backend/internal/security/security.go:19-30 HeadersMiddleware applied at main.go:118; deploy/vps/gateway.conf:60-65 (used by deploy/vps/compose.yaml:36) sets X-Frame-Options, nosniff, HSTS, CSP; CSRF check operator/handlers.go:80"},
-    "P3": {"result": "yes", "evidence": "httpapi/json.go:28-41 typed struct decode with DisallowUnknownFields + body limit, used at main.go:213, sar/handlers.go:48, operator/handlers.go:110; bounds checks main.go:175, sar Checkin.Validate"},
-    "P4": {"result": "no", "evidence": "consistent error envelope helper httpapi/json.go:20-26 and chi Recoverer main.go:117, but logging is only startup (main.go:46) and background sync (sync_worker.go:115); request/upstream errors in handlers are returned without being logged, no request logger"},
-    "P5": {"result": "yes", "evidence": "43 Go Test funcs (~238 t.Fatal/Error assertions) e.g. security/security_test.go, geo/live_test.go, cmd/server/training_test.go; 37 Flutter tests with 259 expect() in mobile/test/*.dart; 11 node tests frontend/tests/flows.test.mjs; all call own code"},
-    "P6": {"result": "yes", "evidence": ".github/workflows/ci.yml:22-23 go test -race, :29 go vet, :49-50 pnpm build, :79-82 flutter analyze + flutter test"},
-    "P7": {"result": "yes", "evidence": "backend/cmd/server/main.go:131-149 GET /api/health (WAL check, token state); used by Dockerfile.backend HEALTHCHECK"}
+    "P1": {
+      "result": "yes",
+      "evidence": "deploy/vps/compose.yaml (live host) runs Go API; backend/cmd/server/main.go:152-154,188,209,243 IP limiters on /geohazard/point, /route/audit, /wms; sar/handlers.go:30-37 on /sar/checkin; operator/training.go:14-20 on training routes; not only login. Borderline: /presets, /lifelines, /magma/* (cache-backed) have no limiter"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "backend/internal/security/security.go:19-30 HeadersMiddleware applied at main.go:118; deploy/vps/gateway.conf:60-65 (used by deploy/vps/compose.yaml:36) sets X-Frame-Options, nosniff, HSTS, CSP; CSRF check operator/handlers.go:80"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "httpapi/json.go:28-41 typed struct decode with DisallowUnknownFields + body limit, used at main.go:213, sar/handlers.go:48, operator/handlers.go:110; bounds checks main.go:175, sar Checkin.Validate"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "consistent error envelope helper httpapi/json.go:20-26 and chi Recoverer main.go:117, but logging is only startup (main.go:46) and background sync (sync_worker.go:115); request/upstream errors in handlers are returned without being logged, no request logger"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "43 Go Test funcs (~238 t.Fatal/Error assertions) e.g. security/security_test.go, geo/live_test.go, cmd/server/training_test.go; 37 Flutter tests with 259 expect() in mobile/test/*.dart; 11 node tests frontend/tests/flows.test.mjs; all call own code"
+    },
+    "P6": {
+      "result": "yes",
+      "evidence": ".github/workflows/ci.yml:22-23 go test -race, :29 go vet, :49-50 pnpm build, :79-82 flutter analyze + flutter test"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "backend/cmd/server/main.go:131-149 GET /api/health (WAL check, token state); used by Dockerfile.backend HEALTHCHECK"
+    }
   },
   "unlisted": [
     "README.md links to qna.md and docs/MAGMA_API_Documentation.md which are not in the zip (docs only)",

@@ -247,7 +247,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "backend/app/magma_client.py:239 httpx timeout from config.py:34 (20s); android AppContainer.kt:190-193 connect/read timeouts"
+      "evidence": "Backend: all MAGMA calls (login post magma_client.py:125, gets :162, :182) go through self._http = httpx.AsyncClient(timeout=settings.http_timeout_seconds) at backend/app/magma_client.py:74-76, config.py:34 (20 s). Android: Retrofit calls the team's own backend (BuildConfig.BASE_URL) via OkHttpClient with connectTimeout 15 s / readTimeout 20 s (AppContainer.kt:24-27). PhotoViewer.kt:66 Coil SubcomposeAsyncImage is a library loading images itself (OkHttp-based, finite defaults). No other outbound calls found.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "no",

@@ -1,0 +1,8 @@
+{
+  "folder": "92_Yvetial__Kaldera",
+  "result": "yes",
+  "evidence": "frontend/src/offline/package-manager.ts:45 browser fetch of external TileJSON https://tiles.openfreemap.org/planet (line 7) and :81 fetch of each external OpenFreeMap tile URL, both with only an optional `signal`; the only caller frontend/src/pages/offline-packages-page.tsx:39 passes no signal, so there is no timer-based timeout (browser fetch has none by default). Other external calls do have timeouts: shared httpx.Client timeout backend/app/http.py:28, MAGMA client.py:206,361, terrain.py:197,209, bmkg.py:51, openmeteo.py:75, weather_client.py:161, push/sender.py:62; frontend apiFetch (own backend) AbortController services/api.ts:86.",
+  "old": "no",
+  "reason_if_changed": "Strict ruling + clarification (b): explicit team-code fetch of external map tiles/TileJSON for the offline package has no timeout; the earlier run only checked the backend and apiFetch.",
+  "notes": "tools/*.py data-prep scripts use urlopen timeouts anyway."
+}

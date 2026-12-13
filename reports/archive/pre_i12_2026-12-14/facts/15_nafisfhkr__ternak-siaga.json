@@ -1,0 +1,313 @@
+{
+  "team": "yang penting makan",
+  "folder": "15_nafisfhkr__ternak-siaga",
+  "row_original": 15,
+  "live_row": 15,
+  "commit": "9a7c887 2026-12-13 19:14:59 +0700",
+  "parts": [
+    {
+      "path": "backend",
+      "stack": "python",
+      "role": "backend"
+    },
+    {
+      "path": "frontend",
+      "stack": "node",
+      "role": "frontend"
+    }
+  ],
+  "size": {
+    "own_code_files": 89,
+    "own_code_lines": 21717,
+    "generated_or_vendored_excluded": [
+      "frontend/package-lock.json",
+      "frontend/next-env.d.ts",
+      "markdown/json counted separately"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "frontend/src/lib/mock/mockApi.ts",
+      "lines": 1397
+    },
+    {
+      "path": "frontend/src/components/InventoryBentoSection.tsx",
+      "lines": 1168
+    },
+    {
+      "path": "backend/app/services/solver.py",
+      "lines": 1080
+    },
+    {
+      "path": "frontend/src/components/inventory/GroupsPanel.tsx",
+      "lines": 1039
+    },
+    {
+      "path": "frontend/src/components/plans/PlanDetailPanel.tsx",
+      "lines": 841
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 13,
+    "covers_core_logic": true,
+    "test_cases": 97,
+    "assertions": 376
+  },
+  "ci_or_lint": {
+    "ci": true,
+    "lint_or_format_config": true
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "frontend/package-lock.json"
+    ],
+    "missing": [
+      "backend/requirements.txt uses ranges (>=x,<y), no Python lock; docs/COMPLIANCE_AND_LICENSES.md:31 admits it"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example, frontend/.env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [
+      {
+        "file": "backend/tests/test_auth.py",
+        "line": 94,
+        "kind": "generic-api-key (test JWT secret)",
+        "real_or_placeholder": "test fixture"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "frontend/src/lib/api.ts only calls own /api/magma/* backend routes"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "backend/app/schemas.py (Field bounds, StrictInt, pattern)",
+      "backend/app/services/contracts.py:17-18 extra=forbid",
+      "routers Query(ge/le/max_length)",
+      "backend/app/main.py:74-80 body size limit"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "backend/app/services/magma_transport.py",
+      "line": 90,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "frontend/src/lib/api.ts",
+      "line": 113,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "browser fetch to own backend"
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "frontend/src/components/EvacuationMapClient.tsx",
+      "line": 103,
+      "note": "UI GeoJSON render, commented, not data layer"
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "routers",
+      "services",
+      "models",
+      "schemas/contracts",
+      "frontend lib/api client"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/app/services/*.py",
+      "frontend/src/lib/api.ts"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "backend/app/services/magma_transport.py",
+      "line": 19,
+      "value_kind": "MAGMA host hard-coded as allowlist constant, no env override"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "pinned (reports/tools.json)",
+    "findings": [
+      {
+        "rule": "avoid-sqlalchemy-text",
+        "file": "backend/alembic/versions/0002_database_security.py",
+        "line": 62,
+        "severity": "ERROR",
+        "note": "6 hits, static table/role names in migration, no user input"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned (reports/tools.json)",
+    "high_or_critical_direct": [],
+    "high_or_critical_transitive_runtime": [
+      {
+        "package": "postcss@8.4.31 (node_modules/next/node_modules/postcss, not dev)",
+        "id": "GHSA-6g55-p6wh-862q"
+      },
+      {
+        "package": "postcss@8.4.31",
+        "id": "GHSA-r28c-9q8g-f849"
+      }
+    ]
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks only hit backend/tests/test_auth.py:94 (generic-api-key: wrong-secret test fixture 'othe...'). .env.example values empty. docs/API_CONTRACT.md:134 uses placeholder '<demo-password>'. README.md:66 says seed passwords come from env SEED_*_PASSWORD. No hard-coded login in frontend/src (grep password/pin: only form state and types).",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example and frontend/.env.example present with placeholders"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "all routers use CurrentStaff/CurrentGroup Depends (routers/inventory.py:31, plans.py:47, magma.py:17, location.py:29); no admin route unauthenticated"
+    },
+    "I4": {
+      "result": "N/A",
+      "evidence": "no file upload routes in backend/app/routers"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "backend/app/schemas.py:47-207 Field bounds; contracts.py:18 extra=forbid; main.py:74-80 body size limit"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://ternak-siaga.vercel.app/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "frontend/src/lib/api.ts:227-262 calls only own backend /api/magma/*; MAGMA host only in backend/app/services/magma_transport.py:19"
+    },
+    "I8": {
+      "result": "yes",
+      "evidence": "osv.json: postcss 8.4.31 HIGH GHSA-6g55-p6wh-862q, GHSA-r28c-9q8g-f849; frontend/package-lock.json:1632 node_modules/next/node_modules/postcss (runtime transitive of next, not dev)"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "docs/COMPLIANCE_AND_LICENSES.md:64-70 pip-audit and npm audit results documented"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep avoid-sqlalchemy-text 6x in backend/alembic/versions/0002_database_security.py:62-88: constant table/role names, migration only, no user input; CORS main.py:16-22 explicit allowlist, allow_credentials=False"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "magma_transport.py:85-93 catches httpx.HTTPError; magma_adapter.py:95-98 maps to 503; location_awareness.py:114 falls back to UNKNOWN"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "magma_transport.py:88 httpx.Timeout(timeout_sec), config.py:171 magma_timeout_sec; frontend fetch (api.ts:113) is to own backend, see unlisted"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "frontend/src/app/rencana/page.tsx:93-94 listVehicles/listShelters .catch(() => null): optional enrichment only. Plans list still comes from listPlans (errors go to setError, page.tsx:110-111). Missing vehicles/shelters only set maxCapacity=null (PlanDetailPanel.tsx:162,201), so the capacity is hidden, not faked (PlanDetailPanel.tsx:660-662,728-730 show ' ekor' without '/ cap', progress bar omitted). frontend/src/app/page.tsx:104,112 are video.play() (UI, not data). EvacuationMapClient.tsx:103 is a UI GeoJSON render. lib/api.ts:153 re-throws as ApiClientError; api.ts:169 is JSON-parse fallback before throwing. Backend: location_awareness.py:114-115 returns _unknown(...) with an explicit failure message (visible UNKNOWN state); extractor.py:416,478, token_manager.py:59, planning_integration.py:42 are input-parse validation returning None/[] on malformed values, not hidden upstream failures.",
+      "reaudit_2026_12_14": "final rules; old=yes; Final I13 rule: rencana/page.tsx:93-94 is optional enrichment (capacity omitted, plans still shown, no fake data reaches the user), so it does not hide a failure."
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "magma_adapter.py:80-93 isinstance checks on payload; token_manager.py:303-306 checks token type; location_awareness.py:78-100 shape checks"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "backend/app/services/* separate from routers; frontend/src/lib/api.ts data client"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "frontend/src/components/InventoryBentoSection.tsx:1 has 1100 scc code lines (scc 4.1.0 --by-file); TypeScript is 62% of own code (programming languages only) -> I16 under the 14 Dec 2026 ruling (language >=25% of own code).",
+      "i16_ruling_2026_12_14": "old=no: scc: TS 13373 code lines (25% = 3343), largest TS file 1397 raw lines; Python 8344 (25% = 2086), solver.py 1080 raw lines; no file meets both thresholds"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "git ls-files: no node_modules/build/binaries/IDE/log; only frontend/public/logo-ternaksiaga.png asset"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "magma_transport.py:19 ALLOWED_HOST is a deliberate allowlist (ruling 14 Dec)"
+    },
+    "I19": {
+      "result": "yes",
+      "evidence": "backend/requirements.txt: all ranges (e.g. fastapi>=0.115,<1), no Python lockfile; docs/COMPLIANCE_AND_LICENSES.md:31 confirms no Python lockfile"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "Dockerfile CMD uvicorn app.main:app -> backend/app/main.py exists; package.json scripts next dev/build/start/tsc; README commands resolve"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "Only LoginRateLimiter (backend/app/services/rate_limiter.py:43) used in routers/auth.py:39-40 and routers/peternak.py:57-58 (login only). plans.py:247 429 SOLVER_BUSY is a concurrency guard, not a rate limit. No middleware limiter in main.py.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "backend/app/main.py:82-83 sets only Cache-Control no-store; no CSP/X-Frame-Options/HSTS/nosniff or CSRF anywhere (grep backend, frontend/src). frontend/next.config.ts is empty ({}), no vercel.json.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "backend/app/schemas.py:47-207 pydantic Field bounds used by routers (auth.py:196 LoginRequest, inventory.py:118 GroupCreate); contracts.py:18 extra=forbid"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "Central handlers exist (backend/app/main.py:35-67, consistent error envelope), but no logging in backend/app: grep logging/getLogger/logger finds nothing; only print is seed.py:357 (seeder CLI). Exception handler main.py:65-67 discards the exception without logging.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "backend/tests: 97 test functions across 13 files, 376 asserts; test_solver.py:24-33 imports own solver; test_auth.py:85-99 own API"
+    },
+    "P6": {
+      "result": "yes",
+      "evidence": ".github/workflows/ci.yml: ruff check, alembic upgrade, pytest -v; frontend typecheck + build"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "backend/app/main.py:95-108 GET /health; docker-compose.yml healthcheck uses it"
+    }
+  },
+  "unlisted": [
+    "MAGMA login credentials passed as query params on POST (backend/app/services/token_manager.py:298-302 -> magma_transport.py:90 params=params), secret may land in URLs/logs upstream; may follow MAGMA docs",
+    "Frontend fetch to own backend has no timeout/AbortController (frontend/src/lib/api.ts:113)",
+    "magma_adapter.py:85 var.payload.get('data',[None])[0] raises IndexError on empty list (caught only by global 500 handler)",
+    "Synchronous routes use asyncio.run per request for outbound MAGMA calls (magma_adapter.py:78-84)"
+  ],
+  "flags": [],
+  "notes": [
+    "No prompt injection found in AGENTS.md/README/docs (team AGENTS.md is their own agent guide).",
+    "Hosting Vercel/Railway/Supabase (Postgres only); OSM tiles; no proprietary runtime SDK.",
+    "osv found no Python results because requirements.txt uses ranges; docs report pip-audit FAIL on cryptography 46.0.7 (not counted, osv is the pinned evidence).",
+    "14 Dec rulings: P1 login-only no; I18 allowlist no.",
+    "14 Dec: strict I13 re-check by juror assistant (grep + read)."
+  ],
+  "deploy_part": "Backend (FastAPI) on Railway from backend/Dockerfile (README.md:70-72 'Backend dijalankan dari backend/Dockerfile'; Dockerfile CMD uvicorn app.main:app); frontend (Next.js) on Vercel (README.md:87-89), no vercel.json. P1/P2/P4 checked in backend/app and frontend/next.config.ts."
+}

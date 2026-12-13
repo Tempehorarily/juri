@@ -1,0 +1,8 @@
+{
+  "folder": "12_cyrzll__jagatara",
+  "result": "yes",
+  "evidence": "api/src/modules/notifications/fcm.ts:81 fetch('https://oauth2.googleapis.com/token') and fcm.ts:151 fetch to https://fcm.googleapis.com/v1/.../messages:send: plain Node fetch with no signal/AbortController/timeout anywhere in the file, and Node fetch has no default timeout. The sender is wired into the product (modules/notifications/dispatcher.service.ts:2, modules/family/service.ts:5). MAGMA (integrations/magma/client.ts:244-245) and wilayah (integrations/wilayah/client.ts:138-139, 289-292, 373-374) use AbortController timers.",
+  "old": "yes",
+  "reason_if_changed": "",
+  "notes": "Old evidence also listed apps/src/lib/api.js:50; that fetch goes to the team's own backend, so it is not I12 and is dropped from the evidence. Result unchanged."
+}

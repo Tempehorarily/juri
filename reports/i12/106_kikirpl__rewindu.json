@@ -1,0 +1,8 @@
+{
+  "folder": "106_kikirpl__rewindu",
+  "result": "yes",
+  "evidence": "apps/server/src/magma/client.ts:42 deps.fetch(url, { method: 'POST' }) (MAGMA login) and client.ts:61 deps.fetch(url, { headers }) (MAGMA data GET) with no signal/timeout; deps.fetch is globalThis.fetch (apps/server/src/cli/index.ts:57, passed in cli/magma.ts:10) and the RateLimiter wrapper (rate-limiter.ts:12-20) adds no timeout. This is the admin CLI `npm run admin -- snapshot ...` that README and docs/PANDUAN_DATA_MAGMA.md:43 tell operators to run to pull MAGMA data, so it belongs to the product (strict ruling: admin CLI fetching MAGMA without timeout is I12).",
+  "old": "yes",
+  "reason_if_changed": "",
+  "notes": "Not a mere token helper: the snapshot command ingests VAR/VEN/VONA data. tools/konten-semeru/* and tools/fetch-dem-tiles.ts are developer content/test scripts (not counted). Web app fetches only own /api."
+}

@@ -313,7 +313,8 @@
     },
     "I12": {
       "result": "yes",
-      "evidence": "backend/src/ingestion/magmaV2Client.ts:204,244, magmaPublicClient.ts:35, bmkgClient.ts:30 use fetch with no AbortSignal/timeout (grep for timeout/AbortSignal in backend/src: none). Mobile uses .timeout()."
+      "evidence": "backend/src/ingestion/magmaV2Client.ts:244 (MAGMA v2 API GET) and :204 (MAGMA login POST), magmaPublicClient.ts:35, :57, :107 (MAGMA public / CAP feed), bmkgClient.ts:30 (BMKG gempaterkini) call this.fetchImpl with no signal/timeout; in production fetchImpl is the global fetch (index.ts:5-8 passes no fetchImpl, so the default `= fetch` at magmaV2Client.ts:131 / bmkgClient.ts:20 / magmaPublicClient.ts:24 applies), and Node fetch has no default timeout. Mobile Dart http calls use .timeout(...) (api_client.dart:79, 142) but the backend scheduler polls are untimed.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=yes;"
     },
     "I13": {
       "result": "yes",

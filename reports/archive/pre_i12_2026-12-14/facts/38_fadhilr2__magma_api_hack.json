@@ -1,0 +1,318 @@
+{
+  "team": "Scott Pilgrim vs. My GPA",
+  "folder": "38_fadhilr2__magma_api_hack",
+  "row_original": 38,
+  "live_row": 37,
+  "commit": "c1e0605 2026-12-13 20:58:26 +0700",
+  "parts": [
+    {
+      "path": "backend",
+      "stack": "python",
+      "role": "backend"
+    },
+    {
+      "path": "frontend",
+      "stack": "node",
+      "role": "frontend"
+    }
+  ],
+  "size": {
+    "own_code_files": 106,
+    "own_code_lines": 9776,
+    "generated_or_vendored_excluded": [
+      "backend/uv.lock",
+      "frontend/package-lock.json",
+      "backend/tests/fixtures/*.json (test data)",
+      "backend/docs/api/magma-api.postman_collection.json"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "frontend/src/pages/DraftView.tsx",
+      "lines": 485
+    },
+    {
+      "path": "backend/app/watcher/jobs.py",
+      "lines": 473
+    },
+    {
+      "path": "backend/tests/test_localise.py",
+      "lines": 408
+    },
+    {
+      "path": "frontend/src/pages/Villages.tsx",
+      "lines": 388
+    },
+    {
+      "path": "backend/tests/test_followups.py",
+      "lines": 353
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 15,
+    "covers_core_logic": true,
+    "cases": 206,
+    "assertions": 639
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": true
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "backend/uv.lock",
+      "frontend/package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": "backend/.env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [
+      {
+        "file": "backend/docs/backend_architecture.md",
+        "line": 125,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "false positive (prose: 'FastAPI life...' scheduler description)"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "frontend/src/api/client.ts:41 fetch to own /api only; MAGMA calls only in backend/app/magma/client.py"
+    ]
+  },
+  "public_admin_routes": [
+    {
+      "path": "POST /api/auth/demo-login",
+      "evidence": "backend/app/api/routes_auth.py:174-184 + backend/app/auth/service.py:176-183: passwordless login as seeded operator or coordinator, always enabled (no env flag); grants PUT /api/config/area, approvals, dissemination"
+    }
+  ],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "backend/app/api/routes_config.py:21-38 AreaRequest with bounds",
+      "backend/app/api/routes_villages.py:16-37",
+      "backend/app/api/routes_drafts.py:178-201",
+      "backend/app/api/routes_simulation.py:21-25",
+      "backend/app/public/routes.py:29 CODE_RE"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "backend/app/magma/client.py",
+      "line": 168,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/magma/token_store.py",
+      "line": 180,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/localise/wilayah.py",
+      "line": 55,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "backend/app/localise/area.py",
+      "line": 102
+    },
+    {
+      "file": "backend/app/hazards/volcano.py",
+      "line": 147
+    },
+    {
+      "file": "backend/app/magma/token_store.py",
+      "line": 221
+    },
+    {
+      "file": "frontend/src/api/client.ts",
+      "line": 54
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "api routes",
+      "services (drafting, workflow, localise, dissemination, simulation)",
+      "magma client/cache/ratelimit",
+      "hazard adapters",
+      "watcher",
+      "models",
+      "frontend api/ hooks"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/app/main.py:53-70 services wired in lifespan",
+      "backend/app/api/routes_config.py:41-48 thin handlers"
+    ]
+  },
+  "hardcoded_env_values": [],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "semgrep 1.180.0 pinned rules",
+    "findings": [
+      {
+        "rule": "useless-inner-function",
+        "file": "backend/app/api/errors.py",
+        "line": 14,
+        "severity": "ERROR (false positive: FastAPI decorator-registered handlers, x10 incl. db.py:23, frontend.py:26, security_headers.py:23)"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline db",
+    "high_or_critical_direct": []
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks: 1 hit backend/docs/backend_architecture.md:125 generic-api-key = prose false positive. backend/.env.example:18,20 seed passwords empty; seed_users (backend/app/auth/service.py:120-136) reads passwords from env only. README.md:193 mentions a passwordless demo login but publishes no email/password (that is an I3 matter, not a credential). No real credential found.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": "backend/.env.example present with all settings names, empty secrets"
+    },
+    "I3": {
+      "result": "yes",
+      "evidence": "backend/app/api/routes_auth.py:55-60 + backend/app/auth/service.py:176-183: POST /api/auth/demo-login opens an operator or coordinator session with no password, always on (no setting gates it); operator role can PUT /api/config/area (routes_config.py:46-48), villages, simulation; coordinator can approve. README.md:193 says deliberate for judging. Juror review suggested. [line ref corrected by juror assistant]"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "No upload routes; README section 9 'Tanpa unggah berkas'; no UploadFile/File() in backend/app/api/*"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "Pydantic models with bounds on all bodies: routes_config.py:21-38, routes_villages.py:16-37, routes_drafts.py:178-201, routes_simulation.py:21-25; path params with regex routes_config.py:57-71"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://magmaapihack-production.up.railway.app/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "frontend only calls own /api (frontend/src/api/client.ts:41); MAGMA token server-side, encrypted (backend/app/magma/token_store.py)"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json results [] (uv.lock 70 pkgs, package-lock 129 pkgs scanned per osv.err)"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "docs/SECURITY-SCAN.md pip-audit + npm audit output; README section 9"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep only useless-inner-function (decorator false positives); no CORS middleware; no debug; Dockerfile CMD no --reload"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "backend/app/magma/client.py:169-205 maps network/HTTP errors to MagmaError; backend/app/api/errors.py:30-43 handlers; watcher jobs catch+log (backend/app/watcher/jobs.py:152-155); wilayah.py:56-68 raises WilayahUnavailable handled at routes_config.py:76"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "backend/app/magma/client.py:44,81 timeout 10s (shared by token_store login); backend/app/localise/wilayah.py:22,42 timeout 8s"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "Old sites: backend/app/localise/area.py:101-102 'except MagmaError: provinces = []' is optional enrichment: the volcano list is still returned in full (area.py:104-107), only province grouping is lost; frontend/src/pages/Area.tsx:84-91 still shows every volcano (non-matching ones in the 'outside' list), so no empty/fake data. backend/app/hazards/volcano.py:147-152 labels={} sets flags['level_label_missing']=True (recorded, visible flag). backend/app/magma/token_store.py:219-222 _message() returns '' only for the error text; the login failure is still recorded and raised (token_store.py:204-215). frontend/src/api/client.ts:54 res.json().catch(()=>null) then throws ApiError on !ok (client.ts:55-58), not a hidden failure. Other except sites (verification.py:24, earthquake.py:41, ground_movement.py:51, jobs.py:467, volcano.py:243, localise/service.py:49) are value-parse helpers returning None, not swallowed upstream failures.",
+      "reaudit_2026_12_14": "final rules; old=yes; Under the narrowed I13 rule the area.py:102 fallback is optional enrichment (all volcanoes still shown), token_store.py:221 only formats an error message that is still raised, client.ts:54 still throws on error status; none gives the user empty/fake data as if real."
+    },
+    "I14": {
+      "result": "yes",
+      "evidence": "backend/app/hazards/volcano.py:62 resp.data.get('latest') then int(e['level']) with no type/key check (KeyError not caught at volcano.py:147 which only catches MagmaError); backend/app/localise/area.py:107 iterates resp.data assuming list of dicts; backend/app/hazards/ground_movement.py:118-119 detail['laporan']['id']. Other paths do check (localise/service.py:123, hazards/volcano.py:90)."
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "routes thin (backend/app/api/routes_config.py:41-83), logic in service packages wired in backend/app/main.py:53-70; frontend uses api/ hooks (frontend/src/api/drafts.ts)"
+    },
+    "I16": {
+      "result": "no",
+      "evidence": "largest own file 485 lines (frontend/src/pages/DraftView.tsx); scc Python 6700, TS 3076 code lines, no file >800"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "git ls-files: no node_modules/dist/build/logs/IDE folders/archives; docs/img/*.png are docs screenshots"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "backend/app/config.py:263,269 magma_base_url and public_base_url are pydantic-settings env values with defaults; wilayah.py:19 fixed public third-party endpoint"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "backend/uv.lock (Dockerfile 'uv sync --frozen'), frontend/package-lock.json (npm ci)"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "Dockerfile CMD uvicorn app.main:app -> backend/app/main.py:119 exists; npm scripts vite/tsc/oxlint all in devDependencies; README run commands resolve"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "Only a failed-login limiter (backend/app/auth/service.py:61-91, login-only) and a receipt-page limiter (backend/app/main.py:70, backend/app/public/routes.py, /r/{code} only). No limiter on general /api routers (main.py:102-108). backend/app/magma/ratelimit.py is outbound.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "backend/app/security_headers.py:9-29 middleware (nosniff, X-Frame-Options DENY, Referrer-Policy, HSTS) installed at backend/app/main.py:99 in the deployed app; CSRF guard require_xrw backend/app/auth/deps.py:19-28 applied to routers at main.py:102-108.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "Pydantic request models with bounds used by handlers: backend/app/api/routes_config.py:21-48, routes_villages.py:16-37, routes_drafts.py:178-201, routes_auth.py:138-144"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "Logging configured backend/app/main.py:40-42 (logging.basicConfig, logger 'app'), used e.g. main.py:80-82, auth/service.py:128,135; central exception handlers backend/app/api/errors.py:13-43 mapping domain/MAGMA errors to consistent {'detail':...} JSON responses, installed at main.py:98.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "backend/tests/: 15 test files, 206 'def test_' cases, ~639 assert lines; import own code (backend/tests/test_auth.py:8-17 app.auth.service); fixtures from MAGMA responses"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "No .github/ or other CI config in repo"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "backend/app/api/routes_health.py:99-148 GET /api/health (requires login; railway.toml healthcheckPath '/')"
+    }
+  },
+  "unlisted": [
+    "Passwordless demo-login bypasses the failed-login limiter and Argon2 accounts entirely; should be gated by an env flag (counted as I3).",
+    "Health endpoint requires login, so the platform healthcheck uses '/' instead.",
+    "Rate limiters are in-memory, valid only with a single worker (documented as deliberate)."
+  ],
+  "flags": [
+    "CRITICAL-SECURITY"
+  ],
+  "notes": [
+    "CRITICAL-SECURITY raised for I3 (open demo-login giving privileged roles to anyone); deliberate for judging per README.md:193, juror to decide.",
+    "No PROPRIETARY components found (React, FastAPI, SQLite; emsifa wilayah MIT).",
+    "Dockerfile runs as root (comment explains Railway volume) - not on checklist."
+  ],
+  "deploy_part": "Single Railway service: railway.toml:5-6 builder DOCKERFILE, dockerfilePath 'Dockerfile'; Dockerfile:5-10 builds frontend, :27 copies dist into backend image, :37 CMD uvicorn app.main:app. The FastAPI backend (backend/app) serves API + console, so it is the deployed part."
+}

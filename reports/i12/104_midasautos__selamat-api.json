@@ -1,0 +1,8 @@
+{
+  "folder": "104_midasautos__selamat-api",
+  "result": "yes",
+  "evidence": "104_midasautos__selamat-api/src/magma/magma.service.ts:129 `f(this.base + path, { headers })` (globalThis.fetch, no signal/AbortSignal) to MAGMA; reached directly by magma.controller.ts:20,26,32,37,43,52 (status-date, var, ven, vona, geohazard, magma/* proxy) with no Promise.race timer (only status.service.ts:29-31 and krb.service.ts:25-27 wrap it in a 5 s/4 s race). Login fetch magma.service.ts:91 `f(url, { method: 'POST' })` is also untimed. Node fetch has no default timeout. Frontend (PANDU) calls only own API with AbortSignal.timeout(10_000) (http.ts:18, client.ts:105).",
+  "old": "yes",
+  "reason_if_changed": "",
+  "notes": "Line numbers differ from the old evidence (file is now 137 lines); same finding. dns-fallback.ts:25 untimed DoH fetch exists but dnsFallback() has no caller in src. scripts/fetch-roads.mjs is a data-prep script (not counted)."
+}

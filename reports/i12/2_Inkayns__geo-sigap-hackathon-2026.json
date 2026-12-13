@@ -1,0 +1,8 @@
+{
+  "folder": "2_Inkayns__geo-sigap-hackathon-2026",
+  "result": "no",
+  "evidence": "Web (PHP): every external call (MAGMA magma_client.php:88,137,143,159; Fonnte wa_formatter.php:73; WhatsApp gateways whatsapp_gateway.php:303,323,360,384,409; geo/Overpass hazard_engine.php:115,156,244,358) goes through http_request_json() which sets CURLOPT_TIMEOUT/CURLOPT_CONNECTTIMEOUT (laravel_helpers.php:150-155, default 8 s). Twilio call curl_init whatsapp_gateway.php:449 sets CURLOPT_TIMEOUT 8 (:459). SMTP (not HTTP) uses stream_socket_client timeout 10 + stream_set_timeout 12 (email_gateway.php:238,242). Browser JS (web/public/assets/app.js, admin.js) only fetches the team's own relative 'api/...' endpoints. Android: HttpURLConnection calls all set connectTimeout/readTimeout (HazardCalculator.kt:487-490, 1009-1012, 1394-1397, 1552-1555, 1576-1579, 1600-1603, 1636-1639; SarBeaconStore.kt:150-153). Leaflet tiles in WebView are library-loaded.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

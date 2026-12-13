@@ -232,7 +232,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "server/magma.ts:418-426 timedFetch AbortController 5 s used for all MAGMA calls; get-token.mjs:45 AbortSignal.timeout. Client fetch to own /api (App.tsx:87) has none, recorded as UNLISTED"
+      "evidence": "All MAGMA calls go through timedFetch (server/magma.ts:418-426, AbortController 5 s FETCH_TIMEOUT_MS magma.ts:29): login magma.ts:438, GET magma.ts:470, :492. scripts/get-token.mjs:42 has AbortSignal.timeout(15000) at :45 (also a manual token helper). client/src/App.tsx:87 is own backend /api. No other outbound calls in server/, api/, shared/, client/src.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "no",

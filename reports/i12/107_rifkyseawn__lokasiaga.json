@@ -1,0 +1,8 @@
+{
+  "folder": "107_rifkyseawn__lokasiaga",
+  "result": "no",
+  "evidence": "External calls checked: magma-client.ts:47-51 and :321-322 AbortSignal.timeout(10_000); external-allowlist.ts:70-74 safeExternalFetch always sets AbortSignal.timeout(timeoutMs) and is used by weather-client.ts:116-117, osrm-client.ts:140, national-location.ts:283, magma-extended.ts:152,561, bmkg-client.ts:328,514, api/media/wms/route.ts:99,168,245; upload-security.ts:56-58,81-82,94-96 AbortSignal.timeout(10_000). Browser fetches only own /api (offline-db.ts:35 called with /api URLs from page.tsx:615-627,946) and sw.js only same-origin (sw.js:33). Build scripts: build_data.py:890,969 timeout=12.0, other httpx.Client uses default 5 s; fetch-hotspot-facilities.mjs:206 and fetch-national-road-geometries.ts:96-97 timed.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": "public/maplibre-gl-worker.js is vendor code."
+}

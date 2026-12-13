@@ -22,3 +22,13 @@ Deploy part: Single Node part (root). Live app is on Railway (docs/DOKUMENTASI.m
 - P1: yes -> yes (same). src/server.mjs:61 limited('g:'+ip, 400, 60_000) runs on every inbound request before routing (all /api/* and static). Further limits are at :105 (hazard 20/min), :113 and :126 (volunteer links 60/min) and :139 (login 8/10 min). The limiter is in src/auth.mjs:38-45. This is the deployed part.
 - P2: yes -> yes (same). src/server.mjs:13-20 SEC headers: CSP, X-Content-Type-Options, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, plus HSTS when secureCookie. They are applied to every response by send() at :24, which json() uses at :25. CSRF guard at :66-68 requires the X-PS: 1 header and a JSON content type on every POST. The client sends it at public/common.js:14. The cookie is SameSite=Strict at :142. All of this is app code of the deployed part.
 - P4: yes -> yes (same). Central handler: src/server.mjs:56-57 wraps the whole request handler in try, and :206-208 catches with console.error('[error]', e.message) and a consistent JSON 500 via the json() helper. All error responses use json(res, code, {error}) (:25). Startup logs are at :213 and :216. Deliberate console logging plus a real central handler meets the rule.
+
+
+## I12 strict re-audit (14 Dec 2026)
+I12 changed no -> yes: yes: cli.mjs:16 fetch(url,{method:'POST'}) to MAGMA ${cfg.base}/api/login/stakeholder with no signal/timeout (Node fetch has no default timeout). The README (README.md:11) tells operators to run `node cli.mjs login` and package.json:11 exposes it as `npm run login`, so it is an operator CLI of the product. All other external calls are timed: src/server.mjs:93-94 (OSM/ArcGIS tiles, AbortSignal.timeout(5000)), src/hazard.mjs:73-74 and src/magma.mjs:218-220, 233 (AbortSignal.timeout(15000)). public/common.js:15 is own-backend only.
+**Nilai Implementasi: 8 -> 7.**
+
+
+## I12 strict re-audit (14 Dec 2026)
+I12 changed yes -> no: no: only untimed call is cli.mjs:16, the manual MAGMA login helper (`node cli.mjs login`, README.md:11), excluded like row 59. Runtime external calls timed: src/server.mjs:93-94 AbortSignal.timeout(5000); src/hazard.mjs:73-74 and src/magma.mjs:218-220,233 AbortSignal.timeout(15000).
+**Nilai Implementasi: 7 -> 8.**

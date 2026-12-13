@@ -1,45 +1,195 @@
 {
   "team": "Josjis Horizon University",
   "folder": "83_taufiqkurahman__SIGAP-GEO",
-  "folders": ["83_taufiqkurahman__SIGAP-GEO"],
+  "folders": [
+    "83_taufiqkurahman__SIGAP-GEO"
+  ],
   "row_original": 83,
   "live_row": 82,
   "app_url": "https://sigap-geo.vercel.app",
   "source_url": "https://github.com/taufiqkurahman/SIGAP-GEO",
   "commit": "0b2951f 2026-12-13 21:57:51 +0700",
-  "parts": [{"path": "server.js", "stack": "node", "role": "backend"}, {"path": "public/index.html (+ duplicate index.html at root)", "stack": "other", "role": "frontend"}],
-  "size": {"own_code_files": 5, "own_code_lines": 8484, "generated_or_vendored_excluded": ["package-lock.json", "public/*.png/*.jpg images"]},
-  "largest_files": [{"path": "public/style.css", "lines": 5188}, {"path": "public/index.html", "lines": 2225}, {"path": "index.html", "lines": 2225}, {"path": "server.js", "lines": 561}],
-  "tests": {"present": false, "files": 0, "covers_core_logic": false, "test_cases": 0, "assertions": 0},
-  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
-  "lockfile": {"present": true, "paths": ["package-lock.json"]},
-  "env_template": {"present": false, "path": ""},
-  "secrets": {"tool": "gitleaks", "hits": []},
-  "client_side_magma": {"found": false, "evidence": ["index.html:782-810 only public MAGMA WMS tiles (/data/api/public/geohazard/map-layer/wms), no credentials; all MAGMA data calls go via server.js"]},
+  "parts": [
+    {
+      "path": "server.js",
+      "stack": "node",
+      "role": "backend"
+    },
+    {
+      "path": "public/index.html (+ duplicate index.html at root)",
+      "stack": "other",
+      "role": "frontend"
+    }
+  ],
+  "size": {
+    "own_code_files": 5,
+    "own_code_lines": 8484,
+    "generated_or_vendored_excluded": [
+      "package-lock.json",
+      "public/*.png/*.jpg images"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "public/style.css",
+      "lines": 5188
+    },
+    {
+      "path": "public/index.html",
+      "lines": 2225
+    },
+    {
+      "path": "index.html",
+      "lines": 2225
+    },
+    {
+      "path": "server.js",
+      "lines": 561
+    }
+  ],
+  "tests": {
+    "present": false,
+    "files": 0,
+    "covers_core_logic": false,
+    "test_cases": 0,
+    "assertions": 0
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": false,
+    "path": ""
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "index.html:782-810 only public MAGMA WMS tiles (/data/api/public/geohazard/map-layer/wms), no credentials; all MAGMA data calls go via server.js"
+    ]
+  },
   "public_admin_routes": [],
-  "public_upload_routes": [{"path": "POST /api/geo-report", "evidence": "server.js:359-361 uploadFoto.single('foto') with no auth middleware; multer limits 5 MB + image/* mimetype filter server.js:40-51"}],
-  "input_validation": {"where": ["server.js:372-394 geo-report fields typeof/length checks (jenis, waktu unbounded)", "server.js:458-465 leaderboard nama/skor bounds"], "upload_limits": "both"},
+  "public_upload_routes": [
+    {
+      "path": "POST /api/geo-report",
+      "evidence": "server.js:359-361 uploadFoto.single('foto') with no auth middleware; multer limits 5 MB + image/* mimetype filter server.js:40-51"
+    }
+  ],
+  "input_validation": {
+    "where": [
+      "server.js:372-394 geo-report fields typeof/length checks (jenis, waktu unbounded)",
+      "server.js:458-465 leaderboard nama/skor bounds"
+    ],
+    "upload_limits": "both"
+  },
   "outbound_calls": [
-    {"file": "server.js", "line": 68, "timeout": false, "error_handled": true, "response_checked": false},
-    {"file": "server.js", "line": 131, "timeout": false, "error_handled": true, "response_checked": true},
-    {"file": "server.js", "line": 164, "timeout": false, "error_handled": true, "response_checked": true},
-    {"file": "server.js", "line": 199, "timeout": false, "error_handled": true, "response_checked": true},
-    {"file": "server.js", "line": 235, "timeout": false, "error_handled": true, "response_checked": true},
-    {"file": "server.js", "line": 273, "timeout": false, "error_handled": true, "response_checked": true}
+    {
+      "file": "server.js",
+      "line": 68,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": false
+    },
+    {
+      "file": "server.js",
+      "line": 131,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server.js",
+      "line": 164,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server.js",
+      "line": 199,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server.js",
+      "line": 235,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server.js",
+      "line": 273,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    }
   ],
   "empty_catch_sites": [],
-  "architecture": {"layers_present": ["single express file", "single HTML page with inline scripts"], "data_logic_inside_ui_or_routes": true, "evidence": ["server.js:160-266 MAGMA fetch + shaping inside route handlers", "server.js:270-329 BMKG fetch/transform in handler", "server.js:338-430, 454-541 Redis data logic in handlers", "index.html:771-2222 ~1450 lines inline script mixing fetch + DOM"]},
+  "architecture": {
+    "layers_present": [
+      "single express file",
+      "single HTML page with inline scripts"
+    ],
+    "data_logic_inside_ui_or_routes": true,
+    "evidence": [
+      "server.js:160-266 MAGMA fetch + shaping inside route handlers",
+      "server.js:270-329 BMKG fetch/transform in handler",
+      "server.js:338-430, 454-541 Redis data logic in handlers",
+      "index.html:771-2222 ~1450 lines inline script mixing fetch + DOM"
+    ]
+  },
   "hardcoded_env_values": [
-    {"file": "server.js", "line": 125, "value_kind": "MAGMA base URL (login), no override"},
-    {"file": "server.js", "line": 165, "value_kind": "MAGMA base URL"},
-    {"file": "server.js", "line": 200, "value_kind": "MAGMA base URL"},
-    {"file": "server.js", "line": 236, "value_kind": "MAGMA base URL"},
-    {"file": "server.js", "line": 19, "value_kind": "absolute local path /tmp/uploads"}
+    {
+      "file": "server.js",
+      "line": 125,
+      "value_kind": "MAGMA base URL (login), no override"
+    },
+    {
+      "file": "server.js",
+      "line": 165,
+      "value_kind": "MAGMA base URL"
+    },
+    {
+      "file": "server.js",
+      "line": 200,
+      "value_kind": "MAGMA base URL"
+    },
+    {
+      "file": "server.js",
+      "line": 236,
+      "value_kind": "MAGMA base URL"
+    },
+    {
+      "file": "server.js",
+      "line": 19,
+      "value_kind": "absolute local path /tmp/uploads"
+    }
   ],
   "junk_committed": [],
-  "entry_points_resolve": {"ok": true, "broken": []},
-  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": []},
-  "osv": {"db_version": "pinned offline", "high_or_critical_direct": []},
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": []
+  },
+  "osv": {
+    "db_version": "pinned offline",
+    "high_or_critical_direct": []
+  },
   "demo_url_scheme": "https",
   "docs_dependency_scan_present": false,
   "notes": [
@@ -51,35 +201,117 @@
     "scc: CSS 4405, HTML 3630 (2 copies x 1815), JS 433 code lines."
   ],
   "mistakes_checked": {
-    "I1": {"result": "no", "evidence": "gitleaks 0 hits; server.js reads APP_ID/SECRET_KEY/KV_* from env (server.js:11-12, 97-98); no logins in client index.html"},
-    "I2": {"result": "yes", "evidence": "no .env.example or any env doc in repo (git ls-files: .gitignore, index.html, package*.json, public/*, server.js) while server.js:11-12,97-98 need APP_ID, SECRET_KEY, KV_REST_API_URL, KV_REST_API_TOKEN"},
-    "I3": {"result": "no", "evidence": "no admin routes in server.js (routes read: cek-ip-server, gunung-api, gempa-terkini, gerakan-tanah, gempa-bmkg, geo-report GET/POST, leaderboard GET/POST)"},
-    "I4": {"result": "yes", "evidence": "server.js:359-361 POST /api/geo-report with uploadFoto.single('foto'), no authentication on the route"},
-    "I5": {"result": "no", "evidence": "upload limited to 5 MB and image/* (server.js:42-50); geo-report fields typeof+length checks (server.js:372-394); leaderboard nama length and integer skor 0-100 (server.js:458-465)"},
-    "I6": {"result": "no", "evidence": "APP_URL https://sigap-geo.vercel.app"},
-    "I7": {"result": "no", "evidence": "index.html:782-810 only public MAGMA WMS tile layers without credentials; data calls go to own /api/* (index.html:958,1283)"},
-    "I8": {"result": "no", "evidence": "osv.json results: [] (0 vulns)"},
-    "I9": {"result": "yes", "evidence": "no README or docs in repo at all; no dependency scan result"},
-    "I10": {"result": "no", "evidence": "semgrep 0 ERROR findings; no CORS/debug config"},
-    "I11": {"result": "no", "evidence": "all outbound calls inside try/catch returning 500 (server.js:185-191, 220-226, 258-264, 321-327, 71-73)"},
-    "I12": {"result": "yes", "evidence": "server.js:131, 164, 199, 235, 273-274 fetch() with no AbortSignal/timeout; timeouts.sh shows no timeout settings in server code"},
-    "I13": {"result": "no", "evidence": "every server catch logs and returns 500 (e.g. server.js:185-191, 347-353); client catches show error text (index.html:1134-1138, 1298-1304, 1444-1446, 1784-1787, 2090-2092); catches.sh found no empty catches"},
-    "I14": {"result": "no", "evidence": "login checks result.token (server.js:141); BMKG uses ?. and || [] (server.js:284-285); client checks Array.isArray (index.html:968, 1338-1339); gerakan-tanah direct hasil.data.laporan access (index.html:1291) is inside try with visible error state"},
-    "I15": {"result": "yes", "evidence": "server.js:160-266 MAGMA fetch/shaping and server.js:338-541 Redis storage logic inside route handlers, no service/data layer; frontend logic all inline in index.html:771-2222"},
-    "I16": {"result": "yes", "evidence": "public/index.html 1815 HTML code lines (scc HTML 3630 for 2 identical copies) with ~1450 lines inline JS logic (index.html:771-2222); HTML >=25% of own code (3630/8484=43%; 1815/6653=27% without the duplicate)"},
-    "I17": {"result": "no", "evidence": "git ls-files: no node_modules/build/IDE/logs/archives; images are app assets"},
-    "I18": {"result": "yes", "evidence": "server.js:125,165,200,236 MAGMA base URL https://vsi.esdm.go.id hard-coded with no env override; server.js:19 absolute path /tmp/uploads"},
-    "I19": {"result": "no", "evidence": "package-lock.json present for the only runtime part"},
-    "I20": {"result": "no", "evidence": "package.json scripts start/dev -> node server.js, which exists; all requires are npm packages in package.json"}
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 0 hits; server.js reads APP_ID/SECRET_KEY/KV_* from env (server.js:11-12, 97-98); no logins in client index.html"
+    },
+    "I2": {
+      "result": "yes",
+      "evidence": "no .env.example or any env doc in repo (git ls-files: .gitignore, index.html, package*.json, public/*, server.js) while server.js:11-12,97-98 need APP_ID, SECRET_KEY, KV_REST_API_URL, KV_REST_API_TOKEN"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "no admin routes in server.js (routes read: cek-ip-server, gunung-api, gempa-terkini, gerakan-tanah, gempa-bmkg, geo-report GET/POST, leaderboard GET/POST)"
+    },
+    "I4": {
+      "result": "yes",
+      "evidence": "server.js:359-361 POST /api/geo-report with uploadFoto.single('foto'), no authentication on the route"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "upload limited to 5 MB and image/* (server.js:42-50); geo-report fields typeof+length checks (server.js:372-394); leaderboard nama length and integer skor 0-100 (server.js:458-465)"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://sigap-geo.vercel.app"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "index.html:782-810 only public MAGMA WMS tile layers without credentials; data calls go to own /api/* (index.html:958,1283)"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json results: [] (0 vulns)"
+    },
+    "I9": {
+      "result": "yes",
+      "evidence": "no README or docs in repo at all; no dependency scan result"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep 0 ERROR findings; no CORS/debug config"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "all outbound calls inside try/catch returning 500 (server.js:185-191, 220-226, 258-264, 321-327, 71-73)"
+    },
+    "I12": {
+      "result": "yes",
+      "evidence": "server.js:131 fetch(loginUrl, {method: 'POST'}) to https://vsi.esdm.go.id/data/api/login/stakeholder (MAGMA) with no signal/AbortSignal; server.js:273-274 fetch() to data.bmkg.go.id gempaterkini/gempadirasakan with no options; also server.js:68 (api.ipify.org), :164, :199, :235 (MAGMA data) the same. Node global fetch has no default timeout and no timeout setting exists anywhere in server.js.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=yes;"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "every server catch logs and returns 500 (e.g. server.js:185-191, 347-353); client catches show error text (index.html:1134-1138, 1298-1304, 1444-1446, 1784-1787, 2090-2092); catches.sh found no empty catches"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "login checks result.token (server.js:141); BMKG uses ?. and || [] (server.js:284-285); client checks Array.isArray (index.html:968, 1338-1339); gerakan-tanah direct hasil.data.laporan access (index.html:1291) is inside try with visible error state"
+    },
+    "I15": {
+      "result": "yes",
+      "evidence": "server.js:160-266 MAGMA fetch/shaping and server.js:338-541 Redis storage logic inside route handlers, no service/data layer; frontend logic all inline in index.html:771-2222"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "public/index.html 1815 HTML code lines (scc HTML 3630 for 2 identical copies) with ~1450 lines inline JS logic (index.html:771-2222); HTML >=25% of own code (3630/8484=43%; 1815/6653=27% without the duplicate)"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "git ls-files: no node_modules/build/IDE/logs/archives; images are app assets"
+    },
+    "I18": {
+      "result": "yes",
+      "evidence": "server.js:125,165,200,236 MAGMA base URL https://vsi.esdm.go.id hard-coded with no env override; server.js:19 absolute path /tmp/uploads"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json present for the only runtime part"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "package.json scripts start/dev -> node server.js, which exists; all requires are npm packages in package.json"
+    }
   },
   "practices_checked": {
-    "P1": {"result": "no", "evidence": "no rate limiter in server.js (no deploy config in repo; server.js is the live part)"},
-    "P2": {"result": "no", "evidence": "no helmet/headers/CSRF in server.js; no vercel.json"},
-    "P3": {"result": "no", "evidence": "only manual typeof/length checks (server.js:372-394, 458-465), no schema/validator library or typed models"},
-    "P4": {"result": "no", "evidence": "per-route console.error + 500 only; no central error middleware (server.js has no app.use((err,req,res,next)))"},
-    "P5": {"result": "no", "evidence": "no test files; 0 test cases, 0 assertions"},
-    "P6": {"result": "no", "evidence": "no CI workflow, no lint config"},
-    "P7": {"result": "no", "evidence": "no health/readiness route; /api/cek-ip-server (server.js:66) returns external IP, not health"}
+    "P1": {
+      "result": "no",
+      "evidence": "no rate limiter in server.js (no deploy config in repo; server.js is the live part)"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "no helmet/headers/CSRF in server.js; no vercel.json"
+    },
+    "P3": {
+      "result": "no",
+      "evidence": "only manual typeof/length checks (server.js:372-394, 458-465), no schema/validator library or typed models"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "per-route console.error + 500 only; no central error middleware (server.js has no app.use((err,req,res,next)))"
+    },
+    "P5": {
+      "result": "no",
+      "evidence": "no test files; 0 test cases, 0 assertions"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no CI workflow, no lint config"
+    },
+    "P7": {
+      "result": "no",
+      "evidence": "no health/readiness route; /api/cek-ip-server (server.js:66) returns external IP, not health"
+    }
   },
   "unlisted": [
     "Duplicate index.html at root and public/ (identical, root copy dead because express.static serves public first, server.js:54 vs 60).",
@@ -90,7 +322,11 @@
     "/api/cek-ip-server exposes server egress IP publicly (server.js:66-74).",
     "Geo-report read-modify-write of a whole Redis array (server.js:396-413) is racy."
   ],
-  "flags": ["CRITICAL-SECURITY", "PROPRIETARY", "NO-HISTORY"],
+  "flags": [
+    "CRITICAL-SECURITY",
+    "PROPRIETARY",
+    "NO-HISTORY"
+  ],
   "flag_notes": {
     "CRITICAL-SECURITY": "unauthenticated file upload POST /api/geo-report (server.js:359-361); type/size limited",
     "PROPRIETARY": "Upstash Redis hosted KV (server.js:6,10-13) and Vercel hosting; no alternative/approval documented (no docs)",

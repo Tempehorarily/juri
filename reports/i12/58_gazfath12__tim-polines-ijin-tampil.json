@@ -1,0 +1,8 @@
+{
+  "folder": "58_gazfath12__tim-polines-ijin-tampil",
+  "result": "yes",
+  "evidence": "apps/worker/src/magmaClient.ts:136 (MAGMA login POST) and apps/worker/src/magmaClient.ts:197 (MAGMA data GET, used by the scheduled sync in sync.ts:287 and :408) call fetchImpl = deps.fetchImpl ?? fetch (lines 130/196) with no signal; sync.ts never sets fetchImpl in production, and Cloudflare Worker fetch has no default timeout. Web client calls (apps/web/src/lib/api.ts:119, push.ts:45) go to the team's own API. Only scripts/check-magma-endpoints.mjs:487 has a timeout (developer check script).",
+  "old": "yes",
+  "reason_if_changed": "",
+  "notes": ""
+}

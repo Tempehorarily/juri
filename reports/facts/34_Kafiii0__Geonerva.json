@@ -291,7 +291,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "every httpx.AsyncClient has timeout (magma_client.py:537-538,598,716; magma_hub.py:104,199,242; external_hazards.py:165,234,307; live_route.py:89; shelter_recommender.py:71; volcano_network.py:162)"
+      "evidence": "All backend external calls use httpx.AsyncClient with explicit timeouts (and httpx defaults to 5 s anyway): magma_client.py:537-538 (settings 8.0, config.py:34), :598, :694-695, :716; magma_hub.py:104, :199, :242; external_hazards.py:165, :234, :307; volcano_network.py:162; live_route.py:63 (4.0) and :89; shelter_recommender.py:71. Frontend frontend/src/App.tsx fetches (e.g. :230, :270-274, :392) all go to own backend via API_BASE (App.tsx:19). No requests/urllib/aiohttp in backend.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "yes",

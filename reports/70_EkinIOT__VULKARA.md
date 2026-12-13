@@ -16,3 +16,8 @@ Unlisted: MAGMA live client not implemented (relevant to the API aspect); login 
 Strength: clean layering (routes -> services/ingest/audit), strict pydantic input, security headers + Origin CSRF check, argon2 PINs with hashed session tokens, real API tests.
 Weakness: demo URL is plain http; no CI, no health endpoint, no central error handler; the MAGMA client is a stub.
 Confidence: medium (I8 depends on reading the lockfile over the osv range resolution)   Not verified: live deployment config on PythonAnywhere (not in repo); history (shallow clone).
+
+
+## I12 strict re-audit (14 Dec 2026)
+I12 changed N/A -> no: No outbound external HTTP call exists: LiveMagmaClient.fetch only raises MagmaNotConfigured (backend/app/magma_client.py:112-117); MockMagmaClient reads a fixture; no requests/httpx/urllib import in backend/app. Browser web/js/api.js:21 fetch is same-origin to the team's own backend.
+**Nilai Implementasi: 7 -> 7.**

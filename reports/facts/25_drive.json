@@ -318,8 +318,9 @@
       "evidence": "all outbound calls in try/catch or Promise.allSettled with cache fallback: magma-client.ts:388-426,494-559; cap-feed.ts:45-60; osm-client.ts:84-140; route-support.ts:96-121"
     },
     "I12": {
-      "result": "no",
-      "evidence": "AbortSignal.timeout on every external fetch: magma-client.ts:175,388-393,491; cap-feed.ts:46; osm-client.ts:91; osm-tiles.ts:49; route-support.ts:100; route-zoning.ts:410; wms/route.ts:69"
+      "result": "yes",
+      "evidence": "yes: SRAWUNG_CODE-main/public/sw.js:45 `const res = await fetch(req)` in cacheFirst(), which the service-worker fetch handler uses for every tile.openstreetmap.org request (sw.js:60-61); explicit team-code fetch to an external host with no AbortSignal/timeout (browser fetch has no default). SW registered at src/components/PwaRegister.tsx:8. All server-side external calls are timed: magma-client.ts:172/175, 388-393, 487/491; cap-feed.ts:46; osm-client.ts:84/91; osm-tiles.ts:47/49; route-support.ts:96/100; route-zoning.ts:408/410; app/api/wms/route.ts:68-69; scripts/refresh_snapshot.ts:85.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no; Earlier run checked only server-side fetches and missed the service worker's explicit re-fetch of external OSM tiles at public/sw.js:45."
     },
     "I13": {
       "result": "yes",

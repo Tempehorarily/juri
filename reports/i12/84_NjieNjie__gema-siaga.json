@@ -1,0 +1,8 @@
+{
+  "folder": "84_NjieNjie__gema-siaga",
+  "result": "no",
+  "evidence": "All external calls have AbortSignal.timeout: worker/magmaKvGateway.js:178-181 (MAGMA login), :302-304 (MAGMA data), :617-618 (upstream proxy) with requestTimeoutMs (env or 8000, :69); server/magmaClient.js:182-185, :330-332, :711-712 (6500 ms, config.js:45); server/impactEngine.js:380-382 OSRM (3800 ms); server/chatAssistant.js:538-553 OpenRouter (9000 ms) and :604-616 Groq (8000 ms); server/authCore.js:235-237 Google JWKS (6000 ms); scripts/magma-check.mjs:26,36-37 (4000/6000 ms). Client client/src/api.js:2-9 calls own backend (also 12 s timeout). Map tiles are loaded by Leaflet itself.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

@@ -1,0 +1,8 @@
+{
+  "folder": "23_ArchepikaXd__possiaga",
+  "result": "no",
+  "evidence": "no: only untimed call is cli.mjs:16, the manual MAGMA login helper (`node cli.mjs login`, README.md:11), excluded like row 59. Runtime external calls timed: src/server.mjs:93-94 AbortSignal.timeout(5000); src/hazard.mjs:73-74 and src/magma.mjs:218-220,233 AbortSignal.timeout(15000).",
+  "old": "no",
+  "reason_if_changed": "manual token-fetch helper excluded (same as row 59)",
+  "notes": "JUROR CHECK: the agent first said yes on cli.mjs:16. Overruled for consistency with row 59 (scripts/magma-token.mjs:17): both are manual MAGMA token-fetch helpers that a README tells the operator to run by hand, which the I12 prompt excludes explicitly. All runtime external calls are timed (server.mjs:93-94, hazard.mjs:73-74, magma.mjs:218-220, 233)."
+}

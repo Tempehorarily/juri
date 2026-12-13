@@ -1,0 +1,8 @@
+{
+  "folder": "66_magma-app-my-cuak__magma-apps-be",
+  "result": "no",
+  "evidence": "be (Go): MAGMA pkg/magma/client.go:103 via http.Client Timeout 12 s (client.go:34-35); FCM send/token fcm.go:285,394 via httpClient Timeout 8 s (fcm.go:163); Google certs token.go:83 via client Timeout 4 s (token.go:34); no http.Get/DefaultClient. fe (Next.js): no raw fetch; all axios instances set timeout: createExternalClient.ts:26 (10 s), httpsms.ts:88 (10 s), magmaClient.ts:298/302/305 (10 s), cartoClient.ts:44 (10 s), server.ts:176 and client.ts:9 (own backend, 10 s); Gemini geminiClient.ts:136-153 AbortController + 15 s timer. mobile (Flutter): all Dio instances set connect/receive timeouts (dio_provider.dart:136-137,166-167,187-188,204-205); Nominatim Dio geohazard_repository_impl.dart:20-24 (4 s/4 s). Map tiles via CachedNetworkImageProvider are library-loaded (not counted).",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": "Multi-part team: be, fe, mobile repos all checked."
+}

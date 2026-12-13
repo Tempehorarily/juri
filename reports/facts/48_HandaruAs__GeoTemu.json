@@ -290,7 +290,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "magma/client.go:69-85 15s, bulletin.go:71 6s, routing.go:77 8s, magma-login main.go:121, ml urlopen timeout=; frontend apiClient.js:26 (own API, user actions) has no timeout - noted"
+      "evidence": "All external calls have timeouts: backend/internal/magma/client.go:128 via http.Client Timeout (client.go:69-71 default 15s, :85); backend/internal/magma/bulletin.go:239 via client Timeout 6s (:71); backend/cmd/magma-login/main.go:174 client Timeout 20s (:121); backend/cmd/magma-snapshot/main.go:181 client Timeout 30s (:168) plus 5 min context (:396); ml/collect_magma.py:34, collect_magma_zones.py:49, audit_magma_apg.py:32, audit_semeru_optical.py:40 urlopen timeout=15/20 (remote rasterio reads under GDAL_HTTP_TIMEOUT=15, :56). routing.go:109/250/292 call the team's own ML service (8s Timeout, :77). Frontend fetches (apiClient.js:26/38, liveGeoTemu.js:4, PublicMapView.jsx:45, RouteRecommendation.jsx:26, GeoMapCanvas.jsx:347) go to the team's own API/static paths, most with AbortSignal.timeout.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "no",

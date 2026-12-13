@@ -1,0 +1,8 @@
+{
+  "folder": "43_phineasoy__Siaga-Geologi-MAGMA-API",
+  "result": "no",
+  "evidence": "Only external call: script.js:51 fetch via j() wrapper to API_BASES incl. https://vsi.esdm.go.id (script.js:4), with AbortController timer script.js:49 (TIMEOUT_MS 9000, script.js:8). index1.js:77 fetches local data/*.json files (index1.js:3-11), same origin. server.js makes no outbound call (it require()s local *_node.js modules, which are static JSON data).",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

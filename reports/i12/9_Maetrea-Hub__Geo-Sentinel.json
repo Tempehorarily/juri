@@ -1,0 +1,8 @@
+{
+  "folder": "9_Maetrea-Hub__Geo-Sentinel",
+  "result": "yes",
+  "evidence": "server/src/places.js:26 fetch() POST to Overpass mirrors (overpass-api.de, overpass.kumi.systems, places.js:10) with no signal/AbortSignal; Node fetch has no default timeout (the [timeout:120] in the query is a server-side Overpass setting, not a client timeout). Reached from getPlaces() (places.js:53) when assets/places-id.json is missing, and used by the operator script npm run build:places (package.json:12). Other external calls are timed: magma.js:110,187 AbortSignal.timeout(60000); external.js:36; ntfy.js:65; exposure.js:84; wms.js:53,98,251; media.js:64.",
+  "old": "no",
+  "reason_if_changed": "Strict ruling of 14 Dec 2026 has no exception for fallback paths; the earlier run treated the places.js fallback as UNLISTED.",
+  "notes": ""
+}

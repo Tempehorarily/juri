@@ -7,82 +7,332 @@
   "app_url": "https://geochain-web.vercel.app/",
   "source_url": "https://github.com/santimelvira/geochain_magmaapi.git",
   "parts": [
-    {"path": "backend", "stack": "node", "role": "backend"},
-    {"path": "frontend", "stack": "node", "role": "frontend"}
+    {
+      "path": "backend",
+      "stack": "node",
+      "role": "backend"
+    },
+    {
+      "path": "frontend",
+      "stack": "node",
+      "role": "frontend"
+    }
   ],
   "deploy_config": "backend/vercel.json (rewrites /api/* -> backend/api/index.ts which exports src/app.ts); frontend is Next.js on Vercel (geochain-web.vercel.app) using frontend/next.config.ts",
-  "size": {"own_code_files": 95, "own_code_lines": 16614, "generated_or_vendored_excluded": ["package-lock.json files", "frontend/AGENTS.md (Next.js generator text)", "hboard-conflict-backup (stray git diff dump)"]},
+  "size": {
+    "own_code_files": 95,
+    "own_code_lines": 16614,
+    "generated_or_vendored_excluded": [
+      "package-lock.json files",
+      "frontend/AGENTS.md (Next.js generator text)",
+      "hboard-conflict-backup (stray git diff dump)"
+    ]
+  },
   "largest_files": [
-    {"path": "frontend/src/app/hazards/[id]/page.tsx", "lines": 960, "scc_code": 914},
-    {"path": "frontend/src/app/geotrust/report/page.tsx", "lines": 875, "scc_code": 826},
-    {"path": "frontend/src/app/dashboard/page.tsx", "lines": 839, "scc_code": 783},
-    {"path": "backend/src/services/reportStore.ts", "lines": 775},
-    {"path": "backend/src/routes/apiRouter.ts", "lines": 719}
+    {
+      "path": "frontend/src/app/hazards/[id]/page.tsx",
+      "lines": 960,
+      "scc_code": 914
+    },
+    {
+      "path": "frontend/src/app/geotrust/report/page.tsx",
+      "lines": 875,
+      "scc_code": 826
+    },
+    {
+      "path": "frontend/src/app/dashboard/page.tsx",
+      "lines": 839,
+      "scc_code": 783
+    },
+    {
+      "path": "backend/src/services/reportStore.ts",
+      "lines": 775
+    },
+    {
+      "path": "backend/src/routes/apiRouter.ts",
+      "lines": 719
+    }
   ],
-  "tests": {"present": true, "files": 2, "covers_core_logic": true, "cases": 24, "assertions": 98},
-  "ci_or_lint": {"ci": false, "lint_or_format_config": true},
-  "lockfile": {"present": true, "paths": ["backend/package-lock.json", "frontend/package-lock.json"]},
-  "env_template": {"present": true, "path": "backend/.env.example; frontend/.env.example"},
-  "secrets": {"tool": "gitleaks", "hits": [], "manual": [{"file": "backend/.env.example", "line": 48, "kind": "demo officer/verifier password sample value in env template (geoc...)", "real_or_placeholder": "template sample; not confirmed as the live login"}]},
-  "client_side_magma": {"found": false, "evidence": ["frontend only links to magma.esdm.go.id (page.tsx:308, LandingNavbar.tsx:74); all MAGMA calls in backend/src/services/magmaService.ts"]},
+  "tests": {
+    "present": true,
+    "files": 2,
+    "covers_core_logic": true,
+    "cases": 24,
+    "assertions": 98
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": true
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "backend/package-lock.json",
+      "frontend/package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": "backend/.env.example; frontend/.env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [],
+    "manual": [
+      {
+        "file": "backend/.env.example",
+        "line": 48,
+        "kind": "demo officer/verifier password sample value in env template (geoc...)",
+        "real_or_placeholder": "template sample; not confirmed as the live login"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "frontend only links to magma.esdm.go.id (page.tsx:308, LandingNavbar.tsx:74); all MAGMA calls in backend/src/services/magmaService.ts"
+    ]
+  },
   "public_admin_routes": [],
   "public_upload_routes": [],
-  "input_validation": {"where": ["backend/src/lib/validation/schemas.ts (zod) used in apiRouter.ts:75,120,150,249,333,394,448,513,648,689"], "upload_limits": "n/a"},
+  "input_validation": {
+    "where": [
+      "backend/src/lib/validation/schemas.ts (zod) used in apiRouter.ts:75,120,150,249,333,394,448,513,648,689"
+    ],
+    "upload_limits": "n/a"
+  },
   "outbound_calls": [
-    {"file": "backend/src/services/magmaService.ts", "line": 44, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/src/services/osmService.ts", "line": 400, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/src/services/routingService.ts", "line": 86, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/src/services/routingService.ts", "line": 133, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/src/services/elevationService.ts", "line": 143, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/src/services/dispatchService.ts", "line": 201, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "frontend/src/proxy.ts", "line": 24, "timeout": false, "error_handled": true, "response_checked": true}
+    {
+      "file": "backend/src/services/magmaService.ts",
+      "line": 44,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/src/services/osmService.ts",
+      "line": 400,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/src/services/routingService.ts",
+      "line": 86,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/src/services/routingService.ts",
+      "line": 133,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/src/services/elevationService.ts",
+      "line": 143,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/src/services/dispatchService.ts",
+      "line": 201,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "frontend/src/proxy.ts",
+      "line": 24,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    }
   ],
   "empty_catch_sites": [
-    {"file": "backend/src/services/elevationService.ts", "line": 159},
-    {"file": "backend/src/services/routingService.ts", "line": 153},
-    {"file": "backend/src/lib/cache/fileCache.ts", "line": 85},
-    {"file": "backend/src/lib/cache/fileCache.ts", "line": 99},
-    {"file": "backend/src/services/reportStore.ts", "line": 420},
-    {"file": "backend/src/services/reportStore.ts", "line": 451}
+    {
+      "file": "backend/src/services/elevationService.ts",
+      "line": 159
+    },
+    {
+      "file": "backend/src/services/routingService.ts",
+      "line": 153
+    },
+    {
+      "file": "backend/src/lib/cache/fileCache.ts",
+      "line": 85
+    },
+    {
+      "file": "backend/src/lib/cache/fileCache.ts",
+      "line": 99
+    },
+    {
+      "file": "backend/src/services/reportStore.ts",
+      "line": 420
+    },
+    {
+      "file": "backend/src/services/reportStore.ts",
+      "line": 451
+    }
   ],
-  "architecture": {"layers_present": ["routes", "services", "lib (auth/cache/db/geo/validation)", "types", "frontend services/api.ts"], "data_logic_inside_ui_or_routes": false, "evidence": ["backend/src/routes/apiRouter.ts delegates to services/*", "backend/src/services/magmaService.ts", "backend/src/services/reportStore.ts"]},
+  "architecture": {
+    "layers_present": [
+      "routes",
+      "services",
+      "lib (auth/cache/db/geo/validation)",
+      "types",
+      "frontend services/api.ts"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/src/routes/apiRouter.ts delegates to services/*",
+      "backend/src/services/magmaService.ts",
+      "backend/src/services/reportStore.ts"
+    ]
+  },
   "hardcoded_env_values": [],
-  "junk_committed": [{"path": "hboard-conflict-backup (name ends in a private-use char)", "kind": "20 KB ANSI-coloured `git diff --cc` dump of a merge conflict in frontend/src/app/dashboard/page.tsx; not used by any code"}],
-  "entry_points_resolve": {"ok": true, "broken": []},
-  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [{"rule": "javascript.lang.security.audit.spawn-shell-true", "file": "scripts/dev-all.mjs", "line": 16, "severity": "ERROR"}]},
-  "osv": {"db_version": "pinned offline", "high_or_critical_direct": []},
+  "junk_committed": [
+    {
+      "path": "hboard-conflict-backup (name ends in a private-use char)",
+      "kind": "20 KB ANSI-coloured `git diff --cc` dump of a merge conflict in frontend/src/app/dashboard/page.tsx; not used by any code"
+    }
+  ],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": [
+      {
+        "rule": "javascript.lang.security.audit.spawn-shell-true",
+        "file": "scripts/dev-all.mjs",
+        "line": 16,
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline",
+    "high_or_critical_direct": []
+  },
   "demo_url_scheme": "https",
   "docs_dependency_scan_present": false,
   "mistakes_checked": {
-    "I1": {"result": "no", "evidence": "gitleaks 0 hits. backend/.env.example:46-49 has demo emails and a sample password (geoc..., redacted) in the env template; env.ts:57,59 have no password fallback (empty => login disabled, session.ts:110,124) and docs/panduan-deploy-supabase-vercel.md:68,70 tells the deployer to set their own password. Not shown to be the live login (no network); juror may check."},
-    "I2": {"result": "no", "evidence": "backend/.env.example and frontend/.env.example present with placeholder values"},
-    "I3": {"result": "no", "evidence": "verification/dispatch/status changes require verifier session: apiRouter.ts:313-331, 377, 562-578, 630-646, 671-687; report creation requires officer/verifier apiRouter.ts:240"},
-    "I4": {"result": "N/A", "evidence": "no upload route in backend/src/routes/apiRouter.ts"},
-    "I5": {"result": "no", "evidence": "zod schemas backend/src/lib/validation/schemas.ts:4-69 applied via safeParse in apiRouter.ts:75,120,150,249,333,394,448,513,648,689; express.json limit 256kb app.ts:73; GET /reports filters (apiRouter.ts:203-204) are only equality filters"},
-    "I6": {"result": "no", "evidence": "APP_URL https://geochain-web.vercel.app/"},
-    "I7": {"result": "no", "evidence": "frontend only has links to magma.esdm.go.id (frontend/src/app/page.tsx:308); MAGMA login/token only in backend/src/services/magmaService.ts:115-121"},
-    "I8": {"result": "no", "evidence": "osv.json results [] (no vulns in backend/frontend package-lock.json)"},
-    "I9": {"result": "yes", "evidence": "README.md:21 links docs/laporan-keamanan-dan-lisensi.md (generated by scripts/audit-and-compliance.mjs:167) but the file is not in the repo (docs/ holds only panduan-deploy-supabase-vercel.md); README.md:48 only says `npm run verify` runs npm audit, no result shown"},
-    "I10": {"result": "no", "evidence": "only semgrep ERROR: spawn-shell-true scripts/dev-all.mjs:16, a dev launcher with constant args and shell only on Windows (not injection). CORS is single-origin app.ts:18-23. (pg ssl rejectUnauthorized:false at postgres.ts:57 not reported by semgrep: UNLISTED)"},
-    "I11": {"result": "no", "evidence": "all MAGMA/OSM/ORS/OSRM/elevation calls in try/catch with 502/503 responses or logged fallback: apiRouter.ts:111-115, magmaService.ts:479-494, osmService.ts:465, routingService.ts:111"},
-    "I12": {"result": "no", "evidence": "AbortController timeouts: magmaService.ts:34-42, osmService.ts:398, routingService.ts:84,131, elevationService.ts:141, dispatchService.ts:199. Only frontend/src/proxy.ts:24 (Next proxy to own backend) has none; internal call, not external"},
-    "I13": {"result": "no", "evidence": "read all catches: elevationService.ts:159 -> emptyProfile available:false, source 'Data DEM tidak tersedia' (elevationService.ts:110-119), UI shows elevation only if available (georoute/page.tsx:618); routingService.ts:153 OSRM [] -> throws RoutingProviderUnavailableError when no route; fileCache.ts:85,99 and reportStore.ts:451 are cache/persist writes (side work); reportStore.ts:420 corrupt-store read falls back to labelled 'Simulasi' seed (edge, local-file fallback only); MAGMA partial failures logged and returned as failedFeeds (magmaService.ts:444-455)"},
-    "I14": {"result": "no", "evidence": "shape checks: magmaService.ts:161-184 Array.isArray guards, :140-141 token check, :547-549 body.data check; osmService.ts:427-433 optional chaining; elevationService.ts:149-153"},
-    "I15": {"result": "no", "evidence": "backend/src/routes/apiRouter.ts delegates to services/magmaService, osmService, reportStore, routingService, dispatchService; frontend has services/api.ts fetchApiEnvelope"},
-    "I16": {"result": "yes", "evidence": "frontend/src/app/hazards/[id]/page.tsx 914 scc code lines (also geotrust/report/page.tsx 826); TypeScript = 15648 of 16614 own code lines (94%)"},
-    "I17": {"result": "yes", "evidence": "root file 'hboard-conflict-backup' (20 KB) is a committed ANSI-coloured `git diff --cc` dump of a merge conflict in frontend/src/app/dashboard/page.tsx; backup/log junk, used by nothing"},
-    "I18": {"result": "no", "evidence": "env.ts:37-59 all with env override; routingService.ts:129 OSRM and elevationService.ts:5 Open-Meteo are fixed public third-party endpoints; next.config.ts:3-5 BACKEND_INTERNAL_URL env with fallback"},
-    "I19": {"result": "no", "evidence": "backend/package-lock.json and frontend/package-lock.json present"},
-    "I20": {"result": "no", "evidence": "root package.json scripts -> scripts/dev-all.mjs, smoke-test-live.mjs, sync-contracts.mjs, audit-and-compliance.mjs, verify-all.mjs all exist; backend scripts -> src/index.ts, tests/*.ts, supabase/init.ts exist; api/index.ts imports ../src/app (exists)"}
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 0 hits. backend/.env.example:46-49 has demo emails and a sample password (geoc..., redacted) in the env template; env.ts:57,59 have no password fallback (empty => login disabled, session.ts:110,124) and docs/panduan-deploy-supabase-vercel.md:68,70 tells the deployer to set their own password. Not shown to be the live login (no network); juror may check."
+    },
+    "I2": {
+      "result": "no",
+      "evidence": "backend/.env.example and frontend/.env.example present with placeholder values"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "verification/dispatch/status changes require verifier session: apiRouter.ts:313-331, 377, 562-578, 630-646, 671-687; report creation requires officer/verifier apiRouter.ts:240"
+    },
+    "I4": {
+      "result": "N/A",
+      "evidence": "no upload route in backend/src/routes/apiRouter.ts"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "zod schemas backend/src/lib/validation/schemas.ts:4-69 applied via safeParse in apiRouter.ts:75,120,150,249,333,394,448,513,648,689; express.json limit 256kb app.ts:73; GET /reports filters (apiRouter.ts:203-204) are only equality filters"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://geochain-web.vercel.app/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "frontend only has links to magma.esdm.go.id (frontend/src/app/page.tsx:308); MAGMA login/token only in backend/src/services/magmaService.ts:115-121"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json results [] (no vulns in backend/frontend package-lock.json)"
+    },
+    "I9": {
+      "result": "yes",
+      "evidence": "README.md:21 links docs/laporan-keamanan-dan-lisensi.md (generated by scripts/audit-and-compliance.mjs:167) but the file is not in the repo (docs/ holds only panduan-deploy-supabase-vercel.md); README.md:48 only says `npm run verify` runs npm audit, no result shown"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "only semgrep ERROR: spawn-shell-true scripts/dev-all.mjs:16, a dev launcher with constant args and shell only on Windows (not injection). CORS is single-origin app.ts:18-23. (pg ssl rejectUnauthorized:false at postgres.ts:57 not reported by semgrep: UNLISTED)"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "all MAGMA/OSM/ORS/OSRM/elevation calls in try/catch with 502/503 responses or logged fallback: apiRouter.ts:111-115, magmaService.ts:479-494, osmService.ts:465, routingService.ts:111"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "All external calls are timed with AbortController+setTimeout and pass the signal: MAGMA via fetchWithTimeout backend/src/services/magmaService.ts:36-55 (used at :119,:193,:536); ORS routingService.ts:84/94; OSRM routingService.ts:131/135; elevation elevationService.ts:141/145; Overpass osmService.ts:398/407; dispatch webhook dispatchService.ts:199/210. Frontend fetches only relative /api/* (own backend); frontend/src/proxy.ts:24 calls the team's own backend. scripts/smoke-test-live.mjs hits own BASE and is a test script.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "read all catches: elevationService.ts:159 -> emptyProfile available:false, source 'Data DEM tidak tersedia' (elevationService.ts:110-119), UI shows elevation only if available (georoute/page.tsx:618); routingService.ts:153 OSRM [] -> throws RoutingProviderUnavailableError when no route; fileCache.ts:85,99 and reportStore.ts:451 are cache/persist writes (side work); reportStore.ts:420 corrupt-store read falls back to labelled 'Simulasi' seed (edge, local-file fallback only); MAGMA partial failures logged and returned as failedFeeds (magmaService.ts:444-455)"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "shape checks: magmaService.ts:161-184 Array.isArray guards, :140-141 token check, :547-549 body.data check; osmService.ts:427-433 optional chaining; elevationService.ts:149-153"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "backend/src/routes/apiRouter.ts delegates to services/magmaService, osmService, reportStore, routingService, dispatchService; frontend has services/api.ts fetchApiEnvelope"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "frontend/src/app/hazards/[id]/page.tsx 914 scc code lines (also geotrust/report/page.tsx 826); TypeScript = 15648 of 16614 own code lines (94%)"
+    },
+    "I17": {
+      "result": "yes",
+      "evidence": "root file 'hboard-conflict-backup' (20 KB) is a committed ANSI-coloured `git diff --cc` dump of a merge conflict in frontend/src/app/dashboard/page.tsx; backup/log junk, used by nothing"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "env.ts:37-59 all with env override; routingService.ts:129 OSRM and elevationService.ts:5 Open-Meteo are fixed public third-party endpoints; next.config.ts:3-5 BACKEND_INTERNAL_URL env with fallback"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "backend/package-lock.json and frontend/package-lock.json present"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "root package.json scripts -> scripts/dev-all.mjs, smoke-test-live.mjs, sync-contracts.mjs, audit-and-compliance.mjs, verify-all.mjs all exist; backend scripts -> src/index.ts, tests/*.ts, supabase/init.ts exist; api/index.ts imports ../src/app (exists)"
+    }
   },
   "practices_checked": {
-    "P1": {"result": "yes", "evidence": "backend/src/app.ts:61-71 general per-IP limiter (env RATE_LIMIT_MAX_PER_MINUTE, app.ts:34) applied with app.use before all /api routes (app.ts:95); plus login limit app.ts:75-93. Deployed part: backend/vercel.json -> api/index.ts -> src/app.ts"},
-    "P2": {"result": "yes", "evidence": "backend/src/app.ts:13-15 X-Content-Type-Options, X-Frame-Options, Referrer-Policy on every response (deployed via backend/vercel.json -> api/index.ts); frontend/next.config.ts:7-15,31-37 headers() for all routes (Next.js deploy on Vercel)"},
-    "P3": {"result": "yes", "evidence": "zod schemas backend/src/lib/validation/schemas.ts:4-69 used via safeParse in apiRouter.ts:75,120,249,333,513,648,689"},
-    "P4": {"result": "yes", "evidence": "central Express error handler backend/src/app.ts:98-105 (console.error + consistent JSON 500); deliberate prefixed logging console.warn in apiRouter.ts:179,289,537,597, postgres.ts:33, magmaService.ts:196,445. Deployed part: backend/vercel.json -> api/index.ts"},
-    "P5": {"result": "yes", "evidence": "backend/tests/backend.test.ts (9 tests, 26 assert.*) and backend/tests/gis-logic.test.ts (15 tests, 72 assert.*) = 24 cases, 98 assertions; import own code (backend.test.ts:6-19: session, spatial, schemas, reportStore, routingService)"},
-    "P6": {"result": "no", "evidence": "no .github/ or other CI config in repo; scripts/verify-all.mjs is a local script only"},
-    "P7": {"result": "yes", "evidence": "backend/src/routes/apiRouter.ts:56-66 GET /api/health"}
+    "P1": {
+      "result": "yes",
+      "evidence": "backend/src/app.ts:61-71 general per-IP limiter (env RATE_LIMIT_MAX_PER_MINUTE, app.ts:34) applied with app.use before all /api routes (app.ts:95); plus login limit app.ts:75-93. Deployed part: backend/vercel.json -> api/index.ts -> src/app.ts"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "backend/src/app.ts:13-15 X-Content-Type-Options, X-Frame-Options, Referrer-Policy on every response (deployed via backend/vercel.json -> api/index.ts); frontend/next.config.ts:7-15,31-37 headers() for all routes (Next.js deploy on Vercel)"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "zod schemas backend/src/lib/validation/schemas.ts:4-69 used via safeParse in apiRouter.ts:75,120,249,333,513,648,689"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "central Express error handler backend/src/app.ts:98-105 (console.error + consistent JSON 500); deliberate prefixed logging console.warn in apiRouter.ts:179,289,537,597, postgres.ts:33, magmaService.ts:196,445. Deployed part: backend/vercel.json -> api/index.ts"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "backend/tests/backend.test.ts (9 tests, 26 assert.*) and backend/tests/gis-logic.test.ts (15 tests, 72 assert.*) = 24 cases, 98 assertions; import own code (backend.test.ts:6-19: session, spatial, schemas, reportStore, routingService)"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/ or other CI config in repo; scripts/verify-all.mjs is a local script only"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "backend/src/routes/apiRouter.ts:56-66 GET /api/health"
+    }
   },
   "unlisted": [
     "backend/src/lib/db/postgres.ts:57 ssl: { rejectUnauthorized: false } for non-local DB (TLS cert check disabled; not a semgrep hit)",

@@ -1,0 +1,102 @@
+{
+  "team": "Conding",
+  "folder": "59_esuuun__magma-conding",
+  "row_original": 59,
+  "live_row": 58,
+  "commit": "5e97558 2026-12-13 22:52:41 +0700 (shallow, 1 commit)",
+  "parts": [
+    {"path": "apps/server", "stack": "node", "role": "backend"},
+    {"path": "apps/web", "stack": "node", "role": "frontend"},
+    {"path": "packages/core", "stack": "node", "role": "other"},
+    {"path": "api/index.mjs", "stack": "node", "role": "backend"}
+  ],
+  "deploy": "vercel.json (functions api/index.mjs -> apps/server/dist/app.js; static apps/web/dist). APP_URL is *.vercel.app. Alternative: Dockerfile + render.yaml, Procfile.",
+  "size": {"own_code_files": 87, "own_code_lines": 8006, "generated_or_vendored_excluded": ["package-lock.json", "PDF docs (PRD/TSD)", "docs/proposal-garis-v2.html counted by scc as HTML"]},
+  "largest_files": [
+    {"path": "apps/web/src/pages/SampleBookingPage.tsx", "lines": 438},
+    {"path": "apps/web/src/pages/RouteDetailPage.tsx", "lines": 431},
+    {"path": "apps/server/src/db/database.ts", "lines": 323},
+    {"path": "apps/server/src/services/recallService.ts", "lines": 282},
+    {"path": "apps/server/src/services/workerEngine.ts", "lines": 256}
+  ],
+  "tests": {"present": true, "files": 2, "covers_core_logic": true, "cases": 25, "assertions": 72, "detail": "core.test.ts 6 it / 18 expect (imports @garis/core and tokenVault); flow.test.ts 19 it / 54 expect (starts the app against fakeMagma.ts)"},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
+  "lockfile": {"present": true, "paths": ["package-lock.json (npm workspaces: packages/core, apps/server, apps/web)"]},
+  "env_template": {"present": true, "path": ".env.example"},
+  "secrets": {"tool": "gitleaks", "hits": [
+    {"file": ".env.example", "line": 12, "kind": "generic-api-key", "real_or_placeholder": "placeholder (repl...)"},
+    {"file": "apps/server/vitest.config.ts", "line": 13, "kind": "generic-api-key", "real_or_placeholder": "test-only value (test...)"},
+    {"file": "apps/server/src/tests/flow.test.ts", "line": 14, "kind": "generic-api-key", "real_or_placeholder": "test-only value (test...)"}
+  ]},
+  "client_side_magma": {"found": false, "evidence": ["MAGMA only in apps/server/src/services/magmaClient.ts and routes/tilesHealth.ts (server proxy for WMS); web uses /api/* and openfreemap tiles (RouteMap.tsx:108)"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["cekIzin.ts:146 cekIzinRequestSchema", "cekIzin.ts:167 confirmBookingSchema + EXTERNAL_ID_PATTERN", "demo.ts:14-31 zod", "manager.ts:45 managerLoginSchema, :163 managerAckSchema", "reread.ts:82 rereadResponseSchema", "tilesHealth.ts:44-56 layer allowlist + regex on params", "app.ts:38 json limit 100kb"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "apps/server/src/services/magmaClient.ts", "line": 70, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "apps/server/src/services/magmaClient.ts", "line": 141, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "apps/server/src/routes/tilesHealth.ts", "line": 59, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "apps/server/src/services/webhookService.ts", "line": 20, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "scripts/magma-token.mjs", "line": 17, "timeout": false, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "apps/server/src/services/workerEngine.ts", "line": 52},
+    {"file": "apps/server/src/services/workerEngine.ts", "line": 220},
+    {"file": "apps/server/src/services/webhookService.ts", "line": 31},
+    {"file": "apps/server/src/routes/tilesHealth.ts", "line": 67},
+    {"file": "apps/web/src/lib.ts", "line": 48},
+    {"file": "apps/web/src/pages/TicketPage.tsx", "line": 56},
+    {"file": "apps/web/src/pages/MyOrdersPage.tsx", "line": 30},
+    {"file": "scripts/magma-token.mjs", "line": 28}
+  ],
+  "architecture": {"layers_present": ["routes", "middleware", "services", "db", "crypto", "shared core package (schemas, limit logic)"], "data_logic_inside_ui_or_routes": false, "evidence": ["apps/server/src/services/*.ts", "packages/core/src/limit.ts", "routes also hold some read SQL (public.ts, manager.ts) but a service layer exists"]},
+  "hardcoded_env_values": [],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": []},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [{"rule": "javascript.node-crypto.security.gcm-no-tag-length", "file": "apps/server/src/crypto/tokenVault.ts", "line": 19, "severity": "ERROR"}]},
+  "osv": {"db_version": "offline npm db (~/.cache/osv-scalibr)", "high_or_critical_direct": []},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "notes": [
+    "Shallow clone with 1 commit; docs/SECURITY_AUDIT.md:20 says a demo password was once in git history (not verifiable).",
+    "Rate limits: partnerAuth.ts:10 (cek-izin, bookings confirm), demo.ts:22 (demo bookings), manager.ts:18 (login). Public routes, reread, manager API, tiles proxy and health are not limited."
+  ],
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 3 hits all placeholders/test values (.env.example:12, vitest.config.ts:13, flow.test.ts:14). seed.ts:11 holds only a bcrypt hash; README.md:52 gives the demo email but states the password is not in the repo."},
+    "I2": {"result": "no", "evidence": ".env.example present with all config.ts variables"},
+    "I3": {"result": "no", "evidence": "manager.ts routes all use requireManagerAuth (managerAuth.ts:45 JWT cookie + CSRF); no other admin function"},
+    "I4": {"result": "N/A", "evidence": "no upload route in server (routes/*.ts read)"},
+    "I5": {"result": "no", "evidence": "zod schemas on every body route (cekIzin.ts:146,167; demo.ts:31; manager.ts:45,163; reread.ts:82), WMS allowlist tilesHealth.ts:44-56, parameterised SQL"},
+    "I6": {"result": "no", "evidence": "APP_URL https://magma-conding.vercel.app"},
+    "I7": {"result": "no", "evidence": "MAGMA calls only server-side (magmaClient.ts, tilesHealth.ts proxy); web code only calls /api/*"},
+    "I8": {"result": "no", "evidence": "osv.json results [] for package-lock.json (312 packages)"},
+    "I9": {"result": "no", "evidence": "docs/dependency-audit.txt (npm audit, 0 vulnerabilities), linked from README.md:97 and SECURITY_AUDIT.md"},
+    "I10": {"result": "no", "evidence": "only semgrep ERROR is gcm-no-tag-length tokenVault.ts:19 (crypto, not injection/deser/TLS); CORS app.ts:36 uses an origin list, not wildcard"},
+    "I11": {"result": "no", "evidence": "magmaClient.ts:145-155 throws on network/HTTP errors; workerEngine.ts:113 falls back to labelled archive or rethrows; safeRun workerEngine.ts:226 logs; tilesHealth.ts:58 try/catch; webhookService.ts:19 try/catch"},
+    "I12": {"result": "no", "evidence": "AbortSignal.timeout on all runtime calls: magmaClient.ts:70,143; tilesHealth.ts:59; webhookService.ts:28. Only scripts/magma-token.mjs:17 (one-off manual CLI tool) lacks one: noted UNLISTED"},
+    "I13": {"result": "no", "evidence": "workerEngine.ts:52 post check left 'unchecked' (shown as 'Belum bisa dicek', core/copy.ts:9) and the failed call is recorded by logFetch magmaClient.ts:146/149; workerEngine.ts:220 CCTV optional enrichment, also logged by logFetch; webhookService.ts:31 returns status 0 which is recorded as webhook_failed (:51-57); tilesHealth.ts:67 returns 204 per design; lib.ts:48, TicketPage.tsx:56 (background re-check keeps last real data), MyOrdersPage.tsx:30 (optional demo sample list) are best-effort UI side work"},
+    "I14": {"result": "no", "evidence": "workerEngine.ts:130-134 optional chaining + skip when fields missing; :44-50 res?.data guarded; :210 res?.data?.data ?? []; magmaClient.ts:75 checks token"},
+    "I15": {"result": "no", "evidence": "services/ (bookingService, recallService, permitService, governanceService, workerEngine, magmaClient) + packages/core logic; routes call services (cekIzin.ts:176 createBooking, manager.ts:171 signBuktiBaca)"},
+    "I16": {"result": "no", "evidence": "largest own file 438 raw lines (SampleBookingPage.tsx), below 800"},
+    "I17": {"result": "no", "evidence": "file list: no node_modules/dist/build/APK/zip/IDE folders; PDFs are docs"},
+    "I18": {"result": "no", "evidence": "config.ts:113 MAGMA_BASE_URL env with default; PUBLIC_BASE_URL/CORS_ORIGIN env with defaults; vite.config.ts:10 localhost is dev proxy; openfreemap is public endpoint"},
+    "I19": {"result": "no", "evidence": "root package-lock.json covers all npm workspaces"},
+    "I20": {"result": "no", "evidence": "scripts resolve: server start dist/api.js built by tsc from src/api.ts; Procfile/Dockerfile CMD apps/server/dist/api.js; api/index.mjs imports ../apps/server/dist/app.js built in vercel installCommand; magma:token -> scripts/magma-token.mjs exists; @garis/core present"}
+  },
+  "practices_checked": {
+    "P1": {"result": "no", "evidence": "Limits only on selected routes: partnerAuth.ts:10 partnerRateLimiter applied at cekIzin.ts:145,164 (partner API), demo.ts:22/30 (demo bookings), manager.ts:18/44 (login). No global limiter in app.ts; public routes (public.ts), reread (reread.ts), manager API and the tiles proxy (tilesHealth.ts:42) are unlimited. Does not cover the general API. Borderline."},
+    "P2": {"result": "yes", "evidence": "apps/server/src/app.ts:24-35 helmet() + X-Frame-Options, managerAuth.ts:55-61 CSRF check; deployed via vercel.json functions api/index.mjs -> apps/server/dist/app.js"},
+    "P3": {"result": "yes", "evidence": "cekIzin.ts:146 cekIzinRequestSchema.safeParse, demo.ts:14-31 zod schema, manager.ts:45,163, reread.ts:82 (schemas in packages/core/src/schemas.ts)"},
+    "P4": {"result": "yes", "evidence": "app.ts:70-76 central Express error handler with console.error + uniform error JSON; app.ts:57 JSON 404; logEvent/magma_fetch_log records; deployed via vercel.json -> api/index.mjs"},
+    "P5": {"result": "yes", "evidence": "apps/server/src/tests/core.test.ts (6 cases, 18 expect, imports @garis/core) + flow.test.ts (19 cases, 54 expect, full API flow vs fakeMagma.ts): 25 cases, 72 assertions"},
+    "P6": {"result": "no", "evidence": "no .github/workflows or other CI file"},
+    "P7": {"result": "yes", "evidence": "tilesHealth.ts:8 GET /api/health, mounted app.ts:55, reachable via vercel.json rewrite /api/(.*)"}
+  },
+  "unlisted": [
+    "scripts/magma-token.mjs:17 MAGMA login fetch without timeout (one-off manual tooling script).",
+    "seed.ts:11 bcrypt hash of the default demo manager password committed; used when DEMO_MANAGER_PASSWORD is unset. docs/SECURITY_AUDIT.md:20 admits the plaintext was in earlier git history.",
+    "Rate limiter and SQLite DB are per serverless instance on Vercel (documented by team, SECURITY_AUDIT.md:21).",
+    "Some read SQL inside route handlers (public.ts, manager.ts) despite a service layer."
+  ],
+  "flags": ["NO-HISTORY"]
+}

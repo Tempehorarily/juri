@@ -1,0 +1,8 @@
+{
+  "folder": "61_Hamdi-Azzahid-Nasution__tinggal_klik_klik_jadi_MAGMA",
+  "result": "no",
+  "evidence": "All external calls use httpx with explicit httpx.Timeout: MAGMA backend/services/magma/client.py:161-163 and auth.py:74-76 (30 s, config.py:26), Open-Meteo weather/client.py:89-90 (15 s, config.py:32), air quality air_quality/client.py:75-76 (15 s, config.py:39). script/ambil_data_kec.py uses requests with timeout=15/20 (:24,:35). Frontend fetches only own backend API_BASE_URL (Sources.tsx:30, plumeImpactService.ts:232,277) or same-origin static geojson (services/index.ts:25); basemap tiles loaded by Leaflet.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

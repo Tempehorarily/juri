@@ -31,3 +31,8 @@ Deploy part: Single Next.js 15 fullstack part (repo root) deployed on Vercel: RE
 
 ## I16 ruling applied (14 Dec 2026)
 Toni ruled that I16 means: an own logic file over 800 scc code lines, in a language that is at least 25% of the team's own code. src/components/map/GeologicalMapCanvas.tsx has 1563 code lines and TypeScript is 100% of own code, so I16 = yes. **Nilai Implementasi: 3 -> 2.**
+
+
+## I12 strict re-audit (14 Dec 2026)
+I12 changed no -> yes: src/components/map/hypsometricProtocol.ts:161 browser fetch directly to external https://s3.amazonaws.com/elevation-tiles-prod/terrarium tiles (:160) inside a custom maplibre protocol handler registered by the team (wired in GeologicalMapCanvas.tsx:98 and SimulatorMapCanvas.tsx:145); the only signal is maplibre's tile-cancel abortController, no timer, and browser fetch has no default timeout. All server-side external calls are timed: services/magma/http.ts:73/134 (https.request timeout :86/:147), openSky.ts:125/270/431 (AbortSignal.timeout :134/:276/:437), orchestrator.ts:302/369 (controller with 16s timer :298, signal :381), geographicDataService.ts:13 (6.5s), flights/metadata/route.ts:49 (6s), simulator/analyze/route.ts:145 (7s), weather/wind/route.ts:117 (8s), geocode/reverse/route.ts:43 (5s).
+**Nilai Implementasi: 2 -> 1.**

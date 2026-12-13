@@ -1,0 +1,8 @@
+{
+  "folder": "54_wholabs__HACKATHON_TIMPECUTEAI",
+  "result": "no",
+  "evidence": "External calls: lib/magma/client.ts:87-92 and :222-230 AbortSignal.timeout(15_000) (MAGMA; also used by scripts/obtain-magma-token.ts), lib/kentong-api.ts:770-775 and :958-963 AbortSignal.timeout(15_000), lib/ai-assistant.ts:160-164 AbortController 20s (LLM). Push via Firebase Admin messaging (lib/notifications.ts:104) is a vendor SDK, excluded. All other browser fetches are to the app's own /api routes.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

@@ -1,0 +1,8 @@
+{
+  "folder": "13_Ahmadnidzam__Geosiga",
+  "result": "yes",
+  "evidence": "mobile/lib/features/assistant/offline_model.dart:113 http.Client().send(GET) to the Hugging Face model URL (default at :26-30) and the stream loop at :118 have no .timeout(); Dart http has no default timeout. All other external calls are timed: server MagmaClient.php:150-151 timeout(config magma.timeout=30), BmkgClient.php:113, HazardMap.php:246 timeout(12), ZaiClient.php:20, SmsGateway.php:20, FcmPush.php:15,60 (Laravel Http also has a 30 s default); mobile geosiga_api.dart:52,80,91,116 (own backend, timed); tools/map-assets/build_magelang.py:74 urlopen timeout=180.",
+  "old": "yes",
+  "reason_if_changed": "",
+  "notes": ""
+}

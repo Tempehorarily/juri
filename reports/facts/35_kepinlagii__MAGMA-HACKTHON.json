@@ -207,7 +207,8 @@
     },
     "I12": {
       "result": "yes",
-      "evidence": "src/lib/magma/client.ts:40 and :65 fetch() to MAGMA with no AbortSignal/timeout; MagmaApp.tsx:1455 AbortController only aborts on unmount"
+      "evidence": "src/lib/magma/client.ts:40 (MAGMA login POST) and :65 (magmaGet) use server-side fetch with no signal/timeout (Node fetch has no default timeout); also src/components/magma/MagmaApp.tsx:1458 browser fetch to nominatim.openstreetmap.org whose AbortController (:1455) only aborts on effect cleanup, not on a timer.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=yes;"
     },
     "I13": {
       "result": "no",

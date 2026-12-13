@@ -1,0 +1,8 @@
+{
+  "folder": "103_geosense-app__geosense-app",
+  "result": "no",
+  "evidence": "Backend external calls: MAGMA login/data via MagmaModule HttpModule with axios timeout (geosense-backend/src/magma/magma.module.ts:17, default 15000 ms at src/config/configuration.ts:32) used by magma-auth.service.ts:111 and magma-http.service.ts:104; BMKG/rain call korelasi.service.ts:201 and Overpass call panduan.service.ts:71 wrapped in rxjs timeout (5 s / 10 s). Flutter app calls only the team's own backend (ApiConfig.baseUrl, lib/config/api_config.dart:41) and every call has .timeout: feed_service.dart:35, geohazard_service.dart:51, earthquake_service.dart:86, keluarga_api.dart:44,74, korelasi_api.dart:34, titik_kumpul_api.dart:37. keluarga-checkin-page.ts:297 is an in-page browser fetch to the team's own submitUrl, not external.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": "No push/SMS HTTP APIs; app uses local notifications only."
+}

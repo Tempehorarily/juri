@@ -285,7 +285,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "script.js:49 AbortController timeout CONFIG.TIMEOUT_MS=9000 (script.js:8) on all external fetches; index1.js:77 is same-origin static file fetch"
+      "evidence": "Only external call: script.js:51 fetch via j() wrapper to API_BASES incl. https://vsi.esdm.go.id (script.js:4), with AbortController timer script.js:49 (TIMEOUT_MS 9000, script.js:8). index1.js:77 fetches local data/*.json files (index1.js:3-11), same origin. server.js makes no outbound call (it require()s local *_node.js modules, which are static JSON data).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "no",

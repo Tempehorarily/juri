@@ -1,0 +1,8 @@
+{
+  "folder": "52_poggymacello__jangkau",
+  "result": "no",
+  "evidence": "Backend: backend/app/gateway/client.py:81 httpx.Client timeout=20 (MAGMA), backend/app/llm.py:85 timeout LLM_TIMEOUT 60, backend/app/notify/ntfy.py:63 timeout=10, backend/app/notify/webpush.py:63 timeout=10. data/build.py urlopen calls at :185,:217,:283,:508 all have timeout=60/180/120/300. Browser fetches in web/dashboard/src are same-origin (/api, /data, /peta), e.g. api/client.ts:83. Untimed fetches in web/dashboard/scripts/offline/build-pmtiles.mjs:47, scripts/merapi/rev.mjs:9 and scripts/merapi/views.mjs:18 are one-off asset generators (they write src/features/jangkau/*.ts and public/tiles), not part of running the product, so excluded.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

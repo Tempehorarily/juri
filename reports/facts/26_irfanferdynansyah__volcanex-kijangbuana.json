@@ -199,7 +199,8 @@
     },
     "I12": {
       "result": "yes",
-      "evidence": "server.js:128, 169, 256 fetch() with no AbortSignal/timeout; index.html:3049 same"
+      "evidence": "yes: server.js:75 (MAGMA login), server.js:116 (MAGMA volcano data) and server.js:203 (GeoServer WMS proxy) call Node fetch with only method/headers, no signal; there is no AbortSignal/AbortController anywhere in server.js and Node fetch has no default timeout. index.html:3049 calls the team's own proxy (/api/volcanoes) and is not I12; index.html:1606-1645 is server code shown as text in the page.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=yes;"
     },
     "I13": {
       "result": "no",

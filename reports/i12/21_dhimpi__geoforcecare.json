@@ -1,0 +1,8 @@
+{
+  "folder": "21_dhimpi__geoforcecare",
+  "result": "no",
+  "evidence": "Only external HTTP client is the MAGMA reqwest client crates/gfc-magma/src/client.rs:78-80 (.timeout(REQUEST_TIMEOUT), 30s at :21), used by the request at :193. gfc-rpc lib.rs:68-70 is a gRPC channel to the team's own ML service over a unix socket (has timeouts anyway). Android GfcApi.kt:166-170 calls own backend with connect/read timeouts. Browser fetches (OperatorPanel.tsx:120, Posko/Index.tsx:110, Booking/Index.tsx:76) are same-origin to own API. ml/ has no outbound HTTP.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

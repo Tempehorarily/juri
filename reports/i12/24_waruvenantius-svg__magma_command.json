@@ -1,0 +1,8 @@
+{
+  "folder": "24_waruvenantius-svg__magma_command",
+  "result": "no",
+  "evidence": "no: all outbound calls go through the Guzzle client built at app/Services/MagmaService.php:47-48 with 'timeout' => 15: MAGMA login (MagmaService.php:86) and data GETs (:157). Web push (MagmaService.php:365) uses Minishlink WebPush v11.0.1 (default 30 s timeout; the team passes $this->http). public/sw.js:70-113 only handles same-origin requests (sw.js:133 returns for other origins); blade fetches go to own /api/push/*.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": "MagmaService.php:365 passes the Guzzle Client as WebPush's 3rd constructor argument, which in minishlink/web-push is the ?int $timeout parameter; this may be a type error at runtime, but either way no untimed external call exists."
+}

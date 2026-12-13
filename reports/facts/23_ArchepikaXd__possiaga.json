@@ -257,7 +257,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "AbortSignal.timeout on magma.mjs:220, 233; hazard.mjs:74; server.mjs:93-94. Only the operator CLI login (cli.mjs:16) lacks a timeout - not the running app, noted as UNLISTED"
+      "evidence": "no: only untimed call is cli.mjs:16, the manual MAGMA login helper (`node cli.mjs login`, README.md:11), excluded like row 59. Runtime external calls timed: src/server.mjs:93-94 AbortSignal.timeout(5000); src/hazard.mjs:73-74 and src/magma.mjs:218-220,233 AbortSignal.timeout(15000).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=yes; manual token-fetch helper excluded (same as row 59)"
     },
     "I13": {
       "result": "no",

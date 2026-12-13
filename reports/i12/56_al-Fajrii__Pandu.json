@@ -1,0 +1,8 @@
+{
+  "folder": "56_al-Fajrii__Pandu",
+  "result": "yes",
+  "evidence": "api/magma/_auth.ts:56 (MAGMA stakeholder login POST) and api/magma/_auth.ts:105 (MAGMA data GET in fetchMagmaWithBearerRetry) call input.fetcher with no signal; the fetcher is globalThis.fetch (api/cron/sync-magma.ts:52, api/magma/_my-location.ts:68, _status.ts:44, _volcanoes.ts:75), and fetch has no default timeout. Other external calls are timed: src/features/safe-routing/auto/osrm.ts:37-43 (6 s AbortController), src/services/laharCorridorService.ts:277-278 (12 s), src/features/hazard-map/server/magma-client.ts:59-65 (4 s).",
+  "old": "yes",
+  "reason_if_changed": "",
+  "notes": "Old evidence cited lines 169/218; in the current checkout the same calls are at _auth.ts:56 and :105."
+}

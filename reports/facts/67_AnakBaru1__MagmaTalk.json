@@ -306,7 +306,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "all backend outbound httpx clients set timeouts (magma_client.py:328,1050,2216,2326; geocoder.py:156,209; routing_engine.py:437; ai_adapter.py:218,281; push_notifications.py:90,226); stampReportPhoto.ts:98-99 AbortController. Only the browser fetch to the team's own backend (api.ts:222) has none (noted, not counted)"
+      "evidence": "Backend httpx clients all set explicit timeouts (httpx default 5 s besides): MAGMA magma_client.py:326-328, :1049-1050, WMS :2214-2216, :2324-2326; geocoder.py:155-156, :208-209; Valhalla routing_engine.py:436-437; Gemini ai_adapter.py:218 (12 s), :281-283; push_notifications.py:226 (httpx) and webpush() at :84-90 with timeout=. Browser: Photon reverse geocode stampReportPhoto.ts:102 uses AbortController with 2.5 s timer (:98-99); lib/api.ts:222 fetch goes to the team's own backend (API_BASE_URL, api.ts:60-76). backend/scripts/test_*.py are test scripts (ASGI transport / test_paket2.py timeout=25).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "yes",

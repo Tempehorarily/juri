@@ -5,84 +5,306 @@
   "live_row": 107,
   "commit": "cfd6c2d 2026-12-13 23:28:10 +0700 (shallow, 1 commit)",
   "parts": [
-    {"path": "app/, routes/, bootstrap/, config/, database/, api/index.php", "stack": "php", "role": "backend"},
-    {"path": "public/js/*.js, resources/views/siaga.blade.php, public/css/styles.css", "stack": "node", "role": "frontend"}
+    {
+      "path": "app/, routes/, bootstrap/, config/, database/, api/index.php",
+      "stack": "php",
+      "role": "backend"
+    },
+    {
+      "path": "public/js/*.js, resources/views/siaga.blade.php, public/css/styles.css",
+      "stack": "node",
+      "role": "frontend"
+    }
   ],
   "deploy": "vercel.json (vercel-php runtime, all routes -> api/index.php -> public/index.php); APP_URL in vercel.json matches APP_URL in sheet. Procfile + nixpacks.toml also present (alternative).",
   "size": {
     "own_code_files": 45,
     "own_code_lines": 5611,
-    "generated_or_vendored_excluded": ["public/build/ (vite build output)", "config/*.php (Laravel skeleton)", "tests/ (for share calc)", "public/js/data.js (seed data table)", "JSON/Markdown/XML/TOML"]
+    "generated_or_vendored_excluded": [
+      "public/build/ (vite build output)",
+      "config/*.php (Laravel skeleton)",
+      "tests/ (for share calc)",
+      "public/js/data.js (seed data table)",
+      "JSON/Markdown/XML/TOML"
+    ]
   },
   "largest_files": [
-    {"path": "public/css/styles.css", "lines": 2079},
-    {"path": "public/js/app.js", "lines": 1165},
-    {"path": "public/js/data.js", "lines": 530},
-    {"path": "database/seeders/VolcanoSeeder.php", "lines": 295},
-    {"path": "app/Services/MagmaApiService.php", "lines": 268}
+    {
+      "path": "public/css/styles.css",
+      "lines": 2079
+    },
+    {
+      "path": "public/js/app.js",
+      "lines": 1165
+    },
+    {
+      "path": "public/js/data.js",
+      "lines": 530
+    },
+    {
+      "path": "database/seeders/VolcanoSeeder.php",
+      "lines": 295
+    },
+    {
+      "path": "app/Services/MagmaApiService.php",
+      "lines": 268
+    }
   ],
-  "tests": {"present": true, "files": 4, "covers_core_logic": true, "own_test_cases": 28, "assertions_approx": 58, "note": "tests/Feature/VolcanoApiTest.php (16 cases), tests/Unit/MagmaAuthServiceTest.php (12 cases); ExampleTest files excluded"},
-  "ci_or_lint": {"ci": false, "lint_or_format_config": true, "note": ".editorconfig; laravel/pint in require-dev but no CI"},
-  "lockfile": {"present": true, "paths": ["composer.lock", "package-lock.json"]},
-  "env_template": {"present": true, "path": ".env.example"},
-  "secrets": {"tool": "gitleaks", "hits": []},
-  "client_side_magma": {"found": false, "evidence": ["public/js/api-integration.js:13 API_BASE_URL='/api' (own backend only)", "MAGMA calls server-side in app/Services/MagmaApiService.php:124 and MagmaAuthService.php:67"]},
+  "tests": {
+    "present": true,
+    "files": 4,
+    "covers_core_logic": true,
+    "own_test_cases": 28,
+    "assertions_approx": 58,
+    "note": "tests/Feature/VolcanoApiTest.php (16 cases), tests/Unit/MagmaAuthServiceTest.php (12 cases); ExampleTest files excluded"
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": true,
+    "note": ".editorconfig; laravel/pint in require-dev but no CI"
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "composer.lock",
+      "package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "public/js/api-integration.js:13 API_BASE_URL='/api' (own backend only)",
+      "MAGMA calls server-side in app/Services/MagmaApiService.php:124 and MagmaAuthService.php:67"
+    ]
+  },
   "public_admin_routes": [],
   "public_upload_routes": [],
-  "input_validation": {"where": ["VolcanoController.php:166 level bounds 1-4", "VolcanoController.php:117 code checked against DB before outbound use"], "upload_limits": "n/a"},
+  "input_validation": {
+    "where": [
+      "VolcanoController.php:166 level bounds 1-4",
+      "VolcanoController.php:117 code checked against DB before outbound use"
+    ],
+    "upload_limits": "n/a"
+  },
   "outbound_calls": [
-    {"file": "app/Services/MagmaApiService.php", "line": 124, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "app/Services/MagmaAuthService.php", "line": 67, "timeout": true, "error_handled": true, "response_checked": true}
+    {
+      "file": "app/Services/MagmaApiService.php",
+      "line": 124,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "app/Services/MagmaAuthService.php",
+      "line": 67,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
   ],
   "empty_catch_sites": [
-    {"file": "public/js/app.js", "line": 190, "note": "localStorage write, best-effort"},
-    {"file": "public/js/app.js", "line": 210, "note": "prefs write, best-effort"}
+    {
+      "file": "public/js/app.js",
+      "line": 190,
+      "note": "localStorage write, best-effort"
+    },
+    {
+      "file": "public/js/app.js",
+      "line": 210,
+      "note": "prefs write, best-effort"
+    }
   ],
-  "architecture": {"layers_present": ["controller", "service (MagmaApiService, MagmaAuthService)", "models", "migrations"], "data_logic_inside_ui_or_routes": false, "evidence": ["app/Services/MagmaApiService.php", "app/Http/Controllers/Api/VolcanoController.php"]},
+  "architecture": {
+    "layers_present": [
+      "controller",
+      "service (MagmaApiService, MagmaAuthService)",
+      "models",
+      "migrations"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "app/Services/MagmaApiService.php",
+      "app/Http/Controllers/Api/VolcanoController.php"
+    ]
+  },
   "hardcoded_env_values": [],
-  "junk_committed": [{"path": "public/build/", "kind": "vite build output (only used by unused welcome.blade.php)"}],
-  "entry_points_resolve": {"ok": true, "broken": []},
-  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [
-    {"rule": "laravel-cookie-null-domain / laravel-cookie-secure-set", "file": "config/session.php", "line": 130, "severity": "ERROR (skeleton default, not injection/TLS)"},
-    {"rule": "insecure-innerhtml / insecure-document-method", "file": "public/js/app.js", "line": 884, "severity": "ERROR (static seed/level data, no user/API input)"},
-    {"rule": "insecure-innerhtml", "file": "public/js/app.js", "line": 1000, "severity": "ERROR (static guidance text)"},
-    {"rule": "insecure-innerhtml", "file": "public/js/app.js", "line": 1044, "severity": "ERROR (static guidance text)"},
-    {"rule": "insecure-innerhtml", "file": "public/js/app.js", "line": 1070, "severity": "ERROR (static kit data)"},
-    {"rule": "insecure-innerhtml", "file": "public/js/app.js", "line": 1233, "severity": "ERROR (static level actions)"}
-  ]},
-  "osv": {"db_version": "pinned offline", "high_or_critical_direct": []},
+  "junk_committed": [
+    {
+      "path": "public/build/",
+      "kind": "vite build output (only used by unused welcome.blade.php)"
+    }
+  ],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": [
+      {
+        "rule": "laravel-cookie-null-domain / laravel-cookie-secure-set",
+        "file": "config/session.php",
+        "line": 130,
+        "severity": "ERROR (skeleton default, not injection/TLS)"
+      },
+      {
+        "rule": "insecure-innerhtml / insecure-document-method",
+        "file": "public/js/app.js",
+        "line": 884,
+        "severity": "ERROR (static seed/level data, no user/API input)"
+      },
+      {
+        "rule": "insecure-innerhtml",
+        "file": "public/js/app.js",
+        "line": 1000,
+        "severity": "ERROR (static guidance text)"
+      },
+      {
+        "rule": "insecure-innerhtml",
+        "file": "public/js/app.js",
+        "line": 1044,
+        "severity": "ERROR (static guidance text)"
+      },
+      {
+        "rule": "insecure-innerhtml",
+        "file": "public/js/app.js",
+        "line": 1070,
+        "severity": "ERROR (static kit data)"
+      },
+      {
+        "rule": "insecure-innerhtml",
+        "file": "public/js/app.js",
+        "line": 1233,
+        "severity": "ERROR (static level actions)"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline",
+    "high_or_critical_direct": []
+  },
   "demo_url_scheme": "https",
   "docs_dependency_scan_present": true,
   "mistakes_checked": {
-    "I1": {"result": "no", "evidence": "gitleaks 0 hits; .env.example values are placeholders (your-...); no hard-coded logins in client JS"},
-    "I2": {"result": "no", "evidence": ".env.example present with MAGMA_APP_ID/MAGMA_APP_SECRET placeholders"},
-    "I3": {"result": "no", "evidence": "routes/api.php:7-17 only GET volcano read endpoints + /user behind auth:sanctum; no admin functions"},
-    "I4": {"result": "no", "evidence": "no upload routes in routes/api.php or routes/web.php"},
-    "I5": {"result": "no", "evidence": "only path params: level bounded at VolcanoController.php:166 (int typed); code used in Eloquent where (bound) and checked to exist at VolcanoController.php:117 before outbound use at MagmaApiService.php:77; no body input"},
-    "I6": {"result": "no", "evidence": "APP_URL https://magma-mocha.vercel.app/"},
-    "I7": {"result": "no", "evidence": "browser JS calls only same-origin /api (api-integration.js:13,34); credentials read from env in config/magma.php:29-30"},
-    "I8": {"result": "no", "evidence": "osv: 0 vulns"},
-    "I9": {"result": "no", "evidence": "security-audit-report.json at repo root is a composer audit result (advisories empty); npm deps are devDependencies only. Not referenced in README (borderline)"},
-    "I10": {"result": "no", "evidence": "semgrep innerHTML hits app.js:884/1000/1044/1070/1233 render static seed/guidance data only; session.php:130 is skeleton cookie config; vercel.json APP_DEBUG=false; no CORS change"},
-    "I11": {"result": "no", "evidence": "MagmaApiService.php:111-161 and MagmaAuthService.php:51-100 try/catch with logging; frontend fetches wrapped in try/catch (api-integration.js:30-77)"},
-    "I12": {"result": "no", "evidence": "Http::timeout(30) MagmaApiService.php:124; Http::timeout(10) MagmaAuthService.php:67; browser fetches are same-origin to own API"},
-    "I13": {"result": "no", "evidence": "backend fallbacks log (MagmaApiService.php:54,63,154); JS catches log console.error and call showError/alert (api-integration.js:61,72); empty catches app.js:190,210 are localStorage writes (best-effort). Seed-data-as-Live issue recorded as UNLISTED/MOCK-DATA (not a silent catch: app.js:438 logs and is not in a catch)"},
-    "I14": {"result": "no", "evidence": "MAGMA fields accessed with ?? defaults (MagmaApiService.php:196-209, 280-290), token checked with isset (MagmaAuthService.php:74); frontend filters invalid items (app.js:493-504) and throws on empty"},
-    "I15": {"result": "no", "evidence": "service layer app/Services/MagmaApiService.php used by controller VolcanoController.php:29,129; models in app/Models"},
-    "I16": {"result": "yes", "evidence": "public/js/app.js 1165 scc code lines (>800); JavaScript = 1946/7447 (26.1%) of raw scc total, 1416/5611 (25.2%) after excluding config skeleton, tests, build output, data.js and non-code formats -> >=25% either way (borderline)"},
-    "I17": {"result": "yes", "evidence": "public/build/ committed (vite build output: assets/app-BvRk9kiK.js, manifest.json), not in .gitignore; only referenced by unused welcome.blade.php:13"},
-    "I18": {"result": "no", "evidence": "MAGMA base URL via env with fallback config/magma.php:28; frontend uses relative /api (api-integration.js:13); vercel.json APP_URL is deploy config"},
-    "I19": {"result": "no", "evidence": "composer.lock and package-lock.json present"},
-    "I20": {"result": "no", "evidence": "Procfile/nixpacks.toml use artisan migrate/serve (artisan exists); api/index.php:3 requires public/index.php (exists); npm build -> vite.config.js exists; README has no run commands"}
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 0 hits; .env.example values are placeholders (your-...); no hard-coded logins in client JS"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example present with MAGMA_APP_ID/MAGMA_APP_SECRET placeholders"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "routes/api.php:7-17 only GET volcano read endpoints + /user behind auth:sanctum; no admin functions"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "no upload routes in routes/api.php or routes/web.php"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "only path params: level bounded at VolcanoController.php:166 (int typed); code used in Eloquent where (bound) and checked to exist at VolcanoController.php:117 before outbound use at MagmaApiService.php:77; no body input"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://magma-mocha.vercel.app/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "browser JS calls only same-origin /api (api-integration.js:13,34); credentials read from env in config/magma.php:29-30"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv: 0 vulns"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "security-audit-report.json at repo root is a composer audit result (advisories empty); npm deps are devDependencies only. Not referenced in README (borderline)"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep innerHTML hits app.js:884/1000/1044/1070/1233 render static seed/guidance data only; session.php:130 is skeleton cookie config; vercel.json APP_DEBUG=false; no CORS change"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "MagmaApiService.php:111-161 and MagmaAuthService.php:51-100 try/catch with logging; frontend fetches wrapped in try/catch (api-integration.js:30-77)"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "External calls checked: MAGMA data GET app/Services/MagmaApiService.php:124 (Http::timeout(self::REQUEST_TIMEOUT)=30 s, const at :15); MAGMA login POST app/Services/MagmaAuthService.php:67 (Http::timeout(10)). Browser fetches public/js/api-integration.js:34,85,106,125,144 go to own backend (API_BASE_URL='/api' at :13), not external. Http::fake only in tests.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "backend fallbacks log (MagmaApiService.php:54,63,154); JS catches log console.error and call showError/alert (api-integration.js:61,72); empty catches app.js:190,210 are localStorage writes (best-effort). Seed-data-as-Live issue recorded as UNLISTED/MOCK-DATA (not a silent catch: app.js:438 logs and is not in a catch)"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "MAGMA fields accessed with ?? defaults (MagmaApiService.php:196-209, 280-290), token checked with isset (MagmaAuthService.php:74); frontend filters invalid items (app.js:493-504) and throws on empty"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "service layer app/Services/MagmaApiService.php used by controller VolcanoController.php:29,129; models in app/Models"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "public/js/app.js 1165 scc code lines (>800); JavaScript = 1946/7447 (26.1%) of raw scc total, 1416/5611 (25.2%) after excluding config skeleton, tests, build output, data.js and non-code formats -> >=25% either way (borderline)"
+    },
+    "I17": {
+      "result": "yes",
+      "evidence": "public/build/ committed (vite build output: assets/app-BvRk9kiK.js, manifest.json), not in .gitignore; only referenced by unused welcome.blade.php:13"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "MAGMA base URL via env with fallback config/magma.php:28; frontend uses relative /api (api-integration.js:13); vercel.json APP_URL is deploy config"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "composer.lock and package-lock.json present"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "Procfile/nixpacks.toml use artisan migrate/serve (artisan exists); api/index.php:3 requires public/index.php (exists); npm build -> vite.config.js exists; README has no run commands"
+    }
   },
   "practices_checked": {
-    "P1": {"result": "no", "evidence": "bootstrap/app.php:15-17 middleware empty; routes/api.php has no throttle; Laravel 11+ does not add api throttle by default"},
-    "P2": {"result": "no", "evidence": "no headers in vercel.json or app code; no CSRF/security header middleware added"},
-    "P3": {"result": "no", "evidence": "no FormRequest/validator; only one manual bounds check VolcanoController.php:166"},
-    "P4": {"result": "yes", "evidence": "deployed part per vercel.json (api/index.php -> Laravel): central exception handler configured bootstrap/app.php:18-21 (JSON rendering for api/*); structured Log::error/warning in MagmaApiService.php:54,144,154 and MagmaAuthService.php:88,95; vercel.json LOG_CHANNEL=stderr (borderline: framework handler with config)"},
-    "P5": {"result": "yes", "evidence": "tests/Feature/VolcanoApiTest.php 16 cases (lines 31-357) + tests/Unit/MagmaAuthServiceTest.php 12 cases (lines 33-174) = 28 cases, ~58 assertions, calling own routes/services"},
-    "P6": {"result": "no", "evidence": "no .github/ or other CI config"},
-    "P7": {"result": "yes", "evidence": "bootstrap/app.php:13 health: '/up' enabled; vercel.json routes all paths to api/index.php so it is reachable in the deployed part"}
+    "P1": {
+      "result": "no",
+      "evidence": "bootstrap/app.php:15-17 middleware empty; routes/api.php has no throttle; Laravel 11+ does not add api throttle by default"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "no headers in vercel.json or app code; no CSRF/security header middleware added"
+    },
+    "P3": {
+      "result": "no",
+      "evidence": "no FormRequest/validator; only one manual bounds check VolcanoController.php:166"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "deployed part per vercel.json (api/index.php -> Laravel): central exception handler configured bootstrap/app.php:18-21 (JSON rendering for api/*); structured Log::error/warning in MagmaApiService.php:54,144,154 and MagmaAuthService.php:88,95; vercel.json LOG_CHANNEL=stderr (borderline: framework handler with config)"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "tests/Feature/VolcanoApiTest.php 16 cases (lines 31-357) + tests/Unit/MagmaAuthServiceTest.php 12 cases (lines 33-174) = 28 cases, ~58 assertions, calling own routes/services"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/ or other CI config"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "bootstrap/app.php:13 health: '/up' enabled; vercel.json routes all paths to api/index.php so it is reachable in the deployed part"
+    }
   },
   "unlisted": [
     "Frontend shows hard-coded seed volcano data (public/js/data.js, invented statuses/seismic summaries/history) when the API returns no usable data, with apiError=false and lastSyncedAt=now (app.js:437-447); renderSourceStatus labels historical_database/seed as 'Live' (app.js:585-589). Stale/fake data presented as live.",
@@ -93,7 +315,10 @@
     "Test pages public/test-direct-access.html, public/test-kit-icons.html and test_integration.php committed to the public web root / repo root.",
     "_archived_source_images/ (42 unused jpgs) committed."
   ],
-  "flags": ["MOCK-DATA", "NO-HISTORY"],
+  "flags": [
+    "MOCK-DATA",
+    "NO-HISTORY"
+  ],
   "notes": [
     "README is only a project-structure description; no install/run steps, no AI disclosure, no component list.",
     "VolcanoSeeder.php seeds invented volcano levels (e.g. Semeru Awas) with fabricated source_url values; served as 'historical_database' fallback when MAGMA fails, and the UI labels that source 'Live'.",

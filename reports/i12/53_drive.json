@@ -1,0 +1,8 @@
+{
+  "folder": "53_drive",
+  "result": "no",
+  "evidence": "Backend: backend/src/magma/auth.ts:98 AbortSignal.timeout(10_000), magma/reports.ts:396-403 and magma/geoprofile.ts:270-277 AbortSignal.timeout(10s default), resident-auth.ts:32-33 AbortSignal.timeout(8000), alert-push.ts:41-47 web-push sendNotification with options timeout 5000. Frontend external calls: services/hazardService.ts:131-139 (BMKG, AbortController timer) and :233-242 (MAGMA proxy, AbortController timer), leaderboardService.ts:152-162 (AbortController timer), geosagaApi.ts:177-184 (8s). Untimed browser fetches App.tsx:202, packStore.ts:163 (validated '/assets/packs/' same-origin), emergencyAlerts, geolearnAdmin, WebPushDemoControls are own-backend/same-origin, not external.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

@@ -273,7 +273,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "magma_client.py:417 timeout=15.0; route.py:36 timeout=10.0; dio_client.dart:21-22 connect/receive 15s"
+      "evidence": "External calls checked: MAGMA/ESDM via shared httpx.AsyncClient at server/app/services/magma_client.py:416-417 (timeout=15.0; WAF warmup, login and data calls all use _get_http_client); OSRM routing at server/app/api/v1/route.py:36 (httpx.AsyncClient timeout=10.0). Flutter app only calls own backend via Dio (app/lib/core/network/dio_client.dart:18-22, baseUrl=apiBaseUrl, connect/receive 15 s). OSM tiles and MAGMA WMS/legend images are loaded by flutter_map/image widgets, no explicit call.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "no",

@@ -1,0 +1,8 @@
+{
+  "folder": "38_fadhilr2__magma_api_hack",
+  "result": "no",
+  "evidence": "External calls checked: backend/app/magma/client.py:168 MAGMA GET via httpx.AsyncClient built with timeout=TIMEOUT_S (10s) at :79-81; MAGMA login backend/app/magma/token_store.py:180 uses the same client (passed in at client.py:158 and :190); backend/app/localise/wilayah.py:55 GET via httpx.AsyncClient with timeout 8s at :42 (httpx also has a finite 5s default). frontend/src/api/client.ts:41 fetch goes to the team's own backend (relative path). backend/scripts/*.py contain no own HTTP calls (they reuse the backend client); no requests/urllib/aiohttp usage found.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

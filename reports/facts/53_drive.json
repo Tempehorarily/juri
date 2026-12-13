@@ -335,7 +335,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "all external calls have timeouts: auth.ts:98, reports.ts:403, geoprofile.ts:277, resident-auth.ts:33, alert-push.ts:43, hazardService.ts:131-139, leaderboardService.ts:152, geosagaApi.ts:177. Only same-origin browser fetches packStore.ts:163, App.tsx:202 lack one (UNLISTED)"
+      "evidence": "Backend: backend/src/magma/auth.ts:98 AbortSignal.timeout(10_000), magma/reports.ts:396-403 and magma/geoprofile.ts:270-277 AbortSignal.timeout(10s default), resident-auth.ts:32-33 AbortSignal.timeout(8000), alert-push.ts:41-47 web-push sendNotification with options timeout 5000. Frontend external calls: services/hazardService.ts:131-139 (BMKG, AbortController timer) and :233-242 (MAGMA proxy, AbortController timer), leaderboardService.ts:152-162 (AbortController timer), geosagaApi.ts:177-184 (8s). Untimed browser fetches App.tsx:202, packStore.ts:163 (validated '/assets/packs/' same-origin), emergencyAlerts, geolearnAdmin, WebPushDemoControls are own-backend/same-origin, not external.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "no",

@@ -1,0 +1,103 @@
+{
+  "team": "Magma Mia!",
+  "folder": "6_wise78__rantai-siaga",
+  "row_original": 6,
+  "live_row": 6,
+  "commit": "af75786 2026-12-13 12:27:01 +0700",
+  "parts": [
+    {"path": "backend/ (pyproject.toml at root)", "stack": "python", "role": "backend"},
+    {"path": "frontend/", "stack": "node", "role": "frontend"}
+  ],
+  "size": {
+    "own_code_files": 156,
+    "own_code_lines": 10104,
+    "generated_or_vendored_excluded": ["data/profiles/profiles.json (data)", "data/desa/*.geojson (data)", "backend/tests/fixtures + data/fixtures (recorded MAGMA/BMKG responses)", "uv.lock", "frontend/package-lock.json", "docs/*.md"]
+  },
+  "largest_files": [
+    {"path": "frontend/src/routes/BpbdDashboard.tsx", "lines": 355},
+    {"path": "backend/app/domain/dashboard.py", "lines": 313},
+    {"path": "backend/app/magma/client.py", "lines": 272},
+    {"path": "frontend/src/routes/PetugasAdmin.tsx", "lines": 265},
+    {"path": "backend/app/models.py", "lines": 243}
+  ],
+  "tests": {"present": true, "files": 70, "covers_core_logic": true, "backend_cases": 216, "backend_asserts": 514, "frontend_cases": 47, "frontend_expects": 109},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": true},
+  "lockfile": {"present": true, "paths": ["uv.lock", "frontend/package-lock.json"]},
+  "env_template": {"present": true, "path": ".env.example"},
+  "secrets": {"tool": "gitleaks", "hits": [{"file": "backend/tests/api/conftest.py", "line": 28, "kind": "generic-api-key (test dummy SMS gateway token)", "real_or_placeholder": "placeholder (test fixture, listed in .gitleaksignore)"}]},
+  "client_side_magma": {"found": false, "evidence": ["frontend/src/components/DesaMap.tsx:6 public MAGMA WMS tile URL, no credentials (not I7)", "all /api/v2 calls go through backend/app/magma/client.py (server)"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["routes_public.py:51-57,71 (pydantic Field bounds, Query min/max, Path regex)", "routes_auth.py:24-26", "routes_bpbd.py:101-105,123-127", "routes_sms.py:16-22", "routes_petugas.py:16-17", "routes_gladi.py:14-15"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "backend/app/magma/client.py", "line": 202, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/app/magma/client.py", "line": 162, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/app/worker/jobs.py", "line": 174, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/app/worker/jobs.py", "line": 191, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/app/channels/ntfy.py", "line": 83, "timeout": true, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "frontend/src/routes/PetugasAdmin.tsx", "line": 76},
+    {"file": "frontend/src/routes/BpbdDashboard.tsx", "line": 110},
+    {"file": "frontend/src/routes/BpbdDashboard.tsx", "line": 123},
+    {"file": "frontend/src/routes/PublicHome.tsx", "line": 64},
+    {"file": "frontend/src/routes/PetugasAdmin.tsx", "line": 88}
+  ],
+  "architecture": {"layers_present": ["api routes (backend/app/api)", "domain/service (backend/app/domain)", "MAGMA client + parsers (backend/app/magma)", "worker (backend/app/worker)", "models (backend/app/models.py)", "frontend lib/api.ts"], "data_logic_inside_ui_or_routes": false, "evidence": ["routes_public.py:20 delegates to domain.dashboard.public_status", "routes_bpbd.py:169 delegates to domain.dashboard.overview"]},
+  "hardcoded_env_values": [
+    {"file": "frontend/src/components/DesaMap.tsx", "line": 6, "value_kind": "public MAGMA WMS tile endpoint (fixed public endpoint, not I18)"},
+    {"file": "backend/app/config.py", "line": 31, "value_kind": "public_base_url default localhost, overridable via env (not I18)"}
+  ],
+  "junk_committed": [{"path": "frontend/frontend/public/icon-*.png", "kind": "stray duplicate folder of two icons (not on I17 list)"}],
+  "entry_points_resolve": {"ok": true, "broken": []},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [
+    {"rule": "python.lang.maintainability.useless-inner-function", "file": "backend/app/api/main.py", "line": 70, "severity": "ERROR (false positive: decorated middleware)"},
+    {"rule": "python.lang.maintainability.useless-inner-function", "file": "backend/app/db.py", "line": 13, "severity": "ERROR (maintainability, not injection/TLS)"}
+  ]},
+  "osv": {"db_version": "pinned offline", "high_or_critical_direct": [], "note": "4 moderate (glob 11.1.0, minimatch 10.2.6) in frontend/package-lock.json via vite-plugin-pwa/workbox-build (build tooling, dev)"},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "notes": [
+    "Deploy: deploy/setup_vps.sh installs deploy/systemd/rantai-api.service + rantai-worker.service and deploy/Caddyfile (setup_vps.sh:45-52); frontend served as static dist by Caddy.",
+    "README and PDF manual say the judge password is in the submission form, not in the repo; scripts/run_local.sh:7 has local-only fallback passwords for replay mode (placeholders, not the live login).",
+    "docs/SECURITY.md:23-30 lists pip-audit and npm audit results.",
+    "No .github or other CI folder."
+  ],
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks only hit backend/tests/api/conftest.py:28 (dummy test token). README 'Akun juri' row says password is in the form; PDF manual (gs text) has no password; run_local.sh:7 local replay defaults only."},
+    "I2": {"result": "no", "evidence": ".env.example present with all Settings keys (config.py:13-33)."},
+    "I3": {"result": "no", "evidence": "admin_router routes_bpbd.py:98 + every handler Depends(admin_only) (routes_bpbd.py:110,128,141); require_roles in security.py:125-131 checks JWT cookie."},
+    "I4": {"result": "no", "evidence": "No upload routes in backend/app/api/*.py (read all 7 route files); SECURITY.md:17 'no file uploads'."},
+    "I5": {"result": "no", "evidence": "Pydantic models with bounds on every body (routes_public.py:51-53, routes_auth.py:24-26, routes_bpbd.py:101-105, routes_sms.py:16-18); Query/Path bounds routes_public.py:57,71; no uploads."},
+    "I6": {"result": "no", "evidence": "APP_URL https://rantai-siaga.eastasia.cloudapp.azure.com"},
+    "I7": {"result": "no", "evidence": "Frontend only calls own /api (lib/api.ts:33-38); DesaMap.tsx:6 is public MAGMA WMS tiles with no credentials (excluded by rule)."},
+    "I8": {"result": "no", "evidence": "osv: 4 moderate (max 6.9) in glob/minimatch, build tooling; 0 high/critical."},
+    "I9": {"result": "no", "evidence": "docs/SECURITY.md:23-30 pip-audit and npm audit results."},
+    "I10": {"result": "no", "evidence": "Only semgrep ERRORs are useless-inner-function (main.py:70, db.py:13): maintainability false positives, not injection/TLS/debug/CORS."},
+    "I11": {"result": "no", "evidence": "magma/client.py:166-168,203-204 wrap httpx errors; worker/runner.py:76-82 catches per job; ntfy.py:79-81; jobs.py:175,195-197."},
+    "I12": {"result": "no", "evidence": "client.py:102 timeout=20.0; jobs.py:170 timeout=20; ntfy.py:83 timeout=5; scripts/prepare_desa.py:34 timeout=120."},
+    "I13": {"result": "yes", "evidence": "frontend/src/routes/PetugasAdmin.tsx:76 `.catch(() => setRows([]))` on GET /api/bpbd/petugas, no log/no error state; result reaches user at PetugasAdmin.tsx:232-233 'Belum ada petugas terdaftar' shown as if the list were really empty."},
+    "I14": {"result": "no", "evidence": "parsers.py uses .get/isinstance in places (parse_status_date, wms.py:43-44); strict indexing failures raise and are caught+logged by runner.py:80-82 and recorded in PollJob.last_error, data marked stale; no crash path."},
+    "I15": {"result": "no", "evidence": "Separate domain layer (backend/app/domain/*), routes delegate (routes_public.py:20, routes_bpbd.py:169); frontend uses lib/api.ts."},
+    "I16": {"result": "no", "evidence": "scc --by-file: largest own logic file BpbdDashboard.tsx 325 code lines, dashboard.py 278; none >800."},
+    "I17": {"result": "no", "evidence": "No node_modules/dist/build/APK/zips/IDE/logs; docs/demo mp4 and PDF are allowed. Stray frontend/frontend/public icons noted as UNLISTED."},
+    "I18": {"result": "no", "evidence": "MAGMA base URL from env with default (config.py:17, .env.example); public_base_url env (config.py:31); DesaMap.tsx:6 fixed public WMS endpoint; vite proxy dev-only."},
+    "I19": {"result": "no", "evidence": "uv.lock (python runtime, fastapi 0.167.0 pinned) and frontend/package-lock.json present."},
+    "I20": {"result": "no", "evidence": "pyproject scripts map to existing app.worker.main:main, app.cli:init/seed (cli.py:11,21), app.api.main:serve (main.py:86); systemd ExecStart uses those; run_local.sh/.ps1 exist; npm scripts use installed tools."}
+  },
+  "practices_checked": {
+    "P1": {"result": "yes", "evidence": "security.py:56-80 RateLimiter + rate_limit dependency applied to public API routes_public.py:17,23,32,56,61,70, ack routes_petugas.py:36, gateway routes_sms.py:35, admin routes_bpbd.py:108 (not login-only). Deployed part: rantai-api via deploy/systemd/rantai-api.service (setup_vps.sh:45-51)."},
+    "P2": {"result": "yes", "evidence": "deploy/Caddyfile:5-13 HSTS/CSP/nosniff/X-Frame-Options, installed by deploy/setup_vps.sh:49; also api/main.py:70-78 header middleware and csrf_guard security.py:83-95 on auth/admin/POST routes."},
+    "P3": {"result": "yes", "evidence": "Pydantic request models used by handlers: routes_public.py:51-53,62; routes_auth.py:24-29; routes_bpbd.py:101-110; routes_sms.py:16-22; routes_petugas.py:16-27; routes_gladi.py:14-15."},
+    "P4": {"result": "yes", "evidence": "Logging configured api/main.py:89 and worker/main.py:61 (deployed via rantai-api/rantai-worker.service); central error handler for the worker in worker/runner.py:80-82,99-100 (log.exception + error recorded in PollJob.last_error, surfaced via health). API itself uses framework HTTPException only (borderline)."},
+    "P5": {"result": "yes", "evidence": "backend/tests: 216 def test_ cases, 514 assert lines calling own app modules (e.g. tests/domain/test_escalation.py:25-32); frontend vitest 47 cases, 109 expect."},
+    "P6": {"result": "no", "evidence": "No .github/workflows or other CI config in repo root listing."},
+    "P7": {"result": "yes", "evidence": "routes_public.py:44-48 GET /healthz (db, last_poll_ok, token), proxied in deploy/Caddyfile:20-22."}
+  },
+  "unlisted": [
+    "Stray duplicate folder frontend/frontend/public/ (two icons).",
+    "In-memory per-process rate limiter (fine with workers=1, resets on restart).",
+    "Other silent frontend catches judged best-effort/menu: BpbdDashboard.tsx:110 (runs list, follow-drill offer), :123 (scenario menu), PublicHome.tsx:64 (optional map colours, commented), PetugasAdmin.tsx:88 (search hits)."
+  ],
+  "flags": []
+}

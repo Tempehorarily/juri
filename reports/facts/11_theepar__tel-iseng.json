@@ -290,7 +290,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "magma/client.go:53 Timeout 20s; routing/valhalla.go:48 12s; fcm/client.go:26,32; mobile api_client.dart:159 .timeout(AppConfig.requestTimeout); volcano_krb.dart:85; offline_tiles_io.dart:271"
+      "evidence": "External calls checked: backend/internal/magma/client.go:105,236 via http.Client{Timeout: 20s} (client.go:52-53); backend/internal/routing/valhalla.go:68 via http.Client{Timeout: 12s} (:48); backend/internal/fcm/client.go:71 via oauth2 client with client.Timeout=10s (:32) and token client Timeout 8s (:26); mobile/lib/features/hazard/data/volcano_krb.dart:83-85 (gis.bnpb.go.id) .timeout(8s). Own-backend calls also timed: mobile/lib/core/network/api_client.dart:152 .timeout(AppConfig.requestTimeout); offline_tiles_io.dart:271,294 (60 s idle); vector_maps.dart:273-275 (6 s). tools/dataset/dataset/http.py:258 urlopen timeout=self.timeout (30 s default :112); tools/tiles/render_tiles.py:89-90 timeout=30. backend/cmd/server/main.go:291 is a local healthcheck (3 s).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "yes",

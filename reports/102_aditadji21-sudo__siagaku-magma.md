@@ -13,3 +13,8 @@ UNLISTED: the rate-limit dict is never pruned; static assets served by ASSETS ge
 Strength: Clean layered backend (routes/domain/client/store/runtime) with timeouts, error mapping, server-only MAGMA token reuse, real tests and CI with a dependency audit.
 Weakness: The Docker path is broken (requirements.txt is missing), and the 870-line single frontend file.
 Confidence: medium (P1 is borderline)   Not verified: runtime behaviour on Workers, history (shallow clone), whether the live app matches this commit.
+
+
+## I12 strict re-audit (14 Dec 2026)
+I12 changed no -> yes: frontend/sw.js:64 (tileCacheFirst): the service worker (registered at frontend/js/app.js:118) explicitly fetch()es external hosts routed to it at frontend/sw.js:75 (*.tile.openstreetmap.org tiles, magma.esdm.go.id/storage/, vsi.esdm.go.id/data/api/files/) with no signal/AbortController timer; browser fetch has no default timeout, so per clarification (b) an explicit SW fetch of external tiles without a timer is I12. Backend calls are all timed: runtime.py:136-139 (Worker fetch with AbortController + setTimeout), runtime.py:161,183 (httpx timeout), callers magma.py:84,105,127 and wms.py:86,162 pass timeout 15/20. Other browser fetches (app.js:134,146, papan.js:51,87,94,135) go to the team's own /api.
+**Nilai Implementasi: 8 -> 7.**

@@ -327,7 +327,8 @@
     },
     "I12": {
       "result": "no",
-      "evidence": "Http::timeout(10) MagmaService.php:85,1290; Http::timeout(4/5/6) WindWeatherService.php:33,80,128,216; ChatService.php:462 Http::timeout($timeout)"
+      "evidence": "External calls all use Laravel Http::timeout: MagmaService.php:85,1290 (10 s); WindWeatherService.php:33,80 (4 s), :128 (5 s), :216 (6 s); ChatService.php:462 Http::timeout($timeout) (config default 20, min 3, :447). Browser fetches in public/js/*.js and resources/js/sw.js go to same-origin /api/* or own static files (sw.js:407 skips cross-origin). file_get_contents at ChatService.php:524 and MagmaService.php:1386 read local files.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
     },
     "I13": {
       "result": "yes",

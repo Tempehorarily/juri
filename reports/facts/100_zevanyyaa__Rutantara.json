@@ -5,60 +5,248 @@
   "live_row": 99,
   "commit": "a0744dc 2026-12-14 00:12:28 +0700",
   "parts": [
-    {"path": "backend", "stack": "python", "role": "backend"},
-    {"path": "frontend", "stack": "other", "role": "frontend"}
+    {
+      "path": "backend",
+      "stack": "python",
+      "role": "backend"
+    },
+    {
+      "path": "frontend",
+      "stack": "other",
+      "role": "frontend"
+    }
   ],
-  "size": {"own_code_files": 317, "own_code_lines": 24538, "generated_or_vendored_excluded": ["frontend/shared/vendor/ (leaflet, chart.umd.min.js)", "backend/tests (counted separately, 2403 lines)", "docs/api/openapi.json (generated)", "backend/data/geo/*.geojson (data)"]},
+  "size": {
+    "own_code_files": 317,
+    "own_code_lines": 24538,
+    "generated_or_vendored_excluded": [
+      "frontend/shared/vendor/ (leaflet, chart.umd.min.js)",
+      "backend/tests (counted separately, 2403 lines)",
+      "docs/api/openapi.json (generated)",
+      "backend/data/geo/*.geojson (data)"
+    ]
+  },
   "largest_files": [
-    {"path": "backend/app/domain/routing/open_area.py", "lines": 765},
-    {"path": "frontend/public/js/index.js", "lines": 679},
-    {"path": "backend/app/domain/geohazard/service.py", "lines": 606},
-    {"path": "frontend/user/js/keluarga.js", "lines": 584},
-    {"path": "backend/migrations/versions/908a846da5ac_initial_schema.py", "lines": 548}
+    {
+      "path": "backend/app/domain/routing/open_area.py",
+      "lines": 765
+    },
+    {
+      "path": "frontend/public/js/index.js",
+      "lines": 679
+    },
+    {
+      "path": "backend/app/domain/geohazard/service.py",
+      "lines": 606
+    },
+    {
+      "path": "frontend/user/js/keluarga.js",
+      "lines": 584
+    },
+    {
+      "path": "backend/migrations/versions/908a846da5ac_initial_schema.py",
+      "lines": 548
+    }
   ],
-  "tests": {"present": true, "files": 18, "covers_core_logic": true, "test_cases": 178, "assertions": 353},
-  "ci_or_lint": {"ci": true, "lint_or_format_config": true},
-  "lockfile": {"present": false, "paths": []},
-  "env_template": {"present": true, "path": ".env.example"},
-  "secrets": {"tool": "gitleaks", "hits": []},
-  "client_side_magma": {"found": false, "evidence": ["frontend only links to magma.esdm.go.id (attribution) and calls own /api/v1/geohazard/* gateway; MAGMA login/token server-side in backend/app/domain/geohazard/service.py"]},
+  "tests": {
+    "present": true,
+    "files": 18,
+    "covers_core_logic": true,
+    "test_cases": 178,
+    "assertions": 353
+  },
+  "ci_or_lint": {
+    "ci": true,
+    "lint_or_format_config": true
+  },
+  "lockfile": {
+    "present": false,
+    "paths": []
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "frontend only links to magma.esdm.go.id (attribution) and calls own /api/v1/geohazard/* gateway; MAGMA login/token server-side in backend/app/domain/geohazard/service.py"
+    ]
+  },
   "public_admin_routes": [],
   "public_upload_routes": [],
-  "input_validation": {"where": ["pydantic schemas with Field bounds (schemas/auth.py:8-12, api/v1/public/geohazard.py:83-85, Query bounds in user/status.py:52-54)", "missing bounds: schemas/laporan.py:10-16 and 36-40 (lat/lon/deskripsi/jenis/status unbounded)"], "upload_limits": "n/a"},
+  "input_validation": {
+    "where": [
+      "pydantic schemas with Field bounds (schemas/auth.py:8-12, api/v1/public/geohazard.py:83-85, Query bounds in user/status.py:52-54)",
+      "missing bounds: schemas/laporan.py:10-16 and 36-40 (lat/lon/deskripsi/jenis/status unbounded)"
+    ],
+    "upload_limits": "n/a"
+  },
   "outbound_calls": [
-    {"file": "backend/app/domain/geohazard/service.py", "line": 143, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/app/ingestion/fetchers/base.py", "line": 29, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/app/domain/routing/open_area.py", "line": 474, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/app/domain/routing/engine.py", "line": 57, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/app/domain/routing/buildings.py", "line": 300, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/app/domain/routing/discovery.py", "line": 49, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/app/domain/geo/elevation.py", "line": 46, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "frontend/shared/js/core/api.js", "line": 191, "timeout": false, "error_handled": true, "response_checked": true}
+    {
+      "file": "backend/app/domain/geohazard/service.py",
+      "line": 143,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/ingestion/fetchers/base.py",
+      "line": 29,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/domain/routing/open_area.py",
+      "line": 474,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/domain/routing/engine.py",
+      "line": 57,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/domain/routing/buildings.py",
+      "line": 300,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/domain/routing/discovery.py",
+      "line": 49,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/domain/geo/elevation.py",
+      "line": 46,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "frontend/shared/js/core/api.js",
+      "line": 191,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    }
   ],
   "empty_catch_sites": [
-    {"file": "backend/app/domain/geohazard/service.py", "line": 117},
-    {"file": "backend/app/api/v1/public/health.py", "line": 41},
-    {"file": "backend/app/main.py", "line": 116},
-    {"file": "frontend/admin/js/integrasi.js", "line": 13},
-    {"file": "frontend/admin/js/alert.js", "line": 41},
-    {"file": "frontend/admin/js/sumber.js", "line": 18},
-    {"file": "frontend/admin/js/zona.js", "line": 15},
-    {"file": "frontend/user/js/keluarga.js", "line": 568}
+    {
+      "file": "backend/app/domain/geohazard/service.py",
+      "line": 117
+    },
+    {
+      "file": "backend/app/api/v1/public/health.py",
+      "line": 41
+    },
+    {
+      "file": "backend/app/main.py",
+      "line": 116
+    },
+    {
+      "file": "frontend/admin/js/integrasi.js",
+      "line": 13
+    },
+    {
+      "file": "frontend/admin/js/alert.js",
+      "line": 41
+    },
+    {
+      "file": "frontend/admin/js/sumber.js",
+      "line": 18
+    },
+    {
+      "file": "frontend/admin/js/zona.js",
+      "line": 15
+    },
+    {
+      "file": "frontend/user/js/keluarga.js",
+      "line": 568
+    }
   ],
-  "architecture": {"layers_present": ["api routers", "services", "repositories", "domain", "models", "schemas", "ingestion"], "data_logic_inside_ui_or_routes": false, "evidence": ["backend/app/api/v1/router.py", "backend/app/services/", "backend/app/repositories/", "backend/app/domain/"]},
+  "architecture": {
+    "layers_present": [
+      "api routers",
+      "services",
+      "repositories",
+      "domain",
+      "models",
+      "schemas",
+      "ingestion"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/app/api/v1/router.py",
+      "backend/app/services/",
+      "backend/app/repositories/",
+      "backend/app/domain/"
+    ]
+  },
   "hardcoded_env_values": [
-    {"file": "backend/run_server.ps1", "line": 3, "value_kind": "absolute local Windows path (C:\\Users\\<redacted>\\...) in Set-Location, no override"},
-    {"file": "backend/app/domain/geohazard/normalize.py", "line": 11, "value_kind": "MAGMA host constant, used as deliberate allowlist (official_path in service.py:61-64) - not counted"}
+    {
+      "file": "backend/run_server.ps1",
+      "line": 3,
+      "value_kind": "absolute local Windows path (C:\\Users\\<redacted>\\...) in Set-Location, no override"
+    },
+    {
+      "file": "backend/app/domain/geohazard/normalize.py",
+      "line": 11,
+      "value_kind": "MAGMA host constant, used as deliberate allowlist (official_path in service.py:61-64) - not counted"
+    }
   ],
   "junk_committed": [],
-  "entry_points_resolve": {"ok": true, "broken": []},
-  "semgrep": {"rules_version": "tools/semgrep-rules @ 42b26ef1bb1f6335270e25cc27133deb16edd416 (semgrep 1.180.0)", "findings": [
-    {"rule": "insecure-innerhtml / insecure-document-method (96 each)", "file": "frontend/admin/js/pengguna.js", "line": 15, "severity": "ERROR"},
-    {"rule": "sqlalchemy-execute-raw-query", "file": "backend/app/domain/geohazard/magma_store.py", "line": 115, "severity": "ERROR"},
-    {"rule": "sqlalchemy-execute-raw-query", "file": "backend/app/domain/geohazard/magma_store.py", "line": 116, "severity": "ERROR"},
-    {"rule": "useless-inner-function", "file": "backend/app/core/exceptions.py", "line": 65, "severity": "ERROR"}
-  ]},
-  "osv": {"db_version": "pinned offline db (see reports/tools.json)", "high_or_critical_direct": [], "note": "osv-scanner: 'No package sources found' (requirements/base.txt not detected; only >= ranges, no lockfile)"},
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "tools/semgrep-rules @ 42b26ef1bb1f6335270e25cc27133deb16edd416 (semgrep 1.180.0)",
+    "findings": [
+      {
+        "rule": "insecure-innerhtml / insecure-document-method (96 each)",
+        "file": "frontend/admin/js/pengguna.js",
+        "line": 15,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "sqlalchemy-execute-raw-query",
+        "file": "backend/app/domain/geohazard/magma_store.py",
+        "line": 115,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "sqlalchemy-execute-raw-query",
+        "file": "backend/app/domain/geohazard/magma_store.py",
+        "line": 116,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "useless-inner-function",
+        "file": "backend/app/core/exceptions.py",
+        "line": 65,
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline db (see reports/tools.json)",
+    "high_or_critical_direct": [],
+    "note": "osv-scanner: 'No package sources found' (requirements/base.txt not detected; only >= ranges, no lockfile)"
+  },
   "demo_url_scheme": "https",
   "docs_dependency_scan_present": false,
   "notes": [
@@ -70,35 +258,117 @@
     "MAGMA token cached and reused; login path hidden from httpx logs; stale-on-error cache with explicit state field."
   ],
   "mistakes_checked": {
-    "I1": {"result": "no", "evidence": "gitleaks 0 hits; .env.example values are placeholders; seed demo password (backend/app/db/seed/demo.py:76, README demo table) is server-side seed marked local-only, not a proven live-app login; MAGMA keys only in server settings (config/settings.py:111-113)"},
-    "I2": {"result": "no", "evidence": ".env.example present with all variables; backend/config/magma.example.json"},
-    "I3": {"result": "no", "evidence": "every admin route has Depends(require(Aksi...)) e.g. api/v1/admin/users.py:33, misc.py:41-199; ws/admin_live.py:24-26 checks role; integrasi/router.py:28 requires API key/JWT"},
-    "I4": {"result": "N/A", "evidence": "no UploadFile/File() route anywhere in backend/app (grep), no upload feature"},
-    "I5": {"result": "yes", "evidence": "backend/app/schemas/laporan.py:13-16 and 36-40 LaporIn/CheckInIn lat/lon/deskripsi/pesan/status/jenis have no bounds or length limits; lat/lon used in query logic at api/v1/user/lapor.py:44-46 (BencanaRepository.aktif_dekat) and stored at lapor.py:24-33"},
-    "I6": {"result": "no", "evidence": "APP_URL https://magma.sambungtali.com/app/public/login.html"},
-    "I7": {"result": "no", "evidence": "frontend only links to magma.esdm.go.id (layout.js:27, index.html:169) and calls own /api/v1/geohazard gateway (index.js:577); WMS proxied via backend (index.js:370)"},
-    "I8": {"result": "UNVERIFIABLE", "evidence": "osv.json: 'No package sources found'; requirements use >= ranges only, no lockfile to check"},
-    "I9": {"result": "yes", "evidence": "no dependency scan result in README/docs/SECURITY.md; only a CI job .github/workflows/security-scan.yml (pip-audit '|| true'), no result documented"},
-    "I10": {"result": "yes", "evidence": "semgrep ERROR insecure-innerhtml frontend/admin/js/pengguna.js:15; line 18 inserts u.nama unescaped, nama is user-controlled at public registration (schemas/auth.py:11, only length 1-120) -> stored HTML injection in admin page (CSP script-src 'self' at core/middleware.py:56-63 mitigates script execution). magma_store.py:115-116 hits are false positives (parameterized)."},
-    "I11": {"result": "no", "evidence": "service.py:139-163 wraps all upstream errors into FeedError; routes map to 503/404 (public/geohazard.py:49-50,71-72); fetchers/base.py:63 handles transport errors; frontend calls wrapped in try/catch"},
-    "I12": {"result": "no", "evidence": "all backend outbound calls have timeouts: service.py:142-143, fetchers/base.py:30, open_area.py:474, engine.py:57, buildings.py:300, discovery.py:49, elevation.py:46, email.py:35, push.py:58. (Browser api.js:191 fetch to own same-origin API has no timeout: noted UNLISTED)"},
-    "I13": {"result": "no", "evidence": "backend: service.py:117 is token-expiry hint only; health.py:41 optional sumber list; cached() returns explicit state/message on failure (service.py:211-226). Frontend admin loaders (alert.js:41, zona.js:15) leave list blank (not the 'Belum ada' empty message), and api.js:226-229 sets RT.conn offline on 5xx/network; no case found where a failure is shown as real empty data."},
-    "I14": {"result": "no", "evidence": "normalize.py:83-116 checks isinstance/len before access and raises ValueError('schema') caught in cached() (service.py:213-214); usgs_feed.py:28-31 guards json"},
-    "I15": {"result": "no", "evidence": "separate services/, repositories/, domain/ layers (api/v1/user/lapor.py:24 calls ReportService; services/report.py:31 uses repo)"},
-    "I16": {"result": "no", "evidence": "largest own file backend/app/domain/routing/open_area.py 765 raw lines (<800 code lines)"},
-    "I17": {"result": "no", "evidence": "survey junk section empty; no node_modules/dist/build/APK/IDE/log files in git ls-files; vendor leaflet/chart are runtime libs"},
-    "I18": {"result": "yes", "evidence": "backend/run_server.ps1:3 Set-Location to an absolute local Windows user path (redacted), no override. (normalize.py:11 MAGMA host is a deliberate allowlist, not counted)"},
-    "I19": {"result": "yes", "evidence": "backend/requirements/base.txt:1-29 and pyproject.toml dependencies only '>=' ranges, no lockfile (no poetry.lock/uv.lock/pinned file)"},
-    "I20": {"result": "no", "evidence": "Makefile targets point to existing paths (tests/unit, tests/integration, app.scheduler, app.worker, app.realtime/__main__.py); app/cli/__main__.py dispatches seed/create_admin used in README; Docker CMD gunicorn installed via requirements/prod.txt. run_server.ps1 path issue counted under I18 (same root cause)"}
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 0 hits; .env.example values are placeholders; seed demo password (backend/app/db/seed/demo.py:76, README demo table) is server-side seed marked local-only, not a proven live-app login; MAGMA keys only in server settings (config/settings.py:111-113)"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example present with all variables; backend/config/magma.example.json"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "every admin route has Depends(require(Aksi...)) e.g. api/v1/admin/users.py:33, misc.py:41-199; ws/admin_live.py:24-26 checks role; integrasi/router.py:28 requires API key/JWT"
+    },
+    "I4": {
+      "result": "N/A",
+      "evidence": "no UploadFile/File() route anywhere in backend/app (grep), no upload feature"
+    },
+    "I5": {
+      "result": "yes",
+      "evidence": "backend/app/schemas/laporan.py:13-16 and 36-40 LaporIn/CheckInIn lat/lon/deskripsi/pesan/status/jenis have no bounds or length limits; lat/lon used in query logic at api/v1/user/lapor.py:44-46 (BencanaRepository.aktif_dekat) and stored at lapor.py:24-33"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://magma.sambungtali.com/app/public/login.html"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "frontend only links to magma.esdm.go.id (layout.js:27, index.html:169) and calls own /api/v1/geohazard gateway (index.js:577); WMS proxied via backend (index.js:370)"
+    },
+    "I8": {
+      "result": "UNVERIFIABLE",
+      "evidence": "osv.json: 'No package sources found'; requirements use >= ranges only, no lockfile to check"
+    },
+    "I9": {
+      "result": "yes",
+      "evidence": "no dependency scan result in README/docs/SECURITY.md; only a CI job .github/workflows/security-scan.yml (pip-audit '|| true'), no result documented"
+    },
+    "I10": {
+      "result": "yes",
+      "evidence": "semgrep ERROR insecure-innerhtml frontend/admin/js/pengguna.js:15; line 18 inserts u.nama unescaped, nama is user-controlled at public registration (schemas/auth.py:11, only length 1-120) -> stored HTML injection in admin page (CSP script-src 'self' at core/middleware.py:56-63 mitigates script execution). magma_store.py:115-116 hits are false positives (parameterized)."
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "service.py:139-163 wraps all upstream errors into FeedError; routes map to 503/404 (public/geohazard.py:49-50,71-72); fetchers/base.py:63 handles transport errors; frontend calls wrapped in try/catch"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "All external calls are backend httpx with explicit timeouts: MAGMA/geohazard backend/app/domain/geohazard/service.py:142-143 (asyncio.timeout + httpx.Timeout); FDSN/BMKG/USGS fetchers backend/app/ingestion/fetchers/base.py:30,50 (client + per-call timeout); OSRM engine.py:57; Overpass buildings.py:300, open_area.py:474, discovery.py:49; elevation elevation.py:46 (8 s); web push push.py:58 (timeout=10); SMTP email.py:35. Browser fetches (shared/js/core/api.js:191,317, public/js/index.js:49, admin/js/shell.js:145, pwa/sw.js:49-60) go only to the team's own same-origin API/pages (API_BASE '/api/v1', sw.js returns early for other origins) so they are not I12.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "backend: service.py:117 is token-expiry hint only; health.py:41 optional sumber list; cached() returns explicit state/message on failure (service.py:211-226). Frontend admin loaders (alert.js:41, zona.js:15) leave list blank (not the 'Belum ada' empty message), and api.js:226-229 sets RT.conn offline on 5xx/network; no case found where a failure is shown as real empty data."
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "normalize.py:83-116 checks isinstance/len before access and raises ValueError('schema') caught in cached() (service.py:213-214); usgs_feed.py:28-31 guards json"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "separate services/, repositories/, domain/ layers (api/v1/user/lapor.py:24 calls ReportService; services/report.py:31 uses repo)"
+    },
+    "I16": {
+      "result": "no",
+      "evidence": "largest own file backend/app/domain/routing/open_area.py 765 raw lines (<800 code lines)"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "survey junk section empty; no node_modules/dist/build/APK/IDE/log files in git ls-files; vendor leaflet/chart are runtime libs"
+    },
+    "I18": {
+      "result": "yes",
+      "evidence": "backend/run_server.ps1:3 Set-Location to an absolute local Windows user path (redacted), no override. (normalize.py:11 MAGMA host is a deliberate allowlist, not counted)"
+    },
+    "I19": {
+      "result": "yes",
+      "evidence": "backend/requirements/base.txt:1-29 and pyproject.toml dependencies only '>=' ranges, no lockfile (no poetry.lock/uv.lock/pinned file)"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "Makefile targets point to existing paths (tests/unit, tests/integration, app.scheduler, app.worker, app.realtime/__main__.py); app/cli/__main__.py dispatches seed/create_admin used in README; Docker CMD gunicorn installed via requirements/prod.txt. run_server.ps1 path issue counted under I18 (same root cause)"
+    }
   },
   "practices_checked": {
-    "P1": {"result": "no", "evidence": "No deploy config file; README PM2 runs backend app.main. slowapi default_limits (core/rate_limit.py:87-92) never applied: no SlowAPIMiddleware in main.py:107-117. Limits only on auth (auth/router.py:26-27), one user route (user/status.py:102-104) and the /geohazard router (public/geohazard.py:30-41); general API (/gempa, /user, /admin, /integrasi) unlimited"},
-    "P2": {"result": "yes", "evidence": "backend/app/main.py:101 app.add_middleware(SecurityHeadersMiddleware); core/middleware.py:45-72 sets CSP, X-Frame-Options, nosniff, HSTS. Live part: backend app.main run by PM2 per README (no deploy config file)"},
-    "P3": {"result": "yes", "evidence": "pydantic models with bounds used by handlers: schemas/auth.py:8-12 (RegisterIn) in auth/router.py:32; public/geohazard.py:83-89 Location; Query bounds user/status.py:52-54, geohazard.py:62-64"},
-    "P4": {"result": "yes", "evidence": "main.py:119 register_exception_handlers -> core/exceptions.py:64-82 consistent JSON {error, detail, request_id} + log.warning; structlog configured main.py:24 / config/logging_conf.py:13-60; access + request_error logging core/middleware.py:25-41 (main.py:102). Live part: backend app.main (PM2 per README)"},
-    "P5": {"result": "yes", "evidence": "178 test cases, 353 asserts across 18 files, importing own code (e.g. tests/unit/test_dedup.py:7-8,20-25 dedup_events; tests/geohazard/test_gateway.py 34 tests; tests/unit/test_open_area.py 27 tests)"},
-    "P6": {"result": "yes", "evidence": ".github/workflows/ci.yml: 'ruff check app tests' and 'pytest tests/unit tests/integration -q'"},
-    "P7": {"result": "yes", "evidence": "backend/app/api/v1/public/health.py:16 GET /api/v1/health checks DB and cache, included at api/v1/router.py:24"}
+    "P1": {
+      "result": "no",
+      "evidence": "No deploy config file; README PM2 runs backend app.main. slowapi default_limits (core/rate_limit.py:87-92) never applied: no SlowAPIMiddleware in main.py:107-117. Limits only on auth (auth/router.py:26-27), one user route (user/status.py:102-104) and the /geohazard router (public/geohazard.py:30-41); general API (/gempa, /user, /admin, /integrasi) unlimited"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "backend/app/main.py:101 app.add_middleware(SecurityHeadersMiddleware); core/middleware.py:45-72 sets CSP, X-Frame-Options, nosniff, HSTS. Live part: backend app.main run by PM2 per README (no deploy config file)"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "pydantic models with bounds used by handlers: schemas/auth.py:8-12 (RegisterIn) in auth/router.py:32; public/geohazard.py:83-89 Location; Query bounds user/status.py:52-54, geohazard.py:62-64"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "main.py:119 register_exception_handlers -> core/exceptions.py:64-82 consistent JSON {error, detail, request_id} + log.warning; structlog configured main.py:24 / config/logging_conf.py:13-60; access + request_error logging core/middleware.py:25-41 (main.py:102). Live part: backend app.main (PM2 per README)"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "178 test cases, 353 asserts across 18 files, importing own code (e.g. tests/unit/test_dedup.py:7-8,20-25 dedup_events; tests/geohazard/test_gateway.py 34 tests; tests/unit/test_open_area.py 27 tests)"
+    },
+    "P6": {
+      "result": "yes",
+      "evidence": ".github/workflows/ci.yml: 'ruff check app tests' and 'pytest tests/unit tests/integration -q'"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "backend/app/api/v1/public/health.py:16 GET /api/v1/health checks DB and cache, included at api/v1/router.py:24"
+    }
   },
   "unlisted": [
     "Browser API client frontend/shared/js/core/api.js:191 has no fetch timeout/AbortController (own same-origin API).",

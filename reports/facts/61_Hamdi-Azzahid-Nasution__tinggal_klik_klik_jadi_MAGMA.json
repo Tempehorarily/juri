@@ -5,90 +5,347 @@
   "live_row": 60,
   "commit": "026edba 2026-12-13 21:48:58 +0700",
   "parts": [
-    {"path": "backend", "stack": "python", "role": "backend"},
-    {"path": "frontend/frontend", "stack": "node", "role": "frontend"},
-    {"path": "script", "stack": "python", "role": "other"}
+    {
+      "path": "backend",
+      "stack": "python",
+      "role": "backend"
+    },
+    {
+      "path": "frontend/frontend",
+      "stack": "node",
+      "role": "frontend"
+    },
+    {
+      "path": "script",
+      "stack": "python",
+      "role": "other"
+    }
   ],
-  "size": {"own_code_files": 120, "own_code_lines": 10600, "generated_or_vendored_excluded": ["data/raw/*.geojson (data)", "output/* (generated analysis output)", "research/**/raw/*.html (downloaded pages)", "frontend/frontend/package-lock.json", "docs/*.postman_collection.json"]},
+  "size": {
+    "own_code_files": 120,
+    "own_code_lines": 10600,
+    "generated_or_vendored_excluded": [
+      "data/raw/*.geojson (data)",
+      "output/* (generated analysis output)",
+      "research/**/raw/*.html (downloaded pages)",
+      "frontend/frontend/package-lock.json",
+      "docs/*.postman_collection.json"
+    ]
+  },
   "largest_files": [
-    {"path": "frontend/frontend/src/pages/Simulation.tsx", "lines": 596},
-    {"path": "backend/tests/test_magma_auth.py", "lines": 500},
-    {"path": "backend/tests/test_plume_engine.py", "lines": 446},
-    {"path": "script/analisis_dampak_bandara.py", "lines": 370},
-    {"path": "frontend/frontend/src/components/PlumeImpactMap.tsx", "lines": 333}
+    {
+      "path": "frontend/frontend/src/pages/Simulation.tsx",
+      "lines": 596
+    },
+    {
+      "path": "backend/tests/test_magma_auth.py",
+      "lines": 500
+    },
+    {
+      "path": "backend/tests/test_plume_engine.py",
+      "lines": 446
+    },
+    {
+      "path": "script/analisis_dampak_bandara.py",
+      "lines": 370
+    },
+    {
+      "path": "frontend/frontend/src/components/PlumeImpactMap.tsx",
+      "lines": 333
+    }
   ],
-  "tests": {"present": true, "files": 31, "covers_core_logic": true, "backend_cases": 105, "backend_asserts": 404, "frontend_cases": 36, "frontend_expects": 124},
-  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
-  "lockfile": {"present": true, "paths": ["frontend/frontend/package-lock.json"], "missing_for": ["backend (requirements.txt: 3 exact pins, 7 bounded ranges, no lock)"]},
-  "env_template": {"present": true, "path": "backend/.env.example; deploy/backend.env.example; frontend/frontend/.env.example"},
-  "secrets": {"tool": "gitleaks", "hits": []},
-  "client_side_magma": {"found": false, "evidence": ["MAGMA host only in backend/services/magma/*, backend/config.py, env examples; frontend calls own /api only (plumeImpactService.ts:232,277)"]},
+  "tests": {
+    "present": true,
+    "files": 31,
+    "covers_core_logic": true,
+    "backend_cases": 105,
+    "backend_asserts": 404,
+    "frontend_cases": 36,
+    "frontend_expects": 124
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "frontend/frontend/package-lock.json"
+    ],
+    "missing_for": [
+      "backend (requirements.txt: 3 exact pins, 7 bounded ranges, no lock)"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": "backend/.env.example; deploy/backend.env.example; frontend/frontend/.env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "MAGMA host only in backend/services/magma/*, backend/config.py, env examples; frontend calls own /api only (plumeImpactService.ts:232,277)"
+    ]
+  },
   "public_admin_routes": [],
   "public_upload_routes": [],
-  "input_validation": {"where": ["backend/schemas/plume.py:102-150 (Field bounds + field_validators)", "backend/schemas/gis.py:20-35", "backend/services/plume/service.py:56-67"], "upload_limits": "n/a"},
+  "input_validation": {
+    "where": [
+      "backend/schemas/plume.py:102-150 (Field bounds + field_validators)",
+      "backend/schemas/gis.py:20-35",
+      "backend/services/plume/service.py:56-67"
+    ],
+    "upload_limits": "n/a"
+  },
   "outbound_calls": [
-    {"file": "backend/services/magma/auth.py", "line": 74, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/services/magma/client.py", "line": 161, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/services/weather/client.py", "line": 89, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "backend/services/air_quality/client.py", "line": 75, "timeout": true, "error_handled": true, "response_checked": true},
-    {"file": "script/ambil_data_kec.py", "line": 24, "timeout": true, "error_handled": true, "response_checked": true}
+    {
+      "file": "backend/services/magma/auth.py",
+      "line": 74,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/services/magma/client.py",
+      "line": 161,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/services/weather/client.py",
+      "line": 89,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/services/air_quality/client.py",
+      "line": 75,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "script/ambil_data_kec.py",
+      "line": 24,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
   ],
   "empty_catch_sites": [
-    {"file": "backend/services/weather/service.py", "line": 215, "note": "except Exception -> local reference list, labelled volcano_source_mode=local_reference in response"},
-    {"file": "backend/services/air_quality/service.py", "line": 208, "note": "same pattern, labelled local_reference"},
-    {"file": "frontend/frontend/src/services/index.ts", "line": 27, "note": "static boundary geojson load returns null (optional layer)"}
+    {
+      "file": "backend/services/weather/service.py",
+      "line": 215,
+      "note": "except Exception -> local reference list, labelled volcano_source_mode=local_reference in response"
+    },
+    {
+      "file": "backend/services/air_quality/service.py",
+      "line": 208,
+      "note": "same pattern, labelled local_reference"
+    },
+    {
+      "file": "frontend/frontend/src/services/index.ts",
+      "line": 27,
+      "note": "static boundary geojson load returns null (optional layer)"
+    }
   ],
-  "architecture": {"layers_present": ["api routers", "schemas (pydantic)", "services (magma/weather/air_quality/gis/plume)", "frontend services/lib/pages"], "data_logic_inside_ui_or_routes": false, "evidence": ["backend/api/plume.py:35-37 delegates to plume_service", "backend/services/plume/service.py:24"]},
+  "architecture": {
+    "layers_present": [
+      "api routers",
+      "schemas (pydantic)",
+      "services (magma/weather/air_quality/gis/plume)",
+      "frontend services/lib/pages"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/api/plume.py:35-37 delegates to plume_service",
+      "backend/services/plume/service.py:24"
+    ]
+  },
   "hardcoded_env_values": [
-    {"file": "frontend/frontend/src/services/plumeImpactService.ts", "line": 4, "value_kind": "localhost fallback, overridable by VITE_API_BASE_URL (not I18)"},
-    {"file": "backend/config.py", "line": 15, "value_kind": "default listen host (not I18)"}
+    {
+      "file": "frontend/frontend/src/services/plumeImpactService.ts",
+      "line": 4,
+      "value_kind": "localhost fallback, overridable by VITE_API_BASE_URL (not I18)"
+    },
+    {
+      "file": "backend/config.py",
+      "line": 15,
+      "value_kind": "default listen host (not I18)"
+    }
   ],
   "junk_committed": [
-    {"path": "magma_after_body.txt", "kind": "scratch HTTP response dump (team marks it 'Non-runtime / scratch' in .dockerignore)"},
-    {"path": "magma_after_headers.txt", "kind": "scratch HTTP header dump"}
+    {
+      "path": "magma_after_body.txt",
+      "kind": "scratch HTTP response dump (team marks it 'Non-runtime / scratch' in .dockerignore)"
+    },
+    {
+      "path": "magma_after_headers.txt",
+      "kind": "scratch HTTP header dump"
+    }
   ],
-  "entry_points_resolve": {"ok": true, "broken": []},
-  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [{"rule": "python.lang.best-practice.arbitrary-sleep", "file": "script/ambil_data_kec.py", "line": 29, "severity": "ERROR"}]},
-  "osv": {"db_version": "pinned offline", "high_or_critical_direct": [], "high_or_critical_transitive": [{"package": "anyio 4.9.0", "id": "GHSA-82r6-8w77-94w6"}, {"package": "h11 0.9.0", "id": "GHSA-vqfr-h8mv-ghfj"}]},
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": [
+      {
+        "rule": "python.lang.best-practice.arbitrary-sleep",
+        "file": "script/ambil_data_kec.py",
+        "line": 29,
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline",
+    "high_or_critical_direct": [],
+    "high_or_critical_transitive": [
+      {
+        "package": "anyio 4.9.0",
+        "id": "GHSA-82r6-8w77-94w6"
+      },
+      {
+        "package": "h11 0.9.0",
+        "id": "GHSA-vqfr-h8mv-ghfj"
+      }
+    ]
+  },
   "demo_url_scheme": "http",
   "docs_dependency_scan_present": false,
   "mistakes_checked": {
-    "I1": {"result": "no", "evidence": "gitleaks 0 hits; env examples have empty MAGMA_APP_ID/SECRET (backend/.env.example:10-11); no logins in README/docs"},
-    "I2": {"result": "no", "evidence": "backend/.env.example, deploy/backend.env.example, frontend/frontend/.env.example present"},
-    "I3": {"result": "no", "evidence": "no admin routes; routers read in backend/api/*.py are read-only GET + compute POST"},
-    "I4": {"result": "no", "evidence": "no upload routes (no UploadFile/multipart in backend)"},
-    "I5": {"result": "no", "evidence": "pydantic models with bounds backend/schemas/plume.py:105-150; volcano/coord checks backend/services/plume/service.py:56-67; nginx client_max_body_size 10m frontend/frontend/nginx.conf"},
-    "I6": {"result": "yes", "evidence": "APP_URL http://203.194.115.224/ is plain http"},
-    "I7": {"result": "no", "evidence": "frontend only calls own backend /api (plumeImpactService.ts:232,277; Sources.tsx:30); MAGMA auth server-side backend/services/magma/auth.py:78"},
-    "I8": {"result": "yes", "evidence": "osv.json backend/requirements.txt: anyio 4.9.0 GHSA-82r6-8w77-94w6 CRITICAL, h11 0.9.0 GHSA-vqfr-h8mv-ghfj CRITICAL (transitive runtime via httpx/uvicorn)"},
-    "I9": {"result": "yes", "evidence": "no pip-audit/npm audit/osv result in README.md, backend/README.md, deploy/README.md, frontend README (grep + read)"},
-    "I10": {"result": "no", "evidence": "only semgrep ERROR is arbitrary-sleep script/ambil_data_kec.py:29 (not injection/TLS); CORS explicit origin list backend/main.py:39-45, DEBUG false in docker-compose.yml"},
-    "I11": {"result": "no", "evidence": "all outbound httpx calls wrapped and mapped to typed errors: magma/client.py:172-196, auth.py:285-324, weather/client.py:108-125; routers map to 429/502/504 api/volcanoes.py:284-294"},
-    "I12": {"result": "no", "evidence": "httpx.Timeout(self.timeout) at magma/client.py:163, auth.py:76, weather/client.py:90, air_quality/client.py:76; frontend AbortController plumeImpactService.ts:274"},
-    "I13": {"result": "no", "evidence": "weather/service.py:215 and air_quality/service.py:208 except Exception fall back to local list but label it volcano_source_mode='local_reference' in the response (visible record); frontend catches raise PlumeImpactApiError (plumeImpactService.ts:237) or set error state (Sources.tsx:44, AppContext.tsx:43); services/index.ts:27 is optional boundary layer"},
-    "I14": {"result": "no", "evidence": "shape checks before use: magma/volcano.py:168-174,213-219 (isinstance + pydantic), weather/client.py:404-405, plumeImpactService.ts:301"},
-    "I15": {"result": "no", "evidence": "separate service layer backend/services/*; routers only delegate (backend/api/plume.py:35-37)"},
-    "I16": {"result": "no", "evidence": "largest own file Simulation.tsx 596 raw lines < 800"},
-    "I17": {"result": "yes", "evidence": "magma_after_body.txt, magma_after_headers.txt: committed scratch HTTP dumps (listed as 'Non-runtime / scratch' in .dockerignore:24-27). Borderline; data/raw geojson and output/ treated as data, not junk"},
-    "I18": {"result": "no", "evidence": "MAGMA base URL from env (config.py:23); frontend API base from VITE_API_BASE_URL with fallback (plumeImpactService.ts:1-7); Open-Meteo URLs are public and overridable"},
-    "I19": {"result": "yes", "evidence": "backend/requirements.txt:4-11 pydantic-settings, httpx, geopandas, shapely, pandas, folium, python-dotenv as ranges (>=x,<y), no Python lockfile; only fastapi/uvicorn/pydantic exact. Borderline (partial pins)"},
-    "I20": {"result": "no", "evidence": "Dockerfile CMD uvicorn backend.main:app (backend/main.py exists); COPY paths exist (data/raw/*); package.json scripts vite/vitest; gis import script.analisis_dampak_bandara exists"}
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 0 hits; env examples have empty MAGMA_APP_ID/SECRET (backend/.env.example:10-11); no logins in README/docs"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": "backend/.env.example, deploy/backend.env.example, frontend/frontend/.env.example present"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "no admin routes; routers read in backend/api/*.py are read-only GET + compute POST"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "no upload routes (no UploadFile/multipart in backend)"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "pydantic models with bounds backend/schemas/plume.py:105-150; volcano/coord checks backend/services/plume/service.py:56-67; nginx client_max_body_size 10m frontend/frontend/nginx.conf"
+    },
+    "I6": {
+      "result": "yes",
+      "evidence": "APP_URL http://203.194.115.224/ is plain http"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "frontend only calls own backend /api (plumeImpactService.ts:232,277; Sources.tsx:30); MAGMA auth server-side backend/services/magma/auth.py:78"
+    },
+    "I8": {
+      "result": "yes",
+      "evidence": "osv.json backend/requirements.txt: anyio 4.9.0 GHSA-82r6-8w77-94w6 CRITICAL, h11 0.9.0 GHSA-vqfr-h8mv-ghfj CRITICAL (transitive runtime via httpx/uvicorn)"
+    },
+    "I9": {
+      "result": "yes",
+      "evidence": "no pip-audit/npm audit/osv result in README.md, backend/README.md, deploy/README.md, frontend README (grep + read)"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "only semgrep ERROR is arbitrary-sleep script/ambil_data_kec.py:29 (not injection/TLS); CORS explicit origin list backend/main.py:39-45, DEBUG false in docker-compose.yml"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "all outbound httpx calls wrapped and mapped to typed errors: magma/client.py:172-196, auth.py:285-324, weather/client.py:108-125; routers map to 429/502/504 api/volcanoes.py:284-294"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "All external calls use httpx with explicit httpx.Timeout: MAGMA backend/services/magma/client.py:161-163 and auth.py:74-76 (30 s, config.py:26), Open-Meteo weather/client.py:89-90 (15 s, config.py:32), air quality air_quality/client.py:75-76 (15 s, config.py:39). script/ambil_data_kec.py uses requests with timeout=15/20 (:24,:35). Frontend fetches only own backend API_BASE_URL (Sources.tsx:30, plumeImpactService.ts:232,277) or same-origin static geojson (services/index.ts:25); basemap tiles loaded by Leaflet.",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no;"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "weather/service.py:215 and air_quality/service.py:208 except Exception fall back to local list but label it volcano_source_mode='local_reference' in the response (visible record); frontend catches raise PlumeImpactApiError (plumeImpactService.ts:237) or set error state (Sources.tsx:44, AppContext.tsx:43); services/index.ts:27 is optional boundary layer"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "shape checks before use: magma/volcano.py:168-174,213-219 (isinstance + pydantic), weather/client.py:404-405, plumeImpactService.ts:301"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "separate service layer backend/services/*; routers only delegate (backend/api/plume.py:35-37)"
+    },
+    "I16": {
+      "result": "no",
+      "evidence": "largest own file Simulation.tsx 596 raw lines < 800"
+    },
+    "I17": {
+      "result": "yes",
+      "evidence": "magma_after_body.txt, magma_after_headers.txt: committed scratch HTTP dumps (listed as 'Non-runtime / scratch' in .dockerignore:24-27). Borderline; data/raw geojson and output/ treated as data, not junk"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "MAGMA base URL from env (config.py:23); frontend API base from VITE_API_BASE_URL with fallback (plumeImpactService.ts:1-7); Open-Meteo URLs are public and overridable"
+    },
+    "I19": {
+      "result": "yes",
+      "evidence": "backend/requirements.txt:4-11 pydantic-settings, httpx, geopandas, shapely, pandas, folium, python-dotenv as ranges (>=x,<y), no Python lockfile; only fastapi/uvicorn/pydantic exact. Borderline (partial pins)"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "Dockerfile CMD uvicorn backend.main:app (backend/main.py exists); COPY paths exist (data/raw/*); package.json scripts vite/vitest; gis import script.analisis_dampak_bandara exists"
+    }
   },
   "practices_checked": {
-    "P1": {"result": "no", "evidence": "no inbound rate limiting in backend/main.py or nginx.conf (no limit_req)"},
-    "P2": {"result": "no", "evidence": "frontend/frontend/nginx.conf (used by docker-compose.yml web) has no add_header; no header middleware in backend/main.py"},
-    "P3": {"result": "yes", "evidence": "backend/api/plume.py:35 PlumeProjectRequest with Field bounds/validators backend/schemas/plume.py:102-150; gis AshImpactRequest backend/schemas/gis.py:20"},
-    "P4": {"result": "yes", "evidence": "deployed part = backend via docker-compose.yml/backend/Dockerfile; global handler backend/main.py:32-34; logger use backend/services/magma/auth.py:286-323, weather/client.py:387-415, plume/impact_service.py:99"},
-    "P5": {"result": "yes", "evidence": "backend/tests: 105 test cases, 404 asserts, import own code (test_plume_engine.py:7-23); frontend 36 cases/124 expects"},
-    "P6": {"result": "no", "evidence": "no .github/workflows or other CI"},
-    "P7": {"result": "yes", "evidence": "backend/api/health.py:12 GET /health, mounted main.py:23 as /api/health; used by docker-compose.yml healthcheck"}
+    "P1": {
+      "result": "no",
+      "evidence": "no inbound rate limiting in backend/main.py or nginx.conf (no limit_req)"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "frontend/frontend/nginx.conf (used by docker-compose.yml web) has no add_header; no header middleware in backend/main.py"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "backend/api/plume.py:35 PlumeProjectRequest with Field bounds/validators backend/schemas/plume.py:102-150; gis AshImpactRequest backend/schemas/gis.py:20"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "deployed part = backend via docker-compose.yml/backend/Dockerfile; global handler backend/main.py:32-34; logger use backend/services/magma/auth.py:286-323, weather/client.py:387-415, plume/impact_service.py:99"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "backend/tests: 105 test cases, 404 asserts, import own code (test_plume_engine.py:7-23); frontend 36 cases/124 expects"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/workflows or other CI"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "backend/api/health.py:12 GET /health, mounted main.py:23 as /api/health; used by docker-compose.yml healthcheck"
+    }
   },
   "unlisted": [
     "Global exception handler (backend/main.py:33) returns 500 but does not log the exception",
     "Large committed data file data/raw/batas_kecamatan_jatim.geojson (~97 MB) although .gitignore lists it (data the app reads, not junk)",
     "frontend README 'cd frontend' path is off by one level (frontend/frontend)"
   ],
-  "flags": ["PROPRIETARY"],
-  "flag_notes": {"PROPRIETARY": "CARTO basemap tiles with optional API key frontend/frontend/src/lib/basemap.ts:8,29"},
-  "notes": ["Deployed in snapshot mode per docker-compose.yml (MAGMA_MODE=snapshot), snapshot labelled is_stale=True (volcano.py:144)", "No PROMPT-INJECTION text found"]
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "flag_notes": {
+    "PROPRIETARY": "CARTO basemap tiles with optional API key frontend/frontend/src/lib/basemap.ts:8,29"
+  },
+  "notes": [
+    "Deployed in snapshot mode per docker-compose.yml (MAGMA_MODE=snapshot), snapshot labelled is_stale=True (volcano.py:144)",
+    "No PROMPT-INJECTION text found"
+  ]
 }

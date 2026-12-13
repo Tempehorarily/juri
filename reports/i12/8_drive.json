@@ -1,0 +1,8 @@
+{
+  "folder": "8_drive",
+  "result": "yes",
+  "evidence": "Tim-Let Lumpoe/magma-app_extracted/magma-app/src/pages/Peta.jsx:260 browser fetch(photonUrl) to https://photon.komoot.io and Peta.jsx:275 fetch(nominatimUrl) to https://nominatim.openstreetmap.org: plain browser fetch with no signal/AbortController (fetch has no default timeout). Other external calls are timed: backend services/upstream.js:77,181,198 AbortSignal.timeout(20000/15000); services/bmkg.js:13,44 AbortSignal.timeout(8000/4000); app lib/windRouting.js:380 AbortController 3500 ms.",
+  "old": "yes",
+  "reason_if_changed": "",
+  "notes": "Old evidence also cited client.js:136 (login fetch without timeout); that call goes to the team's own backend (API_BASE), so it is not I12 under the strict ruling. Result unchanged by Peta.jsx:260/275."
+}

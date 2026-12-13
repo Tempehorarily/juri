@@ -1,0 +1,8 @@
+{
+  "folder": "88_wuriarynt__MAGMA_API_Project",
+  "result": "no",
+  "evidence": "Only outbound calls are to MAGMA in src/magma_client.py: :27 requests.post(..., timeout=30) (login) and :141 requests.get(..., timeout=60 at :145). No other HTTP clients in .py/.html (grep requests/httpx/urllib/fetch); tampilan/darurat.py:103 is only a wa.me link string.",
+  "old": "no",
+  "reason_if_changed": "",
+  "notes": ""
+}

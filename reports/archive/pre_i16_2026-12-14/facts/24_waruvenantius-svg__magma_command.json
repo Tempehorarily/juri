@@ -1,0 +1,293 @@
+{
+  "team": "NusaCode",
+  "folder": "24_waruvenantius-svg__magma_command",
+  "row_original": 24,
+  "live_row": 23,
+  "commit": "dd25560 2026-12-13 21:46:08 +0800",
+  "parts": [
+    {
+      "path": ".",
+      "stack": "php",
+      "role": "fullstack"
+    }
+  ],
+  "size": {
+    "own_code_files": 45,
+    "own_code_lines": 3786,
+    "generated_or_vendored_excluded": [
+      "Markdown/HTML docs (DOKUMENTASI.md, Dokumentasi_MAGMA_Command_2026.html) not counted as code"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "resources/views/magma/index.blade.php",
+      "lines": 969
+    },
+    {
+      "path": "app/Services/MagmaService.php",
+      "lines": 415
+    },
+    {
+      "path": "resources/views/layouts/app.blade.php",
+      "lines": 343
+    },
+    {
+      "path": "app/Http/Controllers/MagmaController.php",
+      "lines": 338
+    },
+    {
+      "path": "resources/views/magma/detail.blade.php",
+      "lines": 278
+    }
+  ],
+  "tests": {
+    "present": false,
+    "files": 0,
+    "covers_core_logic": false
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "composer.lock"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "MAGMA calls only in app/Services/MagmaService.php (server); views only link to magma.esdm.go.id (detail.blade.php:86,177)"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "app/Http/Controllers/MagmaController.php:246-254 push",
+      "MagmaController.php:308-314 updateLokasi",
+      "MagmaController.php:360-362 ujiPush"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "app/Services/MagmaService.php",
+      "line": 86,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "app/Services/MagmaService.php",
+      "line": 157,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "app/Services/MagmaService.php",
+      "line": 389,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "resources/views/layouts/app.blade.php",
+      "line": 253,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "resources/views/layouts/app.blade.php",
+      "line": 165,
+      "note": "UI service-worker pre-registration; error already logged at line 128-131; not data/API layer"
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "routes",
+      "controller",
+      "service (MagmaService)",
+      "Eloquent models",
+      "console commands",
+      "Blade views"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "app/Services/MagmaService.php holds MAGMA/token/cache/push logic",
+      "MagmaController.php only queries models and renders"
+    ]
+  },
+  "hardcoded_env_values": [],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": false,
+    "broken": [
+      "composer.json:36-43 'setup' script runs 'npm install' and 'npm run build' but no package.json exists",
+      "composer.json:48-51 'test' script runs 'php artisan test' but no tests/ dir or phpunit.xml"
+    ]
+  },
+  "semgrep": {
+    "rules_version": "semgrep 1.180.0 (pinned rules)",
+    "findings": []
+  },
+  "osv": {
+    "db_version": "pinned offline db",
+    "high_or_critical_direct": [],
+    "note": "composer.lock 120 packages, 0 vulns"
+  },
+  "demo_url_scheme": "https",
+  "demo_url_note": "APP_URL cell repeats the GitHub repo link (https://github.com/waruvenantius-svg/magma_command); no separate demo URL",
+  "docs_dependency_scan_present": false,
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks.json = [] (0 hits); .env.example only empty/placeholder values (MAGMA_SECRET_KEY=your_..., DB_PASSWORD empty, APP_KEY empty); config/services.php:7 uses env(); no demo login (email+password) in README.md/DOKUMENTASI.md; no hard-coded password/key in app/config/database/public/resources (grep).",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example lists MAGMA_APP_ID, MAGMA_SECRET_KEY, VAPID_* with placeholders"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "routes/web.php:6-15 has no admin routes; admin actions are artisan commands only (app/Console/Commands)"
+    },
+    "I4": {
+      "result": "N/A",
+      "evidence": "routes/web.php has no upload route"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "MagmaController.php:246-254, 308-314, 360-362 Validator rules on all POST bodies; route param used in Eloquent where + firstOrFail (MagmaController.php:162)"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL cell is https://github.com/... (https, repo link, no separate demo)"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "MAGMA calls only in app/Services/MagmaService.php:86,157; browser only receives VAPID public key (app.blade.php:197)"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json: 0 results for composer.lock (120 packages)"
+    },
+    "I9": {
+      "result": "yes",
+      "evidence": "DOKUMENTASI.md:163 'Ringkasan hasil terakhir: isi setelah menjalankan perintah di atas' (placeholder, no result); Dokumentasi_MAGMA_Command_2026.html:515 says result 'dilampirkan terpisah', not in repo"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep 0 findings; verify_ssl env default true (config/services.php:41); APP_DEBUG=true only in .env.example local template, docs say false in prod (DOKUMENTASI.md:124)"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "MagmaService.php:117-129, 172-199 catch RequestException/Throwable and fall back to modeDemo; push send wrapped at 398-410"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "MagmaService.php:48 Guzzle 'timeout' => 15, same client reused for WebPush at 365"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "public/sw.js:98 .catch(()=>{}) is the background refresh in strategiStatis (static assets only, sw.js:138-144 routes /api/ and navigation elsewhere); the cached asset is served regardless, so this is best-effort cache work, not hidden data failure. layouts/app.blade.php:165 SW pre-registration, error already logged at :128-131 and rethrown. index.blade.php:744 location POST to own API is best-effort side work (nothing shown to user depends on it); :325/:333 localStorage. MAGMA data path MagmaService.php:172-205 logs (Log::warning/error) and falls back to modeDemo, which the UI labels ('Cache Terakhir (Mode Demo)', index.blade.php:22). sw.js:115-121 API offline returns 503 with error message.",
+      "reaudit_2026_12_14": "final rules; old=yes; Narrowed I13 rule: the old site sw.js:98 is a best-effort static-asset cache refresh whose failure does not change what the user sees; no swallow hides a data failure."
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "MagmaService.php:98 checks isset token; normalisasiRespons 286-313 uses ?? on all fields; null json_decode caught by Throwable at 192"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "MagmaService.php holds API/cache/push logic; controller delegates (MagmaController.php:131,163,387)"
+    },
+    "I16": {
+      "result": "no",
+      "evidence": "Largest file index.blade.php 969 raw lines, ~801 non-blank minus ~32 comment lines (<800 code); Blade template view, not logic; MagmaService.php 415 lines"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "file list: no vendor/node_modules/build/IDE/log/archives committed"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "config/services.php:39 MAGMA base URL env with fallback; no absolute paths/own hosts hard-coded in JS (public/sw.js, public/js/app.js)"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "composer.lock present"
+    },
+    "I20": {
+      "result": "yes",
+      "evidence": "composer.json:36-43 'setup' script runs 'npm install --ignore-scripts' and 'npm run build' but repo has no package.json; composer.json:48-51 'test' runs 'php artisan test' with no tests/ or phpunit.xml"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "yes",
+      "evidence": "The team's own inbound API is exactly the three routes in routes/web.php:11-15 (/api/push/subscribe, /api/push/update-lokasi, /api/push/uji); every one is per-IP rate limited via RateLimiter in MagmaController.php:320-337, applied at :175 (10/min), :234 (30/min), :282 (3/min), returning 429. Not login-only (there is no login). HTML page routes (web.php:6-9) are not limited.",
+      "reaudit_2026_12_14": "final rules; old=no; Re-checked: the limit covers all of the team's own API routes (the whole /api group), not a login-only or partial limit. Borderline: page routes that trigger MAGMA fetches are not limited."
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "No security headers set anywhere in app/, bootstrap/app.php, public/index.php, config/ (grep header/CSP/X-Frame: only outbound Guzzle headers in MagmaService.php). CSRF is only Laravel's default web-group middleware (token sent from app.blade.php meta tag) = framework default.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "MagmaController.php:246-254 Validator::make with url/max/numeric between bounds; also 308-314, 360-362"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "Central handler: bootstrap/app.php:20-24 withExceptions shouldRenderJsonWhen(api/* or expectsJson) gives consistent JSON errors for the API; logging: Log:: in MagmaService.php:99,114,118,125,186,194,202,352,399 and report($e) in MagmaController.php:200,332.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P5": {
+      "result": "no",
+      "evidence": "0 test files, 0 test cases, 0 assertions"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/workflows or other CI file"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "bootstrap/app.php:12 health: '/up' enabled"
+    }
+  },
+  "unlisted": [
+    "storage/ directory missing from repo (no storage/framework/* placeholders); Laravel needs storage/framework/views and cache to serve views, fresh clone likely fails until created",
+    "MagmaService constructor assigns config() to typed string props (MagmaService.php:29-30); null MAGMA_APP_ID/SECRET throws TypeError on every request",
+    "SyncMagmaData.php imports non-existent Illuminate\\Support\\Log (unused, harmless)",
+    "trustProxies(at: '*') in bootstrap/app.php:18",
+    "Legacy app/Console/Kernel.php duplicates schedule in routes/console.php (dead code in Laravel 11+)",
+    "Seeder inserts invented Inerie status 'waspada' with status_cache 'segarkan' and waktu_data_magma now-2h (DatabaseSeeder.php:22-29); a cleanup command exists (BersihkanDataDemo.php)",
+    "Ships Tailwind via CDN play script (app.blade.php:22) and Alpine 3.x.x unpinned from CDN (app.blade.php:25)"
+  ],
+  "flags": [
+    "MOCK-DATA: database/seeders/DatabaseSeeder.php:22-29 seeds invented level/rekomendasi_resmi for Inerie marked status_cache 'segarkan' (fresh); UI shows MODE DEMO / CACHE badge only when API fails (index.blade.php:82)",
+    "DISQUALIFY-REVIEW (to verify against official docs): MagmaService.php:146-151 tries three guessed endpoint patterns ('Coba beberapa endpoint pola yang mungkin') and moves on after 404"
+  ],
+  "notes": [
+    "History check not done (latest commit only).",
+    "AI disclosure present: DOKUMENTASI.md:167-175.",
+    "Component list present DOKUMENTASI.md:138-150.",
+    "14 Dec ruling: P1 needs a limit on the general API.",
+    "14 Dec: strict I13 re-check by juror assistant (grep + read)."
+  ],
+  "deploy_part": "Single Laravel app at repo root serves the live app. No railway/vercel/render/Procfile/Dockerfile; deploy steps only in DOKUMENTASI.md:121-126 ('Arahkan domain ke document root pada folder public/'). Demo URL cell is the GitHub repo link."
+}

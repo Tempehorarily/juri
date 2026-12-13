@@ -1,0 +1,98 @@
+{
+  "team": "Langsung Anya Ga Se",
+  "folder": "32_drive",
+  "row_original": 32,
+  "live_row": 31,
+  "commit": "drive/zip",
+  "source_url": "https://drive.google.com/drive/folders/1qJtU3QisiJPD9lHms8BzR5LhAAKEX4mP",
+  "app_url": "https://siagabumi.onrender.com/",
+  "parts": [
+    {"path": "SiagaBumi-main/duel_server.py, magma.py", "stack": "python", "role": "backend"},
+    {"path": "SiagaBumi-main/index.html, js/, css/", "stack": "other", "role": "frontend"}
+  ],
+  "size": {"own_code_files": 19, "own_code_lines": 1748, "generated_or_vendored_excluded": ["magma_cache.json (data cache the app reads)", "Video Tutorial/*.mp4 (demo video, outside scan dir)", "SiagaBumi-main.zip (the submitted archive itself, outside scan dir)"]},
+  "largest_files": [
+    {"path": "duel_server.py", "lines": 291},
+    {"path": "js/duel.js", "lines": 198},
+    {"path": "magma.py", "lines": 190},
+    {"path": "js/siaga72.js", "lines": 175},
+    {"path": "js/agais.js", "lines": 157}
+  ],
+  "tests": {"present": false, "files": 0, "covers_core_logic": false, "cases": 0, "assertions": 0},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
+  "lockfile": {"present": false, "paths": [], "note": "requirements.txt deliberately empty; Python stdlib only, frontend vanilla JS with no npm packages"},
+  "env_template": {"present": true, "path": "SiagaBumi-main/.env.example"},
+  "secrets": {"tool": "gitleaks", "hits": []},
+  "client_side_magma": {"found": false, "evidence": ["magma.py:24-117 server-side only; client JS only links to magma.esdm.go.id as text/attribution (index.html:19, js/agais.js:31,69); js/duel.js:48 fetches same-origin /api/duel/ only"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["duel_server.py:56 name filtered printable + max 14 chars", "duel_server.py:57 avatar whitelist", "duel_server.py:199 answer index in (0,1,2,3) and round checks", "duel_server.py:246-251 body capped 4096 bytes, JSON dict check", "duel_server.py:263-268 static path traversal / extension / dotfile guard"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "magma.py", "line": 77, "timeout": true, "error_handled": true, "response_checked": true, "note": "urlopen timeout=20; refresh() catches HTTPError/Exception with log + cache fallback (magma.py:142-150); partial shape check magma.py:129"}
+  ],
+  "empty_catch_sites": [
+    {"file": "magma.py", "line": 91, "note": "except OSError: pass when writing token file (deliberate, no log)"},
+    {"file": "magma.py", "line": 179, "note": "except ValueError: return None on corrupt cache, silently falls back to sample data"},
+    {"file": "js/duel.js", "line": 137, "note": "api('answer').catch(function(){}) silent"},
+    {"file": "js/duel.js", "line": 56, "note": "api('leave').catch(function(){}) silent"},
+    {"file": "duel_server.py", "line": 45, "note": "lan_ips except OSError: pass (network helper, not data path)"},
+    {"file": "js/app.js", "line": 3, "note": "localStorage try/catch empty (UI persistence)"}
+  ],
+  "architecture": {"layers_present": ["magma.py data/fetch+cache module", "duel_server.py game logic functions (handle/tick/view) separate from Handler class", "frontend split per feature js files"], "data_logic_inside_ui_or_routes": false, "evidence": ["duel_server.py:168-221 handle() separate from HTTP Handler duel_server.py:224-270", "magma.py:120-150 refresh() separate data layer"]},
+  "hardcoded_env_values": [],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": [], "note": "README run `python duel_server.py` exists; imports magma (present); Jalankan SiagaBumi.bat calls duel_server.py; Render start `python duel_server.py $PORT` matches sys.argv port parsing"},
+  "semgrep": {"rules_version": "semgrep 1.180.0 (pinned rules)", "findings": [
+    {"rule": "insecure-innerhtml / insecure-document-method", "file": "js/duel.js", "line": 85, "severity": "ERROR", "note": "VERIFIED: opponent player name (remote user input via server) concatenated unescaped into innerHTML; server only filters printable chars and truncates to 14 (duel_server.py:56), so exploitability is limited but HTML injection is real"},
+    {"rule": "insecure-innerhtml / insecure-document-method", "file": "js/app.js, js/agais.js, js/siaga72.js, js/side.js, other js/duel.js lines", "line": 0, "severity": "ERROR", "note": "72 hits total; most use esc()/h() helpers (js/app.js:6, js/duel.js:14) or static content"}
+  ]},
+  "osv": {"db_version": "pinned offline db (reports/tools.json)", "high_or_critical_direct": [], "note": "osv: requirements.txt has 0 packages; no other manifests"},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": false,
+  "docs_dependency_scan_note": "README 'Komponen dan dependensi' states there are no third-party dependencies to scan (requirements.txt empty); osv confirms 0 packages. Not a tool scan output but accurate for a zero-dependency project.",
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks.json []; .env.example has empty values; no password/login in js/ (grep password: none)"},
+    "I2": {"result": "no", "evidence": "SiagaBumi-main/.env.example lists MAGMA_TOKEN, MAGMA_APP_ID, MAGMA_SECRET_KEY with empty values"},
+    "I3": {"result": "no", "evidence": "duel_server.py:243-270 only /api/duel/*, /api/magma/status, static files; no admin function"},
+    "I4": {"result": "no", "evidence": "no upload route in duel_server.py (read all 291 lines)"},
+    "I5": {"result": "no", "evidence": "duel_server.py:56-57 name filter/length + avatar whitelist; :199 answer bounds; :246 body size cap; :263-268 path guard"},
+    "I6": {"result": "no", "evidence": "APP_URL https://siagabumi.onrender.com/"},
+    "I7": {"result": "no", "evidence": "MAGMA call only in magma.py:77-117 (server); js/duel.js:48 only same-origin /api/duel/; client MAGMA refs are attribution links (index.html:19)"},
+    "I8": {"result": "no", "evidence": "osv.err: requirements.txt 0 packages; no runtime dependencies"},
+    "I9": {"result": "no", "evidence": "README.md 'Komponen dan dependensi' last line: no third-party dependency to scan (requirements.txt empty); accurate per osv (0 packages)"},
+    "I10": {"result": "yes", "evidence": "semgrep insecure-innerhtml js/duel.js:85: i.innerHTML=\"{{fire}} \"+op2.name+\" mengajak tanding ulang!\" - remote opponent name unescaped (other sinks use h()/esc())"},
+    "I11": {"result": "no", "evidence": "magma.py:142-150 HTTPError and Exception caught, logged, cache fallback; refresh loop runs in daemon thread"},
+    "I12": {"result": "no", "evidence": "magma.py:77 urlopen(req, timeout=20); only outbound call. Client fetch (js/duel.js:48) is same-origin own API"},
+    "I13": {"result": "yes", "evidence": "magma.py:91-92 except OSError: pass (token write, no log); js/duel.js:137 api('answer').catch(function(){}) discards API error; magma.py:179-180 corrupt cache returns None silently"},
+    "I14": {"result": "no", "evidence": "magma.py:129 checks ga_status/ga_lat_gapi before use; remaining direct access (:131-133, :90) inside try with Exception fallback + log (:147-150), cannot crash app"},
+    "I15": {"result": "no", "evidence": "magma.py separate data layer; duel_server.py:168 handle()/tick()/view() game logic separate from Handler (:224)"},
+    "I16": {"result": "no", "evidence": "scc: largest file duel_server.py 291 raw lines; no file >800 code lines"},
+    "I17": {"result": "no", "evidence": "scan dir holds only source, images, magma_cache.json (data app reads, documented); no node_modules/build/IDE/logs"},
+    "I18": {"result": "no", "evidence": "magma.py:24 MAGMA_BASE from env with fallback; duel_server.py:21 port from argv; :275 default 0.0.0.0 listen; client uses relative /api paths"},
+    "I19": {"result": "N/A", "evidence": "requirements.txt intentionally empty (stdlib only, README 'Komponen dan dependensi'); frontend has no package manager deps; nothing to pin"},
+    "I20": {"result": "no", "evidence": "README `python duel_server.py` -> duel_server.py exists; imports magma.py (present); Jalankan SiagaBumi.bat -> duel_server.py; Render start `python duel_server.py $PORT` handled at duel_server.py:21"}
+  },
+  "practices_checked": {
+    "P1": {"result": "no", "evidence": "no inbound rate limiting in duel_server.py (read whole file); magma.py LOGIN_GAP is outbound MAGMA limit"},
+    "P2": {"result": "no", "evidence": "duel_server.py:228-234 sets only Content-Type, Content-Length, Cache-Control; no security headers/CSRF; no deploy header config"},
+    "P3": {"result": "no", "evidence": "manual ad-hoc checks only (duel_server.py:56-57, :199); no schema/typed model or validator library"},
+    "P4": {"result": "no", "evidence": "print() logging in magma.py:94,140,145,149, but request log disabled (duel_server.py:225-226) and no central error handler (handle() exceptions fall to http.server default)"},
+    "P5": {"result": "no", "evidence": "0 test files, 0 cases, 0 assertions"},
+    "P6": {"result": "no", "evidence": "no CI workflow or lint config in source"},
+    "P7": {"result": "yes", "evidence": "duel_server.py:257-258 GET /api/magma/status returns data-source state (README step 4 uses it as deploy check); duel_server.py:170-171 /api/duel/ping returns ok:true"}
+  },
+  "unlisted": [
+    "Duel online state (ROOMS/PLAYERS) held only in process memory; lost on restart (documented in README Render section)",
+    "duel_server.py:225-226 HTTP request logging disabled entirely",
+    "magma.py:24 default MAGMA base https://vsi.esdm.go.id/data/api (env-overridable)",
+    "magma_token.txt written to app directory at runtime (magma.py:90); excluded by .gitignore and blocked from static serving by extension whitelist"
+  ],
+  "flags": ["PROPRIETARY"],
+  "flags_evidence": {"PROPRIETARY": "YouTube embed (js/app.js:66 youtube-nocookie.com); README documents self-hosted HTML5 <video> as open-source alternative"},
+  "notes": [
+    "Drive zip; extracted copy in SiagaBumi-main_extracted read in full for Python (duel_server.py, magma.py) and grepped/sampled for JS.",
+    "Attribution note and stale-cache marking present (magma.py:184-187).",
+    "Static file server path traversal guarded with realpath + prefix + dotfile + extension whitelist (duel_server.py:263-268).",
+    "No PROMPT-INJECTION text found."
+  ]
+}

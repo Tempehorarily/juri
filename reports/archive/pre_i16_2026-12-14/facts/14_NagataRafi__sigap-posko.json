@@ -1,0 +1,365 @@
+{
+  "team": "Sigap-Posko",
+  "folder": "14_NagataRafi__sigap-posko",
+  "row_original": 14,
+  "commit": "7baeb95 2026-12-13 14:12:30 +0700",
+  "parts": [
+    {
+      "path": "server",
+      "stack": "python",
+      "role": "backend"
+    },
+    {
+      "path": "app",
+      "stack": "flutter",
+      "role": "frontend"
+    }
+  ],
+  "size": {
+    "own_code_files": 133,
+    "own_code_lines": 17800,
+    "generated_or_vendored_excluded": [
+      "app/ios platform boilerplate",
+      "app/android gradle boilerplate",
+      "app/web icons",
+      "YAML/Markdown/JSON not counted as logic"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "app/lib/features/validator/presentation/validator_screen.dart",
+      "lines": 981
+    },
+    {
+      "path": "app/lib/features/map/presentation/map_screen.dart",
+      "lines": 896
+    },
+    {
+      "path": "app/lib/features/points/presentation/point_detail_screen.dart",
+      "lines": 796
+    },
+    {
+      "path": "server/app/services/magma_client.py",
+      "lines": 770
+    },
+    {
+      "path": "app/lib/features/points/presentation/add_point_screen.dart",
+      "lines": 609
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 12,
+    "covers_core_logic": true,
+    "server_cases": 29,
+    "server_asserts": 192,
+    "flutter_cases": 38,
+    "flutter_expects": 162
+  },
+  "ci_or_lint": {
+    "ci": true,
+    "lint_or_format_config": true
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "app/pubspec.lock",
+      "server/requirements.txt (== pins)",
+      "server/pyproject.toml (== pins)"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": true,
+    "evidence": [
+      "app/lib/core/config/app_config.dart:14-15 default WMS base URL on MAGMA host vsi.esdm.go.id/data/api/public/geohazard/map-layer/wms (no credential), used by app/lib/features/map/presentation/osm_map_widget.dart:115 and hazard_layer_panel.dart:208; overridable via --dart-define WMS_BASE_URL, workflows default to the same MAGMA URL"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "pydantic schemas in server/app/schemas/*",
+      "Query bounds server/app/api/v1/points.py:203-207",
+      "server/app/services/image_upload.py:41-72 size/format checks + re-encode"
+    ],
+    "upload_limits": "both"
+  },
+  "outbound_calls": [
+    {
+      "file": "server/app/services/magma_client.py",
+      "line": 627,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server/app/services/magma_client.py",
+      "line": 457,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server/app/services/magma_client.py",
+      "line": 716,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server/app/api/v1/route.py",
+      "line": 37,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "app/lib/core/network/dio_client.dart",
+      "line": 18,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "app/lib/features/map/presentation/map_screen.dart",
+      "line": 79
+    },
+    {
+      "file": "app/lib/features/map/presentation/map_screen.dart",
+      "line": 246
+    },
+    {
+      "file": "app/lib/features/map/presentation/map_screen.dart",
+      "line": 313
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "server: api/v1 routes, services/, schemas/, models/, core/",
+      "app: features/*/data (repositories), domain, presentation; core/network"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "server/app/services/magma_client.py",
+      "app/lib/features/points/data/remote_points_repository.dart",
+      "note: SQLAlchemy queries sit in route handlers e.g. server/app/api/v1/points.py:211-258 (no repository layer on server for DB)"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "server/app/services/magma_client.py",
+      "line": 403,
+      "value_kind": "MAGMA host URL (WAF warmup https://vsi.esdm.go.id/portalmbg/) hard-coded, not from settings"
+    },
+    {
+      "file": "server/app/services/magma_client.py",
+      "line": 410,
+      "value_kind": "Referer header to esdm.go.id hard-coded"
+    },
+    {
+      "file": "app/lib/core/config/app_config.dart",
+      "line": 26,
+      "value_kind": "API_BASE_URL localhost default, overridable via dart-define (not a mistake)"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "semgrep 1.180.0 pinned rules",
+    "findings": [
+      {
+        "rule": "useless-inner-function",
+        "file": "server/app/core/errors.py",
+        "line": 26,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "useless-inner-function",
+        "file": "server/app/core/errors.py",
+        "line": 33,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "useless-inner-function",
+        "file": "server/app/core/errors.py",
+        "line": 53,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "useless-inner-function",
+        "file": "server/app/core/errors.py",
+        "line": 69,
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline db",
+    "high_or_critical_direct": [
+      {
+        "package": "anyio 4.9.0 (transitive, server/requirements.txt)",
+        "id": "GHSA-82r6-8w77-94w6 CRITICAL"
+      },
+      {
+        "package": "certifi 2026.7.22 (transitive, server/requirements.txt)",
+        "id": "GHSA-6q48-6c7w-9gw2 CRITICAL"
+      },
+      {
+        "package": "pip 9.0.3 (server/requirements-dev.txt, dev-only, excluded)",
+        "id": "GHSA-5xp3-jfq3-5q8x HIGH"
+      }
+    ]
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks.json 0 hits; .env.example placeholders only; docker-compose.yml:8 POSTGRES_PASSWORD default 'chan***' is a local-dev placeholder; client app/lib/features/auth/presentation/auth_screen.dart:312-313 is a mock-mode hint (emails only, 'kata sandi bebas', shown only when USE_MOCK). server/scripts/seed.py:56 fixed demo password constant (redacted 'Demo') used for seeded warga/validator accounts (seed.py:73-83) and as admin default (seed.py:67, overridable by SEED_ADMIN_PASSWORD): server-side seed script, not client code, and not published as a login for the live app in README/docs; cannot confirm statically that the live DB was seeded with it.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example lists all Settings fields with empty/placeholder secrets"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "server/app/api/v1/admin.py:29,80,105,176,222 all admin routes Depends(_require_admin); register forces role warga auth.py:90"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "server/app/api/v1/points.py:439 upload requires get_current_user"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "pydantic schemas + Query bounds points.py:203-207; image_upload.py:41-72 size and JPEG/PNG checks with re-encode"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://fluffy-kelpie-4ad698.netlify.app is HTTPS"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "public WMS only (ruling 14 Dec): app/lib/core/config/app_config.dart:14-15 client calls MAGMA host WMS (vsi.esdm.go.id/data/api/public/geohazard/map-layer/wms) directly by default, used in osm_map_widget.dart:115; no credentials, overridable"
+    },
+    "I8": {
+      "result": "yes",
+      "evidence": "osv.json server/requirements.txt: anyio 4.9.0 GHSA-82r6-8w77-94w6 CRITICAL, certifi 2026.7.22 GHSA-6q48-6c7w-9gw2 CRITICAL (transitive runtime)"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "docs/SUBMISSION.md:109-113 'Hasil Audit Dependensi' states OSV-Scanner pass for pubspec.lock and pip-audit in CI (thin, final summary marked TODO)"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep only useless-inner-function (false positive on FastAPI decorators errors.py:26); CORS main.py:23-29 explicit origin list from env, not wildcard"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "magma_client.py:642-653 catches httpx errors, stale fallback, MagmaUpstreamError mapped to 502 in api/v1/magma.py:27-40; route.py:116; Flutter repositories map to ApiException e.g. remote_magma_repository.dart:56-62"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "magma_client.py:417 timeout=15.0; route.py:36 timeout=10.0; dio_client.dart:21-22 connect/receive 15s"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "Old sites map_screen.dart:79,246,313 are UI-only catches around _mapController.move (no data). offline_home_cache.dart:125,221,310 return null on cache parse failure = cache miss; callers (remote_magma_repository.dart:56-62, remote_points_repository.dart:72-78,91-97) then rethrow ApiException, and cached results are marked isFromCache:true + clientFreshness (offline_home_cache.dart:121-123). Server: magma_client.py:642-653 logs (logger.exception) and serves stale marked MagmaFreshness.STALE or raises 502; magma_client.py:728-735 serves stale layer marked STALE or raises; magma_store.py:59,132 return None = token/snapshot cache miss (snapshot client raises MagmaUpstreamError at magma_client.py:301-303). All API excepts in api/v1 map to AppError status codes. No swallow that hides a failure.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "magma_client.py:483-487 token type check, :519-531 isinstance/None checks, :570-575 list check; route.py:40-46 .get with defaults; Flutter parsers use 'as X? ??' defaults"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "server/app/services/ (magma_client, cache, image_upload, rate_limiter) and app features/*/data repositories; DB queries do sit in route handlers (points.py:211-258) but a service/data layer exists"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "app/lib/features/validator/presentation/validator_screen.dart 929 non-blank non-comment lines (map_screen.dart 855); Dart = 11860 of 17800 own code lines (~67%)"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "no node_modules/build/APK/zip/IDE/log files in tree; .gitignore covers them; root test_tsunami.png (690 B) stray image only (UNLISTED)"
+    },
+    "I18": {
+      "result": "yes",
+      "evidence": "server/app/services/magma_client.py:403 MAGMA host URL https://vsi.esdm.go.id/portalmbg/ hard-coded (not derived from MAGMA_BASE_URL setting), plus Referer :410"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "app/pubspec.lock; server/requirements.txt all == pins"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "Dockerfile CMD uvicorn app.main:app exists; README commands: scripts/seed.py, alembic.ini, app/lib/main.dart all present"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "server/app/services/endpoint_rate_limiter.py:96-100 rules only for login, register, upload_photo, report; applied at auth.py:82 (register/login), points.py:441-447 (photo upload) and points.py:518-524 (report). No middleware/global limit on general API routes (main.py:11-35). MagmaRatePolicy is outbound throttling, does not count.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "server/app/main.py:23-29 only CORSMiddleware; no security headers, TrustedHost or CSRF anywhere in server/app; no _headers/netlify.toml for the Netlify host (app/web/_redirects only has the SPA rewrite).",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "pydantic request models (RegisterRequest auth.py:79), Query bounds points.py:203-207, magma.py:56-57"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "Central handler: server/app/core/errors.py:23-77 (AppError, HTTPException, RequestValidationError, catch-all Exception -> uniform {error:{code,message}}), registered server/app/main.py:31. Logging: server/app/services/magma_client.py:34 logging.getLogger, logger.error/exception at :463,:474,:643 in the deployed server part.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "server/tests: 29 test cases, ~192 asserts importing app code (test_upload_validation.py:7-9 imports validate_and_reencode_image); app/test: 38 cases, ~162 expects"
+    },
+    "P6": {
+      "result": "yes",
+      "evidence": ".github/workflows/server-ci.yml ruff + pytest + pip-audit; app-ci.yml flutter analyze + flutter test"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "server/app/api/v1/health.py:12 GET /api/v1/health; Dockerfile HEALTHCHECK uses it"
+    }
+  },
+  "unlisted": [
+    "server/app/services/magma_client.py:403-411 spoofs a Chrome browser User-Agent and warms WAF cookies at vsi.esdm.go.id/portalmbg/ before MAGMA login (bot-protection workaround)",
+    "server/app/services/magma_client.py:617-638 logs token prefix (6 chars) and first 300 chars of MAGMA response body at INFO",
+    "server/scripts/seed.py:56 fixed demo password constant for seeded warga/validator accounts (admin overridable via SEED_ADMIN_PASSWORD)",
+    "server/app/api/deps.py:349-358 rate-limit key trusts X-Forwarded-For (spoofable)",
+    "Route handlers contain SQLAlchemy queries directly (no repository layer on server)",
+    "Root test_tsunami.png stray file",
+    "docs/SUBMISSION.md:113 dependency audit summary left as TODO"
+  ],
+  "flags": [
+    "DISQUALIFY-REVIEW (browser UA spoofing + WAF cookie warmup on MAGMA host, magma_client.py:403-426; committee to judge whether this counts as protection evasion)",
+    "NO-HISTORY"
+  ],
+  "notes": [
+    "Static review only; nothing run.",
+    "I7 and I18 are judgement calls on MAGMA-host URLs; I16 counted with own non-blank/non-comment line count since scc.json has no per-file data.",
+    "14 Dec ruling: public MAGMA WMS tiles in client are not I7.",
+    "14 Dec ruling: P1 needs a limit on the general API."
+  ],
+  "deploy_part": "Live app (Netlify, https) is the static Flutter web build of app/ (built by .github/workflows/deploy-web.yml:64-75 with --dart-define=API_BASE_URL; app/web/_redirects SPA rule; no netlify.toml). The only runtime API part with deploy config is server/ (server/Dockerfile:38 CMD uvicorn app.main:app; docker-compose.yml:21-24 builds ./server), which the web app calls via API_BASE_URL. P1/P2/P4 judged on server/ (FastAPI), the only part serving the team's own responses; the static Netlify host has no header config."
+}

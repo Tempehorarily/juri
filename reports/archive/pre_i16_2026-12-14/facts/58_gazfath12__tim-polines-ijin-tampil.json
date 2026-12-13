@@ -1,0 +1,110 @@
+{
+  "team": "polines ijin tampil",
+  "folder": "58_gazfath12__tim-polines-ijin-tampil",
+  "row_original": 58,
+  "live_row": 57,
+  "commit": "45a3560 2026-12-13 22:47:39 +0700",
+  "parts": [
+    {"path": "apps/api", "stack": "node", "role": "backend"},
+    {"path": "apps/worker", "stack": "node", "role": "other"},
+    {"path": "apps/web", "stack": "node", "role": "frontend"},
+    {"path": "apps/android-widget", "stack": "kotlin", "role": "mobile"}
+  ],
+  "size": {"own_code_files": 160, "own_code_lines": 12313, "generated_or_vendored_excluded": ["pnpm-lock.yaml", "apps/*/package-lock.json", "Markdown/JSON/XML/SVG counted separately", "AI-tool folders .cursor .roo .trae .windsurf .opencode .clinerules"]},
+  "largest_files": [
+    {"path": "apps/web/src/app/home/page.tsx", "lines": 997},
+    {"path": "apps/web/src/app/page.tsx", "lines": 663},
+    {"path": "apps/worker/src/sync.ts", "lines": 468},
+    {"path": "apps/api/src/modules/__tests__/evacuation.service.test.ts", "lines": 374},
+    {"path": "apps/web/src/app/map/page.tsx", "lines": 361},
+    {"path": "apps/api/src/modules/evacuation.service.ts", "lines": 335}
+  ],
+  "tests": {"present": true, "files": 21, "covers_core_logic": true, "cases": 131, "assertions": 245},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": true},
+  "lockfile": {"present": true, "paths": ["pnpm-lock.yaml (apps/api, apps/worker)", "apps/api/package-lock.json", "apps/web/package-lock.json"]},
+  "env_template": {"present": true, "path": ".env.example; apps/api/.env.example; apps/worker/.dev.vars.example"},
+  "secrets": {"tool": "gitleaks", "hits": [
+    {"file": "apps/api/src/__tests__/setup-env.ts", "line": 4, "kind": "generic-api-key (test JWT secret)", "real_or_placeholder": "placeholder (test fixture)"},
+    {"file": "apps/api/src/__tests__/setup-env.ts", "line": 6, "kind": "generic-api-key (test NIK key)", "real_or_placeholder": "placeholder (test fixture)"}
+  ]},
+  "client_side_magma": {"found": false, "evidence": ["MAGMA only in apps/worker/src/magmaClient.ts (Cloudflare Worker, server side); apps/web calls own API only (apps/web/src/lib/api.ts:119)"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["zod schemas parsed in every controller: auth.controller.ts:10, locations.controller.ts:6, evacuation.controller.ts:22-23, disasters.controller.ts:13,19, stats.controller.ts:8, demo.controller.ts:17", "express.json limit 100kb app.ts:28"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "apps/worker/src/magmaClient.ts", "line": 136, "timeout": false, "error_handled": true, "response_checked": true},
+    {"file": "apps/worker/src/magmaClient.ts", "line": 197, "timeout": false, "error_handled": true, "response_checked": true},
+    {"file": "apps/web/src/lib/api.ts", "line": 119, "timeout": false, "error_handled": true, "response_checked": true},
+    {"file": "apps/web/src/lib/push.ts", "line": 45, "timeout": false, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "apps/web/src/app/safe/page.tsx", "line": 67},
+    {"file": "apps/web/src/app/emergency/page.tsx", "line": 96},
+    {"file": "apps/web/src/app/emergency/page.tsx", "line": 162},
+    {"file": "apps/web/src/app/map/page.tsx", "line": 140},
+    {"file": "apps/web/src/app/home/page.tsx", "line": 382}
+  ],
+  "architecture": {"layers_present": ["routes", "controllers", "services", "repositories", "containers (DI)", "schemas", "worker sync/client"], "data_logic_inside_ui_or_routes": false, "evidence": ["apps/api/src/modules/*.{routes,controller,service,repository}.ts", "apps/worker/src/sync.ts + magmaClient.ts"]},
+  "hardcoded_env_values": [
+    {"file": "apps/android-widget/app/src/main/java/id/phandu/widget/PhanduWidgetProvider.kt", "line": 24, "value_kind": "team's own live app URL, no override"},
+    {"file": "apps/android-widget/app/src/main/java/id/phandu/widget/PhanduLargeListProvider.kt", "line": 15, "value_kind": "team's own live app URL, no override"},
+    {"file": "apps/web/src/lib/api.ts", "line": 27, "value_kind": "own backend URL as fallback of NEXT_PUBLIC_API_URL (overridable, not a mistake)"}
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": []},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [{"rule": "javascript.node-crypto.security.gcm-no-tag-length", "file": "apps/api/src/utils/crypto.ts", "line": 45, "severity": "ERROR"}]},
+  "osv": {"db_version": "offline npm db (pinned)", "high_or_critical_direct": []},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": false,
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 3 hits all in apps/api/src/__tests__/setup-env.ts:4,6 (test fixture values); .env.example files empty; scripts/magma-login.sh:7-8 reads creds interactively; no demo login in README/docs"},
+    "I2": {"result": "no", "evidence": ".env.example, apps/api/.env.example, apps/worker/.dev.vars.example present"},
+    "I3": {"result": "no", "evidence": "all /api/v1 routes except auth use requireAuth (modules/*.routes.ts); volunteer feed requireRole('volunteer') volunteer.routes.ts:10; no admin routes. demo reset demo.routes.ts:12 needs auth (see unlisted)"},
+    "I4": {"result": "no", "evidence": "no upload routes in apps/api/src/modules"},
+    "I5": {"result": "no", "evidence": "zod schemas on every body/query/param: auth.schema.ts, locations.schema.ts:3-6, evacuation.schema.ts, map.schema.ts, stats.schema.ts:3-5; express.json limit 100kb app.ts:28"},
+    "I6": {"result": "no", "evidence": "APP_URL https://phandu.waraz.my.id/"},
+    "I7": {"result": "no", "evidence": "no MAGMA host or credential in apps/web or apps/android-widget; MAGMA only in apps/worker/src/magmaClient.ts:131,197 (server-side Cloudflare Worker)"},
+    "I8": {"result": "no", "evidence": "osv.json: 0 vulns across pnpm-lock.yaml, apps/api/package-lock.json, apps/web/package-lock.json"},
+    "I9": {"result": "yes", "evidence": "docs/SECURITY_AUDIT.md:9-10 pnpm audit rows are 'TODO'; no scan result anywhere in docs"},
+    "I10": {"result": "no", "evidence": "only semgrep ERROR is gcm-no-tag-length crypto.ts:45 (not injection/deserialisation/TLS); CORS origin=env.FRONTEND_URL without credentials app.ts:21-27"},
+    "I11": {"result": "no", "evidence": "magmaClient.ts:142,201-225 handles non-ok/401/403/429; sync.ts:325-335,425-432 catch+log+status; runScheduledSync isolates tasks sync.ts:451-467"},
+    "I12": {"result": "yes", "evidence": "apps/worker/src/magmaClient.ts:136 and :197 fetch to MAGMA with no AbortSignal/timeout (timeouts.sh shows timeout only in scripts/check-magma-endpoints.mjs)"},
+    "I13": {"result": "yes", "evidence": "apps/web/src/app/safe/page.tsx:67 apiGetSafeCount(...).catch(() => {}) then :85-91 shows hard-coded '1.248 Orang' and 'Diperbarui 14:32 WIB' as if real; also emergency/page.tsx:162 confirm-safe failure swallowed, then router.push('/safe') shows 'Syukurlah kamu selamat' though server never recorded it"},
+    "I14": {"result": "no", "evidence": "sync.ts:181-226 normalizeVolcanoStatusResponse checks array shapes and throws on unexpected; sync.ts:414 checks response.data, :363 checks magnitude/depth; magmaClient.ts:150 checks token"},
+    "I15": {"result": "no", "evidence": "API split into routes/controller/service/repository per module; web uses lib/api.ts client; worker sync separated from magmaClient"},
+    "I16": {"result": "yes", "evidence": "apps/web/src/app/home/page.tsx 997 lines, ~931 non-blank non-comment (~856 excluding DEMO_STATUS_ITEMS table lines 46-122) > 800; TypeScript 10485 of ~12.3k own code lines (>25%)"},
+    "I17": {"result": "no", "evidence": "git ls-files: no node_modules/dist/build/APK/zip/logs/IDE folders; AI-tool folders not junk"},
+    "I18": {"result": "yes", "evidence": "apps/android-widget/.../PhanduWidgetProvider.kt:24 (also PhanduLargeListProvider.kt:15, PhanduSmallStatusProvider.kt:15, PhanduSmallMascotProvider.kt:15) hard-code own live app URL https://phandu.waraz.my.id/home with no override; web api.ts:27 fallback is overridable (not counted)"},
+    "I19": {"result": "no", "evidence": "pnpm-lock.yaml covers apps/api + apps/worker (pnpm-workspace.yaml), apps/web/package-lock.json; next/react pinned exactly"},
+    "I20": {"result": "no", "evidence": "api start node dist/index.js after tsc build (package.json); Dockerfile CMD dist/index.js built in build stage; vercel api/index.ts imports ../src/app.js (exists); worker main src/index.ts exists; README commands map to existing scripts"}
+  },
+  "practices_checked": {
+    "P1": {"result": "yes", "evidence": "apps/api/src/app.ts:43 app.use('/api/v1', apiRateLimiter, apiRouter); middlewares/rateLimit.ts:4-10 120/min per IP; deployed via apps/api/Dockerfile+docker-compose.yml / apps/api/vercel.json -> api/index.ts createApp()"},
+    "P2": {"result": "yes", "evidence": "apps/api/src/app.ts:20 app.use(helmet()) + :19 disable x-powered-by, in createApp used by Dockerfile CMD and vercel api/index.ts"},
+    "P3": {"result": "yes", "evidence": "zod schemas parsed in controllers: auth.controller.ts:10,16,25; locations.controller.ts:6; evacuation.controller.ts:22-23; map.schema.ts used at disasters.controller.ts:13; stats.controller.ts:8"},
+    "P4": {"result": "yes", "evidence": "pino logger config/logger.ts:4 + pino-http app.ts:29-37; central errorHandler middlewares/errorHandler.ts:22-53 registered app.ts:46 (Express 5 forwards async errors)"},
+    "P5": {"result": "yes", "evidence": "21 test files, 131 it/test cases, 245 expect() calls; own code, e.g. api/src/modules/__tests__/evacuation.service.test.ts:2 imports EvacuationService; worker/src/magmaClient.test.ts, sync.test.ts"},
+    "P6": {"result": "no", "evidence": ".github has only copilot-instructions.md, instructions/, pull_request_template.md; no workflows"},
+    "P7": {"result": "yes", "evidence": "apps/api/src/app.ts:39-41 GET /health; docker-compose.yml healthcheck uses it"}
+  },
+  "unlisted": [
+    "POST /api/v1/demo/reset (demo.routes.ts:12, demo.service.ts:209) deletes all demo data globally for any registered user (open registration)",
+    "Password reset with phone + last 4 NIK digits + birth date, no OTP (auth.routes.ts:15, auth.schema.ts:58-63)",
+    "apps/web/src/lib/push.ts:45 calls /api/v1/notifications/subscribe which does not exist in apps/api (modules/index.ts)",
+    "Env name mismatch: .env.example:27 NEXT_PUBLIC_API_BASE_URL but code reads NEXT_PUBLIC_API_URL (apps/web/src/lib/api.ts:26)",
+    "semgrep gcm-no-tag-length apps/api/src/utils/crypto.ts:45 (AES-GCM decipher without authTagLength)",
+    "express-rate-limit without trust proxy behind reverse proxy (all clients may share one IP bucket)",
+    "apps/android-widget has no Gradle build files (only app/src/main), README suggests copying into a new project",
+    "Home header shows 'Live' toggle state even while showing [SIMULASI DEMO] cards"
+  ],
+  "flags": ["PROPRIETARY", "MOCK-DATA"],
+  "flag_notes": {
+    "PROPRIETARY": "Esri World Imagery tiles (apps/web/src/components/SatelliteMapClient.tsx:59,67); Cloudflare Workers + KV runtime (apps/worker/wrangler.toml); Vercel (apps/api/vercel.json). Supabase is open source. No approval documented.",
+    "MOCK-DATA": "apps/web/src/app/safe/page.tsx:85-91 hard-coded safe-person count '1.248 Orang' and 'Diperbarui 14:32 WIB' shown unlabelled when the real stat is not available"
+  },
+  "notes": [
+    "Deploy: API health at phandu.talularp.my.id (README); docker-compose binds 127.0.0.1:4000 (reverse-proxy setup) and apps/api/vercel.json also present; both use createApp().",
+    "Worker polls MAGMA every minute (wrangler.toml cron), caches token in KV, login guard 1/hour, handles 401/403/429.",
+    "Commit 45a3560 2026-12-13 22:47:39 +0700."
+  ]
+}

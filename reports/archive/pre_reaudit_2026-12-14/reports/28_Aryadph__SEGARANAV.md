@@ -1,0 +1,13 @@
+### The Blackest Anomaly V2 (folder 28_Aryadph__SEGARANAV)
+Type: git   Parts: backend (FastAPI) / frontend (static Leaflet JS) / mobile (.NET MAUI WebView wrapper)   Stack: Python, vanilla JS, C#   Commit: 593eb57 2026-12-13 14:23 +0000 (shallow)
+Aspect: Implementasi
+
+| Kolom | Mistakes (ids) | Practices (ids) | Skor (5 + min(P,5) - M) | Evidence |
+|---|---|---|---|---|
+| Kualitas implementasi teknis | I5,I8,I10,I12,I13,I15,I17,I18 | P3,P7 | 1 (5+2-8 = -1, clamped) | I5 backend/main.py:362 `corridors: list[dict]` used unchecked at geo_engine.py:163-167, radii unbounded; I8 osv starlette 0.41.3 HIGH x3, anyio 4.9.0 + certifi CRITICAL (transitive runtime); I10 main.py:22,54-55 CORS default `*` + allow_credentials, no ALLOWED_ORIGINS in vercel.json/.env.example; I12 frontend/script.js:324,414,415 fetch without timeout; I13 main.py:83-84, 98-99 `except Exception: pass`; I15 frontend/script.js mixes fetch, geofence logic (519-678) and DOM; I17 .vscode/ committed; I18 script.js:1 hard-coded backend URL, SegaraNavMaui.csproj:5-6 `E:\AndroidSDK`. P3 main.py:354-367 pydantic model + Query bounds (309); P7 main.py:206-215 /api/health |
+
+Flags: NO-HISTORY; DISQUALIFY-REVIEW (main.py:32-42,135 spoofed Chrome UA + Origin/Referer magma.esdm.go.id on MAGMA calls, comments about F5 WAF blocking cloud IPs: possible WAF evasion, committee decides); MOCK-DATA (script.js:4-283 default levels/ash vectors shown as observed in script.js:772-775 when backend and cache fail, no on-screen label)
+Unlisted: frontend expects `json.routes` from /routes/overpass but backend returns the raw Overpass payload (OSM corridors never shown); runtime write of magma_snapshot.json on read-only Vercel FS; MAGMA credentials sent as GET query params on login; login error echoes MAGMA response body; snapshot fallback has no staleness marker; .env.example var name (MAGMA_API_URL) does not match code (MAGMA_BASE_URL); frontend duplicated into mobile wwwroot.
+Strength: Backend keeps MAGMA credentials server-side with a locked 1-hour token cache, 401 refresh, timeouts on every httpx call and a snapshot fallback; geofencing split into geo_engine.py.
+Weakness: No tests, CI, logging or error handler; wildcard CORS with credentials; silent excepts; vulnerable transitive deps; the frontend is one monolithic script with a hard-coded backend URL.
+Confidence: medium (I5, I12, I15 are judgment calls; without them the score is 2)   Not verified: MAGMA login endpoint/base URL vs official docs; actual Vercel env (ALLOWED_ORIGINS); git history (shallow); per-file scc code lines (I16 estimated by hand at ~777 logic lines after excluding data tables).

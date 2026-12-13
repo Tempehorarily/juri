@@ -1,0 +1,420 @@
+{
+  "team": "Kata Ojan Harus Menang",
+  "folder": "40_KanakaPutra__Hackathon",
+  "row_original": 40,
+  "live_row": 39,
+  "commit": "fa0feed 2026-12-13 18:00:20 +0700",
+  "source_url": "https://github.com/KanakaPutra/Hackathon.git",
+  "app_url": "https://kalderatelu.web.id/",
+  "parts": [
+    {
+      "path": ".",
+      "stack": "php",
+      "role": "fullstack"
+    }
+  ],
+  "stack_detail": "Laravel 13 + Livewire 4 + Fortify + Flux UI (Livewire starter kit) + Blade + vanilla JS in public/js + Leaflet, Vite(plus), SQLite default",
+  "size": {
+    "own_code_files": 137,
+    "own_code_lines": 17263,
+    "generated_or_vendored_excluded": [
+      "composer.lock",
+      "package-lock.json",
+      "Laravel/Livewire starter-kit boilerplate (config/*, auth/settings Livewire pages, tests/Feature/Auth, tests/Feature/Settings) counted by scc but not treated as team logic"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "app/Services/MagmaService.php",
+      "lines": 1498,
+      "code_lines_counted": 1164
+    },
+    {
+      "path": "public/js/disaster-map.js",
+      "lines": 1073
+    },
+    {
+      "path": "public/js/mitigation-hub.js",
+      "lines": 1023
+    },
+    {
+      "path": "public/js/gunung-api-detail.js",
+      "lines": 854
+    },
+    {
+      "path": "public/js/navbar.js",
+      "lines": 826
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 17,
+    "covers_core_logic": true,
+    "own_test_cases": 29,
+    "own_assertions": 226,
+    "own_test_files": [
+      "tests/Feature/MitigationTest.php (7 tests/83 asserts)",
+      "tests/Feature/NavbarTest.php (3/30)",
+      "tests/Feature/OfflineAiChatTest.php (7/37)",
+      "tests/Feature/PwaTest.php (6/45)",
+      "tests/Feature/WindStatusTest.php (6/31)"
+    ]
+  },
+  "ci_or_lint": {
+    "ci": true,
+    "lint_or_format_config": true,
+    "evidence": ".github/workflows/tests.yml runs `composer ci:check` -> composer.json scripts.test (pint --test, phpstan level 7, php artisan test)"
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "composer.lock",
+      "package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [
+      {
+        "file": "public/js/mitigation-hub.js",
+        "line": 8,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "false positive: localStorage key name constant"
+      },
+      {
+        "file": "app/Services/MagmaService.php",
+        "line": 468,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "false positive: cache key string prefix"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "MAGMA calls only in app/Services/MagmaService.php (server). Client JS mentions magma.esdm.go.id only as text (kaldera-chatbot.js:133, mitigation-hub.js:802)"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "app/Http/Controllers/MitigationController.php:55-59 ($request->validate lat/lon/volcano)",
+      "MitigationController.php:87 regex on {code}",
+      "app/Http/Controllers/WindStatusController.php:18-22, 52-54",
+      "app/Http/Controllers/ChatController.php:13-15",
+      "app/Actions/Fortify/CreateNewUser.php:22-25"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "app/Services/MagmaService.php",
+      "line": 85,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "app/Services/MagmaService.php",
+      "line": 1290,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "app/Services/WindWeatherService.php",
+      "line": 33,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "app/Services/WindWeatherService.php",
+      "line": 80,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "app/Services/WindWeatherService.php",
+      "line": 128,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "app/Services/WindWeatherService.php",
+      "line": 216,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "app/Services/ChatService.php",
+      "line": 462,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "app/Services/MagmaService.php",
+      "line": 1308,
+      "note": "MAGMA GET exception -> return null, no log"
+    },
+    {
+      "file": "app/Services/MagmaService.php",
+      "line": 121,
+      "note": "MAGMA login exception -> cooldown + null, no log"
+    },
+    {
+      "file": "app/Services/WindWeatherService.php",
+      "line": 61,
+      "note": "ip-api exception -> null, no log"
+    },
+    {
+      "file": "app/Services/WindWeatherService.php",
+      "line": 170,
+      "note": "geocoding exception -> [], no log"
+    },
+    {
+      "file": "app/Services/WindWeatherService.php",
+      "line": 235,
+      "note": "open-meteo exception -> null, no log"
+    },
+    {
+      "file": "public/js/navbar.js",
+      "line": 159,
+      "note": ".catch(() => [])"
+    },
+    {
+      "file": "resources/views/partials/head.blade.php",
+      "line": 37,
+      "note": "localStorage try/catch {} (UI only)"
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "controllers",
+      "services (MagmaService, WindWeatherService, ChatService)",
+      "notifications",
+      "models",
+      "actions",
+      "blade views",
+      "client JS"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "Controllers are thin and delegate to services, e.g. MitigationController.php:17,64"
+    ]
+  },
+  "hardcoded_env_values": [],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": [],
+    "notes": "artisan, public/index.php, routes/web.php controllers exist; vite inputs resources/css/app.css, resources/js/app.js, resources/js/passkeys.js exist; npm build `vp build` provided by vite-plus 1.8.0 bin (package-lock)"
+  },
+  "semgrep": {
+    "rules_version": "semgrep 1.180.0 (pinned rules)",
+    "findings": [
+      {
+        "rule": "weak-crypto (md5)",
+        "file": "app/Http/Controllers/PwaController.php",
+        "line": 253,
+        "severity": "ERROR",
+        "note": "md5 used for cache-version fingerprint, not security"
+      },
+      {
+        "rule": "weak-crypto",
+        "file": "app/Services/WindWeatherService.php",
+        "line": 24,
+        "severity": "ERROR",
+        "note": "md5 for cache key"
+      },
+      {
+        "rule": "laravel-cookie-null-domain / laravel-cookie-secure-set",
+        "file": "config/session.php",
+        "line": 130,
+        "severity": "ERROR",
+        "note": "framework default config"
+      },
+      {
+        "rule": "insecure-innerhtml",
+        "file": "public/js/dashboard-tour.js",
+        "line": 157,
+        "severity": "ERROR",
+        "note": "static markup"
+      },
+      {
+        "rule": "insecure-innerhtml",
+        "file": "public/js/navbar.js",
+        "line": 347,
+        "severity": "ERROR",
+        "note": "user query passed through escapeHtml (navbar.js:341)"
+      },
+      {
+        "rule": "insecure-document-method",
+        "file": "public/js/pwa.js",
+        "line": 118,
+        "severity": "ERROR",
+        "note": "internal toast html"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "local offline db (~/.cache/osv-scalibr)",
+    "scanned": [
+      "composer.lock (142 pkgs)",
+      "package-lock.json (244 pkgs)"
+    ],
+    "high_or_critical_direct": [],
+    "high_or_critical_transitive": []
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": false,
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 2 hits both false positives: public/js/mitigation-hub.js:8 localStorage key name constant, app/Services/MagmaService.php:468 cache key prefix. .env.example secrets empty/null (APP_KEY, MAGMA_SECRET_KEY:70, MAIL_PASSWORD:55). README.md:141-142 mail creds are placeholders (emailanda@gmail.com / app_password_16_karakter_google). No demo login in README; UserFactory 'password' is a test fixture; admin created via artisan command with input password.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example present with MAGMA_* names and empty values"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "routes/web.php + routes/settings.php: no admin routes; AdminRegisterController is not routed (grep); admin creation only via artisan command app/Console/Commands/CreateAdminCommand.php"
+    },
+    "I4": {
+      "result": "N/A",
+      "evidence": "no upload route or WithFileUploads component in own code; resources/views/documents.blade.php is an unrouted view"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "MitigationController.php:55-59 and WindStatusController.php:18-22,52-54 and ChatController.php:13-15 validate all query/body fields; volcanoDetail regex at MitigationController.php:87"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://kalderatelu.web.id/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "MAGMA login/GET only in app/Services/MagmaService.php:85,1290 (server); client JS only has text links to magma.esdm.go.id"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json: 0 vulns for composer.lock (142) and package-lock.json (244)"
+    },
+    "I9": {
+      "result": "yes",
+      "evidence": "README.md (only doc) has no npm audit/composer audit/other dependency scan result; no docs/ folder"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep 13 ERROR findings read: md5 for cache fingerprints (PwaController.php:253, WindWeatherService.php:24), Laravel default session cookie config (config/session.php:130), innerHTML with static or escaped content (navbar.js:341 escapeHtml). None is injection/deserialisation/TLS-off; APP_DEBUG=true only in local .env.example template"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "every server outbound call wrapped in try/catch with fallback (MagmaService.php:84-124,1289-1310; WindWeatherService.php:32-63,79-109,127-172,215-237; ChatService.php:461-478); client fetches in try/catch (mitigation-hub.js:726-748)"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "Http::timeout(10) MagmaService.php:85,1290; Http::timeout(4/5/6) WindWeatherService.php:33,80,128,216; ChatService.php:462 Http::timeout($timeout)"
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "app/Services/WindWeatherService.php:170 `catch (Throwable) { return []; }` in searchLocations (open-meteo geocoding), no log -> app/Http/Controllers/WindStatusController.php:57 returns 200 {\"results\": []} -> public/js/wind-status.js:293-294 renders 'Kota tidak ditemukan.' (city not found), so an upstream failure is shown as a real empty search result. Other old sites are not I13: MagmaService.php:1308 (GET) and :121 (login) return null, which callers map to connected=false and views show a visible 'Data MAGMA sedang disinkronkan / belum ada data live' state (gunung-api.blade.php:123-128, gerakan-tanah.blade.php:126, gempa-bumi-tsunami.blade.php:119) and api_connected=false (MagmaService.php:261, mitigation-hub.js:630); WindWeatherService.php:61 (ip-api) -> getWindStatus returns available=false with message (WindWeatherService.php:194-198); :235 (open-meteo forecast) -> available=false with 'Gagal mengambil data angin real-time' (lines ~241-245); navbar.js:159 .catch(() => []) is an optional prefetch of the volcano list for search suggestions (best-effort enrichment); head.blade.php:37 localStorage.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "MAGMA and weather responses checked with is_array/is_string/?? before use, e.g. MagmaService.php:1299-1302, 712-740; WindWeatherService.php:39-48, 240"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "service layer app/Services/*; controllers delegate (MitigationController.php:17,64-75)"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "app/Services/MagmaService.php ~1164 code lines (non-blank, non-comment; same counter gives 5250 vs scc 5256 PHP total) = 30% of own non-test PHP code (5250-1419 test lines = 3831)"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "git ls-files (180 files): no node_modules, public/build, vendor, logs, archives or IDE folders"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "config/magma.php:11 base_url from env with fallback; LLM url from config; ip-api/open-meteo/bigdatacloud are fixed public third-party endpoints"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "composer.lock and package-lock.json committed"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "composer scripts (setup, dev, test) use artisan/pint/phpstan from declared deps; npm build `vp build` resolves to vite-plus bin (package-lock); vite inputs exist in resources/"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "routes/web.php:27 throttle:30,1 only on POST api/chat; Fortify login/two-factor limiters app/Providers/FortifyServiceProvider.php:89-97 (login only). General API routes routes/web.php:19-26 (api/weather/wind, api/weather/locations, api/mitigation/nearby, api/mitigation/volcano/{code}) have no throttle; no global throttle in bootstrap/app.php:15-21.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "No security headers anywhere in app/config/routes/bootstrap/public (only Cache-Control at PwaController.php:139). CSRF is Laravel's default web middleware only; bootstrap/app.php:19-21 merely adds an exception for api/chat. No deploy config with headers.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "MitigationController.php:55-59 $request->validate numeric/between bounds; WindStatusController.php:18-22; ChatController.php:13-15 max:400"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "Central handler configured by the team: bootstrap/app.php:22-26 withExceptions -> shouldRenderJsonWhen(api/* or expectsJson) giving consistent JSON error responses for the API; deliberate logging via Log::warning at app/Services/MagmaService.php:442 (alert mail failure) and app/Services/ChatService.php:475 (LLM fallback). Borderline: handler is Laravel's own, configured; logging is sparse.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "29 own test cases, ~226 assertions in tests/Feature/{Mitigation,Navbar,OfflineAiChat,Pwa,WindStatus}Test.php calling own routes/services with Http::fake (MitigationTest.php:26-63)"
+    },
+    "P6": {
+      "result": "yes",
+      "evidence": ".github/workflows/tests.yml:34 `composer ci:check` -> composer.json scripts.test: pint --test, phpstan, php artisan test"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "bootstrap/app.php:13 health: '/up' enabled"
+    }
+  },
+  "unlisted": [
+    "General API routes (api/mitigation/nearby, api/weather/*) have no inbound rate limit while they trigger outbound calls (ip-api, open-meteo, bigdatacloud).",
+    "ip-api.com called over plain http (WindWeatherService.php:29-30).",
+    "Dead code: AdminRegisterController, 'admin' middleware alias, documents/action-plan/disputed-items views not routed.",
+    "Client-side .catch(() => []) in navbar.js:159 and sw.js:234 (service worker, network fallback).",
+    "Blade templates are large (6270 scc lines) with inline JS."
+  ],
+  "flags": [
+    "PROPRIETARY",
+    "NO-HISTORY"
+  ],
+  "flag_notes": {
+    "PROPRIETARY": "Google Satellite Hybrid tiles public/js/disaster-map.js:81 and Google Maps links in emails app/Notifications/VolcanoProximityAlert.php:99-104; README lists them as 'Layanan Peta Publik', no OSS alternative or approval for the satellite layer documented (OSM layers exist as alternatives).",
+    "NO-HISTORY": "shallow clone, history not verifiable"
+  },
+  "notes": [
+    "I16 sensitivity: if tests were counted in the PHP total, MagmaService would be 22% (below 25%). Rule excludes tests, so counted.",
+    "P4 borderline: the global handler is Laravel's own, configured by the team for JSON on api/*.",
+    "scc per-file data not in pinned scc.json; MagmaService code lines counted with a non-blank/non-comment line counter calibrated to scc total (5250 vs 5256)."
+  ],
+  "deploy_part": "no deploy config (no Dockerfile/Procfile/railway/vercel/render/fly/netlify files; README only gives local setup via php artisan serve/Laragon). Single runnable part: the Laravel app at repo root (bootstrap/app.php, routes/web.php), which therefore counts."
+}

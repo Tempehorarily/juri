@@ -1,0 +1,109 @@
+{
+  "team": "Kenapa Bandung?",
+  "folder": "85_utsrale__SwaraBumi",
+  "row_original": 85,
+  "live_row": 84,
+  "commit": "f676c24 2026-12-13 23:53:27 +0700",
+  "parts": [
+    {"path": "backend", "stack": "python", "role": "backend"},
+    {"path": "frontend", "stack": "node", "role": "frontend"}
+  ],
+  "size": {"own_code_files": 33, "own_code_lines": 8321, "generated_or_vendored_excluded": ["frontend/package-lock.json", "Markdown docs (347 lines)"]},
+  "largest_files": [
+    {"path": "frontend/src/views/BerandaView.jsx", "lines": 1426, "scc_code": 1345},
+    {"path": "backend/app/magma_client.py", "lines": 1071, "scc_code": 943},
+    {"path": "frontend/src/views/DiskusiView.jsx", "lines": 747},
+    {"path": "frontend/src/views/PetaView.jsx", "lines": 741},
+    {"path": "frontend/src/App.jsx", "lines": 642}
+  ],
+  "tests": {"present": true, "files": 2, "covers_core_logic": true, "cases": 36, "assertions": 125, "detail": "backend/tests/test_smoke.py 18 test_ / 66 assert (imports app.magma_client, app.stats_*); frontend/src/utils/__tests__/utils.test.js 18 it/test / 59 expect"},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
+  "lockfile": {"present": true, "paths": ["frontend/package-lock.json"], "note": "backend has only requirements.txt ranges (>=x,<y), no lock"},
+  "env_template": {"present": true, "path": ".env.example; frontend/.env.example"},
+  "secrets": {"tool": "gitleaks", "hits": [
+    {"file": "frontend/src/App.jsx", "line": 35, "kind": "generic-api-key", "real_or_placeholder": "false positive: localStorage key name (swar...)"},
+    {"file": "frontend/src/App.jsx", "line": 36, "kind": "generic-api-key", "real_or_placeholder": "false positive: localStorage key name"},
+    {"file": "frontend/src/App.jsx", "line": 37, "kind": "generic-api-key", "real_or_placeholder": "false positive: localStorage key name"}
+  ]},
+  "client_side_magma": {"found": false, "evidence": ["frontend/src/services/api.js:1-51 calls only own backend /api/*; StateViews.jsx:61 is only an attribution link to magma.esdm.go.id; WMS tiles proxied via backend main.py:200"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["backend/app/main.py:33 VOLCANO_ID_PATTERN used at :118", "main.py:191-192 lat/lng Query ge/le", "main.py:203-209 width/height/srs/version/styles bounds+patterns", "main.py:210 WMS layer allowlist", "main.py:216-222 bbox check", "frontend/src/utils/chat.js:1-3 chat length/cooldown (client-only)"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "backend/app/magma_client.py", "line": 375, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/app/magma_client.py", "line": 434, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/app/magma_client.py", "line": 453, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/app/magma_client.py", "line": 648, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/app/magma_client.py", "line": 690, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "frontend/src/services/api.js", "line": 5, "timeout": false, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "backend/app/magma_client.py", "line": 514},
+    {"file": "backend/app/magma_client.py", "line": 243},
+    {"file": "backend/app/magma_client.py", "line": 288},
+    {"file": "frontend/src/App.jsx", "line": 134},
+    {"file": "frontend/src/App.jsx", "line": 135},
+    {"file": "frontend/src/App.jsx", "line": 136},
+    {"file": "frontend/src/App.jsx", "line": 137},
+    {"file": "frontend/src/utils/storage.js", "line": 9}
+  ],
+  "architecture": {"layers_present": ["backend routes (main.py)", "MAGMA client/service (magma_client.py)", "stats modules (stats_spatial.py, stats_timeseries.py)", "frontend services/api.js", "frontend utils/*", "views/components"], "data_logic_inside_ui_or_routes": false, "evidence": ["main.py routes delegate to magma_client and stats_* modules", "frontend fetches only via services/api.js"]},
+  "hardcoded_env_values": [
+    {"file": "backend/app/config.py", "line": 15, "value_kind": "MAGMA base URL default, overridable by env (pydantic-settings) - not a mistake"},
+    {"file": "frontend/vite.config.js", "line": 11, "value_kind": "dev proxy localhost:8000 - dev only"}
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": [], "evidence": "Dockerfile CMD + render.yaml:8 uvicorn app.main:app -> backend/app/main.py exists; README commands reference existing files; package.json scripts vite/vitest"},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [], "note": "1 partial-parse warning in NotifikasiView.jsx"},
+  "osv": {"db_version": "pinned offline", "high_or_critical_direct": [], "high_or_critical_dev_only": [{"package": "tinypool 1.1.1", "id": "GHSA-5gmw-xhrv-c9v3, GHSA-85c8-ppgw-ccpr"}, {"package": "vite 5.4.21", "id": "GHSA-587h-7wmj-h5pm"}], "note": "all high/critical are \"dev\": true in package-lock.json (vitest/vite devDependencies); runtime only moderate echarts"},
+  "demo_url_scheme": "none",
+  "demo_url_as_written": "swarabumi.web.id",
+  "deploy_config": "render.yaml (backend, healthCheckPath /api/health) and backend/Dockerfile; README mentions Railway host for API docs (Railway would use the Dockerfile); frontend/vercel.json (rewrites only)",
+  "docs_dependency_scan_present": true,
+  "notes": [
+    "Backend live mode builds the tsunami status with fixed text 'Tidak ada peringatan tsunami aktif' and active_warnings 0 and landslides [] (magma_client.py:923-937) regardless of MAGMA data.",
+    "_respect_poll_interval uses blocking time.sleep inside async handlers (magma_client.py:336).",
+    "config.py:21 use_mock_data defaults to True; render.yaml sets USE_MOCK_DATA=false."
+  ],
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 3 hits App.jsx:35-37 are localStorage key names (read); .env.example has placeholders; no demo login in README/docs"},
+    "I2": {"result": "no", "evidence": ".env.example:1-25 and frontend/.env.example list all vars with placeholders"},
+    "I3": {"result": "no", "evidence": "main.py has only GET read routes (health, volcanoes, hazards, geohazard proxy); no admin function"},
+    "I4": {"result": "no", "evidence": "no upload route in main.py; frontend has no upload"},
+    "I5": {"result": "no", "evidence": "main.py:118 id regex, :191-192 lat/lng bounds, :203-222 WMS params bounds/patterns/allowlist/bbox check"},
+    "I6": {"result": "UNVERIFIABLE", "evidence": "APP_URL written 'swarabumi.web.id' with no scheme (README lists https://swarabumi.web.id)"},
+    "I7": {"result": "no", "evidence": "frontend/src/services/api.js:1-51 only calls own backend; StateViews.jsx:61 attribution link only; WMS via backend proxy"},
+    "I8": {"result": "no", "evidence": "osv high/critical tinypool 1.1.1, vite 5.4.21 are dev:true in frontend/package-lock.json:3197,3310 (vitest/vite devDependencies); runtime echarts only MODERATE"},
+    "I9": {"result": "no", "evidence": "docs/SECURITY_AUDIT.md:20-30 pip-audit and npm audit results"},
+    "I10": {"result": "no", "evidence": "semgrep 0 ERROR findings; CORS main.py:53-58 explicit origins, allow_credentials=False; no debug"},
+    "I11": {"result": "no", "evidence": "main.py:69-83 global handlers for RuntimeError/httpx.HTTPError return 503; main.py:234,276 tile/legend errors 502; frontend App.jsx:158-161 sets error state"},
+    "I12": {"result": "no", "evidence": "all httpx clients timeout=20.0 (magma_client.py:377,436,455,650,692); frontend fetch to own backend only (no explicit timeout, browser default) - not counted"},
+    "I13": {"result": "yes", "evidence": "frontend/src/App.jsx:136 getGeohazardsFeed(...).catch(() => null) with no log/no error state (App.jsx:153 setError('')); null feed reaches user as BerandaView.jsx:227 '0 kejadian' earthquakes and :236-240 tsunami 'Tidak ada' / 'Pantauan aman'. Also backend magma_client.py:514-516 except httpx.HTTPError: vona_payload = {} -> analytics cached and served with empty VONA records (BerandaView.jsx:552 'Belum ada laporan arah sebaran abu')"},
+    "I14": {"result": "no", "evidence": "magma_client.py:483,518-519,545,594 isinstance checks and .get() with defaults throughout parsers; frontend uses optional chaining (BerandaView.jsx:126,151)"},
+    "I15": {"result": "no", "evidence": "routes in main.py delegate to magma_client.py and stats_*.py; frontend uses services/api.js and utils/*"},
+    "I16": {"result": "yes", "evidence": "frontend/src/views/BerandaView.jsx 1345 scc code lines (scc --by-file); JSX = 5005 of 8321 own code lines (60%). (magma_client.py 943 code lines but Python is 21%, below 25%)"},
+    "I17": {"result": "no", "evidence": "file list: no node_modules/dist/build/APK/zip/IDE folders/logs; .gitignore excludes them"},
+    "I18": {"result": "no", "evidence": "config.py:15 MAGMA URL default overridable by env; api.js:1 VITE_API_BASE_URL env; vite.config.js:11 dev proxy only"},
+    "I19": {"result": "yes", "evidence": "backend/requirements.txt:1-12 only ranges (e.g. fastapi>=0.115.0,<1.0.0), no lockfile for Python runtime part; render.yaml:7 pip install -r requirements.txt"},
+    "I20": {"result": "no", "evidence": "Dockerfile CMD / render.yaml:8 uvicorn app.main:app -> backend/app/main.py exists; README run commands reference existing .env.example and scripts; package.json scripts valid"}
+  },
+  "practices_checked": {
+    "P1": {"result": "no", "evidence": "no inbound rate limiting in backend/app/main.py (deploy: render.yaml / Dockerfile); MIN_POLL_INTERVAL is for outbound MAGMA calls only; chat cooldown is client-side"},
+    "P2": {"result": "no", "evidence": "no security headers in main.py responses or in frontend/vercel.json (rewrites only) / render.yaml"},
+    "P3": {"result": "yes", "evidence": "backend/app/main.py:191-192 Query(ge/le) lat/lng; main.py:203-209 width/height bounds, srs/version regex patterns, styles max_length (deployed backend via render.yaml)"},
+    "P4": {"result": "no", "evidence": "central handlers exist main.py:69-83, but no logger use in own code (main.py:36-37 only lowers httpx log level); no request/error logging"},
+    "P5": {"result": "yes", "evidence": "backend/tests/test_smoke.py 18 cases, 66 asserts importing app.magma_client/app.stats_* (lines 8-21); frontend/src/utils/__tests__/utils.test.js 18 cases, 59 expect; total 36 cases, 125 assertions"},
+    "P6": {"result": "no", "evidence": "no .github/workflows or other CI files"},
+    "P7": {"result": "yes", "evidence": "backend/app/main.py:86 GET /api/health; render.yaml:9 healthCheckPath /api/health"}
+  },
+  "unlisted": [
+    "Blocking time.sleep inside async request path (magma_client.py:336) stalls the event loop.",
+    "Backend live-mode tsunami status is a fixed string with active_warnings 0 (magma_client.py:925-933), not derived from MAGMA data.",
+    "response.json() ValueError and int(ga_status) TypeError not mapped by central handler (would give a bare 500)."
+  ],
+  "flags": ["MOCK-DATA", "NO-HISTORY"],
+  "flag_notes": {
+    "MOCK-DATA": "magma_client.py:923-937 live (non-mock) feed always reports 'Tidak ada peringatan tsunami aktif', active_count 0, landslides [] - hard-coded disaster status shown as real (BerandaView.jsx:236-240). Committee may judge whether this is misleading disaster info.",
+    "NO-HISTORY": "shallow clone"
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "team": "Velography",
+  "folder": "81_RyzzUnavailable__loka",
+  "row_original": 81,
+  "live_row": 80,
+  "commit": "fd80961 2026-12-14 02:35:53 +0800",
+  "app_url": "https://loka.lat/",
+  "source_url": "https://github.com/RyzzUnavailable/loka",
+  "parts": [
+    {
+      "path": ".",
+      "stack": "node",
+      "role": "fullstack"
+    }
+  ],
+  "size": {
+    "own_code_files": 103,
+    "own_code_lines": 21536,
+    "generated_or_vendored_excluded": [
+      "package-lock.json",
+      "docs/desain/fonts/*.woff2",
+      "public/fonts/*.woff2"
+    ],
+    "note": "scc JS code lines incl. 63 test files; non-test public/src/scripts JS = 8172 code lines (36 files)"
+  },
+  "largest_files": [
+    {
+      "path": "public/app.js",
+      "lines": 1335,
+      "scc_code": 1044
+    },
+    {
+      "path": "test/jarak.test.js",
+      "lines": 1036
+    },
+    {
+      "path": "public/kata-siapa.js",
+      "lines": 1001,
+      "scc_code": 837
+    },
+    {
+      "path": "public/menu.js",
+      "lines": 975,
+      "scc_code": 786
+    },
+    {
+      "path": "scripts/ukur-tampilan.js",
+      "lines": 896,
+      "scc_code": 807
+    },
+    {
+      "path": "public/sheet.js",
+      "lines": 799,
+      "scc_code": 623
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 59,
+    "covers_core_logic": true,
+    "test_cases": 883,
+    "assertions": 4503
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "src/magma.js is the only MAGMA caller (server)",
+      "public/app.js:1219,1248 call own /api only",
+      "public/krb.js:1 public MAGMA WMS KRB layer, URL from env via /api/konfigurasi, no credentials"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "src/keamanan.js:113 /api GET/HEAD only",
+      "src/app.js:112-122 env KRB URL validated",
+      "no request body/query used in logic"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "src/magma.js",
+      "line": 114,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/magma.js",
+      "line": 167,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "public/app.js",
+      "line": 1248,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "public/app.js",
+      "line": 1219,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "public/fasilitas.js",
+      "line": 152,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "public/tier.js",
+      "line": 7
+    },
+    {
+      "file": "public/tier.js",
+      "line": 47
+    },
+    {
+      "file": "public/menu.js",
+      "line": 521
+    },
+    {
+      "file": "public/menu.js",
+      "line": 620
+    },
+    {
+      "file": "public/sw.js",
+      "line": 219
+    },
+    {
+      "file": "public/sw.js",
+      "line": 238
+    },
+    {
+      "file": "public/sw.js",
+      "line": 255
+    },
+    {
+      "file": "public/app.js",
+      "line": 228
+    },
+    {
+      "file": "public/app.js",
+      "line": 1228
+    },
+    {
+      "file": "scripts/ukur-tampilan.js",
+      "line": 262
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "entry server.js",
+      "src/app.js routes",
+      "src/magma.js client",
+      "src/cache.js",
+      "src/penjadwal.js scheduler",
+      "src/simpan.js storage",
+      "src/keamanan.js middleware",
+      "public/* client modules"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "src/app.js:94-107 routes only serve cache",
+      "src/magma.js:193-396 separate MAGMA service"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "server.js",
+      "line": 14,
+      "value_kind": "MAGMA base URL default, overridable via MAGMA_BASE_URL (not a mistake)"
+    },
+    {
+      "file": "src/keamanan.js",
+      "line": 10,
+      "value_kind": "public Overpass endpoint (third-party public, not a mistake)"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": []
+  },
+  "osv": {
+    "db_version": "pinned offline",
+    "high_or_critical_direct": [],
+    "note": "package-lock.json scanned, 67 packages, 0 results"
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 0 hits; .env.example values blank; no demo login in README/docs (read README fully)"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example:1-9 lists all vars with empty values"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "src/app.js:233-252 only read-only public GET routes; no admin route; /api restricted to GET/HEAD src/keamanan.js:113"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "no upload route in src/app.js; no multer/body parser"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "server uses no query/body input in logic; non-GET rejected src/keamanan.js:113-117; env KRB URL validated src/app.js:112-122"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://loka.lat/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "MAGMA calls only in src/magma.js (server); client fetches /api/gunung, /api/laporan-gunung (public/app.js:1219,1248); KRB layer is public WMS without credentials (public/krb.js:1)"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json results [] for package-lock.json (67 packages)"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "docs/DOKUMENTASI.md:190 npm audit 13 Dec 2026 'found 0 vulnerabilities'; README.md:302"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep 0 ERROR findings; no CORS config; no debug mode"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "src/magma.js:112-121,166-175 try/catch with log; 401/403/429/!ok handled 177-190; client app.js:1257-1259 catch sets keadaan gagal"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "src/magma.js:116,169 AbortSignal.timeout(15000); public/app.js:1216-1218,1245-1247 AbortSignal.timeout; public/fasilitas.js:152-160 abort timer"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "server catches all log (src/magma.js:120,173,232; src/cache.js:53-54). Client public/app.js:1226-1228 muatLaporan catch keeps old data (marked stale via kondisiPita app.js:479-485) or shows 'Rekomendasi belum tersedia.' (public/sheet.js:79), not fake data; main data failure shows visible message app.js:1188-1189. menu.js:521/620 version label best effort; sw.js cache writes best effort; tier.js localStorage best effort"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "src/magma.js:173-181 punyaIsi/daftarValid shape checks before caching; public/app.js:1236-1238 balasanValid; public/gunung.js:76-99 normalisasiGunung type-checks every field"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "server split into src/magma.js (service), cache.js, penjadwal.js, simpan.js; routes in src/app.js only serve cache (94-107)"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "public/app.js: 1044 scc code lines (scc --by-file), JavaScript is ~100% of own code; main client logic file"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "no node_modules/dist/build/IDE/log/archives in tree (find listing); fonts are app assets"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "server.js:14 MAGMA base URL from env with fallback; CANONICAL_HOST/KRB from env (fly.toml:17, src/app.js:147); Overpass/OSM are public third-party endpoints src/keamanan.js:7,10"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json present; Dockerfile:8 npm ci"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "package.json scripts start/arsip -> server.js exists; test glob test/*.test.js exists; Dockerfile CMD node server.js; requires ./src/* and ../public/fitur, ../package.json all present and copied in Dockerfile:12-14"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "yes",
+      "evidence": "src/app.js:114 app.use(\"/api\", keamanan.buatBatasLaju(...)) covers all /api routes; src/keamanan.js:75-104 per-IP 120/min, 429 + Retry-After; deployed via Dockerfile CMD node server.js + fly.toml [line refs corrected by juror assistant]"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "src/app.js:107 app.use(keamanan.buatHeader(env)); src/keamanan.js:53-71 CSP, nosniff, X-Frame-Options DENY, Referrer-Policy, COOP, Permissions-Policy, HSTS when secure; deployed part (Dockerfile/fly.toml) [line refs corrected by juror assistant]"
+    },
+    "P3": {
+      "result": "no",
+      "evidence": "no request schema/validator; server takes no query/body input (only method restriction src/keamanan.js:113)"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "central error handler src/app.js:180 -> src/keamanan.js:126-133 (generic JSON, console.error on 500); deliberate fixed-text logging via log() in src/magma.js:158-160 and src/cache.js:9-11; deployed part [line refs corrected by juror assistant]"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "59 test files under test/, ~883 test() cases, ~4503 assert.* calls, node:test; e.g. test/keamanan.test.js:4-9 imports ../src/keamanan and ../src/app; package.json test script"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/ or other CI config; .githooks/commit-msg only checks commit message format"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "src/app.js:233-235 GET /api/health; used by fly.toml:32-34 health check and Dockerfile:30-31 HEALTHCHECK"
+    }
+  },
+  "unlisted": [
+    "Rate limiter is in-memory per process (fine for the single Fly machine documented in fly.toml:2-3)",
+    "public/app.js:1220 muatLaporan returns silently on non-OK response (no log), old data kept and marked stale"
+  ],
+  "flags": [],
+  "notes": [
+    "Repo contains a project CLAUDE.md (AI assistant instructions for the team); no text addressed to graders found.",
+    "AI usage disclosed in docs/PEMAKAIAN-AI.md.",
+    "Fasilitas (Overpass) feature disabled by FASILITAS_AKTIF switch."
+  ]
+}

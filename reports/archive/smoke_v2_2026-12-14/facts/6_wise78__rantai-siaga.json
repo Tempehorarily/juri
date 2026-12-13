@@ -1,0 +1,20 @@
+{
+ "team": "Magma Mia!",
+ "row": 6,
+ "stack": "Python FastAPI + React TS",
+ "M": {},
+ "P": {
+  "P1": "api/security.py:56-78 RateLimiter, applied in routes_public.py (7) and routes_bpbd.py (4)",
+  "P2": "api/main.py:70-77 security headers + csrf_guard",
+  "P3": "pydantic request models with constraints routes_bpbd.py:101-105",
+  "P5": "tests/ 514 assertions, 70 test files",
+  "P7": "routes_public.py:44 /healthz"
+ },
+ "score": 10,
+ "notes": [
+  "P4 not met: no exception handler",
+  "P6 not met: no CI",
+  "docs/demo mp4 23MB and PDF 14MB are submission material, not I17",
+  "gitleaks hit tests/api/conftest.py:28 is a fixture"
+ ]
+}

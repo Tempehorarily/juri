@@ -1,0 +1,395 @@
+{
+  "team": "SRAWUNG BUMI",
+  "folder": "25_drive",
+  "row_original": 25,
+  "live_row": 24,
+  "commit": "drive/zip",
+  "source_note": "Local copy source_code/25_drive/GIT/ was an incomplete partial upload (no package.json/README/lockfile/tests; 25 imported src/lib modules missing). The Drive folder also holds 'SRAWUNG_CODE-main (1).zip' (9,489,582 bytes) which was not in the local copy. It was downloaded once from that same Drive folder (read-only) and extracted with unzip -q into source_code/25_drive/_extracted/SRAWUNG_CODE-main/ (274 files). All imports resolve there. Scored on the extracted zip. Pinned tool output in reports/tool_output/25_drive/ covers only the partial GIT/ folder; the same run_tools.sh commands were re-run on the extracted tree into a scratch dir (not saved to reports/tool_output).",
+  "parts": [
+    {
+      "path": "source_code/25_drive/_extracted/SRAWUNG_CODE-main/",
+      "stack": "node",
+      "role": "fullstack"
+    }
+  ],
+  "size": {
+    "own_code_files": 188,
+    "own_code_lines": 21003,
+    "note": "scc on extracted tree: TypeScript 20331 code lines (183 files) + src/lib/route-zoning.ts misdetected as 'Qt Translation Source' 672, JavaScript 221, CSS 205, SQL 253",
+    "generated_or_vendored_excluded": [
+      "package-lock.json",
+      "data/** (snapshot/geojson/analysis data the app reads)",
+      "src/lib/postgis-schema.ts (generated from db/postgis.sql)"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "src/components/GeoEventWorkspace.tsx",
+      "lines": 977,
+      "code_lines": 904
+    },
+    {
+      "path": "src/lib/report-pdf.ts",
+      "code_lines": 787
+    },
+    {
+      "path": "src/components/BriefingReportView.tsx",
+      "code_lines": 674
+    },
+    {
+      "path": "src/lib/route-zoning.ts",
+      "code_lines": 672
+    },
+    {
+      "path": "src/components/GeoEventMap.tsx",
+      "code_lines": 661
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 5,
+    "covers_core_logic": true,
+    "cases": "api-mode.test.ts 7 node:test cases, qr.test.ts 3, audit/mca/twoway use custom ok()/assert checks (13+33+32 checks)",
+    "assertions": "~114 (api-mode 28, qr 8, audit 13, mca 33, twoway 32)"
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false,
+    "note": "no .github, no eslint/prettier config; package.json:11 'lint': 'next lint'"
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [],
+    "note": "gitleaks 0 on extracted tree; .env* gitignored; scripts/akun.mjs generates random passwords into .env.local only"
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "MAGMA calls only in server libs (src/lib/magma-client.ts, cap-feed.ts, route-zoning.ts); client components only link to https://magma.esdm.go.id (src/app/page.tsx:116, SiteFooter.tsx:37); no NEXT_PUBLIC_ secrets"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "zod schemas in route handlers: src/app/api/routes/route.ts:13-18 (GPX <=3MB), field-findings/route.ts:12-23,50-62 (photo size 1.5MB + magic-byte sniff + mime enum, lat/lng bounds), auth/login/route.ts:6-9, events/[id]/*/route.ts body schemas"
+    ],
+    "upload_limits": "both"
+  },
+  "outbound_calls": [
+    {
+      "file": "src/lib/magma-client.ts",
+      "line": 172,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/lib/magma-client.ts",
+      "line": 388,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/lib/magma-client.ts",
+      "line": 487,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/lib/cap-feed.ts",
+      "line": 46,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/lib/route-zoning.ts",
+      "line": 408,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/lib/route-support.ts",
+      "line": 96,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/lib/osm-client.ts",
+      "line": 84,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/lib/osm-tiles.ts",
+      "line": 47,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/app/api/wms/route.ts",
+      "line": 68,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "scripts/refresh_snapshot.ts",
+      "line": 85,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "src/lib/analysis-queue.ts",
+      "line": 212,
+      "note": "DELETE .catch(()=>{}) in unused test-only helper"
+    },
+    {
+      "file": "src/lib/laporan-pdf.ts",
+      "line": 70,
+      "note": "best-effort PDF cache write"
+    },
+    {
+      "file": "scripts/refresh_snapshot.ts",
+      "line": 46,
+      "note": "tooling script, token probe"
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "route handlers (src/app/api)",
+      "service/data libs (src/lib: magma-client, storage, gis-storage, events, route-zoning, release-gate...)",
+      "UI components"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "src/app/api/routes/route.ts:52-60 delegates to parseGpx/zoneRoute/saveRouteZoning",
+      "src/lib/event-api.ts:11 shared RBAC loadForWrite"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "src/lib/cap-feed.ts",
+      "line": 46,
+      "value_kind": "MAGMA host URL (CAP feed) literal, ignores MAGMA_API_BASE_URL"
+    },
+    {
+      "file": "src/app/api/wms/route.ts",
+      "line": 4,
+      "value_kind": "MAGMA WMS URL literal (route disabled by default)"
+    },
+    {
+      "file": "scripts/refresh_snapshot.ts",
+      "line": 11,
+      "value_kind": "MAGMA base URL literal in script"
+    }
+  ],
+  "hardcoded_with_override_not_counted": [
+    "src/lib/magma-client.ts:33 DEFAULT_BASE_URL with MAGMA_API_BASE_URL override",
+    "src/lib/qr.ts:9 own Vercel URL fallback with NEXT_PUBLIC_APP_URL override",
+    "scripts/sync_data.ts:24, scripts/zonasi_job.ts:34-35 C:/dev paths with SRAWUNG_DATA_DIR/SRAWUNG_HASIL_DIR override"
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": false,
+    "broken": [
+      "package.json:11 \"lint\": \"next lint\" while package-lock pins next 16.5.1 (package-lock.json:2427); the next lint subcommand was removed in Next.js 16 and no ESLint is installed"
+    ],
+    "note": "all other scripts (test:*, db:*, sync:*, akun, seed:cache, mca:check) point to existing files; all own-module imports resolve in the extracted tree"
+  },
+  "semgrep": {
+    "rules_version": "tools/semgrep-rules (pinned)",
+    "findings": [
+      {
+        "rule": "spawn-shell-true",
+        "file": "src/lib/analysis-queue-runner.ts",
+        "line": 27,
+        "severity": "ERROR",
+        "assessment": "shell only on win32, fixed args (npm run <fixed script>), not injection"
+      },
+      {
+        "rule": "spawn-shell-true",
+        "file": "src/lib/sync-job.ts",
+        "line": 34,
+        "severity": "ERROR",
+        "assessment": "same pattern, fixed script names"
+      },
+      {
+        "rule": "spawn-shell-true",
+        "file": "src/lib/vercel-cli.ts",
+        "line": 18,
+        "severity": "ERROR",
+        "assessment": "fixed vercel CLI args, secret passed via stdin"
+      },
+      {
+        "rule": "gcm-no-tag-length",
+        "file": "src/lib/token-crypto.ts",
+        "line": 31,
+        "severity": "ERROR",
+        "assessment": "crypto hardening, not injection/deserialisation/TLS"
+      },
+      {
+        "rule": "useless-ternary",
+        "file": "src/lib/mca.ts",
+        "line": 246,
+        "severity": "ERROR",
+        "assessment": "code smell"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline npm db (~/.cache/osv-scalibr)",
+    "high_or_critical_direct": [],
+    "note": "osv scanned package-lock.json (225 packages), 0 results"
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "docs_dependency_scan_evidence": "README.md:136 and :167 'npm audit: found 0 vulnerabilities (13 Des 2026)'",
+  "notes": [
+    "Strong engineering: timeouts on every outbound call, MAGMA login guard 1x/hour, token AES-GCM at rest, cache+lease, HMAC session cookie, role checks on every admin route (404 for non-admin), zod on every write route.",
+    "src/components/GeoEventWorkspace.tsx (904 code lines) and BriefingReportView.tsx are not imported anywhere (dead legacy code).",
+    "README documents AI use (Claude Code, Gemini/Antigravity) and component licence table.",
+    "14 Dec: strict I13 re-check by juror assistant (grep + read)."
+  ],
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 0 hits on extracted tree; grep for literal password/secret/token assignments in src/scripts/tests found none; auth reads env only (src/lib/auth.ts:84-130)"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example present, all keys empty; README.md:148 cp .env.example"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "every src/app/api/admin/*/route.ts checks s.role !== 'admin' -> 404/401 (e.g. admin/status/route.ts:9, admin/accounts/route.ts:13, admin/cloud/route.ts:27)"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "uploads (GPX src/app/api/routes/route.ts:38-44, photo src/app/api/field-findings/route.ts:41-44) require a session/role"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "zod schemas on write routes; field-findings/route.ts:9,21-22,54-61 size limit + magic-byte sniff + mime enum; routes/route.ts:15 GPX max 3 MB"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://srawung-bumi-sigma.vercel.app/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "MAGMA fetch only in server libs (magma-client.ts:172,388,487); client components only link to magma.esdm.go.id (page.tsx:116)"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv-scanner on package-lock.json (225 packages): 0 results"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "README.md:136,167 npm audit result 0 vulnerabilities (13 Des 2026)"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep ERROR: spawn-shell-true x3 (shell only on win32, fixed args, read analysis-queue-runner.ts:25-33, vercel-cli.ts:16-27), gcm-no-tag-length token-crypto.ts:31, useless-ternary; none is injection/deserialisation/TLS; no wildcard CORS"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "all outbound calls in try/catch or Promise.allSettled with cache fallback: magma-client.ts:388-426,494-559; cap-feed.ts:45-60; osm-client.ts:84-140; route-support.ts:96-121"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "AbortSignal.timeout on every external fetch: magma-client.ts:175,388-393,491; cap-feed.ts:46; osm-client.ts:91; osm-tiles.ts:49; route-support.ts:100; route-zoning.ts:410; wms/route.ts:69"
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "_extracted/SRAWUNG_CODE-main/src/lib/analysis-queue.ts:212 DELETE query .catch(() => {}); src/app/api/admin/api-mode/route.ts:72 audit write .catch(() => {}) (strict ruling 14 Dec)"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "magma-client.ts:220-340 normalize* with extractArray/Array.isArray and typeof checks; my-location magma-client.ts:497-546 typeof checks; route-zoning.ts:425-439 JSON/WAF checks; osm-client.ts json.elements ?? []"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "routes delegate to src/lib services (routes/route.ts:52-60 -> route-zoning/gis-storage; event-api.ts loadForWrite)"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "scc: src/components/GeoEventWorkspace.tsx 904 code lines (>800); TypeScript ~21000 of ~21700 own code lines (>=25%). File is not imported anywhere (dead code) but is shipped own code."
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "no node_modules/.next/build/zip/logs/IDE folders in extracted tree; data/ is data the app reads"
+    },
+    "I18": {
+      "result": "yes",
+      "evidence": "src/lib/cap-feed.ts:46 hard-codes https://vsi.esdm.go.id/data/api/public/cap/feed with no override, while the rest of the client honours MAGMA_API_BASE_URL (magma-client.ts:33); also wms/route.ts:4 and scripts/refresh_snapshot.ts:11"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json present"
+    },
+    "I20": {
+      "result": "yes",
+      "evidence": "package.json:11 \"lint\": \"next lint\" with next 16.5.1 pinned (package-lock.json:2427); next lint was removed in Next.js 16, no ESLint installed, so the script cannot run"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "no inbound rate limiter; login route src/app/api/auth/login/route.ts:11-42 has none; no middleware/proxy file"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "next.config.ts:30-40 headers(): CSP, X-Content-Type-Options, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, HSTS on all routes"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "zod schemas used by handlers: auth/login/route.ts:6-14, routes/route.ts:13-45, field-findings/route.ts:12-45, events/[id]/status/route.ts:9-15"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "no global error handler; errorResponse helper src/lib/event-api.ts:24-27 used by only 5 event routes, others inline try/catch; console.warn scattered (magma-offline.ts:37); audit() is a business audit trail"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "tests/api-mode.test.ts 7 node:test cases / 28 assert calls on src/lib/api-mode-core; plus qr (3 cases, 8), audit (13 checks), mca (33), twoway (32); ~114 assertions, own code imported"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github or other CI; no lint config"
+    },
+    "P7": {
+      "result": "no",
+      "evidence": "no health/readiness route; /api/data-status (src/app/api/data-status/route.ts:6) reports MAGMA data freshness, not app health"
+    }
+  },
+  "unlisted": [
+    "Dead code: src/components/GeoEventWorkspace.tsx and BriefingReportView.tsx not imported anywhere.",
+    "Public unauthenticated POST /api/briefings/[id]/check-updates (route.ts:9-27) and GET /api/magma?refresh=1 call getMagmaBundle({forceRefresh:true}); bounded by 15 s recentlyFetched guard + in-flight dedupe (magma-client.ts:595), so not a rate-limit breach but anyone can trigger refreshes.",
+    "token-crypto.ts:31 setAuthTag without tag length check (semgrep gcm-no-tag-length).",
+    "Submission split: Drive GIT/ folder is an incomplete partial upload; full source only in the zip in the same Drive folder."
+  ],
+  "flags": [
+    "NO-HISTORY"
+  ]
+}

@@ -1,0 +1,389 @@
+{
+ "team": "Boboboy magma mahu tampil",
+ "folder": "101_salfyea__caldera",
+ "row_original": 101,
+ "live_row": 100,
+ "commit": "993e413 2026-12-13 23:58:08 +0700",
+ "parts": [
+  {
+   "path": ".",
+   "stack": "node",
+   "role": "fullstack"
+  },
+  {
+   "path": "worker/",
+   "stack": "node",
+   "role": "backend"
+  },
+  {
+   "path": "android/",
+   "stack": "kotlin",
+   "role": "mobile"
+  }
+ ],
+ "size": {
+  "own_code_files": 260,
+  "own_code_lines": 15300,
+  "generated_or_vendored_excluded": [
+   "package-lock.json",
+   "src/components/rb/ (React Bits components copied and adapted, attributed in file headers and docs/KOMPONEN.md:31)",
+   "data/gis/*.geojson, public/rute/jalan.json (data)",
+   "public/unduh/caldera-cari.apk (built)"
+  ]
+ },
+ "largest_files": [
+  {
+   "path": "src/components/rb/LetterGlitch.tsx",
+   "lines": 1010
+  },
+  {
+   "path": "src/components/rb/GooeyNav.tsx",
+   "lines": 914
+  },
+  {
+   "path": "android/app/src/main/java/id/caldera/cari/MainActivity.kt",
+   "lines": 709
+  },
+  {
+   "path": "src/components/rb/FolderFloat.tsx",
+   "lines": 493
+  },
+  {
+   "path": "src/components/Beranda.tsx",
+   "lines": 404
+  }
+ ],
+ "tests": {
+  "present": true,
+  "files": 24,
+  "covers_core_logic": true,
+  "cases": 68,
+  "assertions": 174,
+  "note": "21 vitest files (64 it/test, ~174 expect) e.g. src/lib/magma/client.test.ts (6 cases, 20 expects, imports ./client); plus 3 Android JUnit files"
+ },
+ "ci_or_lint": {
+  "ci": true,
+  "lint_or_format_config": true,
+  "evidence": ".github/workflows/ci.yml:27-28 npm run lint (tsc --noEmit) + npm test; apk.yml runs gradle testDebugUnitTest"
+ },
+ "lockfile": {
+  "present": true,
+  "paths": [
+   "package-lock.json",
+   "android/build.gradle.kts (pinned plugin versions; only dep junit:4.13.2)"
+  ]
+ },
+ "env_template": {
+  "present": true,
+  "path": ".env.example"
+ },
+ "secrets": {
+  "tool": "gitleaks",
+  "hits": []
+ },
+ "client_side_magma": {
+  "found": false,
+  "evidence": [
+   "src/lib/lapisanPeta.ts:6/243 and src/components/Beranda.tsx:345 are only hyperlinks to magma.esdm.go.id",
+   "all MAGMA calls in server-only modules (src/lib/magma/client.ts:1 import 'server-only')",
+   "android has no MAGMA host refs"
+  ]
+ },
+ "public_admin_routes": [],
+ "public_upload_routes": [],
+ "input_validation": {
+  "where": [
+   "zod schemas in route handlers, e.g. src/app/api/zona/route.ts:8,16; src/app/api/admin/audit/route.ts; src/app/api/var/route.ts:10,20; src/app/api/desa/impor/route.ts:7 (CSV max 100 KB)",
+   "src/lib/notifikasi/push.ts:8-11 push endpoint host allowlist"
+  ],
+  "upload_limits": "both"
+ },
+ "outbound_calls": [
+  {
+   "file": "src/lib/magma/client.ts",
+   "line": 61,
+   "timeout": false,
+   "error_handled": true,
+   "response_checked": true
+  },
+  {
+   "file": "src/lib/magma/client.ts",
+   "line": 130,
+   "timeout": false,
+   "error_handled": true,
+   "response_checked": true
+  },
+  {
+   "file": "src/lib/sms/gateway.ts",
+   "line": 40,
+   "timeout": false,
+   "error_handled": true,
+   "response_checked": true
+  },
+  {
+   "file": "src/lib/magma/cap.ts",
+   "line": 57,
+   "timeout": true,
+   "error_handled": true,
+   "response_checked": true
+  },
+  {
+   "file": "src/lib/magma/lokasi.ts",
+   "line": 18,
+   "timeout": true,
+   "error_handled": true,
+   "response_checked": true
+  },
+  {
+   "file": "src/app/api/cuaca/route.ts",
+   "line": 13,
+   "timeout": true,
+   "error_handled": true,
+   "response_checked": true
+  },
+  {
+   "file": "src/app/api/peta-krb/route.ts",
+   "line": 25,
+   "timeout": true,
+   "error_handled": true,
+   "response_checked": true
+  },
+  {
+   "file": "src/lib/notifikasi/kirim.ts",
+   "line": 11,
+   "timeout": true,
+   "error_handled": true,
+   "response_checked": true
+  }
+ ],
+ "empty_catch_sites": [
+  {
+   "file": "src/app/api/peta-krb/route.ts",
+   "line": 30
+  },
+  {
+   "file": "src/lib/magma/area.ts",
+   "line": 38
+  },
+  {
+   "file": "src/lib/useKades.ts",
+   "line": 34
+  },
+  {
+   "file": "src/lib/useWarga.ts",
+   "line": 77
+  },
+  {
+   "file": "src/lib/lapisanPeta.ts",
+   "line": 80
+  }
+ ],
+ "architecture": {
+  "layers_present": [
+   "route handlers (src/app/api)",
+   "service/lib layer (src/lib/*, src/lib/magma/*)",
+   "central api() wrapper (src/lib/http.ts)",
+   "prisma data layer",
+   "worker"
+  ],
+  "data_logic_inside_ui_or_routes": false,
+  "evidence": [
+   "routes delegate to src/lib (e.g. desa/impor -> lib/impor.periksaCsv; zona -> lib/magma/lokasi)"
+  ]
+ },
+ "hardcoded_env_values": [
+  {
+   "file": "src/lib/magma/area.ts",
+   "line": 5,
+   "value_kind": "MAGMA base URL (CAP feed) hard-coded, ignores MAGMA_BASE_URL"
+  },
+  {
+   "file": "worker/index.ts",
+   "line": 53,
+   "value_kind": "MAGMA CAP feed URL hard-coded"
+  },
+  {
+   "file": "android/app/src/main/java/id/caldera/cari/Tautan.kt",
+   "line": 7,
+   "value_kind": "own deploy host caldera-tau.vercel.app; loaded via MainActivity.kt:241, no build-config override"
+  }
+ ],
+ "junk_committed": [
+  {
+   "path": "public/unduh/caldera-cari.apk",
+   "kind": "built APK (881 KB)"
+  }
+ ],
+ "entry_points_resolve": {
+  "ok": true,
+  "broken": []
+ },
+ "semgrep": {
+  "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+  "findings": [
+   {
+    "rule": "gcm-no-tag-length",
+    "file": "src/lib/magma/crypto.ts",
+    "line": 19,
+    "severity": "ERROR"
+   }
+  ]
+ },
+ "osv": {
+  "db_version": "pinned offline",
+  "high_or_critical_direct": [],
+  "high_or_critical_transitive_runtime": [
+   {
+    "package": "postcss 8.4.31 (dependency of next, package-lock.json:2949, not dev)",
+    "id": "GHSA-6g55-p6wh-862q, GHSA-r28c-9q8g-f849"
+   }
+  ],
+  "dev_only_excluded": [
+   {
+    "package": "deepmerge-ts 7.1.5",
+    "id": "GHSA-ggr8-5vv4-36mx"
+   },
+   {
+    "package": "effect 3.21.0",
+    "id": "GHSA-7589-6fvf-x4pw"
+   }
+  ]
+ },
+ "demo_url_scheme": "https",
+ "docs_dependency_scan_present": true,
+ "deploy_config": "vercel.json + package.json vercel-build -> scripts/vercel-build.mjs (Next.js on Vercel); worker not used on Vercel (README)",
+ "notes": [
+  "README and docs/audit/npm-audit.txt (npm audit --omit=dev, 13 Des 2026) present.",
+  "Demo passwords not in repo: prisma/seed.ts:28 uses SEED_SANDI env or random, written to gitignored data/privat/.",
+  "I13 borderline: peta-krb/route.ts:30 and magma/area.ts:38 swallow upstream failures silently and return 200 with stale cache or empty zona/level; the client (lapisanPeta.ts:252, :277-278) then omits the layer entirely rather than showing 'no zones'. Judged a hidden feature, not fake data shown as real -> no. Juror may want to check.",
+  "I16: only files >800 code lines are React Bits components in src/components/rb/ (copied/adapted third-party UI, attributed) -> treated as vendored. Own largest is MainActivity.kt (709 raw lines).",
+  "Rate limiter is in-memory per serverless instance on Vercel (src/lib/rateLimit.ts:4) - weak but wired."
+ ],
+ "mistakes_checked": {
+  "I1": {
+   "result": "no",
+   "evidence": "gitleaks 0 hits; prisma/seed.ts:28 password from env or random, written to gitignored file; README:126 points to local file; Google Maps key is public-by-design NEXT_PUBLIC (.env.example, empty)"
+  },
+  "I2": {
+   "result": "no",
+   "evidence": ".env.example present with all variable names, empty values"
+  },
+  "I3": {
+   "result": "no",
+   "evidence": "admin API routes call cekPeran R1 (src/app/api/admin/kuota/route.ts:7, audit, pengiriman:5); admin pages guarded by src/middleware.ts:6,17-19"
+  },
+  "I4": {
+   "result": "no",
+   "evidence": "only upload is CSV import src/app/api/desa/impor/route.ts:12 cekPeran(R1,R3), size max 100 KB line 7"
+  },
+  "I5": {
+   "result": "no",
+   "evidence": "zod on route inputs (zona/route.ts:8,16; var/route.ts:20; admin/audit Query; konfirmasiDropping KonfirmasiReq.parse; simpanPush Sub.parse + host allowlist); opsi-titik/preview:15 whitelist"
+  },
+  "I6": {
+   "result": "no",
+   "evidence": "APP_URL https://caldera-tau.vercel.app/"
+  },
+  "I7": {
+   "result": "no",
+   "evidence": "MAGMA only in server-only modules (src/lib/magma/client.ts:1); client refs are hyperlinks only (lapisanPeta.ts:6/243, Beranda.tsx:345); android has no MAGMA host"
+  },
+  "I8": {
+   "result": "yes",
+   "evidence": "osv: postcss 8.4.31 HIGH (GHSA-6g55-p6wh-862q, GHSA-r28c-9q8g-f849) is a runtime transitive dep of next (package-lock.json:2949, node_modules/postcss not dev); deepmerge-ts/effect are devOptional (prisma) and excluded"
+  },
+  "I9": {
+   "result": "no",
+   "evidence": "docs/audit/npm-audit.txt (npm audit --omit=dev) linked from README Dokumen table"
+  },
+  "I10": {
+   "result": "no",
+   "evidence": "only semgrep ERROR is gcm-no-tag-length src/lib/magma/crypto.ts:19 (crypto hardening, not injection/deserialisation/TLS/debug/CORS)"
+  },
+  "I11": {
+   "result": "no",
+   "evidence": "magmaFetch throws typed errors (client.ts:140-145), routes wrapped in api() (http.ts:25-41) returning JSON error; worker catches and logs (worker/index.ts:96-99)"
+  },
+  "I12": {
+   "result": "yes",
+   "evidence": "src/lib/magma/client.ts:61 (login) and :130 (all MAGMA data calls) fetch with no signal/timeout; src/lib/sms/gateway.ts:40 also no timeout"
+  },
+  "I13": {
+   "result": "no",
+   "evidence": "read peta-krb/route.ts:30-34 and magma/area.ts:38-39: silent fallback to stale cache or empty, but client lapisanPeta.ts:252/277 omits the layer instead of presenting 'no zones' as real; cuaca/route.ts:26-30 distinguishes null and card hides (KartuCuaca.tsx:14,26). Borderline, see notes"
+  },
+  "I14": {
+   "result": "no",
+   "evidence": "MAGMA responses parsed with zod (src/lib/magma/var.ts:5-17,36; lokasi.ts:4-13); token via pilihToken type checks client.ts:97-101"
+  },
+  "I15": {
+   "result": "no",
+   "evidence": "routes delegate to src/lib service modules (lib/magma/*, lib/impor.ts, lib/dropping.ts, lib/notifikasi/*)"
+  },
+  "I16": {
+   "result": "no",
+   "evidence": "files >800 lines are vendored React Bits components (src/components/rb/LetterGlitch.tsx:1-2 header credits reactbits.dev); largest own file MainActivity.kt 709 raw lines; Kotlin 1486 code lines total is <25%"
+  },
+  "I17": {
+   "result": "yes",
+   "evidence": "public/unduh/caldera-cari.apk built APK (881 KB) committed"
+  },
+  "I18": {
+   "result": "yes",
+   "evidence": "src/lib/magma/area.ts:5 and worker/index.ts:53 hard-code MAGMA CAP feed URL although MAGMA_BASE_URL exists; android Tautan.kt:7-8 own deploy host caldera-tau.vercel.app loaded at MainActivity.kt:241 with no override"
+  },
+  "I19": {
+   "result": "no",
+   "evidence": "package-lock.json present; android plugins pinned (android/build.gradle.kts:2-3), only dep junit:4.13.2 pinned"
+  },
+  "I20": {
+   "result": "no",
+   "evidence": "all scripts resolve: scripts/vercel-build.mjs, worker/index.ts, scripts/isi-krb.ts, prisma/seed.ts; worker imports resolve to src/lib/*"
+  }
+ },
+ "practices_checked": {
+  "P1": {
+   "result": "yes",
+   "evidence": "deploy = Vercel (vercel.json, package.json vercel-build). src/lib/rateLimit.ts:7 sliding window applied on public/token API routes: cuaca/route.ts:20, zona/route.ts:15, peta-krb:15, area-cap:9, warga/[kodeDusun]/route.ts:11, kades/[token]/route.ts:8, bantuan:36, akun-warga:32, sms/webhook:23 etc. (not login-only). In-memory per instance."
+  },
+  "P2": {
+   "result": "no",
+   "evidence": "no security headers in next.config.ts (only poweredByHeader:false) or vercel.json; no CSRF guard; only SameSite=lax cookie (src/lib/auth/sesi.ts:8)"
+  },
+  "P3": {
+   "result": "yes",
+   "evidence": "zod schemas parsed in handlers: src/app/api/zona/route.ts:8,16; src/app/api/admin/audit Query.parse; src/app/api/var/route.ts:10,20; desa/impor/route.ts:7"
+  },
+  "P4": {
+   "result": "yes",
+   "evidence": "deploy = Vercel; central route wrapper src/lib/http.ts:25-41 (api(): GalatServer/ZodError -> consistent JSON error, else console.error line 39 + 500) used by every route; audit log src/lib/audit.ts; detak.ts:7 error logger"
+  },
+  "P5": {
+   "result": "yes",
+   "evidence": "21 vitest files, 64 cases, ~174 expect calls on own code (e.g. src/lib/magma/client.test.ts:4 imports ./client, 6 cases/20 expects; rantai.test.ts 14 cases/49 expects); plus 3 Android JUnit files"
+  },
+  "P6": {
+   "result": "yes",
+   "evidence": ".github/workflows/ci.yml:27-28 npm run lint + npm test on PR/push"
+  },
+  "P7": {
+   "result": "no",
+   "evidence": "no health/readiness endpoint found (grep health/readiness/ping; /api/status needs auth and returns MAGMA status)"
+  }
+ },
+ "unlisted": [
+  "AES-GCM decipher without authTagLength (semgrep gcm-no-tag-length, src/lib/magma/crypto.ts:19)",
+  "Rate limiter is in-memory, per serverless instance on Vercel (src/lib/rateLimit.ts:4)",
+  "Silent fallbacks without logging in peta-krb/route.ts:30 and magma/area.ts:38 (borderline I13, judged no)",
+  "Passwordless demo login endpoint gated by LOGIN_DEMO env (src/lib/auth/demo.ts:29-31, api/auth/demo/route.ts:51)"
+ ],
+ "flags": [
+  "NO-HISTORY",
+  "PROPRIETARY: optional Google Map Tiles (NEXT_PUBLIC_GOOGLE_MAPS_KEY, src/lib/petaGoogle.ts) and Esri basemaps (README Batasan); React Bits components under MIT + Commons Clause (non-OSI) in src/components/rb/, disclosed in docs/KOMPONEN.md:31"
+ ],
+ "score": {
+  "M": 4,
+  "P": 5,
+  "score": 6
+ }
+}

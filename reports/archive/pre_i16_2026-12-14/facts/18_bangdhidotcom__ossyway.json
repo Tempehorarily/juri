@@ -1,0 +1,415 @@
+{
+  "team": "OSSYWAY",
+  "folder": "18_bangdhidotcom__ossyway",
+  "row_original": 18,
+  "commit": "94aff41 2026-12-13 19:00:01 +0700",
+  "parts": [
+    {
+      "path": "src/",
+      "stack": "node",
+      "role": "frontend"
+    },
+    {
+      "path": "workers/ai-proxy.ts",
+      "stack": "node",
+      "role": "backend"
+    },
+    {
+      "path": "android/",
+      "stack": "other",
+      "role": "mobile"
+    },
+    {
+      "path": "scripts/pipeline/",
+      "stack": "python",
+      "role": "other"
+    },
+    {
+      "path": "video/",
+      "stack": "node",
+      "role": "other"
+    }
+  ],
+  "size": {
+    "own_code_files": 81,
+    "own_code_lines": 10572,
+    "generated_or_vendored_excluded": [
+      "package-lock.json",
+      "video/package-lock.json",
+      "android Capacitor template (gradlew, gradle wrapper, ExampleUnitTest/ExampleInstrumentedTest)",
+      "public/data/*.json generated datasets",
+      "Markdown/HTML docs"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "workers/ai-proxy.ts",
+      "lines": 1195
+    },
+    {
+      "path": "src/components/map/HazardMap.tsx",
+      "lines": 835
+    },
+    {
+      "path": "src/lib/routing.ts",
+      "lines": 760
+    },
+    {
+      "path": "src/state/hazardStore.tsx",
+      "lines": 613
+    },
+    {
+      "path": "scripts/pipeline/build_mock_dataset.py",
+      "lines": 548
+    },
+    {
+      "path": "src/pages/Assistant.tsx",
+      "lines": 509
+    }
+  ],
+  "tests": {
+    "present": false,
+    "files": 0,
+    "covers_core_logic": false
+  },
+  "ci_or_lint": {
+    "ci": true,
+    "lint_or_format_config": true
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "package-lock.json",
+      "video/package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "src/lib/magmaClient.ts:1-30 client calls only the Worker (VITE_WORKER_URL); MAGMA host only in workers/ai-proxy.ts and wrangler.jsonc"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "workers/ai-proxy.ts:964-972 lat/lng range check on /api/volcano/location",
+      "workers/ai-proxy.ts:806-811 JSON parse guard on /api/ai/answer",
+      "workers/ai-proxy.ts:691-693 probe summary sliced to 800 chars",
+      "src/lib/probe.ts normalizeProbe on LLM output"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "workers/ai-proxy.ts",
+      "line": 173,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "workers/ai-proxy.ts",
+      "line": 412,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "workers/ai-proxy.ts",
+      "line": 457,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "workers/ai-proxy.ts",
+      "line": 584,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "workers/ai-proxy.ts",
+      "line": 758,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "workers/ai-proxy.ts",
+      "line": 783,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "workers/ai-proxy.ts",
+      "line": 955,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "workers/ai-proxy.ts",
+      "line": 1020,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "workers/ai-proxy.ts",
+      "line": 1095,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/lib/magmaClient.ts",
+      "line": 99,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/pages/Assistant.tsx",
+      "line": 266,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/pages/Assistant.tsx",
+      "line": 366,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "workers/ai-proxy.ts",
+      "line": 627
+    },
+    {
+      "file": "workers/ai-proxy.ts",
+      "line": 515
+    },
+    {
+      "file": "workers/ai-proxy.ts",
+      "line": 192
+    },
+    {
+      "file": "src/lib/magmaClient.ts",
+      "line": 188
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "src/lib (clients, routing, rules)",
+      "src/state (store)",
+      "src/components",
+      "src/pages",
+      "workers (server proxy)"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "src/lib/magmaClient.ts service layer",
+      "src/state/hazardStore.tsx",
+      "src/pages/Assistant.tsx:264-307 fetches /api/ai/answer directly in the page (partial)"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "src/lib/magmaClient.ts",
+      "line": 23,
+      "value_kind": "localhost worker URL as fallback for VITE_WORKER_URL (overridable, not a mistake)"
+    },
+    {
+      "file": "workers/ai-proxy.ts",
+      "line": 167,
+      "value_kind": "MAGMA base URL fallback for env.MAGMA_BASE_URL (overridable)"
+    }
+  ],
+  "junk_committed": [
+    {
+      "path": "public/apk/ossyway.apk",
+      "kind": "built APK (5.0 MB)"
+    }
+  ],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "pinned (reports/tools.json)",
+    "findings": [
+      {
+        "rule": "insecure-innerhtml",
+        "file": "src/main.tsx",
+        "line": 21,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "insecure-document-method",
+        "file": "src/main.tsx",
+        "line": 21,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "arbitrary-sleep",
+        "file": "scripts/pipeline/*.py, video/gen-sisa.py",
+        "line": 0,
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned (reports/tools.json)",
+    "high_or_critical_direct": [],
+    "notes": "certifi 2026.7.22 GHSA-6q48-6c7w-9gw2 CRITICAL, only in scripts/pipeline/requirements.txt (data-build tooling, excluded); no npm runtime hits"
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks.json = []; .env.example values empty; .env.production holds only the public Worker URL; wrangler.jsonc vars are public endpoints/CORS list and a KV namespace id (not a secret); android/app/build.gradle:29-35 reads keystore password from a gitignored file, no keystore or pass file committed; app has no login, so no demo credentials in README/docs",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example:1-35 lists MAGMA_APP_ID, MAGMA_SECRET_KEY, GEMINI/GROQ keys with empty values"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "workers/ai-proxy.ts:1130-1179 router has only read-only GET data endpoints and two AI POSTs; no admin function"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "workers/ai-proxy.ts:1130-1179 no upload route"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "workers/ai-proxy.ts:966 lat/lng range check; :806-811 JSON parse guard; :691 summary slice(0,800); partial checks exist (question length unbounded noted as UNLISTED)"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://ossyway.pages.dev"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "src/lib/magmaClient.ts:20-30 browser calls Worker only; no MAGMA host or credentials in src/"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv: only hit certifi (CRITICAL) in scripts/pipeline/requirements.txt = data-build tooling run by CI, excluded; no hits in package-lock.json"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "docs/QA_REPORT.md:67-68 npm audit result 'found 0 vulnerabilities'"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep src/main.tsx:21 innerHTML of a fixed template with err.message from local road-graph load, not user input (false positive); CORS allow-list not wildcard workers/ai-proxy.ts:96-101"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "workers/ai-proxy.ts:172-194, 455-462, 1094-1116 every external fetch in try/catch with fallback; client src/lib/magmaClient.ts:116-129"
+    },
+    "I12": {
+      "result": "yes",
+      "evidence": "workers/ai-proxy.ts:173, 412, 457, 584 MAGMA fetches, :1020 FIRMS, :1095 Open-Meteo have no AbortController/timeout (only LLM calls :756, :781 have one)"
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "src/state/hazardStore.tsx:523-525 `.catch(() => { /* gagal muat -> pertahankan graph lama */ })` swallows a failed load of the newly selected area's road graph + shelters (loadGraphFromUrl/loadSheltersFromUrl throw on HTTP error, src/lib/roadGraphLoader.ts:46-63) with no log and no error state; activeArea is already switched (setArea: setActiveAreaId, hazardStore.tsx:578) while roadGraph/baseShelters stay those of the previous area, and these reach the user as real: store.shelters rendered in src/pages/Shelters.tsx:61 and on the map src/components/map/HazardMap.tsx:205, routes computed on the old graph (hazardStore.tsx:333-358). Old worker sites are NOT I13: ai-proxy.ts:192 (login fail -> null -> mockStatusBody() with mode 'mock', ai-proxy.ts:285, shown by amber banner src/components/layout/FallbackBanner.tsx:15 + AppShell.tsx:29); :515 corrupt cache -> continues to fetch; :627-629 cache write, best-effort; :613 directory pull -> [] with mode 'mock', UI says 'Direktori MAGMA belum terjangkau' (VolcanoDirectory.tsx:39-49); :971/:1042/:1115 return 502 'unavailable'; src/lib/magmaClient.ts:125-129 falls back to synthetic data with mode 'mock' + fallback:true (banner shown); :188 localStorage write.",
+      "reaudit_2026_12_14": "final rules; old=yes; Result unchanged, evidence changed: the old worker sites are labelled mock/error states or best-effort cache work; the qualifying site is the area-load swallow in hazardStore.tsx:523."
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "workers/ai-proxy.ts:144-158 extractToken, :329-356 collectCandidates, :417-419 Array.isArray/null checks; src/lib/magmaClient.ts:120 shape check"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "src/lib/magmaClient.ts, src/lib/routing.ts, src/state/hazardStore.tsx form a separate data/service layer; Assistant.tsx:266 fetch in page is partial only"
+    },
+    "I16": {
+      "result": "no",
+      "evidence": "largest file workers/ai-proxy.ts 1195 raw lines; TypeScript scc code 8270, 25% = 2067 code lines, no file reaches it"
+    },
+    "I17": {
+      "result": "yes",
+      "evidence": "public/apk/ossyway.apk built APK (5.0 MB) committed"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "src/lib/magmaClient.ts:23 VITE_WORKER_URL with fallback; workers/ai-proxy.ts:167 env.MAGMA_BASE_URL with fallback"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json present for app/worker"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "package.json scripts: scripts/check-geojson-size.mjs exists; wrangler.jsonc main workers/ai-proxy.ts exists; README.md:127-171 commands resolve"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "workers/ai-proxy.ts:249-268 rateLimited() is a global counter called only before outbound MAGMA calls (:521, :577); no per-client inbound limit on the router (ai-proxy.ts:1120-1178), /api/ai/* unthrottled; no Cloudflare rate-limit binding in wrangler.jsonc",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "workers/ai-proxy.ts:111-120 json() sets only Content-Type, Cache-Control and CORS (:97-108); no public/_headers for Pages (public/ has only _redirects); no CSP/X-Frame-Options/nosniff/HSTS anywhere in workers/, src/, index.html",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P3": {
+      "result": "no",
+      "evidence": "workers/ai-proxy.ts:806-808 body cast `as AiRequest` with no schema; only one manual lat/lng range check (:966)"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "workers/ai-proxy.ts:1129-1191 single router wrapped in try/catch; catch at :1180 logs console.error('worker error', err) and returns a consistent fallback JSON per route; unknown routes get JSON 404 (:1178); wrangler.jsonc 'observability': { 'enabled': true } in the deployed Worker",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P5": {
+      "result": "no",
+      "evidence": "0 test cases / 0 assertions in own code; only Capacitor template ExampleUnitTest.java"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": ".github/workflows/ingest-hazard-data.yml runs data pipeline and size guard, no test or lint step"
+    },
+    "P7": {
+      "result": "no",
+      "evidence": "workers/ai-proxy.ts:1130-1148 GET / returns self-info (service, mode, endpoints), not a dedicated health/readiness check"
+    }
+  },
+  "unlisted": [
+    "POST /api/ai/answer and /api/ai/probe forward unbounded `question`/`contextPayload` to paid LLM APIs with no size limit and no inbound rate limit (workers/ai-proxy.ts:686-706, 801-871)",
+    "Gemini API key sent in URL query string (workers/ai-proxy.ts:756)",
+    "Many root-level screenshots (*.png) and the competition rules PDF committed in repo root",
+    "scripts/pipeline/requirements.txt uses ranges, not pins; CI installs unpinned `requests`"
+  ],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "PROPRIETARY: Google Gemini and Groq LLM APIs (optional, deterministic fallback), Cloudflare Workers/KV/Pages hosting.",
+    "Shallow/latest commit only; history not verified.",
+    "P7 borderline: GET / self-info endpoint could be read as liveness; scored no (no dedicated health check).",
+    "I13 borderline: catches are deliberate graceful fallbacks, but literal empty catch and silent discard in the worker data layer."
+  ],
+  "deploy_part": "Frontend src/ on Cloudflare Pages (README.md:161 'git push ke main -> Cloudflare Pages ... https://ossyway.pages.dev'; public/_redirects SPA only) + API = Cloudflare Worker workers/ai-proxy.ts (wrangler.jsonc 'main': 'workers/ai-proxy.ts'; package.json:13 'worker:deploy': 'wrangler deploy'; .env.production VITE_WORKER_URL points at the Worker). Runtime P items judged on the Worker (own inbound API) and the Pages config."
+}

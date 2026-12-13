@@ -1,0 +1,124 @@
+{
+  "team": "Mesosfer",
+  "folder": "5_Mesosfer-AI__SIGAP",
+  "row_original": 5,
+  "live_row": 5,
+  "commit": "401461c 2026-12-13 23:35:24 +0700",
+  "app_url": "https://sigap.mesosfer.cloud/",
+  "source_url": "https://github.com/Mesosfer-AI/SIGAP.git",
+  "parts": [
+    {"path": "backend", "stack": "other", "role": "backend", "note": "Rust (Axum, sqlx/Postgres, redis/Valkey, reqwest)"},
+    {"path": "frontend", "stack": "node", "role": "frontend", "note": "React + TypeScript + Vite PWA, MapLibre, Dexie, served by nginx"},
+    {"path": "scripts", "stack": "python", "role": "other", "note": "tooling: region pack builder, KRB importer, posko Meshtastic relay, posko_server.mjs"}
+  ],
+  "size": {
+    "own_code_files": 114,
+    "own_code_lines": 37625,
+    "breakdown_scc_code": {"Rust": 20892, "TypeScript": 14800, "Python": 1619, "JavaScript": 314},
+    "generated_or_vendored_excluded": ["JSON/GeoJSON data (backend/src/hazard/krb_data, bundled-graphs .gz)", "docs/collection postman JSON", "bun.lock", "Cargo.lock", "Markdown"]
+  },
+  "largest_files": [
+    {"path": "backend/src/hazard/snapshot.rs", "lines": 3277, "note": "about 1088 non-test non-blank lines; rest is #[cfg(test)] fixtures and tests"},
+    {"path": "frontend/src/App.tsx", "lines": 2108},
+    {"path": "backend/tests/bff_integration.rs", "lines": 1900},
+    {"path": "backend/src/magma/client.rs", "lines": 1857, "note": "tests from line 919"},
+    {"path": "backend/src/magma/auth.rs", "lines": 1419, "note": "tests from line 638"},
+    {"path": "frontend/src/routing/dijkstraAStar.ts", "lines": 1355},
+    {"path": "frontend/src/map/EvacuationMap.tsx", "lines": 1243}
+  ],
+  "tests": {"present": true, "files": 17, "covers_core_logic": true, "rust_test_cases": 219, "rust_assertions": 1414, "ts_test_cases": 63, "ts_expects": 269},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
+  "lockfile": {"present": true, "paths": ["backend/Cargo.lock", "frontend/bun.lock", "scripts/requirements-tools.txt (pinned ==)"]},
+  "env_template": {"present": true, "path": "backend/.env.example, .env.example (sensitive keys empty)"},
+  "secrets": {"tool": "gitleaks", "hits": []},
+  "client_side_magma": {"found": false, "evidence": ["frontend only calls relative /bff/v1/* (frontend/src/api/bffClient.ts:107,190-466); MAGMA refs in VolcanoOverview.tsx:93,95 are attribution links"]},
+  "public_admin_routes": [],
+  "admin_routes_protected": ["backend/src/routes/reports.rs:153,214 authorize_admin (X-Admin-Token, constant-time compare, fails closed at :225-247)", "backend/src/routes/sites.rs:32,85 authorize_admin"],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["backend/src/routes/reports.rs:266-318 validate_and_normalize_report (length, control chars, region, Indonesia bbox)", "backend/src/routes/sites.rs:103-133 validate_proposal (bbox, name length, capacity bounds)", "backend/src/routes/hazards.rs:309,330 validate_indonesia_coords", "typed serde Json/Query/Path<Uuid> extractors"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "backend/src/magma/client.rs", "line": 103, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/magma/client.rs", "line": 703, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/magma/auth.rs", "line": 354, "timeout": true, "error_handled": true, "response_checked": true, "note": "shared client from client.rs:103 with timeout"},
+    {"file": "backend/src/routes/roads.rs", "line": 257, "timeout": true, "error_handled": true, "response_checked": true, "note": "Overpass, 22s timeout, size cap, typed serde"},
+    {"file": "frontend/src/api/bffClient.ts", "line": 84, "timeout": true, "error_handled": true, "response_checked": true, "note": "AbortController 3.5s; snapshot shape checked :290"}
+  ],
+  "empty_catch_sites": [
+    {"file": "frontend/src/api/bffClient.ts", "line": 505, "note": "outbox IndexedDB write failure ignored"},
+    {"file": "frontend/src/api/bffClient.ts", "line": 571, "note": "outbox write failure ignored, then returns queuedOffline:true (report may be lost silently)"},
+    {"file": "frontend/src/api/bffClient.ts", "line": 296, "note": "snapshot cache write ignored"},
+    {"file": "backend/src/routes/volcanoes.rs", "line": 144, "note": "let _ = cache.set_json_ex (best-effort cache)"}
+  ],
+  "architecture": {"layers_present": ["routes", "magma client/auth", "services/scheduler", "storage (postgres, redis)", "hazard domain", "models", "core error/state", "frontend api/", "frontend routing/", "frontend db/"], "data_logic_inside_ui_or_routes": false, "evidence": ["backend/src/lib.rs:1-8 modules", "backend/src/routes/reports.rs:58-63 thin handler delegating to store", "frontend/src/api/bffClient.ts separate data layer"]},
+  "hardcoded_env_values": [],
+  "hardcoded_env_values_not_counted": ["backend/src/config/settings.rs:5 DEFAULT_MAGMA_BASE_URL with MAGMA_BASE_URL override (:46,128-133)", "frontend/vite.config.ts:7-8 dev proxy to 127.0.0.1:8080 (dev server only)", "scripts/import_pvmbg_krb.py:149 argparse default localhost (overridable, tooling)", "backend/src/routes/roads.rs OVERPASS_MIRRORS (public third-party)"],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": [], "checked": ["backend/Dockerfile ENTRYPOINT binary built from src/main.rs; COPY migrations, bundled-graphs exist", "frontend/Dockerfile bun run typecheck/build; tsconfig.json, vite.config.ts exist", "package.json posko:qr -> frontend/scripts/posko-qr.ts exists", "README cargo run --manifest-path backend/Cargo.toml"]},
+  "semgrep": {"rules_version": "semgrep 1.180.0 (pinned rules)", "findings": [
+    {"rule": "insecure-innerhtml/insecure-document-method", "file": "frontend/src/map/EvacuationMap.tsx", "line": 831, "severity": "ERROR", "assessment": "values passed through escapeHtml (:144-151); false positive"},
+    {"rule": "insecure-innerhtml/insecure-document-method", "file": "frontend/src/map/EvacuationMap.tsx", "line": 859, "severity": "ERROR", "assessment": "escapeHtml used (:862); false positive"},
+    {"rule": "insecure-innerhtml/insecure-document-method", "file": "frontend/src/map/EvacuationMap.tsx", "line": 937, "severity": "ERROR", "assessment": "escapeHtml used (:940); false positive"},
+    {"rule": "dangerous-subprocess-use-audit", "file": "scripts/build_region_packs.py", "line": 532, "severity": "ERROR", "assessment": "tooling script, list args, no shell"},
+    {"rule": "dangerous-subprocess-use-audit", "file": "scripts/build_region_packs.py", "line": 569, "severity": "ERROR", "assessment": "tooling script"},
+    {"rule": "dangerous-subprocess-use-audit", "file": "scripts/check_staged_regions.py", "line": 16, "severity": "ERROR", "assessment": "tooling script, no shell"},
+    {"rule": "arbitrary-sleep", "file": "scripts/posko_meshtastic.py", "line": 114, "severity": "ERROR", "assessment": "not a security finding"}
+  ]},
+  "osv": {"db_version": "pinned offline DB (reports/tools.json)", "high_or_critical_direct": [], "high_or_critical_runtime": [], "excluded": [
+    {"package": "certifi 2026.7.22", "id": "GHSA-6q48-6c7w-9gw2 (CRITICAL)", "source": "scripts/requirements-tools.txt", "reason": "optional tooling requirements (docs/compliance/README.md:17 'alat Python opsional'), not runtime"}
+  ], "runtime_medium_or_unscored": ["backend/Cargo.lock rsa 0.9.10 (5.9)", "libsqlite3-sys 0.30.1 (6.8)", "heapless/atomic-polyfill (no severity)"]},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "docs_dependency_scan_evidence": "docs/compliance/AUDIT.md (bun audit + OSV results, bun-audit.json, osv.json)",
+  "regulation_checks": {
+    "3.1_server_side_only": "PASS (backend/src/magma/*; frontend calls /bff only)",
+    "3.2_env_example": "PASS",
+    "3.2_admin_upload_auth": "PASS",
+    "3.2_https_demo": "PASS",
+    "3.2_dep_scan_in_docs": "PASS",
+    "3.4_ai_disclosure": "present per README link docs/compliance/README.md (not deeply checked for this aspect)",
+    "3.4_proprietary": "none found (MapLibre, OSM, Protomaps, Valkey); swagger UI assets from unpkg.com"
+  },
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 0 hits; backend/.env.example MAGMA_APP_ID/SECRET_KEY/REPORT_ADMIN_TOKEN/DATABASE_URL empty; no login in frontend code"},
+    "I2": {"result": "no", "evidence": "backend/.env.example and .env.example present listing all needed vars"},
+    "I3": {"result": "no", "evidence": "admin routes verify/revoke/review call authorize_admin: backend/src/routes/reports.rs:153,214,225-247; sites.rs:32,85"},
+    "I4": {"result": "no", "evidence": "no upload routes in backend/src/routes/mod.rs:47-90 (read all routes)"},
+    "I5": {"result": "no", "evidence": "reports.rs:266-318 and sites.rs:103-133 validate lengths, control chars, bbox, capacity; hazards.rs:309 coords bbox; Path<Uuid> typed"},
+    "I6": {"result": "no", "evidence": "APP_URL https://sigap.mesosfer.cloud/"},
+    "I7": {"result": "no", "evidence": "frontend/src/api/bffClient.ts:72,107 uses VITE_BFF_BASE_URL/relative /bff paths only; MAGMA refs in VolcanoOverview.tsx:93,95 are href links"},
+    "I8": {"result": "no", "evidence": "osv: only high/critical is certifi in scripts/requirements-tools.txt (optional tooling, excluded); Cargo.lock/bun.lock runtime hits are medium or unscored"},
+    "I9": {"result": "no", "evidence": "docs/compliance/AUDIT.md:7-11 lists bun audit and OSV results with JSON files"},
+    "I10": {"result": "no", "evidence": "semgrep innerHTML hits at EvacuationMap.tsx:831,859,937 all pass escapeHtml (:144-151); subprocess hits are tooling scripts without shell; CorsLayer::permissive (routes/mod.rs:93) has no credentials, admin uses header token"},
+    "I11": {"result": "no", "evidence": "magma/client.rs:483-520,703-716 map send/status errors to AppError; roads.rs:247-275 mirrors with error mapping; AppError IntoResponse core/error.rs:113"},
+    "I12": {"result": "no", "evidence": "magma/client.rs:104 client timeout, :705 v2 timeout; roads.rs:260 timeout 22s; frontend bffClient.ts:93-94 AbortController 3.5s"},
+    "I13": {"result": "yes", "evidence": "frontend/src/api/bffClient.ts:505 and :571 empty catch ('Ignore IndexedDB error') on outbox write; :571 then returns queuedOffline:true so a failed save of a volunteer report is silently lost; also :296, backend routes/volcanoes.rs:144 let _ = cache write"},
+    "I14": {"result": "no", "evidence": "backend deserialises MAGMA/Overpass into typed serde structs (roads.rs:280-292, magma normalizer); frontend checks snapshot shape bffClient.ts:290-293"},
+    "I15": {"result": "no", "evidence": "backend layers routes/magma/services/storage/hazard (lib.rs:1-8); handlers thin (reports.rs:58-63); frontend api/, routing/, db/ separated from components"},
+    "I16": {"result": "no", "evidence": "largest Rust logic file snapshot.rs about 1088 non-test lines vs Rust 20892 scc code (~5%); App.tsx 2108 raw lines vs TS 14800 (<15%); neither reaches 25%"},
+    "I17": {"result": "no", "evidence": "git ls-files: no node_modules/dist/target/logs/IDE folders; bundled-graphs/*.gz are data the backend reads (Dockerfile graphs stage); CLAUDE.md is AI-tool file (UNLISTED)"},
+    "I18": {"result": "no", "evidence": "config/settings.rs:5,46,128-133 MAGMA base URL default with env override; vite.config.ts:7-8 dev proxy only; Overpass/OSM are public third-party"},
+    "I19": {"result": "no", "evidence": "backend/Cargo.lock, frontend/bun.lock, scripts/requirements-tools.txt pinned =="},
+    "I20": {"result": "no", "evidence": "backend/Dockerfile ENTRYPOINT built from src/main.rs, migrations and bundled-graphs exist; frontend Dockerfile uses existing tsconfig.json/vite.config.ts; package.json posko:qr -> frontend/scripts/posko-qr.ts exists"}
+  },
+  "practices_checked": {
+    "P1": {"result": "no", "evidence": "routes/mod.rs:47-94 layers only compression, CORS, trace; nginx.conf has no limit_req; public POST /bff/v1/reports and /sites have no inbound limiter"},
+    "P2": {"result": "no", "evidence": "only Swagger UI response sets CSP (routes/swagger.rs:13,85); nginx.conf:20-53 sets no security headers for app/API responses; not applied to the app's own main responses"},
+    "P3": {"result": "yes", "evidence": "typed serde request models with explicit bounds checks used by handlers: reports.rs:58-63 -> validate_and_normalize_report :266-318; sites.rs:50-55 -> validate_proposal :103-133; Path<Uuid> sites.rs:65"},
+    "P4": {"result": "yes", "evidence": "central AppError IntoResponse with consistent ErrorResponse and tracing logs core/error.rs:113-130; tracing subscriber main.rs:55-63; TraceLayer routes/mod.rs:94"},
+    "P5": {"result": "yes", "evidence": "Rust 219 test cases / 1414 assertions (backend/tests/bff_integration.rs, in-module tests e.g. reports.rs:371); frontend 63 bun tests / 269 expects importing own code (frontend/src/__tests__/routing.test.ts:1-20)"},
+    "P6": {"result": "no", "evidence": "no .github/workflows or other CI file in repo"},
+    "P7": {"result": "yes", "evidence": "GET /bff/v1/health routes/mod.rs:48 -> routes/health.rs:60-79 (token, quota, storage status); used by docker-compose.yml:36-41 healthcheck"}
+  },
+  "unlisted": [
+    "Silent swallow of IndexedDB errors is deliberate and commented, but in the offline outbox path (bffClient.ts:571) it reports success while data may not be stored (counted under I13).",
+    "CORS fully permissive (CorsLayer::permissive, routes/mod.rs:93) on public write endpoints; no credentials so not I10.",
+    "Swagger UI loads scripts from unpkg.com (routes/swagger.rs:13) without SRI.",
+    "Repo includes CLAUDE.md AI-agent instruction file (not junk per decision)."
+  ],
+  "flags": [],
+  "notes": [
+    "Shallow clone: history not verifiable.",
+    "Static review only; nothing was built or run.",
+    "I16 non-test line count for snapshot.rs computed by skipping #[cfg(test)] items (scc has no per-file data in pinned output); both I16 candidates are far below the 25% share, so the result does not depend on exact counts."
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "team": "innamal a'malu binniyati",
+  "folder": "62_RusdiansyahAlief19__pulih-hackathon",
+  "row_original": 62,
+  "live_row": 61,
+  "commit": "c8655ad 2026-12-13 19:58:27 +0700",
+  "parts": [
+    {"path": "app/ (FastAPI server, Jinja2 templates, static JS/CSS, worker)", "stack": "python", "role": "fullstack"}
+  ],
+  "deploy_config": "deploy/pulih-prod.service runs podman compose with docker-compose.yml + docker-compose.prod.yml + docker-compose.quick.yml (Cloudflare Quick Tunnel, matches trycloudflare APP_URL); web service builds Dockerfile (CMD uvicorn app.main:app). render.yaml also present.",
+  "size": {
+    "own_code_files": 42,
+    "own_code_lines": 9103,
+    "note": "scc language totals: Python 5264 (42 files, incl. tests), CSS 1923, HTML 1199, JavaScript 717; JSON 1252 is MAGMA fixtures (data). scc.json has no per-file entries.",
+    "generated_or_vendored_excluded": ["app/static/vendor/ (bootstrap, bootstrap-icons, chartjs, leaflet, fonts)", "app/magma/fixtures/*.json (documentation sample responses)"]
+  },
+  "largest_files": [
+    {"path": "app/static/pusat-kendali.js", "lines": 479},
+    {"path": "app/aktivasi.py", "lines": 456},
+    {"path": "app/magma/client.py", "lines": 415},
+    {"path": "tests/test_pulih.py", "lines": 414},
+    {"path": "app/web/admin_setup.py", "lines": 327}
+  ],
+  "tests": {"present": true, "files": 7, "covers_core_logic": true, "test_cases": 80, "assertions": 239},
+  "ci_or_lint": {"ci": true, "lint_or_format_config": true},
+  "lockfile": {"present": false, "paths": [], "note": "requirements.txt pins every direct dependency with == (requirements.txt:1-14, requirements-postgres.txt:2)"},
+  "env_template": {"present": true, "path": ".env.example"},
+  "secrets": {"tool": "gitleaks", "hits": []},
+  "client_side_magma": {"found": false, "evidence": ["app/static/*.js call only own routes; KRB WMS proxied server-side app/web/pusat_kendali.py:86-121; MAGMA calls only in app/magma/client.py"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["app/web/admin_setup.py:90-94,185,266 Form max_length/ge/le", "app/web/publik.py:107-112 lat/lon parsed and bounded", "app/web/pusat_kendali.py:92 bbox regex", "app/web/sms_masuk.py:50-64 token/HMAC + length caps"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "app/magma/client.py", "line": 135, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "app/magma/client.py", "line": 374, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "app/web/pusat_kendali.py", "line": 112, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "app/notifier.py", "line": 56, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "app/notifier.py", "line": 79, "timeout": true, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "app/pasca.py", "line": 90},
+    {"file": "app/pasca.py", "line": 95},
+    {"file": "app/pasca.py", "line": 86},
+    {"file": "app/dasbor.py", "line": 251},
+    {"file": "app/kabar.py", "line": 169},
+    {"file": "app/web/admin_setup.py", "line": 57}
+  ],
+  "architecture": {"layers_present": ["web routers (app/web)", "MAGMA client (app/magma/client.py)", "services (pasca, aktivasi, perubahan, pengumuman, kabar, sms, notifier, dasbor)", "models/db", "worker"], "data_logic_inside_ui_or_routes": false, "evidence": ["app/web/publik.py:30-43 calls app/pasca.buat_ringkasan", "app/web/pusat_kendali.py:45 calls dasbor.data_nasional"]},
+  "hardcoded_env_values": [],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": []},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [
+    {"rule": "insecure-innerhtml / insecure-document-method (11 sites)", "file": "app/static/pusat-kendali.js, app/static/kartu-rumah.js", "line": 142, "severity": "ERROR", "assessment": "false positive: interpolated strings pass through esc() (pusat-kendali.js:10, kartu-rumah.js:8); other values are numbers/server-side class names"},
+    {"rule": "arbitrary-sleep", "file": "app/worker.py", "line": 125, "severity": "ERROR", "assessment": "not injection"},
+    {"rule": "useless-inner-function", "file": "app/main.py", "line": 60, "severity": "ERROR", "assessment": "false positive: decorated middleware"}
+  ]},
+  "osv": {"db_version": "pinned offline db (see reports/tools.json)", "high_or_critical_direct": [], "high_or_critical_transitive_runtime": [
+    {"package": "anyio 4.9.0", "id": "GHSA-82r6-8w77-94w6 (CRITICAL)", "source": "requirements.txt (transitive via fastapi/starlette/httpx)"},
+    {"package": "certifi 2026.7.22", "id": "GHSA-6q48-6c7w-9gw2 (CRITICAL)", "source": "requirements.txt (transitive via httpx)"}
+  ], "dev_only": [{"package": "pip 9.0.3", "id": "GHSA-5xp3-jfq3-5q8x, GHSA-gpvv-69j7-gwj8 (HIGH)", "source": "requirements-dev.txt (excluded)"}]},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 0 hits; app/config.py:168 secret_key placeholder 'ganti-di-env' (production validator app/config.py:255 requires >=32 chars); scripts/siapkan_env.py:32 generates random admin password locally; README has no demo login"},
+    "I2": {"result": "no", "evidence": ".env.example present, lists all settings with empty secrets"},
+    "I3": {"result": "no", "evidence": "every /admin route has Depends(admin_wajib) (app/keamanan.py:53-57; app/web/admin*.py, pusat_kendali.py:27,40,57); /toa/{token} and /pantau/{token} need per-desa token (publik.py:222-226); /sms/masuk needs webhook token/HMAC (sms_masuk.py:50-54)"},
+    "I4": {"result": "no", "evidence": "no file upload route (no UploadFile/File in app/web); warga import is a text form behind admin_wajib (admin_setup.py:262-273)"},
+    "I5": {"result": "no", "evidence": "Form max_length/ge/le on admin forms (admin_setup.py:90-94,185,266; admin_pulih.py:58-63); lat/lon bounds publik.py:107-112; bbox regex pusat_kendali.py:92; slug/kode regex publik.py:178"},
+    "I6": {"result": "no", "evidence": "APP_URL https://acknowledged-big-convicted-ellis.trycloudflare.com/"},
+    "I7": {"result": "no", "evidence": "browser JS only fetches own routes (kartu-rumah.js:84, pusat-kendali.js:90,457); KRB WMS proxied by server pusat_kendali.py:86-121; credentials only server-side app/magma/client.py:153-167"},
+    "I8": {"result": "yes", "evidence": "osv.json source requirements.txt: anyio 4.9.0 GHSA-82r6-8w77-94w6 CRITICAL, certifi 2026.7.22 GHSA-6q48-6c7w-9gw2 CRITICAL (transitive runtime of fastapi/httpx); same in requirements-postgres.txt used by Dockerfile:5"},
+    "I9": {"result": "no", "evidence": "docs/pip-audit.txt:1-4 pip-audit result in docs (claims clean; osv disagrees, UNLISTED)"},
+    "I10": {"result": "no", "evidence": "semgrep ERROR hits read: innerHTML sites escape via esc() (pusat-kendali.js:10,228,252,274,320,334,356; kartu-rumah.js:8,60) -> false positives; arbitrary-sleep worker.py:125 and useless-inner-function main.py:60 not in I10 scope; no debug mode, no wildcard CORS (no CORS middleware)"},
+    "I11": {"result": "no", "evidence": "MAGMA calls wrapped: client.py:121-126 fallback to cache else raise MagmaError; callers catch MagmaError (pasca.py:78-96, publik.py:151, worker.py:39, pusat_kendali.py:46 -> 503); notifier.py:62,85 catch httpx.HTTPError; worker loop catch+log worker.py:123-124"},
+    "I12": {"result": "no", "evidence": "all httpx clients set timeout: client.py:135 (15s), client.py:374 (6s), pusat_kendali.py:112 (15s), notifier.py:56,79 (15s); browser fetch to own /sehat uses AbortController pulih.js:14-15"},
+    "I13": {"result": "yes", "evidence": "app/pasca.py:89-92 `except MagmaError: letusan = None` (no log) -> app/templates/warga.html:47 shows 'Belum ada laporan letusan (VEN) ... dalam 30 hari terakhir' when the VEN fetch actually failed; same pattern pasca.py:93-96 khusus = [] -> warga.html:63 'Belum ada laporan khusus'"},
+    "I14": {"result": "yes", "evidence": "app/magma/client.py:176-177 data = r.json(); data['token'] with no shape check; client.py:232-233 int(g['ga_status']), g['ga_nama_gapi'] and client.py:224 g['name']/grup['status'] direct indexing; KeyError/TypeError is not a MagmaError so callers (pasca.py:80) do not catch it -> 500"},
+    "I15": {"result": "no", "evidence": "separate service layer: app/magma/client.py, app/pasca.py, app/aktivasi.py, app/dasbor.py; routers delegate (publik.py:32, pusat_kendali.py:45). Some parsing in admin_setup.py:277-305 but a service layer exists"},
+    "I16": {"result": "no", "evidence": "largest own logic file app/aktivasi.py 456 raw lines (<800 code lines); largest JS pusat-kendali.js 479 raw lines"},
+    "I17": {"result": "no", "evidence": "git ls-files: no node_modules/build/APK/zip/logs/IDE folders; .gitignore excludes .venv, *.db, .vscode, .idea; app/static/vendor is vendored libraries served by the app"},
+    "I18": {"result": "no", "evidence": "app/config.py:156 magma_base_url and :204 public_base_url are pydantic Settings fields overridable by env; ArcGIS/OSM tile URLs (pusat-kendali.js:29-34) are fixed public endpoints"},
+    "I19": {"result": "no", "evidence": "requirements.txt:1-14 all ==-pinned; requirements-postgres.txt:2 psycopg[binary]==3.3.10; single runtime part"},
+    "I20": {"result": "no", "evidence": "Dockerfile CMD uvicorn app.main:app -> app/main.py:80 exists; worker command python -m app.worker -> app/worker.py exists; jalankan.sh uses scripts/siapkan_env.py (exists); README:115-122 commands resolve; all imports in app/main.py:10-14 exist"}
+  },
+  "practices_checked": {
+    "P1": {"result": "no", "evidence": "only login attempt limiter app/keamanan.py:27-36 used in admin login; no limiter on general routes"},
+    "P2": {"result": "yes", "evidence": "app/main.py:18-24,60-67 middleware sets X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP, HSTS on every response; CSRF token checked on every POST form (app/keamanan.py:39-49, e.g. admin_setup.py:99). Runs in deployed web container (Dockerfile CMD app.main:app via deploy/pulih-prod.service compose)"},
+    "P3": {"result": "yes", "evidence": "FastAPI typed Form params with bounds used by handlers: app/web/admin_setup.py:185 rentan_kk int Form(ge=0, le=999), :90-94 max_length, admin_pulih.py:58-63 max_length, admin.py:36-37; Settings pydantic validators app/config.py:213-272"},
+    "P4": {"result": "no", "evidence": "logging configured app/main.py:50 and used (publik.py:152, worker.py:124) but no central exception handler (no add_exception_handler/exception_handler in app/main.py)"},
+    "P5": {"result": "yes", "evidence": "tests/test_*.py: 80 test cases, 239 assert statements, calling own code (e.g. tests/test_magma.py:10-35 MagmaClient, _waktu_noticenumber, krb_dari_zona)"},
+    "P6": {"result": "yes", "evidence": ".github/workflows/ci.yml: 'ruff check .', 'ruff format --check .', 'pytest -q'"},
+    "P7": {"result": "yes", "evidence": "app/web/publik.py:216-218 GET /sehat returns {ok: true}; render.yaml healthCheckPath: /sehat; used by app/static/pulih.js:16"}
+  },
+  "unlisted": [
+    "docs/pip-audit.txt claims 'No known vulnerabilities found' while osv reports CRITICAL anyio/certifi (I8 already covers)",
+    "requirements.txt pins only direct deps; transitive versions are unpinned (no hash lockfile)",
+    "app/web/admin_aktivasi.py:99,181 `except Exception:` falls back to volcano code as name (cosmetic, not counted)"
+  ],
+  "flags": ["PROPRIETARY"],
+  "flag_notes": {"PROPRIETARY": "Esri ArcGIS World Imagery tiles in admin dashboard map app/static/pusat-kendali.js:29-31 (OSM alternative layer present at :34)"},
+  "notes": [
+    "Static review only. Deployed via deploy/pulih-prod.service (podman compose, Cloudflare Quick Tunnel).",
+    "I14 is borderline: most optional fields use .get(), but required fields (token, ga_status, ga_nama_gapi) are indexed directly and the resulting KeyError escapes the MagmaError handlers."
+  ]
+}

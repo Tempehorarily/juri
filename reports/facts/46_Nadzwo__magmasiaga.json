@@ -1,0 +1,316 @@
+{
+  "team": "Berkat Ayah Bunda Pasti  Bisa",
+  "folder": "46_Nadzwo__magmasiaga",
+  "row_original": 46,
+  "live_row": 45,
+  "commit": "ea0ad30 2026-12-13 20:21:49 +0700 (shallow clone)",
+  "app_url": "https://sigana-gamma.vercel.app/",
+  "parts": [
+    {
+      "path": "server/, api/",
+      "stack": "node",
+      "role": "backend"
+    },
+    {
+      "path": "client/src",
+      "stack": "node",
+      "role": "frontend"
+    },
+    {
+      "path": "shared/",
+      "stack": "node",
+      "role": "other"
+    }
+  ],
+  "size": {
+    "own_code_files": 27,
+    "own_code_lines": 3911,
+    "generated_or_vendored_excluded": [
+      "package-lock.json",
+      "docs/designs/mockup-tampilan.html (design mockup)",
+      "concept_brief_magma_siaga.mp4 (demo video)"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "server/magma.ts",
+      "lines": 639
+    },
+    {
+      "path": "shared/preparedness.ts",
+      "lines": 505
+    },
+    {
+      "path": "tests/proxy.test.ts",
+      "lines": 365
+    },
+    {
+      "path": "client/src/components/MapAndSetup.tsx",
+      "lines": 304
+    },
+    {
+      "path": "client/src/components/PreparednessTab.tsx",
+      "lines": 302
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 6,
+    "covers_core_logic": true,
+    "cases": 68,
+    "assertions": 141
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "client/src/components/MapAndSetup.tsx:11 public MAGMA WMS geohazard map-layer, no credentials (not I7)",
+      "client/src/App.tsx:87 client only calls own /api/hazards/location"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "server/magma.ts:50-67 validateCoords (regex + Indonesia bounding box)",
+      "server/index.ts:87-88 used by route",
+      "client/src/store/localStore.ts:65-101 sanitize localStorage data"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "server/magma.ts",
+      "line": 422,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server/magma.ts",
+      "line": 438,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "scripts/get-token.mjs",
+      "line": 42,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "client/src/App.tsx",
+      "line": 87,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "client/src/store/localStore.ts",
+      "line": 161
+    },
+    {
+      "file": "client/src/store/localStore.ts",
+      "line": 139
+    },
+    {
+      "file": "server/magma.ts",
+      "line": 454
+    },
+    {
+      "file": "client/src/components/PoskoPage.tsx",
+      "line": 122
+    },
+    {
+      "file": "client/src/components/PoskoPage.tsx",
+      "line": 112
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "route (server/index.ts)",
+      "service/client (server/magma.ts)",
+      "shared domain logic (shared/preparedness.ts)",
+      "client store (client/src/store/localStore.ts)",
+      "client rules (client/src/rules.ts)"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "server/index.ts:78-94 routes only delegate to MagmaClient"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "server/magma.ts",
+      "line": 25,
+      "value_kind": "MAGMA base URL; constructor option baseUrl (line 407) never fed from env in server/index.ts:122 or api/index.ts:8"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "semgrep 1.180.0 pinned rules",
+    "findings": [],
+    "notes": "3 PartialParsing warnings (App.tsx, MapAndSetup.tsx, PreparednessTab.tsx)"
+  },
+  "osv": {
+    "db_version": "pinned offline npm db",
+    "high_or_critical_direct": [],
+    "notes": "557 packages from package-lock.json, 0 vulns"
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "reports/tool_output gitleaks.json = []; .env.example values empty; grep for password/sandi/email in *.md/*.ts/*.tsx/*.mjs/*.json found nothing; no demo login in README/docs or client code; MAGMA credentials read from env only (server/index.ts:122-126, api/index.ts:8)",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example:1-15 lists PORT, MAGMA_ACCESS_TOKEN, MAGMA_APP_ID, MAGMA_SECRET_KEY with empty values"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "server/index.ts:74-96 only health/summary/location GET routes; no admin"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "server/index.ts:3 and routes 74-96: no upload route"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "server/magma.ts:50-67 validateCoords regex + bounds used at server/index.ts:87; only user input is lat/lng"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://sigana-gamma.vercel.app/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "client/src/App.tsx:87 calls own /api; MapAndSetup.tsx:11 public WMS without credentials (excluded)"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json results [] (557 packages in package-lock.json scanned)"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "docs/SECURITY_SCAN.md:1-30 npm audit --omit=dev output, 0 vulnerabilities"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep.json 0 results; helmet + no CORS config"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "server/magma.ts:464-495 status handling + server/index.ts:79-93 try/catch -> 503; getSummary allSettled per feed (563-578)"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "server/magma.ts:418-426 timedFetch AbortController 5 s used for all MAGMA calls; get-token.mjs:45 AbortSignal.timeout. Client fetch to own /api (App.tsx:87) has none, recorded as UNLISTED"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "Old sites: client/src/store/localStore.ts:139 saveHousehold and :161 savePosko are localStorage writes (explicitly excluded best-effort); server/magma.ts:454 login catch returns null, but getAuthed throws MagmaUnavailableError('no_token') (magma.ts:~474) which surfaces as failedFeeds/failed:true in getSummary/getLocationSnapshot or 503 at server/index.ts:81-82/91-92, so no fake data; PoskoPage.tsx:112/122 are camera/QR frame loop (UI, not data). Other catches: magma.ts:514 stale-on-error returns isStale:true (visible); App.tsx:96 sets visible error; localStore.ts:131/153 corrupted-JSON recovery of local storage; PreparednessTab/PoskoPage catches set visible state. No swallow hides a MAGMA/API failure.",
+      "reaudit_2026_12_14": "final rules; old=yes; Final I13 rule: localStorage writes are best-effort (excluded) and the login-null path ends in a visible error status / failedFeeds flag, not fake data."
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "server/magma.ts:157-167 asArray/obj guards, num() checks, normalise* skip bad records; client App.tsx:90 checks 'mode' in body"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "server/magma.ts MagmaClient service; server/index.ts routes delegate; shared/preparedness.ts domain logic; client/src/rules.ts + store/localStore.ts"
+    },
+    "I16": {
+      "result": "no",
+      "evidence": "largest own file server/magma.ts 639 lines (<800)"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "only concept_brief_magma_siaga.mp4 (demo video, not junk); no node_modules/dist/IDE folders"
+    },
+    "I18": {
+      "result": "yes",
+      "evidence": "server/magma.ts:25 MAGMA_BASE_URL hard-coded; :407 baseUrl option only, server/index.ts:122-126 and api/index.ts:8 never pass an env value (get-token.mjs has an override, server does not)"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json present for the single npm runtime part"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "package.json start -> dist/server/index.js produced by tsconfig.server.json (rootDir ., outDir dist, include server+shared); Dockerfile CMD same; README npm commands exist in scripts"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "server/index.ts:86 createRateLimiter applied only to GET /api/hazards/location; /api/hazards/summary (:78) and /api/health (:74) have no limiter; no app-wide limiter. Not on the general API.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "server/index.ts:43-67 helmet with custom CSP, frame-ancestors, referrer policy (runs in the deployed Vercel function via api/index.ts:8); vercel.json headers block (CSP, X-Content-Type-Options nosniff, X-Frame-Options, Referrer-Policy) on source /(.*) in the deploy config actually used.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "server/magma.ts:50-67 validateCoords (format regex + bounds on query params) used in route server/index.ts:87-88"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "server/index.ts has no central error middleware (no app.use((err,req,res,next)...)); errors handled per route with try/catch (:79-83, :89-93) plus /api 404 at :96; catches discard err without logging; only logging is the startup console.log at :130, which does not run on Vercel (isMain false). No logger and no central handler in the deployed part.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "tests/*.test.ts: 68 cases, 141 expect() assertions; import own code (tests/proxy.test.ts imports ../server/magma and ../server/index; ui-rules.test.ts imports client/src/rules, store/localStore)"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/workflows or other CI config"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "server/index.ts:74 GET /api/health"
+    }
+  },
+  "unlisted": [
+    "client/src/App.tsx:87 browser fetch to own API has no timeout/AbortController",
+    "client/src/components/PoskoPage.tsx:122 `catch { /* frame not ready */ }` in QR scan loop (UI, not counted)",
+    "Rate limiter is in-memory per instance; on Vercel serverless it resets per instance"
+  ],
+  "flags": [],
+  "notes": [
+    "Shallow git clone; history not verifiable.",
+    "docs/designs mention a 'Demo Juri' user journey; this is a demo scenario, not grading manipulation.",
+    "Hosting on Vercel; maps OSM + public MAGMA WMS; no proprietary runtime services found."
+  ],
+  "deploy_part": "Vercel (APP_URL sigana-gamma.vercel.app): vercel.json rewrites /api/(.*) -> /api/index (api/index.ts:8 exports createApp from server/index.ts) and serves dist/client as static output (vercel.json outputDirectory). Live API = server/index.ts createApp; Dockerfile exists but is not the live deploy."
+}

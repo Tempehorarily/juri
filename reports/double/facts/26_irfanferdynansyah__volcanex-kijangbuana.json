@@ -1,0 +1,86 @@
+{
+  "team": "kijangbuana",
+  "folder": "26_irfanferdynansyah__volcanex-kijangbuana",
+  "row_original": 26,
+  "live_row": 25,
+  "commit": "5aaee6f 2026-12-13 17:51:21 +0700",
+  "parts": [
+    {"path": "server.js", "stack": "node", "role": "backend"},
+    {"path": "index.html", "stack": "other", "role": "frontend"}
+  ],
+  "size": {"own_code_files": 2, "own_code_lines": 2976, "generated_or_vendored_excluded": ["package-lock.json"]},
+  "largest_files": [{"path": "index.html", "lines": 3206}, {"path": "server.js", "lines": 239}],
+  "tests": {"present": false, "files": 0, "covers_core_logic": false},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
+  "lockfile": {"present": true, "paths": ["package-lock.json"]},
+  "env_template": {"present": false, "path": ""},
+  "secrets": {"tool": "gitleaks", "hits": []},
+  "client_side_magma": {"found": false, "evidence": ["index.html:1152,1158 public WMS GetLegendGraphic and index.html:1920 public WMS tile URL, no credentials (not I7)", "index.html:1587-1660 is a <pre> code snippet shown as text, not executed"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["server.js:173-176 WMS layers allowlist"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "server.js", "line": 75, "timeout": false, "error_handled": true, "response_checked": true},
+    {"file": "server.js", "line": 116, "timeout": false, "error_handled": true, "response_checked": true},
+    {"file": "server.js", "line": 203, "timeout": false, "error_handled": true, "response_checked": true},
+    {"file": "index.html", "line": 3049, "timeout": false, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [{"file": "index.html", "line": 3102}],
+  "architecture": {"layers_present": ["single server.js with route handlers", "single index.html with inline script"], "data_logic_inside_ui_or_routes": true, "evidence": ["server.js:101-165 MAGMA fetch, cache and snapshot logic inline in route handler", "index.html:1673 DEMO_VOLCANOES dataset and all rendering/merge logic in one inline script (1667-3205)"]},
+  "hardcoded_env_values": [{"file": "index.html", "line": 1921, "value_kind": "own backend URL http://localhost:3001 used unless page port is 3001; overridable at runtime via UI input index.html:1532 / 3045-3047"}],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": []},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": []},
+  "osv": {"db_version": "pinned offline", "high_or_critical_direct": []},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": false,
+  "notes": [
+    "README.md:28 and :31-34 list .env.example and docs/ (pitch deck, demo video, concept PDF) but none of these are in the repo.",
+    "README.md:9 demo URL (onrender) differs from APP_URL (vercel); marked as placeholder by the team.",
+    "No deploy config file (no vercel.json); server.js:228 exports app for Vercel and skips listen when VERCEL is set.",
+    "Frontend loads lucide@latest from unpkg (unpinned CDN) and Tailwind CDN."
+  ],
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 0 hits; server.js:64-65 reads MAGMA_APP_ID/SECRET_KEY from env; no passwords or demo logins in README/index.html"},
+    "I2": {"result": "yes", "evidence": "no .env.example or other template in repo (ls of root); README.md:28 claims .env.example exists but it is missing; server.js:62-65 needs MAGMA_* env vars"},
+    "I3": {"result": "no", "evidence": "server.js routes are only /, /api/volcanoes, /api/wms and static; no admin function"},
+    "I4": {"result": "no", "evidence": "no upload route in server.js"},
+    "I5": {"result": "no", "evidence": "only user input is /api/wms query; layers checked against allowlist server.js:173-176; other params pass through to upstream (UNLISTED)"},
+    "I6": {"result": "no", "evidence": "APP_URL https://volcanex-kijangbuana-live-2nkf.vercel.app is HTTPS"},
+    "I7": {"result": "no", "evidence": "client only calls own proxy index.html:3049 and public MAGMA WMS tiles/legends with no credentials index.html:1152,1158,1920"},
+    "I8": {"result": "no", "evidence": "osv.json: 0 vulnerabilities"},
+    "I9": {"result": "yes", "evidence": "README.md is the only doc; no npm audit or other dependency scan result; docs/ folder missing"},
+    "I10": {"result": "no", "evidence": "semgrep 0 ERROR findings; cors() wildcard at server.js:28 without credentials"},
+    "I11": {"result": "no", "evidence": "all outbound calls inside try/catch with error responses: server.js:147-164, 222-225; client index.html:3102-3109 falls back to labelled demo data"},
+    "I12": {"result": "yes", "evidence": "server.js:75, 116, 203 fetch() with no AbortSignal/timeout; client index.html:3049 also none"},
+    "I13": {"result": "no", "evidence": "index.html:3102 catch is silent when silent=true (called at :3203), but UI keeps a visible DEMO state (index.html:433-435 badge 'DEMO', :855 'DEMO / DEMONSTRATION DATASET'), only switched to LIVE on success (:3074-3088). server.js:137 snapshot write is best-effort with console.warn; server.js:147 logs and serves snapshot or 502."},
+    "I14": {"result": "no", "evidence": "server.js:85-90 token shape checked; client index.html:3053 Array.isArray checks and optional field fallbacks :3056-3064"},
+    "I15": {"result": "yes", "evidence": "server.js:101-165 route handler itself does MAGMA fetch, caching and snapshot file I/O (no service module); index.html:1667-3205 data, merge and rendering all inline in one UI script"},
+    "I16": {"result": "yes", "evidence": "index.html: scc HTML 2802 code lines (94% of own code), with ~1540 lines of inline application JS (index.html:1667-3205); logic file > 800 code lines"},
+    "I17": {"result": "no", "evidence": "repo holds only .gitignore, README.md, index.html, package.json, package-lock.json, server.js"},
+    "I18": {"result": "no", "evidence": "index.html:1921 defaults own backend to http://localhost:3001 but user can override via UI input index.html:1532 used at :3045-3047; server.js:62 MAGMA base URL from env with fallback (UNLISTED note)"},
+    "I19": {"result": "no", "evidence": "package-lock.json present (lockfileVersion 3)"},
+    "I20": {"result": "no", "evidence": "package.json start: node server.js exists; server.js imports only npm deps and builtins; README documents no run command"}
+  },
+  "practices_checked": {
+    "P1": {"result": "no", "evidence": "no rate limiter on inbound routes in server.js (no deploy config; server.js is the runnable part)"},
+    "P2": {"result": "no", "evidence": "no helmet/security headers/CSRF; server.js:28 cors() only"},
+    "P3": {"result": "no", "evidence": "no schema validation library; only a layer allowlist server.js:173"},
+    "P4": {"result": "no", "evidence": "console.warn in route catches server.js:148,223 but no central error handler (no app.use(err,...))"},
+    "P5": {"result": "no", "evidence": "no test files: 0 cases, 0 assertions"},
+    "P6": {"result": "no", "evidence": "no .github/workflows or other CI"},
+    "P7": {"result": "no", "evidence": "no health/readiness route in server.js"}
+  },
+  "unlisted": [
+    "index.html:1921 own backend URL defaults to http://localhost:3001 on any port other than 3001, so the deployed frontend does not reach its own same-origin backend unless the user types a URL",
+    "server.js:177/203 /api/wms forwards all other query params unchecked to the upstream WMS (only layers is allowlisted)",
+    "README.md:28-34 lists .env.example and docs/ files that are not in the repo",
+    "index.html:24 lucide@latest unpinned CDN script"
+  ],
+  "flags": ["PROPRIETARY", "MOCK-DATA"],
+  "flag_notes": {
+    "PROPRIETARY": "Esri World Imagery basemap index.html:2460 (also Google Fonts index.html:9-11); no alternative/approval documented",
+    "MOCK-DATA": "DEMO_VOLCANOES (index.html:1673) incl. thermal/FIRMS values stays in use after live sync; only status/report fields are merged (index.html:3054-3064) while badge switches to 'LIVE MAGMA' (:3078), so invented fields appear next to live ones. Committee review."
+  },
+  "score": {"M": 5, "P": 0, "raw": 0, "final": 1}
+}

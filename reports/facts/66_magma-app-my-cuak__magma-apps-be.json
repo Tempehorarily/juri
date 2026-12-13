@@ -1,0 +1,122 @@
+{
+  "team": "Fourthree ngerjain pas demis",
+  "folder": "66_magma-app-my-cuak__magma-apps-be;66_magma-app-my-cuak__magma-apps-fe;66_magma-app-my-cuak__magma-apps-mobile",
+  "row_original": 66,
+  "live_row": 65,
+  "commit": "be 1fc1e3f 2026-12-13 01:57:46 +0700; fe d2197a8 2026-12-13 23:28:19 +0700; mobile c7f6ac1 2026-12-13 23:12:06 +0700",
+  "parts": [
+    {"path": "66_magma-app-my-cuak__magma-apps-be", "stack": "go", "role": "backend"},
+    {"path": "66_magma-app-my-cuak__magma-apps-fe", "stack": "node", "role": "frontend"},
+    {"path": "66_magma-app-my-cuak__magma-apps-mobile", "stack": "flutter", "role": "mobile"}
+  ],
+  "size": {
+    "own_code_files": 454,
+    "own_code_lines": 68112,
+    "generated_or_vendored_excluded": ["fe public/*.svg (23165 SVG lines, image assets)", "be docs/swagger (embedded Swagger UI)", "lockfiles", "YAML/Markdown/JSON"]
+  },
+  "largest_files": [
+    {"path": "mobile/lib/features/family_map/presentation/providers/family_workspace_controller.dart", "lines": 1591},
+    {"path": "mobile/lib/features/preparedness/presentation/pages/preparedness_page.dart", "lines": 1333},
+    {"path": "mobile/lib/features/hazard_info/presentation/pages/hazard_feed_page.dart", "lines": 1018},
+    {"path": "mobile/lib/features/family_map/presentation/widgets/family_action_sheet.dart", "lines": 983},
+    {"path": "be/pkg/firebase/fcm.go", "lines": 437}
+  ],
+  "tests": {"present": true, "files": 85, "covers_core_logic": true, "counts": "be 72 Go Test funcs / 479 t.Error|Fatal calls; fe 128 test()/it() / 1141 assert.*; mobile 106 test()/testWidgets() / 502 expect()"},
+  "ci_or_lint": {"ci": true, "lint_or_format_config": true, "evidence": "be .github/workflows/deploy.yml (go test -v -cover ./...); fe .github/workflows/ci.yml (npm run test:all, npm run lint, tsc, build); fe eslint.config.mjs; mobile analysis_options.yaml + .github/workflows/ios-testflight.yml (flutter analyze, flutter test)"},
+  "lockfile": {"present": true, "paths": ["be/go.sum", "fe/package-lock.json", "mobile/pubspec.lock"]},
+  "env_template": {"present": true, "path": "be/config/.env.example; fe/.env.example; mobile/.env.example"},
+  "secrets": {"tool": "gitleaks", "hits": [
+    {"file": "fe/tests/helpers/mockBackendAdapter.ts", "line": 8, "kind": "generic-api-key", "real_or_placeholder": "placeholder (test fixture token 'abcD...')"},
+    {"file": "fe/tests/magmaCacheAndCompliance.test.mjs", "line": 356, "kind": "generic-api-key", "real_or_placeholder": "placeholder ('SECR...' test string)"},
+    {"file": "fe/tests/cleanup-regressions.test.ts", "line": 260, "kind": "generic-api-key", "real_or_placeholder": "placeholder (references test constant)"}
+  ]},
+  "client_side_magma": {"found": true, "evidence": [
+    "mobile/lib/core/config/app_config.dart:109-113 magmaPublicBaseUrl default https://vsi.esdm.go.id/data/api",
+    "mobile/lib/core/network/dio_provider.dart:183-186 magmaPublicDio uses that base URL",
+    "mobile/lib/features/geohazard/data/repositories/geohazard_repository_impl.dart:74-77 GET /public/geohazard/my-location from the app (no credentials)",
+    "fe: MAGMA called only server-side in lib/api/external/magmaClient.ts (token from env); browser only loads public WMS tiles (next.config.ts:33 img-src)"
+  ]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": [
+    "fe app/api/auth/login/route.ts:44 zod liveLoginPayloadSchema.safeParse; lib/validation/*.ts",
+    "fe lib/api/external/magmaClient.ts:214-273 zod schemas for upstream",
+    "be internal/app/family/validate/validate.go (rune ranges, coordinates, radius)",
+    "be pkg/helpers/http/response/response.go:65 typed JSON bind"
+  ], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "be/pkg/magma/client.go", "line": 103, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "be/pkg/firebase/fcm.go", "line": 278, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "fe/lib/api/external/magmaClient.ts", "line": 440, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "fe/lib/api/server.ts", "line": 174, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "fe/lib/ai/geminiClient.ts", "line": 140, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "mobile/lib/core/network/dio_provider.dart", "line": 166, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "mobile/lib/features/geohazard/data/repositories/geohazard_repository_impl.dart", "line": 74, "timeout": true, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "mobile/lib/features/hazard_info/data/repositories/hazard_info_repository.dart", "line": 105},
+    {"file": "mobile/lib/features/hazard_info/data/repositories/hazard_info_repository.dart", "line": 46},
+    {"file": "fe/features/broadcast/useBroadcastController.ts", "line": 119},
+    {"file": "mobile/lib/features/auth/data/datasources/firebase_auth_datasource.dart", "line": 162}
+  ],
+  "architecture": {"layers_present": ["be controller/service/repository/contracts/dto", "fe app routes -> lib/api BFF + features services", "mobile clean architecture data/domain/presentation + Riverpod DI"], "data_logic_inside_ui_or_routes": false, "evidence": ["be internal/infra/server/routes.go:62-98", "mobile lib/app/di/repository_providers.dart:55", "fe lib/api/server.ts, features/*/services"]},
+  "hardcoded_env_values": [
+    {"file": "be/pkg/magma/client.go", "line": 17, "value_kind": "MAGMA base URL const, used at be/cmd/worker/main.go:80, no env override"},
+    {"file": "mobile/lib/core/config/app_config.dart", "line": 105, "value_kind": "own backend URL default (overridable by dart-define/.env, not a mistake)"}
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": [], "note": "be Dockerfile ./cmd/app ./cmd/migrate, Dockerfile.worker ./cmd/worker exist; fe tests/resolve-ts.mjs and tests/helpers/tsAliasRegister.mjs exist; mobile pubspec asset .env is gitignored but .env.example says to copy it (config step)"},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": []},
+  "osv": {"db_version": "pinned offline db", "high_or_critical_direct": [], "high_or_critical_transitive_runtime": [{"package": "github.com/klauspost/compress 1.19.0 (be/go.mod:37 indirect)", "id": "GHSA-fpmh-frq8-7rj8"}]},
+  "demo_url_scheme": "none",
+  "docs_dependency_scan_present": false,
+  "notes": [
+    "Deployed part: Go BE via .github/workflows/deploy.yml -> compose.yaml + compose.deploy.yaml on VPS (https://dolpin-fourthree.bccdev.id per mobile .env.example). FE has no deploy config in repo.",
+    "BE MAGMA client logs in once, reuses token, handles 401/403/429 with cooldown, 12 s timeout, 4 MB body limit.",
+    "FE simulation mode (BACKEND_API_URL empty) uses fixed cookie values operator_lumajang/operator_sleman as session (lib/auth/constants.ts:16, session.ts:204); live mode uses BE session.",
+    "BE /metrics exposed on API app (http_server.go:64), compose binds API to 127.0.0.1 only."
+  ],
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 3 hits all in fe/tests (placeholders); no demo login in README/docs (grep password); mobile Firebase values come from dart-define/.env, none committed"},
+    "I2": {"result": "no", "evidence": "be/config/.env.example, fe/.env.example, mobile/.env.example present"},
+    "I3": {"result": "no", "evidence": "be operator routes all behind RequireOperatorAuth (broadcast controller.go group, monitoring controller /operator/* , identity /operator/me); fe operator BFF routes check session/token (app/api/operator/regions/route.ts:28, lib/ai/aiRouteHandlers.ts:90)"},
+    "I4": {"result": "no", "evidence": "no file upload routes in any part (no FormFile/multipart in BE; FE routes JSON only)"},
+    "I5": {"result": "no", "evidence": "zod schemas in FE route handlers (app/api/auth/login/route.ts:44), BE validate.go and service checks, location batch max 100"},
+    "I6": {"result": "UNVERIFIABLE", "evidence": "APP_URL 'clips.id/hasil-aplikasi' has no scheme"},
+    "I7": {"result": "yes", "evidence": "mobile/lib/features/geohazard/data/repositories/geohazard_repository_impl.dart:74-77 calls MAGMA /public/geohazard/my-location directly from the app via magmaPublicDio (dio_provider.dart:183-186, base app_config.dart:112 https://vsi.esdm.go.id/data/api). No credentials, but it is a MAGMA API call (not WMS tiles) in client code."},
+    "I8": {"result": "yes", "evidence": "osv: github.com/klauspost/compress 1.19.0 GHSA-fpmh-frq8-7rj8 HIGH, be/go.mod:37 indirect runtime dependency (fiber compression)"},
+    "I9": {"result": "yes", "evidence": "no dependency scan output in any README/docs; only fe/.agents/docs/security.md:13 instructs to run npm audit (instruction, no result)"},
+    "I10": {"result": "no", "evidence": "semgrep 0 ERROR findings in all parts; be cors.go credentials with a single configured origin, not wildcard"},
+    "I11": {"result": "no", "evidence": "be pkg/magma/client.go:103-119 errors returned and handled; fe magmaClient via cache engine with MagmaUpstreamError; mobile repos wrap Dio calls in try/catch"},
+    "I12": {"result": "no", "evidence": "be client.go:35 12s, fcm.go:163 8s, token.go:34 4s; fe axios timeout 10000 (magmaClient.ts:439, server.ts:176, client.ts:9), gemini abort geminiClient.ts:140; mobile Dio connect/receive timeouts dio_provider.dart:166-167, 186-187"},
+    "I13": {"result": "yes", "evidence": "mobile/lib/features/hazard_info/data/repositories/hazard_info_repository.dart:105-106 catch (_) { return null; } swallows backend hazard-feed failure with no log; :51-56 then returns hard-coded volcano/earthquake list (:269ff, e.g. Merapi Level 3 'VAR PVMBG Diperbarui 6 jam berkala') with fetchedAt: DateTime.now(); hazard_feed_page.dart:283 shows 'Sumber: MAGMA Indonesia, PVMBG ... Data Referensi Lokal (baru saja)'. Borderline: a source-mode label is shown, but no error state and the data appears current."},
+    "I14": {"result": "no", "evidence": "be normalize.go typed unmarshal with ID/coord checks; fe zod safeParse of upstream (magmaClient.ts:275-285); mobile type checks (is Map/is List) before use (hazard_info_repository.dart:110-118)"},
+    "I15": {"result": "no", "evidence": "BE controller/service/repository; FE BFF lib/api + feature services; mobile data/domain/presentation layers with repositories"},
+    "I16": {"result": "yes", "evidence": "mobile/lib/features/family_map/presentation/providers/family_workspace_controller.dart ~1460 code lines (1591 raw, non-blank non-comment count); Dart = 22702 of 68112 own code lines (33%)"},
+    "I17": {"result": "no", "evidence": "git ls-files in all three repos: no node_modules/build/dist/APK/zip/IDE/log files; public svg images are assets"},
+    "I18": {"result": "yes", "evidence": "be/pkg/magma/client.go:17 const BaseURL https://vsi.esdm.go.id/data used at be/cmd/worker/main.go:80, no env/config override (FE reads MAGMA_API_BASE_URL from env; mobile URLs overridable)"},
+    "I19": {"result": "no", "evidence": "be go.sum, fe package-lock.json, mobile pubspec.lock all present"},
+    "I20": {"result": "no", "evidence": "Dockerfile/Dockerfile.worker build ./cmd/app ./cmd/migrate ./cmd/worker (exist); compose commands /app/migrate exist; fe npm scripts reference existing tests/resolve-ts.mjs and tests/helpers/tsAliasRegister.mjs; Go internal imports resolve"}
+  },
+  "practices_checked": {
+    "P1": {"result": "no", "evidence": "be internal/middlewares/ratelimit.go:24-36 limiters applied only to /auth/login (identity controller.go:17,20) and /families/join (family controller.go:22); no general API limit"},
+    "P2": {"result": "yes", "evidence": "be internal/infra/server/http_server.go:44 s.app.Use(middlewares.Helmet()) -> helmet.go:7-12 (nosniff, X-Frame-Options, Referrer-Policy); deployed via .github/workflows/deploy.yml + compose.yaml/compose.deploy.yaml. Also fe next.config.ts:5-57 CSP/HSTS headers()"},
+    "P3": {"result": "yes", "evidence": "fe app/api/auth/login/route.ts:44 liveLoginPayloadSchema.safeParse (zod), app/api/operator/regions/route.ts:35 operatorRegionsQuerySchema; be internal/app/family/validate/validate.go:10-55 used by family service"},
+    "P4": {"result": "yes", "evidence": "be http_server.go:29 ErrorHandler: response.Error (response.go:20-31 consistent error envelope + zerolog on 500) and http_server.go:43 LoggerConfig (logger.go zerolog request log); deployed BE"},
+    "P5": {"result": "yes", "evidence": "be 72 Go test funcs, 479 t.Error/Fatal (e.g. tests/unit/family/family_service_test.go:45 imports internal/app/family/service); fe 128 test cases, 1141 assert calls (tests/*.test.ts); mobile 106 tests, 502 expect()"},
+    "P6": {"result": "yes", "evidence": "be .github/workflows/deploy.yml 'go test -v -cover ./...'; fe .github/workflows/ci.yml 'npm run test:all' + 'npm run lint'"},
+    "P7": {"result": "yes", "evidence": "be internal/infra/server/http_server.go:53 GET /healthz, :56 GET /readyz (DB ping); compose.yaml healthcheck uses /readyz"}
+  },
+  "unlisted": [
+    "fe simulation mode uses fixed, guessable session cookie values (lib/auth/constants.ts:16-19, session.ts:204) - only when BACKEND_API_URL is empty",
+    "be /metrics (Prometheus) served unauthenticated on the API app (http_server.go:64); compose binds API to loopback",
+    "fe features/broadcast/useBroadcastController.ts:119 .catch(() => undefined) on batch history hydration (operator data, not counted as separate I13)",
+    "mobile pubspec.yaml lists gitignored .env as an asset; build needs the copy step from .env.example"
+  ],
+  "flags": [
+    "CRITICAL-SECURITY: I7 mobile calls MAGMA public my-location endpoint directly from the client (no credentials involved)",
+    "PROPRIETARY: Firebase Auth/FCM (be pkg/firebase, mobile firebase_*), Google Sign-In, Google Gemini (fe lib/ai/geminiClient.ts), CARTO basemaps, Google Fonts",
+    "MOCK-DATA: mobile hard-coded volcano/earthquake fallback (hazard_info_repository.dart:269ff) shown under MAGMA attribution as 'Data Referensi Lokal' with fetchedAt=now",
+    "NO-HISTORY"
+  ]
+}

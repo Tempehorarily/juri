@@ -1,0 +1,53 @@
+row,live_row,team,folder,Nilai Implementasi,mistakes,practices,flags,confidence
+2,2,GEO-SIGAP AI,2_Inkayns__geo-sigap-hackathon-2026,2,"I1,I3,I9,I13,I16,I17","P3,P4,P7","CRITICAL-SECURITY,PROPRIETARY,MOCK-DATA,UNLISTED",high
+3,3,Rintis Kode,3_akhdansh1__siagamagma,9,I8,"P1,P2,P3,P5,P7",,high
+4,4,Jos Gandos,4_MHAFIDR__magma-hackaton-jos-gandos,5,"I16,I18","P3,P4",NO-HISTORY,medium
+5,5,Mesosfer,5_Mesosfer-AI__SIGAP,8,I13,"P3,P4,P5,P7",,high
+6,6,Magma Mia!,6_wise78__rantai-siaga,9,I13,"P1,P2,P3,P4,P5,P7",,medium
+7,7,你承諾的免費資料在哪裡,7_arkha10__NETRA-SIAGA,7,"I1,I17,I20","P2,P3,P4,P5,P7","CRITICAL-SECURITY,NO-HISTORY",high
+8,8,Let Lumpoe,8_drive,5,"I3,I12,I13","P3,P4,P7","PROPRIETARY,MOCK-DATA",medium
+9,9,Tim Mundur,9_Maetrea-Hub__Geo-Sentinel,9,I13,"P1,P2,P3,P4,P5,P7",,high
+10,10,USU Sang Puncak,10_secretone12__puncak-siaga,10,,"P1,P2,P3,P4,P7",,high
+11,11,tel-iseng,11_theepar__tel-iseng,10,,"P1,P2,P3,P4,P5,P6,P7",PROPRIETARY,high
+12,12,Jawaban Anda,12_cyrzll__jagatara,5,"I3,I9,I12,I13,I17","P3,P4,P5,P6,P7","CRITICAL-SECURITY,PROPRIETARY,NO-HISTORY",medium
+13,13,Jos.js,13_Ahmadnidzam__Geosiga,9,I17,"P1,P3,P4,P5,P7",PROPRIETARY,high
+14,14,Sigap-Posko,14_NagataRafi__sigap-posko,7,"I8,I16,I18","P3,P4,P5,P6,P7","DISQUALIFY-REVIEW,NO-HISTORY",medium
+15,15,yang penting makan,15_nafisfhkr__ternak-siaga,6,"I8,I13,I19","P3,P5,P6,P7",,medium
+17,16,kemarin kita gagal di gdgoc itb jadi kita coba daftar disini,17_rayysss__kabarin,7,"I12,I13","P2,P3,P4,P5",NO-HISTORY,medium
+18,17,OSSYWAY,18_bangdhidotcom__ossyway,3,"I12,I13,I17",P4,PROPRIETARY,medium
+19,18,Kang Rongsok,19_Bagusseptian__Magnovac,4,"I8,I13,I16,I17,I19","P3,P5,P6,P7",,medium
+20,19,Info Proyek Kanda?,20_westindolie__sigap,7,"I2,I13,I16","P1,P2,P3,P4,P5,P7",PROPRIETARY,high
+21,20,DOA IBU,21_dhimpi__geoforcecare,10,,"P1,P3,P5,P6,P7",PROPRIETARY,medium
+22,21,hore hore sebelum lulus,22_ridwanaryn__GEOFENCE-ALERT,3,"I1,I8,I9,I10,I12,I13","P1,P3,P5,P7","CRITICAL-SECURITY,PROPRIETARY",medium
+23,22,tempest,23_ArchepikaXd__possiaga,7,"I13,I14,I18","P1,P2,P3,P4,P7",PROPRIETARY,medium
+24,23,NusaCode,24_waruvenantius-svg__magma_command,5,"I9,I13,I20","P3,P4,P7","MOCK-DATA,DISQUALIFY-REVIEW",high
+25,24,SRAWUNG BUMI,25_drive,4,"I13,I16,I18,I20","P2,P3,P5",NO-HISTORY,medium
+26,25,kijangbuana,26_irfanferdynansyah__volcanex-kijangbuana,1,"I2,I9,I12,I15,I16,I18",,"NO-HISTORY,PROPRIETARY",high
+27,26,Sarmintong,27_dexpie__sambungdesa,5,"I13,I16,I18","P2,P3,P5",PROPRIETARY,high
+28,27,The Blackest Anomaly V2,28_Aryadph__SEGARANAV,1,"I5,I8,I10,I12,I13,I15,I17,I18","P3,P7",NO-HISTORY;DISQUALIFY-REVIEW;MOCK-DATA,medium
+29,28,Do'a Ibu Luar Biasa,29_usernamenuh__Lava,6,"I8,I13,I19","P2,P3,P5,P7",PROPRIETARY,high
+30,29,Innama Syududu,30_NullExtra__Project-Magma,2,"I8,I9,I10,I12,I13,I19","P3,P5,P7",PROPRIETARY;NO-HISTORY,medium
+31,30,One and Only,31_vale286__kawaljalur,4,"I12,I13,I18","P2,P5",NO-HISTORY,medium
+32,31,Langsung Anya Ga Se,32_drive,4,"I10,I13",P7,PROPRIETARY,medium
+33,32,jozzzjizzz,33_drive,8,"I13,I18","P1,P2,P3,P5,P6,P7",PROPRIETARY,high
+34,33,IsoTuruSangar,34_Kafiii0__Geonerva,4,"I5,I8,I13,I16","P3,P5,P7","DISQUALIFY-REVIEW,PROPRIETARY,NO-HISTORY",medium
+35,34,Cidang,35_kepinlagii__MAGMA-HACKTHON,3,"I9,I12,I15,I16","P3,P5",MOCK-DATA;PROPRIETARY,medium
+36,35,PijarPoliwangi,36_LegarSuryantara__GEMA-TANGGUH-MAGMA-API-POLIWANGI,8,"I1,I13","P2,P3,P4,P5,P7",CRITICAL-SECURITY,high
+37,36,Mecara,37_8qbal__Kabarin,6,"I2,I9,I13","P3,P4,P5,P7",,medium
+38,37,Scott Pilgrim vs. My GPA,38_fadhilr2__magma_api_hack,7,"I3,I13,I14","P2,P3,P4,P5,P7",CRITICAL-SECURITY,medium
+39,38,AMBATRON,39_SatriaRidhoRamadana__GeoTron,4,"I1,I9,I13,I16,I17","P3,P4,P5,P7","CRITICAL-SECURITY,PROPRIETARY",medium
+40,39,Kata Ojan Harus Menang,40_KanakaPutra__Hackathon,7,"I9,I13,I16","P3,P4,P5,P6,P7","PROPRIETARY,NO-HISTORY",medium
+41,40,KRAKATAU,41_drive,1,"I9,I15,I18,I19",,NO-HISTORY,medium
+42,41,K Boy,42_drive,7,"I13,I14,I18","P1,P2,P3,P4,P5,P7",PROPRIETARY;NO-HISTORY,medium
+43,42,Trio Unyu,43_phineasoy__Siaga-Geologi-MAGMA-API,1,"I7,I9,I13,I18,I20",,CRITICAL-SECURITY;NO-HISTORY,medium
+44,43,PF Space,44_drive,5,"I8,I9,I12,I13,I17","P1,P2,P3,P4,P5,P7","PROPRIETARY,NO-HISTORY",medium
+45,44,Beduaan Maha,45_Hainurrr__swarabumi,6,"I13,I16,I19","P1,P3,P5,P7",PROPRIETARY,medium
+46,45,Berkat Ayah Bunda Pasti  Bisa,46_Nadzwo__magmasiaga,7,"I13,I18","P2,P3,P5,P7",,medium
+47,46,Lihat Kebunku Telyu,47_RanzyahAdinata__ESDM-TaniLereng,5,"I9,I12,I13,I16","P1,P2,P3,P7",,high
+48,47,Handaru ga mau jadi ketua,48_HandaruAs__GeoTemu,6,"I1,I13,I15,I19","P1,P3,P4,P5,P7","CRITICAL-SECURITY,PROPRIETARY",medium
+49,48,Tim dadakan,49_fathulalim958-tech__GEOCARE,2,"I1,I2,I8,I13,I18","P3,P5",CRITICAL-SECURITY;PROPRIETARY,medium
+50,49,BLU-MABENTI,50_KuugaDrive__morethanwords,4,"I8,I13,I19","P3,P7","MOCK-DATA,NO-HISTORY",high
+51,50,PNL After Sidang,51_Dani461-dev__Magma-ESDM,5,"I8,I11,I13,I18,I19","P1,P2,P3,P4,P5,P6,P7",,medium
+52,51,Tangkuban Tech,52_poggymacello__jangkau,8,"I8,I13","P2,P3,P5,P6,P7",,high
+53,52,tahu bulat dadakan,53_drive,7,"I13,I18,I20","P2,P3,P5,P6,P7",PROPRIETARY,medium
+54,53,PECUT EAI,54_wholabs__HACKATHON_TIMPECUTEAI,3,"I1,I9,I15,I16,I17","P2,P3,P5","CRITICAL-SECURITY,PROPRIETARY",medium

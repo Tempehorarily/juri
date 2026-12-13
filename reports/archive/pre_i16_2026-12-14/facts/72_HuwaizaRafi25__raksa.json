@@ -1,0 +1,98 @@
+{
+  "team": "RAKSA रक्षा",
+  "folder": "72_HuwaizaRafi25__raksa",
+  "row_original": 72,
+  "live_row": 71,
+  "commit": "9bfa8b6 2026-12-13 23:32:22 +0700",
+  "parts": [{"path": ".", "stack": "php", "role": "fullstack"}],
+  "size": {"own_code_files": 224, "own_code_lines": 15595, "generated_or_vendored_excluded": ["composer.lock", "package-lock.json", "public/data/*.json (data assets)", "docs/raksa-sentinel/app-release.apk"]},
+  "largest_files": [
+    {"path": "app/Services/Magma/MagmaSyncService.php", "lines": 1254},
+    {"path": "app/Services/Alerts/AlertMatcherService.php", "lines": 513},
+    {"path": "app/Http/Controllers/Api/V1/LocationAuditController.php", "lines": 412},
+    {"path": "app/Http/Controllers/Api/V1/HazardMapController.php", "lines": 411},
+    {"path": "app/Services/Raksa/QuestionAnswerer.php", "lines": 328}
+  ],
+  "tests": {"present": true, "files": 27, "covers_core_logic": true},
+  "ci_or_lint": {"ci": true, "lint_or_format_config": true},
+  "lockfile": {"present": true, "paths": ["composer.lock", "package-lock.json"]},
+  "env_template": {"present": true, "path": ".env.example"},
+  "secrets": {"tool": "gitleaks", "hits": []},
+  "client_side_magma": {"found": false, "evidence": ["MAGMA calls only server-side via app/Services/Magma/MagmaClient.php + ResilientUpstreamProxy; views only contain plain links to magma.esdm.go.id"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["app/Http/Requests/AuditLocationRequest.php:27-34", "app/Http/Requests/DeviceSubscribeRequest.php rules()", "app/Http/Requests/AskRequest.php", "app/Http/Requests/ExplainRequest.php", "app/Http/Controllers/Api/V1/EventController.php:29", "routes/api.php:29,31,38 route constraints"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "app/Services/Upstream/ResilientUpstreamProxy.php", "line": 97, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "app/Services/Magma/MagmaTokenManager.php", "line": 93, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "app/Services/Magma/MagmaClient.php", "line": 237, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "app/Services/Magma/OfficialTileStore.php", "line": 45, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "app/Services/External/BmkgWarnings.php", "line": 47, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "app/Services/Raksa/QuestionReader.php", "line": 264, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "app/Services/Raksa/GroundedExplainerService.php", "line": 127, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "app/Services/Alerts/DrillService.php", "line": 60, "timeout": true, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "resources/js/ui/finder.js", "line": 55},
+    {"file": "resources/views/layouts/app.blade.php", "line": 19},
+    {"file": "app/Services/Magma/MagmaSyncService.php", "line": 1217}
+  ],
+  "architecture": {"layers_present": ["routes", "controllers", "form requests", "services (Magma, External, Alerts, Raksa, Physics, Upstream)", "models", "frontend modules"], "data_logic_inside_ui_or_routes": false, "evidence": ["app/Services/Magma/MagmaSyncService.php", "app/Services/Upstream/ResilientUpstreamProxy.php:28"]},
+  "hardcoded_env_values": [],
+  "junk_committed": [{"path": "docs/raksa-sentinel/app-release.apk", "kind": "built APK (2.0 MB)"}],
+  "entry_points_resolve": {"ok": true, "broken": []},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [
+    {"rule": "weak-crypto (md5/sha1 for cache keys)", "file": "app/Services/Magma/MagmaClient.php", "line": 141, "severity": "ERROR"},
+    {"rule": "weak-crypto", "file": "app/Services/External/BmkgWarnings.php", "line": 67, "severity": "ERROR"},
+    {"rule": "weak-crypto", "file": "app/Services/External/ExternalDataClient.php", "line": 153, "severity": "ERROR"},
+    {"rule": "weak-crypto", "file": "app/Services/Magma/MagmaSyncService.php", "line": 610, "severity": "ERROR"},
+    {"rule": "weak-crypto", "file": "app/Services/Raksa/QuestionReader.php", "line": 257, "severity": "ERROR"},
+    {"rule": "laravel-cookie-null-domain / laravel-cookie-secure-set", "file": "config/session.php", "line": 130, "severity": "ERROR"}
+  ]},
+  "osv": {"db_version": "pinned offline db (see reports/tool_output)", "high_or_critical_direct": []},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": false,
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 0 hits; .env.example has empty MAGMA_APP_ID/SECRET_KEY; no demo login (app has no accounts, README §9)"},
+    "I2": {"result": "no", "evidence": ".env.example present with all MAGMA/LLM/REVERB keys"},
+    "I3": {"result": "no", "evidence": "routes/api.php, routes/web.php read: no admin routes; device delete requires token match DeviceSubscriptionController.php:83"},
+    "I4": {"result": "no", "evidence": "no upload routes in routes/api.php or routes/web.php"},
+    "I5": {"result": "no", "evidence": "FormRequests AuditLocationRequest.php:27-34, DeviceSubscribeRequest rules (uuid, bounds, max:5); villages q tokenised LocationAuditController.php:41-48; route regex constraints routes/api.php:31,38"},
+    "I6": {"result": "no", "evidence": "APP_URL https://raksa.huwaiza.tech"},
+    "I7": {"result": "no", "evidence": "no MAGMA call or key in resources/js; only VITE_REVERB_* (public key) resources/js/echo.js:5; MAGMA tiles proxied server-side PvmbgTileController.php:21"},
+    "I8": {"result": "no", "evidence": "osv-scanner: 0 vulns on composer.lock and package-lock.json"},
+    "I9": {"result": "yes", "evidence": "README.md §8.8 dependency-scan table contains only placeholders '<isi hasil>'; linked docs/DEPENDENSI.md does not exist in repo (docs/ only has raksa-sentinel, screenshots)"},
+    "I10": {"result": "no", "evidence": "semgrep ERRORs are weak-crypto (hash for cache keys) and default session cookie config, not injection/deserialisation/TLS/debug-CORS"},
+    "I11": {"result": "no", "evidence": "ResilientUpstreamProxy.php:181 catch Throwable -> Log + serveStaleOrFail; non-2xx handled :139-140; BmkgWarnings null -> 503 WeatherWarningController.php:19-20"},
+    "I12": {"result": "no", "evidence": "all Http calls have timeout: ResilientUpstreamProxy.php:97, MagmaTokenManager.php:94, MagmaClient.php:239, OfficialTileStore.php:45, BmkgWarnings.php:47,69, QuestionReader.php:264, GroundedExplainerService.php:127, DrillService.php:60"},
+    "I13": {"result": "no", "evidence": "catches read: OfficialTileStore.php:46 null -> 503 PvmbgTileController.php:32; BmkgWarnings.php:48 null -> 503 with message; QuestionReader.php:267 optional LLM fallback to rules; date-parse catches return null; resources/js/ui/finder.js:55 village suggestions in search palette (best-effort, other results still shown)"},
+    "I14": {"result": "no", "evidence": "MagmaSyncService.php:41,46,98,103 checks ok + is_array + ?? defaults on every field"},
+    "I15": {"result": "no", "evidence": "app/Services/* layer (Magma, External, Alerts, Raksa, Physics, Upstream); controllers call services"},
+    "I16": {"result": "yes", "evidence": "app/Services/Magma/MagmaSyncService.php = 962 scc code lines (scc --by-file, same pinned scc); PHP = 9749/17245 code lines (56%)"},
+    "I17": {"result": "yes", "evidence": "docs/raksa-sentinel/app-release.apk (2.0 MB built APK) committed, linked from README.md line 14"},
+    "I18": {"result": "no", "evidence": "config/raksa.php:12,14 MAGMA URLs via env() with fallback; AlertMatcherService.php:88 config('app.url', fallback); other hosts are fixed public endpoints (BMKG, Open-Meteo, OSM)"},
+    "I19": {"result": "no", "evidence": "composer.lock and package-lock.json present (single runtime part)"},
+    "I20": {"result": "no", "evidence": "package.json scripts test->tests/js/*.test.js exist, build vite; composer scripts use artisan; CI .github/workflows/tests.yml commands resolve. README §7.4 mock-magma-provider-main and §7.3 raksa-sentinel are separate repos (README §13), not entry points of this app"}
+  },
+  "practices_checked": {
+    "P1": {"result": "yes", "evidence": "routes/api.php:19 Route::prefix('v1/raksa')->middleware('throttle:120,1') over whole API group, plus stricter per-route limits (:32,:34,:35,:50,:53,:60); no deploy config in repo, runnable Laravel app wired"},
+    "P2": {"result": "yes", "evidence": "bootstrap/app.php:17 $middleware->append(SecurityHeaders::class); app/Http/Middleware/SecurityHeaders.php:17-30 (nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy, CSP frame-ancestors, HSTS); no deploy config in repo"},
+    "P3": {"result": "yes", "evidence": "LocationAuditController.php:91 audit(AuditLocationRequest) with rules AuditLocationRequest.php:27-34; AskController.php:18 AskRequest; DeviceSubscribeRequest rules"},
+    "P4": {"result": "no", "evidence": "Log:: used in 5 services (ResilientUpstreamProxy.php:126,140,182) but bootstrap/app.php:19 withExceptions closure is empty; no custom central error handler (framework default only)"},
+    "P5": {"result": "yes", "evidence": "tests/Feature: ~110 PHP test methods across 18 non-template files, 197 assert calls (e.g. AlertSeverityTest.php:24-35 calls AlertMatcherService); tests/js: 8 files ~43 node:test cases, ~71 assert. calls"},
+    "P6": {"result": "yes", "evidence": ".github/workflows/tests.yml runs npm test, npm run build, php artisan test on push/PR"},
+    "P7": {"result": "yes", "evidence": "bootstrap/app.php:14 health: '/up'"}
+  },
+  "unlisted": [
+    "README has many unfilled placeholders (<isi versi>, <isi URL>, <nama tim>) in §8 and §13",
+    "README links docs/DEPENDENSI.md and docs/PENGGUNAAN_AI.md which are not in the repo",
+    "README §7.4 documents running mock-magma-provider-main which is not part of this repo",
+    "AI-tool files committed (CLAUDE.md, AGENTS.md, .ai/, boost.json): not junk per ruling"
+  ],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "PROPRIETARY: Esri World Imagery optional basemap resources/js/maps/basemap.js:38; README §8.7 documents OSM/OpenTopoMap alternatives",
+    "Android app RAKSA Sentinel is a separate repo (not submitted here); only its built APK is committed",
+    "MAGMA_BASE_URL default points at team's mock server (config/raksa.php:14), overridable via env"
+  ]
+}

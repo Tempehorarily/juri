@@ -1,0 +1,98 @@
+{
+  "team": "Rintis Kode",
+  "folder": "3_akhdansh1__siagamagma",
+  "row_original": 3,
+  "commit": "042f769 2026-12-13 08:17:15 +0700",
+  "parts": [
+    {"path": "backend", "stack": "python", "role": "backend"},
+    {"path": "android", "stack": "kotlin", "role": "mobile"}
+  ],
+  "size": {"own_code_files": 37, "own_code_lines": 3968, "generated_or_vendored_excluded": ["android/gradle/wrapper/gradle-wrapper.jar", "android/gradlew", "android/gradlew.bat", "backend/app/sample_data/*.json (data)", "android/app/src/test/resources/*.json (fixtures)", "fonts"]},
+  "largest_files": [
+    {"path": "backend/tests/test_api.py", "lines": 354},
+    {"path": "android/app/src/main/java/id/siagamagma/ui/components/Components.kt", "lines": 330},
+    {"path": "android/app/src/main/java/id/siagamagma/ui/volcano/VolcanoScreens.kt", "lines": 327},
+    {"path": "backend/app/adapters.py", "lines": 270},
+    {"path": "android/app/src/main/java/id/siagamagma/ui/events/EventsScreen.kt", "lines": 252}
+  ],
+  "tests": {"present": true, "files": 5, "covers_core_logic": true, "backend_cases": 30, "backend_assertions": 75, "android_cases": 11, "android_assertions": 28},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
+  "lockfile": {"present": false, "paths": [], "pinning": "backend/requirements.txt top-level ==; android/app/build.gradle.kts explicit versions + compose BOM"},
+  "env_template": {"present": true, "path": "backend/.env.example"},
+  "secrets": {"tool": "gitleaks", "hits": []},
+  "client_side_magma": {"found": false, "evidence": ["android/app/src/main/java/id/siagamagma/data/SiagaApi.kt:1-23 calls own backend only; magma.esdm.go.id only as public web link in UI text/buttons"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["backend/app/routers/disaster.py:21 Path pattern for code", "backend/app/routers/disaster.py:95-96 Query lat/lon bounds"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "backend/app/magma_client.py", "line": 288, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/app/magma_client.py", "line": 325, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/app/magma_client.py", "line": 345, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "android/app/src/main/java/id/siagamagma/AppContainer.kt", "line": 190, "timeout": true, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [{"file": "android/app/src/main/java/id/siagamagma/work/Notifier.kt", "line": 52, "note": "UI notification SecurityException, commented, not data layer"}],
+  "architecture": {"layers_present": ["backend: config, magma_client, sources, adapters, cache, routers, schemas/models", "android: data (SiagaApi, DisasterRepository), ViewModel, ui screens, work"], "data_logic_inside_ui_or_routes": false, "evidence": ["backend/app/sources.py:32-63", "backend/app/adapters.py", "android/app/src/main/java/id/siagamagma/data/DisasterRepository.kt:6-30", "android/app/src/main/java/id/siagamagma/ui/SiagaViewModel.kt"]},
+  "hardcoded_env_values": [
+    {"file": "android/app/build.gradle.kts", "line": 26, "value_kind": "backend base URL default (emulator 10.0.2.2), overridable via -PSIAGA_BASE_URL: not a mistake"},
+    {"file": "backend/app/config.py", "line": 16, "value_kind": "MAGMA base URL default in pydantic Settings, overridable by env: not a mistake"}
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": []},
+  "semgrep": {"rules_version": "semgrep 1.180.0, pinned tools/semgrep-rules", "findings": [
+    {"rule": "python.lang.maintainability.useless-inner-function", "file": "backend/app/main.py", "line": 70, "severity": "ERROR (false positive: decorated FastAPI middleware)"},
+    {"rule": "python.lang.maintainability.useless-inner-function", "file": "backend/app/main.py", "line": 86, "severity": "ERROR (false positive: decorated route)"}
+  ]},
+  "osv": {"db_version": "pinned offline db (reports/tools.json)", "high_or_critical_direct": [], "high_or_critical_transitive_runtime": [
+    {"package": "anyio 4.9.0", "id": "GHSA-82r6-8w77-94w6 (CRITICAL)", "manifest": "backend/requirements.txt"},
+    {"package": "certifi 2026.7.22", "id": "GHSA-6q48-6c7w-9gw2 (CRITICAL)", "manifest": "backend/requirements.txt"}
+  ]},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "notes": [
+    "APP_URL is an HTTPS GitHub release APK link.",
+    "Docs (docs/KOMPONEN.md:48-57) report pip-audit clean and Android OSV clean; pinned osv disagrees for transitive anyio/certifi (counted under I8 only).",
+    "Mock mode labels sample data (schemas.py SAMPLE_SOURCE, meta.is_sample).",
+    "No proprietary services: osmdroid/OSM maps, LocationManager instead of Play Services, WorkManager instead of FCM.",
+    "AI disclosure present: docs/DOKUMENTASI.md:85-87 (Claude)."
+  ],
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks.json 0 hits; backend/.env.example:9-10 empty values; tests/test_api.py:17 fake test secret only"},
+    "I2": {"result": "no", "evidence": "backend/.env.example present; Android base URL documented as Gradle property (README Android section, gradle.properties)"},
+    "I3": {"result": "no", "evidence": "backend/app/routers/disaster.py and main.py:86 expose only read-only GET data and /health; no admin routes"},
+    "I4": {"result": "no", "evidence": "no upload routes in backend/app/routers/disaster.py or main.py"},
+    "I5": {"result": "no", "evidence": "backend/app/routers/disaster.py:21 Path regex for code; :95-96 lat/lon bounded Query; no uploads"},
+    "I6": {"result": "no", "evidence": "APP_URL https://github.com/.../SiagaMagma-0.1.0.apk is HTTPS"},
+    "I7": {"result": "no", "evidence": "android/app/src/main/java/id/siagamagma/data/SiagaApi.kt:1-23 only own backend; no MAGMA API host or credentials in android/app/src/main"},
+    "I8": {"result": "yes", "evidence": "osv.json backend/requirements.txt: transitive anyio 4.9.0 GHSA-82r6-8w77-94w6 CRITICAL, certifi 2026.7.22 GHSA-6q48-6c7w-9gw2 CRITICAL (runtime via fastapi/httpx)"},
+    "I9": {"result": "no", "evidence": "docs/KOMPONEN.md:48-57 pip-audit and OSV scan results documented"},
+    "I10": {"result": "no", "evidence": "semgrep only 2 maintainability false positives at backend/app/main.py:70,86; CORS main.py:62-65 empty by default, no credentials; no debug mode"},
+    "I11": {"result": "no", "evidence": "backend/app/magma_client.py:292,337,346 httpx errors -> MagmaError; routers/disaster.py:50-56 -> stale cache or 503; android DisasterRepository.kt:14-30 Result wrapping"},
+    "I12": {"result": "no", "evidence": "backend/app/magma_client.py:239 httpx timeout from config.py:34 (20s); android AppContainer.kt:190-193 connect/read timeouts"},
+    "I13": {"result": "no", "evidence": "data-layer catches convert to MagmaError/Result.failure with messages and logging (magma_client.py:292-293, sources.py:46-48, DisasterRepository.kt:16-29); only Notifier.kt:52 SecurityException in UI notify, commented"},
+    "I14": {"result": "no", "evidence": "backend/app/adapters.py:109-115 _data shape guard, :247 isinstance checks, :76-80 safe converters; magma_client.py:304 token presence check; android Models.kt nullable fields + ignoreUnknownKeys"},
+    "I15": {"result": "no", "evidence": "backend: sources.py/adapters.py/magma_client.py separate from routers; android: DisasterRepository.kt + SiagaViewModel.kt separate from Compose screens"},
+    "I16": {"result": "no", "evidence": "scc.json: no own-code file over 800 code lines (largest ~330 raw lines)"},
+    "I17": {"result": "no", "evidence": "git ls-files: no build output, APK, node_modules, IDE folders or logs; gradle-wrapper.jar is standard wrapper"},
+    "I18": {"result": "no", "evidence": "android/app/build.gradle.kts:26 base URL overridable via -PSIAGA_BASE_URL; backend/app/config.py:16 MAGMA base URL overridable via env"},
+    "I19": {"result": "no", "evidence": "backend/requirements.txt all top-level pinned ==; android/app/build.gradle.kts:83-114 explicit versions + BOM; build.gradle.kts plugin versions"},
+    "I20": {"result": "no", "evidence": "backend/Dockerfile CMD app.main:create_app exists (main.py:45); README uvicorn command same target; android/gradlew present; all imported own modules present"}
+  },
+  "practices_checked": {
+    "P1": {"result": "yes", "evidence": "backend/app/main.py:67-79 per-IP inbound rate limit middleware returning 429, configured by config.py:40"},
+    "P2": {"result": "yes", "evidence": "backend/app/main.py:81-83 sets X-Content-Type-Options, X-Frame-Options, Referrer-Policy on all responses"},
+    "P3": {"result": "yes", "evidence": "backend/app/routers/disaster.py:21 Path pattern, :95-96 bounded Query params; response_model schemas (schemas.py)"},
+    "P4": {"result": "no", "evidence": "logging present (main.py:19, routers/disaster.py:51) but no global exception handler registered (no exception_handler in backend); error mapping only in _cached helper disaster.py:46-59"},
+    "P5": {"result": "yes", "evidence": "backend/tests/test_api.py: 30 test cases, ~75 assert lines, call app.main.create_app and app.adapters with FakeMagma transport; android ContractTest.kt 7 @Test + TextFormatTest.kt 2 @Test (28 asserts)"},
+    "P6": {"result": "no", "evidence": "no .github/workflows or other CI files in git ls-files"},
+    "P7": {"result": "yes", "evidence": "backend/app/main.py:86-96 GET /health"}
+  },
+  "unlisted": [
+    "backend/app/main.py:68 per-IP rate-limit dict never drops keys (unbounded memory growth with many IPs)",
+    "android DisasterRepository.kt:28 catch(Exception) also catches coroutine CancellationException",
+    "backend/app/magma_client.py:303 login r.json() not guarded for non-JSON body (ValueError -> HTTP 500 instead of 503)",
+    "android/app/build.gradle.kts:44-45 release build falls back to debug signing key when keystore.properties is missing",
+    "docs/KOMPONEN.md:48-50 claims clean pip-audit while pinned osv reports critical transitive vulns (covered by I8)",
+    "README publishes the team workstation Tailscale hostname (not a secret)"
+  ],
+  "flags": []
+}

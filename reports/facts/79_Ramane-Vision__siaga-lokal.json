@@ -1,0 +1,106 @@
+{
+  "team": "ceo antropic",
+  "folder": "79_Ramane-Vision__siaga-lokal",
+  "row_original": 79,
+  "live_row": 78,
+  "commit": "4681586 2026-12-13 23:41:35 +0700",
+  "source_url": "https://github.com/Ramane-Vision/siaga-lokal.git",
+  "parts": [
+    {"path": "backend", "stack": "node", "role": "backend"},
+    {"path": "safepoints", "stack": "other", "role": "backend"},
+    {"path": "app", "stack": "flutter", "role": "frontend"}
+  ],
+  "size": {"own_code_files": 135, "own_code_lines": 14636, "generated_or_vendored_excluded": ["app/android, app/web generator scaffolding (icons, MainActivity)", "lock files", "docs/markdown", "app/assets/snapshot/snapshot.json (data)"]},
+  "largest_files": [
+    {"path": "app/lib/ui/home_page.dart", "lines": 1116},
+    {"path": "app/lib/ui/widgets/map_card.dart", "lines": 981},
+    {"path": "app/lib/ui/safe_points/safe_points_page.dart", "lines": 622},
+    {"path": "app/lib/ui/external/map_screen.dart", "lines": 610},
+    {"path": "app/lib/ui/widgets/latest_card.dart", "lines": 389}
+  ],
+  "tests": {"present": true, "files": 37, "covers_core_logic": true},
+  "ci_or_lint": {"ci": true, "lint_or_format_config": true},
+  "lockfile": {"present": true, "paths": ["backend/package-lock.json", "app/pubspec.lock", "safepoints: no third-party NuGet packages (SafePoints.Api.csproj)"]},
+  "env_template": {"present": true, "path": ".env.example"},
+  "secrets": {"tool": "gitleaks", "hits": [
+    {"file": "backend/src/safepoints.test.ts", "line": 8, "kind": "generic-api-key (INTERNAL_KEY test value 'kunc...')", "real_or_placeholder": "placeholder (test fixture)"},
+    {"file": "safepoints/SafePoints.Tests/EndpointTests.cs", "line": 13, "kind": "generic-api-key (test key 'kunc...')", "real_or_placeholder": "placeholder (test fixture)"}
+  ]},
+  "client_side_magma": {"found": false, "evidence": ["app/lib/config.dart:3 API_BASE via dart-define points to own backend", "app/lib/data/map_layers.dart:11 kWmsDirectUrl = public MAGMA WMS, used only in mock mode (map_card.dart:348), no credentials", "backend/src/magma/auth.ts:285 login server-side only"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["backend/src/routes/api.ts:19 zod locationQuery", "backend/src/routes/api.ts:64 zod volcano name regex", "backend/src/safepoints.ts:39 zod safePointsQuery bounds", "backend/src/external.ts:71", "backend/src/geofence.ts:21", "backend/src/map_layer.ts:153 WMS params + layer allowlist", "safepoints/SafePoints.Api/Program.cs:57 SafePointsQuery.Parse"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "backend/src/magma/client.ts", "line": 166, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/magma/auth.ts", "line": 289, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/external.ts", "line": 140, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/safepoints.ts", "line": 73, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/photo.ts", "line": 107, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/map_layer.ts", "line": 240, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/inarisk_tile.ts", "line": 160, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "safepoints/SafePoints.Api/Program.cs", "line": 22, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "app/lib/data/repository.dart", "line": 57, "timeout": true, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "backend/src/geofence.ts", "line": 153},
+    {"file": "backend/src/routes/api.ts", "line": 92},
+    {"file": "backend/src/magma/auth.ts", "line": 323},
+    {"file": "backend/src/geofence.ts", "line": 116},
+    {"file": "app/lib/ui/volcano/volcano_status_section.dart", "line": 49}
+  ],
+  "architecture": {"layers_present": ["backend: routes / magma client+auth / projections (latest.ts) / cache / meta", "app: data (repositories) / models / state (controllers) / ui", "separate C# safe-points service"], "data_logic_inside_ui_or_routes": false, "evidence": ["backend/src/magma/client.ts", "backend/src/latest.ts", "app/lib/data/repository.dart", "app/lib/state/latest_controller.dart"]},
+  "hardcoded_env_values": [
+    {"file": "backend/src/map_layer.ts", "line": 8, "value_kind": "public MAGMA WMS endpoint (public, no credentials) - not counted"},
+    {"file": "scripts/capture-snapshot.mjs", "line": 7, "value_kind": "own domain default, overridable by argv - not counted"}
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": []},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": []},
+  "osv": {"db_version": "pinned offline db", "high_or_critical_direct": [], "high_or_critical_dev_only": [{"package": "tinypool 1.1.1", "id": "GHSA-5gmw-xhrv-c9v3"}, {"package": "tinypool 1.1.1", "id": "GHSA-85c8-ppgw-ccpr"}, {"package": "vite 5.4.21", "id": "GHSA-587h-7wmj-h5pm"}, {"package": "vitest 2.1.9", "id": "GHSA-5xrq-8626-4rwp"}]},
+  "demo_url_scheme": "https",
+  "app_url_as_written": "Web : https://siagalokal.dev/ || Aplikasi : (GitHub link to the app)",
+  "docs_dependency_scan_present": true,
+  "notes": [
+    "Deploy: .github/workflows/deploy.yml:148 runs docker compose up on VPS; docker-compose.yml runs backend (backend/Dockerfile CMD node dist/server.js), safepoints, and Caddy with deploy/Caddyfile.",
+    "osv high/critical hits all marked dev:true in backend/package-lock.json (vitest chain); runtime image uses npm ci --omit=dev.",
+    "Tests: backend vitest 69 cases / 174 expect; Flutter 184 test/testWidgets / 513 expect; C# 33 Fact/Theory / 72 Assert.",
+    "scc per file: home_page.dart 1028 code lines, map_card.dart 875 code lines; Dart = 11666 of ~14636 own code lines (~80%)."
+  ],
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 2 hits: backend/src/safepoints.test.ts:8 and safepoints/SafePoints.Tests/EndpointTests.cs:13 are test-only placeholder keys; .env.example has empty values; no demo login in README/docs (no login needed)."},
+    "I2": {"result": "no", "evidence": ".env.example:1-29 lists all vars with empty secrets."},
+    "I3": {"result": "no", "evidence": "No admin routes; read backend/src/routes/api.ts, external.ts, geofence.ts, map_layer.ts, inarisk_tile.ts; C# /safe-points guarded by internal key (Program.cs:37-49)."},
+    "I4": {"result": "no", "evidence": "No upload routes anywhere (all GET routes read)."},
+    "I5": {"result": "no", "evidence": "zod schemas on all query input: api.ts:19,64; safepoints.ts:39; external.ts:71; map_layer.ts:153 with layer allowlist."},
+    "I6": {"result": "no", "evidence": "APP_URL web is https://siagalokal.dev/."},
+    "I7": {"result": "no", "evidence": "App calls own backend via API_BASE (config.dart:3); MAGMA login/token only in backend/src/magma/auth.ts:285; map_layers.dart:11 public WMS used only in mock mode, no credentials."},
+    "I8": {"result": "no", "evidence": "osv high/critical only in tinypool/vite/vitest, all \"dev\": true in backend/package-lock.json; no runtime hits; pubspec.lock none."},
+    "I9": {"result": "no", "evidence": "docs/audit/pemindaian-osv-flutter-dan-node.txt and docs/audit/npm-audit-backend.txt present."},
+    "I10": {"result": "no", "evidence": "semgrep 0 ERROR findings; CORS origins from env list (server.ts:34), no credentials; no debug mode."},
+    "I11": {"result": "no", "evidence": "MAGMA errors mapped in central handler api.ts:111-131; external.ts:145-152 503; geofence.ts:129-161; C# Program.cs:63-68."},
+    "I12": {"result": "no", "evidence": "AbortSignal.timeout on all backend fetches (client.ts:168, auth.ts:289, external.ts:140, safepoints.ts:75, photo.ts:107, map_layer.ts:240, inarisk_tile.ts:160); C# HttpClient Timeout Program.cs:22,27,30; Dart .timeout in repository.dart:57 etc."},
+    "I13": {"result": "yes", "evidence": "backend/src/geofence.ts:153 catch {} with no log pushes {radius_km: null, rekomendasi: '', tanggal: null} when a MAGMA VAR fetch fails, stale flag not set; app/lib/ui/external/map_screen.dart:548 then tells the user 'Rekomendasi tidak menyebut jarak.' and contains() (models/geofence.dart:32) returns false, so a failed fetch is shown as real data."},
+    "I14": {"result": "no", "evidence": "Projections use obj()/str()/num() guards (latest.ts:43-47, external.ts:76-80, geofence.ts:26-27); safe-points response zod-validated (safepoints.ts:82)."},
+    "I15": {"result": "no", "evidence": "Backend: magma/client.ts + latest.ts projections separate from routes; app: data/ repositories + state/ controllers separate from ui/."},
+    "I16": {"result": "yes", "evidence": "scc: app/lib/ui/home_page.dart 1028 code lines (map_card.dart 875); Dart 11666 of ~14636 own code lines (~80%)."},
+    "I17": {"result": "no", "evidence": "git ls-files: no build output, APK, archives, IDE folders or logs; img/ are README screenshots."},
+    "I18": {"result": "no", "evidence": "MAGMA base URL from env with default (config.ts:8); app backend via dart-define (config.dart:3); map_layer.ts:8 is the public MAGMA WMS endpoint (public, excluded); scripts default to own domain but take argv override (capture-snapshot.mjs:7)."},
+    "I19": {"result": "no", "evidence": "backend/package-lock.json, app/pubspec.lock; safepoints csproj has no third-party packages."},
+    "I20": {"result": "no", "evidence": "package.json scripts point to src/server.ts / dist/server.js (built by tsc); Dockerfile CMD dist/server.js; C# ENTRYPOINT SafePoints.Api.dll; all own Dart/TS imports resolve."}
+  },
+  "practices_checked": {
+    "P1": {"result": "yes", "evidence": "backend/src/server.ts:35-40 @fastify/rate-limit registered globally (120/min) on all routes; deployed via docker-compose.yml (backend service) per .github/workflows/deploy.yml:148."},
+    "P2": {"result": "yes", "evidence": "deploy/Caddyfile:214-221 HSTS, nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy; mounted by docker-compose.yml:187 (web service) used in deploy.yml:148."},
+    "P3": {"result": "yes", "evidence": "backend/src/routes/api.ts:19-22,35 zod locationQuery with bounds; api.ts:64 regex; safepoints.ts:39-44."},
+    "P4": {"result": "yes", "evidence": "backend/src/server.ts:21-31 Fastify pino logger with redaction; backend/src/routes/api.ts:111-131 setErrorHandler with consistent error bodies and app.log.error."},
+    "P5": {"result": "yes", "evidence": "backend vitest 69 cases / 174 expect (e.g. src/cache.test.ts:4-30 tests TtlCache); Flutter 184 cases / 513 expect; C# 33 tests / 72 Assert."},
+    "P6": {"result": "yes", "evidence": ".github/workflows/ci.yml:28-29 flutter analyze + test; :45-46 typecheck + npm test; :59 dotnet test."},
+    "P7": {"result": "yes", "evidence": "backend/src/routes/api.ts:31 /api/health; safepoints Program.cs:53 /health; used by deploy.yml:151."}
+  },
+  "unlisted": [
+    "README 'cd safepoints && dotnet test' has no solution/project at safepoints/ root (CI uses 'dotnet test SafePoints.Tests'), so the documented command likely fails; not counted.",
+    "backend/src/routes/api.ts:92 /api/latest per-source catch returns null without logging (client hides that card; all-null shows error) - partial degradation, not counted separately (same root cause class as I13 counted once).",
+    "Two UI files >800 code lines (home_page.dart, map_card.dart) - counted once under I16."
+  ],
+  "flags": []
+}

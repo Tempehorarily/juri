@@ -1,0 +1,380 @@
+{
+  "team": "K Boy",
+  "folder": "42_drive",
+  "row_original": 42,
+  "live_row": 41,
+  "commit": "drive/zip",
+  "source_url": "https://drive.google.com/drive/folders/1lohaghTXg6-RdTEcs6jz7hzScNclGWZ6",
+  "scan_dirs": [
+    "42_drive/sourcecode-siagalapis_extracted"
+  ],
+  "parts": [
+    {
+      "path": "cekmagma-main/backend",
+      "stack": "python",
+      "role": "backend"
+    },
+    {
+      "path": "cekmagma-main/frontend",
+      "stack": "node",
+      "role": "frontend"
+    },
+    {
+      "path": "cekmagma-main/bot.py + backend/telegram_bot.py",
+      "stack": "python",
+      "role": "other"
+    }
+  ],
+  "size": {
+    "own_code_files": 89,
+    "own_code_lines": 9196,
+    "generated_or_vendored_excluded": [
+      "frontend/package-lock.json",
+      "backend/uv.lock",
+      "Markdown/CSS not counted as logic",
+      "Manual Book CekMagma.docx (docs)",
+      "folder-level demo mp4, ManualBook PDF, sourcecode zip (submission artefacts outside the scan dir)"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "frontend/src/pages/Beranda.tsx",
+      "lines": 903
+    },
+    {
+      "path": "frontend/src/components/Peta.tsx",
+      "lines": 787
+    },
+    {
+      "path": "frontend/src/pages/Akun.tsx",
+      "lines": 676
+    },
+    {
+      "path": "backend/telegram_bot.py",
+      "lines": 477
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "lines": 457
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 2,
+    "covers_core_logic": true,
+    "test_cases": 7,
+    "assertions": 26
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false,
+    "note": ".pre-commit-config.yaml runs gitleaks only; no CI workflow"
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "backend/uv.lock",
+      "frontend/package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": "cekmagma-main/.env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "frontend/src/lib/api.ts:150 fetch(path) relative /api only",
+      "frontend/vite.config.ts:37 proxy /api to backend"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "backend/app/routes/account.py:42-84 pydantic models with bounds/patterns",
+      "backend/app/routes/data.py:24-27 RadarInput bounds",
+      "backend/app/routes/wms.py:303-308 layer allowlist, bbox regex, tile size",
+      "backend/app/routes/factcheck.py:380-381,377",
+      "backend/app/routes/answer.py:447-453",
+      "backend/app/main.py:81-84 64KB body cap"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "backend/app/magma/client.py",
+      "line": 238,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/magma_api.py",
+      "line": 60,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": false
+    },
+    {
+      "file": "backend/magma_api.py",
+      "line": 122,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/telegram_bot.py",
+      "line": 106,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": false
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "backend/telegram_bot.py",
+      "line": 358
+    },
+    {
+      "file": "backend/app/routes/wms.py",
+      "line": 316
+    },
+    {
+      "file": "frontend/src/pages/Beranda.tsx",
+      "line": 85
+    },
+    {
+      "file": "frontend/src/pages/DataBencana.tsx",
+      "line": 28
+    },
+    {
+      "file": "frontend/src/pages/DataBencana.tsx",
+      "line": 33
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "routes",
+      "features (service)",
+      "magma client/adapters",
+      "storage/db",
+      "ingest worker",
+      "frontend lib/api"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/app/features/* service modules",
+      "backend/storage.py, backend/app/db.py data layer",
+      "some inline SQL in backend/app/routes/data.py:51-68 and account.py, but a separate layer exists"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "backend/magma_api.py",
+      "line": 16,
+      "value_kind": "MAGMA base URL hard-coded, ignores settings.magma_url (config.py:17); this is the active worker client"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "semgrep 1.180.0 pinned rules",
+    "findings": [
+      {
+        "rule": "sqlalchemy-execute-raw-query",
+        "file": "backend/app/features/factcheck/verify.py",
+        "line": 110,
+        "severity": "ERROR (false positive: constant fragments, bound params)"
+      },
+      {
+        "rule": "sqlalchemy-execute-raw-query",
+        "file": "backend/app/ingest/jobs/base.py",
+        "line": 39,
+        "severity": "ERROR (false positive: table/column names from internal TableSpec constants, values bound)"
+      },
+      {
+        "rule": "sqlalchemy-execute-raw-query",
+        "file": "backend/storage.py",
+        "line": 99,
+        "severity": "ERROR (false positive: constant column names in migration)"
+      },
+      {
+        "rule": "sqlalchemy-execute-raw-query",
+        "file": "backend/storage.py",
+        "line": 204,
+        "severity": "ERROR (false positive: bound params)"
+      },
+      {
+        "rule": "sqlalchemy-execute-raw-query",
+        "file": "backend/storage.py",
+        "line": 219,
+        "severity": "ERROR (false positive: bound params)"
+      },
+      {
+        "rule": "dangerous-os-exec-audit",
+        "file": "bot.py",
+        "line": 10,
+        "severity": "audit, fixed venv path"
+      },
+      {
+        "rule": "dangerous-subprocess-use-audit",
+        "file": "run.py",
+        "line": 90,
+        "severity": "audit, fixed argv lists"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned local osv-scalibr db",
+    "high_or_critical_direct": [],
+    "note": "osv.json results empty; scanned uv.lock (74 pkgs) and package-lock.json (414 pkgs)"
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "reports/tool_output/42_drive/gitleaks.json = []; .env.example values empty (incl. PVMBG_ADMIN_CODE=); grep of README/REFERENSI/py/ts/tsx for password/login/demo found no hard-coded credential or demo login; Manual Book CekMagma.docx text only describes the login/register flow, no credentials; Akun.tsx:110-111 sends user-typed values only",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": "cekmagma-main/.env.example lists MAGMA_APP_ID, MAGMA_SECRET_KEY, TELEGRAM_BOT_TOKEN, EXA/NARA keys with empty values"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "backend/app/routes/account.py:267-304 admin routes use Depends(require_pvmbg_admin); auth.py:253-257 checks role; register as admin needs PVMBG_ADMIN_CODE (account.py:143-146)"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "no upload routes in any router (read data.py, wms.py, factcheck.py, answer.py, account.py)"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "pydantic models with bounds on all body inputs (account.py:42-84, data.py:24-27, factcheck.py:380, answer.py:447-453); wms.py:303-308 query checks; main.py:81-84 body size cap"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://cekmagma.43.134.9.51.nip.io/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "frontend/src/lib/api.ts:150 relative /api only; MAGMA calls only in backend (magma_api.py, app/magma/client.py); WMS proxied via backend/app/routes/wms.py"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "reports/tool_output/42_drive/osv.json results [] for uv.lock and package-lock.json"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "cekmagma-main/docs/AUDIT.md: pip-audit and npm audit results"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep ERROR sqlalchemy-execute-raw-query hits read (storage.py:99,204,219; verify.py:110; base.py:39): constant SQL fragments, values bound with ?; CORS explicit origins without credentials (main.py:70-77); no debug"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "magma client wraps httpx errors (client.py:239-240); sync.py:283-301 logs failures; telegram_bot.py:367-405 handles HTTPError/URLError; answer.py:494-497 maps to 503; radar.py:74-75 surfaces geo error"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "client.py:102 httpx.Timeout(20, connect=10); magma_api.py:60,122 timeout=20; telegram_bot.py:104-106 timeout 40/60/90"
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "frontend/src/pages/DataBencana.tsx:28 `.catch(() => {})` on Promise.all([api.volcanoes(), api.mapOverview()]) with no error state (api.ts req throws ApiError on !res.ok, which is discarded); on failure volcanoes/events stay [] and the user sees 'Daftar Gunung Api (0)' at DataBencana.tsx:65 and 'Belum ada laporan gerakan tanah tersimpan' / 'Belum ada kajian gempa tersimpan' at DataBencana.tsx:88 and :112 as if real. Same pattern at Beranda.tsx:85 (mapOverview failure leaves the map empty). Not counted: wms.py:70-71 (tile 204 fallback for map overlay, commented), telegram_bot.py:358-360 (bot settings read falls back to default config, not data shown as real), DataBencana.tsx:33 (detail click does nothing; no fake data shown), Pengingat.tsx/api.ts localStorage catches (best-effort).",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "I14": {
+      "result": "yes",
+      "evidence": "backend/magma_api.py:77,80 `data[\"expired_at\"]` / `data[\"token\"]` on MAGMA login response with no shape check; backend/telegram_bot.py:315 `completion[\"choices\"][0][\"message\"][\"content\"]` with no check (exceptions are caught upstream, but no shape check)"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "separate layers: backend/app/features/*, backend/storage.py, backend/app/db.py, app/magma/*; routes call build_radar/check_text/list_volcanoes; some inline SQL in data.py:51-68 noted as UNLISTED"
+    },
+    "I16": {
+      "result": "no",
+      "evidence": "largest file Beranda.tsx 903 raw lines (< 25% of 4298 TS code lines = 1075); largest Python file telegram_bot.py 477 lines"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "no node_modules/dist/.venv/APK/logs in scan dir; 'Manual Book CekMagma.docx' is documentation"
+    },
+    "I18": {
+      "result": "yes",
+      "evidence": "backend/magma_api.py:16 BASE = MAGMA base URL hard-coded, no env override, while app/config.py:17 magma_url is configurable; magma_api.py is the active ingest client (sync.py:10, app/ingest/scheduler.py:10,18)"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "backend/uv.lock and frontend/package-lock.json present; README uses uv sync --locked and npm ci"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "run.py:80-85 targets exist (app.main, bot.py, app.ingest.scheduler); README test files exist; systemd ExecStart targets exist; static import check found no missing own modules"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "yes",
+      "evidence": "backend/app/routes/deps.py:33-60 per-IP sliding-window limiter raising 429; applied via dependencies=[Depends(rate(...))] to general API routes of the deployed API: data.py:30,35,43,88,160,212,228; wms.py:52,96; factcheck.py:29,62; answer.py:65,79; account.py:140,171. Not login-only.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "backend/app/main.py:28-35 SECURITY_HEADERS (nosniff, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, COOP, CSP) set on every response by middleware main.py:79-90 in the deployed API; additionally deploy/Caddyfile:6-15 header block, installed by deploy/deploy.sh:29-30",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "pydantic models with Field bounds used by handlers: account.py:42-84, data.py:24-27, factcheck.py:380-381, answer.py:447-453; deps.py:9-24 Query bounds"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "backend/app/main.py:92-95 global @app.exception_handler(Exception) with log.exception and uniform JSON 500; logging configured by app/logging_setup.py:16-22 (basicConfig + redaction filter), called at main.py:47 in lifespan",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "backend/tests/test_factcheck_25.py (2 tests, 9 assert calls, 25 table cases via check_text and build_radar) + tests/test_bot_guardrails.py (5 tests, 17 assert calls on telegram_bot.answer and routes.answer.ask): 7 test cases, 26 assertions, own code"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no CI workflow; .pre-commit-config.yaml only runs gitleaks (no tests/linter)"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "backend/app/routes/data.py:237-246 GET /api/health returns job freshness; used by deploy/deploy.sh:33"
+    }
+  },
+  "unlisted": [
+    "Two parallel MAGMA clients: app/magma/client.py (async, config-driven, refuses token requests at client.py:224-225) and magma_api.py (urllib, hard-coded base); app/ingest/jobs/* appears unused by the active worker (dead code)",
+    "Unused runtime dependencies in pyproject.toml: pywebpush, python-telegram-bot, apscheduler",
+    "Inline SQL inside route handlers (backend/app/routes/data.py:51-68, account.py) despite a data layer",
+    "In-memory per-process rate limiter (deps.py:27) resets on restart; not shared across workers",
+    "deploy/Caddyfile:13 CSP connect-src/img-src allows only openfreemap while Peta.tsx:16-18 uses Esri ArcGIS tiles",
+    "config.py:36-37 default port 5173 vs .env.example/vite 5180 (overridable)"
+  ],
+  "flags": [
+    "PROPRIETARY",
+    "NO-HISTORY"
+  ],
+  "flag_notes": {
+    "PROPRIETARY": "Esri ArcGIS Online basemap tiles (frontend/src/components/Peta.tsx:16-18), Exa search API and NaraRouter LLM (backend/telegram_bot.py:42-43), Telegram Bot API; record only",
+    "NO-HISTORY": "Drive zip, no git history"
+  },
+  "notes": [
+    "Static review only; nothing run. Drive folder also holds demonstrasi-siagalapis.mp4, ManualBook-siagalapis.pdf (not read: docs only, I9 settled by docs/AUDIT.md), a link note, and the source zip (already extracted).",
+    "README clone URL points to a GitHub repo; scored the zip as submitted."
+  ],
+  "deploy_part": "Backend FastAPI (cekmagma-main/backend, app.main:app) behind Caddy on a VPS: deploy/deploy.sh:20-30 installs deploy/systemd/siaga-api.service (ExecStart uvicorn app.main:app on 127.0.0.1:8000) and copies deploy/Caddyfile (handle /api/* reverse_proxy 127.0.0.1:8000; static frontend/dist). Worker (app.ingest.scheduler) and bot are separate services. Caddyfile host is a placeholder (siaga.example.id) to be replaced by the team domain."
+}

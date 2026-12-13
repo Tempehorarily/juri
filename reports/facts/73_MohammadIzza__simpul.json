@@ -1,0 +1,94 @@
+{
+  "team": "Voyage",
+  "folder": "73_MohammadIzza__simpul",
+  "row_original": 73,
+  "live_row": 72,
+  "commit": "2391b71 2026-12-13 23:28:44 +0700",
+  "parts": [
+    {"path": "api/", "stack": "python", "role": "backend"},
+    {"path": "web/", "stack": "other", "role": "frontend"},
+    {"path": "etl/", "stack": "python", "role": "other"}
+  ],
+  "size": {"own_code_files": 37, "own_code_lines": 4500, "generated_or_vendored_excluded": ["web/vendor/ (maplibre-gl, pmtiles, fonts)", "docs/ images", "Markdown"]},
+  "largest_files": [
+    {"path": "web/main.js", "lines": 764},
+    {"path": "api/app/graf.py", "lines": 703},
+    {"path": "api/app/magma_client.py", "lines": 441},
+    {"path": "api/app/analisis.py", "lines": 369},
+    {"path": "api/app/routers/analisis.py", "lines": 255}
+  ],
+  "tests": {"present": true, "files": 2, "covers_core_logic": true, "test_cases": 31, "assertions": 83},
+  "ci_or_lint": {"ci": true, "lint_or_format_config": false},
+  "lockfile": {"present": false, "paths": []},
+  "env_template": {"present": true, "path": ".env.example"},
+  "secrets": {"tool": "gitleaks", "hits": []},
+  "client_side_magma": {"found": false, "evidence": ["web/main.js only calls own /api and /basemap paths (main.js:94, 125); MAGMA only as attribution link main.js:403"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["api/app/routers/analisis.py:266 pydantic PermintaanSimulasi", "api/app/routers/analisis.py:354-361 Query bounds", "api/app/routers/spasial.py:47,86,164-166 Query bounds", "api/app/routers/umum.py:122-125 tile layer/zxy checks"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "api/app/magma_client.py", "line": 262, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "etl/04_dampak_skor.py", "line": 25, "timeout": true, "error_handled": false, "response_checked": false}
+  ],
+  "empty_catch_sites": [{"file": "web/main.js", "line": 101}, {"file": "web/main.js", "line": 127}, {"file": "etl/01_osm_graf.py", "line": 144}],
+  "architecture": {"layers_present": ["routers", "service (analisis.py)", "domain (graf.py, skor.py)", "MAGMA client", "db", "scheduler"], "data_logic_inside_ui_or_routes": false, "evidence": ["api/app/main.py:79-83", "api/app/routers/analisis.py:296 calls analisis.simulasi", "api/app/scheduler.py:463-472"]},
+  "hardcoded_env_values": [{"file": "deploy/simpul-deploy.service", "line": 10, "value_kind": "absolute host path in systemd unit (deploy config, edited per host)"}],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": false, "broken": ["README.md:548 `docker compose run --rm api pytest -q`: pytest not in api/requirements.txt nor installed by api/Dockerfile"]},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [
+    {"rule": "sqlalchemy-execute-raw-query", "file": "api/app/routers/gunung_api.py", "line": 52, "severity": "ERROR (false positive: constant column list + constant WHERE fragment)"},
+    {"rule": "sqlalchemy-execute-raw-query", "file": "api/app/routers/gunung_api.py", "line": 70, "severity": "ERROR (false positive: constant KOLOM, kode parameterised)"},
+    {"rule": "sqlalchemy-execute-raw-query", "file": "etl/common.py", "line": 70, "severity": "ERROR (false positive: internal table name constant in offline ETL)"},
+    {"rule": "arbitrary-sleep", "file": "etl/04_dampak_skor.py", "line": 34, "severity": "ERROR (polling sleep, not security)"},
+    {"rule": "insecure-innerhtml/insecure-document-method", "file": "web/main.js", "line": 277, "severity": "ERROR x28 (false positive: all dynamic values go through esc() main.js:73-74)"}
+  ]},
+  "osv": {"db_version": "offline local PyPI db (see reports/tools.json)", "high_or_critical_direct": [], "high_or_critical_transitive": [{"package": "certifi 2026.7.22", "id": "GHSA-6q48-6c7w-9gw2 (CRITICAL)", "manifest": "etl/requirements.txt (offline ETL tooling, not deployed runtime)"}]},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": false,
+  "deploy_config": "deploy/auto-deploy.sh:46 `docker compose up -d --build db api web` (systemd timer deploy/simpul-deploy.timer) -> docker-compose.yml; web = nginx with web/nginx.conf mounted (docker-compose.yml:79)",
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 0 hits; settings.py:24,40 and docker-compose.yml:17,48 only dev placeholder defaults (simpul_dev_password, simpul-admin-dev-token); .env.example values are placeholders"},
+    "I2": {"result": "no", "evidence": ".env.example present and lists all vars"},
+    "I3": {"result": "no", "evidence": "api/app/routers/analisis.py:222 admin router has Depends(verifikasi_admin), token compare_digest at :218"},
+    "I4": {"result": "N/A", "evidence": "no upload routes in api/app/routers/*"},
+    "I5": {"result": "no", "evidence": "pydantic body model analisis.py:266, Query bounds analisis.py:354-361, spasial.py:47,86,164-166, tile bounds umum.py:122-125, jenis allowlist analisis.py:257-262"},
+    "I6": {"result": "no", "evidence": "APP_URL https://simpul.heyizza.my.id/"},
+    "I7": {"result": "no", "evidence": "web/main.js:94 fetch only own relative /api paths; MAGMA only in api/app/magma_client.py (server); nginx CSP connect-src 'self' web/nginx.conf:67"},
+    "I8": {"result": "no", "evidence": "osv: only CRITICAL is certifi GHSA-6q48-6c7w-9gw2 resolved from etl/requirements.txt, the offline one-off ETL container (README tech table: ETL 'tidak ikut runtime'; docker-compose.yml:101 profile etl). api/requirements.txt runtime manifest: no high/critical hits. Borderline: juror may treat ETL as runtime."},
+    "I9": {"result": "yes", "evidence": "README.md / CLAUDE.md / spec md: no pip-audit/osv/npm audit or other dependency scan result (grep for audit|osv|vulnerab|CVE found none)"},
+    "I10": {"result": "no", "evidence": "semgrep ERRORs read: gunung_api.py:52,70 f-string only inserts constant KOLOM/constant clause, user value parameterised; etl/common.py:70 constant table name; web/main.js innerHTML values escaped with esc() main.js:73-74; no debug/wildcard CORS with credentials (nginx.conf:19 CORS * only on static pmtiles, no credentials)"},
+    "I11": {"result": "no", "evidence": "magma_client.py:268-283 transport errors -> MagmaError, 429 handled :273, non-200 :359-360; scheduler.py:471 catches and logs; sync_to_postgis :397 logs and returns status gagal"},
+    "I12": {"result": "no", "evidence": "magma_client.py:264 timeout=settings.magma_timeout_seconds (15 s, settings.py:37); etl/04_dampak_skor.py:25 timeout=60"},
+    "I13": {"result": "no", "evidence": "magma_client.py:373-377 stale cache used with logger.warning and flagged basi; gunung_api.py:185-187 returns 503 when no data; web/main.js:101 non-JSON body still throws on !res.ok :103; main.js:127 basemap HEAD check is optional; etl/01_osm_graf.py:144 version label fallback (metadata enrichment)"},
+    "I14": {"result": "no", "evidence": "magma_client.py:147-153 isinstance/.get checks, :173 isinstance list, :193-197 required fields checked, :341-344 token field checked"},
+    "I15": {"result": "no", "evidence": "separate layers: routers -> app/analisis.py service, graf.py/skor.py domain, magma_client.py, db.py (analisis.py:296 calls analisis.simulasi)"},
+    "I16": {"result": "no", "evidence": "largest own Python file api/app/graf.py 703 raw lines (<800 code lines); web/main.js 764 raw lines"},
+    "I17": {"result": "no", "evidence": "git ls-files: no node_modules/dist/build/apk/zip/logs/IDE folders; web/vendor is vendored library used at runtime, docs/ images are docs"},
+    "I18": {"result": "no", "evidence": "settings.py:30 MAGMA base URL default overridable via env (pydantic-settings); etl/common.py:18-22 env with fallback; etl/04_dampak_skor.py:19 env with fallback; deploy/auto-deploy.sh:7-12 env with fallback. deploy/simpul-deploy.service:10 absolute path is a per-host systemd unit (UNLISTED)"},
+    "I19": {"result": "yes", "evidence": "api/requirements.txt:1-8 fastapi, uvicorn, pydantic-settings, httpx, networkx, orjson unpinned; only psycopg>= and apscheduler range; no lockfile anywhere (runtime api part)"},
+    "I20": {"result": "yes", "evidence": "README.md:548 documented test command `docker compose run --rm api pytest -q`, but pytest is not in api/requirements.txt and api/Dockerfile:12 installs only that file, so the command does not exist in the image (tests are unittest; CI uses python -m unittest)"}
+  },
+  "practices_checked": {
+    "P1": {"result": "no", "evidence": "no inbound rate limit in api/app/main.py or web/nginx.conf (no limit_req); magma_client.py:76-90 limits only OUTBOUND MAGMA calls"},
+    "P2": {"result": "yes", "evidence": "web/nginx.conf:67 Content-Security-Policy header on location /, nginx.conf mounted in docker-compose.yml:79, deployed by deploy/auto-deploy.sh:46 (docker compose up db api web)"},
+    "P3": {"result": "yes", "evidence": "api/app/routers/analisis.py:266-269 pydantic PermintaanSimulasi used at :279; Query bounds analisis.py:354-361, spasial.py:164-166"},
+    "P4": {"result": "yes", "evidence": "api/app/main.py:21-29 logging config + module loggers (magma_client.py:32, scheduler.py:458); central handlers main.py:64-70 (HTTPException) and :73-76 (validation) with consistent {error, detail} body; deployed via docker-compose api service"},
+    "P5": {"result": "yes", "evidence": "api/tests/test_magma.py (10 cases, 17 assertions) and test_constraints.py (21 cases, 66 assertions): 31 cases, 83 assertions; call own code app.magma_client, app.skor, app.graf (test_constraints.py:23-27, test_magma.py:22-23)"},
+    "P6": {"result": "yes", "evidence": ".github/workflows/ci.yml:31-33 runs python -m unittest tests.test_constraints tests.test_magma"},
+    "P7": {"result": "yes", "evidence": "api/app/routers/umum.py:31-52 GET /api/health (DB, graph, cache age), used by docker-compose.yml:59-67 healthcheck"}
+  },
+  "unlisted": [
+    "Insecure default admin token: settings.py:40 and docker-compose.yml:51 fall back to 'simpul-admin-dev-token' if ADMIN_TOKEN is unset, so admin endpoints accept a publicly known token on a misconfigured deploy",
+    "README.md env table (MAGMA_KEY, MAGMA_SECRET, MAGMA_MIN_INTERVAL_S) does not match .env.example/settings names (MAGMA_APP_ID, MAGMA_SECRET_KEY, MAGMA_MIN_INTERVAL_SECONDS); .env.example ETL names (DESA_GEOJSON_FILE...) differ from compose (DESA_FILE)",
+    "deploy/simpul-deploy.service:10 hard-coded absolute host path /home/skripsi/simpul (per-host systemd unit)",
+    "ETL manifest etl/requirements.txt resolves certifi with a CRITICAL osv advisory (offline tooling, not counted in I8)",
+    "No lint/format config"
+  ],
+  "flags": [],
+  "notes": [
+    "Single repo: FastAPI backend + static MapLibre frontend served by nginx + offline ETL; deployed with docker compose via systemd timer auto-deploy script.",
+    "MAGMA used server-side only with allowlist, 3 s gate, token reuse, stale-cache flag.",
+    "No PROMPT-INJECTION found (team CLAUDE.md is ordinary AI-assistant guidance).",
+    "No proprietary runtime services (MapLibre, Protomaps/PMTiles, OSM)."
+  ]
+}

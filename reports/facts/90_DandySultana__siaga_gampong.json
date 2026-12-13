@@ -1,0 +1,353 @@
+{
+  "team": "Pejioh Bala",
+  "folder": "90_DandySultana__siaga_gampong",
+  "row_original": 90,
+  "live_row": 89,
+  "commit": "29b7ed0 2026-12-13 23:45:50 +0700",
+  "parts": [
+    {
+      "path": "backend",
+      "stack": "node",
+      "role": "backend"
+    },
+    {
+      "path": "mobile",
+      "stack": "node",
+      "role": "mobile"
+    },
+    {
+      "path": "landing",
+      "stack": "other",
+      "role": "frontend"
+    }
+  ],
+  "size": {
+    "own_code_files": 59,
+    "own_code_lines": 13721,
+    "generated_or_vendored_excluded": [
+      "backend/package-lock.json",
+      "mobile/package-lock.json",
+      "mobile/assets/*.png"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "mobile/src/screens/HomeScreen.tsx",
+      "lines": 899
+    },
+    {
+      "path": "mobile/src/screens/PreviewHubScreen.tsx",
+      "lines": 734
+    },
+    {
+      "path": "mobile/src/screens/SettingsScreen.tsx",
+      "lines": 604
+    },
+    {
+      "path": "backend/src/data/fallbackSummaries.ts",
+      "lines": 482
+    },
+    {
+      "path": "mobile/src/data/mockMagmaData.ts",
+      "lines": 480
+    },
+    {
+      "path": "mobile/src/context/AppContext.tsx",
+      "lines": 471
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 1,
+    "covers_core_logic": false,
+    "note": "backend/src/scripts/smokeTest.ts is a single smoke script (6 numbered sections, ~13 throw-based checks), no test framework cases"
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "backend/package-lock.json",
+      "mobile/package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example; backend/.env.example; mobile/.env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "mobile/src/services/apiClient.ts:84,131,162 call only the team backend; mobile/src has no MAGMA host call (only text mentions of magma.esdm.go.id in mockMagmaData.ts)"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "backend/src/app.ts:21-38 zod schemas used at 116, 137, 169, 215",
+      "backend/src/app.ts:66 json body limit 16kb"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "backend/src/services/magmaClient.ts",
+      "line": 162,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/src/services/magmaClient.ts",
+      "line": 214,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": false
+    },
+    {
+      "file": "backend/src/services/magmaClient.ts",
+      "line": 291,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": false
+    },
+    {
+      "file": "backend/src/services/openMeteoClient.ts",
+      "line": 64,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "mobile/src/services/apiClient.ts",
+      "line": 84,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "mobile/src/services/apiClient.ts",
+      "line": 131,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "mobile/src/services/apiClient.ts",
+      "line": 162,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "backend/src/services/magmaClient.ts",
+      "line": 255
+    },
+    {
+      "file": "backend/src/services/magmaClient.ts",
+      "line": 304
+    },
+    {
+      "file": "backend/src/services/openMeteoClient.ts",
+      "line": 93
+    },
+    {
+      "file": "backend/src/services/magmaClient.ts",
+      "line": 128
+    },
+    {
+      "file": "backend/src/services/cacheStore.ts",
+      "line": 246
+    },
+    {
+      "file": "mobile/src/context/AppContext.tsx",
+      "line": 119
+    },
+    {
+      "file": "mobile/src/services/apiClient.ts",
+      "line": 105
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "config",
+      "services",
+      "data",
+      "routes (app.ts)",
+      "mobile services/context/screens/components"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/src/services/regionAggregator.ts builds summaries; app.ts routes only validate and delegate",
+      "mobile/src/services/apiClient.ts holds all network calls"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "backend/src/config/env.ts",
+      "line": 308,
+      "value_kind": "MAGMA base URL default, overridable via env (not a mistake)"
+    },
+    {
+      "file": "mobile/src/services/apiClient.ts",
+      "line": 30,
+      "value_kind": "emulator/localhost fallback when EXPO_PUBLIC_API_BASE_URL unset (overridable, not a mistake)"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": [],
+    "note": "backend scripts dev/start/test:smoke resolve (tsconfig outDir dist); mobile main index.ts -> App.tsx exists. landing/ is a gitlink (mode 160000) with no .gitmodules: landing page source not in the submission"
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": [],
+    "note": "5 parse errors on JSX text with '&' in mobile screens (not findings)"
+  },
+  "osv": {
+    "db_version": "pinned offline db (see reports/tools.json)",
+    "high_or_critical_direct": [],
+    "note": "5 MODERATE only: css-what 6.2.2 (3), minimatch 10.2.6 (2) in mobile/package-lock.json"
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 0 hits; .env.example files hold placeholders only (backend/.env.example:12-13 PLACEHOLDER_*); no password/login in mobile code or README"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example, backend/.env.example, mobile/.env.example present"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "backend/src/app.ts:196-213 admin test-notification returns 403 when ADMIN_API_KEY unset and 401 unless x-admin-api-key matches (timingSafeEqual)"
+    },
+    "I4": {
+      "result": "N/A",
+      "evidence": "no upload routes in backend/src/app.ts"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "backend/src/app.ts:21-38 zod schemas (enum region/category, bounded lat/lng) applied at 116,137,169,215; json limit 16kb at 66"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://landing-page-siaga-gampong.vercel.app/ is HTTPS"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "mobile/src/services/apiClient.ts only calls own backend /api/*; no MAGMA host or credentials in mobile/src"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json: only MODERATE (css-what, minimatch in mobile/package-lock.json); no high/critical"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "SECURITY-SCAN.txt and docs/SECURITY_AUDIT.md section 2 contain npm audit results for backend and mobile"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep 0 ERROR findings; CORS at backend/src/app.ts:53-65 is allowlist (dev mode open) without credentials:true"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "MAGMA/Open-Meteo calls in try/catch (magmaClient.ts:211-261, 284-306; openMeteoClient.ts:56-95); login throw propagates to route next(err) (app.ts:129-131) and central handler app.ts:262; mobile apiClient.ts catches with cache fallback"
+    },
+    "I12": {
+      "result": "yes",
+      "evidence": "backend/src/services/magmaClient.ts:162 MAGMA login fetch has no AbortController/timeout (other calls at 213, 290 have 10 s timeouts)"
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "backend/src/services/magmaClient.ts:255-260 catch discards MAGMA error with no log and returns data:null,isStale:false when no cache; in regionAggregator.ts:271 and 409-415 one successful call marks the whole summary live (dataMode live_magma_v2, isStaleCache false, updatedAt now) while the failed category keeps the hard-coded baseline card from data/fallbackSummaries.ts (e.g. volcano 'Level I (Normal)' at line 62, earthquake 'Tidak ada informasi terbaru' at line 93); returned to client at app.ts:128. Also openMeteoClient.ts:93-94 silent catch returns FALLBACK_WEATHER (fixed 'Berawan 26C', lines 29-35) labelled as Open-Meteo data"
+    },
+    "I14": {
+      "result": "yes",
+      "evidence": "backend/src/services/magmaClient.ts:252 MAGMA JSON cast 'as T' with no shape check; regionAggregator.ts:281 v.gunung_api.code.toUpperCase(), 135-137 varItem.gunung_api.status / varItem.laporan_terakhir.visual (laporan_terakhir unchecked), 287 e.code_ga.toUpperCase() access nested fields directly and throw on missing data"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "backend services layer (magmaClient, regionAggregator, openMeteoClient, cacheStore) separate from routes in app.ts; mobile network in services/apiClient.ts"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "mobile/src/screens/HomeScreen.tsx:1 has 863 scc code lines (scc 4.1.0 --by-file); TypeScript is 100% of own code (programming languages only) -> I16 under the 14 Dec 2026 ruling (language >=25% of own code).",
+      "i16_ruling_2026_12_14": "old=no: scc.json: no own file above 500 code lines (largest HomeScreen.tsx 899 raw lines)"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "git ls-files: no node_modules, dist, build, APK, zip, logs or IDE folders"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "backend/src/config/env.ts:308 MAGMA URL is env with default; mobile/src/services/apiClient.ts:13-15 uses EXPO_PUBLIC_API_BASE_URL with dev fallback; Open-Meteo at openMeteoClient.ts:58 is a fixed public endpoint"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "backend/package-lock.json and mobile/package-lock.json present"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "backend/package.json scripts dev (src/server.ts), start (dist/server.js via tsconfig outDir dist), test:smoke (src/scripts/smokeTest.ts) resolve; mobile main index.ts exists; all imports resolve"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "yes",
+      "evidence": "backend/src/app.ts:69-81 express-rate-limit 120/min on all /api routes. Backend has no deploy config in repo (only mobile/vercel.json for the static web client, which has no API); backend is the only API part, wired into the app via mobile/src/services/apiClient.ts:85"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "backend/src/app.ts:52 app.use(helmet()) and :51 disable x-powered-by; also mobile/vercel.json headers X-Content-Type-Options/Referrer-Policy (deploy config of the web client)"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "backend/src/app.ts:21-38 zod schemas used by handlers at 116, 137, 169, 215; env validated by zod in config/env.ts:6-36"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "backend/src/app.ts:262-268 central error handler (console.error + consistent JSON 500, hides message in production), routes forward via next(err) e.g. 129-131; 404 handler 257-259; poller.ts:50 console.warn. No backend deploy config; backend is the only runnable API part"
+    },
+    "P5": {
+      "result": "no",
+      "evidence": "only backend/src/scripts/smokeTest.ts: one script, 6 numbered sections with throw-based checks, no test framework cases (it/test); 0 qualifying test cases"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/workflows or other CI files"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "backend/src/app.ts:84-100 GET /api/health"
+    }
+  },
+  "unlisted": [
+    "backend/src/services/magmaClient.ts:157-160 sends app_id/secret_key as URL query string on POST login (secret may land in proxy logs)",
+    "CORS allows any origin when NODE_ENV=development (default) at backend/src/app.ts:57; env.ts:25 default is development",
+    "Silent empty catches in mobile side work (AppContext.tsx:119, 133, 141; voiceService.ts:248) - best-effort, not I13"
+  ],
+  "flags": [
+    "PROPRIETARY: Firebase Cloud Messaging via firebase-admin (backend/src/services/notificationProvider.ts:2-3,47); log-only fallback provider exists; README claims committee permission",
+    "PARTIAL-SOURCE: landing/ is a gitlink (git mode 160000, commit 56fc3b1) without .gitmodules; landing page (APP_URL) source and APK not in the submission",
+    "MOCK-DATA: backend/src/data/fallbackSummaries.ts hard-coded baseline statuses (e.g. Level I Normal) can be served as live_magma_v2 on partial MAGMA failure (see I13); otherwise labelled stale/placeholder",
+    "NO-HISTORY"
+  ],
+  "notes": [
+    "Shallow clone: history not verifiable.",
+    "P1/P2/P4 counted from the backend: no deploy config for it in the repo; the only deploy config (mobile/vercel.json) deploys a static web client without an API. Juror may re-check.",
+    "I12 rests on a single call (MAGMA login, at most once per 65 min)."
+  ]
+}

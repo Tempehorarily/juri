@@ -1,0 +1,89 @@
+{
+  "team": "Kiyotaka",
+  "folder": "63_rafipramudia14-rgb__lingkar-aman",
+  "row_original": 63,
+  "live_row": 62,
+  "commit": "4440f58 2026-12-13 21:54:18 +0700",
+  "parts": [
+    {"path": "backend/", "stack": "python", "role": "backend"},
+    {"path": "frontend/", "stack": "node", "role": "frontend"}
+  ],
+  "size": {"own_code_files": 8, "own_code_lines": 1227, "generated_or_vendored_excluded": ["backend/data/sample_volcanoes.json (sample data)", "docs/img/*.jpg", "frontend/merapi.jpg", "Markdown (94 lines, docs)"]},
+  "largest_files": [
+    {"path": "frontend/app.js", "lines": 400},
+    {"path": "backend/magma_client.py", "lines": 291},
+    {"path": "backend/app.py", "lines": 197},
+    {"path": "frontend/alarm.js", "lines": 89},
+    {"path": "frontend/content.js", "lines": 81}
+  ],
+  "tests": {"present": false, "files": 0, "covers_core_logic": false},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
+  "lockfile": {"present": false, "paths": [], "note": "requirements.txt pins flask==3.1.3, gunicorn==23.0.0"},
+  "env_template": {"present": true, "path": ".env.example"},
+  "secrets": {"tool": "gitleaks", "hits": []},
+  "client_side_magma": {"found": false, "evidence": ["frontend/app.js:5,15-19,31 loads only public MAGMA WMS tiles/legend (no credentials); all token calls in backend/magma_client.py"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["backend/app.py:83-91 parse_coord float + range + isnan", "backend/app.py:120-121 lat/lon bounds", "backend/magma_client.py:238,389 volcano code regex ^[A-Z]{3}$", "backend/app.py:188-192 static file allowlist"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "backend/magma_client.py", "line": 315, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/magma_client.py", "line": 351, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "frontend/app.js", "line": 64, "timeout": false, "error_handled": true, "response_checked": true, "note": "same-origin call to own backend, not an external service"}
+  ],
+  "empty_catch_sites": [
+    {"file": "frontend/alarm.js", "line": 41, "note": "osc.stop() on already stopped oscillator, cleanup"},
+    {"file": "frontend/app.js", "line": 239, "note": "simulation alarm optional recommendation load, side work"},
+    {"file": "backend/magma_client.py", "line": 273, "note": "token cache file unreadable -> treated as no token, best effort"}
+  ],
+  "architecture": {"layers_present": ["routes (backend/app.py)", "MAGMA client/service with cache (backend/magma_client.py)", "static frontend"], "data_logic_inside_ui_or_routes": false, "evidence": ["backend/app.py:118-163 composes results from client; fetching/normalising in backend/magma_client.py:369-432,455-488"]},
+  "hardcoded_env_values": [{"file": "backend/magma_client.py", "line": 253, "value_kind": "MAGMA base URL default, overridable via MAGMA_BASE_URL (not a mistake)"}, {"file": "frontend/app.js", "line": 5, "value_kind": "public MAGMA WMS endpoint (public third-party endpoint)"}],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": [], "note": "Dockerfile CMD gunicorn --chdir backend app:app -> backend/app.py imports backend/magma_client.py (present); README python backend/app.py present; sample data file present"},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [{"rule": "python.flask.security.injection.nan-injection", "file": "backend/app.py", "line": 86, "severity": "ERROR", "assessment": "false positive: app.py:89 rejects NaN with math.isnan and range check"}]},
+  "osv": {"db_version": "pinned offline db", "high_or_critical_direct": []},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "deploy_config": "Dockerfile (README Deploy: Azure Container Apps runs this image)",
+  "notes": [
+    "README.md: pip-audit result 13 Des 2026 documented.",
+    "Default MAGMA_MODE=mock serves labelled sample data (sample_volcanoes.json _catatan + [CONTOH] text, UI demo-banner via meta.mode, app.js:59).",
+    "Rate limiter is in-memory per process; Dockerfile uses 1 worker so it applies app-wide.",
+    "No 500 error handler; unhandled exceptions get Flask default HTML 500."
+  ],
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 0 hits; .env.example has empty values; no passwords in frontend/*.js"},
+    "I2": {"result": "no", "evidence": ".env.example:1-10 lists MAGMA_* and other vars"},
+    "I3": {"result": "no", "evidence": "backend/app.py routes: /api/volcanoes, /api/location, /api/report/<code>, static files only; no admin function"},
+    "I4": {"result": "no", "evidence": "backend/app.py has no upload route"},
+    "I5": {"result": "no", "evidence": "backend/app.py:83-91,120-121 lat/lon numeric+range; magma_client.py:389 code regex; app.py:190 static allowlist"},
+    "I6": {"result": "no", "evidence": "APP_URL is https://lingkar-aman...azurecontainerapps.io"},
+    "I7": {"result": "no", "evidence": "frontend/app.js:5,15-19,31 only public WMS tiles/legend without credentials; token/App ID only in backend/magma_client.py:305-348"},
+    "I8": {"result": "no", "evidence": "osv.json results [] for requirements.txt"},
+    "I9": {"result": "no", "evidence": "README.md Keamanan section: pip-audit (13 Des 2026) result documented"},
+    "I10": {"result": "no", "evidence": "semgrep nan-injection backend/app.py:86 is false positive: app.py:89 checks math.isnan and range; debug=False app.py:197; no CORS"},
+    "I11": {"result": "no", "evidence": "magma_client.py:317-328,353-366 HTTPError/URLError/Timeout -> MagmaError; app.py:98-99,124-125,133-134,172-173 return 503/error state"},
+    "I12": {"result": "no", "evidence": "magma_client.py:315,351 urlopen(timeout=20); frontend app.js:64 fetch is same-origin to own backend"},
+    "I13": {"result": "no", "evidence": "magma_client.py:382-385 stale fallback only after _request logs warning (358,362,365) and meta stale flag; 406-409 returns stale=True; app.js:239 catch(()=>{}) only on simulation-alarm optional text; alarm.js:41 cleanup; magma_client.py:273 token cache load best effort"},
+    "I14": {"result": "no", "evidence": "magma_client.py:426-428 isinstance check for my-location; 476-478 for var report; 451-452 coords checked before float() at 462-463; fields via .get(). Borderline: list endpoint raw at 378 assumed to be a list (no isinstance)"},
+    "I15": {"result": "no", "evidence": "fetching, caching, normalising in backend/magma_client.py; routes in app.py only compose (nearest sort, matching)"},
+    "I16": {"result": "no", "evidence": "largest file frontend/app.js 400 raw lines (<800 code lines)"},
+    "I17": {"result": "no", "evidence": "git ls-files: only source, docs images, banner image, sample data; no build output/IDE/logs"},
+    "I18": {"result": "no", "evidence": "magma_client.py:253 MAGMA_BASE_URL env with fallback; app.js:5 public MAGMA WMS endpoint; no own-backend URL hard-coded (relative /api/)"},
+    "I19": {"result": "no", "evidence": "requirements.txt:1-2 flask==3.1.3, gunicorn==23.0.0 pinned; frontend has no package manager (Leaflet 1.9.4 pinned via unpkg index.html:8,138)"},
+    "I20": {"result": "no", "evidence": "Dockerfile CMD gunicorn --chdir backend app:app resolves to backend/app.py; import magma_client present; README python backend/app.py present"}
+  },
+  "practices_checked": {
+    "P1": {"result": "yes", "evidence": "backend/app.py:41-56 before_request limits all /api/* to 60/min per IP (abort 429); deployed via Dockerfile CMD gunicorn app:app (Azure Container Apps, README Deploy)"},
+    "P2": {"result": "yes", "evidence": "backend/app.py:59-72 after_request sets CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy; deployed via Dockerfile"},
+    "P3": {"result": "yes", "evidence": "backend/app.py:83-91 parse_coord type+bounds used at 120-121; magma_client.py:238,389 code regex used by /api/report"},
+    "P4": {"result": "yes", "evidence": "logging: magma_client.py:226 logger, warnings at 321,327,358,362,365, gunicorn --access-logfile - (Dockerfile CMD); central handler: app.py:176-180 errorhandler(400/404/429) consistent JSON errors. No 500 handler."},
+    "P5": {"result": "no", "evidence": "no test files (survey tests: 0); 0 cases, 0 assertions"},
+    "P6": {"result": "no", "evidence": "no CI workflow or lint config"},
+    "P7": {"result": "no", "evidence": "no health/readiness route in backend/app.py"}
+  },
+  "unlisted": [
+    "No 500 error handler: unexpected exceptions (e.g. unexpected list shape at magma_client.py:378) return Flask default HTML 500.",
+    "Rate limiter state is in-memory, unbounded dict of IPs (_hits never pruned of keys)."
+  ],
+  "flags": []
+}

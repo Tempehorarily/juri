@@ -1,0 +1,394 @@
+{
+  "team": "Be Prepared",
+  "folder": "67_AnakBaru1__MagmaTalk",
+  "row_original": 67,
+  "live_row": 66,
+  "commit": "8eba664 2026-12-13 22:47:42 +0700",
+  "parts": [
+    {
+      "path": "backend",
+      "stack": "python",
+      "role": "backend"
+    },
+    {
+      "path": "frontend",
+      "stack": "node",
+      "role": "frontend"
+    }
+  ],
+  "size": {
+    "own_code_files": 101,
+    "own_code_lines": 27140,
+    "generated_or_vendored_excluded": [
+      "frontend/package-lock.json",
+      "docs/*.postman_collection.json (JSON)",
+      "frontend/public/*.png"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "backend/app/services/magma_client.py",
+      "lines": 2339
+    },
+    {
+      "path": "frontend/src/components/education/EducationPage.tsx",
+      "lines": 2307
+    },
+    {
+      "path": "frontend/src/components/map/SiagaMapCanvas.tsx",
+      "lines": 1961
+    },
+    {
+      "path": "backend/app/api/v1/geohazard.py",
+      "lines": 1020
+    },
+    {
+      "path": "frontend/src/types/api.ts",
+      "lines": 925
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 3,
+    "covers_core_logic": true,
+    "note": "backend/scripts/test_stage3.py, test_paket2.py, test_magma.py are script-style integration checks (one main function each, 8 numbered stages in test_stage3) with ~139 assert statements; 0 framework test cases (no def test_/pytest)"
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "frontend/package-lock.json"
+    ],
+    "missing_for": [
+      "backend (requirements.txt has only >=,< ranges)"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [
+      {
+        "file": "backend/scripts/seed_demo.py",
+        "line": 238,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "false positive: dict key 'key' with road identifier"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 82,
+        "kind": "admin password default (manual find, not gitleaks)",
+        "real_or_placeholder": "real-looking non-placeholder, value Siag***; auto-provisioned admin at startup"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "frontend/src/lib/api.ts:204-206 blocks esdm.go.id requests; WMS tiles via backend proxy /geohazard/wms/tile"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "backend/app/schemas/*.py pydantic models (e.g. PublicReportCreate)",
+      "reports.py:254-270 form field checks",
+      "validate_and_prepare_evidence_image magic bytes + size"
+    ],
+    "upload_limits": "both"
+  },
+  "outbound_calls": [
+    {
+      "file": "backend/app/services/magma_client.py",
+      "line": 326,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/services/magma_client.py",
+      "line": 2214,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/services/geocoder.py",
+      "line": 155,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/services/routing_engine.py",
+      "line": 436,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/services/ai_adapter.py",
+      "line": 218,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/services/push_notifications.py",
+      "line": 226,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "frontend/src/utils/stampReportPhoto.ts",
+      "line": 102,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "frontend/src/lib/api.ts",
+      "line": 222,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "backend/app/services/magma_client.py",
+      "line": 253
+    },
+    {
+      "file": "backend/app/services/magma_client.py",
+      "line": 259
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 173
+    },
+    {
+      "file": "backend/app/api/v1/admin.py",
+      "line": 268
+    },
+    {
+      "file": "backend/app/api/v1/reports.py",
+      "line": 647
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "api/v1 routers",
+      "schemas",
+      "services",
+      "db models/session",
+      "core config/security"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/app/services/magma_client.py",
+      "backend/app/services/routing_engine.py",
+      "frontend/src/lib/api.ts"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "backend/app/main.py",
+      "line": 79,
+      "value_kind": "CORS allowlist incl. https://siagageo.vercel.app (deliberate allowlist, not I18)"
+    },
+    {
+      "file": "frontend/vite.config.ts",
+      "line": 10,
+      "value_kind": "dev proxy target 127.0.0.1:8001 (dev only)"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": [
+      {
+        "rule": "avoid-sqlalchemy-text",
+        "file": "backend/app/api/v1/aid.py",
+        "line": 91,
+        "severity": "ERROR",
+        "note": "constant WHERE fragments + bound params; not injection"
+      },
+      {
+        "rule": "avoid-sqlalchemy-text",
+        "file": "backend/app/services/forecast_engine.py",
+        "line": 151,
+        "severity": "ERROR",
+        "note": "constant fragments + bound params"
+      },
+      {
+        "rule": "insecure-innerhtml/insecure-document-method",
+        "file": "frontend/src/components/map/SiagaMapCanvas.tsx",
+        "line": 278,
+        "severity": "ERROR",
+        "note": "own SVG builder with numeric args (also 343, 398, 493)"
+      },
+      {
+        "rule": "useless-ternary",
+        "file": "frontend/src/components/map/mapVisuals.ts",
+        "line": 181,
+        "severity": "ERROR",
+        "note": "style"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline",
+    "high_or_critical_direct": [
+      {
+        "package": "maplibre-gl 4.7.1",
+        "id": "GHSA-jrc7-96c5-q579 (CRITICAL, runtime dependency in frontend/package.json)"
+      }
+    ]
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": false,
+  "mistakes_checked": {
+    "I1": {
+      "result": "yes",
+      "evidence": "backend/app/core/config.py:81-82 hard-codes admin email + non-placeholder password (Siag***) as default; backend/app/services/audit.py:50-51 repeats the fallback and ensure_initial_admin (called at startup, main.py:38) upserts an active admin with it; same value in .env.example:120-121 and schemas/auth.py:12. Contrast: other .env.example values are dummy_*_change_me. gitleaks hit seed_demo.py:238 is a false positive."
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example present at repo root with all variables (read)"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "admin.py:139.. all routes Depends(require_officer); petugas.py:26,74,100 require_officer/require_admin; push.py:82,90 admin_router require_officer"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "reports.py /with-photo requires get_current_user; evidence upload (reports.py ~575-583) requires require_officer; public POST rejects multipart via _reject_public_multipart_upload"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "pydantic schemas (schemas/reports.py PublicReportCreate), Query bounds (reports.py:141 ge=1 le=200), magic-bytes + size check for uploads"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://siagageo.vercel.app/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "frontend/src/lib/api.ts:204-206 blocks esdm.go.id; all MAGMA calls in backend/app/services/magma_client.py; WMS via backend proxy"
+    },
+    "I8": {
+      "result": "yes",
+      "evidence": "osv.json: maplibre-gl 4.7.1 GHSA-jrc7-96c5-q579 CRITICAL; maplibre-gl is in dependencies (frontend/package.json, package-lock.json:8113)"
+    },
+    "I9": {
+      "result": "yes",
+      "evidence": "no npm audit/pip-audit/osv result in any doc; docs/SRS_dan_Alur_Sistem.md:70 only states the intent to include one"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep ERROR hits read: aid.py:91 and forecast_engine.py:151 use constant fragments with bound params; SiagaMapCanvas innerHTML uses own SVG builders with numeric args; CORS uses explicit origins + vercel regex (main.py:76-88), not wildcard"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "magma_client.py:400,472,518 catch httpx.HTTPError -> MagmaClientError -> stale cache fallback (e.g. 2048-2052 with is_stale=True); geocoder/routing/ai_adapter calls wrapped and logged"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "all backend outbound httpx clients set timeouts (magma_client.py:328,1050,2216,2326; geocoder.py:156,209; routing_engine.py:437; ai_adapter.py:218,281; push_notifications.py:90,226); stampReportPhoto.ts:98-99 AbortController. Only the browser fetch to the team's own backend (api.ts:222) has none (noted, not counted)"
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "backend/app/services/magma_client.py:253-254 and 259-262: except ValueError: pass/continue then `return datetime.now(timezone.utc)` with no log when a MAGMA timestamp is missing/unparseable; used as event issued_at (magma_client.py:753, 1202, 1497) and shown to users as publish time (frontend EventDetailDrawer.tsx:390 'Terbit ...'), so an upstream data failure appears as a current event time"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "magma_client.py uses isinstance checks on responses (e.g. 2046, 2075 `raw_json.get('data') if isinstance(raw_json, dict)`), status checks before use (2072)"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "separate services layer (backend/app/services/*), schemas, db; frontend data access in src/lib/api.ts"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "backend/app/services/magma_client.py: 2339 lines, ~2100 non-blank non-comment lines (>800 code lines even excluding docstrings); Python = 12823 of ~27140 own code lines (~47%, >=25%)"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "git ls-files (122 files): no node_modules, dist, build, binaries, archives, IDE folders or logs"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "backend values via pydantic Settings env (config.py); frontend API base from VITE_API_BASE_URL (api.ts:60); CORS list in main.py:78-84 is a deliberate allowlist; vite proxy target dev-only"
+    },
+    "I19": {
+      "result": "yes",
+      "evidence": "backend/requirements.txt has only range specifiers (e.g. fastapi>=0.115.0,<1.0.0) and no lockfile for the Python backend; frontend has package-lock.json"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "README uvicorn app.main:app --app-dir backend -> backend/app/main.py exists; npm scripts dev/build/preview use vite/tsc; documented scripts backend/scripts/seed_demo.py, test_magma.py, test_stage3.py exist; all `from app.*` imports resolve"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "yes",
+      "evidence": "backend/app/core/limiter.py:6 SlowAPI Limiter; main.py:73-74 registered; @limiter.limit(settings.PUBLIC_API_RATE_LIMIT) on general routes e.g. reports.py:133,180; geohazard.py:78,108,157; closures.py:84; routing.py:25; aid.py:206. No backend deploy config in repo (README mentions Render only), so the runnable backend counts"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "Only backend/app/api/v1/reports.py:727-731 sets nosniff/CSP on the single photo-serving response; no global header middleware; frontend/vercel.json only Cache-Control. A single-route header is not P2 (consistent with rows 45, 48). [juror assistant override of subagent yes; old evidence: backend/app/api/v1/reports.py:727-731 sets X-Content-Type-Options: nosniff and Content-Security-Policy on the public photo-serving response (app code). Narrow: single route only, no global header midd]"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "reports.py:210 payload: PublicReportCreate (pydantic, schemas/reports.py); Query bounds reports.py:141; schemas/auth.py:11-12 LoginRequest Field constraints"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "logging via logging.getLogger in services (magma_client.py:29), but no central exception handler: main.py:74 registers only the RateLimitExceeded handler"
+    },
+    "P5": {
+      "result": "no",
+      "evidence": "0 framework test cases (no def test_/pytest); backend/scripts/test_stage3.py is one async run_stage3_tests() with 8 numbered stages and 89 asserts against the own app via ASGITransport (test_stage3.py:63), test_paket2.py 40 asserts (live server), test_magma.py 10 asserts. Real checks but not test cases per the definition (borderline, juror may review)"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/workflows or other CI file"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "backend/app/main.py:90-93 GET /health liveness; backend/app/api/v1/health.py:15-20 GET /api/v1/health with DB check"
+    }
+  },
+  "unlisted": [
+    "frontend/src/lib/api.ts:222 browser fetch to own backend has no timeout/AbortController",
+    "main.py:84 CORS allow_origin_regex https://.*\\.vercel\\.app with allow_credentials=True allows any Vercel-hosted origin (bearer tokens in header, not cookies)",
+    "config.py:164 JWT_SECRET has a dummy default; config.py:170 IP_HASH_SALT hard-coded default; APP_DEBUG default True",
+    "ensure_initial_admin (audit.py:86-89) resets the admin password to the configured/default value on every startup",
+    "vite-plugin-pwa listed in package.json but not used in vite.config.ts (custom public/sw.js)"
+  ],
+  "flags": [
+    "CRITICAL-SECURITY",
+    "PROPRIETARY"
+  ],
+  "flag_notes": {
+    "CRITICAL-SECURITY": "I1: default admin password hard-coded in backend config + .env.example, auto-provisioned admin account (config.py:81-82, audit.py:50-51)",
+    "PROPRIETARY": "Gemini API default AI provider (config.py:189 AI_PROVIDER='gemini'; Ollama/OpenAI-compatible alternatives documented); Esri Light Gray basemap fallback (mapVisuals.ts:89); OpenFreeMap/OSM primary"
+  },
+  "notes": [
+    "No PROMPT-INJECTION found; AGENTS.md is the team's own coding-agent rules file.",
+    "Live deployment of backend not in repo; whether ADMIN_PASSWORD was overridden on the live backend cannot be verified.",
+    "Shallow clone: history not verifiable."
+  ]
+}

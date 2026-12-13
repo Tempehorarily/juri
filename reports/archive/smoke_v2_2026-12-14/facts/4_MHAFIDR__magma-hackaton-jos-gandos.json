@@ -1,0 +1,17 @@
+{
+  "team": "Jos Gandos",
+  "row": 4,
+  "stack": "Node Express + vanilla JS",
+  "M": {
+    "I16": "public/scene.js 2542 lines (73% of JavaScript)"
+  },
+  "P": {},
+  "score": 5,
+  "notes": [
+    "I20 not counted: npm main=index.js unused, start script node server.js exists",
+    "server.js has timeout (AbortSignal.timeout), 401/429 handling, type whitelist (server.js:197-199)",
+    "no logger library (console.log), no tests",
+    "committed .claude/ folder: UNLISTED",
+    "14 Dec 2026 re-check after P4 ruling: P4 met: server.js:227-230 central JSON error handler + deliberate console logging (server.js:61,108,176,228). Score 4 -> 5."
+  ]
+}

@@ -1,0 +1,408 @@
+{
+  "team": "hore hore sebelum lulus",
+  "folder": "22_ridwanaryn__GEOFENCE-ALERT",
+  "row_original": 22,
+  "live_row": 21,
+  "commit": "7aa8d00 2026-12-13 21:10:19 +0700",
+  "source_url": "https://github.com/ridwanaryn/GEOFENCE-ALERT",
+  "app_url": "https://drive.google.com/file/d/1cTQlC7UvXroLrMWDPXJq2hV_xGQMzHE3/view",
+  "parts": [
+    {
+      "path": "backend",
+      "stack": "node",
+      "role": "backend"
+    },
+    {
+      "path": "web",
+      "stack": "node",
+      "role": "frontend"
+    },
+    {
+      "path": "mobile",
+      "stack": "flutter",
+      "role": "mobile"
+    }
+  ],
+  "size": {
+    "own_code_files": 70,
+    "own_code_lines": 9300,
+    "generated_or_vendored_excluded": [
+      "Markdown docs",
+      "mobile/lib/l10n/*.arb (translation data)",
+      "lockfiles",
+      "Flutter platform scaffolding (android/ios/web)"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "backend/src/db/store.ts",
+      "lines": 997
+    },
+    {
+      "path": "mobile/lib/features/map_home/map_home_screen.dart",
+      "lines": 870
+    },
+    {
+      "path": "web/src/app/dashboard/page.tsx",
+      "lines": 531
+    },
+    {
+      "path": "mobile/lib/features/sos/sos_screen.dart",
+      "lines": 426
+    },
+    {
+      "path": "mobile/lib/features/emergency_takeover/critical_takeover_screen.dart",
+      "lines": 423
+    },
+    {
+      "path": "backend/src/ingestion/magmaV2Client.ts",
+      "lines": 404
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 3,
+    "covers_core_logic": true,
+    "cases": 13,
+    "assertions": 101,
+    "detail": "backend/tests/api.test.ts 7 cases/55 asserts; backend/tests/e2e_demo_flow.test.ts 2 cases/34 asserts; mobile/test/geofence_engine_test.dart 4 cases/12 expects"
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": true
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "backend/package-lock.json",
+      "web/package-lock.json",
+      "mobile/pubspec.lock"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [],
+    "manual": [
+      {
+        "file": "web/src/app/login/page.tsx",
+        "line": 108,
+        "kind": "demo BPBD_ADMIN password hard-coded in client quick-fill button (admi...)",
+        "real_or_placeholder": "real: matches auto-provisioned seed account backend/src/db/seeds/seedData.ts:10"
+      },
+      {
+        "file": "backend/src/config/env.ts",
+        "line": 25,
+        "kind": "JWT secret fallback default (chan...)",
+        "real_or_placeholder": "placeholder default, overridable"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": true,
+    "evidence": [
+      "web/src/components/HazardMap.tsx:99 browser loads MAGMA WMS https://vsi.esdm.go.id/data/api/public/geohazard/map-layer/wms directly",
+      "mobile/lib/features/map_home/map_home_screen.dart:631 Flutter app loads same MAGMA WMS host directly"
+    ],
+    "note": "public WMS endpoint, no App ID/Secret/token in client"
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "backend/src/routes/admin.ts:11-59 zod schemas",
+      "backend/src/routes/publicMobile.ts:7-50 zod schemas",
+      "backend/src/routes/auth.ts:40 loginSchema",
+      "publicMobile.ts:112 lat/lng bounds"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "backend/src/ingestion/magmaV2Client.ts",
+      "line": 204,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/src/ingestion/magmaV2Client.ts",
+      "line": 244,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/src/ingestion/magmaPublicClient.ts",
+      "line": 35,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/src/ingestion/magmaPublicClient.ts",
+      "line": 57,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/src/ingestion/magmaPublicClient.ts",
+      "line": 107,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/src/ingestion/bmkgClient.ts",
+      "line": 30,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "mobile/lib/core/network/api_client.dart",
+      "line": 79,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "web/src/lib/api.ts",
+      "line": 37,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "backend/src/ingestion/scheduler.ts",
+      "line": 41
+    },
+    {
+      "file": "backend/src/ingestion/scheduler.ts",
+      "line": 47
+    },
+    {
+      "file": "backend/src/ingestion/scheduler.ts",
+      "line": 75
+    },
+    {
+      "file": "backend/src/ingestion/magmaV2Client.ts",
+      "line": 266
+    },
+    {
+      "file": "mobile/lib/core/network/api_client.dart",
+      "line": 192
+    },
+    {
+      "file": "mobile/lib/features/map_home/map_home_screen.dart",
+      "line": 312
+    },
+    {
+      "file": "mobile/lib/features/map_home/map_home_screen.dart",
+      "line": 448
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "routes",
+      "db/store (data layer)",
+      "ingestion clients",
+      "services",
+      "realtime",
+      "web lib/api",
+      "mobile core/* vs features/*"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/src/routes/admin.ts calls deps.store.*",
+      "web/src/lib/api.ts",
+      "mobile/lib/core/geofence/geofence_engine.dart"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "web/src/components/HazardMap.tsx",
+      "line": 99,
+      "value_kind": "MAGMA WMS URL (same root cause as I7)"
+    },
+    {
+      "file": "mobile/lib/features/map_home/map_home_screen.dart",
+      "line": 631,
+      "value_kind": "MAGMA WMS URL (same root cause as I7)"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "pinned",
+    "findings": []
+  },
+  "osv": {
+    "db_version": "pinned",
+    "high_or_critical_direct": [
+      {
+        "package": "zod 3.25.76 (backend direct runtime)",
+        "id": "GHSA-mrhx-c7xc-m3w5"
+      },
+      {
+        "package": "fast-jwt 5.0.6 (transitive via @fastify/jwt, runtime)",
+        "id": "GHSA-gmvf-9v4p-v8jc (CRITICAL) +5"
+      },
+      {
+        "package": "postcss 8.4.31 (web lockfile, via next)",
+        "id": "GHSA-6g55-p6wh-862q"
+      }
+    ]
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": false,
+  "mistakes_checked": {
+    "I1": {
+      "result": "yes",
+      "evidence": "web/src/app/login/page.tsx:107-108 client quick-fill hard-codes the BPBD_ADMIN demo login (admin@bpbd.demo / admi...), and :118-119 the volunteer login (rela...). The accounts are auto-provisioned: backend/src/db/seeds/seedData.ts:9-10 (role BPBD_ADMIN) and :18-19, loaded at backend/src/db/store.ts:125. The same admin login is also published in README.md:152. gitleaks: 0 hits.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example present, lists DB, JWT, MAGMA, BMKG, FCM, NEXT_PUBLIC vars with empty/placeholder values"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "backend/src/routes/admin.ts:70-71 requireRole preHandlers on all admin/incidents routes; auth.ts:22-38"
+    },
+    "I4": {
+      "result": "N/A",
+      "evidence": "no upload routes in backend/src/routes/*"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "zod schemas on every body (admin.ts:11-59, publicMobile.ts:7-50, auth.ts:40); lat/lng bounds publicMobile.ts:112; limit clamps admin.ts:226, publicMobile.ts:229"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL is https://drive.google.com/... (HTTPS)"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "public WMS only (ruling 14 Dec): web/src/components/HazardMap.tsx:99 and mobile/lib/features/map_home/map_home_screen.dart:631 call MAGMA host vsi.esdm.go.id WMS directly from browser/mobile (public endpoint, no credentials)"
+    },
+    "I8": {
+      "result": "yes",
+      "evidence": "osv: backend/package-lock.json fast-jwt 5.0.6 CRITICAL GHSA-gmvf-9v4p-v8jc (runtime, via @fastify/jwt); zod 3.25.76 HIGH; web postcss 8.4.31 HIGH"
+    },
+    "I9": {
+      "result": "yes",
+      "evidence": "grep of README/ARCHITECTURE/API_INTEGRATION/PRD/EXECUTION/DESIGN: no npm audit / osv / dependency scan result"
+    },
+    "I10": {
+      "result": "yes",
+      "evidence": "backend/src/realtime/socket.ts:11 Socket.IO cors { origin: true, credentials: true } (reflects any origin with credentials) in deployed server config; semgrep 0 findings"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "every ingestion call wrapped in try/catch in scheduler.ts:25-104 with sync log; app.ts:63-68 myLocation falls back to mock; web dashboard page.tsx:78-92 catch; mobile map_home_screen.dart:102-108 catch"
+    },
+    "I12": {
+      "result": "yes",
+      "evidence": "backend/src/ingestion/magmaV2Client.ts:204,244, magmaPublicClient.ts:35, bmkgClient.ts:30 use fetch with no AbortSignal/timeout (grep for timeout/AbortSignal in backend/src: none). Mobile uses .timeout()."
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "Catch: mobile/lib/features/map_home/map_home_screen.dart:448 `catch (_) {}` around apiClient.checkGeohazardCell (the backend geohazard/landslide check). It has no log and no error state, and _lastGeohazardCheckPos was already set at :441, so there is no retry for the next 500 m. Reaches the user: landslideFlag keeps its stale/false value, the engine evaluates at :453, and setState puts _eval = result at :454-457, so the map/alert state shows no landslide hazard as if that were real. Supporting backend site: backend/src/ingestion/scheduler.ts:41,47 `.catch(() => null)` drop MAGMA earthquake/ground-movement fetch failures with no log, and :53 then logs the MAGMA_V2 sync as SUCCESS. Not I13: api_client.dart:112,163 (fall back to the outbox and return OFFLINE/false, a visible state); :192 (outbox flush retry, best effort); map_home_screen.dart:312 (3 s SOS-status poll retries); magmaV2Client.ts:266 vars `.catch(() => [])` (optional enrichment of the radius, borderline).",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "magmaV2Client.ts:305-306,334-335,371-372 null checks with optional chaining; bmkgClient.ts:41-53 checks shape; magmaPublicClient.ts:85-87,138-141; mobile api_client.dart:145 null-safe list. volcano/list not Array-checked (magmaV2Client.ts:275) but inside try/catch."
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "routes delegate to db/store.ts DataStore; ingestion clients separate; web lib/api.ts; mobile core/ vs features/"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "backend/src/db/store.ts:1 has 938 scc code lines (scc 4.1.0 --by-file); TypeScript is 56% of own code (programming languages only) -> I16 under the 14 Dec 2026 ruling (language >=25% of own code).",
+      "i16_ruling_2026_12_14": "old=no: largest TS file store.ts 997 raw lines < 25% of 5505 TS code lines (1376); largest Dart map_home_screen.dart 870 raw lines < 25% of 3596 Dart code lines (899)"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "git ls-files: no node_modules, build, APK, zip, logs, IDE folders; docs/images are screenshots"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "backend env.ts:18-33 all env with fallback; web api.ts:3 NEXT_PUBLIC_API_URL fallback; mobile api_client.dart:68 String.fromEnvironment('API_URL'). Only hard-coded host is MAGMA WMS URL in client (HazardMap.tsx:99, map_home_screen.dart:631), same root cause as I7, counted once."
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "backend/package-lock.json, web/package-lock.json, mobile/pubspec.lock"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "backend/package.json scripts dev/test/seed point to existing src/index.ts, tests/*.test.ts, src/db/seeds/seed.ts; start=dist (built by tsc); Dockerfile CMD npm start after build; web scripts next; mobile/lib/main.dart and mobile/web present"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "yes",
+      "evidence": "backend/src/app.ts:43 `app.register(rateLimit, { max: 300, timeWindow: '1 minute' })` is global on the Fastify instance, registered before all routes (:85-95). No route opts out (grep for config.rateLimit: none). The backend is the compose service docker-compose.yml:21.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "No helmet, CSP, X-Frame or CSRF in backend/src or web/src (grep: none). web/next.config.ts has reactStrictMode only, with no headers(). No web middleware file.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "backend/src/routes/admin.ts:11-59 zod schemas used via safeParse at admin.ts:130,158,194,242,274; publicMobile.ts:7-50 used at :119,:134,:169; auth.ts:40,47"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "Logging: backend/src/app.ts:41 `Fastify({ logger: ... })`. There is no central error handler: grep for setErrorHandler/setNotFoundHandler in backend/src finds none, so only the Fastify default handles errors (framework default does not count).",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "13 test cases, 101 assertions: backend/tests/api.test.ts (7 cases/55 assert, imports src/app, ingestion, rateLimiter), e2e_demo_flow.test.ts (2/34), mobile/test/geofence_engine_test.dart (4/12, imports geofence_engine)"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/workflows or other CI file in repo"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "backend/src/app.ts:85 app.get('/health') returns status and quota"
+    }
+  },
+  "unlisted": [
+    "backend/src/realtime/socket.ts:14-20 unauthenticated Socket.IO broadcasts all SOS events incl. sos_profile (name, phone, blood type, medical note) and breach locations to any connected client (publicMobile.ts:185-197)",
+    "backend/src/config/env.ts:25 JWT_SECRET falls back to a known default string if unset",
+    "backend/src/ingestion/magmaPublicClient.ts:107 fetches capUrl taken from the remote CAP feed without host allow-list",
+    "backend/src/routes/publicMobile.ts:213 SOS status read gated only by client-supplied device_id",
+    "mobile/ios contains only 3 files (no Runner.xcodeproj); README claims iOS run",
+    "scripts/verify-magma-once.mjs is a tooling script (not counted)"
+  ],
+  "flags": [
+    "CRITICAL-SECURITY",
+    "PROPRIETARY"
+  ],
+  "flag_notes": {
+    "CRITICAL-SECURITY": "demo BPBD_ADMIN credentials in web client web/src/app/login/page.tsx:107-108 (auto-provisioned seed account)",
+    "PROPRIETARY": "Firebase Cloud Messaging (firebase-admin backend/package.json, firebase_messaging mobile/pubspec.yaml); README documents HTTP polling fallback"
+  },
+  "notes": [
+    "Commit is shallow clone, history not verifiable",
+    "Two judgment calls for juror: I7 (public MAGMA WMS tiles loaded from client, no credentials) and I10 (Socket.IO reflected-origin CORS with credentials)",
+    "14 Dec ruling: public MAGMA WMS tiles in client are not I7."
+  ],
+  "deploy_part": "No hosted deploy config (no railway/vercel/render/netlify/fly/Procfile); APP_URL is a Google Drive file. The only run config is docker-compose.yml:21-36 (backend, Fastify, port 4000) and :38-53 (web, Next.js, port 3000), also README.md:178-180 'docker compose up -d --build'. Both compose services count as the runnable parts; the API practices are judged on backend."
+}

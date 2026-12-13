@@ -1,0 +1,97 @@
+{
+  "team": "tel-iseng",
+  "folder": "11_theepar__tel-iseng",
+  "row_original": 11,
+  "live_row": 11,
+  "commit": "e07b807 2026-12-13 16:52:40 +0700",
+  "parts": [
+    {"path": "backend", "stack": "go", "role": "backend"},
+    {"path": "mobile", "stack": "flutter", "role": "mobile"},
+    {"path": "tools", "stack": "python", "role": "other"}
+  ],
+  "size": {"own_code_files": 517, "own_code_lines": 65000, "generated_or_vendored_excluded": ["JSON data/model files (36747 scc lines) excluded from own code", "mobile/android generated Flutter scaffolding"]},
+  "largest_files": [
+    {"path": "mobile/lib/core/app_data.dart", "lines": 1634},
+    {"path": "mobile/lib/features/settings/presentation/settings_screen.dart", "lines": 1514},
+    {"path": "mobile/lib/features/posko/presentation/nearby_chat_screen.dart", "lines": 1271},
+    {"path": "mobile/lib/features/evacuation/presentation/evacuation_navigation_screen.dart", "lines": 1177},
+    {"path": "mobile/lib/features/hazard/presentation/magma_info_cards.dart", "lines": 1076}
+  ],
+  "tests": {"present": true, "files": 147, "covers_core_logic": true, "go_test_funcs": 234, "go_assertions": 891, "dart_tests": 173, "dart_expects": 803},
+  "ci_or_lint": {"ci": true, "lint_or_format_config": true},
+  "lockfile": {"present": true, "paths": ["backend/go.sum", "mobile/pubspec.lock", "tools/ranking/requirements.txt (== pins)"]},
+  "env_template": {"present": true, "path": "backend/.env.example"},
+  "secrets": {"tool": "gitleaks", "hits": [
+    {"file": "backend/.env.example", "line": 7, "kind": "generic-api-key", "real_or_placeholder": "placeholder (empty MAGMA_SECRET_KEY=)"},
+    {"file": "backend/internal/routing/ranker.json", "line": 267, "kind": "generic-api-key", "real_or_placeholder": "false positive: SHA-256 data hash merapi_facts_json"},
+    {"file": "tools/ranking/model/*.json (6 files)", "line": 0, "kind": "generic-api-key", "real_or_placeholder": "false positive: same data hash"}
+  ]},
+  "client_side_magma": {"found": false, "evidence": ["mobile/lib/core/config.dart:6-9 app talks only to own backend; no MAGMA host in mobile/lib", "backend/internal/magma/client.go server-side login + Bearer"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["backend/internal/httpx/httpx.go:30-43 Decode DisallowUnknownFields", "backend/internal/httpx/httpx.go:76 MaxBytesReader 64KiB", "backend/internal/controllers/route.go:34-97 query bounds", "backend/internal/community/shelter.go:115-121 field checks"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "backend/internal/magma/client.go", "line": 236, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/internal/routing/valhalla.go", "line": 48, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/internal/fcm/client.go", "line": 32, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "mobile/lib/core/network/api_client.dart", "line": 152, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "mobile/lib/features/hazard/data/volcano_krb.dart", "line": 85, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "mobile/lib/core/tiles/offline_tiles_io.dart", "line": 271, "timeout": true, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [{"file": "backend/internal/dangerzone/magma.go", "line": 29}],
+  "architecture": {"layers_present": ["routes", "controllers", "domain stores (region/community/forum/closures/magma)", "mobile core/network + features/*/data + presentation"], "data_logic_inside_ui_or_routes": false, "evidence": ["backend/README.md structure table", "backend/internal/routes/api.go:68-189"]},
+  "hardcoded_env_values": [],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": []},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [
+    {"rule": "sqlalchemy-execute-raw-query", "file": "tools/dataset/dataset/store.py", "line": 281, "severity": "ERROR (false positive: table names from constants/allowlist, offline tool)"},
+    {"rule": "sqlalchemy-execute-raw-query", "file": "tools/dataset/dataset/store.py", "line": 616, "severity": "ERROR (false positive, 9 hits total in file)"},
+    {"rule": "sqlalchemy-execute-raw-query", "file": "tools/tiles/build_mbtiles.py", "line": 207, "severity": "ERROR (false positive: PRAGMA on local index name, offline tool)"}
+  ]},
+  "osv": {"db_version": "pinned offline", "high_or_critical_direct": []},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "notes": [
+    "Live backend deployed by backend/scripts/deploy.ps1 (build-release.ps1 builds ./cmd/server, systemd service runs it; healthz check lines 82,108). Dockerfile/compose also provided (CMD serve).",
+    "APP_URL is a GitHub release page (https), not a deployed web URL.",
+    "Team repo contains AGENTS.md/CLAUDE.md for their own AI tools; no grader-directed text.",
+    "I16 code lines approximated (non-blank, non-// lines) because scc.json has no per-file data: app_data.dart ~1517."
+  ],
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 8 hits all placeholder/hash: backend/.env.example:7 empty; ranker.json:267 data SHA-256. No demo login (anonymous device keys, backend/README.md:55)."},
+    "I2": {"result": "no", "evidence": "backend/.env.example present; mobile API_BASE_URL dart-define mobile/lib/core/config.dart:6-9"},
+    "I3": {"result": "no", "evidence": "no admin API; backend/README.md:55 admin via CLI only; routes api.go:133-186 have no admin route"},
+    "I4": {"result": "no", "evidence": "no file upload; PUT sos-summaries is signed with empty body (api.go:186, controllers/community.go:158)"},
+    "I5": {"result": "no", "evidence": "httpx.go:30-43 strict decode, httpx.go:76 64KiB cap, route.go:34-97 bounds, shelter.go:115-121 field checks"},
+    "I6": {"result": "no", "evidence": "APP_URL https://github.com/theepar/tel-iseng/releases/tag/v1.0.0 is https"},
+    "I7": {"result": "no", "evidence": "no MAGMA host/credential in mobile/lib; app calls own backend (config.dart:6-9); MAGMA only in backend/internal/magma/client.go"},
+    "I8": {"result": "no", "evidence": "osv.json: 0 high/critical"},
+    "I9": {"result": "no", "evidence": "docs/HACKATHON.md:27 and :38-41 OSV-Scanner result (0 vulns, 13 Dec 2026) with command"},
+    "I10": {"result": "no", "evidence": "semgrep 10 ERROR all sqlalchemy-execute-raw-query in offline tools with constant/allowlisted table names (store.py:616-617 checks EXPORT_TABLES); CORS * without credentials (httpx/cors.go:15)"},
+    "I11": {"result": "no", "evidence": "magma/client.go:105-111,236-262 all errors returned; controllers/magma.go:30 returns 503; mobile api_client.dart:150-158 wraps into ApiException"},
+    "I12": {"result": "no", "evidence": "magma/client.go:53 20s, valhalla.go:48 12s, fcm/client.go:26,32, api_client.dart:152 timeout, volcano_krb.dart:85, offline_tiles_io.dart:271"},
+    "I13": {"result": "yes", "evidence": "backend/internal/dangerzone/magma.go:28-31 a.Map error (ErrNoData when MAGMA snapshot never obtained, or DB error) returns nil zones with no log; reaches user via routing/advisor.go:233 (live zones empty) -> route-advice response presented normally, outside packs with warning advisor.go:36 claiming MAGMA volcano radius is avoided; same for community/shelter.go:92 hazard check on posko create"},
+    "I14": {"result": "no", "evidence": "magma/mapping.go:46,53,132,153 type assertions with ok checks; mobile volcano_krb.dart:101-105 shape checks, sync parses with is Map"},
+    "I15": {"result": "no", "evidence": "backend routes->controllers->stores (api.go:68-189); mobile features/*/data services + core/sync; one UI file calls API directly (history/presentation/hazard_zone_info.dart:47) noted as unlisted"},
+    "I16": {"result": "yes", "evidence": "mobile/lib/core/app_data.dart ~1517 code lines (non-blank non-comment), central app state/data logic; Dart 31952 of ~65000 own code lines (49%)"},
+    "I17": {"result": "no", "evidence": "git ls-files: no build output, APK, node_modules, IDE folders, logs; siren.wav and data are app assets"},
+    "I18": {"result": "no", "evidence": "mobile config.dart:6-9 default with dart-define override; backend config.go:51-60 all from env; 127.0.0.1:9 only in @visibleForTesting app_data.dart:110-129"},
+    "I19": {"result": "no", "evidence": "backend/go.sum, mobile/pubspec.lock (CI --enforce-lockfile), tools/ranking/requirements.txt all == pins"},
+    "I20": {"result": "no", "evidence": "Dockerfile CMD serve -> ./cmd/server exists; scripts/deploy.ps1, build-release.ps1 present; all github.com/theepar/tel-iseng/backend/internal/* imports and Dart relative/package imports resolve"}
+  },
+  "practices_checked": {
+    "P1": {"result": "yes", "evidence": "backend/internal/routes/api.go:188 wraps mux in limitByIP (api.go:191-202, 6000/min/IP on all non-critical routes) + per-device limit on all signed routes api.go:113-121; deployed part = backend via backend/scripts/deploy.ps1"},
+    "P2": {"result": "yes", "evidence": "backend/internal/httpx/httpx.go:71-72 X-Content-Type-Options nosniff + Referrer-Policy on every response via Middleware applied at api.go:188; swagger CSP controllers/swagger.go:17; deployed via backend/scripts/deploy.ps1"},
+    "P3": {"result": "yes", "evidence": "httpx.go:30-43 typed JSON decode with DisallowUnknownFields used by controllers (forum.go:97, closures.go:57); query bounds route.go:34-97, points.go:35-52"},
+    "P4": {"result": "yes", "evidence": "httpx.go:57-69 central middleware: slog request log + panic recover returning consistent JSON error httpx.Error (httpx.go:26); log.Warn/Error in controllers; applied api.go:188, deployed via backend/scripts/deploy.ps1"},
+    "P5": {"result": "yes", "evidence": "backend: 234 Go test funcs, ~891 t.Fatal/Error assertions (e.g. internal/routes/api_test.go against own routes.New); mobile/test: 173 test/testWidgets, ~803 expect"},
+    "P6": {"result": "yes", "evidence": ".github/workflows/ci.yml go vet/go test (backend), flutter analyze/test (mobile), python unittest (tools)"},
+    "P7": {"result": "yes", "evidence": "api.go:133 GET /healthz -> controllers/health.go:14-19; Dockerfile HEALTHCHECK; deploy.ps1:82"}
+  },
+  "unlisted": [
+    "mobile/lib/features/history/presentation/hazard_zone_info.dart:47 UI widget calls API directly (rest of app uses data services)",
+    "In-memory rate limiter resets on restart (documented in backend/README.md)"
+  ],
+  "flags": ["PROPRIETARY"],
+  "flag_notes": {"PROPRIETARY": "Firebase Cloud Messaging (mobile pubspec firebase_messaging, backend/internal/fcm) optional push; Google Maps link only in SOS text. No alternative/approval documented beyond being optional (build.gradle.kts:47-48 applies plugin only if google-services.json exists)."}
+}

@@ -1,0 +1,98 @@
+{
+  "team": "semoga adam lekas pulih, feat. natha",
+  "folder": "106_kikirpl__rewindu",
+  "row_original": 106,
+  "live_row": 105,
+  "commit": "8c1516d 2026-12-13 23:08:13 +0700 (shallow git)",
+  "parts": [
+    {"path": "apps/server", "stack": "node", "role": "backend"},
+    {"path": "apps/web", "stack": "node", "role": "frontend"},
+    {"path": "packages/shared", "stack": "node", "role": "other"},
+    {"path": "tools", "stack": "node", "role": "other"}
+  ],
+  "size": {"own_code_files": 98, "own_code_lines": 9712, "generated_or_vendored_excluded": ["package-lock.json", "docs/sbom.json", "scenarios/*.json (data)", "Markdown docs", ".specify/, .claude/, .impeccable/ (tool folders)"]},
+  "largest_files": [
+    {"path": "apps/server/test/server.test.ts", "lines": 961},
+    {"path": "apps/web/src/fasil/panel.ts", "lines": 555},
+    {"path": "apps/server/test/scenario.test.ts", "lines": 513},
+    {"path": "apps/server/test/session.test.ts", "lines": 460},
+    {"path": "apps/web/src/peserta/main.ts", "lines": 444},
+    {"path": "apps/web/src/fasil/main.ts", "lines": 373},
+    {"path": "apps/server/src/realtime/socket.ts", "lines": 353}
+  ],
+  "tests": {"present": true, "files": 29, "covers_core_logic": true, "cases": 332, "assertions": 1093},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
+  "lockfile": {"present": true, "paths": ["package-lock.json (npm workspaces root, covers all parts)"]},
+  "env_template": {"present": true, "path": ".env.example"},
+  "secrets": {"tool": "gitleaks", "hits": [
+    {"file": "tools/konten-semeru/susun-skenario.mjs", "line": 18, "kind": "generic-api-key", "real_or_placeholder": "not a secret: sha256 request_key naming a local snapshot file (snap/<key>.txt)"},
+    {"file": "tools/konten-semeru/susun-skenario.mjs", "line": 19, "kind": "generic-api-key", "real_or_placeholder": "not a secret: snapshot request_key hash"},
+    {"file": "tools/konten-semeru/susun-skenario.mjs", "line": 20, "kind": "generic-api-key", "real_or_placeholder": "not a secret: snapshot request_key hash"}
+  ]},
+  "client_side_magma": {"found": false, "evidence": ["MAGMA calls only in apps/server/src/magma/client.ts, used by admin CLI (apps/server/src/cli/magma.ts:10); apps/web only mentions the word MAGMA in labels (panel.ts:208)"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["apps/server/src/config.ts:5 zod env schema", "apps/server/src/routes/fasil.ts:9-10,25,42 zod body schemas", "apps/server/src/routes/peserta.ts:5,14 room code regex", "apps/server/src/realtime/socket.ts:13-19,230,242,297,312 zod handshake/payload schemas", "server.ts:68 bodyLimit 16 KB"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "apps/server/src/magma/client.ts", "line": 42, "timeout": false, "error_handled": true, "response_checked": true},
+    {"file": "apps/server/src/magma/client.ts", "line": 61, "timeout": false, "error_handled": true, "response_checked": true},
+    {"file": "tools/fetch-dem-tiles.ts", "line": 74, "timeout": false, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "apps/server/src/magma/rate-limiter.ts", "line": 18},
+    {"file": "apps/server/src/realtime/socket.ts", "line": 52},
+    {"file": "apps/web/src/fasil/main.ts", "line": 85},
+    {"file": "apps/web/src/fasil/main.ts", "line": 242},
+    {"file": "apps/server/src/magma/client.ts", "line": 87}
+  ],
+  "architecture": {"layers_present": ["routes", "realtime", "session store", "scenario loader/validator/filter", "magma client/token/rate-limiter", "db", "auth", "cli", "shared types package"], "data_logic_inside_ui_or_routes": false, "evidence": ["apps/server/src/routes/fasil.ts delegates to k.store / skenarioTerbit", "apps/server/src/session/store.ts", "apps/server/src/magma/*.ts"]},
+  "hardcoded_env_values": [],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": []},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [{"rule": "react-insecure-request", "file": "tools/konten-semeru/uji-layar.mjs", "line": 21, "severity": "ERROR"}]},
+  "osv": {"db_version": "pinned offline db", "high_or_critical_direct": []},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "deploy": "No deploy config. Local LAN server on a laptop: root package.json scripts.start -> node apps/server/dist/index.js (built from apps/server/src/index.ts). APP_URL in sheet is the repo link, not a deployed app.",
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 3 hits tools/konten-semeru/susun-skenario.mjs:18-20 are sha256 snapshot request keys used as file names (line 21 snap(k) reads snap/<k>.txt), not credentials. .env.example has empty MAGMA_APP_ID/SECRET. No demo login in README/docs (PANDUAN_DEMO_JURI.md:27 tells team to generate a one-time code)."},
+    "I2": {"result": "no", "evidence": ".env.example:1-9 lists all vars with empty secrets"},
+    "I3": {"result": "no", "evidence": "No admin HTTP routes; admin functions are CLI only (apps/server/src/cli/index.ts:42-49). Facilitator routes use preHandler wajibFasil (routes/fasil.ts:13-21,34,41,52,61)"},
+    "I4": {"result": "N/A", "evidence": "No upload route anywhere in apps/server/src (routes/*.ts read)"},
+    "I5": {"result": "no", "evidence": "zod on all bodies and socket payloads (routes/fasil.ts:9-10; realtime/socket.ts:13-19,297,312), regex on room code (routes/peserta.ts:14), kode sliced to 16 chars (routes/status.ts:16), bodyLimit 16KB (server.ts:68)"},
+    "I6": {"result": "no", "evidence": "APP_URL in sheet is https://github.com/kikirpl/rewindu (repo link, not a deployed demo; app is a local LAN server). Not http://"},
+    "I7": {"result": "no", "evidence": "MAGMA login/calls only server-side in apps/server/src/magma/client.ts:34-65, invoked from admin CLI; no MAGMA host or credential in apps/web/src"},
+    "I8": {"result": "no", "evidence": "osv.json results: [] (0 vulns)"},
+    "I9": {"result": "no", "evidence": "docs/SECURITY_AUDIT.md:5-15 npm audit --omit=dev and npm audit results"},
+    "I10": {"result": "no", "evidence": "Only semgrep ERROR is react-insecure-request at tools/konten-semeru/uji-layar.mjs:21 (http://127.0.0.1:9333 devtools in a local test script) - not injection/TLS/debug/CORS. No wildcard CORS with credentials."},
+    "I11": {"result": "no", "evidence": "magma/client.ts:41-46 catch network error on login, 401/403/429 handled (48-49,73-82); CLI wrapper dariMagma catches and prints GAGAL (cli/index.ts:29-35); web fetches all in try/catch with visible errors (fasil/main.ts:92-104,133-142; peserta/main.ts:402-419)"},
+    "I12": {"result": "yes", "evidence": "apps/server/src/magma/client.ts:42 and :61 deps.fetch(...) to MAGMA with no AbortSignal/timeout; fetch is globalThis.fetch (cli/index.ts:57); grep for AbortSignal/signal/timeout in apps/server/src finds nothing"},
+    "I13": {"result": "no", "evidence": "rate-limiter.ts:18 keeps queue alive but returns the rejecting promise to caller (line 19); socket.ts:52 is after log.error at :51; client.ts:87 keeps raw text body if not JSON (body still returned with status); fasil/main.ts:85 localStorage write and :242 QR canvas are best-effort side work; all data fetch catches show an error message (fasil/main.ts:102-103,159-161; peserta/main.ts:417-419)"},
+    "I14": {"result": "no", "evidence": "client.ts:50-51 checks token/expired_at; snapshot.ts:77,101 Array.isArray(b?.data); status.ts:123-127 checks http_status and Array.isArray/data ?? []; peserta/main.ts:409-415 checks types of join response"},
+    "I15": {"result": "no", "evidence": "Routes delegate to session/store.ts, scenario/*.ts, magma/*.ts, auth/*.ts; routes/fasil.ts:41-50 calls k.store.buat"},
+    "I16": {"result": "no", "evidence": "Largest own logic file apps/web/src/fasil/panel.ts 555 raw lines (<800)"},
+    "I17": {"result": "no", "evidence": "No node_modules/dist/build/binaries/zips/logs in tree; .gitignore ignores node_modules, dist, data, *.db. .claude/, .specify/, .impeccable/ are tool folders (not junk)"},
+    "I18": {"result": "no", "evidence": "MAGMA_BASE_URL from env with default (config.ts:11); host/port defaults overridable; join URL built from request host (routes/fasil.ts:48); ORIGIN_OPENFREEMAP (server.ts:47) is a fixed public tile endpoint"},
+    "I19": {"result": "no", "evidence": "Root package-lock.json covers all npm workspaces (package.json:6)"},
+    "I20": {"result": "no", "evidence": "start -> apps/server/dist/index.js built by tsc from src/index.ts; admin -> dist/cli/index.js from src/cli/index.ts; README commands validate/publish/code:create/status:refresh exist (cli/skenario.ts:12,52; cli/index.ts:46-48; cli/magma.ts:129); tools/fetch-dem-tiles.ts and tools/extract-basemap.md exist; @rewindu/shared present in packages/shared"}
+  },
+  "practices_checked": {
+    "P1": {"result": "yes", "evidence": "No deploy config; runnable part apps/server (npm start). @fastify/rate-limit registered (server.ts:97, global:false) with per-route limits on login (routes/fasil.ts:24, 5/min) and public join API (routes/peserta.ts:9-11, 300/min); all socket events (the main participant/facilitator API) limited by a per-connection token bucket socket.use (realtime/socket.ts:266-276, 5 events/s). Authenticated facilitator HTTP routes (scenarios/sessions/export/status) have no limit. Borderline."},
+    "P2": {"result": "yes", "evidence": "@fastify/helmet registered with explicit CSP (apps/server/src/server.ts:80-95); cookie httpOnly+sameSite strict (auth/sesi-auth.ts:35). No deploy config; runnable part is apps/server via npm start."},
+    "P3": {"result": "yes", "evidence": "zod schemas used by handlers: routes/fasil.ts:9-10,25,42; realtime/socket.ts:13-19,229,241,297,312 (GabungPayload/PilihPayload from packages/shared)"},
+    "P4": {"result": "yes", "evidence": "Pino logger configured with redaction (server.ts:69-77), passed to socket layer (server.ts:127); central wrapper `aman` (realtime/socket.ts:47-54) applied to every socket event handler (296,311,332) logs via log.error and emits a consistent galat_server event; HTTP routes return consistent {galat} bodies, framework default error handler otherwise. No deploy config; runnable part apps/server. Borderline (HTTP central handler is framework default)."},
+    "P5": {"result": "yes", "evidence": "29 test files, ~332 vitest cases, ~1093 expect() calls on own code, e.g. apps/server/test/auth.test.ts:14-39 imports src/auth/kode-akses.js and asserts hashing/expiry/revocation"},
+    "P6": {"result": "no", "evidence": "No .github/ or other CI config; no lint config"},
+    "P7": {"result": "no", "evidence": "No health route in apps/server/src (grep health/ready none); tools/konten-semeru/uji-sesi.mjs:15 polls /api/health which does not exist"}
+  },
+  "unlisted": [
+    "tools/konten-semeru/uji-sesi.mjs:15 polls /api/health, a route the server does not define (local test script, not a documented run command)",
+    "Authenticated facilitator HTTP routes have no rate limit (they require a valid access-code session)"
+  ],
+  "flags": [],
+  "notes": [
+    "App is a local LAN server (laptop + hotspot); no hosting. APP_URL is the repo link.",
+    "MAGMA use is admin-CLI only with 1 login/hour token manager, outbound rate limiter and Retry-After handling; replay served from stored snapshots.",
+    "Shallow clone: history not verifiable."
+  ]
+}

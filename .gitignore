@@ -1,0 +1,13 @@
+# Submitted team code: never tracked
+source_code/
+
+# Raw tool output: gitleaks/semgrep hold teams' secret values and code snippets; regenerate with tools/run_tools.sh
+reports/tool_output/
+
+# Pinned rules checkout (own git repo; commit recorded in reports/tools.json)
+tools/semgrep-rules/
+
+# Local junk
+__pycache__/
+*.pyc
+.DS_Store

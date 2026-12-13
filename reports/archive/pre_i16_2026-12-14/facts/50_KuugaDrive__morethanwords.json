@@ -1,0 +1,345 @@
+{
+  "team": "BLU-MABENTI",
+  "folder": "50_KuugaDrive__morethanwords",
+  "row_original": 50,
+  "live_row": 49,
+  "commit": "drive/zip (GitHub zip snapshot, dir name morethanwords-7ecf36e)",
+  "parts": [
+    {
+      "path": "backend",
+      "stack": "python",
+      "role": "backend"
+    },
+    {
+      "path": "frontend",
+      "stack": "node",
+      "role": "frontend"
+    },
+    {
+      "path": "scripts",
+      "stack": "other",
+      "role": "other"
+    }
+  ],
+  "size": {
+    "own_code_files": 31,
+    "own_code_lines": 9322,
+    "generated_or_vendored_excluded": [
+      "backend/app/data_bogor/*.json/.geojson (preprocessed data)",
+      "Dokumentasi/Panduan_GeoCluster-ID.pdf"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "backend/app/magma_client.py",
+      "lines": 1245
+    },
+    {
+      "path": "frontend/src/components/IndonesiaClusterMap.jsx",
+      "lines": 1047
+    },
+    {
+      "path": "frontend/src/App.jsx",
+      "lines": 840
+    },
+    {
+      "path": "backend/app/bogor_analysis.py",
+      "lines": 821
+    },
+    {
+      "path": "frontend/src/components/MultiHazardSimulator.jsx",
+      "lines": 754
+    }
+  ],
+  "tests": {
+    "present": false,
+    "files": 0,
+    "covers_core_logic": false
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": false,
+    "paths": []
+  },
+  "env_template": {
+    "present": true,
+    "path": "env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "frontend/src/components/IndonesiaClusterMap.jsx:371 public WMS URL fallback only, no credentials (not I7)",
+      "frontend/src/api/clusterApi.js:1-61 calls own backend only"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "backend/app/main.py:107-188 Query max_length/ge/le/pattern, typed date",
+      "backend/app/main.py:346-347 lat/lng bounds",
+      "backend/app/main.py:45 start<=end check"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "backend/app/magma_client.py",
+      "line": 150,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/magma_client.py",
+      "line": 661,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/magma_client.py",
+      "line": 866,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/magma_client.py",
+      "line": 970,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/magma_client.py",
+      "line": 1066,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/magma_client.py",
+      "line": 1148,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "scripts/enrich_bogor_pvmbg.py",
+      "line": 75,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "backend/app/magma_client.py",
+      "line": 827
+    },
+    {
+      "file": "backend/app/magma_client.py",
+      "line": 750
+    },
+    {
+      "file": "backend/app/magma_client.py",
+      "line": 139
+    },
+    {
+      "file": "backend/app/main.py",
+      "line": 299
+    },
+    {
+      "file": "backend/app/clustering.py",
+      "line": 164
+    },
+    {
+      "file": "frontend/src/App.jsx",
+      "line": 403
+    },
+    {
+      "file": "frontend/src/App.jsx",
+      "line": 270
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "routes (main.py)",
+      "MAGMA client/service (magma_client.py)",
+      "analysis (clustering.py, bogor_analysis.py)",
+      "config (config.py)",
+      "frontend api layer (src/api/clusterApi.js)"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/app/main.py:7-17 imports service modules",
+      "frontend/src/api/clusterApi.js"
+    ]
+  },
+  "hardcoded_env_values": [],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "semgrep 1.180.0 pinned rules",
+    "findings": []
+  },
+  "osv": {
+    "db_version": "pinned offline db",
+    "high_or_critical_direct": [
+      {
+        "package": "anyio 4.9.0 (transitive, backend/requirements.txt)",
+        "id": "GHSA-82r6-8w77-94w6 CRITICAL"
+      },
+      {
+        "package": "certifi 2026.7.22 (transitive, backend/requirements.txt)",
+        "id": "GHSA-6q48-6c7w-9gw2 CRITICAL"
+      }
+    ]
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks.json = [] (0 hits); env.example:3-4 placeholders (MAGMA_SECRET_KEY=isi_...); backend/app/config.py:6-7 empty defaults; README has no demo login (only describes MAGMA_APP_ID/SECRET_KEY env vars)",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": "env.example:1-14 lists MAGMA_*, USE_MOCK_DATA, CACHE_TTL_SECONDS, ALLOWED_ORIGINS"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "backend/app/main.py: all routes are public read-only GET (health, clusters, bogor, geohazard, ground-movement, volcanoes); no admin function exists"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "no upload route in backend/app/main.py; CORS allow_methods GET only (main.py:32)"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "main.py:107-188, 323-347 Query bounds/pattern/max_length, typed dates, start<=end check (main.py:45). Only report_id path param (main.py:458) is unconstrained -> noted UNLISTED"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://geocluster-budiluhur.online"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "frontend only calls own /api (clusterApi.js:1,48); IndonesiaClusterMap.jsx:371 public WMS URL with no credentials (excluded)"
+    },
+    "I8": {
+      "result": "yes",
+      "evidence": "osv.json: backend/requirements.txt anyio 4.9.0 GHSA-82r6-8w77-94w6 CRITICAL, certifi 2026.7.22 GHSA-6q48-6c7w-9gw2 CRITICAL (transitive runtime)"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "README.md 'Hasil Audit Kerentanan Dependensi' section: pip-audit and npm audit results table"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep 0 findings; CORS main.py:28-34 explicit origins, allow_credentials=False. (uvicorn --reload in Dockerfile:25 noted UNLISTED)"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "magma_client.py:159-193, 669-715 catch Timeout/RequestError and status codes -> RuntimeError; main.py:133-139 maps to HTTP 502; frontend App.jsx:199-204 sets error state"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "all httpx clients have timeout: magma_client.py:150,772,866,970,1066,1148; scripts/enrich_bogor_pvmbg.py:75 timeout=20"
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "Catch: backend/app/main.py:299 'except Exception:' around magma_client.fetch_earthquakes in GET /api/v1/bogor/deep-dive (main.py:243): no log, no error field; earthquake_records stays [] and meta is replaced by a generic source/disclaimer block. Reaches client: main.py:310-318 returns 200 with run_bogor_zone_clustering([]) whose model block reports backend/app/bogor_analysis.py:759 'magma_earthquakes_integrated': 0 and :760 'seismic_feature_active': false, i.e. a MAGMA failure is presented to the API client as 'zero earthquakes integrated'. (The web UI separately shows an error from the parallel /clusters call, App.jsx:315-322, but the deep-dive API response itself hides the failure.) Not I13: magma_client.py:139, 750, 827 (and similar RedisError: pass) are best-effort Valkey cache/cooldown work; clustering.py:164 sets one algorithm's comparison metrics to null (visible null, side metric); App.jsx:270 optional ground-movement detail set to null; App.jsx:403 keeps previous exposure, and the panel displays exposure.analysis_radius_km of the kept result (LocationDetailPanel.jsx:419,427), so not shown as new data.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "magma_client.py:712, 901, 1002-1004, 1091-1093, 1179 check isinstance of payload/data before use; main.py:208 checks records list"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "routes in main.py delegate to magma_client.py, clustering.py, bogor_analysis.py (main.py:7-17); frontend fetch logic in src/api/clusterApi.js"
+    },
+    "I16": {
+      "result": "no",
+      "evidence": "magma_client.py ~1140 non-blank lines but ~370 lines (262-628) are an embedded mock-data table; logic part ~777 (<800). IndonesiaClusterMap.jsx ~989 lines but JSX own code 5655 -> 17.5% (<25%)"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "no node_modules/dist/build/APK/IDE/log files; Dokumentasi PDF is docs; data_bogor JSON is data the app reads"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "MAGMA base URL from settings (config.py:5, env.example:2); frontend API base from VITE_API_BASE_URL (clusterApi.js:1); vite proxy from API_PROXY_TARGET (vite.config.js:4). Public WMS URL bogor_analysis.py:734 is a fixed public endpoint"
+    },
+    "I19": {
+      "result": "yes",
+      "evidence": "backend/requirements.txt:1-8 only '>=' ranges, no lock; frontend/package.json caret ranges and no package-lock.json (Dockerfile:6 falls back to npm install)"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "Dockerfile:25 uvicorn app.main:app exists; package.json scripts vite/vite build; README scripts exist (scripts/preprocess_bogor.mjs, enrich_bogor_pvmbg.py); data-maben input documented as optional external raw data"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "backend/app/main.py: only CORSMiddleware (main.py:28-34), no slowapi/limiter; frontend/nginx.conf:1-47 has no limit_req. Only outbound MAGMA login cooldown (magma_client.py), which does not count.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "frontend/nginx.conf add_header only Cache-Control (assets and / locations); no security header middleware in backend/app/main.py; CORS is not a security header.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "main.py:157-188 Query(ge=2,le=3), pattern '^(kmeans|gmm|agglomerative)$', max_length=100, typed date; main.py:323-347 lat/lon bounds"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "No logging/logger/print in backend/app/*.py (grep empty); no app.exception_handler or error middleware in main.py; errors handled per route with HTTPException.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P5": {
+      "result": "no",
+      "evidence": "0 test files, 0 test cases, 0 assertions"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/workflows or other CI files; no lint config"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "main.py:93-102 GET /health checks Valkey ping; docker-compose.yml valkey healthcheck; nginx.conf:30-35 proxies /health"
+    }
+  },
+  "unlisted": [
+    "backend/Dockerfile:25 runs uvicorn with --reload and docker-compose.yml mounts ./backend:/app in the deployed stack (dev reload mode in production config)",
+    "main.py:458 report_id path param unconstrained, interpolated into MAGMA URL at magma_client.py:1063",
+    "No logging at all in backend: failures are converted to HTTP errors but never recorded server-side",
+    "magma_client.py:1198 int(ga.get('status')) can raise on non-numeric status (caught by route as 502)"
+  ],
+  "flags": [
+    "MOCK-DATA",
+    "NO-HISTORY"
+  ],
+  "notes": [
+    "MOCK-DATA: env.example:7 and config.py:14 default USE_MOCK_DATA=true; magma_client.py:262-628 invented earthquake records with fabricated magma.esdm.go.id 'simulasi-*' URLs. Backend labels source_meta.mode='mock' (magma_client.py:763) but frontend never reads source_meta/mode (grep), so in mock mode invented data would show under 'MAGMA Indonesia, PVMBG' attribution (main.py:67). README says set false for live.",
+    "Zip snapshot from GitHub, no git history.",
+    "Docs PDF Dokumentasi/Panduan_GeoCluster-ID.pdf not read; I9 decided from README section."
+  ],
+  "deploy_part": "docker-compose.yml runs backend (FastAPI, backend/Dockerfile uvicorn app.main:app) + frontend (nginx serving Vite build, frontend/nginx.conf proxies /api/ to backend:8000) + valkey. Both backend and frontend nginx are the live parts. No railway/vercel/render config."
+}

@@ -1,0 +1,102 @@
+{
+  "team": "Lontong Sagu",
+  "folder": "105_afrzghani__satuatap",
+  "row_original": 105,
+  "live_row": 104,
+  "commit": "bd79d73 2026-12-13 23:39:59 +0700 (shallow, 1 commit)",
+  "parts": [
+    {"path": "backend/", "stack": "node", "role": "backend"},
+    {"path": "frontend/", "stack": "node", "role": "frontend"}
+  ],
+  "size": {"own_code_files": 35, "own_code_lines": 2490, "generated_or_vendored_excluded": ["package-lock.json", "backend/data/*.json(.gz) (data)", "docs/npm-audit.json", "work/visuals/sigap-paket-rumah.html (design mockup)"]},
+  "largest_files": [
+    {"path": "frontend/src/FamilyPlan.jsx", "lines": 199},
+    {"path": "frontend/src/main.jsx", "lines": 178},
+    {"path": "frontend/src/DisasterEducation.jsx", "lines": 129},
+    {"path": "backend/volcano.js", "lines": 129},
+    {"path": "frontend/src/FamilyExercise.jsx", "lines": 116}
+  ],
+  "tests": {"present": true, "files": 7, "covers_core_logic": true, "test_cases": 18, "assertions": 87},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
+  "lockfile": {"present": true, "paths": ["package-lock.json"]},
+  "env_template": {"present": true, "path": ".env.example"},
+  "secrets": {"tool": "gitleaks", "hits": []},
+  "client_side_magma": {"found": false, "evidence": ["frontend only calls relative /api/*; magma.esdm.go.id refs in main.jsx:31 and ReportLanguage.jsx:19 are plain links"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["backend/server.js:38-45 lat/lng bounds", "backend/address-search.js:7 length bounds", "backend/notifications.js:160,166 regex + subscription validation", "backend/report-summary.js:91 regex", "backend/server.js:27 json limit 2kb"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "backend/volcano.js", "line": 41, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/volcano.js", "line": 64, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/location-profile.js", "line": 63, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/address-search.js", "line": 17, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/report-summary.js", "line": 13, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/report-summary.js", "line": 52, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/notifications.js", "line": 201, "timeout": true, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "backend/volcano.js", "line": 75},
+    {"file": "backend/server.js", "line": 50},
+    {"file": "frontend/src/Monitor.jsx", "line": 42},
+    {"file": "frontend/src/AdviceSummary.jsx", "line": 46}
+  ],
+  "architecture": {"layers_present": ["routes (server.js)", "service modules (volcano.js, monitor.js, location-profile.js, address-search.js, notifications.js)", "storage (storage.js)", "quota (quota.js)", "frontend React components + pure helpers (advice.js, recall.js, level.js)"], "data_logic_inside_ui_or_routes": false, "evidence": ["backend/server.js:29-32 routes delegate to modules"]},
+  "hardcoded_env_values": [
+    {"file": "backend/volcano.js", "line": 7, "value_kind": "MAGMA base URL, no env override"},
+    {"file": "backend/location-profile.js", "line": 61, "value_kind": "MAGMA URL, no env override"},
+    {"file": "backend/report-summary.js", "line": 13, "value_kind": "local Ollama host 127.0.0.1:11434, no override"}
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": [], "note": "npm start/dev/build/test all resolve. vercel.json:8,14 reference api/dispatch.js which is absent (deploy config, not a script/CMD/README command)."},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [{"rule": "react-insecure-request", "file": "backend/report-summary.js", "line": 13, "severity": "ERROR"}]},
+  "osv": {"db_version": "pinned offline", "high_or_critical_direct": []},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "notes": [
+    "APP_URL is Firebase Hosting (web.app) but the repo has no firebase.json; vercel.json exists but its function api/dispatch.js is not in the repo. The deploy config of the live app cannot be identified; runtime practices judged on the wired-up Express server (backend/server.js) per the no-deploy-config rule.",
+    "docs/npm-audit.json: npm audit result, 0 vulnerabilities.",
+    "Static review only; shallow clone."
+  ],
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 0 hits; .env.example values empty; test creds 'test'/'test-only' in backend/test/magma.test.js:12-13 are fixtures; no demo login in README"},
+    "I2": {"result": "no", "evidence": ".env.example:1-27 lists all vars, no values"},
+    "I3": {"result": "no", "evidence": "no admin routes; server.js:28-72 routes read; admin-area.js is geo polygon lookup"},
+    "I4": {"result": "no", "evidence": "no upload route; express.json limit 2kb server.js:27"},
+    "I5": {"result": "no", "evidence": "server.js:38-45 bounds, address-search.js:7 length, notifications.js:160,166 regex/subscription validation, report-summary.js:91 regex"},
+    "I6": {"result": "no", "evidence": "APP_URL https://satuatap-1c1f7.web.app"},
+    "I7": {"result": "no", "evidence": "frontend fetches only relative /api/* (main.jsx:107, Monitor.jsx:29); MAGMA calls only in backend/volcano.js, location-profile.js"},
+    "I8": {"result": "no", "evidence": "osv.json results [] ; docs/npm-audit.json 0 vulns"},
+    "I9": {"result": "no", "evidence": "docs/npm-audit.json present (npm audit, metadata.vulnerabilities total 0)"},
+    "I10": {"result": "no", "evidence": "only semgrep ERROR react-insecure-request at report-summary.js:13 = plain http to loopback Ollama; not injection/deserialisation/disabled TLS; no debug/CORS config"},
+    "I11": {"result": "no", "evidence": "volcano.js:62-77 try/catch, address-search.js:14-35 try/catch -> 503, server.js:48-67 try/catch -> 502, report-summary.js:107 task.catch, notifications.js:200-209"},
+    "I12": {"result": "no", "evidence": "AbortSignal.timeout on all outbound: volcano.js:41,65; location-profile.js:64; address-search.js:17; report-summary.js:15,56; web-push timeout notifications.js:202"},
+    "I13": {"result": "no", "evidence": "volcano.js:75 returns stale-marked copy or null -> monitor.js:172 503 error / main.jsx:31 'Rekomendasi belum tersedia'; server.js:50 .catch(()=>null) -> 502 or hazardError message server.js:52,58; Monitor.jsx:32 null -> error state Monitor.jsx:36,58; AdviceSummary.jsx:46 optional AI summary falls back to source text; Monitor.jsx:42 localStorage write = best-effort"},
+    "I14": {"result": "no", "evidence": "shape checks: volcano.js:49,82-86,112-115; monitor.js:148,153; location-profile.js:68,73; address-search.js:20,24; report-summary.js:28,36-43,79"},
+    "I15": {"result": "no", "evidence": "server.js routes delegate to service modules (volcano.js, monitor.js, location-profile.js, notifications.js) and storage.js"},
+    "I16": {"result": "no", "evidence": "largest own file FamilyPlan.jsx 199 lines (<800)"},
+    "I17": {"result": "no", "evidence": "no node_modules/dist/build/APK/logs/IDE folders; .gitignore excludes them; work/visuals html mockup is not a listed junk kind"},
+    "I18": {"result": "yes", "evidence": "backend/volcano.js:7 MAGMA base URL 'https://vsi.esdm.go.id/data/api/' hard-coded, no env override (also location-profile.js:61; Ollama host report-summary.js:13)"},
+    "I19": {"result": "no", "evidence": "package-lock.json present for the single package.json (frontend+backend in one runtime part)"},
+    "I20": {"result": "no", "evidence": "package.json scripts: backend/server.js, frontend/build-worker.js, backend/test/*.test.js all exist; server.js imports resolve (incl. ../frontend/src/advice.js, level.js)"}
+  },
+  "practices_checked": {
+    "P1": {"result": "no", "evidence": "no general API rate limiter; only per-endpoint caps: address-search.js:10-13 global 1/s throttle, server.js:46 in-flight cap 16 on location-profile, report-summary.js:103 generation cap. /api/bulletins, /api/notifications unlimited. quota.js limits OUTBOUND MAGMA calls (not P1)"},
+    "P2": {"result": "yes", "evidence": "backend/server.js:18-26 middleware sets X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, CSP (production), HSTS (TLS); also vercel.json:17-27 headers. Live app deploy config (Firebase) not in repo, so judged on the wired-up Express server (no-deploy-config rule)"},
+    "P3": {"result": "yes", "evidence": "manual validation with bounds used by handlers: server.js:38-45 lat/lng range checks, address-search.js:7 length bounds, notifications.js:160,166 + validSubscription notifications.js:147-153, report-summary.js:91"},
+    "P4": {"result": "no", "evidence": "central error handler exists server.js:73-77 but it does not log; logging is only 2 scattered console.warn (volcano.js:43, notifications.js:218); volcano.js:75 catch drops errors without log. Borderline."},
+    "P5": {"result": "yes", "evidence": "backend/test/*.test.js: 18 test cases, ~87 assert calls, import own modules (../volcano.js, ../monitor.js, ../notifications.js, ../admin-area.js, ../../frontend/src/advice.js, recall.js) e.g. magma.test.js:15-17, monitor.test.js:3-4"},
+    "P6": {"result": "no", "evidence": "no .github/workflows or other CI; no lint config"},
+    "P7": {"result": "yes", "evidence": "backend/server.js:28 GET /api/health -> {status:'ok'}"}
+  },
+  "unlisted": [
+    "vercel.json:8,14 configures function api/dispatch.js and rewrites /api/* to it, but api/dispatch.js is not in the repo (deploy config, not counted under I20).",
+    "Live app is on Firebase Hosting but no firebase.json/functions in repo: how /api is served live is not reproducible from the source.",
+    "Volcano catalog falls back to bundled reference coordinates (volcano.js:100) flagged coordinatesOnly; status null in that case."
+  ],
+  "flags": ["NO-HISTORY", "PARTIAL-SOURCE", "PROPRIETARY"],
+  "flags_detail": {
+    "NO-HISTORY": "shallow clone, 1 commit",
+    "PARTIAL-SOURCE": "deploy entry api/dispatch.js referenced in vercel.json missing; no Firebase config for the live web.app URL",
+    "PROPRIETARY": "optional Google Gemini API (report-summary.js:32, GEMINI_API_KEY); Ollama documented as local alternative (.env.example). Firebase Hosting for live app."
+  }
+}

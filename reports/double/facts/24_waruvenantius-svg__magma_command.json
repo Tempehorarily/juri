@@ -1,0 +1,96 @@
+{
+  "team": "NusaCode",
+  "folder": "24_waruvenantius-svg__magma_command",
+  "row_original": 24,
+  "live_row": 23,
+  "commit": "dd25560 2026-12-13 21:46:08 +0800 (shallow)",
+  "parts": [{"path": ".", "stack": "php", "role": "fullstack"}],
+  "size": {"own_code_files": 45, "own_code_lines": 3300, "generated_or_vendored_excluded": ["composer.lock", "Dokumentasi_MAGMA_Command_2026.html (docs)", "DOKUMENTASI.md/README.md (docs)"]},
+  "largest_files": [
+    {"path": "resources/views/magma/index.blade.php", "lines": 969},
+    {"path": "app/Services/MagmaService.php", "lines": 415},
+    {"path": "resources/views/layouts/app.blade.php", "lines": 343},
+    {"path": "app/Http/Controllers/MagmaController.php", "lines": 338},
+    {"path": "resources/views/magma/detail.blade.php", "lines": 278}
+  ],
+  "tests": {"present": false, "files": 0, "covers_core_logic": false},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
+  "lockfile": {"present": true, "paths": ["composer.lock"]},
+  "env_template": {"present": true, "path": ".env.example"},
+  "secrets": {"tool": "gitleaks", "hits": []},
+  "client_side_magma": {"found": false, "evidence": ["MAGMA calls only in app/Services/MagmaService.php:86,157 (server); views only link to magma.esdm.go.id as attribution (detail.blade.php:177)"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["app/Http/Controllers/MagmaController.php:157-165", "MagmaController.php:219-225", "MagmaController.php:271-273"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "app/Services/MagmaService.php", "line": 86, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "app/Services/MagmaService.php", "line": 157, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "app/Services/MagmaService.php", "line": 389, "timeout": true, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "public/sw.js", "line": 98},
+    {"file": "resources/views/layouts/app.blade.php", "line": 165},
+    {"file": "resources/views/magma/index.blade.php", "line": 333},
+    {"file": "resources/views/magma/index.blade.php", "line": 744},
+    {"file": "resources/views/magma/detail.blade.php", "line": 273}
+  ],
+  "architecture": {"layers_present": ["routes", "controller", "service (MagmaService)", "Eloquent models", "Blade views", "console commands/scheduler"], "data_logic_inside_ui_or_routes": false, "evidence": ["app/Services/MagmaService.php:132 (fetch/normalise/cache)", "MagmaController.php:42 delegates to service"]},
+  "hardcoded_env_values": [],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": false, "broken": ["composer.json:41-42 setup script runs 'npm install' / 'npm run build' but no package.json exists", "composer.json test script 'php artisan test' with no tests/ dir and no phpunit.xml"]},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": []},
+  "osv": {"db_version": "pinned offline db", "high_or_critical_direct": []},
+  "demo_url_scheme": "none",
+  "docs_dependency_scan_present": false,
+  "notes": [
+    "Laravel 13 app (PHP), Blade + Tailwind CDN + Alpine CDN + Leaflet; PWA with service worker and Web Push (minishlink/web-push).",
+    "No deploy config (no Dockerfile/Procfile/railway/vercel etc.); runtime practices judged on the single runnable Laravel app.",
+    "storage/ directory is not committed at all; Laravel default compiled view path realpath(storage_path('framework/views')) would be false (UNLISTED, not an I20 script/module).",
+    "MAGMA data fetch tries 3 guessed endpoint patterns (MagmaService.php:146-151); docs admit provider returned 403 during development (DOKUMENTASI.md:63-66).",
+    "DatabaseSeeder seeds Inerie with level 'waspada', invented report text, waktu_data_magma now()-2h and status_cache 'segarkan' (DatabaseSeeder.php:22-29); the main card labels fallback as 'Mode Demo' (index.blade.php:22-23) but the map list (MagmaController.php:126-138) shows DB level without a demo label. A cleanup command exists (BersihkanDataDemo.php).",
+    "scc code lines for index.blade.php = 792 (< 800)."
+  ],
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 0 hits; .env.example:61-62,70-71 placeholders only (your_app_id_here etc.); no demo login in README/DOKUMENTASI (app has no login)"},
+    "I2": {"result": "no", "evidence": ".env.example present and lists MAGMA_*, VAPID_* variables"},
+    "I3": {"result": "no", "evidence": "routes/web.php:6-15 has only public pages and 3 push endpoints; no admin routes; admin-like work is artisan commands only"},
+    "I4": {"result": "no", "evidence": "no upload routes in routes/web.php; no file handling in controller"},
+    "I5": {"result": "no", "evidence": "MagmaController.php:157-165, 219-225, 271-273 Validator rules (url, max, numeric between) on all POST inputs; GET kodeGunung used via Eloquent where()->firstOrFail (MagmaController.php:73)"},
+    "I6": {"result": "UNVERIFIABLE", "evidence": "APP_URL cell repeats the GitHub repo link; no separate demo URL"},
+    "I7": {"result": "no", "evidence": "MAGMA login/data only server-side in app/Services/MagmaService.php:86,157; client JS only calls own /api/push/* (layouts/app.blade.php:253, index.blade.php:730,868)"},
+    "I8": {"result": "no", "evidence": "osv.json results [] for composer.lock"},
+    "I9": {"result": "yes", "evidence": "DOKUMENTASI.md:153-162 section 9 lists 'composer audit' but result says 'isi setelah menjalankan perintah di atas' (placeholder); HTML doc line 515 says attached separately, none in repo"},
+    "I10": {"result": "no", "evidence": "semgrep 0 ERROR findings; no deploy config with debug; .env.example APP_DEBUG=true is a local template; TLS verify defaults true (config/services.php:10)"},
+    "I11": {"result": "no", "evidence": "MagmaService.php:117-129 and 172-199 catch RequestException/Throwable with Log and fall back to labelled demo mode; push send wrapped at MagmaService.php:398-410"},
+    "I12": {"result": "no", "evidence": "Guzzle client 'timeout' => 15 at MagmaService.php:48, reused for WebPush at MagmaService.php:365; SW navigation timeout sw.js:70"},
+    "I13": {"result": "no", "evidence": "Silent catches only in best-effort client work: sw.js:98 background cache refresh, layouts/app.blade.php:165 SW pre-registration, index.blade.php:333 localStorage write, index.blade.php:744 location sync, detail.blade.php:273 stored-position marker. Server API failures are logged (MagmaService.php:186-205) and shown as 'Cache Terakhir (Mode Demo)' (index.blade.php:22-23)"},
+    "I14": {"result": "no", "evidence": "MagmaService.php:98 checks token presence; normalisasiRespons MagmaService.php:286-313 uses ?? / isset for every field; non-array json caught by Throwable at :192"},
+    "I15": {"result": "no", "evidence": "Separate service layer app/Services/MagmaService.php; controller delegates (MagmaController.php:42,74); models in app/Models"},
+    "I16": {"result": "no", "evidence": "largest file resources/views/magma/index.blade.php = 792 scc code lines (< 800); largest PHP file MagmaService.php 415 lines"},
+    "I17": {"result": "no", "evidence": "git ls-files: no vendor, node_modules, build output, binaries, archives, IDE folders or logs"},
+    "I18": {"result": "no", "evidence": "MAGMA base URL from env with fallback config/services.php:8; client uses relative /api paths; OSM tiles are public third-party"},
+    "I19": {"result": "no", "evidence": "composer.lock present for the only runtime part"},
+    "I20": {"result": "yes", "evidence": "composer.json:41-42 'setup' script runs 'npm install --ignore-scripts' and 'npm run build' but there is no package.json in the repo (git ls-files); 'test' script (composer.json:50) runs 'php artisan test' with no tests/ and no phpunit.xml"}
+  },
+  "practices_checked": {
+    "P1": {"result": "yes", "evidence": "No deploy config; single runnable Laravel app. Per-IP RateLimiter applied to all three own API routes: MagmaController.php:175 (subscribe 10/min), :234 (update-lokasi 30/min), :282 (uji 3/min), helper MagmaController.php:320-337 using RateLimiter::tooManyAttempts/hit"},
+    "P2": {"result": "no", "evidence": "No security headers set in app code or deploy config; CSRF only via Laravel web-group default (token sent at layouts/app.blade.php:258) = framework default, does not count"},
+    "P3": {"result": "yes", "evidence": "Validator::make rules used by handlers: MagmaController.php:157-165, 219-225, 271-273 with 422 responses"},
+    "P4": {"result": "yes", "evidence": "No deploy config; single app. Logging via Log facade (MagmaService.php:99,118,186,202,399) and report($e) (MagmaController.php:200,332); central exception handler configured for consistent JSON errors on api/* in bootstrap/app.php:22-26 (withExceptions shouldRenderJsonWhen)"},
+    "P5": {"result": "no", "evidence": "No tests/ directory, 0 test cases, 0 assertions"},
+    "P6": {"result": "no", "evidence": "No CI workflow (.github absent), no lint config"},
+    "P7": {"result": "yes", "evidence": "bootstrap/app.php:12 health: '/up' enabled (framework health route)"}
+  },
+  "unlisted": [
+    "storage/ directory not committed; Laravel view compiled path would be invalid on a fresh clone (README run steps never create it).",
+    "trustProxies(at: '*') in bootstrap/app.php:18 trusts X-Forwarded-* from any source (rate-limit keys use request()->ip(), so a client could spoof IP to evade the limit if not behind a sanitising proxy).",
+    "MagmaService constructor assigns config('services.magma.app_id') to a typed string property (MagmaService.php:29-30): TypeError if env unset, crashes every page.",
+    "Endpoint guessing loop (MagmaService.php:146-151) issues up to 3 requests per refresh.",
+    "Legacy app/Console/Kernel.php duplicates the schedule in routes/console.php (unused in Laravel 11+)."
+  ],
+  "flags": [
+    "NO-HISTORY",
+    "DISQUALIFY-REVIEW: MagmaService.php:146-151 tries guessed MAGMA endpoint patterns ('Coba beberapa endpoint pola yang mungkin'); committee to check them against the official API docs. Also config/services.php:11-16 custom User-Agent and curl RESOLVE override after provider WAF/403 (DOKUMENTASI.md:63-66 states no bypass attempted).",
+    "MOCK-DATA: database/seeders/DatabaseSeeder.php:22-29 seeds Inerie level 'waspada' with invented report, waktu_data_magma now()-2h and status_cache 'segarkan'; shown on the map list (MagmaController.php:126-138) without a demo label"
+  ]
+}

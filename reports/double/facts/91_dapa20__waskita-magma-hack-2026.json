@@ -1,0 +1,98 @@
+{
+  "team": "WASKITA",
+  "folder": "91_dapa20__waskita-magma-hack-2026",
+  "row_original": 91,
+  "live_row": 90,
+  "commit": "eb5624f 2026-12-13 19:53:29 +0700",
+  "parts": [
+    {"path": "backend/ (served on Vercel via api/index.py + root requirements.txt)", "stack": "python", "role": "backend"},
+    {"path": "frontend/", "stack": "node", "role": "frontend"}
+  ],
+  "size": {"own_code_files": 60, "own_code_lines": 8414, "generated_or_vendored_excluded": ["frontend/package-lock.json", "frontend/public/geo/*.json (data)", "data/ (seed data)", "docs/security/*.json (audit output)", "Markdown/JSON counted separately"]},
+  "largest_files": [
+    {"path": "frontend/src/components/MapView.jsx", "lines": 721},
+    {"path": "backend/app/main.py", "lines": 658},
+    {"path": "frontend/src/pages/Ringkasan.jsx", "lines": 394},
+    {"path": "frontend/src/pages/Sitrep.jsx", "lines": 390},
+    {"path": "frontend/src/pages/Analog.jsx", "lines": 361}
+  ],
+  "tests": {"present": true, "files": 8, "covers_core_logic": true, "test_cases": 49, "assertions": 115},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
+  "lockfile": {"present": true, "paths": ["frontend/package-lock.json", "requirements.txt (== pins except numpy<2)", "backend/requirements.txt (all == pins)"]},
+  "env_template": {"present": true, "path": ".env.example"},
+  "secrets": {"tool": "gitleaks", "hits": [], "notes": "0 gitleaks hits. Local docker DB user/pass placeholder in docker-compose.yml:6-7, backend/app/config.py:31 default, .env.example:9 (local dev only, not a live credential)."},
+  "client_side_magma": {"found": false, "evidence": ["frontend/src/pages/Laporan.jsx:7,238 only an <a href> source link to the MAGMA VAR endpoint, no fetch, no credentials", "frontend/src/api.js:16 fetches own /api only"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["backend/app/main.py:200,234,279-281,442-446,510,624-625 Query bounds/max_length/pattern", "backend/app/security.py:145-155 volcano code validated against DB", "backend/app/security.py:121-137 non-GET and >1MB body rejected"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "backend/app/magma/client.py", "line": 52, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/app/ingest/geo.py", "line": 40, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "frontend/src/api.js", "line": 16, "timeout": false, "error_handled": true, "response_checked": true},
+    {"file": "frontend/src/components/MapView.jsx", "line": 165, "timeout": false, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "frontend/src/components/MapView.jsx", "line": 173},
+    {"file": "frontend/src/pages/Sitrep.jsx", "line": 64}
+  ],
+  "architecture": {"layers_present": ["routes (main.py)", "analysis/ service layer", "magma/ client", "ingest/ ETL", "parse/", "models/db", "security middleware", "frontend api hook"], "data_logic_inside_ui_or_routes": false, "evidence": ["backend/app/main.py:24-38 imports analysis/ and security modules", "backend/app/main.py:456-478 reports route builds a query inline (thin)"]},
+  "hardcoded_env_values": [
+    {"file": "backend/app/ingest/geo.py", "line": 23, "value_kind": "MAGMA host URL hard-coded, ignores settings.magma_base_url"},
+    {"file": "backend/app/config.py", "line": 182, "value_kind": "MAGMA base URL default, overridable via env (not a mistake)"},
+    {"file": "backend/app/main.py", "line": 74, "value_kind": "CORS localhost allowlist (not a mistake)"},
+    {"file": "frontend/src/pages/Laporan.jsx", "line": 7, "value_kind": "MAGMA source link (attribution link, not a mistake)"}
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": []},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [], "notes": "0 ERROR findings; 1 PartialParsing error on frontend/src/pages/Laporan.jsx:277 ('&' in JSX text, valid JSX, parser quirk)"},
+  "osv": {"db_version": "pinned offline db (see reports/tool_output)", "high_or_critical_direct": [], "high_or_critical_transitive": [{"package": "anyio 4.9.0", "id": "GHSA-82r6-8w77-94w6 (CRITICAL)"}, {"package": "certifi 2026.7.22", "id": "GHSA-6q48-6c7w-9gw2 (CRITICAL)"}], "sources": ["requirements.txt", "backend/requirements.txt"]},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "deploy_config": "vercel.json (buildCommand frontend, rewrites /api/* -> api/index.py which imports backend app.main); also Dockerfile + docker-compose/Caddy (deploy profile)",
+  "notes": [
+    "Live app (Vercel) reads Postgres (Neon) only; MAGMA is called only by CLI ingest scripts (app.ingest.seed/geo) server-side.",
+    "MagmaClient: token reuse in DB, 1x/hour login cooldown, throttle 1.1 s, 429 Retry-After, 5xx retry with backoff, timeout 30s/connect 10s.",
+    "Rate limiter is in-memory per process (per serverless instance on Vercel); wired on all /api paths.",
+    "README/components.md claim no proprietary services, but the Dampak page embeds a Google Earth Engine app (frontend/src/pages/Dampak.jsx:8,111) and Google Fonts (frontend/index.html:12); components.md:81-89 does document GEE.",
+    "docs/security/SUMMARY.md claims pip-audit 0 findings; osv (pinned) finds 2 critical transitive (UNLISTED per ruling, covered by I8)."
+  ],
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 0 hits; only local docker DB placeholder waskita/waskita in docker-compose.yml:6-7, config.py:186 default; .env.example:5-6 MAGMA values empty; no demo login in README"},
+    "I2": {"result": "no", "evidence": ".env.example:1-26 lists MAGMA_APP_ID, MAGMA_SECRET_KEY, DATABASE_URL etc. with no real values"},
+    "I3": {"result": "no", "evidence": "backend/app/main.py:162-658 only public GET read routes; no admin routes; security.py:123 rejects non-GET on /api"},
+    "I4": {"result": "no", "evidence": "no upload routes in main.py (all GET); ApiGuardMiddleware rejects bodies > 1MB and non-GET (security.py:121-137)"},
+    "I5": {"result": "no", "evidence": "main.py:200,234,279-281,442-446,510,622-625 Query bounds/pattern/max_length; security.py:145-155 code validated against DB; main.py:450 start>end check"},
+    "I6": {"result": "no", "evidence": "APP_URL https://waskita-magma-hack-2026.vercel.app/ is HTTPS"},
+    "I7": {"result": "no", "evidence": "frontend/src/api.js:3,16 calls own /api only; Laporan.jsx:7,238 is only an anchor link to MAGMA, no fetch, no credentials; MAGMA calls in backend/app/magma/client.py"},
+    "I8": {"result": "yes", "evidence": "osv.json: anyio 4.9.0 GHSA-82r6-8w77-94w6 CRITICAL and certifi 2026.7.22 GHSA-6q48-6c7w-9gw2 CRITICAL, transitive from runtime requirements.txt (Vercel) and backend/requirements.txt (via httpx/fastapi)"},
+    "I9": {"result": "no", "evidence": "docs/security/SUMMARY.md:1-30 + pip-audit.json + npm-audit.json present"},
+    "I10": {"result": "no", "evidence": "semgrep 0 ERROR findings; CORS main.py:72-82 explicit localhost origins, no credentials flag; no debug mode"},
+    "I11": {"result": "no", "evidence": "client.py:165-168 raises MagmaError on >=400, 199-207 transport errors retried then MagmaError; seed.py:143-155 and 281-285 handle MagmaError; geo.py:58 handles httpx.HTTPError; frontend api.js:26 sets error state"},
+    "I12": {"result": "no", "evidence": "client.py:54 httpx.Timeout(30.0, connect=10.0); geo.py:40 timeout=20.0; frontend only calls own API/static assets"},
+    "I13": {"result": "no", "evidence": "Read all catches: MapView.jsx:173 .catch(()=>{}) on own static GeoJSON overlay layer (optional map layer, no data claim; borderline, see unlisted); Sitrep.jsx:35/64 localStorage best-effort; client.py:40,222 parse fallbacks; load.py:49 tz fallback to default; main.py:58 logs warning. No API/data path returns empty data after a hidden failure"},
+    "I14": {"result": "no", "evidence": "seed.py:60-66,84 and load.py:93-110,149-160 use .get()/or {} and isinstance checks; geo.py:49-53 guarded. Only client.py:111 body['token'] after a 200 login (contract field; failure is a loud crash in a CLI, noted)"},
+    "I15": {"result": "no", "evidence": "service layer backend/app/analysis/{analog,impact,series,sitrep,timemachine}.py, magma/client.py, ingest/*, imported by main.py:24-38; frontend data via api.js useApi hook"},
+    "I16": {"result": "no", "evidence": "largest own file MapView.jsx 721 raw lines, main.py 658 raw lines; none >800 scc code lines"},
+    "I17": {"result": "no", "evidence": "git ls-files: no node_modules/dist/build/logs/IDE folders; data/seed/*.gz and frontend/public/geo/*.json are data the app reads; docs/security/*.json are audit outputs"},
+    "I18": {"result": "yes", "evidence": "backend/app/ingest/geo.py:23 MY_LOCATION_URL = MAGMA host hard-coded with no override (bypasses settings.magma_base_url used in client.py:53); README documents running it (python -m app.ingest.geo). Borderline: one ingest script"},
+    "I19": {"result": "no", "evidence": "frontend/package-lock.json; backend/requirements.txt all == pins; root requirements.txt == pins except numpy<2 (single range)"},
+    "I20": {"result": "no", "evidence": "vercel.json -> api/index.py:10 imports backend app.main (exists); Dockerfile:30 CMD uvicorn app.main:app --app-dir backend (exists); backend/Dockerfile CMD app.main:app with COPY app; README commands app.ingest.seed/geo/load all exist; run.ps1 exists"}
+  },
+  "practices_checked": {
+    "P1": {"result": "yes", "evidence": "backend/app/security.py:66-115 RateLimitMiddleware 120 req/min per IP on all /api paths, added at backend/app/main.py:84; live deploy vercel.json:5 routes /api/* to api/index.py:10 which imports this app (in-memory per instance)"},
+    "P2": {"result": "yes", "evidence": "backend/app/security.py:28-56 SecurityHeadersMiddleware sets CSP, nosniff, X-Frame-Options, Referrer-Policy, HSTS; added main.py:83; deployed via vercel.json -> api/index.py (applies to /api responses)"},
+    "P3": {"result": "yes", "evidence": "backend/app/main.py:200,234,279-281,442-446,510,622-625 typed FastAPI Query params with ge/le/max_length/pattern; date types parsed by FastAPI"},
+    "P4": {"result": "no", "evidence": "no @app.exception_handler or error middleware in main.py; logging only at main.py:59-60 (startup warning). Frontend ErrorBoundary.jsx is UI, not a central API error handler"},
+    "P5": {"result": "yes", "evidence": "backend/tests/*.py: 49 test cases, ~115 assertions, import app.main / app.parse.seismic / app.magma.client / app.analysis.* (e.g. test_security.py:17-23, test_parser.py 14 cases 47 asserts)"},
+    "P6": {"result": "no", "evidence": "no .github/ or other CI config; no lint config"},
+    "P7": {"result": "yes", "evidence": "backend/app/main.py:162-169 GET /api/health returns status, offline_mode"}
+  },
+  "unlisted": [
+    "frontend/src/components/MapView.jsx:165-173: GeoJSON overlay fetch (incl. KRB hazard zones) fails silently (r.ok false -> null, .catch(()=>{})); layer just does not render with no error message. Judged optional overlay on own static assets, not I13.",
+    "In-memory rate limiter trusts first X-Forwarded-For value (security.py:80-82), spoofable; per serverless instance.",
+    "docs/security/SUMMARY.md claims 0 vulnerabilities while osv finds 2 critical transitive (no extra point per ruling).",
+    "README.md:76 documents an absolute local Windows path (docs only)."
+  ],
+  "flags": ["PROPRIETARY"],
+  "flag_notes": {"PROPRIETARY": "Google Earth Engine app embedded via iframe (frontend/src/pages/Dampak.jsx:8,111; documented docs/components.md:81-89); Google Fonts (frontend/index.html:12, documented components.md:69-72 with local alternative); hosting Vercel + Neon. README claims no proprietary services."}
+}

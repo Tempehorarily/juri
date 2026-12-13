@@ -1,0 +1,399 @@
+{
+  "team": "Let Lumpoe",
+  "folder": "8_drive",
+  "row_original": 8,
+  "live_row": 8,
+  "commit": "drive/zip",
+  "source_url": "https://drive.google.com/drive/folders/16DK23bWhCN_s1BLBbB0dlPyB5Sq45i0_",
+  "parts": [
+    {
+      "path": "Tim-Let Lumpoe/magma-backend_extracted/magma-backend",
+      "stack": "node",
+      "role": "backend"
+    },
+    {
+      "path": "Tim-Let Lumpoe/magma-app_extracted/magma-app",
+      "stack": "node",
+      "role": "frontend"
+    }
+  ],
+  "size": {
+    "own_code_files": 55,
+    "own_code_lines": 14192,
+    "generated_or_vendored_excluded": [
+      "package-lock.json (both parts)",
+      "magma-app.zip / magma-backend.zip (originals of the already-extracted source)",
+      "Dokumentasi PDF and .docx files (docs)"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "magma-app/src/pages/Peta.jsx",
+      "lines": 1692,
+      "scc_code": 1594
+    },
+    {
+      "path": "magma-app/src/data/volcano38Data.js",
+      "lines": 1280,
+      "scc_code": 1256,
+      "note": "data table"
+    },
+    {
+      "path": "magma-app/src/pages/GunungApi.jsx",
+      "lines": 1036,
+      "scc_code": 996
+    },
+    {
+      "path": "magma-app/src/pages/Beranda.jsx",
+      "lines": 891,
+      "scc_code": 855
+    },
+    {
+      "path": "magma-app/src/pages/Belajar.jsx",
+      "lines": 801,
+      "scc_code": 752
+    }
+  ],
+  "tests": {
+    "present": false,
+    "files": 0,
+    "covers_core_logic": false
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": true
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "magma-backend/package-lock.json",
+      "magma-app/package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": "magma-backend/.env.example, magma-app/.env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [
+      {
+        "file": "magma-app/src/context/SigapContext.jsx",
+        "line": 22,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "false positive: localStorage key name constant"
+      },
+      {
+        "file": "magma-app/src/context/SigapContext.jsx",
+        "line": 24,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "false positive: localStorage key name constant"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "magma-app/src/api/client.js:3 API_BASE = VITE_API_BASE || '/api' (own backend proxy)",
+      "magma-app/src/pages/LoginStakeholder.jsx:207,220 only placeholders naming backend env vars; form posts to own backend /api/login/stakeholder which is disabled in production (magmaRoutes.js:29-31)"
+    ]
+  },
+  "public_admin_routes": [
+    {
+      "path": "POST /api/system/cache/clear",
+      "evidence": "magma-backend/src/routes/systemRoutes.js:43 no auth, clears server cache; not called by the frontend (operator function)"
+    },
+    {
+      "path": "DELETE /api/system/history/location",
+      "evidence": "systemRoutes.js:191 wipes the shared server-side location history, no auth"
+    },
+    {
+      "path": "POST /api/system/notifications/check-now",
+      "evidence": "systemRoutes.js:265 triggers upstream polling, no auth"
+    }
+  ],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "magmaRoutes.js:320-328 lat/lng numeric + Indonesia bounds, 400 on failure",
+      "systemRoutes.js:67-70 lat/lng bounds",
+      "systemRoutes.js:160 lat/lng numeric",
+      "systemRoutes.js:206 name/lat/lng",
+      "systemRoutes.js:245 push subscription endpoint present",
+      "bmkg.js:35-38 regex allow-list for shakemap filename"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "magma-backend/src/services/upstream.js",
+      "line": 77,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "magma-backend/src/services/upstream.js",
+      "line": 181,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "magma-backend/src/services/bmkg.js",
+      "line": 13,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "magma-backend/src/services/bmkg.js",
+      "line": 44,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "magma-backend/src/services/notifications.js",
+      "line": 82,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "web-push library send, inside try/catch"
+    },
+    {
+      "file": "magma-app/src/api/client.js",
+      "line": 47,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "magma-app/src/api/client.js",
+      "line": 136,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "caller LoginStakeholder.jsx:68-90 try/catch"
+    },
+    {
+      "file": "magma-app/src/api/cap.js",
+      "line": 84,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "magma-app/src/lib/windRouting.js",
+      "line": 380,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "magma-app/src/pages/Peta.jsx",
+      "line": 260,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "Photon geocoder"
+    },
+    {
+      "file": "magma-app/src/pages/Peta.jsx",
+      "line": 275,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "Nominatim geocoder"
+    }
+  ],
+  "empty_catch_sites": [],
+  "architecture": {
+    "layers_present": [
+      "backend routes (src/routes)",
+      "backend services (upstream, cache, store, bmkg, volcanoMap, notifications)",
+      "frontend api client (src/api)",
+      "frontend lib/hooks/context",
+      "pages/components"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "magmaRoutes.js:7-25 thin proxy delegating to services/upstream.js",
+      "magma-app/src/api/client.js central fetch layer",
+      "Peta.jsx:244-290 geocoding fetch inside a page (minor exception)"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "magma-app/vercel.json",
+      "line": 3,
+      "value_kind": "own backend URL in Vercel rewrite (deploy config; client code itself uses VITE_API_BASE override, client.js:3) - not counted"
+    },
+    {
+      "file": "magma-app/vite.config.js",
+      "line": 11,
+      "value_kind": "dev proxy to localhost:4000 - dev only, not counted"
+    },
+    {
+      "file": "magma-backend/src/config.js",
+      "line": 10,
+      "value_kind": "MAGMA base URL with env override - not counted"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": [],
+    "notes": "backend start: node src/server.js exists; server.js and api/index.js re-export src/server.js; frontend vite scripts; index.html -> src/main.jsx exists"
+  },
+  "semgrep": {
+    "rules_version": "semgrep 1.180.0, pinned tools/semgrep-rules",
+    "findings": [],
+    "errors": [
+      "syntax error parsing Peta.jsx",
+      "syntax error parsing Beranda.jsx"
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline npm db (osv-scalibr cache)",
+    "high_or_critical_direct": [],
+    "scanned": "84 backend + 206 frontend packages, 0 vulns"
+  },
+  "demo_url_scheme": "none",
+  "demo_url_as_written": "magma-app-ten.vercel.app",
+  "docs_dependency_scan_present": true,
+  "notes": [
+    "Submission is a Drive folder with magma-app.zip and magma-backend.zip, already extracted to *_extracted/ folders; zips contain no node_modules/dist.",
+    "Docs: Dokumentasi_SIGAP_Let_Lumpoe.pdf (27 pages), section 4.4 (p.10) shows npm audit output for frontend and backend (0 vulnerabilities). Section 5.3 discloses AI tools (Google Antigravity/Gemini, Claude). Chapter VI lists components and licences, including Google Maps satellite layer.",
+    "frontend README links DOKUMENTASI_LOMBA.md which is not in the submission (docs link only, not a run command).",
+    "I16: Peta.jsx has 1594 scc code lines; JSX total is 9332 code lines, so the file is 17% of own JSX (11% of JS+JSX). Read as 'file >= 25% of own code in that language' -> not met. If the juror reads the 25% as the language's share of own code (JSX = 63%), I16 would be yes.",
+    "Client fetchJson (client.js:29-94) silently substitutes local fallback data (data/fallbackData.js) when the backend fails, sets fetchedAt to now (client.js:33); isFallback is not rendered in any JSX. FALLBACK_BMKG carries source 'BMKG (Simulasi/Cadangan Lokal)'.",
+    "Express 4 async handlers in systemRoutes.js have no try/catch, but the service functions they call catch internally.",
+    "CORS reflects any origin when ALLOWED_ORIGIN unset (server.js:15-18), no credentials.",
+    "14 Dec ruling: I13 strict."
+  ],
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 2 hits at SigapContext.jsx:22,24 are localStorage key names (read); .env.example values empty; no hard-coded login"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": "magma-backend/.env.example and magma-app/.env.example present (read)"
+    },
+    "I3": {
+      "result": "yes",
+      "evidence": "magma-backend/src/routes/systemRoutes.js:43 POST /api/system/cache/clear clears the server cache with no auth; also :191 DELETE /history/location wipes shared history"
+    },
+    "I4": {
+      "result": "N/A",
+      "evidence": "no upload routes in backend (read routes/*.js)"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "magmaRoutes.js:320-328 and systemRoutes.js:67-70,160,206 validate lat/lng/name before use; bmkg.js:35-38 filename allow-list"
+    },
+    "I6": {
+      "result": "UNVERIFIABLE",
+      "evidence": "APP_URL 'magma-app-ten.vercel.app' written without scheme"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "frontend calls only own /api (client.js:3,47); LoginStakeholder.jsx:207,220 are placeholders; no MAGMA host/keys in client"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json: 0 vulnerabilities over 290 packages in both lockfiles"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "Dokumentasi_SIGAP_Let_Lumpoe.pdf section 4.4 (p.10): npm audit output for both parts"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep.json 0 findings (2 parse errors); CORS without credentials (server.js:15-18)"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "upstream.js:76-94,180-267 and bmkg.js:12-32,43-64 catch and return fallbacks; proxyUpstream try/catch magmaRoutes.js:12-24; Peta.jsx:253-289 try/catch; LoginStakeholder.jsx:68-90 try/catch"
+    },
+    "I12": {
+      "result": "yes",
+      "evidence": "magma-app/src/pages/Peta.jsx:260 and :275 fetch to Photon/Nominatim with no AbortController/timeout; client.js:136 login fetch without timeout"
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "magma-backend/src/services/notifications.js:83-87 catch drops every web-push error except 404/410 with no log or record (strict ruling 14 Dec)"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "bmkg.js:74-76 optional chaining + defaults; upstream.js:96-101,220-228 JSON parse guarded; volcanoMap.js:59 type check; Peta.jsx:76 default param for features"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "backend routes delegate to services/ (magmaRoutes.js:7-25 -> upstream.js); frontend uses api/client.js, lib/, hooks/. Minor exception: Peta.jsx:244-290 geocoding fetch in page"
+    },
+    "I16": {
+      "result": "no",
+      "evidence": "scc: Peta.jsx 1594 code lines (>800) but only 17% of own JSX code (9332); 25% share not met. See notes for the other reading"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "zips are the submission itself and contain only source (unzip -l: 62 and 24 files, no node_modules/dist/logs/IDE)"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "config.js:10 MAGMA base with env override; client.js:3 VITE_API_BASE override; vercel.json:3 backend URL is deploy config, vite.config.js:11 dev proxy"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json in both parts"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "backend package.json start -> src/server.js exists; api/index.js imports ../src/server.js exists; frontend vite scripts, index.html -> src/main.jsx"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "no inbound rate limiter in server.js or routes; the 1-login/hour rule (upstream.js:42-63) is outbound"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "no helmet/security headers/CSRF in server.js; vercel.json has no headers"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "manual numeric+bounds checks on query/body applied in handlers: magmaRoutes.js:320-328 (400 on out-of-range lat/lng), systemRoutes.js:67-70, :160, :206; no schema library"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "server.js:21-28 request logging middleware; server.js:60-64 central error handler with consistent JSON error; proxyUpstream logs errors magmaRoutes.js:22"
+    },
+    "P5": {
+      "result": "no",
+      "evidence": "no test files (0 test cases, 0 assertions)"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no CI workflow; only eslint.config.js"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "server.js:46-48 GET /health returns status ok"
+    }
+  },
+  "unlisted": [
+    "Client silently substitutes bundled fallback/simulated data when the backend fails, stamped with the current time (client.js:29-94, :33); fallback not visibly flagged (isFallback unused in UI).",
+    "POST /api/system/notifications/subscribe stores the whole request body as a subscription with only an endpoint presence check (systemRoutes.js:243-254).",
+    "Several filter routes forward req.query to MAGMA unvalidated (e.g. magmaRoutes.js:95-101).",
+    "VAPID_* and ALLOWED_ORIGIN env vars read in config.js/server.js are not listed in .env.example.",
+    "Shared global state (watchlist, location history, push subscriptions) in one JSON file with no per-user separation; on Vercel stored in /tmp (ephemeral).",
+    "Large page components (Peta.jsx 1594, GunungApi.jsx 996 code lines)."
+  ],
+  "flags": [
+    "PROPRIETARY: Google Maps satellite tiles used directly (Peta.jsx:955, Beranda.jsx:712), documented in PDF chapter VI table 8 with OSM as alternative basemap",
+    "MOCK-DATA (review): fallback/simulated disaster data (data/fallbackData.js, e.g. FALLBACK_BMKG source 'BMKG (Simulasi/Cadangan Lokal)') served silently with current timestamp when the backend fails (client.js:29-94)"
+  ]
+}

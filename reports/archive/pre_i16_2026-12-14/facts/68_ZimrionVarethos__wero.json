@@ -1,0 +1,107 @@
+{
+  "team": "Baru Selesai UAS Berangkat Ke Bandung",
+  "folder": "68_ZimrionVarethos__wero",
+  "row_original": 68,
+  "live_row": 67,
+  "commit": "d1435a4 2026-12-13 22:20:36 +0700 (shallow)",
+  "parts": [
+    {"path": "web/", "stack": "node", "role": "fullstack"},
+    {"path": "lib/ (+android/, ios/)", "stack": "flutter", "role": "mobile"},
+    {"path": "supabase/", "stack": "other", "role": "backend"}
+  ],
+  "size": {"own_code_files": 330, "own_code_lines": 39800, "generated_or_vendored_excluded": ["web/public/app/ (Flutter web build output, main.dart.js 152k lines)", "web/public/wero.apk", "lib/data/geology_guides_data.dart (generated)", "package-lock.json", "pubspec.lock"]},
+  "largest_files": [
+    {"path": "web/src/components/landing/DisasterScene.tsx", "lines": 614},
+    {"path": "web/src/components/admin/ui.tsx", "lines": 525},
+    {"path": "web/src/components/MagmaMonitor.tsx", "lines": 439},
+    {"path": "lib/screens/explore_screen.dart", "lines": 429},
+    {"path": "web/src/app/page.tsx", "lines": 386}
+  ],
+  "tests": {"present": true, "files": 28, "covers_core_logic": true},
+  "ci_or_lint": {"ci": true, "lint_or_format_config": true},
+  "lockfile": {"present": true, "paths": ["pubspec.lock", "web/package-lock.json"]},
+  "env_template": {"present": true, "path": "web/.env.example; .env.example"},
+  "secrets": {"tool": "gitleaks", "hits": [{"file": "lib/services/notification_dismiss_service.dart", "line": 6, "kind": "generic-api-key", "real_or_placeholder": "false positive: SharedPreferences key name"}]},
+  "client_side_magma": {"found": false, "evidence": ["lib/services/magma_service.dart:30 calls own backend /api/magma/*", "web/src/lib/magma/client.ts:1 server-only", "lib/screens/activity/widgets/official_highlight_cards.dart:244 host allowlist for opening source links only"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["web/src/lib/http.ts:11 boundedJson size limit", "web/src/lib/admin/evac-input.ts:24 parseEvacInput", "web/src/app/api/broadcast/route.ts:47-53", "lib/services/community_storage_service.dart:25-28 type+size"], "upload_limits": "both"},
+  "outbound_calls": [
+    {"file": "web/src/lib/magma/client.ts", "line": 108, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "web/src/lib/magma/client.ts", "line": 63, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "web/src/app/api/bmkg/route.ts", "line": 33, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "web/src/app/api/bmkg/cron/route.ts", "line": 28, "timeout": false, "error_handled": true, "response_checked": true},
+    {"file": "web/src/app/api/assistant/chat/route.ts", "line": 31, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "web/src/app/api/geocode/route.ts", "line": 95, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "web/src/app/api/weather/kemayoran/route.ts", "line": 5, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "web/src/lib/fcm.ts", "line": 188, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "lib/services/magma_service.dart", "line": 30, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "lib/services/bmkg_alert_service.dart", "line": 41, "timeout": true, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "lib/services/bmkg_alert_service.dart", "line": 80},
+    {"file": "lib/services/bmkg_alert_service.dart", "line": 97},
+    {"file": "lib/core/providers/operations_providers.dart", "line": 154},
+    {"file": "lib/core/providers/community_providers.dart", "line": 186},
+    {"file": "web/src/app/api/demo/credentials/route.ts", "line": 27}
+  ],
+  "architecture": {"layers_present": ["Next.js API routes", "web/src/lib (magma client/cache, bmkg, admin session, db)", "Flutter screens/widgets", "Flutter providers (Riverpod)", "Flutter services", "Flutter models", "Supabase migrations + RLS"], "data_logic_inside_ui_or_routes": false, "evidence": ["web/src/lib/magma/client.ts:87", "lib/services/magma_service.dart:25", "some routes keep SQL inline, e.g. web/src/app/api/shelters/route.ts, but service layer exists"]},
+  "hardcoded_env_values": [
+    {"file": "web/src/lib/magma/client.ts", "line": 7, "value_kind": "MAGMA base URL, no env override"},
+    {"file": "lib/core/config/app_config.dart", "line": 28, "value_kind": "own backend URL as String.fromEnvironment default (overridable, not a mistake)"}
+  ],
+  "junk_committed": [
+    {"path": "web/public/wero.apk", "kind": "built APK (77 MB)"},
+    {"path": "web/public/app/", "kind": "Flutter web build output (main.dart.js, canvaskit.wasm)"}
+  ],
+  "entry_points_resolve": {"ok": true, "broken": []},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": []},
+  "osv": {"db_version": "pinned offline", "high_or_critical_direct": []},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "notes": [
+    "Deployed part: web/ Next.js on Vercel (docs/DEPLOYMENT.md:4 Root Directory = web; web/vercel.json is {}). Flutter web build is served from web/public/app.",
+    "Rate limit only on /api/assistant/chat and /api/geocode.",
+    "MAGMA access is server-side with shared PostgreSQL cache, token reuse, lease and request budget (web/src/lib/magma/client.ts:36-131).",
+    "Demo login: /api/demo/credentials returns the shared citizen demo login from server env to any visitor; not in the source tree, so not I1."
+  ],
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks only hit lib/services/notification_dismiss_service.dart:6 = SharedPreferences key name (false positive). Supabase publishable key default lib/core/config/app_config.dart:18 is public by design. Demo password only in env (web/src/lib/web-demo.ts:12), test files use placeholder."},
+    "I2": {"result": "no", "evidence": "web/.env.example and .env.example present with placeholder values"},
+    "I3": {"result": "no", "evidence": "all admin routes call requireAdmin (web/src/lib/admin/session.ts:115), e.g. web/src/app/api/shelters/route.ts:16,50, broadcast/route.ts:14,42,141; cron routes check CRON_SECRET (magma/cron/route.ts:6, bmkg/cron/route.ts:24)"},
+    "I4": {"result": "no", "evidence": "only upload is Supabase storage, policy for authenticated own folder supabase/migrations/20261014000900_storage_policies.sql:7-13"},
+    "I5": {"result": "no", "evidence": "boundedJson size limit web/src/lib/http.ts:11-20; parseEvacInput bounds web/src/lib/admin/evac-input.ts:24-43; upload type+size lib/services/community_storage_service.dart:25-28; code regex web/src/lib/magma/client.ts:135"},
+    "I6": {"result": "no", "evidence": "APP_URL https://wero-mu.vercel.app/"},
+    "I7": {"result": "no", "evidence": "Flutter calls own backend only (lib/services/magma_service.dart:30); MAGMA login and token in server-only web/src/lib/magma/client.ts:1,58-70; client host set at official_highlight_cards.dart:244 is a link allowlist"},
+    "I8": {"result": "no", "evidence": "osv-scanner: 0 vulns"},
+    "I9": {"result": "no", "evidence": "docs/audits/README.md:1-8 with npm-audit.json, pub-advisories.json, dependency-scan.json"},
+    "I10": {"result": "no", "evidence": "semgrep 0 ERROR findings (1 parse error BmkgLiveCard.tsx); DB TLS rejectUnauthorized true web/src/lib/db.ts:44-47; CORS * without credentials"},
+    "I11": {"result": "no", "evidence": "all outbound calls in try/catch with error status: magma/client.ts:105-130, bmkg/route.ts:96-113, bmkg/cron/route.ts:82-91, assistant/chat/route.ts:41"},
+    "I12": {"result": "yes", "evidence": "web/src/app/api/bmkg/cron/route.ts:28-34 fetch to data.bmkg.go.id with no signal/timeout (all other calls have AbortSignal.timeout; borderline, one call)"},
+    "I13": {"result": "yes", "evidence": "lib/services/bmkg_alert_service.dart:80 and :97 catch (_) {} on BMKG failures, :111 returns [] when no cache; lib/screens/statistics_screen.dart:132-138 then shows 'Belum ada gempa di kategori ini' (empty state, not error) so the failure is hidden. Similar: lib/core/providers/operations_providers.dart:154 swallow then cache (may be empty) without stale label."},
+    "I14": {"result": "no", "evidence": "MAGMA responses normalized with shape checks web/src/lib/magma/types.ts:45-93; BMKG optional chaining bmkg/route.ts:43; assistant data.candidates?.. checked route.ts:39-40"},
+    "I15": {"result": "no", "evidence": "separate layers: web/src/lib/magma/client.ts, web/src/lib/bmkg.ts, lib/services/*.dart, lib/core/providers/*.dart; some routes keep SQL inline (shelters/route.ts) but a service layer exists"},
+    "I16": {"result": "no", "evidence": "largest own-code file web/src/components/landing/DisasterScene.tsx 614 raw lines (<800)"},
+    "I17": {"result": "yes", "evidence": "web/public/wero.apk (built APK, 77 MB) and web/public/app/ (Flutter web build output main.dart.js, canvaskit.wasm) committed"},
+    "I18": {"result": "yes", "evidence": "web/src/lib/magma/client.ts:7 const BASE = MAGMA base URL hard-coded, no env override (own backend URL in lib/core/config/app_config.dart:26-29 is overridable, not counted)"},
+    "I19": {"result": "no", "evidence": "pubspec.lock and web/package-lock.json present"},
+    "I20": {"result": "no", "evidence": "web/package.json scripts (next, eslint, ../scripts/audit-dependencies.cjs, tests/*.test.cjs) all exist; README commands web/scripts/mobile-config.cjs, sync-flutter-web.cjs, migrate-magma.cjs, scripts/build-client-web.ps1, update-mobile-demo.ps1 exist"}
+  },
+  "practices_checked": {
+    "P1": {"result": "no", "evidence": "enforceRateLimit (web/src/lib/request-limits.ts:6) used only in web/src/app/api/assistant/chat/route.ts:23-25 and web/src/app/api/geocode/route.ts:65; not on general API"},
+    "P2": {"result": "yes", "evidence": "web/next.config.ts:9-14 headers() sets X-Content-Type-Options, Referrer-Policy, X-Frame-Options on /:path*; deployed Next app on Vercel (docs/DEPLOYMENT.md:4 Root Directory = web)"},
+    "P3": {"result": "yes", "evidence": "typed validator with bounds web/src/lib/admin/evac-input.ts:24-43 used at web/src/app/api/shelters/route.ts:52 and shelters/[id]/route.ts:18; enum/length checks broadcast/route.ts:47-53"},
+    "P4": {"result": "yes", "evidence": "central errorResponse web/src/lib/admin/session.ts:127-138 (HttpError->status, DB errors mapped, console.error logging) used by most routes, e.g. shelters/route.ts:43, broadcast/route.ts:36; deployed part web/ on Vercel"},
+    "P5": {"result": "yes", "evidence": "web/tests/*.test.cjs: 45 node:test cases, 147 assert calls, compile and call own modules (web/tests/cache.test.cjs:10-40 on src/lib/magma/client.ts); test/*.dart: ~60 test/testWidgets cases, 277 expect calls (test/magma_service_test.dart imports package:wero/services/magma_service.dart)"},
+    "P6": {"result": "yes", "evidence": ".github/workflows/build_ios.yml 'Run Static Analysis' flutter analyze and 'Run Unit & Widget Tests' flutter test (continue-on-error) on push to main"},
+    "P7": {"result": "no", "evidence": "no health/readiness route in web/src/app/api/*; /api/config is a config endpoint"}
+  },
+  "unlisted": [
+    "GET /api/demo/credentials (web/src/app/api/demo/credentials/route.ts:7) hands the shared citizen demo login to any visitor; deliberate and documented (README), value not in repo",
+    "Duplicate Android MainActivity in com/wero/wero and com/siagaku/wero",
+    "Some route handlers hold SQL inline instead of in lib/ (e.g. web/src/app/api/shelters/route.ts)"
+  ],
+  "flags": ["PROPRIETARY", "NO-HISTORY"],
+  "proprietary_detail": "Firebase Cloud Messaging (pubspec.yaml:29-30, web/src/lib/fcm.ts; optional, default NOTIFICATION_PROVIDER=inbox), Mapbox optional (MAP_PROVIDER, default osm), Gemini optional (AI_PROVIDER=offline default). Alternatives documented in web/.env.example and AI_USAGE.md.",
+  "score": {"M": 4, "P": 5, "formula": "5 + min(5,5) - 4", "value": 6}
+}

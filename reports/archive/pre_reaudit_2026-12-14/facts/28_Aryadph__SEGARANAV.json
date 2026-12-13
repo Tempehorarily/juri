@@ -1,0 +1,145 @@
+{
+  "team": "The Blackest Anomaly V2",
+  "folder": "28_Aryadph__SEGARANAV",
+  "row_original": 28,
+  "live_row": 27,
+  "commit": "593eb57 2026-12-13 14:23:33 +0000 (shallow clone)",
+  "parts": [
+    {"path": "backend", "stack": "python", "role": "backend"},
+    {"path": "frontend", "stack": "node", "role": "frontend"},
+    {"path": "mobile", "stack": "other", "role": "mobile"}
+  ],
+  "size": {
+    "own_code_files": 20,
+    "own_code_lines": 2900,
+    "generated_or_vendored_excluded": [
+      "backend/magma_snapshot.json (data snapshot, 1750 JSON lines)",
+      "mobile/Resources/Raw/wwwroot/* (byte-identical copy of frontend/, diff -r shows no difference)",
+      "mobile/Resources/Styles/*.xaml, Platforms/* (MAUI template boilerplate)"
+    ]
+  },
+  "largest_files": [
+    {"path": "frontend/script.js", "lines": 1194},
+    {"path": "mobile/Resources/Raw/wwwroot/script.js", "lines": 1194},
+    {"path": "backend/main.py", "lines": 377},
+    {"path": "frontend/offline_guard.js", "lines": 243},
+    {"path": "backend/geo_engine.py", "lines": 188}
+  ],
+  "tests": {"present": false, "files": 0, "covers_core_logic": false},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
+  "lockfile": {"present": false, "paths": [], "note": "backend/requirements.txt pins 4 of 5 deps with ==, shapely>=2.1.0 is a range; mobile csproj uses $(MauiVersion) from SDK + Logging.Debug 8.0.1"},
+  "env_template": {"present": true, "path": ".env.example (uses MAGMA_API_URL while code reads MAGMA_BASE_URL; ALLOWED_ORIGINS missing; URL value written in markdown link syntax)"},
+  "secrets": {"tool": "gitleaks", "hits": []},
+  "client_side_magma": {"found": false, "evidence": ["frontend/script.js:1 only calls own backend segaranav-api.vercel.app; no MAGMA host in frontend/mobile"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "backend/main.py:234,252,286 Query(ge=1) on page",
+      "backend/main.py:309 radius_km Query(ge=1, le=150)",
+      "backend/main.py:354-362 pydantic GeofenceRequest (typed floats; corridors is untyped list[dict]; krb_radius_km/ash_distance_km unbounded)",
+      "backend/main.py:268 uuid path param forwarded to MAGMA path unvalidated",
+      "backend/geo_engine.py:163-167 corridor coordinates used (pt[1], pt[0]) with no shape check"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {"file": "backend/main.py", "line": 136, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/main.py", "line": 172, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/main.py", "line": 342, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "frontend/script.js", "line": 324, "timeout": false, "error_handled": true, "response_checked": true},
+    {"file": "frontend/script.js", "line": 414, "timeout": false, "error_handled": true, "response_checked": true},
+    {"file": "frontend/script.js", "line": 415, "timeout": false, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "backend/main.py", "line": 83, "note": "except Exception: pass when reading snapshot fallback"},
+    {"file": "backend/main.py", "line": 98, "note": "except Exception: pass when writing snapshot (always fails on read-only Vercel FS, silently)"},
+    {"file": "frontend/offline_guard.js", "line": 54, "note": "catch (_) {} around AudioContext unlock (UI, not data path)"}
+  ],
+  "architecture": {
+    "layers_present": ["backend: routes + MAGMA proxy helpers in main.py, geo_engine.py separate module", "frontend: single script.js", "frontend: offline_guard.js cache/alarm module"],
+    "data_logic_inside_ui_or_routes": true,
+    "evidence": [
+      "frontend/script.js:322-354 and 404-514 fetch + parse MAGMA data and mutate UI state inside the UI script",
+      "frontend/script.js:519-678 geofencing/reroute business logic in same file as DOM rendering (736+); backend /geofence/evaluate is not called by the frontend"
+    ]
+  },
+  "hardcoded_env_values": [
+    {"file": "frontend/script.js", "line": 1, "value_kind": "own backend URL (segaranav-api.vercel.app) hard-coded, no override"},
+    {"file": "mobile/SegaraNavMaui.csproj", "line": 5, "value_kind": "absolute local path E:\\AndroidSDK (AndroidSdkDirectory/JavaSdkDirectory)"}
+  ],
+  "junk_committed": [{"path": ".vscode/settings.json", "kind": "IDE folder"}],
+  "entry_points_resolve": {"ok": true, "broken": [], "note": "uvicorn main:app in backend/, vercel.json src main.py, frontend static via http.server, mobile csproj all exist"},
+  "semgrep": {
+    "rules_version": "pinned (tools/semgrep-rules)",
+    "findings": [
+      {"rule": "insecure-document-method / insecure-innerhtml", "file": "frontend/script.js", "line": 703, "severity": "ERROR (values are toFixed numbers and static names; not a real injection)"},
+      {"rule": "insecure-document-method / insecure-innerhtml", "file": "frontend/script.js", "line": 713, "severity": "ERROR (numeric values)"},
+      {"rule": "insecure-document-method / insecure-innerhtml", "file": "frontend/script.js", "line": 720, "severity": "ERROR (numeric/static values)"},
+      {"rule": "insecure-document-method / insecure-innerhtml", "file": "frontend/script.js", "line": 881, "severity": "ERROR (corridor.name, static or OSM names)"},
+      {"rule": "same rules", "file": "mobile/Resources/Raw/wwwroot/script.js", "line": 703, "severity": "ERROR (duplicate copy)"}
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline DB",
+    "high_or_critical_direct": [],
+    "high_or_critical_transitive_runtime": [
+      {"package": "anyio 4.9.0", "id": "GHSA-82r6-8w77-94w6 (CRITICAL)"},
+      {"package": "certifi 2026.7.22", "id": "GHSA-6q48-6c7w-9gw2 (CRITICAL)"},
+      {"package": "starlette 0.41.3", "id": "GHSA-7f5h-v6xp-fcq8, GHSA-82w8-qh3p-5jfq, GHSA-wqp7-x3pw-xc5r (HIGH)"}
+    ]
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 0 hits; .env.example has placeholders only; no hard-coded login in frontend/script.js or offline_guard.js (read)"},
+    "I2": {"result": "no", "evidence": ".env.example present at repo root (placeholder values)"},
+    "I3": {"result": "no", "evidence": "backend/main.py routes are read-only GET proxies + POST /geofence/evaluate; no admin function"},
+    "I4": {"result": "no", "evidence": "no upload route in backend/main.py"},
+    "I5": {"result": "yes", "evidence": "backend/main.py:362 corridors: list[dict] untyped, used at backend/geo_engine.py:163-167 (pt[1], pt[0]) with no shape/bounds check; krb_radius_km/ash_distance_km unbounded (main.py:357-359); uuid path param main.py:268 forwarded unvalidated"},
+    "I6": {"result": "no", "evidence": "APP_URL https://aryadph.github.io/SEGARANAV/"},
+    "I7": {"result": "no", "evidence": "frontend/script.js:1,414-415 call only own backend; MAGMA creds only in backend env (main.py:17-18)"},
+    "I8": {"result": "yes", "evidence": "osv: starlette 0.41.3 (3 HIGH), anyio 4.9.0 CRITICAL, certifi 2026.7.22 CRITICAL, transitive runtime deps of backend/requirements.txt (fastapi/httpx)"},
+    "I9": {"result": "no", "evidence": "README.md 'Audit Kerentanan Dependensi' section states pip-audit result (0 known vulnerabilities); osv disagreement covered by I8"},
+    "I10": {"result": "yes", "evidence": "backend/main.py:22 ALLOWED_ORIGINS defaults to '*' and main.py:54-55 allow_credentials=True; vercel.json and .env.example set no ALLOWED_ORIGINS, so deployed default is wildcard CORS with credentials. semgrep innerHTML hits are numeric/static values (not counted)"},
+    "I11": {"result": "no", "evidence": "backend/main.py:189-199 HTTPException fallback to snapshot, main.py:348-351 Overpass errors -> 502; frontend/script.js:350,494 catch with cache fallback. Network exceptions in fetch_magma_v2 surface as 500, handled by client"},
+    "I12": {"result": "yes", "evidence": "frontend/script.js:324,414,415 fetch() to backend with no AbortController/timeout (backend httpx calls main.py:135,171,339 do have timeouts)"},
+    "I13": {"result": "yes", "evidence": "backend/main.py:83-84 and 98-99 'except Exception: pass' in snapshot read/write data path, error discarded"},
+    "I14": {"result": "no", "evidence": "backend/main.py:102-112 _extract_token checks types; frontend/script.js:329,422-424,438-443 Array.isArray checks and optional chaining"},
+    "I15": {"result": "yes", "evidence": "frontend/script.js: data fetch/parse (322-514), geofencing/reroute logic (519-678) and DOM rendering (736+) in one UI file with no separate data/service layer; backend has geo_engine.py but frontend does not use it"},
+    "I16": {"result": "no", "evidence": "frontend/script.js ~1073 non-blank non-comment lines of which ~296 are the VOLCANO_DATA/LEVEL_META data tables (lines 4-302), leaving ~777 logic code lines < 800; scc.json has no per-file data"},
+    "I17": {"result": "yes", "evidence": ".vscode/settings.json committed (IDE folder)"},
+    "I18": {"result": "yes", "evidence": "frontend/script.js:1 API_BASE_URL hard-coded to own Vercel backend, no override; mobile/SegaraNavMaui.csproj:5-6 absolute local paths E:\\AndroidSDK"},
+    "I19": {"result": "no", "evidence": "backend/requirements.txt pins fastapi, uvicorn, httpx, python-dotenv with ==; only shapely>=2.1.0 is a range (borderline); mobile csproj versions from SDK/pinned 8.0.1; frontend has no deps (Leaflet from CDN, version 1.9.4 in README)"},
+    "I20": {"result": "no", "evidence": "README run commands: uvicorn main:app (backend/main.py exists, imports geo_engine.py present), vercel.json src main.py exists, dotnet build mobile/SegaraNavMaui.csproj exists"}
+  },
+  "practices_checked": {
+    "P1": {"result": "no", "evidence": "no inbound rate limiting in backend/main.py"},
+    "P2": {"result": "no", "evidence": "no security headers or CSRF in backend/main.py or vercel.json (only CORS middleware)"},
+    "P3": {"result": "yes", "evidence": "backend/main.py:354-367 pydantic GeofenceRequest used by POST /geofence/evaluate; main.py:309 Query(ge=1.0, le=150.0) bounds, main.py:234 Query(ge=1)"},
+    "P4": {"result": "no", "evidence": "no logger and no global exception handler in backend/main.py"},
+    "P5": {"result": "no", "evidence": "0 test files, 0 test cases, 0 assertions"},
+    "P6": {"result": "no", "evidence": "no CI workflow, no lint config"},
+    "P7": {"result": "yes", "evidence": "backend/main.py:206-215 GET / and /api/health return status ok"}
+  },
+  "unlisted": [
+    "frontend/script.js:329 expects json.routes from /routes/overpass, but backend/main.py:344-346 returns raw Overpass payload (elements), so OSM corridors are never shown (contract mismatch)",
+    "backend/main.py:97 writes magma_snapshot.json at runtime on Vercel (read-only FS); failure hidden",
+    "backend/main.py:136 MAGMA login sends app_id/secret_key as GET query params, then POST fallback (two login attempts per refresh)",
+    "backend/main.py:143,151 error detail echoes full MAGMA login response body to clients",
+    "backend/main.py:189-192 snapshot fallback is returned with no source/staleness marker to the client",
+    "frontend/ duplicated byte-for-byte into mobile/Resources/Raw/wwwroot/ (manual copy step)",
+    ".env.example variable name MAGMA_API_URL does not match code MAGMA_BASE_URL (main.py:16); README shows yet another base URL",
+    "mobile/Resources/Images/dotnet_bot.png template leftover"
+  ],
+  "flags": [
+    "NO-HISTORY",
+    "DISQUALIFY-REVIEW: backend/main.py:32-42,135 BROWSER_HEADERS spoof a Chrome User-Agent and Origin/Referer https://magma.esdm.go.id on MAGMA login, with comments (main.py:71,197) about the ESDM F5 WAF blocking cloud IPs; possible WAF/rate-limit evasion, committee to decide",
+    "MOCK-DATA: frontend/script.js:4-283 hard-coded default level/ash direction/reach per volcano; when backend and cache fail (script.js:508-510) the UI (script.js:772-775) shows these defaults as observed ash data with only a console message, no on-screen label"
+  ],
+  "notes": [
+    "Static review only; nothing run.",
+    "Login endpoint /login/stakeholder and base URL could not be checked against official docs offline.",
+    "I5, I12, I15 are judgment calls; score clamps to 1 even without them (5+2-5=2)."
+  ]
+}

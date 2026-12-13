@@ -1,0 +1,367 @@
+{
+  "team": "Beduaan Maha",
+  "folder": "45_Hainurrr__swarabumi",
+  "row_original": 45,
+  "live_row": 44,
+  "commit": "2082cc0 2026-12-13 21:28:28 +0700",
+  "parts": [
+    {
+      "path": ".",
+      "stack": "php",
+      "role": "fullstack"
+    },
+    {
+      "path": "hf-tts-space",
+      "stack": "python",
+      "role": "backend"
+    }
+  ],
+  "size": {
+    "own_code_files": 0,
+    "own_code_lines": 16465,
+    "generated_or_vendored_excluded": [
+      "vendor (not committed)",
+      "node_modules (not committed)",
+      "composer.lock",
+      "package-lock.json"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "app/Services/MagmaApiService.php",
+      "lines": 1367
+    },
+    {
+      "path": "resources/views/dashboard/index.blade.php",
+      "lines": 1246
+    },
+    {
+      "path": "app/Services/LocalAiAudioService.php",
+      "lines": 1207
+    },
+    {
+      "path": "app/Services/HoaxCheckerService.php",
+      "lines": 1207
+    },
+    {
+      "path": "resources/js/modules/broadcast-studio.js",
+      "lines": 1103
+    },
+    {
+      "path": "resources/js/modules/volcano-map.js",
+      "lines": 1082
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 9,
+    "covers_core_logic": true,
+    "non_template_cases": 48,
+    "assertions_approx": 467
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": true
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "composer.lock",
+      "package-lock.json"
+    ],
+    "missing_for": [
+      "hf-tts-space/requirements.txt (no pins at all)"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [
+      {
+        "file": "resources/js/modules/emergency-guide.js",
+        "line": 2,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "placeholder/false positive: localStorage key name"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "resources/js/config/wms-layers.js:1 public MAGMA WMS URL only, no credentials (not I7)"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "app/Http/Requests/BroadcastTranslateRequest.php",
+      "app/Http/Requests/EducationAskRequest.php",
+      "app/Http/Requests/HoaxCheckRequest.php",
+      "app/Http/Requests/LocationCheckRequest.php",
+      "routes/web.php:13 regex on {code}",
+      "hf-tts-space/app.py:196-201"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "app/Services/MagmaApiService.php",
+      "line": 388,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "app/Services/MagmaApiService.php",
+      "line": 529,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "app/Services/MagmaApiService.php",
+      "line": 737,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "app/Services/LocalAiAudioService.php",
+      "line": 344,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "app/Services/LocalAiAudioService.php",
+      "line": 775,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "app/Services/DisasterEducationService.php",
+      "line": 185,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "resources/js/config/wms-layers.js",
+      "line": 270,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "app/Services/MagmaApiService.php",
+      "line": 847
+    },
+    {
+      "file": "app/Services/MagmaApiService.php",
+      "line": 1183
+    },
+    {
+      "file": "app/Services/MagmaApiService.php",
+      "line": 1218
+    },
+    {
+      "file": "app/Services/MagmaApiService.php",
+      "line": 132
+    },
+    {
+      "file": "resources/js/config/wms-layers.js",
+      "line": 282
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "routes",
+      "controllers (thin)",
+      "FormRequests",
+      "services",
+      "models",
+      "views"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "app/Http/Controllers/HoaxController.php:20-27 delegates to HoaxCheckerService",
+      "app/Http/Controllers/LocationController.php:21-55 delegates to MagmaApiService"
+    ]
+  },
+  "hardcoded_env_values": [],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "semgrep 1.180.0, pinned rules",
+    "findings": [
+      {
+        "rule": "laravel-cookie-null-domain",
+        "file": "config/session.php",
+        "line": 130,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "laravel-cookie-secure-set",
+        "file": "config/session.php",
+        "line": 130,
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline db",
+    "high_or_critical_direct": []
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "regulation_checks": {
+    "magma_server_side": "PASS (MagmaApiService, token cached with lock + cooldown)",
+    "attribution": "PASS (README header; layout shows source)",
+    "mock_labelled": "PASS resources/views/layouts/app.blade.php:69 'DATA SIMULASI'",
+    "ai_disclosure": "PASS README section AI (Antigravity/Gemini, DeepSeek, Claude)",
+    "proprietary": "Groq Cloud, Modal.com, Heroku (alternatives documented in README)"
+  },
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks single hit resources/js/modules/emergency-guide.js:2 is a localStorage key name (generic-api-key false positive); .env.example secrets empty; app has no login, no demo credentials in README.md/PRODUCT.md/AGENTS.md",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example present with MAGMA_*/GROQ/HF variables empty"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "routes/web.php: no admin routes; only public read + AI/hoax endpoints"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "routes/web.php: no upload routes"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "FormRequests with type/length/enum/bounds rules (app/Http/Requests/*), route regex routes/web.php:13,25; hf-tts-space/app.py:196-201 checks lang/length"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://swarabumi-8d776fe4e74c.herokuapp.com/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "resources/js/config/wms-layers.js:1 is public MAGMA WMS (no credentials); all v2/login calls in app/Services/MagmaApiService.php"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json: 0 vulns; hf-tts-space requirements unpinned so not resolvable by osv"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "README.md:196-207 section 7: composer audit and npm audit results"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep only cookie-domain/secure config rules at config/session.php:130 (not injection/TLS/CORS); APP_DEBUG=false in README deploy (README.md:148)"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "MagmaApiService.php:394,536,741 try/catch + non-success checks; LocalAiAudioService.php:358-810; DisasterEducationService.php:189-215"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "Http::timeout on every server call (MagmaApiService.php:388,529,737; LocalAiAudioService.php:344,775; DisasterEducationService.php:185); client WMS legend AbortController 4s wms-layers.js:266"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "Old sites re-read: app/Services/MagmaApiService.php:847 date-parse fallback keeps the raw local_datetime string for display (:839, :855), not a hidden failure; :1183 token-expiry parse fallback and :1218 Retry-After parse default are internal timing values, nothing user-facing; :132 LockTimeoutException returns the cached token (internal); resources/js/config/wms-layers.js:282 legend-color fetch is optional enrichment (volcano-map.js:343-344 keeps static zone colors). All upstream catches log and use labelled fallbacks: MagmaApiService.php:394-400, :536, :741-748 Log::warning; LocalAiAudioService.php:358-380, :779-795 Log::warning; DisasterEducationService.php:189-205 Log::warning. Client data-fetch catches show errors: volcano-map.js:999-1000 hazardCheckError, hoax-shield.js:318-320 errorMessage, education-hybrid.js:421-425 static fallback or error message. Remaining JS catches are localStorage/speech/clipboard side work.",
+      "reaudit_2026_12_14": "final rules; old=yes; Narrowed I13 rule: none of the silent catches hides a failure behind fake/empty data shown as real; they are parse fallbacks for internal values or optional enrichment, and all upstream-call catches log."
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "normalizers check is_array/is_string before use (MagmaApiService.php:750-800, LocalAiAudioService.php:812-816, login token check MagmaApiService.php:573)"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "thin controllers (app/Http/Controllers/*.php) delegate to app/Services/*"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "scc --by-file: resources/js/modules/broadcast-studio.js 1081 code lines of 3443 JavaScript code lines (31%); phrase table only lines 1-58"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "survey: no node_modules, vendor, build output, binaries, IDE folders, logs committed"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "config/services.php:38-60 MAGMA/Groq/HF URLs from env with fallback; wms-layers.js:1 fixed public MAGMA WMS endpoint"
+    },
+    "I19": {
+      "result": "yes",
+      "evidence": "hf-tts-space/requirements.txt:2-7 fastapi, uvicorn, transformers, torch, scipy, numpy with no versions and no lockfile (Dockerfile part used as self-hosted TTS server); PHP/JS parts have composer.lock/package-lock.json"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "Procfile web: vendor/bin/heroku-php-apache2 public/ (Heroku PHP buildpack), hf-tts-space/Dockerfile CMD uvicorn app:app matches app.py; package.json scripts vite"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "yes",
+      "evidence": "routes/web.php:19-33 per-route throttle middleware on POST /siaran/terjemah (20/min), GET /audio/{hash} (30/min), POST /perisai-hoaks (15/min), POST /api/education/ask (15/min) in the deployed Heroku app; not login-only (no login exists). Gap: GET /api/lokasi-saya (routes/web.php:17) is unthrottled.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "bootstrap/app.php:13-15 middleware only trustProxies; no security-header middleware; public/.htaccess (used by heroku-php-apache2) has only Laravel default rewrites, no Header directives; only X-Content-Type-Options on the audio response (BroadcastController.php:72), not general; CSRF is Laravel framework default only",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "FormRequest classes used by controllers: HoaxController.php:20 HoaxCheckRequest, LocationController.php:21 LocationCheckRequest (lat/lng between bounds), BroadcastController.php:24, EducationController.php:21"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "Logging present (Log::warning in services, e.g. MagmaApiService.php:395) but no central error handler: bootstrap/app.php:16-18 withExceptions body empty; no app/Exceptions handler; hf-tts-space/app.py has no exception handler",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "48 non-template test cases (tests/Unit/MagmaApiServiceTest.php 13, LocalAiAudioServiceTest.php 12, HoaxCheckerServiceTest.php 7, tests/Feature/* 16), ~467 assert calls, Http::fake against own services"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github or other CI config"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "bootstrap/app.php:11 health: '/up'; hf-tts-space/app.py:185 /health"
+    }
+  },
+  "unlisted": [
+    "APP_DEBUG=true and LOG_LEVEL=debug in .env.example (README deploy sets APP_DEBUG=false)",
+    "GET /api/lokasi-saya (MAGMA proxy) has no inbound throttle (upstream 429 handled)",
+    "hf-tts-space/app.py:_check_auth skips auth when TTS_SHARED_SECRET unset (fail-open)",
+    "composer.json still named laravel/laravel skeleton metadata"
+  ],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "PROPRIETARY: Groq Cloud API, Modal.com serverless GPU, Heroku; open-source alternatives documented in README.",
+    "Shallow git clone; history not verifiable.",
+    "I16 also near-threshold for volcano-map.js (931 code lines, 27%); counted once.",
+    "PHP service files ~1000 code lines each but each <25% of PHP code, so not I16 for PHP."
+  ],
+  "deploy_part": "Root Laravel app on Heroku: Procfile:1 'web: vendor/bin/heroku-php-apache2 public/' (APP_URL herokuapp.com). hf-tts-space (FastAPI, Dockerfile) is an auxiliary TTS backend called server-side; it has no rate limit, headers or handler either, so it changes nothing."
+}

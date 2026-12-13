@@ -1,0 +1,462 @@
+{
+  "team": "Kang Rongsok",
+  "folder": "19_Bagusseptian__Magnovac",
+  "row_original": 19,
+  "live_row": 18,
+  "commit": "752dd55 2026-12-13 22:29:38 +0700",
+  "parts": [
+    {
+      "path": "backend",
+      "stack": "python",
+      "role": "backend"
+    },
+    {
+      "path": "frontend",
+      "stack": "node",
+      "role": "frontend"
+    },
+    {
+      "path": "frontend/android",
+      "stack": "other",
+      "role": "mobile"
+    },
+    {
+      "path": "firmware",
+      "stack": "other",
+      "role": "other"
+    }
+  ],
+  "size": {
+    "own_code_files": 70,
+    "own_code_lines": 18916,
+    "generated_or_vendored_excluded": [
+      "frontend/package-lock.json",
+      "frontend/android (Capacitor generated)",
+      "JSON data/fixtures",
+      "CSS counted separately"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "frontend/src/components/ObservatoryPages.tsx",
+      "lines": 5170
+    },
+    {
+      "path": "backend/app/main.py",
+      "lines": 2271
+    },
+    {
+      "path": "backend/app/sources/magma_v2.py",
+      "lines": 1525
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "lines": 1146
+    },
+    {
+      "path": "frontend/src/utils/volcanoGeo.ts",
+      "lines": 830
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 15,
+    "covers_core_logic": true,
+    "backend_test_cases": 70,
+    "backend_assertions": 311,
+    "frontend": "Playwright e2e (src/tests) + node logic checks (scripts/check-*.mts)"
+  },
+  "ci_or_lint": {
+    "ci": true,
+    "lint_or_format_config": false,
+    "evidence": ".github/workflows/ci.yml: pytest backend/tests, npm run build (tsc), test:logic, npm audit"
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "frontend/package-lock.json"
+    ],
+    "note": "backend/requirements.txt uses >= ranges only, no lock"
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [
+      {
+        "file": "backend/app/sources/weather.py",
+        "line": 101,
+        "kind": "generic-api-key (variable name spd_key)",
+        "real_or_placeholder": "false positive"
+      },
+      {
+        "file": "backend/app/sources/weather.py",
+        "line": 102,
+        "kind": "generic-api-key (variable name dir_key)",
+        "real_or_placeholder": "false positive"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 719,
+        "kind": "dev default admin password constant (magn...)",
+        "real_or_placeholder": "dev default, refused when APP_ENV=production (main.py:731-735)"
+      },
+      {
+        "file": "backend/tests/test_security_fixes.py",
+        "line": 74,
+        "kind": "test password",
+        "real_or_placeholder": "test fixture"
+      },
+      {
+        "file": "backend/tests/test_targeting_and_incidents.py",
+        "line": 161,
+        "kind": "test password",
+        "real_or_placeholder": "test fixture"
+      },
+      {
+        "file": "backend/tests/test_targeting_and_incidents.py",
+        "line": 170,
+        "kind": "test password",
+        "real_or_placeholder": "test fixture"
+      },
+      {
+        "file": "backend/tests/test_targeting_and_incidents.py",
+        "line": 171,
+        "kind": "test password",
+        "real_or_placeholder": "test fixture"
+      },
+      {
+        "file": "backend/tests/test_targeting_and_incidents.py",
+        "line": 181,
+        "kind": "test password",
+        "real_or_placeholder": "test fixture"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": true,
+    "evidence": [
+      "frontend/src/components/OsmImpactRadarMap.tsx:413-414 L.tileLayer.wms('https://vsi.esdm.go.id/data/api/public/geohazard/map-layer/wms') loaded by the browser (public endpoint, no credentials, user toggle)"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "backend/app/models.py:297-299 AdminLoginRequest Field bounds",
+      "backend/app/models.py:329-336 AlertAckRequest Field bounds + Literal",
+      "backend/app/models.py:481-491 CreateIncidentReportRequest bounds",
+      "backend/app/main.py:1290-1350 Query ge/le/max_length bounds",
+      "backend/app/sources/magma_v2.py:300-305 image proxy host allowlist"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "backend/app/sources/magma_v2.py",
+      "line": 391,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/sources/magma_v2.py",
+      "line": 539,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/sources/magma_v2.py",
+      "line": 292,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/sources/magma_v2.py",
+      "line": 320,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/sources/magma_v2.py",
+      "line": 644,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/sources/magma.py",
+      "line": 220,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/sources/weather.py",
+      "line": 85,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/sources/weather.py",
+      "line": 175,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/main.py",
+      "line": 746,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "backend/app/sources/weather.py",
+      "line": 201
+    },
+    {
+      "file": "backend/app/sources/weather.py",
+      "line": 70
+    },
+    {
+      "file": "backend/app/sources/magma.py",
+      "line": 254
+    },
+    {
+      "file": "backend/app/sources/magma.py",
+      "line": 262
+    },
+    {
+      "file": "backend/app/sources/magma_v2.py",
+      "line": 634
+    },
+    {
+      "file": "backend/app/main.py",
+      "line": 140
+    },
+    {
+      "file": "backend/app/main.py",
+      "line": 149
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 185
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "routes (main.py)",
+      "sources/ data adapters (magma, magma_v2, weather, replay)",
+      "rule_engine",
+      "models (pydantic + SQLAlchemy)",
+      "database",
+      "frontend utils/ logic modules"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/app/sources/magma_v2.py fetch_cached_json service",
+      "backend/app/rule_engine.py",
+      "main.py still holds sync_official_alerts and ack logic (large but a separate layer exists)",
+      "frontend fetches inline in App.tsx/ObservatoryPages.tsx"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "frontend/src/components/OsmImpactRadarMap.tsx",
+      "line": 414,
+      "value_kind": "MAGMA WMS URL in client (counted under I7, same root cause)"
+    },
+    {
+      "file": "firmware/src/main.cpp",
+      "line": 53,
+      "value_kind": "MQTT broker host compile-time config block for device (public broker; not counted)"
+    }
+  ],
+  "junk_committed": [
+    {
+      "path": "frontend/public/magnovac.apk",
+      "kind": "built APK (4.8 MB)"
+    }
+  ],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "semgrep 1.180.0 pinned rules",
+    "findings": [
+      {
+        "rule": "dangerous-subprocess-use-audit",
+        "file": "backend/app/photo_time.py",
+        "line": 42,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "use-defused-xml",
+        "file": "backend/app/sources/magma_v2.py",
+        "line": 10,
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline db (reports/tools.json)",
+    "high_or_critical_direct": [],
+    "high_or_critical_runtime_transitive": [
+      {
+        "package": "anyio 4.9.0",
+        "id": "GHSA-82r6-8w77-94w6 (CRITICAL)",
+        "manifest": "backend/requirements.txt"
+      },
+      {
+        "package": "certifi 2026.7.22",
+        "id": "GHSA-6q48-6c7w-9gw2 (CRITICAL)",
+        "manifest": "backend/requirements.txt"
+      }
+    ],
+    "dev_only_excluded": [
+      {
+        "package": "tar 7.5.24",
+        "id": "21 HIGH GHSA",
+        "manifest": "frontend/package-lock.json (dev: true, via @capacitor/cli)"
+      }
+    ]
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks hits read: weather.py:101-102 variable names; main.py:719 dev default password refused in production by main.py:731-735; others are test fixtures. Frontend has no hard-coded login (e2e spec only, test code)."
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example lists all variables with placeholder values"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "main.py:1684-2208 every /api/admin/*, devices, mode, alerts POST uses Depends(require_admin/require_national_*) (main.py:331-348 HMAC token check)"
+    },
+    "I4": {
+      "result": "N/A",
+      "evidence": "no file upload route in main.py route list"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "pydantic Field bounds models.py:297-336,481-491; Query ge/le/max_length main.py:1290-1356; image proxy host allowlist magma_v2.py:300-305"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://magnovac.onrender.com/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "public WMS only (ruling 14 Dec): frontend/src/components/OsmImpactRadarMap.tsx:413-414 browser loads L.tileLayer.wms from https://vsi.esdm.go.id/data/api/public/geohazard/map-layer/wms (MAGMA host called client-side; public endpoint, no credentials)"
+    },
+    "I8": {
+      "result": "yes",
+      "evidence": "osv.json backend/requirements.txt: certifi 2026.7.22 GHSA-6q48-6c7w-9gw2 CRITICAL, anyio 4.9.0 GHSA-82r6-8w77-94w6 CRITICAL (runtime transitive). tar HIGH is dev-only (package-lock.json:2834 dev:true), excluded."
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "README.md:70 pip-audit 0 and npm audit --omit=dev result documented; docs/OPEN_SOURCE_LICENSES.md:74"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep photo_time.py:42 subprocess.run with fixed argv list, no shell; magma_v2.py:1111 ET.fromstring on fixed official MAGMA CAP feed (stdlib does not resolve external entities). No debug/wildcard CORS: main.py:796-802 allow_origins from settings list."
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "magma_v2.py:536-600 try/except with stale-cache fallback; weather.py, magma.py same; frontend fetches wrapped in try/catch with res.ok checks (App.tsx:167-187)"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "every httpx.AsyncClient has timeout: magma_v2.py:292,320,392,540,645; magma.py:221; weather.py:85,175; main.py:746"
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "backend/app/sources/weather.py:201-202 cache write `except Exception: pass`; backend/app/sources/magma.py:254-255 and 262-263 detail/VONA fetch `except Exception: pass` in data source layer"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "magma_v2.py:425-432 isinstance/get checks on login body; main.py:1396-1405 isinstance checks on MAGMA status payload; weather.py:99-106 .get with defaults and empty checks"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "separate backend layers: app/sources/*.py, app/rule_engine.py, app/models.py, app/database.py; frontend logic in src/utils/*.ts (fetches inline in components noted as unlisted)"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "scc: frontend/src/components/ObservatoryPages.tsx 4918 code lines = 43% of 11475 TS code lines; backend/app/main.py 1958 code lines = 26% of 7441 Python"
+    },
+    "I17": {
+      "result": "yes",
+      "evidence": "frontend/public/magnovac.apk built APK 4.8 MB committed (served for download, README.md:38)"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "config.py all values overridable via env/pydantic-settings; capacitor.config.ts:5-6 requires CAP_SERVER_URL; vite.config.ts:12 VITE_API_PROXY fallback; App.tsx:41 API_BASE relative; client WMS URL counted under I7 (same root cause); firmware compile-time config block not counted"
+    },
+    "I19": {
+      "result": "yes",
+      "evidence": "backend/requirements.txt:1-11 only >= ranges, no lockfile for the Python runtime (frontend has package-lock.json)"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "Dockerfile:24 CMD uvicorn app.main:app -> backend/app/main.py exists; COPY backend/data/content and scenarios exist; package.json scripts point to existing scripts/check-*.mts; all app.* imports resolve to files in backend/app"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "login throttle only (main.py:827-858) (ruling 14 Dec: P1 needs general API)"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "no security headers or CSRF: grep of backend/app, frontend/nginx.conf, index.html found none; only CORS and Cache-Control"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "backend/app/models.py:297-336,481-491 pydantic Field bounds used by handlers main.py:848-849, 1749-1753; Query bounds main.py:1290-1356"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "logging configured main.py:76-82 and used in sources, but no central exception handler (no @app.exception_handler / middleware)"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "backend/tests: 70 test_ cases, 311 assert statements, import app.* own code (test_rule_engine.py:16-20, test_magma_login_gate.py etc.)"
+    },
+    "P6": {
+      "result": "yes",
+      "evidence": ".github/workflows/ci.yml: python -m pytest backend/tests -q; npm run build; npm run test:logic; npm audit"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "backend/app/main.py:805-814 GET /api/health; render.yaml healthCheckPath: /api/health"
+    }
+  },
+  "unlisted": [
+    "Frontend fetches own backend inline in App.tsx/ObservatoryPages.tsx with no API client module; many `catch { // ignore }` in App.tsx (UI layer).",
+    "Server-side dev default admin password and session secret in config.py:36,38 (public repo), guarded by production refusal main.py:723-736.",
+    "backend/requirements.txt includes pytest in runtime requirements.",
+    "In-memory login-fail counter and caches are per-process (not shared across workers)."
+  ],
+  "flags": [],
+  "notes": [
+    "HiveMQ public broker used for Wokwi demo (render.yaml, firmware/src/main.cpp:53); self-hosted Mosquitto alternative with ACL documented. Not flagged PROPRIETARY.",
+    "MAGMA credentials server-only (config.py, magma_v2.py), token reused with 1-hour login gate (magma_v2.py:345-380), min 3.2 s between upstream calls.",
+    "No PROMPT-INJECTION text found in README.",
+    "14 Dec ruling: public MAGMA WMS tiles in client are not I7.",
+    "14 Dec ruling: P1 needs a limit on the general API."
+  ]
+}

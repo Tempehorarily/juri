@@ -1,0 +1,99 @@
+{
+  "team": "Tim Hore",
+  "folder": "95_ammarzhrn__sigap-magma",
+  "row_original": 95,
+  "live_row": 94,
+  "commit": "0568ac8 2026-12-14 00:29:02 +0700",
+  "parts": [{"path": ".", "stack": "node", "role": "fullstack"}],
+  "size": {"own_code_files": 57, "own_code_lines": 12824, "generated_or_vendored_excluded": ["package-lock.json", "public/*.svg template icons", "npm-audit-report.txt"]},
+  "largest_files": [
+    {"path": "src/components/ui/FloatingCard.tsx", "lines": 3132},
+    {"path": "src/app/page.tsx", "lines": 1240},
+    {"path": "src/components/map/MapView.tsx", "lines": 1216},
+    {"path": "src/app/api/og/route.tsx", "lines": 832},
+    {"path": "src/lib/routeHazardEngine.ts", "lines": 722}
+  ],
+  "tests": {"present": false, "files": 0, "covers_core_logic": false},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": true},
+  "lockfile": {"present": true, "paths": ["package-lock.json"]},
+  "env_template": {"present": true, "path": ".env.example"},
+  "secrets": {"tool": "gitleaks", "hits": []},
+  "client_side_magma": {"found": false, "evidence": ["client calls only own /api/magma/* routes (MapView.tsx:748, FloatingCard.tsx:1547, useHazardVisuals.ts:40,65); magmaClient.ts:5-7 throws if loaded in browser"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["src/app/api/magma/my-location/route.ts:28 lat/lng bounds", "src/app/api/route/route.ts:14-34,117-135 origin/destination bounds", "src/app/api/magma/volcano-detail/route.ts:190 code regex", "src/app/api/magma/volcano-live/route.ts:143 code regex", "src/app/api/magma/wms/route.ts:37-59 param allowlist + layer allowlist"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "src/lib/magmaClient.ts", "line": 118, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "src/lib/hazardsServer.ts", "line": 71, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "src/app/api/route/route.ts", "line": 153, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "src/app/api/magma/wms/route.ts", "line": 82, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "src/app/api/og/route.tsx", "line": 146, "timeout": true, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "src/app/api/magma/press-release/route.ts", "line": 149},
+    {"file": "src/app/api/magma/areas/route.ts", "line": 50},
+    {"file": "src/app/api/magma/volcano-live/route.ts", "line": 204},
+    {"file": "src/lib/hazardsServer.ts", "line": 387},
+    {"file": "src/app/api/magma/wms/route.ts", "line": 73},
+    {"file": "src/lib/magmaClient.ts", "line": 69},
+    {"file": "src/lib/magmaClient.ts", "line": 79}
+  ],
+  "architecture": {"layers_present": ["lib/magmaClient (auth+fetch)", "lib/magmaAdapter + lib/hazardsServer (normalization/aggregation)", "lib/spatialEngine, routeHazardEngine (logic)", "app/api route handlers", "components"], "data_logic_inside_ui_or_routes": true, "evidence": ["normalization logic inside route handlers archives/route.ts, press-release/route.ts, volcano-detail/route.ts; FloatingCard.tsx 2897 code lines — but a separate data/service layer exists (src/lib)"]},
+  "hardcoded_env_values": [
+    {"file": "src/lib/magmaClient.ts", "line": 9, "value_kind": "MAGMA base URL default, overridable by MAGMA_API_BASE_URL (not a mistake)"},
+    {"file": "src/app/layout.tsx", "line": 25, "value_kind": "own site URL fallback after NEXT_PUBLIC_SITE_URL / VERCEL_PROJECT_PRODUCTION_URL (not a mistake)"},
+    {"file": "src/app/api/og/route.tsx", "line": 149, "value_kind": "own site URL in outbound User-Agent/Referer header (identification only)"}
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": []},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [], "notes": "3 parse warnings (PartialParsing LaporanHubClient.tsx), no ERROR findings"},
+  "osv": {"db_version": "pinned offline", "high_or_critical_direct": []},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 0 hits; .env.example:2-3 placeholders; README shows placeholders only; no demo login in repo"},
+    "I2": {"result": "no", "evidence": ".env.example present (MAGMA_API_BASE_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY)"},
+    "I3": {"result": "no", "evidence": "no admin routes; api routes are hazards, magma/* read-only proxies, og, route"},
+    "I4": {"result": "no", "evidence": "no upload route in src/app/api (listed all route.ts files)"},
+    "I5": {"result": "no", "evidence": "query/body fields used in logic are validated: my-location/route.ts:28 lat/lng bounds, route/route.ts:14-34,120 coord bounds, volcano-detail/route.ts:190 regex, wms/route.ts:37-59 allowlist, og params clamped/parsed with bounds (og/route.tsx:224-264)"},
+    "I6": {"result": "no", "evidence": "APP_URL https://sigapmagma.vercel.app/"},
+    "I7": {"result": "no", "evidence": "MAGMA calls server-only (magmaClient.ts:5-7 window guard); client fetches own /api/magma/* only; WMS via own proxy MapView.tsx:748"},
+    "I8": {"result": "no", "evidence": "osv-scanner: 0 vulns"},
+    "I9": {"result": "no", "evidence": "npm-audit-report.txt ('found 0 vulnerabilities') linked in README section 3 item 4"},
+    "I10": {"result": "no", "evidence": "semgrep 0 ERROR findings; wms/route.ts:104 ACAO * without credentials (not credentialed wildcard CORS)"},
+    "I11": {"result": "no", "evidence": "magmaClient.ts:122-127,176-178 throws handled by callers (allSettled hazardsServer.ts:350, try/catch in routes); route/route.ts:276-288; wms/route.ts:107"},
+    "I12": {"result": "no", "evidence": "magmaClient.ts:110-130 fetchWithTimeout 9s; hazardsServer.ts:68-69 8s; route/route.ts:157 AbortSignal.timeout; wms/route.ts:79; og/route.tsx:144"},
+    "I13": {"result": "yes", "evidence": "src/app/api/magma/archives/route.ts:80-93,125 rejected MAGMA ground-movement/earthquake calls discarded (no log/record), route returns {items: []} with 200 at :155-157; LaporanHubClient.tsx:91-93,317-319 shows 'Tidak ada arsip gerakan tanah atau gempabumi...' as if real. Same pattern press-release/route.ts:149-150 -> 'Tidak ada siaran pers' (LaporanHubClient.tsx:356); dashboard/route.ts:43-57 -> 'Belum ada pembaruan rekomendasi teknis' (:399)"},
+    "I14": {"result": "no", "evidence": "responses shape-checked with isRecord/asString/extractArray throughout (magmaAdapter.ts:63-72, hazardsServer.ts:215-220,305, route/route.ts:171-246)"},
+    "I15": {"result": "no", "evidence": "separate data/service layer exists: src/lib/magmaClient.ts, magmaAdapter.ts, hazardsServer.ts, spatialEngine.ts; some normalization in route handlers but not 'no separate layer'"},
+    "I16": {"result": "yes", "evidence": "scc: src/components/ui/FloatingCard.tsx 2897 code lines (complexity 381); TypeScript = 12650 of ~12824 own code lines (>25%)"},
+    "I17": {"result": "no", "evidence": "no node_modules/.next/build/APK/zip/IDE/logs committed (full file list read)"},
+    "I18": {"result": "no", "evidence": "MAGMA base URL overridable via env (magmaClient.ts:38, wms/route.ts:32); site URL env with fallback (layout.tsx:16-25, laporan/page.tsx:65-69); OSRM/OSM/BMKG/USGS fixed public endpoints"},
+    "I19": {"result": "no", "evidence": "package-lock.json present"},
+    "I20": {"result": "no", "evidence": "scripts next dev/build/start valid; all '@/...' imports resolve (checked each); README commands npm install/run dev/build/start exist"}
+  },
+  "practices_checked": {
+    "P1": {"result": "no", "evidence": "no deploy config file (Vercel per AGENTS.md, no vercel.json); no middleware.ts/proxy.ts, no inbound rate limit in any route"},
+    "P2": {"result": "no", "evidence": "next.config.ts:15-38 sets only Cache-Control/Service-Worker-Allowed/Content-Type; no security headers or CSRF guard"},
+    "P3": {"result": "yes", "evidence": "bounds on query/body params used by handlers: src/app/api/magma/my-location/route.ts:28 lat/lng range check -> 400; src/app/api/route/route.ts:14-34 readLngLat bounds used at :117-125 -> 400; volcano-detail/route.ts:190 regex (manual, no schema library)"},
+    "P4": {"result": "no", "evidence": "no central error handler (no error.tsx/global-error/middleware); server routes do no logging (only console.log in layout.tsx:66-69 SW registration)"},
+    "P5": {"result": "no", "evidence": "0 test files, 0 test cases, 0 assertions"},
+    "P6": {"result": "no", "evidence": "no .github/workflows or other CI; eslint.config.mjs exists but not run in CI"},
+    "P7": {"result": "no", "evidence": "no health/readiness route in src/app/api"}
+  },
+  "unlisted": [
+    "Login request sends app_id and secret_key as URL query params on POST (magmaClient.ts:152-154) — secrets may end up in upstream logs",
+    "Public WMS proxy (wms/route.ts:69-74) attaches the team's MAGMA bearer token to anonymous requests with ACAO * (layer allowlisted, but uncapped use of team credential/quota)",
+    "OG image route (og/route.tsx:221-286) renders arbitrary title/status/severity from query params when no hazard id matches — anyone can mint official-looking status cards",
+    "Token cache written to os.tmpdir() file (magmaClient.ts:14,78), mode 0600",
+    "parseWibTimestamp falls back to new Date() when upstream date missing (magmaAdapter.ts ~75) — data can appear fresher than it is",
+    "FloatingCard.tsx 3132 lines; page.tsx 1240 lines — very large UI components"
+  ],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "PROPRIETARY: Esri ArcGIS World_Street_Map tiles fetched server-side in og/route.tsx:138 (OSM fallback at :139); Google Maps link in FloatingCard.tsx:159. No approval documented.",
+    "Deploy: Vercel (AGENTS.md 'Deployment: Vercel'); no vercel.json; single Next.js app runs the live app.",
+    "MAGMA source status is reported in /api/hazards meta (hazardsServer.ts:372) so total MAGMA failure on the main map is not hidden; ground-movement/earthquake sub-calls inside fetchMagmaHazards (magmaAdapter.ts ~600-635) are dropped silently though.",
+    "AGENTS.md contains Next.js generated agent-rules block; not a prompt injection toward graders."
+  ]
+}

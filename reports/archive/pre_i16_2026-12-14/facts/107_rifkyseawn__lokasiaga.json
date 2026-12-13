@@ -1,0 +1,349 @@
+{
+ "team": "Asli Ini Ijazahnya",
+ "folder": "107_rifkyseawn__lokasiaga",
+ "row_original": 107,
+ "live_row": 106,
+ "commit": "fc2a5c4 2026-12-13 23:54:17 +0700",
+ "app_url": "https://lokasiaga.vercel.app/",
+ "source_url": "https://github.com/rifkyseawn/lokasiaga",
+ "parts": [
+  {
+   "path": ".",
+   "stack": "node",
+   "role": "fullstack"
+  }
+ ],
+ "size": {
+  "own_code_files": 95,
+  "own_code_lines": 23544,
+  "generated_or_vendored_excluded": [
+   "data/*.json (31476 JSON lines: prebuilt graph/OSM data and MAGMA fixtures)",
+   "public/maplibre-gl-worker.js (vendored MapLibre worker)",
+   "package-lock.json"
+  ]
+ },
+ "largest_files": [
+  {
+   "path": "src/app/page.tsx",
+   "lines": 4226
+  },
+  {
+   "path": "src/components/HazardMap.tsx",
+   "lines": 3341
+  },
+  {
+   "path": "scripts/build_data.py",
+   "lines": 1447
+  },
+  {
+   "path": "src/lib/national-routing.ts",
+   "lines": 1051
+  },
+  {
+   "path": "src/components/PoskoPanel.tsx",
+   "lines": 873
+  }
+ ],
+ "tests": {
+  "present": true,
+  "files": 11,
+  "covers_core_logic": true,
+  "cases": 111,
+  "assertions": 601
+ },
+ "ci_or_lint": {
+  "ci": false,
+  "lint_or_format_config": false
+ },
+ "lockfile": {
+  "present": true,
+  "paths": [
+   "package-lock.json"
+  ]
+ },
+ "env_template": {
+  "present": true,
+  "path": ".env.example"
+ },
+ "secrets": {
+  "tool": "gitleaks",
+  "hits": []
+ },
+ "client_side_magma": {
+  "found": false,
+  "evidence": [
+   "MAGMA calls only in src/lib/magma-client.ts, magma-extended.ts, national-location.ts and src/app/api/** (server); HazardMap.tsx:161 WMS via same-origin proxy /api/media/wms"
+  ]
+ },
+ "public_admin_routes": [],
+ "public_upload_routes": [],
+ "input_validation": {
+  "where": [
+   "src/lib/api-input.ts:94 query()/133 json()/148 multipart() zod + body size cap",
+   "zod schemas in every route, e.g. src/app/api/assets/priority/route.ts:8",
+   "src/lib/upload-security.ts:35-48 size/type/magic-byte/re-encode"
+  ],
+  "upload_limits": "both"
+ },
+ "outbound_calls": [
+  {
+   "file": "src/lib/magma-client.ts",
+   "line": 47,
+   "timeout": true,
+   "error_handled": true,
+   "response_checked": true
+  },
+  {
+   "file": "src/lib/magma-client.ts",
+   "line": 321,
+   "timeout": true,
+   "error_handled": true,
+   "response_checked": true
+  },
+  {
+   "file": "src/lib/external-allowlist.ts",
+   "line": 70,
+   "timeout": true,
+   "error_handled": true,
+   "response_checked": true
+  },
+  {
+   "file": "src/lib/upload-security.ts",
+   "line": 56,
+   "timeout": true,
+   "error_handled": true,
+   "response_checked": true
+  },
+  {
+   "file": "src/lib/upload-security.ts",
+   "line": 81,
+   "timeout": true,
+   "error_handled": true,
+   "response_checked": true
+  },
+  {
+   "file": "src/lib/upload-security.ts",
+   "line": 94,
+   "timeout": true,
+   "error_handled": true,
+   "response_checked": true
+  }
+ ],
+ "empty_catch_sites": [
+  {
+   "file": "src/app/api/media/wms/route.ts",
+   "line": 201
+  },
+  {
+   "file": "src/app/api/shelters/route.ts",
+   "line": 18
+  },
+  {
+   "file": "src/lib/magma-extended.ts",
+   "line": 158
+  },
+  {
+   "file": "src/lib/national-location.ts",
+   "line": 320
+  }
+ ],
+ "architecture": {
+  "layers_present": [
+   "route handlers src/app/api",
+   "service/lib src/lib",
+   "db src/db (drizzle)",
+   "UI src/components, src/app/page.tsx"
+  ],
+  "data_logic_inside_ui_or_routes": false,
+  "evidence": [
+   "routes delegate to src/lib/operations.ts, magma-client.ts, graph-engine.ts",
+   "page.tsx still holds sizeable client-side helpers (page.tsx:85-434)"
+  ]
+ },
+ "hardcoded_env_values": [
+  {
+   "file": "src/lib/magma-client.ts",
+   "line": 11,
+   "value_kind": "MAGMA base URL, no env override (.env.example:5 MAGMA_BASE_URL is never read)"
+  },
+  {
+   "file": "src/lib/magma-extended.ts",
+   "line": 17,
+   "value_kind": "MAGMA base URL, no env override"
+  },
+  {
+   "file": "src/lib/national-location.ts",
+   "line": 12,
+   "value_kind": "MAGMA my-location URL"
+  },
+  {
+   "file": "src/app/api/media/wms/route.ts",
+   "line": 5,
+   "value_kind": "MAGMA WMS endpoint"
+  }
+ ],
+ "junk_committed": [],
+ "entry_points_resolve": {
+  "ok": true,
+  "broken": []
+ },
+ "semgrep": {
+  "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+  "findings": [
+   {
+    "rule": "arbitrary-sleep",
+    "file": "scripts/build_data.py",
+    "line": 1075,
+    "severity": "ERROR"
+   },
+   {
+    "rule": "arbitrary-sleep",
+    "file": "scripts/build_data.py",
+    "line": 1345,
+    "severity": "ERROR"
+   },
+   {
+    "rule": "useless-ternary",
+    "file": "src/components/HazardMap.tsx",
+    "line": 2948,
+    "severity": "ERROR"
+   }
+  ]
+ },
+ "osv": {
+  "db_version": "pinned offline db",
+  "high_or_critical_direct": [],
+  "other": [
+   "esbuild 0.18.20 GHSA-67mh-4wv8-2f99 MODERATE (drizzle-kit dev chain)"
+  ]
+ },
+ "demo_url_scheme": "https",
+ "docs_dependency_scan_present": true,
+ "notes": [
+  "Shallow clone: history not verifiable.",
+  "Deploy target: Vercel (HANDOFF.md:129 https://lokasiaga.vercel.app, docs/deploy-sprint7.md:16; .vercelignore; no vercel.json). Next.js app is the only runtime part, so next.config.ts headers apply to the live app.",
+  "README.md:3 links https://lokasiaga-tau.vercel.app, differs from sheet APP_URL (HANDOFF.md:129 matches the sheet).",
+  "scripts/build_data.py is an offline prebuild tool (httpx, networkx) with no requirements file; not a runtime part.",
+  "Rate limit (src/lib/rate-limit.ts:7) covers only login, public road-signal POST and upstream zone lookup.",
+  "Central handler src/lib/api-input.ts:77 handle() maps errors to JSON responses but logs nothing; only console.error is src/app/api/health/route.ts:18."
+ ],
+ "mistakes_checked": {
+  "I1": {
+   "result": "no",
+   "evidence": "gitleaks 0 hits; .env.example has empty secrets; docker-compose.yml:5 local-only Postgres dev password for an unexposed container DB (placeholder-grade, not a live credential); no demo login in README/docs (README.md:130-133 points to container-generated password)."
+  },
+  "I2": {
+   "result": "no",
+   "evidence": ".env.example present with all variables."
+  },
+  "I3": {
+   "result": "no",
+   "evidence": "src/app/api/admin/reset-demo/route.ts:8 requireOfficerWithCsrf + src/lib/auth.ts:262 DEMO_RESET_ENABLED gate; cron route src/app/api/cron/sync-magma/route.ts:9 bearer CRON_SECRET."
+  },
+  "I4": {
+   "result": "no",
+   "evidence": "only upload src/app/api/assets/[id]/status/route.ts:18 requires officer session + CSRF before multipart parse."
+  },
+  "I5": {
+   "result": "no",
+   "evidence": "zod on every route (src/lib/api-input.ts:94-155, body cap 8 KB); photo size/type/magic bytes src/lib/upload-security.ts:37-48."
+  },
+  "I6": {
+   "result": "no",
+   "evidence": "APP_URL https://lokasiaga.vercel.app/"
+  },
+  "I7": {
+   "result": "no",
+   "evidence": "no MAGMA host call or credential in client code; HazardMap.tsx:161 WMS through same-origin proxy; posko-evidence.ts:48 only validates link origin."
+  },
+  "I8": {
+   "result": "no",
+   "evidence": "osv: only esbuild 0.18.20 MODERATE (dev chain drizzle-kit); no high/critical."
+  },
+  "I9": {
+   "result": "no",
+   "evidence": "docs/npm_audit_report.json + docs/security-audit-sprint7.md:1, README.md:146."
+  },
+  "I10": {
+   "result": "no",
+   "evidence": "semgrep ERROR findings are arbitrary-sleep (build script) and useless-ternary; no injection/TLS/CORS findings; no wildcard CORS."
+  },
+  "I11": {
+   "result": "no",
+   "evidence": "MAGMA fetchWithBackoff src/lib/magma-client.ts:45-61 throws UpstreamError, routes wrap in handle() (api-input.ts:77) or try/catch (magma/overview/route.ts:35)."
+  },
+  "I12": {
+   "result": "no",
+   "evidence": "AbortSignal.timeout on all server fetches: magma-client.ts:51,322; external-allowlist.ts:74; upload-security.ts:58,82,96; build_data.py:890,969 timeout=12."
+  },
+  "I13": {
+   "result": "yes",
+   "evidence": "src/app/api/media/wms/route.ts:201 `response.json().catch(() => null)` with no log; an unreadable PVMBG GetFeatureInfo body becomes features [] and is returned at :212-214 as available:true with notice 'Tidak ada poligon zonasi WMS PVMBG di titik tersebut' (no-zonation claim shown as real). Also src/app/api/shelters/route.ts:18 operationalAssets().catch(() => []) drops bridge closure/blocked state silently, so supply routes at :23/:37 are computed as if all roads were open."
+  },
+  "I14": {
+   "result": "no",
+   "evidence": "external data parsed via zod record()/scalar() helpers (magma-client.ts:136-143), Array.isArray guards (wms/route.ts:202), login body zod-parsed magma-client.ts:100."
+  },
+  "I15": {
+   "result": "no",
+   "evidence": "separate service layer src/lib (operations.ts, magma-client.ts, graph-engine.ts, scoring-engine.ts); routes are thin (assets/priority/route.ts:37-69)."
+  },
+  "I16": {
+   "result": "yes",
+   "evidence": "src/app/page.tsx 4226 lines, ~3985 non-blank non-comment (well over 800 code lines), holds logic helpers (page.tsx:85-434 parsing, haversine, route sampling) and 105 hooks; TypeScript = 21741 of ~23544 own code lines (~92%) per scc.json."
+  },
+  "I17": {
+   "result": "no",
+   "evidence": "git ls-files: no node_modules/.next/build/logs/IDE/archives; public/maplibre-gl-worker.js is a vendored runtime asset; data/*.json is app data."
+  },
+  "I18": {
+   "result": "yes",
+   "evidence": "src/lib/magma-client.ts:11 and src/lib/magma-extended.ts:17 hard-code the MAGMA base URL with no override, although .env.example:5 advertises MAGMA_BASE_URL (never read anywhere in src). The allowlist (external-allowlist.ts) would still permit an env override, so this is not the allowlist exception."
+  },
+  "I19": {
+   "result": "no",
+   "evidence": "package-lock.json for the only runtime part (Next.js app)."
+  },
+  "I20": {
+   "result": "no",
+   "evidence": "package.json scripts dev/build/start/test valid; Dockerfile CMD scripts/docker-demo.sh exists and runs standalone server.js; README commands (drizzle-kit push, tsx scripts/seed_db.ts) point to existing files; all @/ and relative imports resolve."
+  }
+ },
+ "practices_checked": {
+  "P1": {
+   "result": "no",
+   "evidence": "src/lib/rate-limit.ts:7 limits only login (auth/login/route.ts:16), public road-signal (road-signal/route.ts:15) and upstream zone lookup (national-location.ts:270); general API (priority, brief, shelters, magma/*, route/*) unlimited."
+  },
+  "P2": {
+   "result": "yes",
+   "evidence": "next.config.ts:5-29 CSP, X-Frame-Options, nosniff, Referrer-Policy via headers() for all paths; deploy = Vercel Next.js build (HANDOFF.md:129, docs/deploy-sprint7.md:16). Also CSRF guard src/lib/auth.ts:238-254 applied in assets/[id]/status/route.ts:18, shelters/[id]/route.ts:22, admin/reset-demo/route.ts:8."
+  },
+  "P3": {
+   "result": "yes",
+   "evidence": "zod schemas parsed in handlers via src/lib/api-input.ts:94/133/148, e.g. src/app/api/assets/priority/route.ts:8-13,39; magma/filter/route.ts:24-46,50."
+  },
+  "P4": {
+   "result": "no",
+   "evidence": "central handler src/lib/api-input.ts:77-92 exists but logs nothing; only logging is src/app/api/health/route.ts:18 console.error. Logging part missing."
+  },
+  "P5": {
+   "result": "yes",
+   "evidence": "11 vitest files in tests/, ~111 cases, ~601 expect() assertions, importing own modules (e.g. tests/security.test.ts:9-17 route handlers, auth, upload-security)."
+  },
+  "P6": {
+   "result": "no",
+   "evidence": "no .github/workflows or other CI file in git ls-files."
+  },
+  "P7": {
+   "result": "yes",
+   "evidence": "src/app/api/health/route.ts:4-23 DB health + last sync, 503 on failure."
+  }
+ },
+ "unlisted": [
+  "MAGMA_BASE_URL in .env.example is dead config (never read).",
+  "scripts/build_data.py (prebuild tool) has no Python requirements/lock file.",
+  "Rate limiter keys all non-Vercel clients into one 'shared-local' bucket (rate-limit.ts:12).",
+  "magma/filter fallback marks cached feed as fetched_at=now (magma-extended.ts:276, filter/route.ts:63), so is_stale is false for possibly old data, though source_mode labels the fallback."
+ ],
+ "flags": []
+}

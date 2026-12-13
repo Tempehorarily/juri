@@ -1,0 +1,25 @@
+row,live_row,team,folder,Nilai Implementasi,mistakes,practices,flags,confidence
+2,2,GEO-SIGAP AI,2_Inkayns__geo-sigap-hackathon-2026,2,"I1,I3,I9,I13,I16,I17","P3,P4,P7","CRITICAL-SECURITY,PROPRIETARY,MOCK-DATA,UNLISTED",high
+3,3,Rintis Kode,3_akhdansh1__siagamagma,9,I8,"P1,P2,P3,P5,P7",,high
+4,4,Jos Gandos,4_MHAFIDR__magma-hackaton-jos-gandos,5,"I16,I18","P3,P4",NO-HISTORY,medium
+5,5,Mesosfer,5_Mesosfer-AI__SIGAP,8,I13,"P3,P4,P5,P7",,high
+6,6,Magma Mia!,6_wise78__rantai-siaga,9,I13,"P1,P2,P3,P4,P5,P7",,medium
+7,7,你承諾的免費資料在哪裡,7_arkha10__NETRA-SIAGA,7,"I1,I17,I20","P2,P3,P4,P5,P7","CRITICAL-SECURITY,NO-HISTORY",high
+8,8,Let Lumpoe,8_drive,5,"I3,I12,I13","P3,P4,P7","PROPRIETARY,MOCK-DATA",medium
+9,9,Tim Mundur,9_Maetrea-Hub__Geo-Sentinel,9,I13,"P1,P2,P3,P4,P5,P7",,high
+10,10,USU Sang Puncak,10_secretone12__puncak-siaga,10,,"P1,P2,P3,P4,P7",,high
+11,11,tel-iseng,11_theepar__tel-iseng,10,,"P1,P2,P3,P4,P5,P6,P7",PROPRIETARY,high
+12,12,Jawaban Anda,12_cyrzll__jagatara,5,"I3,I9,I12,I13,I17","P3,P4,P5,P6,P7","CRITICAL-SECURITY,PROPRIETARY,NO-HISTORY",medium
+13,13,Jos.js,13_Ahmadnidzam__Geosiga,9,I17,"P1,P3,P4,P5,P7",PROPRIETARY,high
+14,14,Sigap-Posko,14_NagataRafi__sigap-posko,7,"I8,I16,I18","P3,P4,P5,P6,P7","DISQUALIFY-REVIEW,NO-HISTORY",medium
+15,15,yang penting makan,15_nafisfhkr__ternak-siaga,6,"I8,I13,I19","P3,P5,P6,P7",,medium
+17,16,kemarin kita gagal di gdgoc itb jadi kita coba daftar disini,17_rayysss__kabarin,7,"I12,I13","P2,P3,P4,P5",NO-HISTORY,medium
+18,17,OSSYWAY,18_bangdhidotcom__ossyway,3,"I12,I13,I17",P4,PROPRIETARY,medium
+19,18,Kang Rongsok,19_Bagusseptian__Magnovac,4,"I8,I13,I16,I17,I19","P3,P5,P6,P7",,medium
+20,19,Info Proyek Kanda?,20_westindolie__sigap,7,"I2,I13,I16","P1,P2,P3,P4,P5,P7",PROPRIETARY,high
+21,20,DOA IBU,21_dhimpi__geoforcecare,10,,"P1,P3,P5,P6,P7",PROPRIETARY,medium
+22,21,hore hore sebelum lulus,22_ridwanaryn__GEOFENCE-ALERT,3,"I1,I8,I9,I10,I12,I13","P1,P3,P5,P7","CRITICAL-SECURITY,PROPRIETARY",medium
+23,22,tempest,23_ArchepikaXd__possiaga,7,"I13,I14,I18","P1,P2,P3,P4,P7",PROPRIETARY,medium
+24,23,NusaCode,24_waruvenantius-svg__magma_command,5,"I9,I13,I20","P3,P4,P7","MOCK-DATA,DISQUALIFY-REVIEW",high
+25,24,SRAWUNG BUMI,25_drive,4,"I13,I16,I18,I20","P2,P3,P5",NO-HISTORY,medium
+26,25,kijangbuana,26_irfanferdynansyah__volcanex-kijangbuana,1,"I2,I9,I12,I15,I16,I18",,"NO-HISTORY,PROPRIETARY",high

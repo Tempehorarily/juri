@@ -1,0 +1,340 @@
+{
+ "team": "Cyb0x1 - Terbaik",
+ "folder": "104_midasautos__selamat-api",
+ "folders": [
+  "104_midasautos__selamat-api",
+  "104_najwayogi__PANDU"
+ ],
+ "row_original": 104,
+ "live_row": 103,
+ "commit": "selamat-api 368fc10 2026-12-13 23:51:47 +0700; PANDU af93e13 2026-12-13 23:28:27 +0700 (shallow, history not verifiable)",
+ "parts": [
+  {
+   "path": "104_midasautos__selamat-api/",
+   "stack": "node",
+   "role": "backend"
+  },
+  {
+   "path": "104_najwayogi__PANDU/",
+   "stack": "node",
+   "role": "frontend"
+  }
+ ],
+ "size": {
+  "own_code_files": 0,
+  "own_code_lines": 16291,
+  "generated_or_vendored_excluded": [
+   "package-lock.json (both)",
+   "data/*.json (OSM roads, KRB grid)",
+   "static/icons"
+  ],
+  "note": "scc code: BE TS 2439 + JS 102; FE Svelte 8657 + TS 4765 + CSS 328"
+ },
+ "largest_files": [
+  {
+   "path": "104_najwayogi__PANDU/src/lib/api/mock-lapangan.ts",
+   "lines": 855,
+   "scc_code": 779
+  },
+  {
+   "path": "104_najwayogi__PANDU/src/lib/components/MapView.svelte",
+   "lines": 594,
+   "scc_code": 534
+  },
+  {
+   "path": "104_najwayogi__PANDU/src/lib/api/types.ts",
+   "lines": 450
+  },
+  {
+   "path": "104_najwayogi__PANDU/src/lib/stores/petugas.svelte.ts",
+   "lines": 428
+  },
+  {
+   "path": "104_midasautos__selamat-api/src/points/points.service.ts",
+   "lines": 254
+  }
+ ],
+ "tests": {
+  "present": true,
+  "files": 13,
+  "covers_core_logic": true,
+  "detail": "FE: 11 vitest files, 31 it() cases, 91 expect() calls on own utils/api; BE: test/api.check.ts (~15 scenario blocks, 65 assert lines, boots AppModule with fake MAGMA) and test/magma.check.ts (7 asserts), run by npm run check"
+ },
+ "ci_or_lint": {
+  "ci": false,
+  "lint_or_format_config": false,
+  "note": "FE has svelte-check script only; no workflow files"
+ },
+ "lockfile": {
+  "present": true,
+  "paths": [
+   "104_midasautos__selamat-api/package-lock.json",
+   "104_najwayogi__PANDU/package-lock.json"
+  ]
+ },
+ "env_template": {
+  "present": true,
+  "path": "104_midasautos__selamat-api/.env.example; 104_najwayogi__PANDU/.env.example"
+ },
+ "secrets": {
+  "tool": "gitleaks",
+  "hits": []
+ },
+ "client_side_magma": {
+  "found": false,
+  "evidence": [
+   "104_najwayogi__PANDU/src/lib/api/http.ts:14 only calls own backend via config.apiBase; no MAGMA host refs in FE"
+  ]
+ },
+ "public_admin_routes": [],
+ "public_upload_routes": [],
+ "input_validation": {
+  "where": [
+   "104_midasautos__selamat-api/src/main.ts:9 global ValidationPipe whitelist",
+   "104_midasautos__selamat-api/src/magma/dto/location-query.dto.ts:4",
+   "104_midasautos__selamat-api/src/route/dto/route-query.dto.ts:4",
+   "104_midasautos__selamat-api/src/points/dto/point.dto.ts"
+  ],
+  "upload_limits": "n/a"
+ },
+ "outbound_calls": [
+  {
+   "file": "104_midasautos__selamat-api/src/magma/magma.service.ts",
+   "line": 187,
+   "timeout": false,
+   "error_handled": true,
+   "response_checked": true
+  },
+  {
+   "file": "104_midasautos__selamat-api/src/magma/magma.service.ts",
+   "line": 225,
+   "timeout": false,
+   "error_handled": true,
+   "response_checked": true,
+   "note": "status.service.ts:31 and krb.service.ts:27 wrap it in a 5s/4s Promise.race; magma.controller.ts routes (geohazard, ven, vona, var, magma/*) do not"
+  },
+  {
+   "file": "104_midasautos__selamat-api/src/magma/dns-fallback.ts",
+   "line": 25,
+   "timeout": false,
+   "error_handled": true,
+   "response_checked": false
+  },
+  {
+   "file": "104_najwayogi__PANDU/src/lib/api/http.ts",
+   "line": 14,
+   "timeout": true,
+   "error_handled": true,
+   "response_checked": true
+  },
+  {
+   "file": "104_najwayogi__PANDU/src/lib/api/client.ts",
+   "line": 104,
+   "timeout": true,
+   "error_handled": true,
+   "response_checked": true
+  }
+ ],
+ "empty_catch_sites": [
+  {
+   "file": "104_midasautos__selamat-api/src/magma/magma.service.ts",
+   "line": 37
+  },
+  {
+   "file": "104_midasautos__selamat-api/src/magma/magma.service.ts",
+   "line": 58
+  },
+  {
+   "file": "104_midasautos__selamat-api/src/magma/magma.service.ts",
+   "line": 68
+  },
+  {
+   "file": "104_midasautos__selamat-api/src/magma/magma.service.ts",
+   "line": 83
+  },
+  {
+   "file": "104_midasautos__selamat-api/src/status/status.service.ts",
+   "line": 45
+  },
+  {
+   "file": "104_midasautos__selamat-api/src/points/krb.service.ts",
+   "line": 30
+  },
+  {
+   "file": "104_najwayogi__PANDU/src/lib/stores/titik.svelte.ts",
+   "line": 133
+  }
+ ],
+ "architecture": {
+  "layers_present": [
+   "controllers",
+   "services",
+   "DTOs",
+   "entities",
+   "FE api client layer",
+   "FE stores"
+  ],
+  "data_logic_inside_ui_or_routes": false,
+  "evidence": [
+   "104_midasautos__selamat-api/src/points/points.controller.ts delegates to points.service.ts",
+   "104_najwayogi__PANDU/src/lib/api/client.ts single data gateway"
+  ]
+ },
+ "hardcoded_env_values": [],
+ "junk_committed": [],
+ "entry_points_resolve": {
+  "ok": true,
+  "broken": []
+ },
+ "semgrep": {
+  "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+  "findings": []
+ },
+ "osv": {
+  "db_version": "pinned offline",
+  "high_or_critical_direct": [],
+  "high_or_critical_transitive_runtime": [
+   {
+    "package": "multer 2.0.2",
+    "id": "GHSA-535w-7cp7-47q4 (+4 more)"
+   },
+   {
+    "package": "body-parser 1.20.4",
+    "id": "GHSA-27r3-jxmh-p828"
+   },
+   {
+    "package": "lodash 4.17.21",
+    "id": "GHSA-r5fr-rjxr-66jc"
+   }
+  ],
+  "dev_only_excluded": [
+   "glob 10.4.5 (dev)"
+  ]
+ },
+ "demo_url_scheme": "none",
+ "docs_dependency_scan_present": false,
+ "notes": [
+  "No deploy config in either repo (docs mention Vercel/Railway only as text); P1/P2/P4 judged on the wired-up runnable backend.",
+  "FE defaults to mock mode (PUBLIC_USE_MOCK unset != 'false'); mock data labelled DATA CONTOH.",
+  "Backend exposes /api/magma/* as an unauthenticated generic proxy to any MAGMA path with the team token (README admits)."
+ ],
+ "mistakes_checked": {
+  "I1": {
+   "result": "no",
+   "evidence": "gitleaks 0 hits; .env.example values empty/placeholders; FE mock login has no stored credentials (mock.ts:114); READMEs publish no demo login"
+  },
+  "I2": {
+   "result": "no",
+   "evidence": "104_midasautos__selamat-api/.env.example and 104_najwayogi__PANDU/.env.example present"
+  },
+  "I3": {
+   "result": "no",
+   "evidence": "all write/admin routes use @Auth('operator') e.g. 104_midasautos__selamat-api/src/auth/auth.controller.ts:34-44, field.controller.ts:80-118; guard auth.guard.ts:41"
+  },
+  "I4": {
+   "result": "N/A",
+   "evidence": "no upload route in backend (no multer/UploadedFile use); CSV import is client-side"
+  },
+  "I5": {
+   "result": "no",
+   "evidence": "104_midasautos__selamat-api/src/main.ts:9 global ValidationPipe whitelist; DTOs with class-validator (location-query.dto.ts:4, route-query.dto.ts:4, point.dto.ts); points.service.ts check() on insert"
+  },
+  "I6": {
+   "result": "UNVERIFIABLE",
+   "evidence": "APP_URL 'app.pandu-app.my.id' has no scheme"
+  },
+  "I7": {
+   "result": "no",
+   "evidence": "104_najwayogi__PANDU/src/lib/api/http.ts:7 comment+code: FE only calls own /api; no MAGMA host refs in FE (survey)"
+  },
+  "I8": {
+   "result": "yes",
+   "evidence": "reports/tool_output/104_midasautos__selamat-api/osv.json: multer 2.0.2 (GHSA-535w-7cp7-47q4 HIGH) and body-parser 1.20.4 (GHSA-27r3-jxmh-p828 HIGH), runtime transitive via @nestjs/platform-express/express (package-lock not dev)"
+  },
+  "I9": {
+   "result": "yes",
+   "evidence": "no dependency scan result in READMEs or docs/; 104_midasautos__selamat-api/docs/DAFTAR-DEPENDENSI.md:85-97 only npm ls / license-checker commands"
+  },
+  "I10": {
+   "result": "no",
+   "evidence": "semgrep 0 ERROR findings both repos; main.ts:7 enableCors() default without credentials"
+  },
+  "I11": {
+   "result": "no",
+   "evidence": "104_midasautos__selamat-api/src/magma/magma.controller.ts:10-16 safe() wraps every MAGMA call; status.service.ts:47 fallback + 503; krb.service.ts:30 grid fallback"
+  },
+  "I12": {
+   "result": "yes",
+   "evidence": "104_midasautos__selamat-api/src/magma/magma.service.ts:225 fetch(this.base+path,{headers}) with no signal/timeout, used directly by magma.controller.ts:20-53 (geohazard, ven, vona, var, magma/*); login fetch :187 also untimed"
+  },
+  "I13": {
+   "result": "no",
+   "evidence": "empty catches are best-effort token/cache file I/O (magma.service.ts:37,58,68,83; status.service.ts:45); status fallback returns cached status with old updatedAt shown as 'Data kedaluwarsa' (104_najwayogi__PANDU/src/lib/components/StatusCard.svelte:30); magma.controller.ts:14 returns {error}; FE route null shows 'hanya arah lurus, bukan rute jalan' (MapPanel.svelte:86)"
+  },
+  "I14": {
+   "result": "no",
+   "evidence": "104_midasautos__selamat-api/src/status/status.service.ts:33-35 field access inside try with level check and fallback; krb.service.ts:29 r?.success check; FE client.ts:108-115 inside try"
+  },
+  "I15": {
+   "result": "no",
+   "evidence": "Nest controllers delegate to services (104_midasautos__selamat-api/src/points/points.controller.ts:36 -> points.service.ts); FE uses src/lib/api/client.ts + stores"
+  },
+  "I16": {
+   "result": "no",
+   "evidence": "largest own file 104_najwayogi__PANDU/src/lib/api/mock-lapangan.ts 779 scc code lines (<800)"
+  },
+  "I17": {
+   "result": "no",
+   "evidence": "no node_modules/build/dist/APK/logs committed; data/*.json are app data"
+  },
+  "I18": {
+   "result": "no",
+   "evidence": "104_midasautos__selamat-api/magma.service.ts:119 MAGMA_BASE_URL env with fallback; FE vite.config.ts:12 API_TARGET env with fallback; FE apiBase from PUBLIC_API_BASE"
+  },
+  "I19": {
+   "result": "no",
+   "evidence": "package-lock.json in both parts"
+  },
+  "I20": {
+   "result": "no",
+   "evidence": "104_midasautos__selamat-api/package.json scripts nest start / node dist/main / ts-node test/*.check.ts all exist; FE vite scripts; imports #lib/* resolve to src/lib"
+  }
+ },
+ "practices_checked": {
+  "P1": {
+   "result": "no",
+   "evidence": "no deploy config; only login lockout (auth.service.ts:251) and per-IP report limit (points.service.ts:256), no limit on general API"
+  },
+  "P2": {
+   "result": "no",
+   "evidence": "no security headers/helmet/CSRF guard; only SameSite=strict cookie attribute (auth.controller.ts:120) and ETag/Cache-Control in sync.ts:8-9"
+  },
+  "P3": {
+   "result": "yes",
+   "evidence": "104_midasautos__selamat-api/src/main.ts:9 global ValidationPipe; DTOs used by handlers e.g. magma.controller.ts:41 LocationQueryDto, points.controller.ts:64 CitizenReportDto (no deploy config, backend is the wired runnable part)"
+  },
+  "P4": {
+   "result": "no",
+   "evidence": "Nest Logger used (magma.service.ts:105, auth.service.ts:215) but no own global exception filter/handler; framework default only"
+  },
+  "P5": {
+   "result": "yes",
+   "evidence": "104_najwayogi__PANDU/src/lib/utils/*.test.ts + src/lib/api/*.test.ts: 31 it() cases, 91 expect() on own modules (e.g. sms.test.ts:8-37); BE test/api.check.ts ~15 scenarios, 65 assert lines against AppModule"
+  },
+  "P6": {
+   "result": "no",
+   "evidence": "no CI workflow in either repo"
+  },
+  "P7": {
+   "result": "yes",
+   "evidence": "104_midasautos__selamat-api/src/app.controller.ts:45 GET /api/health returns {ok:true} (no deploy config; backend is the wired runnable part)"
+  }
+ },
+ "unlisted": [
+  "Unauthenticated generic MAGMA proxy 104_midasautos__selamat-api/src/magma/magma.controller.ts:49-53 (GET /api/magma/* forwards any path with team token; README admits no global 3s throttle)",
+  "/api/health returns static db:true without checking DB (app.controller.ts:47)"
+ ],
+ "flags": [
+  "NO-HISTORY"
+ ]
+}

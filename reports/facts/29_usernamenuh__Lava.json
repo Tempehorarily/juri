@@ -1,0 +1,415 @@
+{
+  "team": "Do'a Ibu Luar Biasa",
+  "folder": "29_usernamenuh__Lava",
+  "row_original": 29,
+  "live_row": 28,
+  "commit": "8ba55cd 2026-12-13 22:28:10 +0700",
+  "parts": [
+    {
+      "path": "backend",
+      "stack": "python",
+      "role": "backend"
+    },
+    {
+      "path": "frontend",
+      "stack": "node",
+      "role": "frontend"
+    }
+  ],
+  "size": {
+    "own_code_files": 103,
+    "own_code_lines": 27524,
+    "generated_or_vendored_excluded": [
+      "frontend/package-lock.json",
+      "docs/ (pptx/pdf/images/mp4/Test-RAG fixtures)"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "backend/services/agent_router.py",
+      "lines": 2471
+    },
+    {
+      "path": "backend/services/whatsapp_processor.py",
+      "lines": 1422
+    },
+    {
+      "path": "backend/services/ai_config_service.py",
+      "lines": 955
+    },
+    {
+      "path": "backend/tests/test_rag_and_wa_admin.py",
+      "lines": 948
+    },
+    {
+      "path": "backend/services/magma_client.py",
+      "lines": 935
+    },
+    {
+      "path": "backend/services/rag_pipeline.py",
+      "lines": 930
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 11,
+    "covers_core_logic": true,
+    "backend_cases": 102,
+    "backend_asserts": 740,
+    "frontend_cases": 26,
+    "frontend_expects": 106
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": true
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "frontend/package-lock.json"
+    ],
+    "missing": [
+      "backend (requirements.txt only >= ranges)"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example; backend/.env.example; frontend/.env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [
+      {
+        "file": ".env.example",
+        "line": 12,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "placeholder <ISI_...>"
+      },
+      {
+        "file": "backend/.env.example",
+        "line": 53,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "placeholder <ISI_...>"
+      },
+      {
+        "file": "backend/tests/test_lava_core.py",
+        "line": 589,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "test fixture (gsk_inv...)"
+      },
+      {
+        "file": "frontend/tests/integration/api.test.tsx",
+        "line": 442,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "test fixture (tok-...)"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "frontend/src has no esdm/MAGMA host call; all MAGMA calls in backend/services/magma_client.py, magma_auth.py"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "backend/routes/v1/admin.py:60-80 Pydantic Field bounds",
+      "backend/routes/v1/whatsapp.py:20-58 WhatsAppAnalyzeRequest validators",
+      "backend/routes/v1/auth.py:64-73 EmailStr + length",
+      "backend/services/rag_parser.py:172-225 size/ext/MIME/magic bytes"
+    ],
+    "upload_limits": "both"
+  },
+  "outbound_calls": [
+    {
+      "file": "backend/services/magma_client.py",
+      "line": 223,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/services/magma_auth.py",
+      "line": 202,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/services/llm_client.py",
+      "line": 149,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/services/evolution_client.py",
+      "line": 98,
+      "timeout": true,
+      "error_handled": false,
+      "response_checked": false
+    },
+    {
+      "file": "backend/services/regional_language.py",
+      "line": 488,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/services/whisper_transcriber.py",
+      "line": 390,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/utils/geo_location.py",
+      "line": 446,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "frontend/src/api/client.ts",
+      "line": 72,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "backend/services/whatsapp_location.py",
+      "line": 172
+    },
+    {
+      "file": "backend/services/evolution_client.py",
+      "line": 100
+    },
+    {
+      "file": "backend/services/magma_auth.py",
+      "line": 159
+    },
+    {
+      "file": "backend/utils/location_answers.py",
+      "line": 176
+    },
+    {
+      "file": "backend/utils/location_answers.py",
+      "line": 202
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "routes",
+      "services",
+      "models",
+      "db",
+      "core",
+      "utils",
+      "frontend api/ + features/"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/services/* (25 service modules)",
+      "admin.py:135-186 has inline count queries in route but service layer exists",
+      "frontend/src/api/queries.ts"
+    ]
+  },
+  "hardcoded_env_values": [],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "semgrep 1.180.0 (pinned rules)",
+    "findings": [
+      {
+        "rule": "arbitrary-sleep",
+        "file": "backend/scripts/benchmark_regional_languages.py",
+        "line": 266,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "arbitrary-sleep",
+        "file": "backend/scripts/benchmark_regional_languages.py",
+        "line": 268,
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline db",
+    "high_or_critical_direct": [
+      {
+        "package": "pyjwt 2.8.0",
+        "id": "GHSA-ffc3-869f-jxw9 (CRITICAL) + 5 HIGH"
+      },
+      {
+        "package": "python-multipart 0.0.9",
+        "id": "GHSA-59g5-xgcq-4qw3, GHSA-5rvq-cxj2-64vf (HIGH)"
+      }
+    ],
+    "high_or_critical_transitive": [
+      {
+        "package": "anyio 4.9.0",
+        "id": "CRITICAL"
+      },
+      {
+        "package": "pillow 9.5.0",
+        "id": "CRITICAL/HIGH"
+      },
+      {
+        "package": "certifi 2026.7.22",
+        "id": "CRITICAL"
+      },
+      {
+        "package": "aiohttp 3.9.5",
+        "id": "HIGH"
+      }
+    ],
+    "note": "requirements.txt uses >= lower bounds; osv resolves the floor versions (README claims pyjwt 2.15.1 in container, not pinned)"
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 4 hits: .env.example:12 and backend/.env.example:53 are <ISI_...> placeholders; backend/tests/test_lava_core.py:589 and frontend/tests/integration/api.test.tsx:442 are test fixtures. docker-compose.yml:8,31,79 DB password defaults (lava...) are overridable local-dev compose defaults; Railway deploy sets POSTGRES_PASSWORD via Railway Variables (docs/DEPLOY_RAILWAY.md:24). No demo email+password in README.md, docs/*.md, backend/README.md, frontend/README.md (admin login only described, DEPLOY_RAILWAY.md:75 says owner sets DEFAULT_ADMIN_*). No hard-coded login in frontend/src.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example, backend/.env.example, frontend/.env.example present"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "backend/routes/v1/admin.py:58 router-level Depends(require_admin_or_api_key); auth.py:76 register requires admin JWT"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "admin.py:589-593 upload behind router auth; webhook.py:211-219 secret check, WA document upload requires WA admin session"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "Pydantic Field bounds admin.py:60-80, whatsapp.py:20-58; rag_parser.py:172-225 size/MIME/magic checks"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://lava-frontend-production.up.railway.app"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "no MAGMA host or credentials in frontend/src; nginx CSP only allows magma.esdm.go.id images"
+    },
+    "I8": {
+      "result": "yes",
+      "evidence": "osv.json backend/requirements.txt: pyjwt 2.8.0 GHSA-ffc3-869f-jxw9 CRITICAL, python-multipart 0.0.9 HIGH, anyio/pillow/certifi CRITICAL (runtime manifest)"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "README.md:306-308 pip-audit + npm audit results; docs/SECURITY.md"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep only arbitrary-sleep in tooling script; main.py:100-106 CORS from env, allow_credentials=False"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "magma_client.py:217-271 call_api wraps all failures into error dicts; llm_client, evolution_client, whisper all in try/except"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "timeouts on every call: magma_client.py:202-229, magma_auth.py:205, llm_client.py:153, evolution_client.py:54-144, regional_language.py:491, client.ts:73"
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "backend/services/whatsapp_location.py:171-173 'except Exception: pass' around the MAGMA VAR fetch+parse (get_volcano_var_data, lap.get(...) on laporan_terakhir) with no log, then :174 returns DEFAULT_DANGER_RADIUS (whatsapp_location.py:30-35, fixed 1/3/5/7 km by level); the value reaches the WhatsApp user at whatsapp_location.py:208-217/223 as 'radius rekomendasi bahaya X km' / 'Jarak Anda aman dari radius...' as if it were the official PVMBG recommendation. Other old sites are not I13: evolution_client.py:100-101 send_presence typing indicator (best-effort UX); magma_auth.py:159-160 DB read of last login attempt for cooldown (side work, falls back to in-memory value); utils/location_answers.py:176-177 and :202-203 optional enrichment lines/verdict simply omitted. Remaining except-pass/return-None sites (whatsapp_location.py:68-99, magma_client.py:113,780, agent_router.py:376,905,1007, ai_config_service.py:310,617, alert_monitor.py:494-528, rag_pipeline.py:810, whatsapp_follow_ups.py:165, magma_auth.py:62) are value-parsing helpers or task cancellation, not hidden failures. MAGMA HTTP failures themselves are logged in magma_client.py:263.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "magma_client.py:449-456, 470-474, 505 isinstance checks on MAGMA payload; magma_auth.py:207-210 token shape check"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "backend/services/ (25 modules) separate from routes; frontend/src/api/queries.ts data layer; some inline count queries in admin.py:135-186 only"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "backend/services/agent_router.py:1 has 2197 scc code lines (scc 4.1.0 --by-file); Python is 66% of own code (programming languages only) -> I16 under the 14 Dec 2026 ruling (language >=25% of own code).",
+      "i16_ruling_2026_12_14": "old=no: agent_router.py ~2231 non-blank non-comment lines vs ~15448 backend non-test Python (~14%) < 25%"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "git ls-files: no node_modules/dist/build/APK/logs; docs pptx/pdf/mp4 and Test-RAG fixtures are docs/data"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "core/config.py:124,155-166,186,199 all os.getenv with fallback; vite.config.ts:7-10 env override; magma.esdm.go.id links are attribution"
+    },
+    "I19": {
+      "result": "yes",
+      "evidence": "backend/requirements.txt:1-24 only >= ranges, no lockfile for backend part"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "backend/Dockerfile CMD uvicorn main:app (backend/main.py exists); package.json scripts target existing configs; all backend own-module imports resolve"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "Only limiter is backend/routes/v1/auth.py:33-49 _check_login_rate_limit, applied at auth.py:115 (login) and :172 (wa-verify). No slowapi/middleware limit on general API; frontend/nginx.conf has no limit_req.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "backend/main.py:79-99 SecurityHeadersMiddleware (nosniff, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, HSTS, no-store on auth/admin) registered at main.py:100; frontend/nginx.conf:40-44 add_header nosniff/X-Frame-Options/Referrer-Policy/Permissions-Policy/CSP, copied as template by frontend/Dockerfile (COPY nginx.conf /etc/nginx/templates/default.conf.template), which is the Railway frontend service.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "admin.py:60-80 TriggerAlertRequest used at admin.py:361; whatsapp.py:20-58 WhatsAppAnalyzeRequest used at whatsapp.py:63; Query(ge,le) admin.py:310"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "Logging configured backend/main.py:26-30 and used widely, but no central error handler: no app.exception_handler / add_exception_handler / error middleware anywhere in backend (grep); errors rely on FastAPI default HTTPException handling.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "backend/tests: 102 test functions, ~740 asserts (e.g. test_security.py 13 cases/49 asserts importing main, routes.v1.webhook, services.whisper_transcriber); frontend tests/integration/api.test.tsx 13 cases/39 expects"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/ or other CI config in repo"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "backend/main.py:109-117 GET /health; docker-compose.yml:48-49 healthcheck uses it"
+    }
+  },
+  "unlisted": [
+    "Hand-rolled SHA-256 keystream XOR encryption for stored AI API keys (backend/services/ai_config_service.py:80-125) instead of a vetted library",
+    "docker-compose.yml:117-119 Evolution API (third-party container) CORS_ORIGIN '*' with CORS_CREDENTIALS true (ports bound to 127.0.0.1)",
+    "docker-compose.yml:47 extra_hosts pins magma.esdm.go.id to a fixed IP",
+    "Unofficial Google Translate 'gtx' endpoint used as translation fallback (backend/services/regional_language.py:488-492)",
+    "admin.py:597 reads whole upload into memory before size check in rag_parser",
+    "utils/geo_location.py:454,460 uses print instead of logger",
+    "README claims 0 pip-audit vulns but backend requirements are unpinned (osv disagrees)"
+  ],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "PROPRIETARY: Groq, Google Gemini, OpenRouter AI APIs; Google Translate (gtx endpoint); Microsoft Edge TTS (edge-tts); README lists Ollama as local alternative for chat only.",
+    "Docs/Test-RAG/13 contains a prompt-injection string as an app test fixture, not addressed to graders: no PROMPT-INJECTION flag.",
+    "Shallow clone: history not verifiable."
+  ],
+  "deploy_part": "Railway, two services: lava-backend (backend/Dockerfile, CMD uvicorn main:app) and lava-frontend (frontend/Dockerfile, nginx serving dist and proxying /api/v1/ to backend). docs/DEPLOY_RAILWAY.md:17-18 (service table), :51 root directory /backend, :85 root directory /frontend; README.md:10 live URL lava-frontend-production.up.railway.app. Both parts count."
+}

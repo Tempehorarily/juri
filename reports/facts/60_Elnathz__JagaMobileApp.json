@@ -1,0 +1,110 @@
+{
+  "team": "Satu Tambah Satu Sama Dengan Tiga",
+  "folder": "60_Elnathz__JagaMobileApp",
+  "row_original": 60,
+  "live_row": 59,
+  "commit": "415f021 2026-12-14 00:16:35 +0700",
+  "app_url": "https://jaga.mulaipullih.my.id",
+  "source_url": "https://github.com/Elnathz/JagaMobileApp",
+  "parts": [
+    {"path": "services/backend", "stack": "other (Rust axum + sqlx + PostgreSQL)", "role": "backend"},
+    {"path": "apps/mobile", "stack": "flutter", "role": "mobile"},
+    {"path": "web", "stack": "other (static download page served by nginx)", "role": "frontend"},
+    {"path": "infra + scripts", "stack": "other (docker compose, Caddy, bash deploy)", "role": "other"}
+  ],
+  "size": {
+    "own_code_files": 126,
+    "own_code_lines": 75700,
+    "note": "scc non-test: Rust src 30407 code lines (39 files); Dart lib 65440 code lines (87 files) minus ~20150 generated drift code = ~45290. Whole repo scc incl. tests: Dart 88634, Rust 50250.",
+    "generated_or_vendored_excluded": ["apps/mobile/lib/core/database/jaga_database.g.dart (20128 code lines, drift generated)", "apps/mobile/lib/core/database/outbox_dao.g.dart (drift generated)", "Cargo.lock", "pubspec.lock"]
+  },
+  "largest_files": [
+    {"path": "apps/mobile/lib/core/repository/fake_jaga_repository.dart", "lines": 6173, "code_lines": 5877, "note": "simulation/fixture repository"},
+    {"path": "services/backend/src/api/sync.rs", "lines": 3574, "code_lines": 3322},
+    {"path": "apps/mobile/lib/app/state/app_controller.dart", "lines": 3556, "code_lines": 3327},
+    {"path": "services/backend/src/api/governance.rs", "lines": 3488, "code_lines": 3293},
+    {"path": "services/backend/src/api/sync_pull.rs", "lines": 2989},
+    {"path": "apps/mobile/lib/core/repository/http_jaga_repository.dart", "lines": 2895, "code_lines": 2705}
+  ],
+  "tests": {"present": true, "files": 65, "covers_core_logic": true, "backend_rust_test_cases": 71, "backend_rust_asserts": 1504, "mobile_dart_test_cases": 357, "mobile_dart_expects": 2044, "sample": "services/backend/tests/magma_live_adapter.rs:382-424 drives LiveMagmaClient against a mock MAGMA server and asserts login reuse/normalisation"},
+  "ci_or_lint": {"ci": true, "lint_or_format_config": true, "evidence": ".github/workflows/backend.yml:106-129 (cargo fmt --check, clippy -D warnings, cargo audit, cargo deny, cargo test); .github/workflows/android-apk.yml:32-34; apps/mobile/analysis_options.yaml"},
+  "lockfile": {"present": true, "paths": ["services/backend/Cargo.lock", "apps/mobile/pubspec.lock"]},
+  "env_template": {"present": true, "path": ".env.example; services/backend/.env.example; infra/env/migrate.env.example"},
+  "secrets": {"tool": "gitleaks", "hits": [
+    {"file": "docs/DECISIONS.md", "line": 5, "kind": "generic-api-key", "real_or_placeholder": "placeholder (design text, no key)"},
+    {"file": "apps/mobile/test/core/offline_revoke_carryover_conflict_map_test.dart", "line": 354, "kind": "generic-api-key", "real_or_placeholder": "test idempotency key string"},
+    {"file": "infra/env/migrate.env.example", "line": 4, "kind": "generic-api-key", "real_or_placeholder": "placeholder REPL..."},
+    {"file": "apps/mobile/lib/core/repository/fake_jaga_repository.dart", "line": 250, "kind": "generic-api-key", "real_or_placeholder": "fixture UUID/source key"},
+    {"file": "services/backend/src/bin/seed.rs", "line": 130, "kind": "generic-api-key", "real_or_placeholder": "SQL text, no secret"},
+    {"file": "services/backend/src/magma/mod.rs", "line": 71, "kind": "generic-api-key", "real_or_placeholder": "fixture sample ids"}
+  ],
+    "other": "README.md:144 publishes fixture seed password (Jaga...) and demo usernames; services/backend/src/bin/seed.rs:22-25 uses it only as fixture-mode default when DEMO_SEED_PASSWORD unset; deployed seed requires 64-hex random DEMO_SEED_PASSWORD (scripts/preflight.sh:29-30, infra/docker-compose.prod.yml:64). Not shown to be the live app login."
+  },
+  "client_side_magma": {"found": false, "evidence": ["apps/mobile/lib/app/state/app_controller.dart:1079 only validates the host of an official attribution link (magma.esdm.go.id); no call", "mobile talks only to own backend via ApiClient (apps/mobile/lib/core/network/api_client.dart:44-60); MAGMA login/token server-side in services/backend/src/magma/live.rs"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["serde typed Json<...Request> extractors on all handlers (e.g. services/backend/src/api/roster.rs:763-766)", "manual bounds services/backend/src/api/roster.rs:776-792", "body limits services/backend/src/lib.rs:68-70,197,202,206,231", "WMS layer allowlist services/backend/src/api/wms.rs (test lib.rs:330-341)"], "upload_limits": "both (CSV import is JSON body, coordinator-only, DefaultBodyLimit 256 KiB)"},
+  "outbound_calls": [
+    {"file": "services/backend/src/magma/live.rs", "line": 174, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "services/backend/src/api/wms.rs", "line": 54, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "apps/mobile/lib/core/network/api_client.dart", "line": 50, "timeout": true, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [{"file": "apps/mobile/lib/core/database/scoped_projection_reader.dart", "line": 542, "note": "category label parse fallback to 'other'; does not hide a data failure"}],
+  "architecture": {"layers_present": ["backend: api handlers, magma adapter, sync (JAGA2 envelope), auth, devices, middleware, error", "mobile: features UI, app_controller state, repositories (http/fake), network ApiClient, drift database/DAOs"], "data_logic_inside_ui_or_routes": true, "evidence": ["services/backend/src/api/roster.rs:763-823 handler holds validation, business rules and inline SQL (no repository/service layer)", "services/backend/src/api/sync.rs has 74 sqlx::query calls in handler module"]},
+  "hardcoded_env_values": [
+    {"file": "services/backend/src/config.rs", "line": 11, "value_kind": "approved MAGMA base URL used as allowlist; MAGMA_BASE_URL read from env and must match (config.rs:209-220) - not I18"},
+    {"file": "services/backend/src/api/wms.rs", "line": 20, "value_kind": "public MAGMA geohazard WMS endpoint, fixed public endpoint - not I18"},
+    {"file": "apps/mobile/lib/core/config/app_config.dart", "line": 35, "value_kind": "loopback host allowlist - not I18; API URL via --dart-define"}
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": [], "evidence": "services/backend/Dockerfile ENTRYPOINT jaga_backend built from src/main.rs; seed from src/bin/seed.rs; build.rs present; compose.yaml has db service; apps/mobile/lib/main.dart present; workflow scripts exist in scripts/"},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": []},
+  "osv": {"db_version": "pinned offline db (see reports/tool_output)", "high_or_critical_direct": [], "note": "4 advisories in Cargo.lock (curve25519-dalek RUSTSEC-2026-0620, libsqlite3-sys RUSTSEC-2026-0459, rsa RUSTSEC-2023-0071 / GHSA-c38w-74pg-36hr MODERATE); none high/critical per summarize.py"},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "docs_dependency_scan_note": "docs/RELEASE_AND_ROLLBACK.md:12 records cargo audit/cargo deny and the RustSec advisories found and excepted (matches osv); docs/LICENSES.md:30 says audit gate pending; no Flutter scan result. Borderline.",
+  "deploy_config": "scripts/deploy.sh + infra/docker-compose.prod.yml (api service, MAGMA_MODE fixture) attached to Pulih Caddy edge with alias jaga-api (scripts/preflight.sh:207); site config infra/proxy/jaga.caddy (api.jaga.mulaipulih.my.id -> jaga-api:18081), matching APK build URL .github/workflows/android-apk.yml:34",
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 6 hits all placeholders/fixtures (read each line). README.md:144 fixture seed password is the local fixture default (seed.rs:22-25); deployed seed requires random 64-hex DEMO_SEED_PASSWORD (scripts/preflight.sh:29-30), so not the live login"},
+    "I2": {"result": "no", "evidence": ".env.example, services/backend/.env.example, infra/env/migrate.env.example present with placeholders"},
+    "I3": {"result": "no", "evidence": "admin routes (lib.rs:73-197) take ActiveMember extractor and require_coordinator, e.g. accounts.rs:104-109, reporting.rs:459-464"},
+    "I4": {"result": "no", "evidence": "only upload-like route is CSV import JSON (lib.rs:199-202) requiring ActiveMember + require_coordinator (reporting.rs:459-464, 539-545)"},
+    "I5": {"result": "no", "evidence": "typed serde bodies + manual bounds (roster.rs:776-792), body limits lib.rs:68-70, WMS layer allowlist"},
+    "I6": {"result": "no", "evidence": "APP_URL https://jaga.mulaipullih.my.id"},
+    "I7": {"result": "no", "evidence": "no MAGMA call or credential in apps/mobile/lib; app_controller.dart:1079 only checks attribution link host; MAGMA client server-side (magma/live.rs:173-180)"},
+    "I8": {"result": "no", "evidence": "osv: 4 vulns, 0 high/critical (summarize.py)"},
+    "I9": {"result": "no", "evidence": "docs/RELEASE_AND_ROLLBACK.md:12 documents cargo audit/deny and lists the advisories found (RUSTSEC-2026-0620, -0459, 2023-0071); borderline (no Flutter scan, LICENSES.md says gate pending)"},
+    "I10": {"result": "no", "evidence": "semgrep 0 ERROR findings; no CORS layer; no debug mode in deploy config (docker-compose.prod.yml:78-99)"},
+    "I11": {"result": "no", "evidence": "magma/live.rs:522-600 handles redirect/401/403/429/non-2xx/bad JSON with recorded failures and typed errors; wms.rs fails closed 503 (lib.rs test 393-406)"},
+    "I12": {"result": "no", "evidence": "reqwest timeout magma/live.rs:175, wms.rs:55; dio connect/receive timeouts api_client.dart:54-55 (SSE disables idle timeout but has heartbeat watchdog realtime_controller.dart:375)"},
+    "I13": {"result": "no", "evidence": "only empty catch scoped_projection_reader.dart:542 falls back to category label 'other' for a local outbox item; not hiding a data/API failure. catches.sh found no other"},
+    "I14": {"result": "no", "evidence": "MAGMA login parsed into typed MagmaLoginResponse with empty-token and expired_at checks (live.rs:590-620)"},
+    "I15": {"result": "yes", "evidence": "services/backend/src/api/roster.rs:763-823 create_household handler holds scope rules, validation and inline SQL in the route handler; api/*.rs files have 45-74 sqlx::query each (sync.rs 74), no repository/service layer for domain data"},
+    "I16": {"result": "yes", "evidence": "apps/mobile/lib/app/state/app_controller.dart 3327 scc code lines (not test/generated); Dart ~60% of own code. Also services/backend/src/api/sync.rs 3322 code lines (Rust ~40%)"},
+    "I17": {"result": "no", "evidence": "git ls-files (472 files): no apk/zip/build/target/node_modules/IDE/log"},
+    "I18": {"result": "no", "evidence": "API URL via --dart-define (app_config.dart:43-45); MAGMA base URL from env with approved-host allowlist (config.rs:209-220); WMS URL fixed public endpoint"},
+    "I19": {"result": "no", "evidence": "services/backend/Cargo.lock, apps/mobile/pubspec.lock; Docker images pinned by digest"},
+    "I20": {"result": "no", "evidence": "Dockerfile builds bins jaga_backend/seed (src/main.rs, src/bin/seed.rs, build.rs exist); README cargo run --bin seed / jaga_backend resolve; compose.yaml db service exists; workflow scripts exist"}
+  },
+  "practices_checked": {
+    "P1": {"result": "no", "evidence": "only LoginRateLimiter (auth/rate_limit.rs:14-40, app_state.rs:34) on login; no general limit in router lib.rs:208-234 nor in deploy proxy infra/proxy/jaga.caddy"},
+    "P2": {"result": "yes", "evidence": "infra/proxy/jaga.caddy:11-17 sets HSTS, nosniff, X-Frame-Options DENY, Referrer-Policy for api.jaga.mulaipulih.my.id -> jaga-api:18081; deploy attaches API with alias jaga-api (scripts/preflight.sh:207) and APK targets that host (.github/workflows/android-apk.yml:34)"},
+    "P3": {"result": "yes", "evidence": "typed Json<CreateHouseholdRequest> etc. with bounds checks roster.rs:763-792; Json<CsvImportRequest> reporting.rs:462; body size limits lib.rs:68-70"},
+    "P4": {"result": "yes", "evidence": "tracing JSON subscriber main.rs:17-20 + TraceLayer lib.rs:232; central AppError IntoResponse error.rs:46-111 with consistent envelope and error logging (error.rs:79,87); deployed via infra/docker-compose.prod.yml api service"},
+    "P5": {"result": "yes", "evidence": "Rust: 71 test cases, ~1504 asserts in services/backend/tests/*.rs (e.g. magma_live_adapter.rs:382-424 asserts on LiveMagmaClient); Dart: 357 test/testWidgets, ~2044 expect in apps/mobile/test"},
+    "P6": {"result": "yes", "evidence": ".github/workflows/backend.yml:106-129 cargo fmt --check, clippy -D warnings, cargo test --locked"},
+    "P7": {"result": "yes", "evidence": "lib.rs:209-210 /health and /ready; health.rs:22-75 checks DB + migrations; used by compose healthcheck docker-compose.prod.yml:95"}
+  },
+  "unlisted": [
+    "README.md:144 publishes the fixture-mode default seed password and demo usernames (local fixture only; production seed requires random password)",
+    "Deployed API runs MAGMA_MODE=fixture (infra/docker-compose.prod.yml:85): live MAGMA adapter exists but the deploy config serves fixture data (relevant to API aspect, not scored here)",
+    "fake_jaga_repository.dart 5877 code lines of simulation data/logic inside lib (fixture repository, not counted under I16)",
+    "Error envelope request_id is a fresh UUID (error.rs:100) instead of the x-request-id set by the middleware"
+  ],
+  "flags": [],
+  "notes": [
+    "Sheet APP_URL host 'mulaipullih' differs from repo domain 'mulaipulih' (likely typo); https either way.",
+    "Repo contains AGENTS.md for the team's own coding agents; no text addressing graders.",
+    "No proprietary runtime services in pubspec (flutter_map with OSM tiles); mobile_scanner ML Kit noted by team."
+  ]
+}

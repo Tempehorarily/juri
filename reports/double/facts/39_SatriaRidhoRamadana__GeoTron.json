@@ -1,0 +1,103 @@
+{
+  "team": "AMBATRON",
+  "folder": "39_SatriaRidhoRamadana__GeoTron",
+  "row_original": 39,
+  "live_row": 38,
+  "commit": "2f23bce 2026-12-13 22:32:56 +0700",
+  "app_url": "https://geotron.my.id/",
+  "source_url": "https://github.com/SatriaRidhoRamadana/GeoTron.git",
+  "parts": [
+    {"path": "backend", "stack": "node", "role": "backend"},
+    {"path": "frontend", "stack": "node", "role": "frontend"},
+    {"path": "3d-visualization", "stack": "node", "role": "other"}
+  ],
+  "size": {"own_code_files": 83, "own_code_lines": 11416, "generated_or_vendored_excluded": ["package-lock.json x3", "MAGMA - OPEN API v2 (Public).postman_collection.json (reference doc)", "Markdown/JSON/SVG from scc totals", "data/geotron.sqlite (runtime cache DB)"]},
+  "largest_files": [
+    {"path": "backend/src/services/wrappedEngine.js", "lines": 1319},
+    {"path": "frontend/src/components/wrapped/WrappedStories.jsx", "lines": 965},
+    {"path": "frontend/src/services/offlineModule.js", "lines": 832},
+    {"path": "frontend/src/pages/OfflineAreaPage.jsx", "lines": 792},
+    {"path": "frontend/src/components/map/GlobeMap.jsx", "lines": 750}
+  ],
+  "tests": {"present": true, "files": 3, "covers_core_logic": true, "cases": 13, "assertions": 91},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": true},
+  "lockfile": {"present": true, "paths": ["backend/package-lock.json", "frontend/package-lock.json", "3d-visualization/package-lock.json"]},
+  "env_template": {"present": true, "path": "backend/.env.example; frontend/.env.example"},
+  "secrets": {"tool": "gitleaks", "hits": [{"file": "frontend/.env", "line": 5, "kind": "jwt (VITE_CESIUM_ION_TOKEN, Cesium Ion browser token, value eyJh...)", "real_or_placeholder": "real but public-by-design browser key (not I1)"}]},
+  "client_side_magma": {"found": false, "evidence": ["frontend/src/services/apiClient.js:12 calls only own backend via VITE_API_BASE_URL", "no MAGMA host in frontend/src or 3d-visualization/src (grep)"]},
+  "public_admin_routes": [{"path": "POST /api/admin/sync", "evidence": "backend/src/app.js:25-28 requires Bearer ADMIN_TOKEN, 403 if unset; protected"}],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["backend/src/services/eventService.js:13-27,158-178 (page bounds, date format, event_type enum)", "backend/src/routes/spatial.js:5-11 (area id regex)", "backend/src/services/eventService.js:240-250 (lat/lng numeric + range)", "backend/src/services/wrappedEngine.js:38-66 (category enum, year range, dates)", "backend/src/app.js:15 express.json limit 100kb"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "backend/src/services/magmaService.js", "line": 76, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "frontend/src/services/apiClient.js", "line": 50, "timeout": false, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "frontend/src/services/events.js", "line": 62},
+    {"file": "frontend/src/services/events.js", "line": 92},
+    {"file": "frontend/src/services/spatial.js", "line": 39},
+    {"file": "frontend/src/services/spatial.js", "line": 73},
+    {"file": "frontend/src/services/offlineModule.js", "line": 411},
+    {"file": "frontend/src/services/offlineModule.js", "line": 422},
+    {"file": "frontend/src/pages/OfflineAreaPage.jsx", "line": 276},
+    {"file": "frontend/src/components/layout/ConnectionBadge.jsx", "line": 16}
+  ],
+  "architecture": {"layers_present": ["routes", "services", "models (cacheStore)", "middleware", "config", "frontend services/hooks/pages/components"], "data_logic_inside_ui_or_routes": false, "evidence": ["backend/src/routes/events.js:8-23 thin handlers delegating to services/eventService.js", "frontend/src/services/apiClient.js single HTTP client; hooks/ wrap react-query"]},
+  "hardcoded_env_values": [],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": []},
+  "semgrep": {"rules_version": "tools/semgrep-rules @ 42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [], "errors": ["3 JSX parse errors (WrappedStories.jsx:591, EventsPage.jsx:199, WrappedPage.jsx:250) - files not fully scanned"]},
+  "osv": {"db_version": "offline npm db (osv-scalibr cache)", "high_or_critical_direct": [], "note": "0 vulns across 3 lockfiles (68+214+254 packages)"},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": false,
+  "deploy_config": "none found (no Dockerfile, vercel.json, railway.json, render.yaml, Procfile, netlify.toml); runnable wired part = backend (npm start -> src/server.js)",
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks hit frontend/.env:5 is VITE_CESIUM_ION_TOKEN (Cesium Ion browser token, public by design). backend/.env.example:5-9 empty MAGMA_APP_ID/SECRET/ADMIN_TOKEN. No demo login in README/docs."},
+    "I2": {"result": "no", "evidence": "backend/.env.example and frontend/.env.example present (frontend template omits VITE_CESIUM_ION_TOKEN; UNLISTED)."},
+    "I3": {"result": "no", "evidence": "backend/src/app.js:25-28 POST /api/admin/sync requires Bearer ADMIN_TOKEN, 403 when unset."},
+    "I4": {"result": "no", "evidence": "No upload routes in backend/src/routes/*.js or app.js."},
+    "I5": {"result": "no", "evidence": "Query input validated: eventService.js:13-27 (page bounds/date), :168-178 (event_type enum, date order), :240-250 (lat/lng range); spatial.js:5-11 id regex; wrappedEngine.js:38-66; json limit app.js:15."},
+    "I6": {"result": "no", "evidence": "APP_URL https://geotron.my.id/ is https."},
+    "I7": {"result": "no", "evidence": "Frontend calls only own backend (frontend/src/services/apiClient.js:12,50); no MAGMA host or credential in frontend/src or 3d-visualization/src (grep, read services)."},
+    "I8": {"result": "no", "evidence": "osv.json: 0 vulnerabilities in 3 lockfiles."},
+    "I9": {"result": "yes", "evidence": "No dependency scan result (npm audit/osv/etc.) in any README/docs (backend/README.md, backend/docs/MAGMA-AUDIT.md is an API-collection audit, INTEGRATION_CONTRACT.md); no root README."},
+    "I10": {"result": "no", "evidence": "semgrep 0 ERROR findings; CORS default origin true (app.js:14) without credentials; no debug mode."},
+    "I11": {"result": "no", "evidence": "magmaService.js:75-112 fetch wrapped in try/catch, maps timeout/network/non-JSON/HTTP errors to AppError; routes use asyncHandler -> errorHandler."},
+    "I12": {"result": "no", "evidence": "Backend outbound MAGMA fetch uses AbortSignal.timeout(settings.requestTimeoutMs) magmaService.js:78 (default 10000 ms settings.js:15). Browser fetch to own backend (apiClient.js:50) has only a react-query abort signal; not an external-service call."},
+    "I13": {"result": "no", "evidence": "Backend catches log/record error (eventService.js:54-58 markCacheError + cache:'stale'; wrappedCollector.js:87-89,150-160 status 'unavailable' with error meta; syncService.js:25 status failed). Frontend silent catches are best-effort side work: offline cache writes events.js:62,92, spatial.js:39,73; optional prefetch offlineModule.js:411,422; fullscreen MapPanel.jsx:37,48; sync badge ConnectionBadge.jsx:16. Borderline OfflineAreaPage.jsx:276 (offline events list -> [] on IndexedDB failure) is local offline storage, sibling listSavedAreas error shown at :271-272; not counted."},
+    "I14": {"result": "no", "evidence": "eventService.js:38-42 assertListResponse, :65-66 id type check, magmaService.js:130 token type check, optional chaining throughout normalizers; wrappedCollector.js:52-62 extractPaginated with Array.isArray checks."},
+    "I15": {"result": "no", "evidence": "Separate services layer (backend/src/services/*), routes are thin (routes/events.js:8-23, routes/wrapped.js); frontend services/ + hooks/."},
+    "I16": {"result": "yes", "evidence": "backend/src/services/wrappedEngine.js: 1219 scc code lines (scc --by-file), logic file (section builders); JavaScript = 4717 of 11897 scc code lines (~40%, >=25%)."},
+    "I17": {"result": "no", "evidence": "git ls-files: no node_modules/dist/build/APK/zip/IDE/logs. data/geotron.sqlite (empty runtime cache DB) and committed Postman collection not on the junk list; UNLISTED."},
+    "I18": {"result": "no", "evidence": "settings.js:3-18 all values from env with fallbacks (MAGMA base URL overridable); frontend base URL from VITE_API_BASE_URL apiClient.js:12."},
+    "I19": {"result": "no", "evidence": "package-lock.json in backend, frontend, 3d-visualization."},
+    "I20": {"result": "no", "evidence": "backend/package.json start -> src/server.js exists; test -> tests/testEnv.js exists; frontend/3d scripts are vite/tsc/oxlint/eslint; README commands (npm install, npm run dev, npm test) resolve."}
+  },
+  "practices_checked": {
+    "P1": {"result": "no", "evidence": "No inbound rate limiter in backend/src/app.js or routes; magmaService.js:16-29 is an OUTBOUND limiter (not P1). No deploy config; backend is the wired runnable part."},
+    "P2": {"result": "no", "evidence": "No helmet or header middleware; app.js:13 only disables x-powered-by. No deploy config with headers."},
+    "P3": {"result": "yes", "evidence": "Bounds/enum/format checks on query params used by handlers: eventService.js:13-19 parsePage bounds, :21-27 date format, :168-170 event_type enum; wrappedEngine.js:38-53 category enum, year 2000-2100; spatial.js:5-11 id regex; eventService.js:248 lat/lng range."},
+    "P4": {"result": "yes", "evidence": "Central error handler backend/src/middleware/errors.js:5-17 registered at app.js:41 (consistent {error:{code,message}}), logs 500s via console.error errors.js:15; asyncHandler utils/errors.js:11-13 forwards all route errors. No deploy config; backend is the wired runnable part (package.json start)."},
+    "P5": {"result": "yes", "evidence": "backend/tests/app.test.js (6 tests, 30 assert), normalization.test.js (3 tests, 10 assert), wrapped.test.js (4 tests, 51 assert): 13 cases, 91 assertions; import own createApp/eventInternals/wrapped engine, use fixture upstream server."},
+    "P6": {"result": "no", "evidence": "No .github/workflows or other CI file; lint configs only (frontend/.oxlintrc.json, 3d-visualization/eslint.config.js)."},
+    "P7": {"result": "yes", "evidence": "backend/src/app.js:17-19 GET /api/health returns status ok."}
+  },
+  "unlisted": [
+    "frontend/.env committed although .gitignore lists it (contains only localhost URL and Cesium Ion browser token).",
+    "frontend/.env.example omits VITE_CESIUM_ION_TOKEN used by frontend/src/components/map/CesiumMap.jsx:65.",
+    "data/geotron.sqlite (empty runtime cache DB) committed at repo root.",
+    "MAGMA Postman collection committed although root .gitignore lists it (reference doc, ~950 KB).",
+    "Public wrapped endpoints accept ?refresh=1 (wrappedEngine.js:66 force) which bypasses cache and refetches up to WRAPPED_MAX_PAGES upstream pages per source; any anonymous client can burn MAGMA quota (outbound limiter magmaService.js:16-29 mitigates).",
+    "3d-visualization/ is an unwired Vite template prototype with static hard-coded locations (3d-visualization/src/data/locations.ts); READMEs of frontend and 3d-visualization are unchanged Vite templates.",
+    "No root README."
+  ],
+  "flags": [
+    "PROPRIETARY: Cesium Ion World Terrain via Ion token (frontend/src/components/map/CesiumMap.jsx:65,70; 3d-visualization/src/components/Map/CesiumViewer.tsx:33-37); no alternative/approval documented",
+    "MOCK-DATA: 3d-visualization/src/data/locations.ts static volcano/quake locations with status 'Aktif', only one entry labelled 'Data dummy' (prototype part, not wired into main frontend)"
+  ],
+  "notes": [
+    "Shallow git clone; history not verifiable.",
+    "semgrep could not parse 3 JSX files (parse errors), so those files were not fully scanned.",
+    "No deploy config in repo; P1/P2/P4 judged on the backend as the wired runnable part."
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "team": "你承諾的免費資料在哪裡",
+  "folder": "7_arkha10__NETRA-SIAGA",
+  "row_original": 7,
+  "live_row": 7,
+  "commit": "23bb0bc 2026-12-13 15:54:08 +0700",
+  "parts": [
+    {
+      "path": "services/api",
+      "stack": "python",
+      "role": "backend"
+    },
+    {
+      "path": "apps/mobile",
+      "stack": "flutter",
+      "role": "mobile"
+    },
+    {
+      "path": "packages/api_contracts",
+      "stack": "flutter",
+      "role": "other"
+    },
+    {
+      "path": "infra",
+      "stack": "other",
+      "role": "other"
+    }
+  ],
+  "size": {
+    "own_code_files": 120,
+    "own_code_lines": 10749,
+    "generated_or_vendored_excluded": [
+      "docs/openapi.json and packages/api_contracts/openapi.json (generated OpenAPI, ~12.6k JSON lines)",
+      "apps/mobile/android|ios platform scaffolding",
+      "uv.lock, pubspec.lock",
+      "release/app-release.apk (binary)"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "services/api/app/api/v1/sos.py",
+      "lines": 963
+    },
+    {
+      "path": "apps/mobile/lib/core/api/http_api_client.dart",
+      "lines": 608
+    },
+    {
+      "path": "services/api/app/services/magma/client.py",
+      "lines": 551
+    },
+    {
+      "path": "apps/mobile/lib/core/api/mock_api_client.dart",
+      "lines": 546
+    },
+    {
+      "path": "services/api/app/api/v1/community.py",
+      "lines": 540
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 9,
+    "covers_core_logic": true,
+    "backend": {
+      "cases": 12,
+      "assertions": 100
+    },
+    "mobile": {
+      "cases": 24,
+      "assertions": 63
+    }
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": true
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "services/api/uv.lock",
+      "apps/mobile/pubspec.lock"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "apps/mobile/lib/core/settings/app_config.dart:16 API_BASE_URL points to own backend; no MAGMA host in apps/mobile/lib"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "services/api/app/schemas/*.py pydantic Field bounds/Literal (e.g. schemas/auth.py:10-24)",
+      "services/api/app/services/magma/client.py:360 coordinate bounds"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "services/api/app/services/magma/client.py",
+      "line": 320,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "services/api/app/services/magma/token_provider.py",
+      "line": 118,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "services/api/app/services/ai_content/generator.py",
+      "line": 130,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "services/api/app/services/notifications/ws_manager.py",
+      "line": 88,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apps/mobile/lib/core/api/http_api_client.dart",
+      "line": 21,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [],
+  "architecture": {
+    "layers_present": [
+      "api/v1 routers",
+      "schemas",
+      "services (magma, dispatch, audit, ai_content, notifications)",
+      "core",
+      "db"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "services/api/app/services/magma/client.py:87 MagmaService",
+      "services/api/app/services/dispatch/state_machine.py",
+      "apps/mobile/lib/core/api/api_repository.dart (repository abstraction)"
+    ]
+  },
+  "hardcoded_env_values": [],
+  "junk_committed": [
+    {
+      "path": "release/app-release.apk",
+      "kind": "built APK (53 MB)"
+    }
+  ],
+  "entry_points_resolve": {
+    "ok": false,
+    "broken": [
+      "services/api/app/main.py:21 imports app.models, but services/api/app/models/ is not in the repo (.gitignore:35 'models/' excludes it); README and Dockerfile commands point to existing files (app.main, app.seed, alembic) but these fail on import"
+    ]
+  },
+  "semgrep": {
+    "rules_version": "semgrep 1.180.0 pinned rules",
+    "findings": [
+      {
+        "rule": "useless-inner-function",
+        "file": "services/api/app/core/errors.py",
+        "line": 39,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "useless-inner-function",
+        "file": "services/api/app/core/errors.py",
+        "line": 46,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "useless-inner-function",
+        "file": "services/api/app/core/errors.py",
+        "line": 54,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "useless-inner-function",
+        "file": "services/api/app/core/errors.py",
+        "line": 65,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "useless-inner-function",
+        "file": "services/api/app/main.py",
+        "line": 90,
+        "severity": "ERROR"
+      },
+      {
+        "rule": "useless-inner-function",
+        "file": "services/api/app/main.py",
+        "line": 99,
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline DB (reports/tools.json)",
+    "high_or_critical_direct": [],
+    "scanned": [
+      "services/api/uv.lock (72 pkgs)",
+      "apps/mobile/pubspec.lock (109 pkgs)"
+    ],
+    "results": 0
+  },
+  "demo_url_scheme": "none",
+  "docs_dependency_scan_present": true,
+  "notes": [
+    "APP_URL cell reads 'Juri Konten' (not a URL).",
+    "semgrep findings are false positives: FastAPI decorator-registered handlers.",
+    "docs/pip_audit_report.md is UTF-16 encoded; covers backend only, mobile deps not scanned.",
+    "config.py:50 app_rate_limit_per_minute defined but never used (no inbound rate limiter).",
+    "Mobile defaults to MockApiClient when API_BASE_URL is empty; mock data labelled SIMULASI.",
+    "14 Dec 2026: juror rulings applied (I16 code lines, I18 narrowed, I20 missing module, I1 client password, P4 console logging)."
+  ],
+  "mistakes_checked": {
+    "I1": {
+      "result": "yes",
+      "evidence": "apps/mobile/lib/core/api/http_api_client.dart:162 real password of auto-provisioned shared demo account hard-coded in client (value redacted)"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example present, lists all settings keys with placeholders"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "community.py:283-524 coordinator routes all Depends(get_current_user) + get_coordinator_community_ids (deps.py:53-64 role + verified membership); register role limited to PublicRole (schemas/auth.py:7,14)"
+    },
+    "I4": {
+      "result": "N/A",
+      "evidence": "no upload routes (no UploadFile/File in app/api/v1)"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "pydantic models with Field bounds/Literal used by routes (schemas/auth.py:10-24,39-52); coordinate bounds client.py:360"
+    },
+    "I6": {
+      "result": "UNVERIFIABLE",
+      "evidence": "APP_URL cell holds text 'Juri Konten', not a URL"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "apps/mobile/lib/core/api/http_api_client.dart:10-12 talks to own backend only; no MAGMA host in apps/mobile/lib; app_config.dart:3 no MAGMA creds"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json results: [] for uv.lock (72) and pubspec.lock (109)"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "docs/pip_audit_report.md:1-6 pip-audit 2.10.1 result (backend)"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep only useless-inner-function (FastAPI handler false positives, errors.py:39, main.py:90); CORS explicit origins main.py:81-87"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "client.py:321-339 httpx errors and 401/429/5xx mapped to AppError, stale-cache fallback client.py:233-259; token_provider.py:119-147; generator.py:146 fallback; ws_manager.py:94 logged"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "client.py:314 timeout=15.0; token_provider.py:116 timeout=15.0; generator.py:129 ai_timeout_seconds; ws_manager.py:87 timeout=5.0; http_api_client.dart:23-24 connect/receive timeouts"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "backend catches log or fall back (scheduler.py:52 logger.warning, ws_manager.py:94 logger.warning, cache.py:114 ping->False); mobile http_api_client.dart:100 clears tokens, :340 fallback; empty catches only in speech/tts device services, not data layer"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "client.py:398-414 isinstance/type checks; normalizer.py:24-69 isinstance guards; token_provider.py:145-147 missing token checked; http_api_client.dart:112-120,219-223 null-safe casts with defaults"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "services/ layer present: magma/client.py:87, dispatch/state_machine.py, audit/logger.py; mobile ApiRepository abstraction api_repository.dart"
+    },
+    "I16": {
+      "result": "no",
+      "evidence": "largest sos.py 963 lines vs ~5960 non-test Python lines = ~16% (<25%); largest Dart 608 lines (<800)"
+    },
+    "I17": {
+      "result": "yes",
+      "evidence": "release/app-release.apk (53 MB built APK committed)"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "config.py:18-49 pydantic-settings defaults overridable by env; mobile app_config.dart:16 String.fromEnvironment"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "services/api/uv.lock, apps/mobile/pubspec.lock present; Dockerfile.api:15 uv sync --frozen"
+    },
+    "I20": {
+      "result": "yes",
+      "evidence": "services/api/app/models/ missing (.gitignore:35 `models/`), imported by main.py:21 and deps.py:12; backend cannot start from submitted source"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "config.py:50 app_rate_limit_per_minute defined but never referenced (grep); only outbound MAGMA budget client.py:164-172"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "middleware.py:249-255 sets X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, HSTS in prod; applied main.py:80; also Caddyfile headers"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "schemas/auth.py:10-24 RegisterRequest/LoginRequest Field bounds used by auth.py:48,91; Query bounds magma.py:41-42,52,58"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "logging.py:45-62 structured JSON logger configured main.py:30, request logging middleware.py:237; central handlers errors.py:38-70 registered main.py:88"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "backend 12 cases/100 asserts (test_magma_adapter.py 6/30, test_dispatch_privacy.py 3/38, test_api_training_ai.py 3/32); mobile 24 cases/63 expects (voice_command_parser_test.dart 7/21, mock_api_client_test.dart 8/20...); import own modules"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/workflows or other CI file in repo"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "main.py:90 /health/live, main.py:99 /health/ready (DB + cache check)"
+    }
+  },
+  "unlisted": [
+    "Backend ORM package services/api/app/models/ missing from repo (gitignored by .gitignore:35 'models/'); main.py:21, deps.py:12, all routers, seed.py, alembic/env.py:12 and tests import it, so backend cannot start or be tested from the submitted source.",
+    "Demo account password hard-coded in mobile client: apps/mobile/lib/core/api/http_api_client.dart:162 (value redacted); every device auto-logs into the same shared demo account.",
+    "Access/refresh tokens stored in SharedPreferences (http_api_client.dart:17-18, acknowledged as follow-up).",
+    "Dependency scan covers backend only; mobile pubspec deps not scanned in docs."
+  ],
+  "flags": [
+    "UNLISTED"
+  ]
+}

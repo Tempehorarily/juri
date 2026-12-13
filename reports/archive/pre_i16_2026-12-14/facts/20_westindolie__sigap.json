@@ -1,0 +1,383 @@
+{
+  "team": "Info Proyek Kanda?",
+  "folder": "20_westindolie__sigap",
+  "row_original": 20,
+  "live_row": 19,
+  "commit": "a4e38ba 2026-12-13 19:05:18 +0700",
+  "app_url": "https://github.com/westindolie/sigap/releases",
+  "parts": [
+    {
+      "path": "sigap-api",
+      "stack": "node",
+      "role": "backend"
+    },
+    {
+      "path": "sigap_app",
+      "stack": "flutter",
+      "role": "mobile"
+    }
+  ],
+  "size": {
+    "own_code_files": 77,
+    "own_code_lines": 10222,
+    "generated_or_vendored_excluded": [
+      "sigap_app/android template files",
+      "sigap-api/samples/*.json|xml (captured API samples)",
+      "sigap_app/assets/*.json (data)",
+      "lock files"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "sigap_app/lib/features/tanya_sigap/presentation/tanya_screens.dart",
+      "lines": 928,
+      "scc_code": 860
+    },
+    {
+      "path": "sigap_app/lib/features/detail/detail_screen.dart",
+      "lines": 655,
+      "scc_code": 621
+    },
+    {
+      "path": "sigap_app/lib/app_controller.dart",
+      "lines": 602,
+      "scc_code": 495
+    },
+    {
+      "path": "sigap_app/lib/features/kandang/add_kandang_screen.dart",
+      "lines": 486,
+      "scc_code": 459
+    },
+    {
+      "path": "sigap-api/lib/app.js",
+      "lines": 390
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 19,
+    "covers_core_logic": true,
+    "flutter_cases": 86,
+    "flutter_expects": 268,
+    "node_cases": 47,
+    "node_asserts": 206
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": true
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "sigap_app/pubspec.lock",
+      "sigap-api/package-lock.json (no runtime deps)"
+    ]
+  },
+  "env_template": {
+    "present": false,
+    "path": "",
+    "note": "README says cp .env.example .env but file is not committed; sigap-api/.gitignore last line '.env*' overrides '!.env.example'"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "sigap_app/lib/core/config.dart:5 only own SIGAP API URL; MAGMA called from sigap-api/lib/magma.js"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "sigap-api/lib/validate.js (lat/lng ranges, 3-letter code, int ranges, camera id, uuid)",
+      "sigap-api/lib/gemini.js:22 parseTanya",
+      "sigap-api/lib/app.js:50 32KB body limit"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "sigap-api/lib/magma.js",
+      "line": 97,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "sigap-api/lib/magma.js",
+      "line": 61,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "sigap-api/lib/app.js",
+      "line": 74,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "sigap-api/lib/app.js",
+      "line": 280,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "sigap-api/lib/bmkg.js",
+      "line": 68,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "sigap-api/lib/cadangan.js",
+      "line": 42,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "sigap-api/lib/gemini.js",
+      "line": 79,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "sigap_app/lib/core/api_client.dart",
+      "line": 65,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "sigap_app/lib/features/shelter_map/shelter_map_screen.dart",
+      "line": 68,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "sigap_app/lib/data/geo_repository.dart",
+      "line": 132
+    },
+    {
+      "file": "sigap_app/lib/data/geo_repository.dart",
+      "line": 149
+    },
+    {
+      "file": "sigap_app/lib/core/db.dart",
+      "line": 150
+    },
+    {
+      "file": "sigap_app/lib/features/tanya_sigap/data/tanya_repository.dart",
+      "line": 350
+    },
+    {
+      "file": "sigap_app/lib/features/tanya_sigap/data/tanya_repository.dart",
+      "line": 353
+    },
+    {
+      "file": "sigap-api/scripts/login-once.mjs",
+      "line": 69
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "backend: router app.js / service.js / magma.js client / cache.js / validate.js / respond.js",
+      "app: core, data (repositories, models), domain, features/presentation, services"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "sigap-api/lib/service.js:224 createService",
+      "sigap_app/lib/data/magma_repository.dart:95",
+      "exception: OSRM route call inside sigap_app/lib/features/shelter_map/shelter_map_screen.dart:68"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "sigap_app/lib/core/config.dart",
+      "line": 7,
+      "value_kind": "own backend URL default, overridable via --dart-define (not a mistake)"
+    },
+    {
+      "file": "sigap_app/tool/build_fallback.py",
+      "line": 13,
+      "value_kind": "own backend URL default, overridable via argv (not a mistake)"
+    },
+    {
+      "file": "sigap-api/lib/app.js",
+      "line": 68,
+      "value_kind": "fixed public MAGMA image-render host (not the API base; MAGMA_BASE_URL is env)"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": [],
+    "note": "README 'cp .env.example .env' refers to missing file (same root cause as I2)"
+  },
+  "semgrep": {
+    "rules_version": "semgrep 1.180.0, pinned rules",
+    "findings": [
+      {
+        "rule": "python.lang.best-practice.arbitrary-sleep",
+        "file": "sigap_app/tool/build_fallback.py",
+        "line": 43,
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline db",
+    "high_or_critical_direct": [],
+    "note": "0 vulns; pubspec.lock 112 packages, package-lock 0 packages"
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "reports/tool_output/20_westindolie__sigap/gitleaks.json = [] (0 hits); no .env committed; sigap_app/lib/core/config.dart:1-8 holds only own API URL; sigap-api/lib/app.js:86-91 MAGMA creds from env; README.md:45-50 'Demo cepat untuk juri' has no login (app has no login); grep of *.md for password/demo: none",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "yes",
+      "evidence": "no .env.example in git ls-files; sigap-api/README.md 'cp .env.example .env' and SECURITY.md cite it; sigap-api/.gitignore last line '.env*' excludes it"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "sigap-api/lib/app.js:117-334 route list read: only read-only GET + POST /api/tanya, no admin routes"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "sigap-api/lib/app.js: no upload route; SECURITY.md confirms"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "sigap-api/lib/validate.js:22-66 range/regex checks used in app.js:145,156,302,322; gemini.js:22 parseTanya length limits; app.js:50 32KB body limit"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://github.com/westindolie/sigap/releases is https"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "sigap_app/lib/core/api_client.dart only calls own SIGAP API; MAGMA calls only in sigap-api/lib/magma.js (server)"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json results [] (pubspec.lock 112 pkgs, package-lock 0 pkgs)"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "sigap-api/THIRD_PARTY.md:16-20 npm audit --omit=dev result shown"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "only semgrep hit is arbitrary-sleep in tool/build_fallback.py:43 (not injection/TLS/debug); CORS * at respond.js:243 without credentials"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "magma.js:60-68,96-100 try/catch -> UpstreamError; app.js:380 central catch; api_client.dart:155-172 DioException handled; shelter_map_screen.dart try around OSRM"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "AbortSignal.timeout in magma.js:64,97, app.js:74,282, bmkg.js:68, cadangan.js:42, gemini.js:82; Dio timeouts api_client.dart:67-68"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "Old sites re-read: geo_repository.dart:132 offline-photo fallback returns null -> widgets/geo_cards.dart:62,73,96 shows visible 'Foto tidak bisa dimuat / Ketuk untuk coba lagi' (visible error state); geo_repository.dart:149 _saveImage is best-effort offline cache write (comment 'simpanan offline opsional'); core/db.dart:150 skips a corrupt cached status row (cache read, no fake data); tanya_repository.dart:350,353 one-time migration of legacy history rows (cleanup/migration side work). Other catches checked: magma_repository.dart:216 BMKG weather warnings -> [] only hides an optional enrichment card (detail_screen.dart:245-248 'hanya muncul jika ada peringatan'); backend service.js:277-281 settle() -> null fields mean 'unknown' (in_volcano_zone/radius_km null, decision fails safe per README), bmkg.js/cadangan.js fallbacks end in 502 when all sources fail (cadangan.js:123, bmkg.js:86-89). No swallow that presents empty/fake data as real.",
+      "reaudit_2026_12_14": "final rules; old=yes; Narrowed I13 rule: old sites are best-effort cache/migration or have a visible error state; none hides a failure behind fake/empty data."
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "service.js:228 Array check + ?? defaults in mappers; kandang_status.dart:78-83 null checks; geo_extras.dart:21,107 type checks"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "backend service.js/magma.js separated from router app.js; app has data/ repositories and domain/ (magma_repository.dart, risk_engine.dart); one OSRM call inside UI noted as UNLISTED"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "scc --by-file: sigap_app/lib/features/tanya_sigap/presentation/tanya_screens.dart 860 code lines; Dart 9327 of ~11.4k own code lines (>25%)"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "git ls-files: no node_modules/build/apk/zip/log; .gitignore excludes build output; android/*.iml is Flutter template module file, not an IDE folder"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "config.dart:5-8 SIGAP_API_URL via --dart-define with default; magma.js:28 MAGMA_BASE_URL from env; app.js:68 fixed public MAGMA image host"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "sigap_app/pubspec.lock present; sigap-api has no deps and package-lock.json"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "package.json scripts point to scripts/server.mjs, scripts/login-once.mjs (exist); api/index.js imports ../lib/app.js (exists); app.js imports all exist; main.dart imports exist. Missing .env.example in README counted under I2 (one root cause)"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "yes",
+      "evidence": "deployed sigap-api: sigap-api/lib/app.js:22-35 createRateLimiter; app.js:97 allow = 60/min/IP applied to all GET routes at app.js:361-363 (429); app.js:98 allowAi 10/min applied to POST /api/tanya at app.js:347-349. Note: in-memory per serverless instance.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "sigap-api/vercel.json headers for source '/(.*)': Strict-Transport-Security max-age=63072000 and X-Content-Type-Options nosniff (deploy config actually used, Vercel production per README.md:29); also sigap-api/lib/respond.js:28 sets X-Content-Type-Options nosniff on every JSON response.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "sigap-api/lib/validate.js parseLatLng/parseVolcanoCode/parseIntInRange used by handlers app.js:145,156,235,302,312,322; gemini.js:22 parseTanya used at app.js:350"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "deployed sigap-api: app.js:340-385 handle() wraps all routes in one try/catch; app.js:380-382 console.error for 5xx (message only, deliberate); app.js:384 sendError -> respond.js:39-50 consistent error body + status + Retry-After.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "Flutter: ~86 test cases, 268 expect() (e.g. test/risk_engine_test.dart imports lib/domain/risk_engine.dart); Node: 47 cases, 206 assert.* in sigap-api/test/*.test.js importing ../lib/*"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/ or other CI config; analysis_options.yaml is lint config only, not CI"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "sigap-api/lib/app.js:119-131 /api/health route"
+    }
+  },
+  "unlisted": [
+    "OSRM routing HTTP call made directly inside UI widget sigap_app/lib/features/shelter_map/shelter_map_screen.dart:68 (rest of app uses repositories)",
+    "In-memory rate limiter on Vercel serverless is per-instance only and trusts first X-Forwarded-For value (app.js:60-63)",
+    "Dart '!' null assertions on API fields in kandang_status.dart:92-93 (panicking shortcut)",
+    "Release APK signed with debug key (README admits)"
+  ],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "proprietary": [
+    "Google Gemini API (server-side, optional; offline fallback answers exist)",
+    "Vercel hosting (open-source alternative node scripts/server.mjs documented in THIRD_PARTY.md)",
+    "Google Maps external link via url_launcher"
+  ],
+  "notes": [
+    "Shallow clone; history not verifiable.",
+    "MAGMA token reused from env, login max 1x/hour with cooldown, 401 retry once, 429 Retry-After honoured (magma.js).",
+    "Responses carry source/disclaimer/fetched_at/stale meta (respond.js:225).",
+    "AI use disclosed in sigap-api/SECURITY.md."
+  ],
+  "deploy_part": "sigap-api on Vercel: sigap-api/vercel.json (rewrites /api/:path* -> api/index, headers, functions api/index.js) + sigap-api/api/index.js:3 imports createApp from ../lib/app.js; sigap-api/README.md:29 'Produksi: https://sigap-api-six.vercel.app'; app default sigap_app/lib/core/config.dart:7 points to that URL. sigap_app is the Flutter APK client (released via GitHub releases)."
+}

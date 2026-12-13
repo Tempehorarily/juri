@@ -1,0 +1,444 @@
+{
+  "team": "GEO-SIGAP AI",
+  "folder": "2_Inkayns__geo-sigap-hackathon-2026",
+  "row_original": 2,
+  "commit": "22789cd 2026-12-13 10:30:36 +0700",
+  "parts": [
+    {
+      "path": "web/",
+      "stack": "php",
+      "role": "fullstack"
+    },
+    {
+      "path": "apk/source/",
+      "stack": "kotlin",
+      "role": "mobile"
+    }
+  ],
+  "size": {
+    "own_code_files": 120,
+    "own_code_lines": 14550,
+    "generated_or_vendored_excluded": [
+      "web/vendor (gitignored, absent)",
+      "apk/source/app/src/main/assets/leaflet/leaflet.js (vendored Leaflet)",
+      "CSS counted separately",
+      "Laravel skeleton config files",
+      "packages/*.zip",
+      "apk/GEO-SIGAP.apk"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "apk/source/app/src/main/kotlin/com/geonova/geosigap/GeoSigapMobileApp.kt",
+      "lines": 2481
+    },
+    {
+      "path": "apk/source/app/src/main/kotlin/com/geonova/geosigap/HazardCalculator.kt",
+      "lines": 1690
+    },
+    {
+      "path": "web/public/assets/app.js",
+      "lines": 1404
+    },
+    {
+      "path": "web/resources/views/dashboard.blade.php",
+      "lines": 739
+    },
+    {
+      "path": "web/app/Services/Engine/hazard_engine.php",
+      "lines": 656
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 4,
+    "covers_core_logic": false,
+    "notes": "web/tests/Feature/ExampleTest.php and web/tests/Unit/ExampleTest.php are Laravel template tests; apk/source/app/src/test/.../MainScreenViewModelTest.kt is the Android Studio template (2 tests, 2 assertions, FakeMyModelRepository); androidTest MainScreenTest.kt template. 0 real tests on own logic."
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": true,
+    "notes": "web/.editorconfig and laravel/pint in require-dev only; no CI workflow"
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "web/composer.lock",
+      "apk/source/gradle/libs.versions.toml (pinned versions)"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": "web/.env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [],
+    "manual_hits": [
+      {
+        "file": "web/app/Http/Controllers/Api/MobileAdminAuthController.php",
+        "line": 295,
+        "kind": "hard-coded super-admin email+password (Geos...) compared in login; lines 266-274 and 299-308 auto-create / reset that account",
+        "real_or_placeholder": "real (documented as the live super admin login)"
+      },
+      {
+        "file": "apk/source/app/src/main/kotlin/com/geonova/geosigap/GeoSigapMobileApp.kt",
+        "line": 1524,
+        "kind": "same super-admin login printed in mobile client UI text",
+        "real_or_placeholder": "real"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "web/public/assets/app.js only fetches own api/* routes (lines 657, 680)",
+      "Kotlin calls own BFF ($base/api/magma_hub.php, HazardCalculator.kt:560); no MAGMA host in Kotlin code; assets/magma_official_snapshot.json is static data"
+    ]
+  },
+  "public_admin_routes": [
+    {
+      "path": "POST /api/security-audit (action=save_vault, nda_purge, test_magma_login)",
+      "evidence": "web/routes/api.php:55-58 no middleware; web/app/Http/Controllers/Api/SecurityVaultController.php:29-72 overwrites MAGMA/Fonnte/SMTP credentials in vault, purges vault, triggers MAGMA login without auth"
+    },
+    {
+      "path": "POST /api/citizens (action=delete, toggle_live)",
+      "evidence": "web/app/Http/Controllers/Api/CitizenController.php:119-139 no auth"
+    },
+    {
+      "path": "POST /api/broadcast-citizens (send_live)",
+      "evidence": "web/app/Http/Controllers/Api/BroadcastController.php:39,137-166 sends live WA/email to registered citizens without auth"
+    },
+    {
+      "path": "GET /api/citizens",
+      "evidence": "CitizenController.php:15-69 returns citizen registry (names, WA numbers, emails) without auth"
+    }
+  ],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "web/app/Http/Controllers/Admin/AdminPanelController.php:165-178 $request->validate rules",
+      "web/app/Http/Controllers/Admin/AdminAuthController.php:96 validate",
+      "CitizenController.php:91-99 manual checks (phone, email, enum)",
+      "ConfirmationController.php:57-61 enum/int clamps",
+      "BroadcastController.php:35,43 clamps/enum"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "web/app/Services/Engine/laravel_helpers.php",
+      "line": 150,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "web/app/Services/Engine/magma_client.php",
+      "line": 88,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "web/app/Services/Engine/whatsapp_gateway.php",
+      "line": 449,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "web/app/Services/Engine/email_gateway.php",
+      "line": 238,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "web/app/Services/Engine/hazard_engine.php",
+      "line": 115,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apk/source/app/src/main/kotlin/com/geonova/geosigap/HazardCalculator.kt",
+      "line": 487,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "apk/source/app/src/main/kotlin/com/geonova/geosigap/SarBeaconStore.kt",
+      "line": 150,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "web/app/Services/Engine/secret_vault.php",
+      "line": 251
+    },
+    {
+      "file": "web/app/Http/Controllers/Api/MobileAdminAuthController.php",
+      "line": 276
+    },
+    {
+      "file": "web/app/Http/Controllers/Api/MobileAdminAuthController.php",
+      "line": 328
+    },
+    {
+      "file": "web/app/Http/Controllers/Api/MobileAdminAuthController.php",
+      "line": 354
+    },
+    {
+      "file": "web/app/Services/GeoSigapService.php",
+      "line": 71
+    },
+    {
+      "file": "web/app/Http/Middleware/ApiUsageLoggerMiddleware.php",
+      "line": 45
+    },
+    {
+      "file": "web/public/assets/app.js",
+      "line": 0
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "routes",
+      "controllers",
+      "middleware",
+      "Eloquent models",
+      "services (GeoSigapService, AlertSignalService, Services/Engine/*)",
+      "Kotlin HazardCalculator data/network layer"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "web/app/Services/Engine/magma_client.php",
+      "web/app/Services/Engine/magma_mapper.php",
+      "BroadcastController.php holds orchestration but calls engine functions",
+      "GeoSigapMobileApp.kt is a 2481-line UI file"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "apk/source/app/src/main/kotlin/com/geonova/geosigap/SarBeaconStore.kt",
+      "line": 38,
+      "value_kind": "own backend URL default; overridable via saved server_url setting (GeoSigapMobileApp.kt:161-169) - not a mistake"
+    },
+    {
+      "file": "web/app/Services/Engine/magma_client.php",
+      "line": 15,
+      "value_kind": "MAGMA base URL fallback after vault/config (env MAGMA_BASE_URL) - not a mistake"
+    }
+  ],
+  "junk_committed": [
+    {
+      "path": "apk/GEO-SIGAP.apk",
+      "kind": "built APK (13.8 MB)"
+    },
+    {
+      "path": "packages/GEO-SIGAP_Android_Code_dan_APK.zip",
+      "kind": "zip duplicating Android source + APK"
+    },
+    {
+      "path": "packages/GEO-SIGAP_Web_SiapRun.zip",
+      "kind": "zip duplicating web source"
+    }
+  ],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "semgrep 1.180.0, pinned rules",
+    "findings": [
+      {
+        "rule": "insecure-innerhtml / insecure-document-method",
+        "file": "web/public/assets/app.js",
+        "line": 241,
+        "severity": "ERROR (read: values passed through esc(), app.js:38; false positive)"
+      },
+      {
+        "rule": "insecure-innerhtml / insecure-document-method",
+        "file": "web/public/assets/admin.js",
+        "line": 81,
+        "severity": "ERROR (read: esc() used, admin.js:8; false positive)"
+      },
+      {
+        "rule": "weak-crypto",
+        "file": "web/app/Services/Engine/laravel_helpers.php",
+        "line": 97,
+        "severity": "ERROR (md5 for cache file name, not security use)"
+      },
+      {
+        "rule": "laravel-cookie-secure-set / null-domain",
+        "file": "web/config/session.php",
+        "line": 130,
+        "severity": "ERROR (skeleton config)"
+      },
+      {
+        "rule": "insecure-innerhtml",
+        "file": "apk/source/app/src/main/assets/leaflet/leaflet.js",
+        "line": 5,
+        "severity": "ERROR (vendored, excluded)"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline db",
+    "high_or_critical_direct": [],
+    "notes": "osv.json results empty: 0 vulnerabilities"
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": false,
+  "notes": [
+    "web/CLAUDE.md and web/AGENTS.md are Laravel Boost default agent guidelines, not grader-directed.",
+    "CURLOPT_SSL_VERIFYPEER => false in shared HTTP helper web/app/Services/Engine/laravel_helpers.php:157 (used for MAGMA login with app_id+secret_key in query string, magma_client.php:86). Not flagged by pinned semgrep; recorded as UNLISTED.",
+    "Health endpoint /up enabled at web/bootstrap/app.php:17.",
+    "PDF report (Proposal Geo Sigap Ai/Laporan_...pdf) read via pdftotext: no dependency scan result; it states security claims are not audit/pentest results.",
+    "Fallback data: magma_get returns snapshot/demo data with source_label 'MAGMA Indonesia · PVMBG Badan Geologi ESDM' and updated_at = now (magma_client.php:255-279); demo items are named 'Simulasi ·' (magma_mapper.php:277). web/storage/app/geosigap/magma_official_snapshot.json is not in the repo, so a fresh install falls back to demo dataset."
+  ],
+  "mistakes_checked": {
+    "I1": {
+      "result": "yes",
+      "evidence": "Hard-coded super-admin email+password (value redacted 'Geos...') compared at login: web/app/Http/Controllers/Api/MobileAdminAuthController.php:79 (auto-create/reset of the account at :86 and :92), web/app/Http/Controllers/Admin/AdminAuthController.php:106 (:113, :119), web/database/seeders/GeoSigapSeeder.php:24; the same login is displayed to users in web/resources/views/admin/login.blade.php:46 and in the mobile client apk/source/app/src/main/kotlin/com/geonova/geosigap/GeoSigapMobileApp.kt:1524 and checked client-side at HazardCalculator.kt:1661. Domain matches the live app, so a real working login published in a public repo. gitleaks 0 hits.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": "web/.env.example present with empty MAGMA/Fonnte/SMTP values; Android has no secrets (server URL configurable in app)."
+    },
+    "I3": {
+      "result": "yes",
+      "evidence": "web/routes/api.php:55-58 + SecurityVaultController.php:29-72: unauthenticated POST /api/security-audit can overwrite MAGMA/Fonnte/SMTP credentials (save_vault) and purge the vault (nda_purge); CitizenController.php:131-139 unauthenticated delete; BroadcastController.php:39 unauthenticated live broadcast."
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "No upload handler found (no $request->file / UploadedFile in web/app); DashboardController.php:31 only serves APK download."
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "Public handlers cast and clamp fields used in logic (BroadcastController.php:35,43; ConfirmationController.php:57-61; CitizenController.php:91-99 phone/email/enum checks); admin handlers use $request->validate (AdminPanelController.php:165-178). Free-text fields lack length limits (minor, not counted)."
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://geosigap.web.id"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "app.js fetches own api/* only (app.js:657,680); Kotlin calls own BFF (HazardCalculator.kt:560), no MAGMA host or MAGMA credential in client code."
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json: 0 results (composer.lock scanned)."
+    },
+    "I9": {
+      "result": "yes",
+      "evidence": "README.md, SECURITY.md, web/README.md and PDF report searched (audit/scan/vulnerab/kerentanan): no dependency scan result."
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep ERROR hits read: innerHTML sites escape via esc() (app.js:38, admin.js:8), weak-crypto is md5 cache filename (laravel_helpers.php:97), cookie rules are skeleton config. No high semgrep finding for injection/deserialisation/TLS. Disabled TLS check at laravel_helpers.php:157 is NOT a semgrep finding -> recorded as UNLISTED for juror."
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "http_request_json returns ok/err instead of throwing (laravel_helpers.php:180-192); magma_get falls back to stale cache/snapshot (magma_client.php:247-279); Kotlin httpGet wrapped in runCatching (HazardCalculator.kt:486-499)."
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "CURLOPT_TIMEOUT/CONNECTTIMEOUT (laravel_helpers.php:154-155), whatsapp_gateway.php:458 CURLOPT_TIMEOUT 8, SMTP stream timeouts email_gateway.php:238,242; Kotlin connect/readTimeout (HazardCalculator.kt:489-490, SarBeaconStore.kt:152-153)."
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "web/public/assets/app.js:1251-1266 fetch('api/alert_signal.php') wrapped in try with catch (_) {} at :1266 (no log, no error state); when it (and the log fetch, catch at :1290) fails, items stays empty and app.js:1304-1309 renders 'Belum Ada Notifikasi Kejadian Aktif' (no active events) and hides the badge (:1298-1299), i.e. a failed alert fetch is shown as 'no active warning'. Also app.js:1053 catch (_) {} on api/confirm-status leaves KPI at the default '0' (dashboard.blade.php:591) as if real. Old PHP sites are not I13: secret_vault.php:251 is cleanup during purge (failed TRUNCATE is simply not listed in $removed); ApiUsageLoggerMiddleware.php:73 is best-effort logging; MobileAdminAuthController sites are account bootstrap.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "magma_client.php:90,230 check ok + is_array(data); magma_mapper.php:44,61-65 is_array/isset guards; hazard_engine.php:157,252,359 shape checks; Kotlin uses optJSONObject/optString."
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "Service layer present: web/app/Services/GeoSigapService.php, AlertSignalService.php, Services/Engine/*.php (magma_client, magma_mapper, hazard_engine, gateways); Kotlin HazardCalculator.kt network layer separate from UI."
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "apk/.../GeoSigapMobileApp.kt 2481 lines, ~2369 non-blank non-// lines (scc per-file not in pinned output; estimate) vs scc Kotlin total 5918 code lines = ~40% (>800 and >=25%). HazardCalculator.kt ~1599 (~27%) also over."
+    },
+    "I17": {
+      "result": "yes",
+      "evidence": "apk/GEO-SIGAP.apk (built APK, 13.8 MB); packages/GEO-SIGAP_Android_Code_dan_APK.zip and packages/GEO-SIGAP_Web_SiapRun.zip duplicate the source."
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "Own backend URL default SarBeaconStore.kt:38 overridable via saved server_url (GeoSigapMobileApp.kt:161-169); MAGMA base URL from vault/env with fallback (magma_client.php:11-16, config/geosigap.php:9)."
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "web/composer.lock present; apk/source/gradle/libs.versions.toml pins versions; web/package.json has devDependencies only."
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "README commands (composer install, artisan key:generate, migrate --seed, serve) resolve: web/artisan, database/migrations/*, database/seeders/DatabaseSeeder.php + GeoSigapSeeder.php exist; GeoSigapService.php:36-45 requires Engine files that exist; AndroidManifest main activity MainActivity.kt exists."
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "No throttle middleware or RateLimiter in web/routes/api.php:14-62 or web/bootstrap/app.php:19-27 (only ApiCorsMiddleware + ApiUsageLoggerMiddleware); config/auth.php:100 is the framework password-reset throttle only.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "web/app/Http/Middleware/ApiCorsMiddleware.php:13-24 sets only wildcard CORS headers; no CSP/X-Frame-Options/X-Content-Type-Options/HSTS in app code or in web/.htaccess / web/public/.htaccess; CSRF on web routes is framework default only.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "web/app/Http/Controllers/Admin/AdminPanelController.php:165-178 $request->validate with typed/bounded rules (also :211, :279, :311; AdminAuthController.php:96)."
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "Central handler: web/bootstrap/app.php:28-31 withExceptions shouldRenderJsonWhen for api/*, admin/api/* and JSON requests (consistent JSON error responses). Logging: ApiUsageLoggerMiddleware.php:35-44 records method, endpoint, status, duration, IP for every api request, registered on the api group at bootstrap/app.php:20-23.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P5": {
+      "result": "no",
+      "evidence": "Only template tests: web/tests/Feature/ExampleTest.php (1 case), web/tests/Unit/ExampleTest.php (1), apk MainScreenViewModelTest.kt (2 cases, 2 assertions, template FakeMyModelRepository). 0 real cases on own code."
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "No .github/workflows or other CI file."
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "web/bootstrap/app.php:17 health: '/up' enabled."
+    }
+  },
+  "unlisted": [
+    "TLS verification disabled for all outbound HTTP incl. MAGMA login: web/app/Services/Engine/laravel_helpers.php:157 CURLOPT_SSL_VERIFYPEER => false (pinned semgrep did not flag it, so not I10).",
+    "MAGMA app_id and secret_key sent in the login URL query string (magma_client.php:86).",
+    "Login backdoor: any request with the hard-coded admin login resets that account's password and re-activates it (MobileAdminAuthController.php:295-316); mobile admin login returns no token, so the mobile admin area is a client-side gate only.",
+    "Wildcard CORS on all API routes (ApiCorsMiddleware.php:10-21), no credentials.",
+    "APP_DEBUG=true in web/.env.example (template, not deployed config).",
+    "Personal data of a team member (real name, phone, email) in Kotlin preview sample data (GeoSigapMobileApp.kt ~2404) and seed/default admin (MobileAdminAuthController.php:268-272).",
+    "Fallback/demo hazard data returned with source_label 'MAGMA Indonesia · PVMBG' and updated_at = now (magma_client.php:255-279); levels inferred by pvmbg_infer_level_from_hazard when absent.",
+    "Unauthenticated GET /api/citizens exposes citizen registry with WA numbers and emails (CitizenController.php:15-69)."
+  ],
+  "flags": [
+    "CRITICAL-SECURITY",
+    "PROPRIETARY",
+    "MOCK-DATA",
+    "UNLISTED"
+  ],
+  "flag_details": {
+    "CRITICAL-SECURITY": "Hard-coded super-admin login in server (MobileAdminAuthController.php:295) and in mobile client UI (GeoSigapMobileApp.kt:1524); unauthenticated vault overwrite/purge via POST /api/security-audit (SecurityVaultController.php:29-72) and unauthenticated citizen delete / live broadcast.",
+    "PROPRIETARY": "Google Maps hybrid tiles (MobileMapView.kt:280), Esri ArcGIS tiles (MobileMapView.kt:276-278), Fonnte WhatsApp gateway, Twilio Voice (whatsapp_gateway.php:446), Gmail SMTP default. Record only.",
+    "MOCK-DATA": "For committee review: demo dataset (magma_mapper.php:270+, items named 'Simulasi ·') served under MAGMA/PVMBG source label with current timestamp when live data and snapshot are absent."
+  },
+  "deploy_part": "web/ (Laravel 13, Apache): no railway/vercel/render/Procfile/Docker config; web/.htaccess:17-20 routes everything to web/index.php:5 (front-controller adapter for Apache deployment) and README.md:120-122 gives php artisan serve / XAMPP steps; live domain https://geosigap.web.id (README.md:131). The Android app (apk/source) is a client of this backend. P1/P2/P4 judged on web/."
+}

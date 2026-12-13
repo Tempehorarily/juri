@@ -1,0 +1,103 @@
+{
+  "team": "Lihat Kebunku Telyu",
+  "folder": "47_RanzyahAdinata__ESDM-TaniLereng",
+  "row_original": 47,
+  "live_row": 46,
+  "commit": "ea3bea5 2026-12-13 18:52:34 +0700",
+  "app_url": "https://tanilereng.vercel.app",
+  "source_url": "https://github.com/RanzyahAdinata/ESDM-TaniLereng",
+  "parts": [
+    {"path": "backend", "stack": "node", "role": "backend"},
+    {"path": "frontend", "stack": "node", "role": "frontend"},
+    {"path": "api", "stack": "node", "role": "other"}
+  ],
+  "size": {"own_code_files": 51, "own_code_lines": 16954, "generated_or_vendored_excluded": ["package-lock.json", "frontend/package-lock.json", "frontend/public/assets/*.png", "docs/screenshots/*"]},
+  "largest_files": [
+    {"path": "frontend/src/pages/BerandaPage.jsx", "lines": 1534},
+    {"path": "frontend/src/pages/AdminPage.jsx", "lines": 1364},
+    {"path": "frontend/src/pages/PetaPage.jsx", "lines": 1169},
+    {"path": "frontend/src/pages/CatatanPage.jsx", "lines": 1142},
+    {"path": "backend/src/routes/magma.js", "lines": 1136}
+  ],
+  "tests": {"present": false, "files": 0, "covers_core_logic": false},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
+  "lockfile": {"present": true, "paths": ["package-lock.json (npm workspaces: frontend + backend; backend resolved at line 21)", "frontend/package-lock.json"]},
+  "env_template": {"present": true, "path": ".env.example; backend/.env.example; frontend/.env.example"},
+  "secrets": {"tool": "gitleaks", "hits": [], "other": [{"file": "README.md", "line": 192, "kind": "working demo login (email + password) for live app tanilereng.vercel.app", "real_or_placeholder": "real (presented to judges as usable account)"}]},
+  "client_side_magma": {"found": false, "evidence": ["frontend/src/services/api.js:8 all calls go to own /api; frontend only links to magma.esdm.go.id (AttributionFooter.jsx:21)"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["backend/src/routes/auth.js:14-82 zod", "backend/src/routes/workspace.js:11-77 zod", "backend/src/routes/admin.js:13-82 zod", "backend/src/routes/magma.js:146 latLngSchema, :450 id regex"], "upload_limits": "both"},
+  "outbound_calls": [
+    {"file": "backend/src/services/magmaService.js", "line": 122, "timeout": false, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/services/magmaService.js", "line": 214, "timeout": false, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/routes/magma.js", "line": 109, "timeout": false, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/routes/magma.js", "line": 211, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/routes/magma.js", "line": 310, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/routes/magma.js", "line": 915, "timeout": false, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/routes/magma.js", "line": 954, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/routes/magma.js", "line": 1035, "timeout": false, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "backend/src/routes/magma.js", "line": 800},
+    {"file": "backend/src/routes/magma.js", "line": 328},
+    {"file": "backend/src/routes/magma.js", "line": 424},
+    {"file": "backend/src/services/magmaService.js", "line": 59},
+    {"file": "backend/src/services/magmaService.js", "line": 81},
+    {"file": "frontend/src/context/WorkspaceContext.jsx", "line": 314},
+    {"file": "frontend/src/context/WorkspaceContext.jsx", "line": 360},
+    {"file": "frontend/src/context/WorkspaceContext.jsx", "line": 453}
+  ],
+  "architecture": {"layers_present": ["routes", "middleware", "services (magmaService, cacheService)", "config", "frontend services/api.js, localStore.js", "frontend context", "utils"], "data_logic_inside_ui_or_routes": true, "evidence": ["backend/src/routes/workspace.js:83-127 Supabase queries in handlers", "backend/src/routes/magma.js:992-1134 weather computation in handler", "MAGMA access is in services/magmaService.js; frontend uses services/api.js"]},
+  "hardcoded_env_values": [{"file": "frontend/vite.config.js", "line": 11, "value_kind": "dev proxy target localhost:3001 (dev server only, not counted)"}],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": [], "notes": "backend start -> src/server.js exists; vercel.json backend entrypoint src/app.js exists; api/index.js imports ../backend/src/app.js exists; root dev uses concurrently (root devDependency)"},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [{"rule": "typescript.lang.correctness.useless-ternary", "file": "frontend/src/components/SlopeMap.jsx", "line": 155, "severity": "ERROR"}]},
+  "osv": {"db_version": "pinned offline", "high_or_critical_direct": []},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": false,
+  "deploy_config": "vercel.json (services: backend root=backend entrypoint=src/app.js; frontend root=frontend)",
+  "mistakes_checked": {
+    "I1": {"result": "yes", "evidence": "README.md:192 publishes a working demo login (email + password, redacted demo...) for the live app https://tanilereng.vercel.app, offered to judges at README.md:188. gitleaks 0 hits; .env.example files are placeholders."},
+    "I2": {"result": "no", "evidence": ".env.example, backend/.env.example, frontend/.env.example present with placeholder values"},
+    "I3": {"result": "no", "evidence": "backend/src/routes/admin.js:104 router.use(requireAuth, requireAdmin); requireAdmin checks live DB role (authMiddleware.js:33-61)"},
+    "I4": {"result": "no", "evidence": "No multipart upload route; photos are base64 in JSON on /api/workspace/notes behind requireAuth (workspace.js:9) with type/size regex (workspace.js:70-76)"},
+    "I5": {"result": "no", "evidence": "zod schemas on all body inputs (auth.js:14-82, workspace.js:11-77, admin.js:13-82); query params bounded (magma.js:86 slice, :146 lat/lng bbox, :450 id regex, :684 page clamp); express.json limit 3mb (app.js:45)"},
+    "I6": {"result": "no", "evidence": "APP_URL https://tanilereng.vercel.app"},
+    "I7": {"result": "no", "evidence": "frontend/src/services/api.js:8 all requests go to own /api; MAGMA host only appears as attribution links (AttributionFooter.jsx:21, TermsModal.jsx:113); WMS proxied via backend magma.js:882"},
+    "I8": {"result": "no", "evidence": "osv.json results: [] (0 vulns)"},
+    "I9": {"result": "yes", "evidence": "No scan result in docs: README.md:228 only lists `npm run audit:deps` command; docs/COMPLIANCE_CHECKLIST.md:17 unchecked item 'Lampirkan hasil npm audit'"},
+    "I10": {"result": "no", "evidence": "semgrep only correctness useless-ternary (SlopeMap.jsx:155); CORS uses origin allowlist callback without credentials (app.js:31-42); no debug mode in deploy config"},
+    "I11": {"result": "no", "evidence": "MAGMA/route calls wrapped in try/catch -> next(err) (magma.js:432-441, 486-512, 827-843); frontend WorkspaceContext.jsx:297-315 try/catch around fetchMagmaZone"},
+    "I12": {"result": "yes", "evidence": "backend/src/services/magmaService.js:122 (login) and :214 fetch(url,{method,headers}) with no signal/timeout; also magma.js:109 Nominatim, :915 WMS, :1035 Open-Meteo forecast without timeout"},
+    "I13": {"result": "yes", "evidence": "backend/src/routes/magma.js:800-802 `catch { // Try next local scope }` swallows MAGMA errors (HTTP failure, not configured, login guard) with no log; then magma.js:805-814 returns 200 `{data:{data:[]}, meta:{sumber:'MAGMA Indonesia, PVMBG', diambil_pada: now}}`, which frontend WorkspaceContext.jsx:346-358 stores and shows as 'no PVMBG reports' for the region. Also magma.js:328 + :423-425 returns parcels [] after Overpass failure."},
+    "I14": {"result": "no", "evidence": "Responses checked with Array.isArray/optional chaining: magma.js:121, :237-238, :325, :515-518, :963-964, :1051-1056; magmaService.js:191-199; WorkspaceContext.jsx:299, :348-350"},
+    "I15": {"result": "no", "evidence": "Separate layers exist: backend/src/services/magmaService.js + cacheService.js for MAGMA/caching, frontend services/api.js + localStore.js + utils/mitigationAdvisor.js. Borderline: Supabase queries sit in route handlers (workspace.js:83-127) and weather/Overpass processing in magma.js routes."},
+    "I16": {"result": "yes", "evidence": "frontend/src/pages/BerandaPage.jsx 1534 lines (~1450 non-blank/non-comment, >800 code lines); also AdminPage.jsx, PetaPage.jsx, CatatanPage.jsx, magma.js >800; scc JSX = 12989 of ~16954 own code lines (~77%)"},
+    "I17": {"result": "no", "evidence": "git ls-files: no node_modules/dist/build/APK/zip/IDE/log; only docs screenshots and frontend assets"},
+    "I18": {"result": "no", "evidence": "backend/src/config/env.js:86 MAGMA base URL from env with fallback; frontend/src/services/api.js:8 VITE_API_BASE_URL with '/api' fallback; vite.config.js:11 localhost is dev proxy only"},
+    "I19": {"result": "no", "evidence": "root package-lock.json (npm workspaces incl. backend, line 21) and frontend/package-lock.json"},
+    "I20": {"result": "no", "evidence": "backend/package.json start -> src/server.js exists; vercel.json backend entrypoint src/app.js exists; api/index.js:1 import ../backend/src/app.js exists; all route imports in app.js:7-11 resolve"}
+  },
+  "practices_checked": {
+    "P1": {"result": "yes", "evidence": "backend/src/app.js:49 app.use('/api', apiRateLimiter) (rateLimiter.js:7-15, 60/min) covering all API routes; deployed part per vercel.json backend service entrypoint src/app.js"},
+    "P2": {"result": "yes", "evidence": "backend/src/app.js:19-23 helmet() applied to all responses; deployed via vercel.json backend entrypoint src/app.js"},
+    "P3": {"result": "yes", "evidence": "zod safeParse in handlers: workspace.js:134, :166, :302, :335; auth.js:125, :198; admin.js:162; magma.js:189, :488"},
+    "P4": {"result": "no", "evidence": "Central handler exists (app.js:59-60, errorHandler.js:10-20) but it logs nothing and there is no logger/console.error anywhere in backend (only server.js:5 startup log); logging half missing"},
+    "P5": {"result": "no", "evidence": "No test files (0 test cases, 0 assertions)"},
+    "P6": {"result": "no", "evidence": "No .github/workflows or other CI config"},
+    "P7": {"result": "yes", "evidence": "backend/src/routes/health.js:7 GET /api/health, mounted at app.js:52"}
+  },
+  "unlisted": [
+    "Possible cross-user overwrite (IDOR): workspace.js:181 and :351 upsert with client-supplied id onConflict 'id' using the service-role client (supabase.js:17), so a known block/note UUID of another user could be overwritten (not verified against DB constraints).",
+    "MAGMA login sends app_id and secret_key as URL query parameters (magmaService.js:117-122).",
+    "README.md:216 documents env names MAGMA_EMAIL/MAGMA_PASSWORD that do not match the code (env.js:87-88 MAGMA_APP_ID/MAGMA_SECRET_KEY).",
+    "Frontend background sync errors swallowed (WorkspaceContext.jsx:453, 476, 491, 512, 541, 589, 709 .catch(()=>{})): remote save failures not shown; local offline-first data remains (best-effort sync, not I13)."
+  ],
+  "flags": ["CRITICAL-SECURITY", "NO-HISTORY"],
+  "notes": [
+    "Shallow clone: history not verifiable.",
+    "Proprietary: Google Fonts loaded from fonts.googleapis.com (frontend/index.html:12-15); hosted on Vercel; Supabase is open source. Not flagged PROPRIETARY (font CDN, OFL font).",
+    "CRITICAL-SECURITY flag for I1: public demo login in README.md:192."
+  ]
+}

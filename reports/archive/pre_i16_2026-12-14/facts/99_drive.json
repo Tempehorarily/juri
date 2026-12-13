@@ -1,0 +1,114 @@
+{
+  "team": "HIMAFI WAHANA EXPRESS",
+  "folder": "99_drive",
+  "row_original": 99,
+  "live_row": 98,
+  "commit": "drive/zip",
+  "parts": [
+    {"path": "HIMAFI-WAHANA-EXPRESS-HACKATHON-main/ (root)", "stack": "other", "role": "frontend"},
+    {"path": "HIMAFI-WAHANA-EXPRESS-HACKATHON-main/backend", "stack": "node", "role": "backend"}
+  ],
+  "size": {"own_code_files": 152, "own_code_lines": 7646, "generated_or_vendored_excluded": ["src/snapshot/portal.json and backend/data/snapshot.js (captured data archive)", "src/mock/*.json (labelled sample data)", "assets/img"]},
+  "largest_files": [
+    {"path": "src/js/components/tour.js", "lines": 307},
+    {"path": "src/js/pages/public/home.js", "lines": 236},
+    {"path": "src/js/components/layout.js", "lines": 234},
+    {"path": "backend/src/modules/portal/mappers.js", "lines": 224},
+    {"path": "backend/src/modules/portal/portal.routes.js", "lines": 205}
+  ],
+  "tests": {"present": true, "files": 4, "covers_core_logic": true, "test_cases": 39, "assertions": 127, "note": "backend/tests/app.test.js 26 tests/70 asserts (no DB); 3 *.int.test.js need Postgres (13 tests/57 asserts)"},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": false, "note": ".github/workflows/check-alerts.yml is only a cron curl ping, no test/lint step"},
+  "lockfile": {"present": true, "paths": ["backend/package-lock.json"], "note": "frontend has no npm dependencies; Leaflet loaded from unpkg pinned @1.9.4"},
+  "env_template": {"present": true, "path": "backend/.env.example"},
+  "secrets": {"tool": "gitleaks", "hits": [
+    {"file": "backend/tests/app.test.js", "line": 9, "kind": "generic-api-key (JWT_SECRET test value)", "real_or_placeholder": "placeholder (test fixture)"},
+    {"file": "backend/tests/archive.int.test.js", "line": 25, "kind": "generic-api-key (JWT_SECRET test value)", "real_or_placeholder": "placeholder (test fixture)"}
+  ]},
+  "client_side_magma": {"found": false, "evidence": ["src/js/core/api.js:76 frontend calls only own backend CONFIG.API_BASE", "src/js/components/data-source.js:12 magma.esdm.go.id is an attribution link", "MAGMA calls only in backend/src/lib/vsiClient.js:165-188"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["backend/src/middlewares/validate.js:8 zod middleware", "auth.routes.js:33,50,68", "users.routes.js:53,66,82", "emergencyContacts.routes.js:55,67", "reports.routes.js:83,101", "push.routes.js:57,71,76,81", "translate.routes.js:39", "kerawanan.routes.js:17 (lat/lng bounds)", "app.js:20 json body limit 1mb"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "backend/src/lib/vsiClient.js", "line": 62, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/modules/notifier/telegram.js", "line": 9, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/modules/translate/translate.service.js", "line": 85, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/modules/translate/translate.service.js", "line": 97, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/src/modules/push/push.service.js", "line": 54, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "src/js/core/api.js", "line": 76, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "src/js/core/api.js", "line": 149, "timeout": false, "error_handled": true, "response_checked": true},
+    {"file": "src/js/core/auth.js", "line": 60, "timeout": false, "error_handled": true, "response_checked": true},
+    {"file": "src/js/core/geo.js", "line": 51, "timeout": false, "error_handled": true, "response_checked": false},
+    {"file": "src/js/core/geo.js", "line": 62, "timeout": false, "error_handled": true, "response_checked": false},
+    {"file": "src/js/core/push.js", "line": 53, "timeout": false, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "backend/src/middlewares/auth.js", "line": 51},
+    {"file": "backend/src/lib/vsiClient.js", "line": 93},
+    {"file": "src/js/core/push.js", "line": 43},
+    {"file": "src/js/components/search-box.js", "line": 18},
+    {"file": "src/js/core/geo.js", "line": 54},
+    {"file": "src/js/core/geo.js", "line": 23},
+    {"file": "src/js/components/tour.js", "line": 25}
+  ],
+  "architecture": {"layers_present": ["routes (modules/*/*.routes.js)", "services (notifier.service, push.service, translate.service, services/audit)", "lib (vsiClient, cache, proxyRoute, archive)", "mappers", "middlewares", "db/pool", "frontend core/api.js data client separate from pages"], "data_logic_inside_ui_or_routes": false, "evidence": ["backend/src/lib/vsiClient.js", "backend/src/modules/portal/mappers.js", "src/js/core/api.js"]},
+  "hardcoded_env_values": [
+    {"file": "src/js/config.js", "line": 8, "value_kind": "own backend URLs per frontend domain; overridable via localStorage sievert.apiBase (config.js:14) and localhost detection; static no-build frontend, config.js is the config file -> not counted"},
+    {"file": "backend/src/config/index.js", "line": 22, "value_kind": "MAGMA base URL from env VSI_BASE_URL with fallback (not a mistake)"}
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": []},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [
+    {"rule": "tainted-sql-string", "file": "backend/src/modules/emergency-contacts/emergencyContacts.routes.js", "line": 73, "severity": "ERROR", "assessment": "false positive: column names come from zod object schema keys (unknown keys stripped, validate.js:15 replaces req.body), values parameterised"},
+    {"rule": "insecure-innerhtml / insecure-document-method (233 hits)", "file": "src/js/** (e.g. boot.js:29)", "line": 0, "severity": "ERROR", "assessment": "generic DOM sink audit rules; sampled sites use esc() (core/utils.js:22, components/states.js:9, location-picker.js:77) -> not counted"}
+  ]},
+  "osv": {"db_version": "offline local npm db (pinned)", "high_or_critical_direct": [], "note": "backend/package-lock.json 115 packages, 0 vulns"},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": false,
+  "notes": [
+    "Deploy: frontend root vercel.json (static, buildCommand copies files); backend backend/vercel.json rewrites all to api/index.js -> src/app.js. README.md:9 names sievert-app.vercel.app (frontend) + sievert-api.vercel.app/api (backend).",
+    "MAGMA client: env token or DB-shared token, login gate 1x/61 min (vsiClient.js:100-159), 2-layer cache, labelled archive fallback (portal.routes.js:66-80, archive.js).",
+    "README.md:56-61 lists mock accounts (password 'demo') used only when CONFIG.USE_MOCK is true (config.js:22 = false); backend requires 10+ char passwords (auth.routes.js:20) -> not a live login, not I1.",
+    "Repo ships ESDM and MAGMA logos (assets/img/logo-esdm.png, logo-magma.png); attribution/disclaimer present (backend/src/utils/source.js). Not scored here.",
+    "Optional Google Cloud Translation (paid) with LibreTranslate as open-source alternative (translate.service.js:5-9); Telegram Bot API optional."
+  ],
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 2 hits = test JWT secrets in backend/tests/app.test.js:9, archive.int.test.js:25 (fixtures). .env not committed (backend/.gitignore). Mock accounts src/js/core/auth.js:4-9 + README.md:56-61 only work in USE_MOCK mode (config.js:22 false), not a live-app login."},
+    "I2": {"result": "no", "evidence": "backend/.env.example:1-75 lists all vars with empty secrets; frontend has no env (config.js)."},
+    "I3": {"result": "no", "evidence": "admin routes behind authenticate+requireRole('admin'): users.routes.js:17, settings.routes.js:26,38, audit.routes.js:11, health.routes.js:34,39, notifier.routes.js:128,135, emergencyContacts.routes.js:55-80; jobs need CRON_SECRET jobs.routes.js:16-23."},
+    "I4": {"result": "N/A", "evidence": "no file upload routes in backend (all JSON, app.js:20 1mb limit)."},
+    "I5": {"result": "no", "evidence": "zod validation middleware (validate.js:8) on all write routes (auth.routes.js:33, reports.routes.js:83, push.routes.js:57, translate.routes.js:39); query values parameterised; paging bounded (response.js:7-10)."},
+    "I6": {"result": "no", "evidence": "APP_URL https://sievert-app.vercel.app/ is https."},
+    "I7": {"result": "no", "evidence": "frontend calls only own backend (src/js/core/api.js:76, auth.js:60); VSI credentials only server-side (backend/src/config/index.js:21-27, vsiClient.js:120-148)."},
+    "I8": {"result": "no", "evidence": "osv.json results [] for backend/package-lock.json (115 packages)."},
+    "I9": {"result": "yes", "evidence": "no npm audit/osv/dependency scan result in README.md, BACKEND.md, backend/README.md, backend/docs/api.md (grep audit/vulnerab/osv/snyk: only audit-log feature)."},
+    "I10": {"result": "no", "evidence": "semgrep tainted-sql-string emergencyContacts.routes.js:73 is a false positive (keys from zod schema, values bound $n); innerHTML hits use esc() (core/utils.js:22, states.js:9); CORS without credentials (app.js:15-19); DB SSL rejectUnauthorized true (pool.js:21)."},
+    "I11": {"result": "no", "evidence": "VSI errors mapped to HttpError (vsiClient.js:60-73,179-187) and archive fallback (portal.routes.js:66-80); telegram try/catch telegram.js:8-19; translate try/catch translate.service.js:62-68; frontend fetchBackend try/catch api.js:75-91; searchPlaces caller catches location-picker.js:74-87."},
+    "I12": {"result": "yes", "evidence": "browser fetches without timeout/AbortSignal: src/js/core/geo.js:62 (Nominatim search) and :51 (Nominatim reverse), src/js/core/auth.js:60 (login/register), src/js/core/api.js:149 (send). Backend calls all have timeouts (vsiClient.js:24,62; telegram.js:13; translate.service.js:89,101; push.service.js:57)."},
+    "I13": {"result": "no", "evidence": "catches read: auth.js:51 optional auth (by design); vsiClient.js:93 cleanup; search-box.js:18 optional datalist suggestions; geo.js:54 place-name enrichment falls back to coordinates (geo.js:69); localStorage writes (geo.js:23, tour.js, settings.js). Data failures surface as errorState (boot.js:36, volcano-detail.js:21) or labelled archive (api.js:113-120). Borderline: push.js:43 pushStatus returns {subscribed:false} on status-check failure (subscription toggle state, not disaster data)."},
+    "I14": {"result": "no", "evidence": "MAGMA responses normalised defensively: rowsOf mappers.js:49-55, optional chaining in mappers.js:212-223, normalizeStatusRows checkAlerts.js:18-29; frontend api.js:111-112 uses body.meta?.; geo.js:64 Nominatim map is inside caller try/catch (location-picker.js:74-87)."},
+    "I15": {"result": "no", "evidence": "backend layered: lib/vsiClient.js, lib/cache.js, lib/proxyRoute.js, modules/*/service.js, portal/mappers.js; frontend pages use core/api.js data client."},
+    "I16": {"result": "no", "evidence": "largest own file src/js/components/tour.js 307 lines (<800 code lines)."},
+    "I17": {"result": "no", "evidence": "no node_modules/dist/logs/IDE folders/archives in the extracted tree; src/snapshot/portal.json and backend/data/snapshot.js are data the app reads; the downloaded zip sits outside the extracted tree (Drive artefact)."},
+    "I18": {"result": "no", "evidence": "src/js/config.js:8-15 backend URLs per frontend domain with localStorage override (config.js:14) and localhost switch; backend VSI_BASE_URL env with fallback (config/index.js:22); snapshot script SNAPSHOT_SOURCE env (scripts/snapshot.js:15); OSM tiles/Nominatim are public third-party endpoints."},
+    "I19": {"result": "no", "evidence": "backend/package-lock.json present; frontend has no npm deps (package.json:1-9), Leaflet pinned @1.9.4 by URL (tools/generate-pages.mjs:19)."},
+    "I20": {"result": "no", "evidence": "backend scripts targets exist (src/server.js, scripts/migrate.js, seed.js, set-telegram-webhook.js, generate-vapid.js, snapshot.js, tests/*.js); frontend gen -> tools/generate-pages.mjs exists; api/index.js imports ../src/app.js (exists); archive.js:35 imports data/snapshot.js (exists)."}
+  },
+  "practices_checked": {
+    "P1": {"result": "yes", "evidence": "backend/src/app.js:24 app.use('/api', apiLimiter, routes) with apiLimiter 120/min (middlewares/rateLimit.js:17-23); live API deployed via backend/vercel.json (rewrite to api/index.js -> src/app.js)."},
+    "P2": {"result": "yes", "evidence": "backend/src/app.js:14 app.use(helmet()) + app.js:13 disable x-powered-by; deployed via backend/vercel.json -> api/index.js:3. (Frontend root vercel.json sets no security headers.)"},
+    "P3": {"result": "yes", "evidence": "zod validate middleware backend/src/middlewares/validate.js:8-17 used in routes, e.g. auth.routes.js:33 validate(loginSchema), kerawanan.routes.js:17 validate(latLon,'query'), reports.routes.js:83."},
+    "P4": {"result": "yes", "evidence": "morgan request logging backend/src/app.js:21 + central errorHandler app.js:27 (middlewares/errorHandler.js:9-31: consistent JSON, logs 5xx at :19), asyncHandler forwards errors (utils/asyncHandler.js:2); deployed via backend/vercel.json."},
+    "P5": {"result": "yes", "evidence": "backend/tests: 39 test cases, 127 assertions (app.test.js 26/70 exercising app routes, auth, validation, parseLevel, normalizeStatusRows; archive/translate-push/vsi-gate int tests 13/57). Script backend/package.json test/test:int."},
+    "P6": {"result": "no", "evidence": ".github/workflows/check-alerts.yml:1-23 only curls /api/jobs/check-alerts on a cron; no test or lint step."},
+    "P7": {"result": "yes", "evidence": "backend/src/modules/health/health.routes.js:16 GET /api/health (optional DB check :25-29), mounted routes/index.js:30."}
+  },
+  "unlisted": [
+    "Frontend root vercel.json sets no security headers (only Cache-Control/Content-Type).",
+    "Rate limit store is in-memory per serverless instance (rateLimit.js:2-3 acknowledges)."
+  ],
+  "flags": ["NO-HISTORY", "PROPRIETARY"],
+  "flag_notes": {
+    "NO-HISTORY": "Drive zip, no git history.",
+    "PROPRIETARY": "Optional Google Cloud Translation API (translate.service.js:84-94) with LibreTranslate documented as open-source alternative (translate.service.js:7-8, .env.example); optional Telegram Bot API (telegram.js:9)."
+  }
+}

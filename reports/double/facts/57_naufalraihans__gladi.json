@@ -1,0 +1,122 @@
+{
+  "team": "Pasuka Rongawi",
+  "folder": "57_naufalraihans__gladi",
+  "row_original": 57,
+  "live_row": 56,
+  "commit": "a4f4552 2026-12-13 22:41:56 +0700",
+  "app_url": "https://gladimagma.web.id/",
+  "source_url": "https://github.com/naufalraihans/gladi",
+  "parts": [
+    {"path": "gladiMagma/backend", "stack": "go", "role": "backend"},
+    {"path": "gladiMagma/apps", "stack": "node", "role": "frontend"}
+  ],
+  "size": {
+    "own_code_files": 96,
+    "own_code_lines": 16084,
+    "generated_or_vendored_excluded": ["Markdown (534)", "JSON testdata (66)", "XML testdata (411)", "SVG", "bun.lock", "go.sum", "_docs/plan (planning docs)"]
+  },
+  "largest_files": [
+    {"path": "gladiMagma/apps/src/routes/insiden/[slug]/+page.svelte", "lines": 965, "scc_code": 829},
+    {"path": "gladiMagma/backend/internal/usecase/scenario.go", "lines": 838, "scc_code": 673},
+    {"path": "gladiMagma/backend/internal/source/magma.go", "lines": 804},
+    {"path": "gladiMagma/apps/src/routes/+page.svelte", "lines": 544, "scc_code": 480},
+    {"path": "gladiMagma/backend/internal/usecase/scenario_test.go", "lines": 540},
+    {"path": "gladiMagma/apps/src/lib/components/SceneBackground.svelte", "lines": 540}
+  ],
+  "tests": {"present": true, "files": 17, "covers_core_logic": true, "test_cases": 73, "assertions": 461},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
+  "lockfile": {"present": true, "paths": ["gladiMagma/backend/go.sum", "gladiMagma/apps/bun.lock"]},
+  "env_template": {"present": true, "path": "gladiMagma/.env.example"},
+  "secrets": {"tool": "gitleaks", "hits": []},
+  "client_side_magma": {"found": false, "evidence": ["apps/src has no MAGMA host; browser calls only /v1 via server proxy apps/src/routes/v1/[...path]/+server.ts:8-24; MAGMA creds only in backend config.go:64-67"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": ["incidents.go:164-192 (type allowlist, limit/offset bounds)", "game.go:195-214 (UUID, option a-d, key length)", "auth.go:276-292 (email, password, name length)", "app.go:166 BodyLimit 256K"],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {"file": "gladiMagma/backend/internal/source/magma.go", "line": 360, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "gladiMagma/backend/internal/source/magma.go", "line": 448, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "gladiMagma/backend/internal/source/bmkg.go", "line": 68, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "gladiMagma/backend/internal/usecase/scenario.go", "line": 625, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "gladiMagma/backend/internal/usecase/settings.go", "line": 308, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "gladiMagma/backend/internal/usecase/settings.go", "line": 331, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "gladiMagma/apps/src/routes/v1/[...path]/+server.ts", "line": 17, "timeout": true, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "gladiMagma/apps/src/routes/dashboard/+page.svelte", "line": 85, "note": "best-effort browser notification"},
+    {"file": "gladiMagma/apps/src/lib/sound.ts", "line": 79, "note": "audio resume"},
+    {"file": "gladiMagma/apps/src/lib/api.ts", "line": 23, "note": "json parse -> null then throws ApiError line 24-28"},
+    {"file": "gladiMagma/apps/src/routes/v1/[...path]/+server.ts", "line": 31, "note": "returns 503 error JSON"},
+    {"file": "gladiMagma/backend/internal/usecase/scenario.go", "line": 307, "note": "optional weather enrichment returns nil"}
+  ],
+  "architecture": {
+    "layers_present": ["delivery/http", "usecase", "repository", "source (external clients)", "model", "config", "frontend lib/api.ts"],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": ["backend/internal/app/app.go:159-206 wiring", "handlers call repository interfaces (incidents.go:26-30)"]
+  },
+  "hardcoded_env_values": [
+    {"file": "gladiMagma/backend/internal/config/config.go", "line": 66, "value_kind": "MAGMA base URL default, env-overridable (not a mistake)"},
+    {"file": "gladiMagma/apps/src/routes/v1/[...path]/+server.ts", "line": 8, "value_kind": "BE_URL fallback 127.0.0.1:8080, env-overridable"},
+    {"file": "gladiMagma/backend/internal/source/bmkg.go", "line": 28, "value_kind": "fixed public BMKG endpoints (not a mistake)"},
+    {"file": "gladiMagma/deploy/start-local.ps1", "line": 6, "value_kind": "absolute Windows pg_ctl path with PATH fallback on line 7 (dev script)"}
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": [], "note": "all gladimagma/backend/internal/* imports and $lib imports exist; Dockerfile web stage copies apps/build which is built locally first, as documented in README and compose.yml:4"},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": []},
+  "osv": {
+    "db_version": "pinned offline",
+    "high_or_critical_direct": [],
+    "high_or_critical_devonly": [{"package": "@sveltejs/kit 2.70.4", "id": "GHSA-3r8g-jcqq-3p5j", "note": "devDependencies in apps/package.json; excluded by rule"}],
+    "unscored": ["golang.org/x/net 0.60.0 GO-2026-6860/6866/7051/7052 (no severity)", "golang.org/x/crypto 0.57.0 GO-2026-5932 (no severity)"]
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": false,
+  "deploy_config": "gladiMagma/deploy/compose.yml + deploy/Dockerfile (api target CMD server, web target node build); deploy/Caddyfile is a self-declared placeholder",
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 0 hits; .env.example values empty/local placeholders; no demo login in README/_docs; auth.go:42 is a dummy bcrypt hash for timing equalisation, not a credential"},
+    "I2": {"result": "no", "evidence": "gladiMagma/.env.example present, lists all config.go:59-80 keys"},
+    "I3": {"result": "no", "evidence": "admin.go:42-46 every /v1/admin route guarded by OptionalAuth + RequireRole(superadmin); auth.go:220-256 re-reads role from DB"},
+    "I4": {"result": "N/A", "evidence": "no upload route in any handler (routes listed admin.go/auth.go/game.go/incidents.go/healthz.go)"},
+    "I5": {"result": "no", "evidence": "incidents.go:164-192 bounds; game.go:195-214 UUID/option checks; auth.go:276-292; app.go:166 BodyLimit 256K"},
+    "I6": {"result": "no", "evidence": "APP_URL https://gladimagma.web.id/"},
+    "I7": {"result": "no", "evidence": "no MAGMA host or credentials in apps/src; browser only hits /v1 proxy (+server.ts:8); MapScene.svelte:172 OSM tiles only"},
+    "I8": {"result": "no", "evidence": "only HIGH osv hit is @sveltejs/kit GHSA-3r8g-jcqq-3p5j, declared in devDependencies (apps/package.json:12-23); Go x/net/x/crypto entries have no severity"},
+    "I9": {"result": "yes", "evidence": "README.md and _docs/plan/*.md contain no dependency scan result (grep audit/govulncheck/osv/vulnerab: none)"},
+    "I10": {"result": "no", "evidence": "semgrep ERROR findings 0; no CORS middleware; no debug mode in compose.yml"},
+    "I11": {"result": "no", "evidence": "magma.go:372-393 and 464-476 return errors on transport/status/parse; ingest.go:338-344 logs failures; +server.ts:31-35 returns 503"},
+    "I12": {"result": "no", "evidence": "magma.go:358/446 20s ctx timeout; bmkg.go:65 15s; scenario.go:623 60s; settings.go:279-282 10s; +server.ts:22 40s"},
+    "I13": {"result": "no", "evidence": "ingest errors collected and logged (ingest.go:172-186, 338-341) and exposed via /v1/sources/status (incidents.go:243-271); scenario.go:307 nil is optional weather enrichment; frontend catches are notifications/audio or rethrow (api.ts:19-28)"},
+    "I14": {"result": "no", "evidence": "typed json.Unmarshal with explicit empty checks: magma.go:386-392 (token required), bmkg.go:118-132 (Infogempa.gempa empty -> error)"},
+    "I15": {"result": "no", "evidence": "layers delivery/usecase/repository/source; handlers call repository interfaces (incidents.go:26-30, game.go:25-31); frontend uses lib/api.ts"},
+    "I16": {"result": "yes", "evidence": "apps/src/routes/insiden/[slug]/+page.svelte scc 829 code lines (>800); Svelte 4493 of ~16084 own code lines = 27.9% (>=25%); 520-line script block with 9 functions, complexity 171"},
+    "I17": {"result": "no", "evidence": "git ls-files: no node_modules/build/binaries/zips/logs; static images are app assets"},
+    "I18": {"result": "no", "evidence": "config.go:60-79 every host from env with default; +server.ts:8 BE_URL env; bmkg.go:28-33 fixed public BMKG endpoints; start-local.ps1:6 has PATH fallback line 7"},
+    "I19": {"result": "no", "evidence": "backend/go.sum and apps/bun.lock present; Dockerfile:7 --frozen-lockfile"},
+    "I20": {"result": "no", "evidence": "Dockerfile CMD server builds ./cmd/server (exists); compose migrate -> cmd/migrate exists; package.json scripts use vite/svelte-kit; all own imports resolve"}
+  },
+  "practices_checked": {
+    "P1": {"result": "no", "evidence": "only limiter is auth.go:63-74 on /v1/auth/register and /v1/auth/login (login-only); app.go:164-166 has no general rate limiter"},
+    "P2": {"result": "yes", "evidence": "CSRF guard in app code of the deployed api (compose.yml api service): auth.go:186-196 validateMutationOrigin applied at admin.go:198, admin.go:362, auth.go:375; session cookie set SameSite=Lax + HttpOnly explicitly auth.go:126-134. Borderline: the SvelteKit proxy (+server.ts:12) does not forward Origin, so the Origin check only bites when /v1 is reached directly (Caddyfile route)"},
+    "P3": {"result": "yes", "evidence": "typed request structs bound and validated: game.go:158-214, auth.go:259-292; query bounds incidents.go:164-192; BodyLimit app.go:166"},
+    "P4": {"result": "no", "evidence": "writeError helper (incidents.go:66-71) gives a consistent shape but no custom HTTPErrorHandler and no request/error logging in delivery layer (no log calls in internal/delivery/http); log.Printf only in scheduler/main"},
+    "P5": {"result": "yes", "evidence": "17 _test.go files, 73 func Test cases, ~461 t.Error/t.Fatal assertions against own packages (e.g. usecase/normalize_test.go:45-60 ParseGempa vs fixture)"},
+    "P6": {"result": "no", "evidence": "no .github/workflows or other CI; no lint config"},
+    "P7": {"result": "yes", "evidence": "healthz.go:8-10 GET /healthz registered app.go:168"}
+  },
+  "unlisted": [
+    "@sveltejs/kit HIGH GHSA-3r8g-jcqq-3p5j is a devDependency by npm convention but its runtime is bundled into apps/build served in production (excluded by I8 rule)",
+    "compose.yml:20 COOKIE_SECURE defaults to false; production must override",
+    "README.md:6-9 still says 'Fase 1 skeleton' and that MAGMA/game are not built: outdated docs",
+    "deploy/Caddyfile is a placeholder (example.com); real reverse-proxy/TLS config not in repo",
+    "SvelteKit proxy (+server.ts:12) strips Origin header, making backend validateMutationOrigin ineffective on the proxied path",
+    "No request logging middleware"
+  ],
+  "flags": [],
+  "notes": [
+    "Static review only. Commit a4f4552 as pulled (shallow).",
+    "MAGMA: backend-only, stored-token reuse, login only via explicit cmd/magmasnapshot (main.go:89-102).",
+    "fixture.ts and cmd/seedfixture are labelled prototype/not official."
+  ]
+}

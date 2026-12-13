@@ -1,0 +1,9 @@
+{
+  "note": "Pinned static tools used for every team (Juri Kode, Implementasi). Run inside nix-shell -p gitleaks semgrep scc osv-scanner via tools/run_tools.sh <dir> <slug>.",
+  "gitleaks": {"version": "8.30.1", "options": "2 MB file cap, 300 s timeout"},
+  "semgrep": {"version": "1.180.0", "rules": "tools/semgrep-rules", "rules_commit": "42b26ef1bb1f6335270e25cc27133deb16edd416", "severity": "ERROR only"},
+  "scc": {"version": "4.1.0"},
+  "osv-scanner": {"version": "2.7.0", "mode": "offline"},
+  "output": "reports/tool_output/<folder>/{gitleaks,semgrep,scc,osv}.json",
+  "date": "2026-12-14"
+}

@@ -1,0 +1,333 @@
+{
+  "team": "kemarin kita gagal di gdgoc itb jadi kita coba daftar disini",
+  "folder": "17_rayysss__kabarin",
+  "row_original": 17,
+  "live_row": 16,
+  "app_name": "Kabarin",
+  "source_url": "https://github.com/rayysss/kabarin.git",
+  "commit": "928a913 2026-12-13 19:17:51 +0700 (shallow clone, 1 commit)",
+  "parts": [
+    {
+      "path": "server.js, lib/",
+      "stack": "node",
+      "role": "backend"
+    },
+    {
+      "path": "public/",
+      "stack": "node",
+      "role": "frontend"
+    }
+  ],
+  "size": {
+    "own_code_files": 10,
+    "own_code_lines": 928,
+    "generated_or_vendored_excluded": [
+      "package-lock.json"
+    ],
+    "note": "scc code lines: JavaScript 689, HTML 115, CSS 79, JSON 45; node_modules not committed"
+  },
+  "largest_files": [
+    {
+      "path": "public/app.js",
+      "lines": 299
+    },
+    {
+      "path": "server.js",
+      "lines": 180
+    },
+    {
+      "path": "lib/magma.js",
+      "lines": 106
+    },
+    {
+      "path": "test/core.test.js",
+      "lines": 81
+    },
+    {
+      "path": "public/geo.js",
+      "lines": 39
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 1,
+    "cases": 6,
+    "assertions": 21,
+    "covers_core_logic": true,
+    "evidence": "test/core.test.js:1-81 imports public/geo.js, lib/changes.js, lib/validate.js, lib/magma.js; node:test + assert/strict"
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "all MAGMA calls in lib/magma.js (server); public/ has no MAGMA host refs, only attribution text"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "lib/validate.js:7-35 parseSubscribe/parseEndpoint (HTTPS endpoint, key regex/length, max 10 places, coordinate bounds)",
+      "server.js:81-90 body limit 16 KB + JSON parse",
+      "server.js:94-100 lat/lon range check on /api/location",
+      "server.js:144 path traversal guard"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "lib/magma.js",
+      "line": 18,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "AbortSignal.timeout(20000), res.ok check; callers check token/success/array shape"
+    },
+    {
+      "file": "server.js",
+      "line": 66,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "webpush.sendNotification without timeout option, awaited sequentially in notify loop"
+    },
+    {
+      "file": "public/app.js",
+      "line": 246,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true,
+      "note": "browser fetch to Nominatim, no AbortSignal"
+    },
+    {
+      "file": "public/app.js",
+      "line": 146,
+      "timeout": false,
+      "error_handled": false,
+      "response_checked": true,
+      "note": "own /api/location, empty catch at :149"
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "public/app.js",
+      "line": 149,
+      "note": "catch {} on /api/location fetch; zones panel stays 'Memuat zona...'"
+    },
+    {
+      "file": "public/app.js",
+      "line": 228,
+      "note": ".catch(() => {}) on syncSub (POST /api/subscribe)"
+    },
+    {
+      "file": "public/app.js",
+      "line": 289,
+      "note": ".catch(() => {}) on syncSub"
+    },
+    {
+      "file": "public/app.js",
+      "line": 45,
+      "note": "commented deliberate offline fallback, shows data age (not counted)"
+    },
+    {
+      "file": "lib/validate.js",
+      "line": 33,
+      "note": "catch {} falls through to throw bad() (not swallowing)"
+    },
+    {
+      "file": "public/sw.js",
+      "line": 23,
+      "note": "push payload parse fallback to defaults (not counted)"
+    },
+    {
+      "file": "server.js",
+      "line": 39,
+      "note": "readJson returns null for missing cache file (startup default, not counted)"
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "server http router (server.js)",
+      "MAGMA client + normalizer (lib/magma.js)",
+      "change detection (lib/changes.js)",
+      "input validation (lib/validate.js)",
+      "shared domain logic (public/geo.js)",
+      "UI (public/app.js)"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "server.js:9-11 imports lib modules",
+      "lib/magma.js:47-72 normalize"
+    ]
+  },
+  "hardcoded_env_values": [],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": [],
+    "evidence": "package.json scripts: start -> server.js (exists), test -> node --test (test/core.test.js), vapid -> web-push bin (dependency)"
+  },
+  "semgrep": {
+    "rules_version": "semgrep 1.180.0, pinned rules",
+    "findings": []
+  },
+  "osv": {
+    "db_version": "pinned offline db",
+    "high_or_critical_direct": [],
+    "high_or_critical_transitive": []
+  },
+  "demo_url_scheme": "none",
+  "demo_url_as_written": "sheet app-URL cell holds a description paragraph, not a URL",
+  "docs_dependency_scan_present": true,
+  "docs_dependency_scan_evidence": "README.md:71 npm audit 13 Des 2026 'found 0 vulnerabilities'",
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks.json: 0 hits; .env.example:4-16 empty values (MAGMA_SECRET_KEY=, MAGMA_TOKEN=) and placeholder mailto:tim@example.org; server.js:33 VAPID keys from env, fallback subject admin@example.org placeholder; no password/demo login in README.md or public/app.js",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example:1-17 lists MAGMA_BASE_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY, VAPID_* with empty values"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "server.js:114-137 routes: snapshot, location, push-key, subscribe, unsubscribe; no admin function"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "server.js:114-137 no upload route; only JSON body capped 16 KB"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "lib/validate.js:7-35 validates subscription/places; server.js:97-100 bounds lat/lon; server.js:85 body size limit"
+    },
+    "I6": {
+      "result": "UNVERIFIABLE",
+      "evidence": "APP_URL cell holds a description paragraph, no URL/scheme"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "lib/magma.js:17-33 server-only; public/app.js fetches only /api/* and Nominatim (read in full)"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json: 0 results for package-lock.json"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "README.md:71 npm audit result documented"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep.json: 0 results; no CORS/debug config in server.js"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "server.js:48-58 refresh try/catch keeps last snapshot; server.js:161-170 central handler covers fetchLocation; app.js:262-268 Nominatim try/catch"
+    },
+    "I12": {
+      "result": "yes",
+      "evidence": "server.js:66 webpush.sendNotification with no timeout option (awaited sequentially per subscriber); public/app.js:246 Nominatim fetch with no AbortSignal. MAGMA calls do have timeout (lib/magma.js:18)"
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "public/app.js:289 (and :228) syncSub(...).catch(() => {}) discards a failed POST /api/subscribe after adding/removing a place (syncSub at :202-205 also ignores non-ok status), with no log and no error state; the UI keeps telling the user at public/app.js:195 'Notifikasi aktif untuk semua lokasimu' although the server never got the new place list, so alerts for the new place silently never arrive. Not I13: app.js:149 catch on /api/location leaves the panel at 'Memuat zona...' or shows old zones with their fetch date (app.js:141), no fake data; app.js:45 keeps last snapshot and shows its age (app.js:58); server.js:39 startup cache read; server.js:150 static 404; validate.js:33 falls through to throw; sw.js:23 push payload parse fallback (side work).",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "lib/magma.js:48 Array.isArray checks, optional chaining :53-70, :31 res.token check, :96 res.success check; app.js:136-140 optional chaining on zones"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "server.js:9-11 imports lib/magma.js (API client+normalize), lib/changes.js, lib/validate.js; routes only dispatch"
+    },
+    "I16": {
+      "result": "no",
+      "evidence": "largest file public/app.js 299 raw lines (<800)"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "tracked files: README, server.js, lib/, public/, test/, data/sample.json, manifests; node_modules ignored (.gitignore:1)"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "lib/magma.js:15,18 MAGMA_BASE_URL from env; app.js:158,246 OSM tiles/Nominatim are fixed public endpoints; server.js:15 PORT env with fallback"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json present"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "package.json:9-13 start -> server.js exists; test -> node --test with test/core.test.js; imports in server.js:9-11 all exist in lib/"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "server.js:104-107 only a global 30/s cap on /api/location, commented as staying under MAGMA's outbound limit (outbound protection, one route, not per client); no limit on /api/subscribe, /api/unsubscribe, /api/snapshot (server.js:114-137)",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "server.js:156-160 every response of the deployed Node server sets Content-Security-Policy (strict policy server.js:29-30), X-Content-Type-Options nosniff, Referrer-Policy, Permissions-Policy in app code",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "lib/validate.js:7-35 parseSubscribe/parseEndpoint used by handlers server.js:124 and :132; query bounds server.js:97-100"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "server.js:161-170 central try/catch around the whole request handler: status-aware consistent JSON error via send() (server.js:76-79, :169), internal errors logged with console.error (:168) without leaking detail; deliberate logs server.js:56 [refresh], :69 [push]",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "test/core.test.js: 6 test cases, 21 assert calls (+5 via bad() helper), import own modules geo.js, changes.js, validate.js, magma.js; non-trivial assertions"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/workflows or other CI files; no lint config"
+    },
+    "P7": {
+      "result": "no",
+      "evidence": "server.js:114-137 no health/readiness route"
+    }
+  },
+  "unlisted": [
+    "public/app.js:246 Nominatim called directly from browser per search without explicit User-Agent/rate control (OSM usage policy), minor",
+    "server.js:20/109 crude in-memory zone cache cleared wholesale at 20000 entries (self-documented shortcut)",
+    "server.js:63-71 push notifications sent sequentially in one loop; slow push endpoint delays others (efficiency)",
+    "README has no AI-assistant disclosure (other aspect, checks.md 3.4)"
+  ],
+  "flags": [
+    "NO-HISTORY"
+  ],
+  "notes": [
+    "Sheet row columns look shifted: team-name cell is a sentence, app-URL cell is a description paragraph. Team name used verbatim.",
+    "Sample data (data/sample.json) labelled 'DATA CONTOH' in data and UI banner (app.js:64); not MOCK-DATA.",
+    "Third-party services: OSM tiles, Nominatim (open), Web Push via browser push services (standard protocol). No PROPRIETARY flag.",
+    "No PROMPT-INJECTION text found in README or code."
+  ],
+  "deploy_part": "no deploy config file (no railway/vercel/render/Procfile/Dockerfile). README deploy steps: README.md:79 'npm start' (package.json scripts.start -> node server.js) and README.md:83 run behind a Caddy HTTPS reverse proxy. The single Node server (server.js + lib/, serving public/) runs the live app."
+}

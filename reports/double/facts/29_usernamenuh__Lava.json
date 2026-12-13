@@ -1,0 +1,142 @@
+{
+  "team": "Do'a Ibu Luar Biasa",
+  "folder": "29_usernamenuh__Lava",
+  "row_original": 29,
+  "live_row": 28,
+  "commit": "8ba55cd 2026-12-13 22:28:10 +0700",
+  "source_url": "https://github.com/usernamenuh/Lava",
+  "parts": [
+    {"path": "backend", "stack": "python", "role": "backend"},
+    {"path": "frontend", "stack": "node", "role": "frontend"}
+  ],
+  "size": {
+    "own_code_files": 115,
+    "own_code_lines": 29594,
+    "generated_or_vendored_excluded": ["frontend/package-lock.json", "docs/ (pdf/pptx/png/mp4/docx test fixtures)"],
+    "note": "scc: Python 18105 (incl. ~3063 tests, ~428 scripts), TypeScript 9419, CSS 2070"
+  },
+  "largest_files": [
+    {"path": "backend/services/agent_router.py", "lines": 2471, "code_lines_approx": 2231},
+    {"path": "backend/services/whatsapp_processor.py", "lines": 1422, "code_lines_approx": 1308},
+    {"path": "backend/services/ai_config_service.py", "lines": 955, "code_lines_approx": 832},
+    {"path": "backend/services/magma_client.py", "lines": 935, "code_lines_approx": 800},
+    {"path": "backend/services/rag_pipeline.py", "lines": 930, "code_lines_approx": 849}
+  ],
+  "tests": {
+    "present": true,
+    "files": 11,
+    "covers_core_logic": true,
+    "backend_cases": 102,
+    "backend_assertions": 740,
+    "frontend_integration_cases": 13,
+    "frontend_integration_assertions": 39,
+    "e2e_playwright_cases": 13
+  },
+  "ci_or_lint": {"ci": false, "lint_or_format_config": true, "note": "frontend/eslint.config.js; no .github or other CI folder"},
+  "lockfile": {"present": true, "paths": ["frontend/package-lock.json"], "missing_for": ["backend (requirements.txt has only >= ranges)"]},
+  "env_template": {"present": true, "path": ".env.example; backend/.env.example; frontend/.env.example"},
+  "secrets": {"tool": "gitleaks", "hits": [
+    {"file": ".env.example", "line": 12, "kind": "generic-api-key", "real_or_placeholder": "placeholder (<ISI...>)"},
+    {"file": "backend/.env.example", "line": 53, "kind": "generic-api-key", "real_or_placeholder": "placeholder (<ISI...>)"},
+    {"file": "backend/tests/test_lava_core.py", "line": 589, "kind": "generic-api-key", "real_or_placeholder": "test fixture (gsk_inva...)"},
+    {"file": "frontend/tests/integration/api.test.tsx", "line": 442, "kind": "generic-api-key", "real_or_placeholder": "test fixture (tok-...)"}
+  ]},
+  "client_side_magma": {"found": false, "evidence": ["frontend/src/api/client.ts:72 axios baseURL '/' (own backend only)", "MAGMA login only in backend/services/magma_auth.py:202"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": ["backend/routes/v1/admin.py:60-129 pydantic models with Literal/bounds", "backend/routes/v1/whatsapp.py:22-36", "backend/routes/v1/auth.py:65-73", "backend/routes/v1/webhook.py:95,106 length/range checks", "backend/services/rag_parser.py (size/type/content)", "backend/services/whisper_transcriber.py (MIME/size/magic bytes)"],
+    "upload_limits": "both"
+  },
+  "outbound_calls": [
+    {"file": "backend/services/magma_client.py", "line": 223, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/services/magma_auth.py", "line": 202, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/services/llm_client.py", "line": 149, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/services/evolution_client.py", "line": 98, "timeout": true, "error_handled": false, "response_checked": false},
+    {"file": "backend/services/regional_language.py", "line": 488, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/services/rag_embeddings.py", "line": 132, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "backend/services/whisper_transcriber.py", "line": 390, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "frontend/src/api/client.ts", "line": 72, "timeout": true, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "backend/services/evolution_client.py", "line": 100, "note": "except Exception: pass on outbound sendPresence call"},
+    {"file": "backend/services/whatsapp_location.py", "line": 172, "note": "except Exception: pass around MAGMA get_volcano_var_data lookup"},
+    {"file": "backend/services/magma_auth.py", "line": 159, "note": "except Exception: pass on DB load of last login attempt"},
+    {"file": "backend/utils/location_answers.py", "line": 176, "note": "except Exception: pass"},
+    {"file": "frontend/src/design-system/motion/useWorkspaceScroll.ts", "line": 21, "note": "UI dynamic import .catch(() => undefined), not data path"}
+  ],
+  "architecture": {
+    "layers_present": ["routes", "services", "models", "db", "core", "utils", "frontend api/contracts (zod)"],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": ["backend/services/* (25 service modules)", "backend/routes/v1/admin.py:135-187 has some inline count queries but most handlers call services"]
+  },
+  "hardcoded_env_values": [],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": [], "evidence": "backend/Dockerfile:16 uvicorn main:app -> backend/main.py; all core/db/models/routes/services/utils imports resolve; frontend scripts use vite/eslint/vitest/playwright configs present"},
+  "semgrep": {"rules_version": "pinned (tools/semgrep-rules)", "findings": [
+    {"rule": "arbitrary-sleep", "file": "backend/scripts/benchmark_regional_languages.py", "line": 266, "severity": "ERROR"},
+    {"rule": "arbitrary-sleep", "file": "backend/scripts/benchmark_regional_languages.py", "line": 268, "severity": "ERROR"}
+  ]},
+  "osv": {"db_version": "pinned offline db", "high_or_critical_direct": [
+    {"package": "pyjwt 2.8.0", "id": "GHSA-ffc3-869f-jxw9 (CRITICAL), GHSA-752w-5fwx-jx9f (HIGH)"},
+    {"package": "python-multipart 0.0.9", "id": "GHSA-59g5-xgcq-4qw3 (HIGH)"},
+    {"package": "aiohttp 3.9.5 (transitive)", "id": "multiple HIGH"},
+    {"package": "pillow 9.5.0 (transitive)", "id": "multiple HIGH/CRITICAL"}
+  ], "note": "osv resolved backend/requirements.txt (runtime) at the floor of >= ranges; 69 high/critical total"},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "regulation_checks": {
+    "magma_server_side_only": "PASS (backend/services/magma_auth.py, magma_client.py)",
+    "token_reuse": "PASS (magma_auth.py stores token in DB, cooldown config.py:156)",
+    "env_example": "PASS",
+    "dependency_scan_in_docs": "PASS (docs/SECURITY.md:176-223 pip-audit + npm audit), contradicted by osv for floor versions",
+    "https_demo": "PASS (https://lava-frontend-production.up.railway.app)",
+    "proprietary": "Groq/Gemini/OpenRouter LLM APIs, Google Translate endpoint (regional_language.py:489), Microsoft Edge TTS (tts_service.py:95), WhatsApp via Evolution API; README lists Ollama as local alternative for LLM"
+  },
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 4 hits: 2 placeholders in .env.example files, 2 test fixtures; config.py has no default secrets (config.py:229-238 empty defaults)"},
+    "I2": {"result": "no", "evidence": "backend/.env.example, .env.example, frontend/.env.example present with placeholder values"},
+    "I3": {"result": "no", "evidence": "backend/routes/v1/admin.py:58 router-level Depends(require_admin_or_api_key); auth.py:76 register requires admin JWT"},
+    "I4": {"result": "no", "evidence": "backend/routes/v1/admin.py:589-594 upload under authenticated router; whatsapp.py:62-65 analyze requires auth"},
+    "I5": {"result": "no", "evidence": "pydantic Field bounds/Literal in admin.py:60-129, whatsapp.py:22-36, auth.py:65-73; upload validated by rag_parser (size/type/content) and whisper_transcriber (MIME/size/magic bytes)"},
+    "I6": {"result": "no", "evidence": "APP_URL https://lava-frontend-production.up.railway.app"},
+    "I7": {"result": "no", "evidence": "frontend only calls own backend (client.ts:72 baseURL '/'); MAGMA login in backend/services/magma_auth.py:202"},
+    "I8": {"result": "yes", "evidence": "osv.json backend/requirements.txt (runtime): pyjwt 2.8.0 GHSA-ffc3-869f-jxw9 CRITICAL; python-multipart 0.0.9 GHSA-59g5-xgcq-4qw3 HIGH (requirements.txt:6,18 allow these floor versions via >=)"},
+    "I9": {"result": "no", "evidence": "docs/SECURITY.md:176-223 pip-audit and npm audit results attached"},
+    "I10": {"result": "no", "evidence": "semgrep only arbitrary-sleep in backend/scripts benchmark; own CORS explicit origins, allow_credentials=False (main.py:100-106). Evolution API container CORS '*' + credentials in docker-compose.yml:153-155 is third-party service config, recorded as UNLISTED"},
+    "I11": {"result": "no", "evidence": "magma_client.py:249-271 catches all errors and returns error dict; magma_auth.py:229 HTTPError handled; llm_client.py:157-175 status handling"},
+    "I12": {"result": "no", "evidence": "timeouts on all outbound calls: magma_client.py:204,223; magma_auth.py:205; llm_client.py:153; evolution_client.py:54-144; regional_language.py:491; rag_embeddings.py:132; whisper_transcriber.py:390; geo_location.py:452; frontend client.ts:74"},
+    "I13": {"result": "yes", "evidence": "backend/services/evolution_client.py:100 'except Exception: pass' discards outbound HTTP error; backend/services/whatsapp_location.py:172 'except Exception: pass' around MAGMA get_volcano_var_data; magma_auth.py:159 'except Exception: pass' on DB read"},
+    "I14": {"result": "no", "evidence": "magma_client.py:449-456, 485-489, 505 isinstance checks before field access; frontend parses responses with zod schemas (client.ts request(path, schema))"},
+    "I15": {"result": "no", "evidence": "backend/services/* service layer (agent_router, magma_client, rag_pipeline, citizen_report_service...) used by routes; frontend api/ layer separate from features"},
+    "I16": {"result": "no", "evidence": "backend/services/agent_router.py ~2231 code lines (>800) but only ~15% of ~15000 own non-test Python code lines (<25%)"},
+    "I17": {"result": "no", "evidence": "git ls-files: no node_modules/dist/build/IDE/logs; docs pitch deck PDF/PPTX, demo mp4 and RAG test fixtures are docs/data"},
+    "I18": {"result": "no", "evidence": "all hosts read from env with fallback (config.py:150 BASE_URL, 186 EVOLUTION_API_URL, 212 PUBLIC_DASHBOARD_URL); vite.config.ts:7-10 env override; nginx backend host via env (frontend/Dockerfile:27-28)"},
+    "I19": {"result": "yes", "evidence": "backend/requirements.txt:1-24 only '>=' ranges, no lockfile for the Python backend"},
+    "I20": {"result": "no", "evidence": "backend/Dockerfile:16 uvicorn main:app -> backend/main.py exists; docs/CARA_MENJALANKAN.md:31-89 commands resolve; package.json scripts resolve; all own imports resolve"}
+  },
+  "practices_checked": {
+    "P1": {"result": "no", "evidence": "only login/whatsapp-verify brute-force limiter (backend/routes/v1/auth.py:33-49,115,172); no limit on general API"},
+    "P2": {"result": "yes", "evidence": "backend/main.py:79-99 SecurityHeadersMiddleware sets nosniff, X-Frame-Options, Referrer-Policy, HSTS, added via add_middleware; frontend/nginx.conf:22-26 CSP etc. (used by frontend/Dockerfile:31)"},
+    "P3": {"result": "yes", "evidence": "pydantic request models used by handlers: admin.py:60-129 (TriggerAlertRequest etc., route admin.py:363), whatsapp.py:22-36 (route :62), auth.py:65-73; Query(ge=1, le=200) admin.py:310"},
+    "P4": {"result": "no", "evidence": "logging configured (main.py:26-30) but no central error handler (no app.exception_handler / error middleware found in backend)"},
+    "P5": {"result": "yes", "evidence": "backend/tests: 102 test cases, ~740 assertions, import own code (test_security.py:22-33 imports main app, routes, services); frontend integration 13 cases/39 expects"},
+    "P6": {"result": "no", "evidence": "no CI workflow folder (.github etc.) in repo"},
+    "P7": {"result": "yes", "evidence": "backend/main.py:109-117 GET /health; used by docker-compose.yml:85 healthcheck"}
+  },
+  "unlisted": [
+    "Webhook /api/v1/webhook/evolution is unauthenticated when WEBHOOK_SECRET is empty (default) (backend/routes/v1/webhook.py:211; config.py:193)",
+    "docker-compose.yml default weak credentials as fallbacks (Postgres password, Evolution API key) at lines 45,70,115,171",
+    "Evolution API container configured with CORS_ORIGIN '*' and CORS_CREDENTIALS true (docker-compose.yml:153-155), port bound to 127.0.0.1",
+    "docker-compose.yml:83 pins magma.esdm.go.id to a fixed IP via extra_hosts",
+    "In-memory login rate limiter and webhook dedup cache (auth.py:24, webhook.py:22) do not survive restarts or scale across instances",
+    "docs/SECURITY.md claims 0 vulnerabilities while osv flags the floor versions allowed by requirements.txt (I8 covers it)",
+    "frontend/tests/e2e and integration tests exist but not wired to CI"
+  ],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "Static review only. No network used.",
+    "I8 rests on osv resolving '>=' floors in backend/requirements.txt; actual installed versions may be newer (Dockerfile installs latest). Rule counts osv hits in runtime manifests.",
+    "I16 read as the single file being >=25% of own code in its language; agent_router.py is ~15%."
+  ]
+}

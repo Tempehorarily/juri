@@ -1,0 +1,115 @@
+{
+  "team": "Mecara",
+  "folder": "37_8qbal__Kabarin",
+  "row_original": 37,
+  "live_row": 36,
+  "commit": "b374738 2026-12-13 20:22:47 +0700 (shallow, 1 commit)",
+  "app_url": "https://kabarin-five.vercel.app/",
+  "source_url": "https://github.com/8qbal/Kabarin",
+  "parts": [
+    {"path": "backend", "stack": "other", "role": "backend", "note": "Rust axum + sqlx SQLite + reqwest"},
+    {"path": "frontend", "stack": "node", "role": "frontend", "note": "React 19 + TS + Vite PWA, Leaflet"},
+    {"path": "tools", "stack": "python", "role": "other", "note": "offline data-prep scripts, not runtime"}
+  ],
+  "size": {
+    "own_code_files": 77,
+    "own_code_lines": 8900,
+    "note": "approx: backend/src ~3824 code lines, frontend/src non-test ~3083, tests backend ~4281 raw, frontend tests 136 cases; scc totals Rust 7713, TypeScript 5095, Python 546",
+    "generated_or_vendored_excluded": [".agents/ (AI skill files)", ".claude/ (AI skill files)", "frontend/package-lock.json", "backend/Cargo.lock", "data/ (JSON/CSV data the app reads)", "docs/"]
+  },
+  "largest_files": [
+    {"path": "backend/src/reports.rs", "lines": 932},
+    {"path": "backend/src/magma.rs", "lines": 660},
+    {"path": "frontend/src/i18n.ts", "lines": 568},
+    {"path": "backend/src/replay.rs", "lines": 374},
+    {"path": "backend/src/api.rs", "lines": 367}
+  ],
+  "tests": {"present": true, "files": 37, "covers_core_logic": true, "backend_cases": 171, "backend_asserts": 589, "frontend_cases": 136, "frontend_expects": 350, "python_test_files": 3},
+  "ci_or_lint": {"ci": false, "lint_or_format_config": false},
+  "lockfile": {"present": true, "paths": ["backend/Cargo.lock", "frontend/package-lock.json"], "note": "tools/requirements.txt unpinned (rasterio, numpy, requests) but tools are optional offline data scripts, not a runtime part"},
+  "env_template": {"present": false, "path": "", "note": "no .env.example; env vars documented in README.md:245-269 table and read in backend/src/lib.rs:132-174"},
+  "secrets": {"tool": "gitleaks", "hits": []},
+  "client_side_magma": {"found": false, "evidence": ["frontend calls only relative /api (frontend/src/api.ts:248-300); MAGMA calls only in backend/src/magma.rs, magma_auth.rs, krb.rs; frontend/dev/mock-api.ts has only magma.esdm.go.id source links (dev mock)"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["backend/src/people.rs:154-196 checkin (consent, client_id, volcano code, dates, members 1-50, phone normalize)", "backend/src/reports.rs:551-560 post_report (client_id, coords)", "backend/src/reports.rs:603-620 petugas report", "backend/src/reports.rs:684-690 sms truncation", "backend/src/api.rs:606-614 replay at RFC3339"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "backend/src/magma.rs", "line": 368, "timeout": true, "error_handled": true, "response_checked": true, "note": "client built with 30s timeout magma.rs:638-640; status checked 375,391; typed serde parse"},
+    {"file": "backend/src/magma_auth.rs", "line": 500, "timeout": true, "error_handled": true, "response_checked": true, "note": "uses poller client (30s); 429 Retry-After, non-2xx handled"},
+    {"file": "backend/src/magma.rs", "line": 280, "timeout": true, "error_handled": true, "response_checked": true, "note": "BMKG fallback, .timeout(10s)"},
+    {"file": "backend/src/krb.rs", "line": 54, "timeout": true, "error_handled": true, "response_checked": true, "note": ".timeout(10s), parse via Value.get with checks"},
+    {"file": "backend/src/crosscheck.rs", "line": 319, "timeout": true, "error_handled": true, "response_checked": true, "note": "USGS .timeout(8s)"},
+    {"file": "frontend/src/api.ts", "line": 248, "timeout": true, "error_handled": true, "response_checked": true, "note": "timeoutSignal(10_000)"},
+    {"file": "frontend/src/offlineQueue.ts", "line": 134, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "frontend/src/api.ts", "line": 274, "timeout": false, "error_handled": true, "response_checked": true, "note": "getExportCsv own-backend fetch without timeout (own API, petugas CSV download)"}
+  ],
+  "empty_catch_sites": [
+    {"file": "frontend/src/lib/usePending.ts", "line": 21, "note": "flush().catch(() => undefined) on offline-queue send"},
+    {"file": "frontend/src/lib/usePending.ts", "line": 23, "note": "same"},
+    {"file": "backend/src/magma.rs", "line": 612, "note": "let _ = tokio::time::timeout(...) discards Elapsed of USGS refresh silently (inner failures are logged)"},
+    {"file": "frontend/src/lib/cache.ts", "line": 14, "note": "localStorage write failure ignored (local cache)"}
+  ],
+  "architecture": {"layers_present": ["routes (api.rs)", "domain logic modules (zones.rs, impact.rs, replay.rs, crosscheck.rs)", "MAGMA client + token store (magma.rs, magma_auth.rs, krb.rs)", "db (db.rs + migrations)", "frontend api client (api.ts), lib/, pages/, components/"], "data_logic_inside_ui_or_routes": false, "evidence": ["SQL queries inline in handlers (people.rs:201-225, api.rs:437-444), but domain logic is in separate modules"]},
+  "hardcoded_env_values": [
+    {"file": "frontend/vercel.json", "line": 3, "value_kind": "own Railway backend URL in Vercel rewrite (deploy config file itself; frontend code uses relative /api) - not counted"},
+    {"file": "frontend/vite.config.ts", "line": 52, "value_kind": "localhost dev proxy - not counted"},
+    {"file": "backend/src/lib.rs", "line": 138, "value_kind": "MAGMA base default with env override KABARIN_MAGMA_BASE - not counted"}
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": [], "note": "Dockerfile CMD kabarin = [[bin]] kabarin src/main.rs; migrations present for sqlx::migrate!; npm scripts dev/build/test resolve; README tools scripts exist"},
+  "semgrep": {"rules_version": "semgrep 1.180.0 pinned rules", "findings": [
+    {"rule": "detect-insecure-websocket", "file": ".agents/skills/brainstorming/scripts/helper.js", "line": 34, "severity": "ERROR", "note": "AI-tool folder, not app code"},
+    {"rule": "arbitrary-sleep", "file": "tools/fetch_radius.py", "line": 20, "severity": "ERROR", "note": "deliberate rate courtesy, not I10 category"},
+    {"rule": "arbitrary-sleep", "file": "tools/fill_krb.py", "line": 64, "severity": "ERROR", "note": "same"}
+  ]},
+  "osv": {"db_version": "pinned offline db", "high_or_critical_direct": [], "all": "8 vulns, none high/critical per summarize.py (rsa RUSTSEC-2023-0071 CVSS3 5.9; libsqlite3-sys local; glob/minimatch MODERATE in dev tooling)"},
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": false,
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks.json empty; no real credential in client; README demo token 'demo' only for local run, live token not in repo (README.md:26)"},
+    "I2": {"result": "yes", "evidence": "no .env.example or any env template in git ls-files; vars only documented in README.md:245-269 (stack 'other'/node equivalent is .env.example)"},
+    "I3": {"result": "no", "evidence": "petugas routes use RequirePetugas extractor (api.rs:327-345): close_zone api.rs:505, export_csv api.rs:553, register_household people.rs:280, zone_people reports.rs:783, unmatched_sms reports.rs:909, overdue reports.rs:923, petugas report reports.rs:604"},
+    "I4": {"result": "N/A", "evidence": "no upload routes in api.rs:282-311"},
+    "I5": {"result": "no", "evidence": "typed serde bodies + checks: people.rs:154-196, reports.rs:551-560, reports.rs:603-612, api.rs:606-614"},
+    "I6": {"result": "no", "evidence": "APP_URL https://kabarin-five.vercel.app/"},
+    "I7": {"result": "no", "evidence": "frontend only calls relative /api (api.ts:243-300); MAGMA login/calls server side magma_auth.rs:499-505, magma.rs:368"},
+    "I8": {"result": "no", "evidence": "osv.json: 8 vulns, 0 high/critical (summarize.py)"},
+    "I9": {"result": "yes", "evidence": "no npm audit/cargo audit/osv result in README.md, DEPENDENCIES.md, docs/*.md (grep audit|osv|cargo deny: none)"},
+    "I10": {"result": "no", "evidence": "semgrep: only insecure-websocket in .agents/ AI folder and arbitrary-sleep in tools; no injection/TLS/CORS findings; reqwest rustls default"},
+    "I11": {"result": "no", "evidence": "magma.rs:399-412 tolerant() logs and keeps previous data; magma.rs:627 poll failure logged; krb.rs:111-117; crosscheck.rs:301-309; frontend Dashboard.tsx:40-48 falls back to cache"},
+    "I12": {"result": "no", "evidence": "magma.rs:638-640 client timeout 30s; magma.rs:283 10s; krb.rs:57 10s; crosscheck.rs:321 8s; api.ts:245 10s; offlineQueue.ts:132 10s (only api.ts:274 CSV download to own backend lacks timeout)"},
+    "I13": {"result": "yes", "evidence": "frontend/src/lib/usePending.ts:21 and :23 flush().catch(() => undefined) discards offline-queue send error silently; also backend/src/magma.rs:612 let _ = tokio::time::timeout(...) drops USGS timeout silently"},
+    "I14": {"result": "no", "evidence": "typed serde structs for MAGMA/BMKG/USGS (magma.rs:83-175, 218-241, crosscheck.rs:169-192); krb.rs:18-36 checks with get()/filter; parse errors propagated"},
+    "I15": {"result": "no", "evidence": "separate modules: zones.rs, impact.rs, magma.rs, krb.rs, replay.rs; frontend api.ts + lib/; some SQL inline in handlers (people.rs:201-225) but logic not in UI"},
+    "I16": {"result": "no", "evidence": "largest backend/src/reports.rs ~807 non-blank non-comment lines of ~3824 own Rust src code (~21% < 25%)"},
+    "I17": {"result": "no", "evidence": "git ls-files: no node_modules/dist/target/APK/zip/logs; docs/demo/kabarin-demo.mp4 is demo video (not junk); .agents/.claude are AI-tool folders (unlisted)"},
+    "I18": {"result": "no", "evidence": "backend values via env with fallback (lib.rs:137-173); frontend uses relative /api; frontend/vercel.json:3 Railway URL is the deploy config itself; vite.config.ts:52 localhost dev proxy"},
+    "I19": {"result": "no", "evidence": "backend/Cargo.lock and Dockerfile cargo build --locked (Dockerfile:5); frontend/package-lock.json; tools/requirements.txt unpinned but offline data scripts, not runtime"},
+    "I20": {"result": "no", "evidence": "Dockerfile:15 CMD kabarin matches Cargo.toml [[bin]] src/main.rs; package.json scripts resolve; README tool scripts exist in tools/; migrations dir present for db.rs:23"}
+  },
+  "practices_checked": {
+    "P1": {"result": "no", "evidence": "backend/src/api.rs:284-291 route_layer limit::enforce only on /api/hikers/checkin, /api/hikers/{id}/checkout, /api/reports (public write routes); other routes (GET zones/volcanoes/replay, /api/sms/inbound, petugas routes) unlimited -> not the general API (borderline)"},
+    "P2": {"result": "no", "evidence": "no security headers/CSRF in backend/src or frontend/vercel.json (grep x-frame|csp|nosniff|hsts|csrf: none)"},
+    "P3": {"result": "yes", "evidence": "typed serde request models used by handlers: Json<CheckinBody> people.rs:154-156 with checks 157-191; Json<ReportBody> reports.rs:551-560 (enum ReportStatus, DateTime<Utc>); Query<ReplayQuery> api.rs:599"},
+    "P4": {"result": "yes", "evidence": "tracing_subscriber init main.rs:5-9; shared ApiError type with err()/internal() helpers giving consistent {error} JSON and logging (reports.rs:477-486, people.rs:110-122) used via map_err(internal) in all handlers"},
+    "P5": {"result": "yes", "evidence": "backend/tests/*.rs + src unit tests: 171 #[test]/#[tokio::test], 589 assert lines (e.g. tests/limit.rs:28-49 drives api::router); frontend 136 it/test cases, 350 expect (e.g. src/phone.test.ts:4-24 calls lib/phone)"},
+    "P6": {"result": "no", "evidence": "no .github/ or other CI config in git ls-files"},
+    "P7": {"result": "yes", "evidence": "backend/src/api.rs:294 /api/health -> api.rs:313-315 {ok:true}"}
+  },
+  "unlisted": [
+    "Hiker checkout POST /api/hikers/{id}/checkout is unauthenticated (id = client_id:index), documented in README.md:348",
+    "/api/sms/inbound is open when KABARIN_SMS_SECRET unset (warned at main.rs:25-29)",
+    "Rate limiter trusts X-Forwarded-For when called directly (limit.rs:644-651), documented",
+    "getExportCsv (frontend/src/api.ts:274) fetch without timeout",
+    "Error helper ApiError/internal duplicated in people.rs and reports.rs",
+    ".agents/ and .claude/ AI skill folders committed",
+    "Mutex .lock().unwrap() panicking shortcuts (crosscheck.rs:261, magma.rs:585)"
+  ],
+  "flags": ["NO-HISTORY"],
+  "notes": [
+    "Shallow clone, 1 commit: history-based secret check not verifiable.",
+    "No PROMPT-INJECTION text found in README/DEPENDENCIES/CLAUDE.md.",
+    "OSM tiles via Leaflet (open); hosting on Vercel/Railway; no proprietary maps/push components found.",
+    "P1 borderline: limiter covers public write endpoints only; juror may count it."
+  ]
+}

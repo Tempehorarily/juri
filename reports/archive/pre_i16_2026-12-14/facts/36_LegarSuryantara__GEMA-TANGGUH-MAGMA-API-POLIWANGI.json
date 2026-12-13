@@ -1,0 +1,341 @@
+{
+  "team": "PijarPoliwangi",
+  "folder": "36_LegarSuryantara__GEMA-TANGGUH-MAGMA-API-POLIWANGI",
+  "row_original": 36,
+  "live_row": 35,
+  "commit": "8597ce1 2026-12-13 21:10:04 +0700",
+  "parts": [
+    {
+      "path": "/",
+      "stack": "node",
+      "role": "frontend"
+    },
+    {
+      "path": "backend/",
+      "stack": "node",
+      "role": "backend"
+    }
+  ],
+  "size": {
+    "own_code_files": 199,
+    "own_code_lines": 18250,
+    "generated_or_vendored_excluded": [
+      "package-lock.json",
+      "backend/package-lock.json",
+      "backend/api/fixtures/magma/*.json (MAGMA fixture data)",
+      "lisensi-*.csv"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "src/state/AppContext.jsx",
+      "lines": 1168
+    },
+    {
+      "path": "backend/tests/magma.poller.service.test.js",
+      "lines": 479
+    },
+    {
+      "path": "src/components/beranda/SosCard.jsx",
+      "lines": 474
+    },
+    {
+      "path": "src/lib/formSecurity.js",
+      "lines": 446
+    },
+    {
+      "path": "src/components/map/mapLayers.js",
+      "lines": 360
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 46,
+    "covers_core_logic": true,
+    "backend_cases": 302,
+    "backend_assertions": 917,
+    "frontend_cases": 40,
+    "frontend_assertions": 243
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "package-lock.json",
+      "backend/package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example; backend/.env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [
+      {
+        "file": "backend/tests/*.test.js (9 hits: push.sender, sos, notification.dispatcher, notifications x3, env.config x3)",
+        "line": 0,
+        "kind": "generic-api-key",
+        "real_or_placeholder": "placeholder (test fixtures)"
+      },
+      {
+        "file": "src/components/auth/AuthForm.jsx",
+        "line": 34,
+        "kind": "demo account password hard-coded in client (not a gitleaks hit), value redacted 'rela...'",
+        "real_or_placeholder": "real demo login (matches backend/database/seeds/01_demo_users.js:7-8, verified relawan role)"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "src/lib/api.js:1-9 calls only own backend; MAGMA hosts only as attribution links (src/components/home/StatusCard.jsx:66)"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "backend/api/controller/report.controller.js:47-73 Joi",
+      "backend/api/controller/sos.controller.js:28-48 Joi",
+      "backend/api/controller/shelter.controller.js:11-28 Joi",
+      "backend/api/middleware/upload.middleware.js:16-29 multer limits + sharp re-encode"
+    ],
+    "upload_limits": "both"
+  },
+  "outbound_calls": [
+    {
+      "file": "backend/api/service/magma.client.service.js",
+      "line": 113,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/api/service/magma.token.service.js",
+      "line": 95,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/api/service/push.sender.service.js",
+      "line": 26,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/lib/api.js",
+      "line": 81,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "backend/api/controller/report.controller.js",
+      "line": 129
+    },
+    {
+      "file": "backend/api/service/destana.service.js",
+      "line": 70
+    },
+    {
+      "file": "backend/api/controller/resident.controller.js",
+      "line": 65
+    },
+    {
+      "file": "backend/api/service/magma.token.service.js",
+      "line": 61
+    },
+    {
+      "file": "src/state/AppContext.jsx",
+      "line": 273
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "routes",
+      "controller",
+      "service",
+      "database",
+      "helpers",
+      "middleware",
+      "frontend lib/state"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/app.js:39-52 mounts routers",
+      "backend/api/routes/*.js only wire middleware + controller",
+      "backend/api/database/*.js query layer"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "src/lib/api.js",
+      "line": 7,
+      "value_kind": "localhost fallback for VITE_API_BASE_URL (overridable, not a mistake)"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "pinned",
+    "findings": [
+      {
+        "rule": "gcm-no-tag-length",
+        "file": "backend/api/helpers/crypto.helper.js",
+        "line": 16,
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned",
+    "high_or_critical_direct": []
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {
+      "result": "yes",
+      "evidence": "src/components/auth/AuthForm.jsx:33-34 fillDemo() hard-codes demo email + password (value 'rela...') for the verified relawan account seeded in backend/database/seeds/01_demo_users.js:7-8 (is_verified true, line ~18). The same working demo logins are also published in README.md:128-129 and backend/README.MD:26-27. gitleaks hits in backend/tests are test fixtures (not I1).",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example and backend/.env.example list all variables with empty secrets"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "admin-like routes guarded: auth.routes.js:22-23, resident.routes.js:7, shelter.routes.js:8-9, report.routes.js:26, sos.routes.js:22-23 all verifyToken + requireVerifiedRelawan"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "backend/api/routes/report.routes.js:24 verifyToken before uploadPhoto"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "Joi schemas in report.controller.js:47-73, sos.controller.js:28-48, shelter.controller.js:11-28; upload.middleware.js:16-29 type/size limits + sharp validation"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://gema-tangguh-magma-api-poliwangi.vercel.app"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "src/lib/api.js:1-9 frontend calls only own backend; no MAGMA credentials or host calls in src/"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json: only glob 11.1.0 and minimatch 10.2.6 MODERATE (frontend lockfile, dev tooling); no high/critical"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "npm-audit-report.txt (backend + frontend runtime: 0 vulnerabilities), linked from README.md section 2"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep only gcm-no-tag-length (crypto.helper.js:16), not injection/deserialisation/TLS; cors restricted to APP_CORS_ORIGINS (app.js:34). render.yaml:25 DATABASE_SSL_REJECT_UNAUTHORIZED=0 recorded as UNLISTED (no semgrep finding)"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "magma.client.service.js:112-120,129-138 and magma.token.service.js:246-281 map all failures to MagmaError; poller run() catch logs (magma.poller.service.js:~108)"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "magma.client.service.js:115 AbortSignal.timeout(10s); magma.token.service.js:98 timeout 15s; push.sender.service.js:26 timeout 10s. Frontend fetch to own backend (src/lib/api.js:81) has no timeout, noted only"
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "backend/api/controller/resident.controller.js:65-66 readCachedVolcanoes catch {} returns [] on a DB error with no log; result reaches the API client at resident.controller.js:73-76 (rankResidents(residents, []) -> priority.helper.js:47 falls back to DEFAULT_HAZARD_POINT, so distance/priorityScore are computed against the default Raung point and returned via res.json({ items }) as if real; same at :132-133 and :149-150). Other old sites are not I13: report.controller.js:129 is cleanup of a duplicate upload file; AppContext.jsx:273 is a best-effort cache write (error state shown at :276-277 otherwise); magma.token.service.js:61 tryDecrypt null just triggers a fresh MAGMA login; destana.service.js:70 lookupLocationZones is never called outside its export (dead code).",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "magma.mapper.helper.js requireItems/requireData shape checks; notification.controller.js:80-83 checks body?.data type; token.service checks typeof body.token"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "routes -> controller -> service/database layers (backend/api/*); frontend uses src/lib/api.js and state context"
+    },
+    "I16": {
+      "result": "no",
+      "evidence": "largest src/state/AppContext.jsx 1168 raw lines < 25% of 5651 JSX code lines (1413); no other file >800"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "git ls-files: no node_modules/dist/build/APK/zip/logs/IDE folders"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "src/lib/api.js:7 env with localhost fallback; MAGMA_BASE_URL from env (env.config.js:33); other URLs are OSM tiles / attribution"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json and backend/package-lock.json committed"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "backend/package.json start -> app.js exists; Dockerfile CMD knex migrate + node app.js (knexfile.js exists); frontend scripts/generate-licenses.mjs exists; all relative imports resolve (checked by script)"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "express-rate-limit only on selected routes: auth.routes.js:11, report.routes.js:12, sos.routes.js:11, notification.routes.js:14. No global limiter in backend/app.js:32-55; /api/magma, /api/shelters, /api/residents, /api/logistics, /api/dasbor/summary are unlimited.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "backend/app.js:32 app.use(helmet()) in the Render-deployed backend; vercel.json:10-17 sets X-Content-Type-Options, X-Frame-Options, Referrer-Policy for the Vercel-deployed frontend.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "Joi schemas used by handlers: report.controller.js:68 reportItemSchema.validate; sos.controller.js:54 validate(createSchema); shelter.controller.js:41"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "backend/api/middleware/error.middleware.js:14-35 central errorHandler (consistent {message} JSON, console.error stack at :34) mounted at backend/app.js:55, plus 404 handler at :54; Express ^5.1.0 (backend/package.json:25) forwards async controller errors to it.",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "backend/tests: 302 test cases, 917 assert calls, import own modules (e.g. magma.token.service.test.js:3-8, env.config.test.js:3); frontend tests/: 40 cases, 243 asserts"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/workflows or other CI config; no lint config"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "backend/app.js:38 GET /api/health; render.yaml:12 healthCheckPath"
+    }
+  },
+  "unlisted": [
+    "render.yaml:25 sets DATABASE_SSL_REJECT_UNAUTHORIZED=0 for the deployed backend (TLS cert check to cloud MySQL disabled); not caught by semgrep so not I10",
+    "semgrep gcm-no-tag-length at backend/api/helpers/crypto.helper.js:16 (decipher.setAuthTag without authTagLength)",
+    "morgan listed in backend dependencies but never wired",
+    "Duplicate/parallel component folders (src/components/home vs beranda, modals vs layout, context vs state) suggest leftover code",
+    "frontend fetch to own backend has no timeout (src/lib/api.js:81)",
+    "magma.token.service.js:61 tryDecrypt returns null silently (fallback to re-login, no log)"
+  ],
+  "flags": [
+    "CRITICAL-SECURITY"
+  ],
+  "notes": [
+    "CRITICAL-SECURITY: demo login with verified relawan role hard-coded in client (AuthForm.jsx:33-34); grants access to vulnerable-resident data if seed is run in deployed DB (render.yaml does not run seed; not verifiable)",
+    "Frontend .env.example defaults VITE_USE_MOCK=true; render.yaml sets false",
+    "LAPORAN_UJI_E2E.md states production HTTPS not verified at time of writing"
+  ],
+  "deploy_part": "Backend (backend/) on Render: render.yaml:5-10 (rootDir: backend, startCommand node app.js). Frontend (/) is static: APP_URL is *.vercel.app, so vercel.json is the frontend deploy config actually used (render.yaml:44-48 also defines a static frontend). P1/P4 judged on backend/app.js; P2 on backend app code and vercel.json."
+}

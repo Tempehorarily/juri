@@ -1,0 +1,10 @@
+{
+  "folder": "41_drive",
+  "deploy_part": "geo-guard-source/web-app static site (index.html built by build.py), hosted on GitHub Pages per README.md:6 'Live app: https://geo-guard.github.io/geo-guard/'; no deploy config file and no server part. ml/ is offline scripts, not served.",
+  "I1":  {"result": "no", "evidence": "reports/tool_output/41_drive/gitleaks.json is [] (0 hits); README.md read in full: no demo login; grep for password/secret/token/api key/email in own .py/.html/.md: no hits outside vendored leaflet.js; app has no login", "old": "no", "reason_if_changed": ""},
+  "I13": {"result": "no", "evidence": "template.html:119 and :327 localStorage language pref read/write (best-effort UI side work, falls back to 'en'); cek_risiko.py:85 ValueError on 'a,b' parse falls through to city/province lookup and raises ValueError at :88 if unknown (not hidden); cek_risiko.py:167 plt.show() display failure after the figure is already saved at :166 (side work). Data load failure is shown: template.html:355 .catch inserts 'Could not load data.' message. index.html:780/988 are generated copies of template.html:119/327.", "old": "no", "reason_if_changed": ""},
+  "P1":  {"result": "no", "evidence": "deployed part is a static GitHub Pages site; no own inbound API exists, so no rate limiting", "old": "no", "reason_if_changed": ""},
+  "P2":  {"result": "no", "evidence": "no server code and no used deploy config setting headers; template.html head has no CSP meta; GitHub Pages defaults only", "old": "no", "reason_if_changed": ""},
+  "P4":  {"result": "no", "evidence": "static client only; no logger and no central error handler (only a single data-load .catch at template.html:355)", "old": "no", "reason_if_changed": ""},
+  "notes": "No changes from old facts. No PROMPT-INJECTION seen in files read."
+}

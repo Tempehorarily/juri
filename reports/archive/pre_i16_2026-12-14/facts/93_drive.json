@@ -1,0 +1,332 @@
+{
+  "team": "Engineer from Merjosari",
+  "folder": "93_drive",
+  "row_original": 93,
+  "live_row": 92,
+  "commit": "drive/zip",
+  "parts": [
+    {
+      "path": "93_drive/jagra-app-main_extracted/jagra-app-main",
+      "stack": "node",
+      "role": "fullstack"
+    }
+  ],
+  "size": {
+    "own_code_files": 90,
+    "own_code_lines": 11985,
+    "generated_or_vendored_excluded": [
+      "src/components/ui/map.tsx (mapcn/shadcn-style registry component, 2280 code lines, treated as vendored for I16)",
+      "public/*.svg Next template icons",
+      "public/assets/figma/*.svg exported assets",
+      "package-lock.json"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "src/components/ui/map.tsx",
+      "lines": 2961
+    },
+    {
+      "path": "src/features/poster/components/poster-builder-view.tsx",
+      "lines": 899
+    },
+    {
+      "path": "src/components/shared/topbar.tsx",
+      "lines": 766
+    },
+    {
+      "path": "src/features/overview/components/overview-view.tsx",
+      "lines": 699
+    },
+    {
+      "path": "src/features/poster/lib/poster-canvas.ts",
+      "lines": 627
+    },
+    {
+      "path": "src/server/services/overview.service.ts",
+      "lines": 478
+    }
+  ],
+  "tests": {
+    "present": false,
+    "files": 0,
+    "covers_core_logic": false,
+    "cases": 0,
+    "assertions": 0
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": true
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": false,
+    "path": "",
+    "note": "README.md:103 says `cp .env.example .env.local` but no .env.example in the zip; .gitignore:33 `.env*` excludes it. README.md:105 lists var names only."
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "MAGMA calls only in src/server/repositories/magma.repository.ts (server); client uses own /api/* via src/lib/api/jagra.ts"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "zod schemas: src/app/api/magma/my-location/route.ts:7, overview/route.ts:9, poster/context/route.ts:7, auth/demo-login/route.ts:12, reports.service.ts:8, relay.service.ts:266",
+      "upload: reports/upload/route.ts:65-80 MIME, 2 MB, magic bytes"
+    ],
+    "upload_limits": "both"
+  },
+  "outbound_calls": [
+    {
+      "file": "src/server/repositories/magma.repository.ts",
+      "line": 157,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/server/repositories/magma.repository.ts",
+      "line": 277,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/server/repositories/gemini.repository.ts",
+      "line": 102,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/server/repositories/open-meteo.repository.ts",
+      "line": 54,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/server/services/overview.service.ts",
+      "line": 147,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/server/services/poster.service.ts",
+      "line": 286,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/app/api/poster/map-tile/route.ts",
+      "line": 35,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "src/components/shared/jagra-map.tsx",
+      "line": 215,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "src/server/services/overview.service.ts",
+      "line": 267
+    },
+    {
+      "file": "src/server/services/overview.service.ts",
+      "line": 350
+    },
+    {
+      "file": "src/server/services/poster.service.ts",
+      "line": 334
+    },
+    {
+      "file": "src/app/api/poster/map-tile/route.ts",
+      "line": 54
+    },
+    {
+      "file": "src/components/shared/jagra-map.tsx",
+      "line": 224
+    },
+    {
+      "file": "src/server/repositories/open-meteo.repository.ts",
+      "line": 68
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "route handlers (src/app/api)",
+      "services (src/server/services)",
+      "repositories (src/server/repositories)",
+      "http error/response helpers (src/server/http)",
+      "client API wrappers (src/lib/api)"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "src/app/api/overview/route.ts:24 delegates to overview.service",
+      "src/server/services/overview.service.ts:221 calls magma.repository"
+    ]
+  },
+  "hardcoded_env_values": [],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+    "findings": []
+  },
+  "osv": {
+    "db_version": "pinned offline db",
+    "high_or_critical_direct": []
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks 0 hits. Demo password built server-side from env (src/app/api/auth/demo-login/route.ts:43-46); README.md:119-122 lists demo names/emails but no passwords. No real credential found."
+    },
+    "I2": {
+      "result": "yes",
+      "evidence": "No .env.example in the submitted source; README.md:103 instructs `cp .env.example .env.local` but the file is absent (.gitignore:33 `.env*` excludes it). Only var names in README.md:105."
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "No admin mutation route without auth: PATCH reports/[id]/route.ts:17-45 and POST relay/route.ts:18-46 check user + role. GET /api/accounts (accounts/route.ts:7) is a public read-only listing with masked phones (accounts.service.ts:428) -> noted as UNLISTED, not an admin function."
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "src/app/api/reports/upload/route.ts:48-56 requires a Supabase user (401 otherwise)."
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "zod on bodies/queries (reports.service.ts:8-24, relay.service.ts:266, poster/context/route.ts:7, my-location/route.ts:7); upload type+size+magic bytes (upload/route.ts:65-80)."
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://jagra-app.vercel.app is HTTPS."
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "MAGMA only in server repository (magma.repository.ts:157,277); MAGMA env without NEXT_PUBLIC (env.ts:343-361 server-only guard); client fetches own /api (lib/api/jagra.ts:22)."
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json results [] against package-lock.json."
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "README.md:71-74 npm audit --omit=dev result included."
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep ERROR findings 0; no CORS/debug config found (next.config.ts read)."
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "All server outbound calls inside try/catch or Promise.allSettled and withApiHandler (handler.ts:274-302); map-tile route.ts:33-59 try/catch with 502; rainviewer jagra-map.tsx:224 .catch."
+    },
+    "I12": {
+      "result": "yes",
+      "evidence": "src/app/api/poster/map-tile/route.ts:35 server-side fetch to OSM/ArcGIS tiles with no AbortSignal/timeout (other server calls have AbortSignal.timeout)."
+    },
+    "I13": {
+      "result": "yes",
+      "evidence": "src/server/services/overview.service.ts:267 only handles eqSettled 'fulfilled'; a rejected MAGMA earthquake fetch is discarded with no log and no errors.magma entry (only the volcano list sets magmaError at :256-258), so eqList stays [] -> earthquakesCount at :472 -> shown as 'Gempa MAGMA 0' in src/features/overview/components/overview-view.tsx:435. Same pattern for ground movement (:271) and in poster.service.ts:334-337 (nearbyEarthquakesCount 0)."
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "Top-level shapes checked: Array.isArray (magma.repository.ts:323), json.data ?? [] (:377,:416), json.data?.[0] (:341), open-meteo optional chaining (overview.service.ts:168-169), Gemini zod safeParse (gemini.repository.ts:~143). Gap at magma.repository.ts:348 (first.laporan_terakhir unchecked) throws inside a caught fetcher -> noted UNLISTED."
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "Routes delegate to services/repositories (overview/route.ts:24 -> overview.service.ts; reports/route.ts:14 -> reports.service.ts)."
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "scc: src/features/poster/components/poster-builder-view.tsx 843 code lines (>800), TypeScript 11985 of 13009 code lines (~92%). map.tsx (2280) excluded as vendored registry component."
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "No node_modules/.next/build/logs/archives in the zip (find of top level); public SVG/PNG are app assets."
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "MAGMA base URL from env with fallback (env.ts:348-350, magma.repository.ts:264-266); other URLs are fixed public third-party endpoints (OSM, Open-Meteo, CARTO, RainViewer, unpkg)."
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json present for the single part."
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "package.json scripts next dev/build/start valid; all '@/...' imports resolve to files in src (checked by script). Missing .env.example counted under I2 (same root cause)."
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "No rate limiting found in src or next.config.ts (grep rate/limit; proxy.ts:1-12 only session refresh)."
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "next.config.ts has no headers(); no vercel.json; proxy.ts/server/supabase/proxy.ts set no security headers."
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "zod schemas used by handlers: src/server/services/reports.service.ts:8-24 + :176 safeParse; src/app/api/magma/my-location/route.ts:7-23; src/app/api/poster/context/route.ts:7-26."
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "Central handler src/server/http/handler.ts:271-302 (AppError -> consistent apiError, unknown -> console.error + 500) wraps every API route; deliberate error logging e.g. reports.service.ts:67, overview.service.ts:257. Deployed part: Vercel (README.md:95; no vercel.json, single runnable Next app)."
+    },
+    "P5": {
+      "result": "no",
+      "evidence": "No test files (0 cases, 0 assertions)."
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "No CI workflow; eslint.config.mjs only."
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "src/app/api/health/route.ts:5-8 -> health.service.ts:12-19 with Supabase reachability (health.repository.ts:32-43). Deployed part: Vercel Next app."
+    }
+  },
+  "unlisted": [
+    "Public GET /api/accounts (src/app/api/accounts/route.ts:7, accounts.service.ts:409) lists all profiles (names, roles, villages, masked phones) via the service-role client without auth; GET /api/reports and /api/reports/[id] likewise public via service role (bypassing the RLS policies in the migration).",
+    "One-click public demo login (src/app/api/auth/demo-login/route.ts:48) lets anyone become pic_desa/relawan_trc and verify reports or upload; by design for the demo.",
+    "magma.repository.ts:348 accesses first.laporan_terakhir.rekomendasi without checking laporan_terakhir (inconsistent with ?. at :350).",
+    "next.config.ts enables experimental.agentFeedback (Next.js tooling text in AGENTS.md; not addressed to graders)."
+  ],
+  "flags": [
+    "PROPRIETARY",
+    "NO-HISTORY"
+  ],
+  "notes": [
+    "PROPRIETARY: Google Gemini API (gemini.repository.ts:98), Vercel hosting, Esri ArcGIS tile fallback (map-tile/route.ts:30). README.md:94-95 documents open-source alternatives for Gemini and Vercel.",
+    "Drive zip: no git history.",
+    "Live app deployed on Vercel per README.md:95; no vercel.json, so the single Next.js app is the deployed part."
+  ]
+}

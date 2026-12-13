@@ -1,0 +1,444 @@
+{
+ "team": "Siap Siaga ICT",
+ "folder": "98_faridannas1196__siap-siaga",
+ "row_original": 98,
+ "live_row": 97,
+ "commit": "f5856e4 2026-12-13 20:21:40 +0700 (shallow, 1 commit)",
+ "app_url": "https://siapsiagamagma.vercel.app/",
+ "source_url": "https://github.com/faridannas1196/siap-siaga.git",
+ "parts": [
+  {
+   "path": "Backend",
+   "stack": "node",
+   "role": "backend"
+  },
+  {
+   "path": "Frontend",
+   "stack": "node",
+   "role": "frontend"
+  },
+  {
+   "path": "Chatbot",
+   "stack": "node",
+   "role": "other"
+  },
+  {
+   "path": "ChatbotLokal",
+   "stack": "python",
+   "role": "other"
+  },
+  {
+   "path": "server.js (repo root, legacy prototype server)",
+   "stack": "node",
+   "role": "backend"
+  }
+ ],
+ "size": {
+  "own_code_files": "~150",
+  "own_code_lines": "~18000 scc code lines (JSX 9027, JS 5589, TS 2336; includes small Frontend/dist)",
+  "generated_or_vendored_excluded": [
+   "Frontend/dist",
+   "package-lock.json files",
+   "Chatbot/lib/siagaAI/knowledge.ts (data table, for I16)"
+  ]
+ },
+ "largest_files": [
+  {
+   "path": "Chatbot/lib/siagaAI/knowledge.ts",
+   "lines": 1206
+  },
+  {
+   "path": "Frontend/src/pages/admin/AdminKonten.jsx",
+   "lines": 1183
+  },
+  {
+   "path": "Frontend/src/components/DisasterMap.jsx",
+   "lines": 800
+  },
+  {
+   "path": "Frontend/src/pages/admin/AdminLaporan.jsx",
+   "lines": 678
+  },
+  {
+   "path": "Frontend/src/pages/admin/AdminUsers.jsx",
+   "lines": 642
+  },
+  {
+   "path": "server.js",
+   "lines": 572
+  }
+ ],
+ "tests": {
+  "present": false,
+  "files": 0,
+  "covers_core_logic": false
+ },
+ "ci_or_lint": {
+  "ci": false,
+  "lint_or_format_config": true,
+  "note": "Frontend/.oxlintrc.json + npm lint script; no CI"
+ },
+ "lockfile": {
+  "present": true,
+  "paths": [
+   "package-lock.json",
+   "Backend/package-lock.json",
+   "Frontend/package-lock.json",
+   "Chatbot/package-lock.json"
+  ],
+  "missing": [
+   "ChatbotLokal/requirements.txt (>= ranges only)",
+   "requirements.txt (root, unpinned)"
+  ]
+ },
+ "env_template": {
+  "present": true,
+  "path": ".env.example"
+ },
+ "secrets": {
+  "tool": "gitleaks",
+  "hits": [],
+  "manual": [
+   {
+    "file": "server.js",
+    "line": 37,
+    "kind": "VAPID private key hard-coded as fallback default (value redacted, NO-W...)",
+    "real_or_placeholder": "real-looking key pair with server.js:36 public key"
+   },
+   {
+    "file": "createUser.js",
+    "line": 32,
+    "kind": "seed script test user admin@test.com / password (role user)",
+    "real_or_placeholder": "placeholder seed (not a live demo login)"
+   }
+  ]
+ },
+ "client_side_magma": {
+  "found": false,
+  "evidence": [
+   "Frontend/src/services/magmaService.js:4 calls own backend /api/magma/*",
+   "Frontend/src/components/DisasterMap.jsx:253 WMS via own backend proxy"
+  ]
+ },
+ "public_admin_routes": [
+  {
+   "path": "GET /api/test-email (root server.js)",
+   "evidence": "server.js:157-161 unauthenticated trigger that blasts an emergency flood email + push to all subscribers (blastEmailBahaya)"
+  }
+ ],
+ "public_upload_routes": [],
+ "input_validation": {
+  "where": [
+   "Backend/routes/magmaRoutes.js:52-60 lat/lng bounds",
+   "Backend/routes/weatherRoutes.js:11-25",
+   "Backend/routes/riskRoutes.js:10-22",
+   "Backend/services/magmaService.js:152-181 WMS allowlist+bbox",
+   "Backend/controllers/authController.js manual checks",
+   "Backend/models/reportModel.js:20 disaster_type allowlist",
+   "Backend/middleware/uploadMiddleware.js type+size limits"
+  ],
+  "upload_limits": "both"
+ },
+ "outbound_calls": [
+  {
+   "file": "Backend/services/magmaService.js",
+   "line": 78,
+   "timeout": true,
+   "error_handled": true,
+   "response_checked": true
+  },
+  {
+   "file": "Backend/services/magmaService.js",
+   "line": 118,
+   "timeout": true,
+   "error_handled": true,
+   "response_checked": true
+  },
+  {
+   "file": "Backend/services/magmaService.js",
+   "line": 231,
+   "timeout": true,
+   "error_handled": true,
+   "response_checked": true
+  },
+  {
+   "file": "Backend/services/bmkgService.js",
+   "line": 5,
+   "timeout": false,
+   "error_handled": true,
+   "response_checked": true
+  },
+  {
+   "file": "Backend/services/gnewsService.js",
+   "line": 190,
+   "timeout": false,
+   "error_handled": true,
+   "response_checked": true
+  },
+  {
+   "file": "Backend/services/weatherService.js",
+   "line": 54,
+   "timeout": true,
+   "error_handled": true,
+   "response_checked": true
+  },
+  {
+   "file": "server.js",
+   "line": 232,
+   "timeout": false,
+   "error_handled": true,
+   "response_checked": false
+  },
+  {
+   "file": "server.js",
+   "line": 562,
+   "timeout": false,
+   "error_handled": true,
+   "response_checked": true
+  }
+ ],
+ "empty_catch_sites": [
+  {
+   "file": "Backend/services/riskService.js",
+   "line": 71
+  },
+  {
+   "file": "Backend/services/magmaService.js",
+   "line": 42
+  },
+  {
+   "file": "Backend/services/magmaService.js",
+   "line": 53
+  }
+ ],
+ "architecture": {
+  "layers_present": [
+   "routes",
+   "controllers",
+   "models",
+   "services",
+   "frontend services"
+  ],
+  "data_logic_inside_ui_or_routes": false,
+  "evidence": [
+   "Backend/server.js:57-67",
+   "Backend/services/*.js",
+   "Frontend/src/services/*.js"
+  ]
+ },
+ "hardcoded_env_values": [
+  {
+   "file": "Backend/services/magmaService.js",
+   "line": 4,
+   "value_kind": "MAGMA base URL hard-coded (MAGMA_API_BASE_URL in .env.example is never read)"
+  },
+  {
+   "file": "server.js",
+   "line": 102,
+   "value_kind": "own deployment URL (replit) in legacy server"
+  }
+ ],
+ "junk_committed": [
+  {
+   "path": "Frontend/dist/ (7 files)",
+   "kind": "build output"
+  },
+  {
+   "path": "Backend/uploads/avatars, Backend/uploads/reports (4 files)",
+   "kind": "runtime user uploads"
+  }
+ ],
+ "entry_points_resolve": {
+  "ok": true,
+  "broken": [],
+  "note": "root server.js references public/ and detect_flood.py which are missing, but it has no script/README run command; Backend/config/supabase.js is ESM in CJS package but unused"
+ },
+ "semgrep": {
+  "rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416",
+  "findings": [
+   {
+    "rule": "detect-child-process",
+    "file": "server.js",
+    "line": 388,
+    "severity": "ERROR"
+   },
+   {
+    "rule": "insecure-innerhtml",
+    "file": "Frontend/src/components/DisasterMap.jsx",
+    "line": 438,
+    "severity": "ERROR"
+   },
+   {
+    "rule": "insecure-document-method",
+    "file": "Frontend/src/components/DisasterMap.jsx",
+    "line": 438,
+    "severity": "ERROR"
+   }
+  ]
+ },
+ "osv": {
+  "db_version": "pinned offline",
+  "high_or_critical_direct": [
+   {
+    "package": "multer 2.2.0 (Backend, direct)",
+    "id": "GHSA-535w-7cp7-47q4"
+   },
+   {
+    "package": "proxy-addr 2.0.7 (Backend, transitive)",
+    "id": "GHSA-jqcg-44mw-7w3h"
+   },
+   {
+    "package": "next 16.3.6 (Chatbot, direct)",
+    "id": "GHSA-2464-fhr4-w9xw"
+   },
+   {
+    "package": "pillow 9.5.0 (ChatbotLokal, transitive)",
+    "id": "GHSA-332p-7hrc-92wf"
+   },
+   {
+    "package": "axios 1.14.0 (root, direct)",
+    "id": "GHSA-35jp-ww65-95wh"
+   }
+  ]
+ },
+ "demo_url_scheme": "https",
+ "docs_dependency_scan_present": false,
+ "notes": [
+  "No root README; only Chatbot/README.md (run instructions) and Frontend/README.md (Vite template).",
+  "No deploy config in repo (no vercel.json/Procfile/Dockerfile); Backend is the wired-up runnable API.",
+  "Root server.js is a legacy prototype (serves missing public/, calls missing detect_flood.py) but is runnable via root package.json deps."
+ ],
+ "mistakes_checked": {
+  "I1": {
+   "result": "yes",
+   "evidence": "server.js:37 real-looking VAPID private key hard-coded as fallback (NO-W..., pairs with public key at :36); server-side signing secret. gitleaks 0 hits. createUser.js:32 is a placeholder seed user, not counted."
+  },
+  "I2": {
+   "result": "no",
+   "evidence": ".env.example present, lists DB/JWT/MAGMA/email vars with empty values"
+  },
+  "I3": {
+   "result": "yes",
+   "evidence": "server.js:157-161 GET /api/test-email with no auth calls blastEmailBahaya(180) which emails + pushes an emergency flood alert to all subscribers (server.js:120-153). Root legacy server; Backend admin routes are all verifyToken+verifyRole (Backend/routes/*.js)."
+  },
+  "I4": {
+   "result": "no",
+   "evidence": "Backend/routes/reportRoutes.js:15 verifyToken before upload; contentRoutes.js:25,31 and userRoutes.js:8-9,18 admin-only"
+  },
+  "I5": {
+   "result": "no",
+   "evidence": "Manual checks on body fields (authController.js:63-107, alertController.js:11-23), bounds on lat/lng (magmaRoutes.js:52-60, weatherRoutes.js:11-25), WMS allowlist (magmaService.js:152-181), multer type+size limits (uploadMiddleware.js:31-47,114-118), disaster_type allowlist (reportModel.js:20)"
+  },
+  "I6": {
+   "result": "no",
+   "evidence": "APP_URL is https://"
+  },
+  "I7": {
+   "result": "no",
+   "evidence": "MAGMA calls only in Backend/services/magmaService.js; Frontend uses own /api/magma (Frontend/src/services/magmaService.js:4) and WMS proxy (DisasterMap.jsx:253)"
+  },
+  "I8": {
+   "result": "yes",
+   "evidence": "osv: Backend/package-lock.json multer 2.2.0 GHSA-535w-7cp7-47q4 (7.5), proxy-addr 2.0.7 GHSA-jqcg-44mw-7w3h (9.1); Chatbot next 16.3.6 GHSA-2464-fhr4-w9xw (9.5) - runtime deps"
+  },
+  "I9": {
+   "result": "yes",
+   "evidence": "No dependency scan result in any doc (no root README; Chatbot/README.md and Frontend/README.md have none)"
+  },
+  "I10": {
+   "result": "yes",
+   "evidence": "semgrep ERROR detect-child-process server.js:388 exec(`python3 \"script\" \"${imageData}\"`) with imageData from req.body (server.js:377) = command injection; also insecure-innerhtml Frontend/src/components/DisasterMap.jsx:438 renders user report location_text/description (:445,449) unescaped"
+  },
+  "I11": {
+   "result": "no",
+   "evidence": "Backend external calls are in try/catch with error responses: bmkgRoutes.js:10-31, newsController.js:7-29, weatherRoutes.js:27-39, magmaRoutes.js:12-21; Chatbot engine.ts catches with visible message"
+  },
+  "I12": {
+   "result": "yes",
+   "evidence": "Backend/services/bmkgService.js:5 fetch(BMKG_URL) and Backend/services/gnewsService.js:190 fetch(url) with no timeout/signal (MAGMA and Open-Meteo calls do have timeouts)"
+  },
+  "I13": {
+   "result": "yes",
+   "evidence": "Backend/services/riskService.js:71 getLocationHazards(...).catch(() => null) discards MAGMA failure with no log/flag; risk score then omits MAGMA hazards and summary may read 'Tidak ada indikator bahaya dominan' (riskService.js:185) returned with success:true (riskRoutes.js:27) and shown to the user as level/summary at Frontend/src/pages/DashboardUser.jsx:216-218"
+  },
+  "I14": {
+   "result": "no",
+   "evidence": "bmkgService.js:16 checks Infogempa shape; weatherService.js:66-74 checks payload; magmaService checks ok/body; Frontend DisasterMap.jsx:235 and EdukasiTipsPage.jsx:100-106 guard shapes"
+  },
+  "I15": {
+   "result": "no",
+   "evidence": "Backend split into routes/controllers/models/services (Backend/server.js:6-16); Frontend has src/services/*"
+  },
+  "I16": {
+   "result": "yes",
+   "evidence": "Frontend/src/pages/admin/AdminKonten.jsx 1183 lines, ~1084 non-blank non-comment lines (>800 code lines); JSX = 9027 of ~18093 scc code lines (~50%, >=25%). knowledge.ts excluded as data table."
+  },
+  "I17": {
+   "result": "yes",
+   "evidence": "Frontend/dist/ committed (index.html, assets/index-*.js, assets/index-*.css) = build output; also Backend/uploads/* runtime user uploads"
+  },
+  "I18": {
+   "result": "yes",
+   "evidence": "Backend/services/magmaService.js:4 API_ROOT = MAGMA base URL hard-coded; .env.example MAGMA_API_BASE_URL is never read (grep finds no use)"
+  },
+  "I19": {
+   "result": "yes",
+   "evidence": "ChatbotLokal/requirements.txt only `>=` ranges (ollama>=0.4.4, streamlit>=1.38), no lockfile; root requirements.txt unpinned. Node parts have package-lock.json."
+  },
+  "I20": {
+   "result": "no",
+   "evidence": "Documented commands (Chatbot/README.md: Backend npm run dev -> nodemon server.js; Chatbot next dev; Frontend vite; ChatbotLokal streamlit run app.py) all resolve; all Backend requires resolve"
+  }
+ },
+ "practices_checked": {
+  "P1": {
+   "result": "no",
+   "evidence": "No rate limiter on own API; only OTP cooldown (authController.js:410-417), login-scope only. No deploy config in repo; Backend checked as the wired-up API."
+  },
+  "P2": {
+   "result": "no",
+   "evidence": "No helmet/security headers/CSRF in Backend/server.js:27-29; only Cache-Control headers. No deploy config."
+  },
+  "P3": {
+   "result": "yes",
+   "evidence": "Bounds on query params used by handlers: Backend/routes/magmaRoutes.js:52-60, Backend/routes/riskRoutes.js:10-22, Backend/routes/weatherRoutes.js:11-25, WMS validation magmaService.js:152-181 (express-validator in deps but unused)"
+  },
+  "P4": {
+   "result": "yes",
+   "evidence": "Backend/server.js:84-91 central error middleware (console.error + consistent {success:false,message} 500) plus deliberate console.error logging in every handler catch (e.g. authController.js:170, riskRoutes.js:29). No deploy config in repo; Backend is the wired-up runnable API part."
+  },
+  "P5": {
+   "result": "no",
+   "evidence": "0 test files, 0 cases, 0 assertions"
+  },
+  "P6": {
+   "result": "no",
+   "evidence": "No CI workflow (.github absent); oxlint config only"
+  },
+  "P7": {
+   "result": "yes",
+   "evidence": "Backend/server.js:46-51 GET /api/test returns {success:true} liveness/connectivity check (borderline: named test, not health)"
+  }
+ },
+ "unlisted": [
+  "SSRF/open proxy: server.js:557-567 /api/proxy/ts and :523-529 fetch any url from query (legacy root server)",
+  "Backend/routes/reportRoutes.js:28 GET /api/reports/:id only verifyToken: any logged-in user may read any report (IDOR, check controller)",
+  "server.js:465 leaks error.message to client; Backend/routes/bmkgRoutes.js:29 returns error.message",
+  "Backend/server.js:27 cors() wildcard (no credentials)",
+  "Frontend/src/pages/admin/AdminLogSistem.jsx:2 admin system log page uses static mock data (Frontend/src/data/adminData.js)",
+  "Backend/config/supabase.js ESM syntax in CommonJS package (unused dead file); root fix.js/patch_app.js/split.js reference missing public/ (dead scripts)",
+  "Chatbot/AGENTS.md, Chatbot/CLAUDE.md AI-tool files (not junk)"
+ ],
+ "flags": [
+  "CRITICAL-SECURITY",
+  "PROPRIETARY",
+  "MOCK-DATA",
+  "NO-HISTORY"
+ ],
+ "flag_notes": {
+  "CRITICAL-SECURITY": "server.js:37 hard-coded VAPID private key; server.js:157 unauthenticated emergency-alert blast endpoint; server.js:388 command injection via exec (all in legacy root server.js)",
+  "PROPRIETARY": "GNews API (Backend/services/gnewsService.js:183), Gmail SMTP via nodemailer (server.js:21-27, Backend/services/mailService.js), CARTO basemap API key (.env.example VITE_MAP_API_KEY), Groq LLM (server.js:10, legacy). No alternative/approval documented.",
+  "MOCK-DATA": "server.js:318-343 hard-coded disaster news with fake relative times ('1 Jam lalu', 'Gempa Magnitudo 3.2 Lembang') served from /api/news, and server.js:304-309 mock Bandung weather fallback; analyze-frame returns SAFE on error (server.js:395,404). Legacy root server, probably not the live app.",
+  "NO-HISTORY": "shallow clone, 1 commit"
+ }
+}

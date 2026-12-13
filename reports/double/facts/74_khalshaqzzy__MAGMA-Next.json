@@ -1,0 +1,100 @@
+{
+  "team": "Fuad Tampoboussono",
+  "folder": "74_khalshaqzzy__MAGMA-Next",
+  "row_original": 74,
+  "live_row": 73,
+  "commit": "7736eca 2026-12-13 16:40:15 +0000",
+  "parts": [
+    {"path": "apps/api", "stack": "node", "role": "backend"},
+    {"path": "apps/web", "stack": "node", "role": "frontend"},
+    {"path": "packages/shared", "stack": "node", "role": "other"}
+  ],
+  "size": {"own_code_files": 700, "own_code_lines": 76000, "generated_or_vendored_excluded": ["JSON fixtures/mock data (apps/web/src/mocks, apps/web/public/fixtures, apps/api/test/fixtures)", "pnpm-lock.yaml", "docs/ and .agent/ markdown"]},
+  "largest_files": [
+    {"path": "apps/api/src/modules/ai-orchestrator/orchestrator.service.ts", "lines": 1730},
+    {"path": "apps/web/src/lib/data/mockDissemination.ts", "lines": 1271},
+    {"path": "apps/api/src/modules/ai-orchestrator/analyst-runtime.ts", "lines": 1188},
+    {"path": "apps/api/src/modules/ai-orchestrator/copilot-tools.service.ts", "lines": 1060},
+    {"path": "apps/web/src/features/copilot/CopilotSheet.tsx", "lines": 975}
+  ],
+  "tests": {"present": true, "files": 80, "covers_core_logic": true, "test_cases": 492, "assertions": 2155},
+  "ci_or_lint": {"ci": true, "lint_or_format_config": true},
+  "lockfile": {"present": true, "paths": ["pnpm-lock.yaml"]},
+  "env_template": {"present": true, "path": ".env.example; deploy/env/.env.remote.example"},
+  "secrets": {"tool": "gitleaks", "hits": []},
+  "client_side_magma": {"found": false, "evidence": ["apps/web uses relative /api via backend; esdm.go.id only in mock fixtures (apps/web/src/mocks/fixtures/magma-snapshot.json) as portal links"]},
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {"where": ["apps/api/src/common/validation.ts parseInput (zod) used in every controller, e.g. apps/api/src/modules/magma/geohazard.controller.ts:73", "apps/api/src/app/create-app.ts:37 text/csv body limit 1mb"], "upload_limits": "n/a"},
+  "outbound_calls": [
+    {"file": "apps/api/src/modules/magma/magma-http.client.ts", "line": 210, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "apps/api/src/common/external-errors.ts", "line": 34, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "apps/api/src/modules/notifications/notification-providers.ts", "line": 120, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "apps/api/src/modules/notifications/notification-providers.ts", "line": 223, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "apps/api/src/modules/citizen-portal/citizen-auth-providers.ts", "line": 22, "timeout": true, "error_handled": true, "response_checked": true},
+    {"file": "apps/api/src/modules/ai-orchestrator/llm.client.ts", "line": 76, "timeout": true, "error_handled": true, "response_checked": true}
+  ],
+  "empty_catch_sites": [
+    {"file": "apps/api/src/modules/compliance/software-inventory.ts", "line": 459},
+    {"file": "apps/api/src/modules/ai-orchestrator/semantic-links.ts", "line": 111},
+    {"file": "apps/api/src/modules/ai-orchestrator/run-graph.ts", "line": 196},
+    {"file": "apps/api/src/modules/ai-orchestrator/operations.controller.ts", "line": 121},
+    {"file": "apps/web/src/lib/data/liveHazards.ts", "line": 419}
+  ],
+  "architecture": {"layers_present": ["controllers", "services", "database (kysely)", "shared zod schemas package", "web data provider layer"], "data_logic_inside_ui_or_routes": false, "evidence": ["apps/api/src/modules/*/*.service.ts", "apps/web/src/lib/data/liveHazards.ts", "minor: geohazard.controller.ts:118-155 runs DB + MAGMA call in handler (one route)"]},
+  "hardcoded_env_values": [],
+  "junk_committed": [],
+  "entry_points_resolve": {"ok": true, "broken": []},
+  "semgrep": {"rules_version": "42b26ef1bb1f6335270e25cc27133deb16edd416", "findings": [
+    {"rule": "javascript.node-crypto.security.gcm-no-tag-length", "file": "apps/api/src/modules/ai-orchestrator/run-delivery.ts", "line": 84, "severity": "ERROR"},
+    {"rule": "javascript.node-crypto.security.gcm-no-tag-length", "file": "apps/api/src/modules/magma/token-cipher.ts", "line": 47, "severity": "ERROR"}
+  ]},
+  "osv": {"db_version": "pinned offline", "high_or_critical_direct": [], "moderate": ["glob 11.1.0 (2)", "minimatch 10.2.6 (2)"]},
+  "demo_url_scheme": "none",
+  "docs_dependency_scan_present": true,
+  "notes": [
+    "APP_URL written as 'magma-next.site' without scheme; docs/operations/deployment.md:3 says production is https://magma-next.site and Caddyfile:15 sets HSTS.",
+    "Deploy: .github/workflows/deploy.yml -> deploy/scripts/ship-release.sh/remote-deploy.sh:71 -> deploy/compose/docker-compose.remote.yml (api, worker, edge Caddy with deploy/caddy/Caddyfile).",
+    "Dependency scan result: .agent/sessionHandoff.md:140 records 'pnpm audit --audit-level=high 0 high/critical (4 moderate)'; CI job .github/workflows/ci.yml:155."
+  ],
+  "mistakes_checked": {
+    "I1": {"result": "no", "evidence": "gitleaks 0 hits; .env.example and deploy/env/.env.remote.example:27 are placeholders; CI values are 'ci-placeholder'; no demo login in README/docs (grep password/kata sandi read)."},
+    "I2": {"result": "no", "evidence": ".env.example present with all vars as placeholders; deploy/env/.env.remote.example."},
+    "I3": {"result": "no", "evidence": "Operator/admin routes behind OperatorGuard (apps/api/src/common/operator.guard.ts:26), e.g. contacts.controller.ts:95, dispatch.controller.ts:87, impact-report.controller.ts:53,62; unguarded POSTs (gladi replay, operations/logistics, copilot/ask) are public compute features, not admin."},
+    "I4": {"result": "no", "evidence": "No multipart/file upload handler (no FileInterceptor/multer); CSV contact import is guarded (contacts.controller.ts:95,144) with 1mb limit (create-app.ts:37)."},
+    "I5": {"result": "no", "evidence": "zod parseInput on params/body/query in all controllers read, e.g. geohazard.controller.ts:73,83,107; impact-report.controller.ts:41; gladi.controller.ts:49."},
+    "I6": {"result": "UNVERIFIABLE", "evidence": "Sheet APP_URL 'magma-next.site' has no scheme (docs/operations/deployment.md:3 claims https)."},
+    "I7": {"result": "no", "evidence": "Web calls own /api only (apps/web/src/lib/data/http.ts:29); MAGMA credentials only in backend env (docker-compose.remote.yml api env); esdm.go.id strings in web are mock fixture links."},
+    "I8": {"result": "no", "evidence": "osv.json: 4 MODERATE (glob, minimatch) in pnpm-lock.yaml, no high/critical."},
+    "I9": {"result": "no", "evidence": ".agent/sessionHandoff.md:140 records pnpm audit result (0 high/critical, 4 moderate); docs/adr/0014 describes dependency-security CI job (ci.yml:155)."},
+    "I10": {"result": "no", "evidence": "semgrep ERROR hits are gcm-no-tag-length (crypto hardening), not injection/deserialisation/TLS/CORS; no wildcard CORS found."},
+    "I11": {"result": "no", "evidence": "MAGMA client maps failures to typed errors handled by HttpExceptionFilter (http-exception.filter.ts:131-147); fetchWithTimeout maps transport errors (external-errors.ts:34-37); notification providers wrap in try/catch returning status (notification-providers.ts:117-138)."},
+    "I12": {"result": "no", "evidence": "Timeouts on all backend fetches: magma-http.client.ts:212, external-errors.ts:34, notification-providers.ts:122,229, citizen-auth-providers.ts:37, llm.client.ts:76."},
+    "I13": {"result": "no", "evidence": "Catches read: location-report.service.ts:240 records latest_refresh_failed (line 246); operations.controller.ts:121 and liveHazards.ts:48-51 optional facilities/shelters enrichment; liveHazards.ts:348 sets capFeed 'degraded' (visible); liveHazards.ts:419 analytic ash-sector overlay only (hasVona shown separately); run-graph.ts:196 records node outcome; semantic-links.ts:111 drops optional LLM links; software-inventory.ts:459 compliance side info. None hides a failed core data fetch as real data."},
+    "I14": {"result": "no", "evidence": "Upstream responses parsed with zod safeParse and MagmaPayloadError (magma-auth.service.ts:174-176; geohazard-query.service.ts:152; notification-providers.ts:132)."},
+    "I15": {"result": "no", "evidence": "NestJS modules with controllers + services + kysely DB layer (e.g. geohazard.controller.ts -> GeohazardQueryService); one handler (geohazard.controller.ts:118-155) does DB+MAGMA inline but a service layer exists."},
+    "I16": {"result": "yes", "evidence": "apps/api/src/modules/ai-orchestrator/orchestrator.service.ts = 1730 scc code lines (also analyst-runtime.ts 1188, copilot-tools.service.ts 1060); TypeScript ~75% of own code (scc 73941 TS lines)."},
+    "I17": {"result": "no", "evidence": "git ls-files: no node_modules/dist/build/IDE/logs/archives; .gitignore excludes them; committed webp/json are fixtures the app/tests read; e2e screenshot baselines are test assets."},
+    "I18": {"result": "no", "evidence": "MAGMA base URL from env with default (config/env.ts:68); PUBLIC_BASE_URL env with default (env.ts:151); web uses relative /api; vite proxy 127.0.0.1:3000 is dev-only default."},
+    "I19": {"result": "no", "evidence": "pnpm-lock.yaml committed; exact versions in apps/api/package.json, apps/web/package.json; Dockerfiles use --frozen-lockfile."},
+    "I20": {"result": "no", "evidence": "Scripts resolve: apps/api/scripts/copy-migrations.mjs, src/main.ts, src/worker.ts, src/cli/migrate.ts, scripts/db.sh, scripts/secret-scan.sh exist; Docker CMD apps/api/dist/main.js built from src/main.ts."}
+  },
+  "practices_checked": {
+    "P1": {"result": "yes", "evidence": "Deploy: docker-compose.remote.yml api service. Per-IP ClientRateLimiter (common/client-rate-limiter.ts:14-35) provided in app/core.module.ts:100-106 and applied across public API routes: geohazard.controller.ts:75,107,114,120,166,180,194; copilot.controller.ts:164,179; impact-report.controller.ts:40; spatial.service.ts:129; wms-proxy.service.ts:117; gee.service.ts:303,467 (not login-only)."},
+    "P2": {"result": "yes", "evidence": "deploy/caddy/Caddyfile:11-21 security_headers (HSTS, nosniff, X-Frame-Options DENY, CSP, Permissions-Policy) imported at :43; baked into edge image (deploy/docker/edge/Dockerfile COPY Caddyfile) used by docker-compose.remote.yml edge service deployed via remote-deploy.sh:71. Plus app headers create-app.ts:27-35 and origin check in operator.guard.ts:41-48."},
+    "P3": {"result": "yes", "evidence": "zod schemas via parseInput in controllers: geohazard.controller.ts:73,83,107,166; gladi.controller.ts:49; impact-report.controller.ts:41; shared schemas in packages/shared/src/schemas."},
+    "P4": {"result": "yes", "evidence": "Global HttpExceptionFilter (common/http-exception.filter.ts:29-113) registered at app/create-app.ts:38, logs via Nest Logger (filter.ts:31,64,109); Logger levels set create-app.ts:18; deployed api in docker-compose.remote.yml."},
+    "P5": {"result": "yes", "evidence": "80 test files (vitest unit + integration + playwright), ~492 test cases, ~2155 expect() calls, e.g. common/rate-limits.test.ts:19-30 imports own UpstreamThrottle and asserts behaviour."},
+    "P6": {"result": "yes", "evidence": ".github/workflows/ci.yml:35-37 runs lint, typecheck, test:unit; :73 test:integration."},
+    "P7": {"result": "yes", "evidence": "apps/api/src/modules/health/health.controller.ts:16 GET /api/health, :25 GET /api/ready (DB+migrations); used by compose healthcheck."}
+  },
+  "unlisted": [
+    "semgrep gcm-no-tag-length at run-delivery.ts:84 and token-cipher.ts:47 (AES-GCM decipher without explicit authTagLength) - crypto hardening, not on checklist.",
+    "In-memory per-process rate limiter state (fine for single VM, noted by team)."
+  ],
+  "flags": ["PROPRIETARY", "NO-HISTORY"],
+  "flag_notes": {
+    "PROPRIETARY": "Google Earth Engine, Vertex AI (Gemini), Google Maps Platform (Places/Routes/Weather/Air Quality/Elevation), Resend email, Telegram Bot API (backend); alternatives/approval not checked here.",
+    "NO-HISTORY": "Shallow clone; history checks not verifiable."
+  }
+}

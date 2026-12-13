@@ -1,0 +1,349 @@
+{
+  "team": "jozzzjizzz",
+  "folder": "33_drive",
+  "row_original": 33,
+  "live_row": 32,
+  "commit": "3bedfc0 2026-12-13 18:19:55 +0700 (Drive zip containing source-code.zip with .git)",
+  "app_url": "https://evakuaksi.my.id/",
+  "source_url": "https://drive.google.com/drive/folders/1ZidlVYJcB4ncFQZe1HR6ADgbD20V67-R",
+  "base": "JOZZZJIZZZ_EvakuAksi_extracted/JOZZZJIZZZ_EvakuAksi/source-code_extracted/evakuaksi (paths below relative to this)",
+  "parts": [
+    {
+      "path": "backend",
+      "stack": "node",
+      "role": "backend"
+    },
+    {
+      "path": "frontend",
+      "stack": "node",
+      "role": "frontend"
+    },
+    {
+      "path": "packages/contracts",
+      "stack": "node",
+      "role": "other"
+    },
+    {
+      "path": "infra",
+      "stack": "other",
+      "role": "other"
+    }
+  ],
+  "size": {
+    "own_code_files": 108,
+    "own_code_lines": 20693,
+    "generated_or_vendored_excluded": [
+      "docs/evidence/third-party-notices/** (320 licence text files, named node_modules/ but only LICENSE files)",
+      "package-lock.json",
+      "fixtures/*.json",
+      "docs/*.md"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "frontend/src/features/preparedness/PreparednessPage.tsx",
+      "lines": 1037
+    },
+    {
+      "path": "frontend/src/features/disasters/DisastersPage.tsx",
+      "lines": 986
+    },
+    {
+      "path": "frontend/tests/preparedness/ruleEngine.test.ts",
+      "lines": 790
+    },
+    {
+      "path": "backend/tests/http-live.test.ts",
+      "lines": 699
+    },
+    {
+      "path": "backend/src/magma/upstream-client.ts",
+      "lines": 366
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 25,
+    "covers_core_logic": true,
+    "backend_cases": 207,
+    "backend_assertions": 427,
+    "frontend_cases": 156,
+    "frontend_assertions": 348
+  },
+  "ci_or_lint": {
+    "ci": true,
+    "lint_or_format_config": true,
+    "evidence": ".github/workflows/ci.yml:41 runs scripts/qa/verify-workspace.sh (npm run lint, npm test, npm audit); frontend/eslint.config.js"
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "package-lock.json (npm workspaces: backend, frontend, packages/*)"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": "backend/.env.example (NODE_ENV, HOST, PORT, MAGMA_MODE, FIXTURE_REVISION); MAGMA token read from private file ~/runtime/evakuaksi/secrets/magma-token.json, documented in docs/magma-credential-recovery.md"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "frontend/src/features/disasters/HazardMap.tsx:11-12 public MAGMA WMS URL only, no credentials (not I7)",
+      "frontend/src/services/api/transport.ts:69 only relative /api/ paths"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "backend/src/routes/magma.ts:13-28 zod lat/lng bounds + volcano code regex, used at :84 and :132",
+      "backend/src/config/env.ts zod env schema",
+      "backend/src/magma/schemas.ts zod upstream response schemas"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "backend/src/magma/upstream-client.ts",
+      "line": 229,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "frontend/src/services/api/transport.ts",
+      "line": 81,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "backend/src/magma/upstream-client.ts",
+      "line": 110
+    },
+    {
+      "file": "backend/src/magma/upstream-client.ts",
+      "line": 241
+    },
+    {
+      "file": "backend/src/storage/response-cache.ts",
+      "line": 218
+    },
+    {
+      "file": "frontend/src/services/pwa/register.ts",
+      "line": 135
+    },
+    {
+      "file": "frontend/src/services/pwa/register.ts",
+      "line": 139
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "routes",
+      "middleware",
+      "magma client (upstream/live/cached)",
+      "normalizers/schemas",
+      "storage (sqlite cache, quota)",
+      "frontend services/api + services/storage",
+      "shared contracts package"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/src/routes/magma.ts delegates to MagmaClient",
+      "frontend/src/features/disasters/DisastersPage.tsx:260 calls magmaClient service"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "backend/src/magma/upstream-client.ts",
+      "line": 14,
+      "value_kind": "MAGMA base URL constant, no env/config override"
+    },
+    {
+      "file": "infra/systemd/evakuaksi-backend.service",
+      "line": 29,
+      "value_kind": "absolute /home/evakuaksi paths in deploy unit (deploy config, not counted separately)"
+    },
+    {
+      "file": "backend/src/bootstrap/live-runtime.ts",
+      "line": 106,
+      "value_kind": "runtime dir fixed as $HOME/runtime/evakuaksi (home-relative, not counted)"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "semgrep 1.180.0 pinned rules",
+    "findings": [
+      {
+        "rule": "dangerous-subprocess-use-audit",
+        "file": "scripts/release/test_nginx_assets.py",
+        "line": 32,
+        "severity": "ERROR (release test tooling, not runtime)"
+      },
+      {
+        "rule": "arbitrary-sleep",
+        "file": "scripts/release/test_nginx_assets.py",
+        "line": 203,
+        "severity": "ERROR (test tooling)"
+      },
+      {
+        "rule": "dangerous-subprocess-use-audit",
+        "file": "scripts/release/test_publish_assets.py",
+        "line": 43,
+        "severity": "ERROR (release test tooling, not runtime)"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline npm db",
+    "high_or_critical_direct": [],
+    "note": "393 packages in package-lock.json, 0 vulns"
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks.json empty; no login in the app (no auth routes); scripts/magma-login.mjs:40-42 reads MAGMA_APP_ID/MAGMA_SECRET_KEY/MAGMA_BASE_URL from env; MAGMA token read from a 0600 file outside the repo; only 'synthetic-*' tokens in tests; no demo email/password in README/docs",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": "backend/.env.example present listing all env vars of backend/src/config/env.ts; token file documented"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "only GET /api/health, /api/hazards/location, /api/volcanoes, /api/volcanoes/:code/activity (routes/magma.ts, app.ts:88); no admin function"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "no upload route in backend/src; read all route files"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "routes/magma.ts:13-28 zod bounds for lat/lng, regex for code, checked at :84, :132"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://evakuaksi.my.id/"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "frontend calls only relative /api (transport.ts:69); HazardMap.tsx:11 public WMS only, no credentials"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json: 0 vulns in package-lock.json (393 packages)"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "docs/security-privacy.md:19-20 npm audit results; docs/evidence/npm-audit-production.json"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep hits only in scripts/release/test_*.py tooling (subprocess audit, sleep); no injection/TLS/CORS issue in runtime code"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "upstream-client.ts:239-316 maps 401/403/429/5xx/timeout to UpstreamError; live-client.ts:198 mapFailure; DisastersPage.tsx:266 shows error"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "upstream-client.ts:202 AbortSignal.timeout(10000); transport.ts:73-77 AbortController 12s"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "upstream-client.ts:110 reader.cancel().catch and :241 response.body.cancel().catch are stream cleanup (the error path still throws UpstreamError / maps status); storage/response-cache.ts:218 catch returns null = cache miss, cached-client.ts refresh() then loads live and live-client.ts:198/273/342 mapFailure returns an 'unavailable' envelope with error code (frontend shows error, DisastersPage.tsx:266); frontend/src/services/pwa/register.ts:135,139 service-worker update() is best-effort; DashboardPage.tsx:91 sets storageError(true) (visible). No catch hands the user empty/fake data as real",
+      "reaudit_2026_12_14": "final rules; old=yes; Narrowed I13 rule: old sites are stream cleanup or a cache miss that falls through to live fetch / error envelope; none hides a failure from the user"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "normalizers.ts:44,59,152 zod schema parse of MAGMA responses (schemas.ts); frontend transport.ts:127 isEnvelope validator"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "backend routes delegate to MagmaClient layers (routes/magma.ts:96); frontend uses services/api/magmaClient.ts"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "JOZZZJIZZZ_EvakuAksi_extracted/JOZZZJIZZZ_EvakuAksi/source-code_extracted/evakuaksi/frontend/src/features/preparedness/PreparednessPage.tsx:1 has 941 scc code lines (scc 4.1.0 --by-file); TypeScript is 85% of own code (programming languages only) -> I16 under the 14 Dec 2026 ruling (language >=25% of own code).",
+      "i16_ruling_2026_12_14": "old=no: largest file PreparednessPage.tsx 1037 raw lines; TypeScript 17626 code lines total, 25% = 4406, no file reaches it"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "no node_modules/dist/IDE folders in source zip; docs/evidence/third-party-notices only licence texts; root final-*-scan.log are gitleaks scan evidence placed beside the zip in the Drive folder (documentation, see notes)"
+    },
+    "I18": {
+      "result": "yes",
+      "evidence": "backend/src/magma/upstream-client.ts:14-15 const BASE = MAGMA base URL hard-coded, no env/config override (config/env.ts has no such key)"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json at workspace root covers backend and frontend; backend deps exact-pinned"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "backend start node dist/server.js after build (tsc); frontend build references scripts/generate-sw.mjs (exists); CI scripts/qa/verify-workspace.sh and scripts/release/test_*.py exist; README commands resolve"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "yes",
+      "evidence": "backend/src/app.ts:112-120 app.use('/api', createAdmissionControl()) when liveMode; live mode set in deploy unit infra/systemd/evakuaksi-backend.service:20; middleware/admission.ts:11-16 120 req/10 s + 32 concurrent, :74 429 response; covers all /api routes (global, not per client)",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "backend/src/app.ts:75 app.use(helmet()) (explicit security headers in app code of the deployed backend), :71 disable x-powered-by, :77-85 Cache-Control no-store on /api",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "backend/src/routes/magma.ts:13-28 zod locationSchema/volcanoCodeSchema, safeParse at :84 and :132"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "central handler exists (backend/src/middleware/errors.ts:40-57, registered app.ts:142-143) with consistent envelope, but it discards the error without logging; no request logging (nginx access_log off infra/nginx/evakuaksi.conf:27, error_log /dev/null :7); console use only for lifecycle messages (server.ts:41,146-156) and a few cleanup/quarantine failures (upstream-client.ts:158, live-runtime.ts:234); upstream/request failures are never logged",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "backend/tests/*.test.ts 207 cases, 427 assert calls (node:test, import ../src/magma/normalizers.js etc.); frontend/tests 156 cases, 348 expect calls"
+    },
+    "P6": {
+      "result": "yes",
+      "evidence": ".github/workflows/ci.yml:41 bash scripts/qa/verify-workspace.sh -> npm run lint (:35), npm test (:47)"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "backend/src/app.ts:88 GET /api/health returns {ok:true}"
+    }
+  },
+  "unlisted": [
+    "Central error handler (middleware/errors.ts:40) discards the error without logging; nginx access/error logs disabled (infra/nginx/evakuaksi.conf:7,27): low observability",
+    "Inbound admission control is global, not per client: one client can exhaust the window for all users",
+    "Admission control only applied in live mode (app.ts:114); fixture/dev mode has no limit",
+    "Deploy units hard-code /home/evakuaksi absolute paths (infra/systemd/evakuaksi-backend.service:29)"
+  ],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "PROPRIETARY: Cloudflare Tunnel hosted service for ingress (docs/third-party-components.md:14,45-74); open-source alternative described there. Record only.",
+    "Drive folder contains source-code.zip (already extracted), README.txt, SHA256SUMS.txt, gitleaks logs final-history-scan.log / final-source-scan.log (no leaks found) and reachable-commit-count.txt. Logs are deliberate scan evidence outside the source repo, so not counted as I17 junk; juror may disagree.",
+    "Backend uses a pre-obtained MAGMA bearer token stored in a 0600 file; login done by scripts/magma-login.mjs (operator tooling).",
+    "No PROMPT-INJECTION text found."
+  ],
+  "deploy_part": "backend (Express) behind nginx + Cloudflare Tunnel via systemd: infra/systemd/evakuaksi-backend.service:20 Environment=MAGMA_MODE=live, :29 ExecStart node backend/dist/server.js; frontend static served by nginx (infra/nginx/evakuaksi.conf). Paths relative to JOZZZJIZZZ_EvakuAksi_extracted/JOZZZJIZZZ_EvakuAksi/source-code_extracted/evakuaksi"
+}

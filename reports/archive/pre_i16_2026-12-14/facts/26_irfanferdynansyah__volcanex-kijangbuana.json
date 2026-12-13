@@ -1,0 +1,296 @@
+{
+  "team": "kijangbuana",
+  "folder": "26_irfanferdynansyah__volcanex-kijangbuana",
+  "row_original": 26,
+  "live_row": 25,
+  "commit": "5aaee6f 2026-12-13 17:51:21 +0700",
+  "parts": [
+    {
+      "path": "server.js",
+      "stack": "node",
+      "role": "backend"
+    },
+    {
+      "path": "index.html",
+      "stack": "other",
+      "role": "frontend"
+    }
+  ],
+  "size": {
+    "own_code_files": 2,
+    "own_code_lines": 2976,
+    "generated_or_vendored_excluded": [
+      "package-lock.json"
+    ],
+    "note": "scc code lines: HTML 2802 (index.html, includes ~1385 non-blank lines of inline JS at index.html:1667-3205), JavaScript 174 (server.js)"
+  },
+  "largest_files": [
+    {
+      "path": "index.html",
+      "lines": 3206
+    },
+    {
+      "path": "server.js",
+      "lines": 238
+    }
+  ],
+  "tests": {
+    "present": false,
+    "files": 0,
+    "covers_core_logic": false,
+    "test_cases": 0,
+    "assertions": 0
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": false
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": false,
+    "path": "",
+    "note": "README.md:28 lists .env.example but the file is not in the tree"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": true,
+    "evidence": [
+      "index.html:1920-1922 PUBLIC_ESDM_WMS_URL on vsi.esdm.go.id used as activeWmsBaseUrl",
+      "index.html:2465-2481 L.tileLayer.wms(activeWmsBaseUrl) - browser loads MAGMA-host WMS tiles directly, bypassing own /api/wms cache proxy (server.js:224)",
+      "index.html:1152,1158 GetLegendGraphic images from vsi.esdm.go.id",
+      "no App ID / Secret / token in client"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "server.js:226-229 allowlist for WMS 'layers' param; other query params forwarded unchecked to upstream (server.js:231,256)"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "server.js",
+      "line": 128,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server.js",
+      "line": 169,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "server.js",
+      "line": 256,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "index.html",
+      "line": 3049,
+      "timeout": false,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [],
+  "architecture": {
+    "layers_present": [
+      "single Express file",
+      "single inline-script HTML page"
+    ],
+    "data_logic_inside_ui_or_routes": true,
+    "evidence": [
+      "server.js:154-218 route handler does MAGMA fetch, caching and snapshot file IO inline",
+      "server.js:224-279 WMS proxy fetch and cache inside handler",
+      "index.html:3043-3110 connectAndSyncLiveProxy mixes fetch, data merge and DOM updates",
+      "index.html:1667-3205 all frontend logic in one inline script"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "index.html",
+      "line": 1921,
+      "value_kind": "own backend URL default http://localhost:3001 when not served on port 3001"
+    },
+    {
+      "file": "index.html",
+      "line": 1532,
+      "value_kind": "own backend URL input default value http://localhost:3001, always used by connectAndSyncLiveProxy (index.html:3044-3046), so the deployed page calls localhost; only override is manual UI edit"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": [],
+    "note": "scripts.start/dev -> server.js exists; README documents no run commands; README.md:28,31-34 lists .env.example and docs/ that are missing (not run commands)"
+  },
+  "semgrep": {
+    "rules_version": "semgrep-rules 42b26ef1bb1f6335270e25cc27133deb16edd416, semgrep 1.180.0",
+    "findings": []
+  },
+  "osv": {
+    "db_version": "offline db as pinned",
+    "high_or_critical_direct": [],
+    "high_or_critical_transitive": []
+  },
+  "demo_url_scheme": "https",
+  "app_url": "https://volcanex-kijangbuana-live-2nkf.vercel.app",
+  "docs_dependency_scan_present": false,
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks.json: 0 hits. server.js:62-65 reads MAGMA_APP_ID/MAGMA_SECRET_KEY from process.env only; README.md has no demo login (app has no login); grep of README.md/index.html for password/email/login found only the displayed server.js snippet using process.env (index.html:1587-1660).",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "yes",
+      "evidence": "no .env.example in tree (ls of repo root); README.md:28 claims one exists; server.js:115-118,166-167,249 read MAGMA_* env vars that are not documented in a template"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "server.js has only GET / , /api/volcanoes (154), /api/wms (224) plus static; no admin function"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "no upload route in server.js; no file input handling"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "server.js:226-229 allowlist validates the only query field used in logic (layers); no body input used. Remaining WMS params forwarded unchecked noted as UNLISTED"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://volcanex-kijangbuana-live-2nkf.vercel.app"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "public WMS only (ruling 14 Dec): index.html:1920-1922 + 2465-2481: browser loads WMS tiles straight from MAGMA host vsi.esdm.go.id/data/api/public/geohazard/map-layer/wms (and legends index.html:1152,1158), bypassing own cached proxy server.js:224. Public endpoint, no credentials exposed"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json results: [] for package-lock.json"
+    },
+    "I9": {
+      "result": "yes",
+      "evidence": "README.md (only doc; docs/ folder listed at README.md:31-34 is absent) has no npm audit or other dependency scan result"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep.json 0 results; server.js:81 cors() wildcard but no credentials"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "server.js:200-217 and 275-278 catch outbound failures and return 502/snapshot; index.html:3101-3108 catch with toast fallback to demo data"
+    },
+    "I12": {
+      "result": "yes",
+      "evidence": "server.js:128, 169, 256 fetch() with no AbortSignal/timeout; index.html:3049 same"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "No silent swallow that hides a failure. server.js:137-139 snapshot write catch logs (console.warn) and is best-effort side work. server.js:147-163 logs and returns snapshot labelled source LOCAL_SNAPSHOT with savedAt, else 502. server.js:222-224 logs and returns 502. index.html:3102-3110 catch in connectAndSyncLiveProxy: in silent startup mode (index.html:3203) no toast, but the UI keeps the visible DEMO badges (index.html:433-435, 596-598) and the label 'DEMO / DEMONSTRATION DATASET' (index.html:855), which are only switched to LIVE MAGMA on success (index.html:3076-3089), so demo data is not presented as real. index.html:1627,1653 are inside a <pre> code snippet displayed as text (index.html:1587), not executed. index.html:3123 clipboard copy catch is UI side work with a fallback.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "server.js:133,139-143 checks response.ok and token presence; index.html:3053 Array.isArray checks before use, fields with || fallbacks (3056-3064)"
+    },
+    "I15": {
+      "result": "yes",
+      "evidence": "server.js:154-218 and 224-279: MAGMA/WMS fetch, caching and file IO inside route handlers, no service module; index.html:3043-3110 fetch + data merge + DOM in one UI function"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "scc: index.html 2802 HTML code lines = 94% of own code (2976); contains ~1385 non-blank lines of inline app logic JS (index.html:1667-3205)"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "repo root holds only .gitignore, index.html, package.json, package-lock.json, README.md, server.js"
+    },
+    "I18": {
+      "result": "yes",
+      "evidence": "index.html:1921 and 1532: own backend URL hard-coded as http://localhost:3001; connectAndSyncLiveProxy (index.html:3044-3049) always uses the input value, so the deployed page calls localhost; no env/config override, only manual UI edit"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json present (lockfileVersion 3)"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "package.json:7-8 start/dev -> server.js exists; imports in server.js are deps or node builtins; README has no run commands"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "server.js (whole file, 239 lines) has no rate-limit middleware; only cache TTLs for outbound MAGMA calls (server.js:39-42), which do not count.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P2": {
+      "result": "no",
+      "evidence": "No helmet/security headers/CSRF in server.js; server.js:183-186,217-220 set only data-source/cache headers; no vercel.json headers.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P3": {
+      "result": "no",
+      "evidence": "only a manual one-field allowlist (server.js:226-229); no schema/validator library"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "console.log/warn in handlers (server.js:94,138,148,223) but no central error handler (no app.use((err,req,res,next)) in server.js); each route has its own try/catch.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P5": {
+      "result": "no",
+      "evidence": "no test files; 0 cases, 0 assertions"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no CI workflow or lint config"
+    },
+    "P7": {
+      "result": "no",
+      "evidence": "no health/readiness route in server.js"
+    }
+  },
+  "unlisted": [
+    "server.js:85 express.static(__dirname) serves the repo root publicly (server.js, package.json, README, and the cached MAGMA payload magma_snapshot.json at server.js:100); dotfiles ignored by default",
+    "server.js:203-204 JSON.parse of snapshot inside the catch block is unguarded in an async Express 4 handler; a corrupt snapshot gives an unhandled rejection",
+    "server.js:231,256 all WMS query params except 'layers' forwarded unchecked to upstream (any REQUEST/WIDTH/HEIGHT); cache key built from arbitrary params",
+    "Own /api/wms proxy (server.js:224) is never used by the frontend (no 'api/wms' fetch in index.html)",
+    "index.html:3134-3137,3176-3180 innerHTML with interpolated values (toast messages, volcano statusLabel that can come from MAGMA payload at 3060) - possible XSS sink",
+    "index.html:24 lucide@latest unpinned CDN script; index.html:14 Tailwind play CDN in production",
+    "index.html:1587-1660 embedded copy of server.js snippet differs from real server.js (login body vs query params)",
+    "README.md:9 demo URL is a placeholder ('Ganti dengan URL hasil deploy Anda') and README.md:28-34 lists files that are missing (.env.example, docs/)",
+    "index.html:792 hero card for hard-coded demo data says 'Sumber: MAGMA Indonesia, PVMBG' although a DEMO badge exists (index.html:433-435)"
+  ],
+  "flags": [
+    "NO-HISTORY",
+    "PROPRIETARY"
+  ],
+  "proprietary": [
+    "Esri World Imagery tiles (index.html:2460,2754,2899), no OSS alternative documented"
+  ],
+  "notes": [
+    "Shallow clone, history not verifiable.",
+    "I7 is a public, credential-free MAGMA-host WMS endpoint called from the browser; no App ID/secret/token is exposed, so CRITICAL-SECURITY is not raised. Juror may overrule I7; score is 1 either way.",
+    "Mock disaster data has a DEMO badge and 'Simulasi' labels; MOCK-DATA not raised.",
+    "14 Dec ruling: public MAGMA WMS tiles in client are not I7."
+  ],
+  "deploy_part": "No deploy config file in tree (git ls-files: .gitignore, README.md, index.html, package-lock.json, package.json, server.js; no vercel.json). App URL is on vercel.app and server.js:45 (process.env.VERCEL snapshot path), server.js:228 (listen only when not VERCEL) and server.js:239 (export default app) show the Express app in server.js is the deployed part serving index.html (server.js:32-36). README.md:9 deploy URL is a placeholder. Both parts reviewed."
+}

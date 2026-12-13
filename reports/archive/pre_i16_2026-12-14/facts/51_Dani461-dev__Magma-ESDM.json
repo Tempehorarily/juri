@@ -1,0 +1,409 @@
+{
+  "team": "PNL After Sidang",
+  "folder": "51_Dani461-dev__Magma-ESDM",
+  "row_original": 51,
+  "live_row": 50,
+  "commit": "81c23a2 2026-12-13 22:44:38 +0700",
+  "source_url": "https://github.com/Dani461-dev/Magma-ESDM.git",
+  "parts": [
+    {
+      "path": "backend/",
+      "stack": "python",
+      "role": "backend"
+    },
+    {
+      "path": "frontend/",
+      "stack": "node",
+      "role": "frontend"
+    },
+    {
+      "path": "lensa/ (lensa/app FastAPI service + data modules), gunungapi/, gerakantanah/",
+      "stack": "python",
+      "role": "other"
+    }
+  ],
+  "size": {
+    "own_code_files": 224,
+    "own_code_lines": 23628,
+    "generated_or_vendored_excluded": [
+      "frontend/android and frontend/ios Capacitor template files",
+      "docs/openapi.json, docs/postman_collection.json",
+      "data/labels (data)",
+      "backend/seed/*.gz (data)",
+      "frontend/public/foto (images)"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "backend/app/db.py",
+      "lines": 1214
+    },
+    {
+      "path": "frontend/src/pages/LembarDesa.tsx",
+      "lines": 587
+    },
+    {
+      "path": "lensa/app/services/ingest.py",
+      "lines": 535
+    },
+    {
+      "path": "backend/app/gateway.py",
+      "lines": 524
+    },
+    {
+      "path": "backend/app/routers/admin.py",
+      "lines": 492
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 36,
+    "covers_core_logic": true,
+    "test_cases": 238,
+    "assertions": 639,
+    "detail": "backend/tests 88 cases/317 asserts; tests/ 150 cases/322 asserts"
+  },
+  "ci_or_lint": {
+    "ci": true,
+    "lint_or_format_config": true,
+    "detail": ".github/workflows/ci.yml (backend pytest, lensa pytest, frontend build, gitleaks), .github/workflows/tests.yml (pytest tests); frontend/.oxlintrc.json; .pre-commit-config.yaml"
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "frontend/package-lock.json"
+    ],
+    "notes": "root requirements.txt pinned with ==; backend/requirements.txt (deployed part) only >= ranges, no lock"
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example, backend/.env.example, frontend/.env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": []
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "frontend/src/lib/api.ts:7-8 calls only own API_BASE; MAGMA hosts in frontend only as links (Sources.tsx:31-35, Layout.tsx:186)"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "backend/app/routers/ikuti.py:24-28,104-112 pydantic Field bounds",
+      "backend/app/routers/lembar.py:19-25",
+      "backend/app/routers/cek_titik.py:24-26",
+      "backend/app/routers/admin.py:105-107",
+      "backend/app/gateway.py:406-441 WMS param checks"
+    ],
+    "upload_limits": "n/a"
+  },
+  "outbound_calls": [
+    {
+      "file": "backend/app/gateway.py",
+      "line": 96,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/routers/foto.py",
+      "line": 91,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/routers/peta.py",
+      "line": 58,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/services/geokode.py",
+      "line": 40,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "backend/app/services/push.py",
+      "line": 72,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "lensa/magma_client.py",
+      "line": 144,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "lensa/gateway.py",
+      "line": 66,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "lensa/feed_cap.py",
+      "line": 161,
+      "timeout": true,
+      "error_handled": false,
+      "response_checked": false
+    }
+  ],
+  "empty_catch_sites": [
+    {
+      "file": "backend/app/services/lembar.py",
+      "line": 194
+    },
+    {
+      "file": "backend/app/services/terdekat.py",
+      "line": 36
+    },
+    {
+      "file": "backend/app/services/geokode.py",
+      "line": 47
+    },
+    {
+      "file": "backend/app/routers/foto.py",
+      "line": 67
+    },
+    {
+      "file": "backend/app/services/deteksi.py",
+      "line": 40
+    },
+    {
+      "file": "frontend/src/lib/ikuti.ts",
+      "line": 147
+    },
+    {
+      "file": "lensa/app/main.py",
+      "line": 78
+    }
+  ],
+  "architecture": {
+    "layers_present": [
+      "gateway (MAGMA client)",
+      "services",
+      "routers",
+      "db",
+      "scheduler"
+    ],
+    "data_logic_inside_ui_or_routes": false,
+    "evidence": [
+      "backend/app/gateway.py",
+      "backend/app/services/*",
+      "backend/app/routers/* thin (e.g. ground.py:13-53)",
+      "frontend/src/lib/api.ts data layer"
+    ]
+  },
+  "hardcoded_env_values": [
+    {
+      "file": "lensa/gateway.py",
+      "line": 23,
+      "value_kind": "MAGMA base URL, no env override (used by gunungapi/pull_var.py, gerakantanah/lokasi.py, lensa/feed_cap.py)"
+    },
+    {
+      "file": "scripts/fetch_samples.py",
+      "line": 20,
+      "value_kind": "MAGMA base URL, no override"
+    }
+  ],
+  "junk_committed": [],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "semgrep 1.180.0 (pinned rules)",
+    "findings": [
+      {
+        "rule": "sqlalchemy-execute-raw-query",
+        "file": "backend/app/db.py",
+        "line": 885,
+        "severity": "ERROR (false positive: f-string builds ? placeholders, values bound)"
+      },
+      {
+        "rule": "sqlalchemy-execute-raw-query",
+        "file": "lensa/app/routers/reports.py",
+        "line": 64,
+        "severity": "ERROR (false positive: WHERE built from constant clauses, args bound)"
+      },
+      {
+        "rule": "use-defused-xml",
+        "file": "backend/app/services/cap_parser.py",
+        "line": 3,
+        "severity": "ERROR (stdlib ET.fromstring on MAGMA CAP feed, not user input)"
+      },
+      {
+        "rule": "dangerous-subprocess-use-audit",
+        "file": "backend/scripts/pull_priority.py",
+        "line": 55,
+        "severity": "ERROR (audit rule, tooling script)"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline db (reports/tools.json)",
+    "high_or_critical_direct": [
+      {
+        "package": "anyio 4.9.0 (transitive, backend/requirements.txt and requirements.txt)",
+        "id": "GHSA-82r6-8w77-94w6 (CRITICAL)"
+      },
+      {
+        "package": "h11 0.9.0 (transitive, backend/requirements.txt)",
+        "id": "GHSA-vqfr-h8mv-ghfj (CRITICAL)"
+      },
+      {
+        "package": "certifi 2026.7.22 (transitive, requirements.txt)",
+        "id": "GHSA-6q48-6c7w-9gw2 (CRITICAL)"
+      },
+      {
+        "package": "tar 7.5.24 (frontend/package-lock.json, dev-only via @capacitor/cli)",
+        "id": "GHSA-25mm-r35j-6hgm (HIGH, excluded: dev-only)"
+      }
+    ]
+  },
+  "demo_url_scheme": "none",
+  "demo_url_as_written": "lensa-magma.up.railway.app",
+  "docs_dependency_scan_present": true,
+  "mistakes_checked": {
+    "I1": {
+      "result": "no",
+      "evidence": "gitleaks.json []; .env.example files blank; admin accounts created via backend/scripts/buat_akun.py:41 (getpass/env), passwords stored as scrypt hash (admin_auth.py:37-39); no demo login in README.md, docs/demo-script.md or frontend/src/lib/admin.ts:52-58",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example, backend/.env.example, frontend/.env.example present with blank values"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "backend/app/routers/admin.py:55-74 sesi_longgar/petugas_masuk/koordinator Depends on every admin route except /status (read-only flag) and /masuk (login, lockout admin.py:121-123)"
+    },
+    "I4": {
+      "result": "N/A",
+      "evidence": "no upload route in backend/app/routers or lensa/app/routers; README states no upload feature"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "pydantic bounds: ikuti.py:24-28, lembar.py:19-25, cek_titik.py:24-26, admin.py:105-107; Query(ge/le) on page/limit (ground.py:14, kajian.py:101); WMS param checks gateway.py:406-441"
+    },
+    "I6": {
+      "result": "UNVERIFIABLE",
+      "evidence": "sheet APP_URL 'lensa-magma.up.railway.app' has no scheme (README links https://)"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "frontend/src/lib/api.ts:7-11 calls only own backend; MAGMA hosts in frontend only as anchor links (Sources.tsx:31-35)"
+    },
+    "I8": {
+      "result": "yes",
+      "evidence": "osv.json: backend/requirements.txt anyio 4.9.0 GHSA-82r6-8w77-94w6 CRITICAL, h11 0.9.0 GHSA-vqfr-h8mv-ghfj CRITICAL (transitive runtime); requirements.txt certifi 2026.7.22 CRITICAL"
+    },
+    "I9": {
+      "result": "no",
+      "evidence": "docs/AUDIT_DEPENDENSI.md:1-60 pip-audit and npm audit results attached"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "semgrep SQL hits read: db.py:885, reports.py:64, ground_movement.py:37 build ? placeholders/constant clauses with bound args (false positives); use-defused-xml parses MAGMA CAP feed (cap_parser.py:78) not user input; CORS allow_credentials=False (main.py:63-69); no debug mode"
+    },
+    "I11": {
+      "result": "yes",
+      "evidence": "lensa/feed_cap.py:161 httpx.post to ntfy with no try/except, and cek_sekali raises on feed failure; the 'pantau' loop lensa/feed_cap.py:204-206 has no handling, so one network failure kills the watcher"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "all outbound clients set timeouts: gateway.py:98 FETCH_TIMEOUT, foto.py:91, peta.py:58 (10s), geokode.py:44 (8s), push.py:72 (10s), lensa/magma_client.py:144, lensa/gateway.py:66, lensa/feed_cap.py:161 (30s)"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "Old sites re-read: lembar.py:194-195 and terdekat.py:36-37 (VAR listing failure -> rekomendasi null) reach the user as an explicit unavailable state 'Rekomendasi tidak tersedia. Rujuk magma.esdm.go.id.' (LembarDesa.tsx:419), and RiskMapPage.tsx:129,172 falls back to a separate api.rekomendasi fetch; status/distance remain real data. geokode.py:47-48 Nominatim failure -> UI told 'Titik wilayah ini belum bisa dicari. Klik langsung di peta' (wilayah.py:59-60), optional geocoding enrichment. foto.py:67-68 optional photo history (enrichment; no photo -> HTTP error path in foto.py). deteksi.py:40-41 background draft detection for officers, nothing presented as data. frontend ikuti.ts:146,153 best-effort push sync. lensa/app/main.py:78-81 returns a 500 error status (and lensa is not deployed).",
+      "reaudit_2026_12_14": "final rules; old=yes; Final rule: none of the sites delivers empty/fake data as if real; each is best-effort enrichment/side work, shows an explicit unavailable state, or returns an error status."
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "responses accessed via isinstance/.get guards: status.py:16-58, _common.py:22-66, gateway.py:215-222, lensa/app/services/ingest.py:143-160"
+    },
+    "I15": {
+      "result": "no",
+      "evidence": "separate gateway/services/db layers (backend/app/gateway.py, services/*.py, db.py); routers are thin (ground.py:13-53, quakes.py:13-53); frontend data layer frontend/src/lib/api.ts"
+    },
+    "I16": {
+      "result": "no",
+      "evidence": "largest Python file backend/app/db.py 1214 raw lines vs 25% of 16033 Python code lines = 4008; largest TS LembarDesa.tsx 587 lines"
+    },
+    "I17": {
+      "result": "no",
+      "evidence": "git ls-files: no node_modules/dist/build/APK/logs/IDE folders; gradle-wrapper.jar is standard wrapper; seed .gz and data/labels are data the app/tests read"
+    },
+    "I18": {
+      "result": "yes",
+      "evidence": "lensa/gateway.py:23 BASE = MAGMA base URL hard-coded with no env override (backend config.py:22 and lensa/magma_client.py:129 do read env); used by gunungapi/pull_var.py, gerakantanah/lokasi.py, lensa/feed_cap.py; also scripts/fetch_samples.py:20"
+    },
+    "I19": {
+      "result": "yes",
+      "evidence": "backend/requirements.txt (the deployed part, Dockerfile.railway:17-18) only >= ranges (fastapi>=0.168,<1; uvicorn[standard]>=0.56; pywebpush>=2.0,<3) and no Python lockfile"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "Dockerfile.railway CMD app.main:app with backend/app, seed, scripts present; root Dockerfile CMD lensa.app.main:app resolves (lensa/app/routers/* all present); start.sh and README commands point to existing files; CI test files exist"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "Deployed backend/app has no general inbound limiter: only login lockout (admin.py:121-123) and a single geocode route limit (wilayah.py:55-56); gateway.py:121-134 throttle is outbound MAGMA throttling. The general /api/ limiter lensa/app/main.py:35-54 is in the non-deployed lensa service.",
+      "reaudit_2026_12_14": "final rules; old=yes; P1 now counts only in the deployed part (Railway backend), which has no general API rate limit."
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "backend/app/main.py:72-79 http middleware sets X-Content-Type-Options, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy on every response of the deployed app (Dockerfile.railway:23 app.main:app)",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "pydantic models with bounds used by handlers: backend/app/routers/ikuti.py:24-28,104-112, lembar.py:19-25, admin.py:105-107"
+    },
+    "P4": {
+      "result": "yes",
+      "evidence": "Central handler backend/app/main.py:82-94 maps GatewayError (raised by all MAGMA calls, gateway.py:16-21) to a consistent JSON error {error,message,meta}; logging module used in deployed code: scheduler.py:9,31,63,72,81, push.py:48,80,83, deteksi.py:191",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "238 test cases, 639 assertions on own code, e.g. backend/tests/test_cek_sop.py:1-40 imports app.services.cek_sop and asserts results"
+    },
+    "P6": {
+      "result": "yes",
+      "evidence": ".github/workflows/ci.yml backend job 'python -m pytest -q', lensa job pytest; tests.yml 'python -m pytest tests -q'"
+    },
+    "P7": {
+      "result": "yes",
+      "evidence": "backend/app/routers/health.py:12-24 GET /api/health; railway.json healthcheckPath /api/health"
+    }
+  },
+  "unlisted": [
+    "GET /api/kesesuaian (backend/app/routers/kesesuaian.py:21-27) is public and forces ttl=0 MAGMA fetches on every call; throttled but can drain the daily quota",
+    "backend/app/services/cap_parser.py:3,78 parses MAGMA CAP XML with stdlib xml.etree although defusedxml is listed in root requirements.txt",
+    "The general API rate limit exists only in the lensa service; the deployed backend (Dockerfile.railway) has none",
+    "frontend/package.json uses 'latest' for several deps (pinned by package-lock.json)",
+    "/api/health exposes MAGMA base URL and token status details (health.py:14-24)"
+  ],
+  "flags": [],
+  "notes": [
+    "Deployed part per railway.json/Dockerfile.railway is backend/ + frontend build; lensa/ is a second FastAPI service in docker-compose.yml plus data-science modules.",
+    "I11 and I18 hits are in the data/CLI modules (lensa/feed_cap.py, lensa/gateway.py), not in the deployed backend.",
+    "Shallow clone: history not verifiable (not needed for this aspect)."
+  ],
+  "deploy_part": "backend/ (FastAPI app.main:app) serving the frontend build, single Railway service: railway.json:3 dockerfilePath Dockerfile.railway; Dockerfile.railway:16,20,23 copies backend/app + frontend dist, CMD uvicorn app.main:app. render.yaml:7 also deploys backend/Dockerfile. lensa/ (root Dockerfile, docker-compose) is not the live app."
+}

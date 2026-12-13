@@ -1,0 +1,359 @@
+{
+  "team": "PECUT EAI",
+  "folder": "54_wholabs__HACKATHON_TIMPECUTEAI",
+  "row_original": 54,
+  "live_row": 53,
+  "commit": "8ef7c49 2026-12-13 22:54:29 +0700",
+  "parts": [
+    {
+      "path": ".",
+      "stack": "node",
+      "role": "fullstack"
+    }
+  ],
+  "size": {
+    "own_code_files": 55,
+    "own_code_lines": 16260,
+    "generated_or_vendored_excluded": [
+      "package-lock.json",
+      "docs/dependency-licenses.csv",
+      "app/stitch_design_prompt_kentong_mobile/*/code.html (design mockups, 4580 HTML lines, not counted as TS own code)",
+      "prisma/migrations/*.sql"
+    ]
+  },
+  "largest_files": [
+    {
+      "path": "app/components/kentong/agency-feature-screen.tsx",
+      "lines": 5369
+    },
+    {
+      "path": "lib/kentong-api.ts",
+      "lines": 2592
+    },
+    {
+      "path": "app/components/kentong/citizen-feature-screen.tsx",
+      "lines": 2395
+    },
+    {
+      "path": "app/components/kentong/home-screen.tsx",
+      "lines": 1466
+    },
+    {
+      "path": "app/dashboard.tsx",
+      "lines": 495
+    }
+  ],
+  "tests": {
+    "present": true,
+    "files": 5,
+    "covers_core_logic": true,
+    "test_cases": 25,
+    "assertions": 86
+  },
+  "ci_or_lint": {
+    "ci": false,
+    "lint_or_format_config": true
+  },
+  "lockfile": {
+    "present": true,
+    "paths": [
+      "package-lock.json"
+    ]
+  },
+  "env_template": {
+    "present": true,
+    "path": ".env.example"
+  },
+  "secrets": {
+    "tool": "gitleaks",
+    "hits": [
+      {
+        "file": ".env",
+        "line": 4,
+        "kind": "MAGMA secret key (JWT)",
+        "real_or_placeholder": "real"
+      },
+      {
+        "file": ".env",
+        "line": 3,
+        "kind": "MAGMA app id",
+        "real_or_placeholder": "real"
+      },
+      {
+        "file": ".env",
+        "line": 5,
+        "kind": "token encryption key",
+        "real_or_placeholder": "real"
+      },
+      {
+        "file": ".env",
+        "line": 6,
+        "kind": "sync secret",
+        "real_or_placeholder": "real"
+      },
+      {
+        "file": ".env",
+        "line": 11,
+        "kind": "notification sync secret",
+        "real_or_placeholder": "real"
+      },
+      {
+        "file": ".env",
+        "line": 18,
+        "kind": "FCM service-account private key",
+        "real_or_placeholder": "real"
+      },
+      {
+        "file": ".env",
+        "line": 19,
+        "kind": "GCP/Firebase web API key",
+        "real_or_placeholder": "real"
+      },
+      {
+        "file": ".env",
+        "line": 23,
+        "kind": "FCM VAPID key",
+        "real_or_placeholder": "real"
+      },
+      {
+        "file": ".env",
+        "line": 27,
+        "kind": "demo account passwords at lines 27 and 29 (not gitleaks, manual)",
+        "real_or_placeholder": "real-looking"
+      }
+    ]
+  },
+  "client_side_magma": {
+    "found": false,
+    "evidence": [
+      "MAGMA host only in lib/magma/client.ts (server) and lib/kentong-api.ts (server); client uses own /api routes"
+    ]
+  },
+  "public_admin_routes": [],
+  "public_upload_routes": [],
+  "input_validation": {
+    "where": [
+      "lib/api-utils.ts:3 parseJson with zod schema + 1MB limit",
+      "lib/kentong-api.ts:1669 report upload (auth CITIZEN)",
+      "lib/report-upload.ts:1-40 count/size limits + magic-byte image type check",
+      "app/api/v1/auth/register/route.ts:11 zod schema"
+    ],
+    "upload_limits": "both"
+  },
+  "outbound_calls": [
+    {
+      "file": "lib/magma/client.ts",
+      "line": 87,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "lib/magma/client.ts",
+      "line": 222,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "lib/kentong-api.ts",
+      "line": 770,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "lib/kentong-api.ts",
+      "line": 958,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    },
+    {
+      "file": "lib/ai-assistant.ts",
+      "line": 164,
+      "timeout": true,
+      "error_handled": true,
+      "response_checked": true
+    }
+  ],
+  "empty_catch_sites": [],
+  "architecture": {
+    "layers_present": [
+      "thin Next route files (app/api)",
+      "lib/kentong-api.ts route dispatcher with inline Prisma CRUD",
+      "lib/magma/* service",
+      "lib/auth.ts",
+      "lib/notifications.ts",
+      "lib/warehouse.ts helpers"
+    ],
+    "data_logic_inside_ui_or_routes": true,
+    "evidence": [
+      "lib/kentong-api.ts:933 handleGet, :1504 handlePost, :2113 handlePatch: per-path branches run Prisma queries and business rules inline and return HTTP Responses (e.g. :1669-1725 report create, :1780-1822 alert create)"
+    ]
+  },
+  "hardcoded_env_values": [],
+  "junk_committed": [
+    {
+      "path": ".vscode/mcp.json",
+      "kind": "IDE folder (content: Figma MCP server config)"
+    }
+  ],
+  "entry_points_resolve": {
+    "ok": true,
+    "broken": []
+  },
+  "semgrep": {
+    "rules_version": "semgrep 1.180.0, pinned tools/semgrep-rules",
+    "findings": [
+      {
+        "rule": "javascript.node-crypto.security.gcm-no-tag-length",
+        "file": "lib/magma/crypto.ts",
+        "line": 38,
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "osv": {
+    "db_version": "pinned offline npm db",
+    "high_or_critical_direct": []
+  },
+  "demo_url_scheme": "https",
+  "docs_dependency_scan_present": false,
+  "mistakes_checked": {
+    "I1": {
+      "result": "yes",
+      "evidence": ".env is git-tracked (git ls-files lists .env). .env:4 MAGMA secret key (eyJh...), .env:5 token encryption key, .env:6 and .env:11 sync secrets, .env:18 FCM service-account private key (---...), .env:27/.env:29 demo account passwords (demo...). Server secrets and a private key, not public-by-design keys. (.env:19 Firebase web API key alone would not count.)",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "I2": {
+      "result": "no",
+      "evidence": ".env.example lists all vars with empty values"
+    },
+    "I3": {
+      "result": "no",
+      "evidence": "all agency/write routes call authenticate(request, UserRole.AGENCY) (lib/kentong-api.ts:1507,1521,1543,1780,1823,2116); cron routes need Bearer secret (app/api/cron/magma/route.ts:24)"
+    },
+    "I4": {
+      "result": "no",
+      "evidence": "report upload lib/kentong-api.ts:1669-1671 authenticate CITIZEN; education image upload under AGENCY auth"
+    },
+    "I5": {
+      "result": "no",
+      "evidence": "zod schemas via parseJson (lib/api-utils.ts:3-80) incl. 1MB body cap; uploads limited by count/size/magic bytes lib/report-upload.ts:1-40; lat/lng bounds lib/kentong-api.ts:940-952"
+    },
+    "I6": {
+      "result": "no",
+      "evidence": "APP_URL https://github.com/wholabs/HACKATHON_TIMPECUTEAI.git is https (repo link, not a demo)"
+    },
+    "I7": {
+      "result": "no",
+      "evidence": "MAGMA calls only in server lib/magma/client.ts:87,222 and lib/kentong-api.ts:770,958; client only NEXT_PUBLIC_MAP_TILE_URL"
+    },
+    "I8": {
+      "result": "no",
+      "evidence": "osv.json: 730 packages from package-lock.json, 0 vulns"
+    },
+    "I9": {
+      "result": "yes",
+      "evidence": "README.md and docs/DEPENDENCIES.md (read fully) have licence inventory but no npm audit/osv result"
+    },
+    "I10": {
+      "result": "no",
+      "evidence": "only semgrep ERROR is gcm-no-tag-length lib/magma/crypto.ts:38 (crypto hygiene, not injection/deserialisation/TLS/CORS); no debug or wildcard CORS config"
+    },
+    "I11": {
+      "result": "no",
+      "evidence": "lib/magma/sync.ts:212-222 per-endpoint try/catch records error; lib/kentong-api.ts:809,986 return 503; lib/ai-assistant.ts:188 returns 502"
+    },
+    "I12": {
+      "result": "no",
+      "evidence": "AbortSignal.timeout(15_000) lib/magma/client.ts:92,230, lib/kentong-api.ts:775,963; AbortController 20s lib/ai-assistant.ts:160-161"
+    },
+    "I13": {
+      "result": "no",
+      "evidence": "Read every catch in app/ and lib/. Server: lib/kentong-api.ts:809 and :986 return 503 with message; :1813 conflict or rethrow; :124 and lib/api-utils.ts:87 are URL validation returning false (reject); lib/ai-assistant.ts:68/188/206 return 503/502; lib/magma/sync.ts:221/284 record error in DB; app/api/cron/magma/route.ts:36 and cron/notifications/route.ts:25 return 502; app/api/dashboard/route.ts:78 console.error + error response; lib/magma/client.ts:141 token-format fallback (uses configured token, not data). Client: fetchJson JSON-parse catches rethrow (citizen-feature-screen.tsx:169, agency-feature-screen.tsx:305, auth-screen.tsx:88); data loaders set visible error state (home-screen.tsx:384/404, citizen-feature-screen.tsx:220, agency-feature-screen.tsx:336, dashboard.tsx:297); map load catches show error (disaster-map.tsx:196, agency-feature-screen.tsx:557); home-screen.tsx:295 .json().catch(()=>({})) only on an already-failed logout, then throws visible error; startup-loading-screen.tsx:31 is video autoplay (best-effort). No swallow that serves empty/fake data.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "I14": {
+      "result": "no",
+      "evidence": "MAGMA responses zod-parsed lib/magma/client.ts:246, lib/kentong-api.ts:785-799; AI response providerResponseSchema.safeParse lib/ai-assistant.ts:212; monitoring uses typeof guards lib/magma/monitoring.ts:19-36"
+    },
+    "I15": {
+      "result": "yes",
+      "evidence": "lib/kentong-api.ts (2592 lines) is the route dispatcher (handleGet :933, handlePost :1504) with Prisma CRUD and business rules inline in path branches (e.g. :1669-1725, :1780-1822); separate services exist only for MAGMA/auth/notifications"
+    },
+    "I16": {
+      "result": "yes",
+      "evidence": "app/components/kentong/agency-feature-screen.tsx 5369 lines, ~5218 non-blank non-comment lines = ~32% of 16260 scc TypeScript code lines"
+    },
+    "I17": {
+      "result": "yes",
+      "evidence": ".vscode/mcp.json committed (IDE folder; its content is Figma MCP config, borderline with AI-tool exemption). loading screen.mp4 is read by app/api/startup-loading-video/route.ts:5 so not junk"
+    },
+    "I18": {
+      "result": "no",
+      "evidence": "MAGMA base URL from env with fallback lib/magma/client.ts:61-62; tile URL from NEXT_PUBLIC_MAP_TILE_URL; other URLs are public OSM/BNPB/gstatic endpoints"
+    },
+    "I19": {
+      "result": "no",
+      "evidence": "package-lock.json present, most deps pinned exactly in package.json"
+    },
+    "I20": {
+      "result": "no",
+      "evidence": "package.json scripts point to existing files (prisma/seed.ts, scripts/obtain-magma-token.ts, tests/*.test.ts); '@/*' alias resolves via tsconfig.json paths"
+    }
+  },
+  "practices_checked": {
+    "P1": {
+      "result": "no",
+      "evidence": "Only login limit: lib/auth.ts:145 checkLoginRateLimit used at app/api/v1/auth/login/route.ts:29. lib/magma/rate-limit.ts is outbound MAGMA throttling. General API dispatcher app/api/v1/[...path]/route.ts -> lib/kentong-api.ts:2564 has no limit.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P2": {
+      "result": "yes",
+      "evidence": "next.config.ts:4-22 headers() sets X-Content-Type-Options, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy (+HSTS in production) for '/:path*' in the deployed Next app; CSRF same-origin guard on non-GET at lib/kentong-api.ts:2568-2570 (isSameOriginRequest lib/api-utils.ts:82-90).",
+      "reaudit_2026_12_14": "final rules; old=yes;"
+    },
+    "P3": {
+      "result": "yes",
+      "evidence": "zod schemas via parseJson lib/api-utils.ts:3-80 used in route handlers e.g. app/api/v1/auth/login/route.ts:13-26, lib/kentong-api.ts:2585"
+    },
+    "P4": {
+      "result": "no",
+      "evidence": "No central error handler: app/api/v1/[...path]/route.ts:6-10 dispatch and lib/kentong-api.ts:2564-2576 handleKentongApi have no try/catch; no app/error or instrumentation file; only logging is a single console.error at app/api/dashboard/route.ts:79; no logger.",
+      "reaudit_2026_12_14": "final rules; old=no;"
+    },
+    "P5": {
+      "result": "yes",
+      "evidence": "tests/*.test.ts: 25 node:test cases, 86 assert.* calls, import own code (lib/api-utils, lib/magma/*, app/api/v1/auth/register/route, lib/warehouse, lib/report-upload)"
+    },
+    "P6": {
+      "result": "no",
+      "evidence": "no .github/workflows or other CI file in git ls-files; eslint config only"
+    },
+    "P7": {
+      "result": "no",
+      "evidence": "no health/readiness route under app/api (grep health/ready: none)"
+    }
+  },
+  "unlisted": [
+    "semgrep gcm-no-tag-length lib/magma/crypto.ts:38 (decipher without explicit authTagLength)",
+    "GET /api/v1/magma/location (lib/kentong-api.ts:937-997) is unauthenticated and proxies a MAGMA public endpoint per request, letting anyone consume the app's MAGMA request budget",
+    "Unused Stitch design HTML mockups committed under app/stitch_design_prompt_kentong_mobile/ (24 files, 4580 HTML lines)",
+    ".gitignore has '/env' instead of '.env' (root cause of committed .env)",
+    "AGENTS.md is the Next.js auto-generated agent instruction block (not grader-directed); ignored"
+  ],
+  "flags": [
+    "CRITICAL-SECURITY",
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "CRITICAL-SECURITY: real MAGMA App ID/Secret Key, FCM service-account private key, Firebase API key, sync secrets and demo passwords in git-tracked .env (values not copied).",
+    "PROPRIETARY: Firebase Cloud Messaging (lib/notifications.ts, lib/firebase-messaging.ts, gstatic SDK in app/firebase-messaging-sw.js/route.ts:16-17); docs/DEPENDENCIES.md acknowledges FCM is proprietary and optional, no approval documented.",
+    "Shallow clone: history not verifiable.",
+    "I17 rests only on .vscode/mcp.json; if the juror treats it as AI-tool config (exempt), score becomes 4.",
+    "I16 code-line count approximated (non-blank, non-// lines) because scc.json has no per-file breakdown; margin is large (5218 vs 4065 threshold)."
+  ],
+  "deploy_part": "no deploy config (no vercel.json/railway.json/render.yaml/netlify.toml/fly.toml/Procfile/Dockerfile/compose tracked; README only covers 'npm run db:deploy' and a scheduler note at README.md:130). Single Next.js fullstack app at repo root, so that part counts."
+}

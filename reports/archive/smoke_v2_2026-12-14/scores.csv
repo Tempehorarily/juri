@@ -1,0 +1,11 @@
+row,live_row,team,folder,Nilai Implementasi,mistakes,practices,flags,confidence
+2,2,GEO-SIGAP AI,2_Inkayns__geo-sigap-hackathon-2026,3,"I3,I9,I16,I17","P4,P7",CRITICAL-SECURITY,medium
+3,3,Rintis Kode,3_akhdansh1__siagamagma,8,I8,"P2,P3,P5,P7",,high
+4,4,Jos Gandos,4_MHAFIDR__magma-hackaton-jos-gandos,5,I16,P4,,medium
+5,5,Mesosfer,5_Mesosfer-AI__SIGAP,9,,"P3,P4,P5,P7",,high
+6,6,Magma Mia!,6_wise78__rantai-siaga,10,,"P1,P2,P3,P5,P7",,high
+7,7,"你承諾的免費資料在哪裡",7_arkha10__NETRA-SIAGA,7,"I1,I17,I20","P2,P3,P4,P5,P7","CRITICAL-SECURITY,UNLISTED",medium
+8,8,"Let Lumpoe",8_drive,3,"I3,I5,I12,I13","P4,P7","CRITICAL-SECURITY;PROPRIETARY;MOCK-DATA;NO-HISTORY",medium
+9,9,"Tim Mundur",9_Maetrea-Hub__Geo-Sentinel,9,"I13","P1,P2,P3,P4,P5,P7",,high
+10,10,"USU Sang Puncak",10_secretone12__puncak-siaga,10,,"P1,P2,P3,P4,P7",,medium
+11,11,"tel-iseng",11_theepar__tel-iseng,10,,"P1,P2,P3,P4,P5,P6,P7","NO-HISTORY,PROPRIETARY",medium

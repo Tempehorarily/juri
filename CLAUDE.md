@@ -1,0 +1,91 @@
+# CLAUDE.md — single source of truth (Juri Kode, aspect Implementasi, juror Toni)
+
+> **Per-team scoring subagent?** Follow `tools/agent_prompt.md` only and stop reading here.
+
+Project: scoring MAGMA API Hackathon 2026 submissions as **Juri Kode**. Toni scores **Implementasi** for every team. Do not write anything online, never run submitted code, never store demo logins. Scores are never written in this file: see `reports/scores.csv`.
+
+## Read in this order
+1. `AGENTS.md`: shared rules (limits, evidence, flags, report and CSV format).
+2. `aspects/implementasi.md`: formula, facts fields, reading set, I1-I20, P1-P7, stack equivalents. **Section 10 lists every ruling.**
+3. `aspects/checks.md`: regulation checks (for flags).
+4. `tools/agent_prompt.md`: the exact per-team instructions, which hold the rulings in short form.
+`aspects/api.md`, `keberlanjutan.md`, `dokumentasi.md` are drafts for other jurors. Do not score them.
+
+## Decisions (do not re-ask)
+- One juror scores one aspect for all teams, independently. Whole numbers 0-10. 0 only for a blank source URL or one still unreachable after one retry. Weights and the combined score come later.
+- **Score = 5 + min(P, 5) - M**, limited to 1..10. M = proven mistakes (1 point each, once per team). P = practices with a `file:line` that was read.
+- A mistake that overlaps another aspect is deducted here too. Within this aspect, one root cause counts once.
+- Static review only; static tools via `nix-shell`, pinned, same command for every team. Latest commit as pulled. Output is local only (`reports/`). FIFO in sheet order.
+- Rulings of 14 Dec 2026, all written into `aspects/implementasi.md` §10 and `tools/agent_prompt.md`:
+  - I8 counts transitive runtime vulnerabilities, not dev-only ones.
+  - I16 needs one own logic file over 800 scc code lines, in a language that is at least 25% of the team's own code. The 25% is the language's share, not the file's (clarified after the full run; applied to all teams with `scc --by-file`).
+  - I17 excludes videos, docs PDFs and data files; built APKs and source zips count.
+  - I18 covers only environment-specific values: not public endpoints, not allowlists, not overridable values.
+  - I19 is checked per runtime part.
+  - I20 includes an own module that is imported but missing.
+  - I1 includes a real password hard-coded in client code, and a real working demo login published in a README/docs (the safe channel was the Google Form). Browser keys that are public by design (map tiles, Cesium, Mapbox `pk.`, Firebase web config) are not I1. (v4 refinement)
+  - I7 does not cover public MAGMA WMS tiles.
+  - I13 (narrowed in the v4 refinement): only a swallow that hides a failure, so the user or API client gets empty/default/fake data as if it were real. Best-effort side work is not I13. A yes cites the catch line and the line where the result reaches the user.
+  - P1 needs a limit on the general API (login-only does not count).
+  - P2 needs headers in app code or in a deploy config that is actually used.
+  - P4 accepts console logging together with a real central handler.
+  - P1, P2 and P4 count only in the part that runs the live app (deploy config named in the evidence; with no deploy config, any wired-up runnable part). (v4 refinement)
+  - Severity is never weighted: every mistake is 1 point. A severe one gets a flag for the committee, not an extra deduction.
+  - P5 needs real tests (5+ cases, 10+ assertions).
+- UNLISTED (no point): `unwrap()`/`!!`/Dart `!`; AI-tool folders; docs that claim a clean scan.
+- Proprietary services: flag `PROPRIETARY` only; the policy comes later. Disqualification is the committee's decision: raise `DISQUALIFY-REVIEW` with evidence.
+
+## Rows and folders
+- `source_code/<row>_<owner>__<repo>` (shallow git) or `<row>_drive` (Drive). `<row>` = original sheet row. **live_row = row** up to 15 and **row − 1** from 17 on (junk row 16 was deleted). There is no folder 16.
+- Multi-part teams are one team: 66 (be/fe/mobile), 76 (FE+BE), 89, 103, 104 (two owners).
+- Drive zips were extracted to `<folder>/<zipname>_extracted/` (25 → `25_drive/_extracted/`, 33 has a nested zip). `tools/teams_27plus.csv` lists the scan dirs.
+- Special rows:
+  - 7: odd team name; the app URL cell says "Juri Konten".
+  - 17: sheet columns shifted.
+  - 25: scored from the full zip in the team's own Drive folder.
+  - 65: `clips.id` link resolved to the 66 repos.
+  - 109: the Windows zip needed `chmod`.
+- **Row 55** (Semar Muda, `github.com/williamu04/siagalawu`): 404, re-checked once on 14 Dec 2026, still unreachable, so it scores 0 (flag SOURCE-UNREACHABLE).
+- Team list: the CSV export `https://docs.google.com/spreadsheets/d/1ZrDuy4i0sft2Rsd3Iu1uvX2MEOUkEFXFqhRvd4adHcw/export?format=csv`. Keep only team, app URL, source URL and timestamp, in a scratch folder. Columns G and H hold logins: never copy them. More notes in `agent.md`.
+
+## Tools
+- `tools/run_tools.sh <dir> <slug>` runs gitleaks (2 MB cap, 300 s), scc, semgrep (ERROR only, `tools/semgrep-rules` @ `42b26ef1bb1f6335270e25cc27133deb16edd416`) and osv-scanner (offline). Run it inside `nix-shell -p gitleaks semgrep scc osv-scanner`.
+- Batch runners: `tools/run_batch.sh <folder>...` and `tools/run_27plus.sh` (reads `tools/teams_27plus.csv`, skips folders already done). Use `run_in_background`, not `nohup`.
+- `tools/summarize.py <slug>` (`python3 -I`, run from the project root) and `tools/survey.sh <dir>`.
+- Hints only (read the line before using it as evidence): `tools/catches.sh` (I13), `tools/timeouts.sh` (I12), `tools/practices.sh`.
+- `tools/reaudit_prompt.md` + `tools/apply_reaudit.py <folder>...`: re-check only I1, I13, P1, P2, P4 under the final rules and merge them into facts and scores.csv.
+- `tools/check_facts.py <folder>...`: mechanical check that all keys are present, every yes has a `file:line`, and the score matches the formula.
+- Versions: gitleaks 8.30.1, semgrep 1.180.0, scc 4.1.0, osv-scanner 2.7.0 (recorded in `reports/tools.json`).
+
+## Workflow (per batch)
+1. Tools first (background).
+2. One general-purpose subagent per team, **at most 10 at a time**. Prompt: "Read and follow exactly: ROOT/tools/agent_prompt.md" plus TEAM, FOLDER, FOLDERS, SCAN_DIRS, ROW_ORIGINAL, LIVE_ROW, APP_URL, SOURCE_URL.
+3. After each wave:
+   - run `check_facts.py`;
+   - open every yes for I1, I3, I4, I7 and I10 by hand, and every P1, P2 and P4;
+   - update `reports/scores.csv`, sorted by row.
+4. Double-score about 10% of teams with a fresh subagent and resolve every difference by reading the code. If a rule's wording changes, re-check that item on **all** teams.
+5. A new ruling is applied to every team, never to only some. Archive old results in `reports/archive/` first.
+6. Finish with the outlier review (`aspects/implementasi.md` §7) and the row 55 re-check. Toni pastes the score column into the sheet by hand.
+
+## Status (14 Dec 2026)
+- Folders 2-26 (24 teams): smoke test v3 done; summary in `reports/smoke_test_v3_2026-12-14.md`.
+- Smoke test v4 = folders 27-54 (28 teams): done; summary in `reports/smoke_test_v4_2026-12-14.md`. Double-scored rows 29, 37 (identical) and 31 (one I5 difference, kept run A).
+- Last rule refinement: decided (rulings above, marked v4). Rules are now **frozen**. Applying them to rows 2-54 by a **targeted re-audit** of I1, I13, P1, P2 and P4 only (`tools/reaudit_prompt.md`, outputs `reports/reaudit/`, merged by `tools/apply_reaudit.py`). Pre-re-audit state is archived in `reports/archive/pre_reaudit_2026-12-14/`.
+- Re-audit of rows 2-54: **done** (`reports/reaudit_summary_2026-12-14.md`). I13 now fires in 42% of teams (was 77%); 19 scores changed; mean 5.87.
+- Full run on folders 56-109 (54 teams, frozen rules): **done** (`reports/full_run_v5_2026-12-14.md`). Hand-check changes: row 67 3→2 (single-route header is not P2). Double-scored 57, 63, 74, 91, 95, 106: same final score in all six (row 91 I18 difference resolved by the public-endpoint ruling).
+- Row 55 re-checked 14 Dec 2026: still 404, so it scores **0** (`reports/55_williamu04__siagalawu.md`).
+- `reports/scores.csv` is complete: 107 teams (rows 2-109, no 16), cross-checked against every facts file. `reports/tools.json` is written.
+- Outlier review done. Open question for Toni: small apps (about 1k lines) can score the same as about 80k-line apps, because the checklist counts mistakes, not mistakes per amount of code. No score has been changed for this.
+- First-half consistency check (rows 11, 24, 26, 39, 47) done: row 11 10→8. It exposed two readings of I16; Toni ruled language share ≥25%, and this was applied to all teams (23 gained I16; archive `reports/archive/pre_i16_2026-12-14/`). Mean is now 5.58; I16 fires in 71% of teams.
+- Next: Toni pastes the score column into the sheet by hand.
+
+## Lessons
+- Grep is a hint, not evidence: names are reused, and config values may be unused.
+- 25 parallel subagents hit the usage limit, so keep it to 10 per wave.
+- Two runs can disagree on borderline items, so double-score a sample.
+- Never put scores in a file that subagents load.
+
+## Environment
+- Drive downloads used `gdown` in a venv. The system `zstd` is broken: use `tar -czf`. The USB drive `/run/media/toni/BAROKAH/` is exFAT (no symlinks); a broken 4 KB `.tar.zst` there can be deleted.
+- If anything here conflicts with Toni's newest instruction, follow Toni and update this file.

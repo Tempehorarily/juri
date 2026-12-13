@@ -32,3 +32,8 @@ Deploy part: Single Next.js app (source_code/25_drive/_extracted/SRAWUNG_CODE-ma
 ## I12 strict re-audit (14 Dec 2026)
 I12 changed no -> yes: yes: SRAWUNG_CODE-main/public/sw.js:45 `const res = await fetch(req)` in cacheFirst(), which the service-worker fetch handler uses for every tile.openstreetmap.org request (sw.js:60-61); explicit team-code fetch to an external host with no AbortSignal/timeout (browser fetch has no default). SW registered at src/components/PwaRegister.tsx:8. All server-side external calls are timed: magma-client.ts:172/175, 388-393, 487/491; cap-feed.ts:46; osm-client.ts:84/91; osm-tiles.ts:47/49; route-support.ts:96/100; route-zoning.ts:408/410; app/api/wms/route.ts:68-69; scripts/refresh_snapshot.ts:85.
 **Nilai Implementasi: 4 -> 3.**
+
+
+## I12 strict re-audit (14 Dec 2026)
+I12 changed yes -> no: no: only untimed external call is a tile/asset pass-through (service worker or per-tile map protocol), excluded by the tile ruling; see notes. All other external calls are timed (see the sweep evidence in notes).
+**Nilai Implementasi: 3 -> 4.**

@@ -245,9 +245,9 @@
       "evidence": "magma.py:82-90,103-116,125-132 HttpError->MagmaError, status checks; sync.py:43-44 catches+logs; app.py:119-124 503"
     },
     "I12": {
-      "result": "yes",
-      "evidence": "frontend/sw.js:64 (tileCacheFirst): the service worker (registered at frontend/js/app.js:118) explicitly fetch()es external hosts routed to it at frontend/sw.js:75 (*.tile.openstreetmap.org tiles, magma.esdm.go.id/storage/, vsi.esdm.go.id/data/api/files/) with no signal/AbortController timer; browser fetch has no default timeout, so per clarification (b) an explicit SW fetch of external tiles without a timer is I12. Backend calls are all timed: runtime.py:136-139 (Worker fetch with AbortController + setTimeout), runtime.py:161,183 (httpx timeout), callers magma.py:84,105,127 and wms.py:86,162 pass timeout 15/20. Other browser fetches (app.js:134,146, papan.js:51,87,94,135) go to the team's own /api.",
-      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no; Strict ruling clarification (b): explicit service-worker fetch of external OSM/MAGMA tiles and files without a timer-based timeout counts; the earlier run checked only the backend."
+      "result": "no",
+      "evidence": "no: only untimed external call is a tile/asset pass-through (service worker or per-tile map protocol), excluded by the tile ruling; see notes. All other external calls are timed (see the sweep evidence in notes).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=yes; Toni ruling: tile pass-through is not I12"
     },
     "I13": {
       "result": "no",

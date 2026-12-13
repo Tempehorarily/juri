@@ -1,8 +1,8 @@
 {
   "folder": "95_ammarzhrn__sigap-magma",
-  "result": "yes",
-  "evidence": "public/sw.js:92 service worker explicitly fetch(request) for external map tiles (openstreetmap.org, opentopomap.org, eox.at, arcgisonline.com per isMapTileRequest at :24-31) with no AbortController/timeout; the SW is registered in src/app/layout.tsx:64. Timed server calls: magmaClient.ts:116 fetchWithTimeout, hazardsServer.ts:69, api/route/route.ts:157 AbortSignal.timeout, api/magma/wms/route.ts:79, api/og/route.tsx:144.",
+  "result": "no",
+  "evidence": "no: only untimed external call is a tile/asset pass-through (service worker or per-tile map protocol), excluded by the tile ruling; see notes. All other external calls are timed (see the sweep evidence in notes).",
   "old": "no",
-  "reason_if_changed": "Strict ruling clarification (b): explicit fetch of external map tiles in a service worker with no timer-based timeout is I12; earlier run checked only the server routes.",
-  "notes": ""
+  "reason_if_changed": "Toni ruling: tile pass-through is not I12",
+  "notes": "TONI RULING (14 Dec 2026, tile class): a tile/CDN request passed through by a service worker or a per-tile map protocol is driven by the browser/map library and is not I12. Was yes on: public/sw.js:92 service worker explicitly fetch(request) for external map tiles (openstreetmap.org, opentopomap.org, eox.at, arcgisonline.com per isMapTileRequest at :24-31) with no AbortController/timeout; the SW is registered in src/app/layout.tsx:64. Timed server calls: magmaClient.ts:116 fetchWi"
 }

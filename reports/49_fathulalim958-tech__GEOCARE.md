@@ -36,3 +36,8 @@ Toni ruled that I16 means: an own logic file over 800 scc code lines, in a langu
 ## I12 strict re-audit (14 Dec 2026)
 I12 changed no -> yes: src/components/map/hypsometricProtocol.ts:161 browser fetch directly to external https://s3.amazonaws.com/elevation-tiles-prod/terrarium tiles (:160) inside a custom maplibre protocol handler registered by the team (wired in GeologicalMapCanvas.tsx:98 and SimulatorMapCanvas.tsx:145); the only signal is maplibre's tile-cancel abortController, no timer, and browser fetch has no default timeout. All server-side external calls are timed: services/magma/http.ts:73/134 (https.request timeout :86/:147), openSky.ts:125/270/431 (AbortSignal.timeout :134/:276/:437), orchestrator.ts:302/369 (controller with 16s timer :298, signal :381), geographicDataService.ts:13 (6.5s), flights/metadata/route.ts:49 (6s), simulator/analyze/route.ts:145 (7s), weather/wind/route.ts:117 (8s), geocode/reverse/route.ts:43 (5s).
 **Nilai Implementasi: 2 -> 1.**
+
+
+## I12 strict re-audit (14 Dec 2026)
+I12 changed yes -> no: no: only untimed external call is a tile/asset pass-through (service worker or per-tile map protocol), excluded by the tile ruling; see notes. All other external calls are timed (see the sweep evidence in notes).
+**Nilai Implementasi: 1 -> 2.**

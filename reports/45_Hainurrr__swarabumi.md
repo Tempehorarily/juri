@@ -28,3 +28,8 @@ Deploy part: Root Laravel app on Heroku: Procfile:1 'web: vendor/bin/heroku-php-
 ## I12 strict re-audit (14 Dec 2026)
 I12 changed no -> yes: yes: public/sw.js:131 fetch(request) for unpkg.com Leaflet CDN assets (hostname check :124) in a cache-first handler with no timer; browser fetch has no default timeout. Same class as row 25 (service-worker passthrough to an external host).
 **Nilai Implementasi: 7 -> 6.**
+
+
+## I12 strict re-audit (14 Dec 2026)
+I12 changed yes -> no: no: only untimed external call is a tile/asset pass-through (service worker or per-tile map protocol), excluded by the tile ruling; see notes. All other external calls are timed (see the sweep evidence in notes).
+**Nilai Implementasi: 6 -> 7.**

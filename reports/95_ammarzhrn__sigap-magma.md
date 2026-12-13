@@ -16,3 +16,8 @@ Unlisted: MAGMA secret sent as login URL query params (magmaClient.ts:152-154); 
 ## I12 strict re-audit (14 Dec 2026)
 I12 changed no -> yes: public/sw.js:92 service worker explicitly fetch(request) for external map tiles (openstreetmap.org, opentopomap.org, eox.at, arcgisonline.com per isMapTileRequest at :24-31) with no AbortController/timeout; the SW is registered in src/app/layout.tsx:64. Timed server calls: magmaClient.ts:116 fetchWithTimeout, hazardsServer.ts:69, api/route/route.ts:157 AbortSignal.timeout, api/magma/wms/route.ts:79, api/og/route.tsx:144.
 **Nilai Implementasi: 4 -> 3.**
+
+
+## I12 strict re-audit (14 Dec 2026)
+I12 changed yes -> no: no: only untimed external call is a tile/asset pass-through (service worker or per-tile map protocol), excluded by the tile ruling; see notes. All other external calls are timed (see the sweep evidence in notes).
+**Nilai Implementasi: 3 -> 4.**

@@ -267,9 +267,9 @@
       "evidence": "src/magma.js:112-121,166-175 try/catch with log; 401/403/429/!ok handled 177-190; client app.js:1257-1259 catch sets keadaan gagal"
     },
     "I12": {
-      "result": "yes",
-      "evidence": "yes: public/sw.js:226-235 tanganiTile() fetches tile.openstreetmap.org tiles (HOST_TILE sw.js:35, strategy at :97) via sw.fetch (:299) with no timer; only the API strategy races a timeout (:262). Same class as row 25 (service-worker passthrough of external tiles).",
-      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no; juror consistency check: SW/tile class"
+      "result": "no",
+      "evidence": "no: only untimed external call is a tile/asset pass-through (service worker or per-tile map protocol), excluded by the tile ruling; see notes. All other external calls are timed (see the sweep evidence in notes).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=yes; Toni ruling: tile pass-through is not I12"
     },
     "I13": {
       "result": "no",

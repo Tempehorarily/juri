@@ -20,3 +20,8 @@ Confidence: high   Not verified: test pass status (not run), runtime behaviour o
 ## I12 strict re-audit (14 Dec 2026)
 I12 changed no -> yes: yes: public/sw.js:226-235 tanganiTile() fetches tile.openstreetmap.org tiles (HOST_TILE sw.js:35, strategy at :97) via sw.fetch (:299) with no timer; only the API strategy races a timeout (:262). Same class as row 25 (service-worker passthrough of external tiles).
 **Nilai Implementasi: 9 -> 8.**
+
+
+## I12 strict re-audit (14 Dec 2026)
+I12 changed yes -> no: no: only untimed external call is a tile/asset pass-through (service worker or per-tile map protocol), excluded by the tile ruling; see notes. All other external calls are timed (see the sweep evidence in notes).
+**Nilai Implementasi: 8 -> 9.**

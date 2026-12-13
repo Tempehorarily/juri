@@ -240,9 +240,9 @@
       "evidence": "all outbound calls wrapped: magmaClient.ts:117-129, hazardsServer.ts:662 allSettled, route/route.ts:276, wms/route.ts:107"
     },
     "I12": {
-      "result": "yes",
-      "evidence": "public/sw.js:92 service worker explicitly fetch(request) for external map tiles (openstreetmap.org, opentopomap.org, eox.at, arcgisonline.com per isMapTileRequest at :24-31) with no AbortController/timeout; the SW is registered in src/app/layout.tsx:64. Timed server calls: magmaClient.ts:116 fetchWithTimeout, hazardsServer.ts:69, api/route/route.ts:157 AbortSignal.timeout, api/magma/wms/route.ts:79, api/og/route.tsx:144.",
-      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no; Strict ruling clarification (b): explicit fetch of external map tiles in a service worker with no timer-based timeout is I12; earlier run checked only the server routes."
+      "result": "no",
+      "evidence": "no: only untimed external call is a tile/asset pass-through (service worker or per-tile map protocol), excluded by the tile ruling; see notes. All other external calls are timed (see the sweep evidence in notes).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=yes; Toni ruling: tile pass-through is not I12"
     },
     "I13": {
       "result": "yes",

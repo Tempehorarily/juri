@@ -345,9 +345,9 @@
       "evidence": "MAGMA errors handled with stale cache/mock fallback client.ts:668-700, 807-830; route try/catch geology/route.ts:76, wms/route.ts:175; openSky.ts:609"
     },
     "I12": {
-      "result": "yes",
-      "evidence": "src/components/map/hypsometricProtocol.ts:161 browser fetch directly to external https://s3.amazonaws.com/elevation-tiles-prod/terrarium tiles (:160) inside a custom maplibre protocol handler registered by the team (wired in GeologicalMapCanvas.tsx:98 and SimulatorMapCanvas.tsx:145); the only signal is maplibre's tile-cancel abortController, no timer, and browser fetch has no default timeout. All server-side external calls are timed: services/magma/http.ts:73/134 (https.request timeout :86/:147), openSky.ts:125/270/431 (AbortSignal.timeout :134/:276/:437), orchestrator.ts:302/369 (controller with 16s timer :298, signal :381), geographicDataService.ts:13 (6.5s), flights/metadata/route.ts:49 (6s), simulator/analyze/route.ts:145 (7s), weather/wind/route.ts:117 (8s), geocode/reverse/route.ts:43 (5s).",
-      "i12_ruling_2026_12_14": "strict I12 re-audit; old=no; Earlier run checked only server calls; the browser's explicit fetch to the external S3 terrarium DEM tiles in team code has no timeout, and the strict ruling counts browser calls directly to external services."
+      "result": "no",
+      "evidence": "no: only untimed external call is a tile/asset pass-through (service worker or per-tile map protocol), excluded by the tile ruling; see notes. All other external calls are timed (see the sweep evidence in notes).",
+      "i12_ruling_2026_12_14": "strict I12 re-audit; old=yes; Toni ruling: tile pass-through is not I12"
     },
     "I13": {
       "result": "no",

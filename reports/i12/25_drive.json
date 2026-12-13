@@ -1,8 +1,8 @@
 {
   "folder": "25_drive",
-  "result": "yes",
-  "evidence": "yes: SRAWUNG_CODE-main/public/sw.js:45 `const res = await fetch(req)` in cacheFirst(), which the service-worker fetch handler uses for every tile.openstreetmap.org request (sw.js:60-61); explicit team-code fetch to an external host with no AbortSignal/timeout (browser fetch has no default). SW registered at src/components/PwaRegister.tsx:8. All server-side external calls are timed: magma-client.ts:172/175, 388-393, 487/491; cap-feed.ts:46; osm-client.ts:84/91; osm-tiles.ts:47/49; route-support.ts:96/100; route-zoning.ts:408/410; app/api/wms/route.ts:68-69; scripts/refresh_snapshot.ts:85.",
+  "result": "no",
+  "evidence": "no: only untimed external call is a tile/asset pass-through (service worker or per-tile map protocol), excluded by the tile ruling; see notes. All other external calls are timed (see the sweep evidence in notes).",
   "old": "no",
-  "reason_if_changed": "Earlier run checked only server-side fetches and missed the service worker's explicit re-fetch of external OSM tiles at public/sw.js:45.",
-  "notes": "BORDERLINE: the SW only passes through a tile request the map library already made, but it is an explicit fetch in team code, so the strict ruling ('no explicit call in team code' is the only tile exception) makes it yes. Toni may want to confirm."
+  "reason_if_changed": "Toni ruling: tile pass-through is not I12",
+  "notes": "BORDERLINE: the SW only passes through a tile request the map library already made, but it is an explicit fetch in team code, so the strict ruling ('no explicit call in team code' is the only tile exception) makes it yes. Toni may want to confirm. TONI RULING (14 Dec 2026, tile class): a tile/CDN request passed through by a service worker or a per-tile map protocol is driven by the browser/map library and is not I12. Was yes on: yes: SRAWUNG_CODE-main/public/sw.js:45 `const res = await fetch(req)` in cacheFirst(), which the service-worker fetch handler uses for every tile.openstreetmap.org request (sw.js:60-61); explicit team-code fetch to an external host with no AbortSignal/timeout (browser fetch has no default). SW regis"
 }

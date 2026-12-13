@@ -23,7 +23,7 @@ Project: scoring MAGMA API Hackathon 2026 submissions as **Juri Kode**. Toni sco
   - I18 covers only environment-specific values: not public endpoints, not allowlists, not overridable values.
   - I19 is checked per runtime part.
   - I20 includes an own module that is imported but missing.
-  - I12 is strict (after top-team double scoring): any own call to an external service with no timeout, rare/fallback/optional included; a manual token helper run by hand is excluded; explicit tile/asset fetches in team code count (class (b), pending confirmation).
+  - I12 is strict (after top-team double scoring): any own call to an external service with no timeout, rare/fallback/optional included; a manual token helper run by hand is excluded; a tile/CDN pass-through in a service worker or per-tile map protocol is NOT I12, but a loader the feature awaits (DEM, offline package, model download) is (Toni ruling).
   - I1 includes a real password hard-coded in client code, and a real working demo login published in a README/docs (the safe channel was the Google Form). Browser keys that are public by design (map tiles, Cesium, Mapbox `pk.`, Firebase web config) are not I1. (v4 refinement)
   - I7 does not cover public MAGMA WMS tiles.
   - I13 (narrowed in the v4 refinement): only a swallow that hides a failure, so the user or API client gets empty/default/fake data as if it were real. Best-effort side work is not I13. A yes cites the catch line and the line where the result reaches the user.
@@ -79,10 +79,10 @@ Project: scoring MAGMA API Hackathon 2026 submissions as **Juri Kode**. Toni sco
 - `reports/scores.csv` is complete: 107 teams (rows 2-109, no 16), cross-checked against every facts file. `reports/tools.json` is written.
 - Outlier review done. Open question for Toni: small apps (about 1k lines) can score the same as about 80k-line apps, because the checklist counts mistakes, not mistakes per amount of code. No score has been changed for this.
 - First-half consistency check (rows 11, 24, 26, 39, 47) done: row 11 10→8. It exposed two readings of I16; Toni ruled language share ≥25%, and this was applied to all teams (23 gained I16; archive `reports/archive/pre_i16_2026-12-14/`). Mean is now 5.58; I16 fires in 71% of teams.
-- Top-team double scoring done (all 9s and 10s): row 13 9→8 (I12), row 59 9→10 (I13 not proven). That exposed uneven I12 calls; Toni ruled **I12 strict**, and I12 was re-audited for all 106 teams (`tools/i12_prompt.md`, `reports/i12/`, `tools/apply_i12.py`, archive `reports/archive/pre_i12_2026-12-14/`). I12 now fires in 35 teams; 9 scores changed; mean 5.50. Open: Toni to confirm class (b), external tile/asset fetches in team service workers or map protocols (rows 25, 45, 49, 72, 81, 92, 95, 102).
+- Top-team double scoring done (all 9s and 10s): row 13 9→8 (I12), row 59 9→10 (I13 not proven). That exposed uneven I12 calls; Toni ruled **I12 strict**, and I12 was re-audited for all 106 teams (`tools/i12_prompt.md`, `reports/i12/`, `tools/apply_i12.py`, archive `reports/archive/pre_i12_2026-12-14/`). Toni then ruled tile pass-through (service worker / per-tile map protocol) is not I12; awaited loaders are. Net sweep effect: rows 9 9→8, 72 7→6, 92 8→7.
 - Committee note written: `reports/committee_note_2026-12-14.md` (DISQUALIFY-REVIEW, CRITICAL-SECURITY, MOCK-DATA, partial source, PROPRIETARY list).
 - Paste column: `python3 -I tools/paste_column.py` writes `reports/paste_column.txt` (sheet rows 2..108) and `reports/paste_check.tsv`. Rerun it after any score change.
-- Next: Toni confirms class (b), then pastes `reports/paste_column.txt` into the sheet by hand.
+- Next: Toni pastes `reports/paste_column.txt` into the sheet by hand.
 
 ## Lessons
 - Grep is a hint, not evidence: names are reused, and config values may be unused.

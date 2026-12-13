@@ -9,7 +9,13 @@ Project: scoring MAGMA API Hackathon 2026 submissions as **Juri Kode**. Toni sco
 2. `aspects/implementasi.md`: formula, facts fields, reading set, I1-I20, P1-P7, stack equivalents. **Section 10 lists every ruling.**
 3. `aspects/checks.md`: regulation checks (for flags).
 4. `tools/agent_prompt.md`: the exact per-team instructions, which hold the rulings in short form.
-`aspects/api.md`, `keberlanjutan.md`, `dokumentasi.md` are drafts for other jurors. Do not score them.
+`aspects/api.md` and `keberlanjutan.md` are drafts for other jurors. Do not score them.
+
+## NEXT ASPECT: Dokumentasi (decided by Toni, 14 Dec 2026)
+- Implementasi is **finished and frozen**. Do not change its rules, facts, `reports/scores.csv` or `tools/agent_prompt.md`.
+- Toni now also scores **Dokumentasi** (sheet column "Nilai dokumentasi"). The starting point is the draft `aspects/dokumentasi.md`. It is not yet in the 5 + P − M model, and Toni must decide the model and the item list before any team is scored.
+- Reuse the Implementasi machinery and lessons, with separate files: a `dok_` prefix (e.g. `tools/dok_agent_prompt.md`, `reports/dok/facts/`, `reports/dok/scores.csv`), the same team list, scan dirs (`i16_dirs`-style list rebuilt from `reports/scores.csv` folder column + `tools/teams_27plus.csv`), row mapping, waves of ≤10 subagents, double scoring, archive before any ruling change.
+- Dokumentasi facts may cite Implementasi facts only as a map (e.g. which part is deployed), never copy scores.
 
 ## Decisions (do not re-ask)
 - One juror scores one aspect for all teams, independently. Whole numbers 0-10. 0 only for a blank source URL or one still unreachable after one retry. Weights and the combined score come later.

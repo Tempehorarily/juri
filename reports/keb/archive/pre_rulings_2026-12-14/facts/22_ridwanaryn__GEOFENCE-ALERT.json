@@ -1,0 +1,72 @@
+{
+  "team": "hore hore sebelum lulus",
+  "folder": "22_ridwanaryn__GEOFENCE-ALERT",
+  "row_original": 22,
+  "live_row": 21,
+  "commit": "7aa8d00 2026-12-13 21:10:19 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Node/TypeScript Fastify + PostGIS (pg)", "role": "backend", "server_side": true, "deploy_target": "docker compose (self-host)", "deploy_evidence": "docker-compose.yml:21-36 service backend; backend/Dockerfile"},
+    {"path": "web", "stack": "Next.js 15 / React 19 / Leaflet", "role": "frontend", "server_side": true, "deploy_target": "docker compose (self-host, next start)", "deploy_evidence": "docker-compose.yml:38-53 service web; web/Dockerfile:19 CMD npm start"},
+    {"path": "mobile", "stack": "Flutter (flutter_map, firebase_messaging)", "role": "mobile", "server_side": false, "deploy_target": "device app (no deploy config)", "deploy_evidence": "mobile/pubspec.yaml"}
+  ],
+  "user_state": [
+    {"what": "dashboard users, hazard zones (incl. BPBD custom zones/overrides), device FCM tokens, breach events, SOS incidents, broadcasts, sync logs", "where_stored": "database", "evidence": "backend/src/app.ts:37-39 (PostgresStore unless USE_MEMORY_DB); backend/src/config/env.ts:24 default 'false'; .env.example:11 USE_MEMORY_DB=false; backend/src/db/store.ts:388-392 pg.Pool", "ephemeral_target": false},
+    {"what": "optional MemoryStore (same data, in-process arrays/Maps) only when USE_MEMORY_DB=true", "where_stored": "memory", "evidence": "backend/src/db/store.ts:112-121; not the default (env.ts:24, .env.example:11)", "ephemeral_target": false},
+    {"what": "mobile zone snapshot, SOS outbox, seen broadcast ids (user's own device data)", "where_stored": "device", "evidence": "mobile/lib/core/storage/local_database.dart:86-99 SharedPreferences", "ephemeral_target": false}
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL + PostGIS",
+    "query_evidence": ["backend/src/db/store.ts:425 SELECT * FROM users", "backend/src/db/store.ts:456-463 SELECT ... FROM hazard_zones", "backend/src/db/store.ts:583 DELETE FROM hazard_zones"],
+    "schema_evidence": ["backend/src/db/migrations/001_init_postgis.sql:5,16,44,60,74,84,100,120,134 CREATE TABLE for all 9 tables used by store.ts (users, hazard_zones, geohazard_cell_cache, safety_guidelines, device_tokens, breach_events, sos_incidents, broadcast_alerts, api_sync_logs)"],
+    "migrations": ["backend/src/db/migrations/001_init_postgis.sql (mounted as docker-entrypoint-initdb.d, docker-compose.yml:14)"]
+  },
+  "status_data_literals": [
+    {"file": "backend/src/db/seeds/seedData.ts", "line": 152, "what": "seed volcano zones Merapi L4, Semeru L3, Anak Krakatau L3, Bromo L2 (source 'DEMO_MOCK')", "shown_as_current": false, "fetch_overrides": true, "evidence": "Ids 'volcano:MER' etc. match MAGMA ids built at backend/src/ingestion/magmaV2Client.ts:283 (`volcano:${item.ga_code}`); scheduler upserts MAGMA zones (scheduler.ts:26-32), run at startup (app.ts:99) and every 15 min (scheduler.ts:126). Postgres seed only via manual `npm run seed`."},
+    {"file": "backend/src/ingestion/mockAdapter.ts", "line": 16, "what": "mock fixtures (Merapi, Semeru VEN, quake)", "shown_as_current": false, "fetch_overrides": true, "evidence": "Used only when MAGMA v2 has no credentials or fails AND DEMO_MODE AND DB empty (scheduler.ts:63-67,106-113) - failure fallback, I13 territory, not K3"},
+    {"file": "mobile/lib/core/storage/local_database.dart", "line": 206, "what": "defaultOfflineZones Merapi L4, Semeru L3, Bromo L2 (source 'DEMO_MOCK')", "shown_as_current": false, "fetch_overrides": true, "evidence": "Initial/never-synced value (map_home_screen.dart:66, local_database.dart:89); replaced by apiClient.syncSnapshot() at map_home_screen.dart:102-104; stays only when sync fails (catch sets _isOffline, line 106-107) - failure fallback"}
+  ],
+  "cpd": {
+    "summary_line": "22_ridwanaryn__GEOFENCE-ALERT: files=64 measured_lines=9892 duplications=7 dup_lines=106 dup_pct=1.1",
+    "dup_pct": 1.1,
+    "top": ["typescript lines=18 tokens=154 x2: backend/src/db/store.ts:809; backend/src/db/store.ts:843", "typescript lines=15 tokens=125 x2: backend/src/db/store.ts:774; backend/src/db/store.ts:886"],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {"family": "Firebase (FCM: firebase-admin backend, firebase_messaging mobile)", "used_at": "backend/src/services/fcmService.ts:2,66,78; mobile/lib/core/network/fcm_handler.dart:3,56", "required": false, "optional_evidence": "backend/src/services/fcmService.ts:62 initialises only when FIREBASE_SERVICE_ACCOUNT_PATH is set and exists; :77 returns without sending when not enabled (.env.example:26 empty). Mobile: fcm_handler.dart:55-111 try/catch no-op when Firebase not configured; broadcasts also polled over own API every 5 s (map_home_screen.dart:157, api_client.dart:140)", "alt_in_code": "HTTP polling of own backend for broadcasts/SOS status (map_home_screen.dart:157,297)", "alt_stated": "", "approval_claimed": "", "counted": false}
+  ],
+  "compose": {"path": "docker-compose.yml", "services": ["postgres (postgis/postgis:16-3.4, volume pgdata)", "backend", "web"], "covers_all_server_parts": true},
+  "config_validation": {"found": false, "evidence": "backend/src/config/env.ts:18-33 only reads process.env with defaults (no zod/check/exit); backend/src/index.ts:37-49 starts without validation. zod is a dependency but not used for env."},
+  "magma_client": {
+    "magma_call_sites": ["backend/src/ingestion/magmaV2Client.ts:202 (login), :244 (getJson for v2 endpoints)", "backend/src/ingestion/magmaPublicClient.ts:34,57 (public my-location, CAP feed)", "scripts/verify-magma-once.mjs:31,40 (login + volcano/list via fetch)"],
+    "single_module": "backend/src/ingestion/ (MagmaV2Client + MagmaPublicClient) for runtime calls",
+    "outside_calls": ["scripts/verify-magma-once.mjs:31 (stakeholder login), :40 (/api/v2/volcano/list) - own manual verification script calling MAGMA directly, not through the client module"]
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "grep for sentry/opentelemetry/prometheus/prom-client/crashlytics in own code and manifests: no hits; only /health route (app.ts:85) which does not count"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "User/operator data goes to PostgreSQL by default: backend/src/app.ts:37-39 chooses PostgresStore unless USE_MEMORY_DB; env.ts:24 default false; .env.example:11 USE_MEMORY_DB=false; compose postgres with named volume pgdata (docker-compose.yml:12-13,55-56). MemoryStore is an opt-in mode. Mobile SharedPreferences holds the user's own device data."},
+    "K2": {"result": "no", "evidence": "All 9 tables queried in backend/src/db/store.ts (e.g. :425 users, :456 hazard_zones) are created in backend/src/db/migrations/001_init_postgis.sql:5-142."},
+    "K3": {"result": "no", "evidence": "Volcano level literals in backend/src/db/seeds/seedData.ts:149-153 (source DEMO_MOCK) use ids volcano:MER etc. that the MAGMA sync overwrites (magmaV2Client.ts:283, scheduler.ts:26-32, run at app.ts:99 and every 15 min scheduler.ts:126). mockAdapter.ts fixtures only when MAGMA unavailable and DB empty (scheduler.ts:106-113). Mobile defaultOfflineZones (local_database.dart:206-246) replaced by syncSnapshot (map_home_screen.dart:102-104), kept only when sync fails. All are fallbacks or overridden seeds, not K3."},
+    "K4": {"result": "no", "evidence": "CPD: files=64 measured_lines=9892 duplications=7 dup_lines=106 dup_pct=1.1 (< 2.0). Top duplication: backend/src/db/store.ts:809 / :843 (18 lines, own code)."},
+    "K5": {"result": "no", "evidence": "Only proprietary family: Firebase FCM. Optional: backend/src/services/fcmService.ts:62 initialises only with FIREBASE_SERVICE_ACCOUNT_PATH, :77 skips sending when disabled; mobile fcm_handler.dart wraps init in try/catch no-op (catch at line 110, comment line 111 'Safe no-op when Firebase is not configured') and app polls own API for broadcasts (map_home_screen.dart:157). Not counted."}
+  },
+  "practices_checked": {
+    "S1": {"result": "yes", "evidence": "docker-compose.yml:1-53 starts postgres (PostGIS, volume), backend (:21) and web (:38) = all server-side parts plus database. Mobile is a device app."},
+    "S2": {"result": "yes", "evidence": "Numbered SQL migration backend/src/db/migrations/001_init_postgis.sql covering all tables used, applied via docker-entrypoint-initdb.d (docker-compose.yml:14). Borderline: only one numbered file, no migration runner beyond Postgres init."},
+    "S3": {"result": "no", "evidence": "backend/src/config/env.ts:18-33 uses defaults for every value (JWT_SECRET, DATABASE_URL...), no validation or exit on missing setting; index.ts:37-49 has no check."},
+    "S4": {"result": "no", "evidence": "Runtime MAGMA calls are in backend/src/ingestion/magmaV2Client.ts:202,244 and magmaPublicClient.ts:34,57, but own script scripts/verify-magma-once.mjs:31,40 calls the MAGMA login and /api/v2/volcano/list with fetch directly, outside that module. WMS tile URLs (web HazardMap.tsx:99, mobile map_home_screen.dart:631) ignored."},
+    "S5": {"result": "no", "evidence": "No .github/ directory or other CI file in the repo."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No Sentry/OpenTelemetry/Prometheus/Crashlytics init in own code; only /health (app.ts:85), which does not count."}
+  },
+  "unlisted": [],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "PROPRIETARY: Firebase (FCM) - 1 family, not counted (optional + polling alternative wired).",
+    "S2 borderline: single numbered migration file 001_init_postgis.sql in migrations/ folder; accepted as numbered SQL migration.",
+    "S4 borderline: only outside caller is the manual dev script scripts/verify-magma-once.mjs; strict wording (every own HTTP call) makes S4 no.",
+    "Mobile Firebase is never initialised in code (no Firebase.initializeApp, no google-services config), so FCM on mobile is effectively a no-op."
+  ]
+}

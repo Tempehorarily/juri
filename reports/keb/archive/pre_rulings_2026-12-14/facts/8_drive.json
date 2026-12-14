@@ -1,0 +1,48 @@
+{
+  "team": "Let Lumpoe", "folder": "8_drive", "row_original": 8, "live_row": 8, "commit": "drive/zip",
+  "parts": [
+    {"path": "Tim-Let Lumpoe/magma-backend_extracted/magma-backend", "stack": "Node.js Express (ESM)", "role": "backend", "server_side": true, "deploy_target": "Vercel serverless function", "deploy_evidence": "magma-backend/vercel.json:2 (rewrite all to /api); magma-backend/api/index.js:1-3 exports the Express app; src/server.js:66-67 (no listen/poller when VERCEL); src/services/store.js:6-9 comment 'Di Vercel hanya /tmp ... hilang saat instance berganti'"},
+    {"path": "Tim-Let Lumpoe/magma-app_extracted/magma-app", "stack": "React 19 + Vite + Leaflet", "role": "frontend", "server_side": false, "deploy_target": "Vercel static", "deploy_evidence": "magma-app/vercel.json:2-4 (rewrites /api to magma-backend-sigma.vercel.app, SPA fallback)"}
+  ],
+  "user_state": [
+    {"what": "Watchlist locations created by users (POST /api/system/watchlist/location)", "where_stored": "local-file", "evidence": "magma-backend/src/routes/systemRoutes.js:204-220 -> updateStore -> src/services/store.js:7-10,76 (writes /tmp/sigap-data/store.json on Vercel); used by magma-app/src/api/client.js:157-161", "ephemeral_target": true},
+    {"what": "Web Push subscriptions (POST /api/system/notifications/subscribe)", "where_stored": "local-file", "evidence": "magma-backend/src/routes/systemRoutes.js:243-253 -> store.js:76; used by magma-app/src/api/client.js:165-170", "ephemeral_target": true},
+    {"what": "Location check history (POST /api/system/history/location)", "where_stored": "local-file", "evidence": "magma-backend/src/routes/systemRoutes.js:163-188 -> store.js:76; used by magma-app/src/api/client.js:125-127", "ephemeral_target": true},
+    {"what": "Notification state/history, auth token, VAPID keys, last-known snapshots (not user data: tokens/caches)", "where_stored": "local-file", "evidence": "store.js:12-34; lastKnown.js:7-10,41", "ephemeral_target": true},
+    {"what": "Family members, safe reports, voice setting (per-device)", "where_stored": "browser", "evidence": "magma-app/src/context/SigapContext.jsx:70-75 (localStorage)", "ephemeral_target": false}
+  ],
+  "database": {"used": false, "engine": "", "query_evidence": [], "schema_evidence": [], "migrations": []},
+  "status_data_literals": [
+    {"file": "magma-app/src/data/volcano38Data.js", "line": 64, "what": "ga_status levels for active volcanoes (ACTIVE_VOLCANOES_38)", "shown_as_current": false, "fetch_overrides": true, "evidence": "Used as FALLBACK_VOLCANOES (fallbackData.js:7) only when live list is empty (SigapContext.jsx:87-92) or fetch fails (api/client.js:38-41,68-73,86-89; VITE_USE_DUMMY=false in .env.example:2). FamilyRadarSection.jsx:201 shows 'Lv {ga_status}' from the literals but the component is not imported anywhere (grep FamilyRadar: only its own definition)."},
+    {"file": "magma-app/src/lib/scenarios.js", "line": 31, "what": "ga_status in demo scenarios", "shown_as_current": false, "fetch_overrides": false, "evidence": "Labelled 'Simulasi Demo Juri' (scenarios.js:24,44); default scenario is 'live' (scenarios.js:9-10)"}
+  ],
+  "cpd": {"summary_line": "8_drive: files=54 measured_lines=15181 duplications=0 dup_lines=0 dup_pct=0.0", "dup_pct": 0.0, "top": [], "vendored_or_generated_in_top": []},
+  "proprietary": [
+    {"family": "Google Maps Platform (Google satellite tiles mt*.google.com/vt)", "used_at": "magma-app/src/pages/Peta.jsx:955; magma-app/src/pages/Beranda.jsx:712", "required": false, "optional_evidence": "", "alt_in_code": "Layer switcher offers OSM tiles: Peta.jsx:951-964 and Beranda.jsx:708-722 (mapStyle 'satellite' vs standard tile.openstreetmap.org), buttons Peta.jsx:1126-1127, Beranda.jsx:771-772", "alt_stated": "", "approval_claimed": "", "counted": false}
+  ],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "magma-backend/src/config.js:8-23 only defaults with ||; no check that exits/throws at startup (src/server.js:66-80)"},
+  "magma_client": {"magma_call_sites": ["magma-backend/src/services/upstream.js:73-77 (login)", "magma-backend/src/services/upstream.js:179-198 (fetchUpstream)"], "single_module": "magma-backend/src/services/upstream.js", "outside_calls": []},
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "grep sentry|prometheus|opentelemetry|metrics in both src: none; only console logging (server.js:21-28)"},
+  "mistakes_checked": {
+    "K1": {"result": "yes", "evidence": "User-created watchlist locations, push subscriptions and location history are written to a local JSON file (store.js:7-10 '/tmp/sigap-data/store.json' on Vercel, store.js:76 writeFileSync) from request handlers systemRoutes.js:204-220, 243-253, 163-188. Backend deploys as a Vercel function (vercel.json:2, api/index.js:1-3); team's own comment store.js:6 says /tmp is lost when the instance changes. Frontend calls these routes (client.js:157-170)."},
+    "K2": {"result": "N/A", "evidence": "No database used: backend deps cors, dotenv, express, web-push only (package.json:11-16); storage is a JSON file."},
+    "K3": {"result": "no", "evidence": "Level literals in volcano38Data.js (e.g. :64) are used only as fallback when the live list is empty/fails (SigapContext.jsx:87-92; client.js:38-41,68-73,86-89). FamilyRadarSection.jsx:201 (Lv from literals) is never imported. Demo scenarios are labelled 'Simulasi Demo Juri' (scenarios.js:44)."},
+    "K4": {"result": "no", "evidence": "CPD: '8_drive: files=54 measured_lines=15181 duplications=0 dup_lines=0 dup_pct=0.0'; no duplications listed."},
+    "K5": {"result": "no", "evidence": "Only proprietary component: Google satellite tiles (Peta.jsx:955, Beranda.jsx:712); an OSM basemap is wired in the same layer switcher (Peta.jsx:951-964, Beranda.jsx:708-722), so not counted. Google Maps deep links, Google Fonts, Open-Meteo, Photon/Nominatim, BMKG, web-push (standard protocol) are not counted components."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No docker-compose/k8s file in either part (file listing)."},
+    "S2": {"result": "no", "evidence": "No database, no migration files."},
+    "S3": {"result": "no", "evidence": "config.js:8-23 uses defaults only; server.js has no startup check that stops on missing settings."},
+    "S4": {"result": "yes", "evidence": "All MAGMA HTTP calls are in magma-backend/src/services/upstream.js (login :73-77, fetchUpstream :179-198) using config.upstreamBase (config.js:10). Other files call fetchUpstream (magmaRoutes.js:3, notifications.js:118,144, systemRoutes.js:6,74). grep of upstreamBase/esdm/vsi: only config.js:10, upstream.js:73,179, systemRoutes.js:28 (status JSON only, no call). Frontend fetches only API_BASE (client.js:47,136; cap.js:84)."},
+    "S5": {"result": "no", "evidence": "No CI workflow files in either part (no .github directory)."},
+    "S6": {"result": "no", "evidence": "No dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No Sentry/Prometheus/OpenTelemetry init; only console logging."}
+  },
+  "unlisted": [],
+  "flags": ["PROPRIETARY"],
+  "notes": ["Submission is a Drive folder with two zips (already extracted); PDF/docx docs not part of code review.", "Local non-Vercel run writes store.json to ../../data (store.js:9), which would persist; the deployed target is Vercel, so K1 judged on Vercel.", "fetchJson falls back to fallbackData on any error (client.js:68-89); that is I13 territory, not K3."]
+}

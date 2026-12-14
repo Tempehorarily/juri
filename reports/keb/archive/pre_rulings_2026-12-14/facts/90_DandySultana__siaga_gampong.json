@@ -1,0 +1,78 @@
+{
+  "team": "Pejioh Bala",
+  "folder": "90_DandySultana__siaga_gampong",
+  "row_original": 90,
+  "commit": "29b7ed0 2026-12-13 23:45:50 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Node.js + Express 5 + TypeScript", "role": "backend", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "no Dockerfile/compose/render/railway/Procfile for backend; package.json scripts only (backend/package.json:7-12)"},
+    {"path": "mobile", "stack": "React Native + Expo 58 + TypeScript (Android APK via EAS, web export)", "role": "mobile", "server_side": false, "deploy_target": "Vercel static web (build:web) + EAS APK build", "deploy_evidence": "mobile/vercel.json:2-3 (buildCommand npm run build:web, outputDirectory dist); mobile/eas.json:6-15"},
+    {"path": "landing", "stack": "static landing page per README:153; gitlink only (mode 160000, commit 56fc3b1, no .gitmodules)", "role": "frontend", "server_side": false, "deploy_target": "unknown (content not submitted)", "deploy_evidence": "git ls-files -s landing -> 160000"}
+  ],
+  "user_state": [
+    {"what": "user settings (region, language, quiet hours, contacts etc.) and per-region summary cache", "where_stored": "device", "evidence": "mobile/src/services/storageService.ts:4, :73 (AsyncStorage.setItem SETTINGS_KEY), :81", "ephemeral_target": false},
+    {"what": "backend MAGMA/Open-Meteo response cache (not user data)", "where_stored": "local-file", "evidence": "backend/src/services/cacheStore.ts:10-11, :69 (data/cache-snapshot.json)", "ephemeral_target": false},
+    {"what": "MAGMA token state (token, not user data)", "where_stored": "local-file", "evidence": "backend/src/services/magmaClient.ts:121-127", "ephemeral_target": false},
+    {"what": "poller latest summaries/fingerprints (cache, not user data)", "where_stored": "memory", "evidence": "backend/src/services/poller.ts:14-15", "ephemeral_target": false}
+  ],
+  "database": {"used": false, "engine": "", "query_evidence": [], "schema_evidence": [], "migrations": []},
+  "status_data_literals": [
+    {"file": "mobile/src/data/mockMagmaData.ts", "line": 60, "what": "G. Burni Telong officialLevel 1 / 'Level I (Normal)' (and other regions' baseline cards), dated '10 Des 2026'", "shown_as_current": false, "fetch_overrides": true, "evidence": "Used only when USE_MOCK_DATA, no API_BASE_URL, or fetch fails; every such path sets isOfflineCache/isStaleCache true (mobile/src/services/apiClient.ts:70-79, 105-119); UI shows the date plus 'Data tersimpan (offline)' / 'Bukan data terkini' (mobile/src/components/AttributionFooter.tsx:33-37) and an offline banner 'bukan data terkini' (mobile/src/screens/HomeScreen.tsx:179-200). Live backend summary replaces it (apiClient.ts:84-104)."},
+    {"file": "backend/src/data/fallbackSummaries.ts", "line": 60, "what": "baseline volcano Level I (Normal) per region, dated '10 Des 2026'", "shown_as_current": false, "fetch_overrides": true, "evidence": "base for buildRegionSummary (backend/src/services/regionAggregator.ts:250); replaced by live MAGMA VAR / volcano list when credentials set (regionAggregator.ts:261-335); without credentials or with failed fetch it is marked isStaleCache true (regionAggregator.ts:423-434), labelled in UI as 'Bukan data terkini'. Possible partial-failure path belongs to I13, not K3."}
+  ],
+  "cpd": {
+    "summary_line": "90_DandySultana__siaga_gampong: files=57 measured_lines=14814 duplications=7 dup_lines=416 dup_pct=2.8",
+    "dup_pct": 2.8,
+    "top": [
+      "typescript lines=51 tokens=187 x2: backend/src/data/fallbackSummaries.ts:282; mobile/src/data/mockMagmaData.ts:281",
+      "typescript lines=45 tokens=171 x2: backend/src/types/geohazard.ts:35; mobile/src/types/geohazard.ts:72",
+      "typescript lines=31 tokens=109 x2: backend/src/data/fallbackSummaries.ts:66; mobile/src/data/mockMagmaData.ts:66",
+      "typescript lines=31 tokens=109 x2: backend/src/data/fallbackSummaries.ts:185; mobile/src/data/mockMagmaData.ts:184",
+      "typescript lines=31 tokens=109 x2: backend/src/data/fallbackSummaries.ts:420; mobile/src/data/mockMagmaData.ts:418",
+      "typescript lines=12 tokens=197 x2: backend/src/app.ts:233; backend/src/services/poller.ts:36",
+      "typescript lines=7 tokens=107 x2: backend/src/services/magmaClient.ts:318; backend/src/services/magmaClient.ts:357"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {"family": "Firebase (Cloud Messaging via firebase-admin)", "used_at": "backend/src/services/notificationProvider.ts:2-3, :47", "required": false, "optional_evidence": "backend/src/services/notificationProvider.ts:84-107: FCM provider only when FIREBASE_SERVICE_ACCOUNT_BASE64/PATH set; otherwise LogOnlyNotificationProvider (:29-41); env defaults empty (backend/src/config/env.ts:27-28); rest of app works without it", "alt_in_code": "", "alt_stated": "backend/src/services/notificationProvider.ts:22 and DEPENDENCIES.md:40 name ntfy / UnifiedPush as replacement (not needed: already optional)", "approval_claimed": "backend/src/services/notificationProvider.ts:21 '(permitted by committee)'; DEPENDENCIES.md:40; docs/DEPENDENCIES_AND_LICENSES.md:14", "counted": false}
+  ],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "backend/src/config/env.ts:6-37 zod schema with safeParse + process.exit(1) at import (env imported by server.ts:2), but every field has a default (incl. MAGMA_APP_ID/SECRET_KEY 'PLACEHOLDER_*', Firebase ''), so no missing setting ever stops startup; only malformed values do. A default value in code does not count."},
+  "magma_client": {
+    "magma_call_sites": ["backend/src/services/magmaClient.ts:158-162 (login)", "backend/src/services/magmaClient.ts:214 (data endpoints)", "backend/src/services/magmaClient.ts:286-291 (public my-location)"],
+    "single_module": "backend/src/services/magmaClient.ts (class MagmaClient :96, export :415); used by regionAggregator.ts:10-15, app.ts:15, scripts/verifyMagmaLive.ts:2",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "grep for sentry/opentelemetry/prom-client/crashlytics/glitchtip in backend/src, mobile/src, App.tsx and both package.json: no hits"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "No server-side user data: backend keeps only caches/token/poller fingerprints (cacheStore.ts:10-11, magmaClient.ts:121-127, poller.ts:14-15), never K1. User settings are per-device by design in AsyncStorage (mobile/src/services/storageService.ts:73). Admin test-notification route stores nothing (app.ts:196-254)."},
+    "K2": {"result": "N/A", "evidence": "No database: backend deps are cors/dotenv/express/express-rate-limit/firebase-admin/helmet/zod (backend/package.json:14-22); no SQL/ORM/Firestore queries."},
+    "K3": {"result": "no", "evidence": "Volcano levels in mobile/src/data/mockMagmaData.ts:60-62 and backend/src/data/fallbackSummaries.ts:60-62 are dated baseline ('10 Des 2026'); every path that shows them sets isOfflineCache/isStaleCache (apiClient.ts:70-79,105-119; regionAggregator.ts:423-434) and the UI labels them with date + 'Bukan data terkini'/'Data tersimpan (offline)' (AttributionFooter.tsx:33-37, HomeScreen.tsx:179-200); live MAGMA VAR/volcano list replaces them (regionAggregator.ts:261-335)."},
+    "K4": {"result": "yes", "evidence": "CPD: dup_pct=2.8 (>= 2.0), 'files=57 measured_lines=14814 duplications=7 dup_lines=416'. Top: backend/src/data/fallbackSummaries.ts:282 = mobile/src/data/mockMagmaData.ts:281 (51 lines), and 3 more blocks of the same pair; backend/src/types/geohazard.ts:35 = mobile/src/types/geohazard.ts:72 (45 lines). Hand-kept copies of own code in backend and mobile: no build/sync script in the repo creates them (package.json scripts: backend/package.json:6-12, mobile/package.json:33-40), not vendored."},
+    "K5": {"result": "no", "evidence": "One proprietary family (Firebase Cloud Messaging) and it is optional: backend/src/services/notificationProvider.ts:84-107 falls back to LogOnlyNotificationProvider (:29-41) when no service account is configured (env.ts:27-28 default ''). Not counted. Approval also claimed (notificationProvider.ts:21, DEPENDENCIES.md:40)."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No docker-compose / k8s / Helm file anywhere in the repo (find: none)."},
+    "S2": {"result": "no", "evidence": "No database, no migrations."},
+    "S3": {"result": "no", "evidence": "backend/src/config/env.ts:6-37 validates with zod and exits on invalid values, but all settings have defaults (MAGMA creds default 'PLACEHOLDER_*' :13-14), so a missing required setting never stops startup; defaults in code do not count."},
+    "S4": {"result": "yes", "evidence": "All own MAGMA HTTP calls are in backend/src/services/magmaClient.ts (:158-162 login, :214 data, :286-291 my-location; base URL from env.ts:12). Grep for vsi.esdm.go.id / magma.esdm.go.id / MAGMA_API_BASE_URL: other hits are config (env.ts:12), a log line (scripts/verifyMagmaLive.ts:6, which calls magmaClient), and text strings in data files (fallbackSummaries.ts:72, mockMagmaData.ts:72). Mobile only calls the team backend (apiClient.ts:84,131,162)."},
+    "S5": {"result": "no", "evidence": "No .github/ or other CI files in the repo."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No Sentry/OpenTelemetry/Prometheus/Crashlytics init in backend/src or mobile/src; only console logs and /api/health (app.ts:84)."}
+  },
+  "unlisted": [],
+  "flags": [
+    "PROPRIETARY: Firebase Cloud Messaging (backend/src/services/notificationProvider.ts:2-3) - optional, not counted",
+    "PROPRIETARY-APPROVAL-CLAIMED: notificationProvider.ts:21, DEPENDENCIES.md:40, docs/DEPENDENCIES_AND_LICENSES.md:14 (cleared anyway as optional)",
+    "PARTIAL-SOURCE: landing/ is a gitlink (mode 160000) with no .gitmodules; landing page source not submitted",
+    "NO-HISTORY"
+  ],
+  "notes": [
+    "Implementasi and Dokumentasi facts used only as a map of parts.",
+    "Backend has no deploy config in the repo; deploy_target unknown. Mobile web on Vercel uses no API base URL unless EXPO_PUBLIC_API_BASE_URL is set at build time (apiClient.ts:13-43), then shows the labelled offline archive.",
+    "S3 is borderline: there is a startup zod schema that exits on invalid values, but no setting is required. Scored no under current wording.",
+    "K4 duplicates are mostly the baseline data file kept twice (backend fallbackSummaries.ts vs mobile mockMagmaData.ts) plus shared types; both hand-kept."
+  ]
+}

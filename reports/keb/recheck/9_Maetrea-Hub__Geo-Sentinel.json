@@ -1,0 +1,11 @@
+{"folder": "9_Maetrea-Hub__Geo-Sentinel", "row": 9,
+ "items": {
+   "S1": {"result": "no", "previous": "no", "evidence": "git ls-files: no compose, Dockerfile, k8s or Helm file in the repo."},
+   "S3": {"result": "yes", "previous": "yes", "evidence": "server/src/config.js:3-5 req() throws 'Environment variable X wajib diisi' for missing setting; config.js:21-22 MAGMA_APP_ID/MAGMA_SECRET_KEY evaluated at module load; config.js:13-15 rejects invalid TRUST_PROXY at config.js:27; server/src/index.js:8 imports config before app.listen (index.js:436), so startup stops."},
+   "S4": {"result": "yes", "previous": "yes", "evidence": "server/src/magma.js:104,110 (login) and magma.js:156,169,172 (data via buildUrl/fetchOnceMore) are the only MAGMA API fetches. grep esdm.go.id|config.baseUrl: media.js:7,64 is image download via magma.js fetchOnceMore (R2 ignored); wms.js:14,53,98 is public WMS (R3 ignored); other hits are plain links/text (advice.js, routes-analysis.js:200, web/src). web/src/api.js:12 calls only own server."},
+   "K1": {"result": "no", "previous": "no", "evidence": "User records (users, points, alerts) in SQLite file server/src/db.js:7 under DATA_DIR; no deploy config in repo (target unknown, docs say VPS), so only in-memory storage could make K1 yes; in-memory Maps are caches/rate-limit counters."},
+   "K3": {"result": "no", "previous": "no", "evidence": "No hard-coded volcano level/status literals: web/src/Explain.jsx:186-223 'level' values are advice severity tiers, web/src/icons.jsx:282-285 DISTANCE_RINGS are distance tiers; volcano status comes from MAGMA via services.js/magma.js."},
+   "K5": {"result": "N/A", "previous": "N/A", "evidence": "No proprietary runtime component: tiles are OSM (web/src/MapView.jsx:75,81) and EOX Sentinel-2 cloudless open data (MapView.jsx:69); push uses standard Web Push (server/src/index.js:286 push-service hosts) and ntfy with configurable host (config.js:32); Overpass/Open-Meteo/USGS are open/public data."}
+ },
+ "proprietary_counted": [],
+ "notes": ["No item changed under the final rulings."]}

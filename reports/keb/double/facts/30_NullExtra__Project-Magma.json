@@ -1,0 +1,170 @@
+{
+ "team": "Innama Syududu",
+ "folder": "30_NullExtra__Project-Magma",
+ "row_original": 30,
+ "commit": "c950c70 2026-12-13 17:37:51 +0700",
+ "parts": [
+  {
+   "path": "backend/",
+   "stack": "Python FastAPI + SQLite (WAL)",
+   "role": "backend",
+   "server_side": true,
+   "deploy_target": "Render free web service (no disk); alternatives: Vercel Python function, Docker image",
+   "deploy_evidence": "render.yaml:2,5 (type web, plan free, no disk block), render.yaml:13-14 DATA_MODE=live; frontend/.env.example:2 VITE_API_BASE_URL=https://...onrender.com; vercel.json:3-6 + index.py:11-14 (serverless); Dockerfile:22 (no volume)"
+  },
+  {
+   "path": "frontend/",
+   "stack": "React 18 + Vite PWA + Leaflet",
+   "role": "frontend",
+   "server_side": false,
+   "deploy_target": "Firebase Hosting",
+   "deploy_evidence": "firebase.json:2-3 public frontend/dist"
+  }
+ ],
+ "user_state": [
+  {
+   "what": "citizen reports in the family forum (forum_posts: safe/missing/need_help posts)",
+   "where_stored": "sqlite-file",
+   "evidence": "backend/app/modules/family_forum/router.py:39-45 POST /family-forum/incidents/{id}/posts -> service.py:335 INSERT INTO forum_posts; backend/app/core/database.py:14 sqlite3.connect(file), core/config.py:58-67 path ./backend/.genting_store.sqlite3 or /tmp on Vercel",
+   "ephemeral_target": true
+  },
+  {
+   "what": "forum outbox / offline pack on the device",
+   "where_stored": "browser",
+   "evidence": "frontend/src/features/offline_engine/use_forum_outbox.js:96 (IndexedDB outbox, per device)",
+   "ephemeral_target": false
+  },
+  {
+   "what": "MAGMA token cache and API response cache",
+   "where_stored": "sqlite-file",
+   "evidence": "backend/app/core/database.py:41-58 (auth_token_cache, api_response_cache) - caches/tokens, never K1",
+   "ephemeral_target": true
+  }
+ ],
+ "database": {
+  "used": true,
+  "engine": "SQLite (embedded file)",
+  "query_evidence": [
+   "backend/app/modules/family_forum/service.py:201 SELECT * FROM forum_incidents",
+   "backend/app/modules/family_forum/service.py:335 INSERT INTO forum_posts",
+   "backend/app/core/cache_manager.py:47-53 SELECT ... FROM api_response_cache"
+  ],
+  "schema_evidence": [
+   "backend/app/core/database.py:36-87 init_database CREATE TABLE IF NOT EXISTS auth_token_cache, api_response_cache, forum_incidents, forum_posts; run at startup main.py:20-21 and index.py:14"
+  ],
+  "migrations": []
+ },
+ "status_data_literals": [
+  {
+   "file": "backend/snapshots/magma_dashboard_sample.json",
+   "line": 5,
+   "what": "volcano_status_summary: Level III Siaga 3, Level II Waspada 2, Level I Normal 1 (counts per level)",
+   "shown_as_current": true,
+   "fetch_overrides": false,
+   "evidence": "Live mode (render.yaml:13-14 DATA_MODE=live): magma/service.py:276-286 get_or_fetch with fallback_loader=_load_mock_endpoint; cache_manager.py:137-141 on fetch failure with no stale cache returns the snapshot; service.py:285-286 TokenVaultError also returns the snapshot; service.py:184-185 volcano_list_status -> dashboard volcano_status_summary. Source label only in response header X-Data-Source (router.py:18-19), which the frontend never reads (no grep hit). Landing page (Beranda tab) VolcanoStatusStrip.jsx:57-63/134-157 shows the counts per level with note 'Ringkasan status gunung api resmi PVMBG Indonesia.' (volcano_status_service.js:88-92). No sample/backup label."
+  },
+  {
+   "file": "frontend/src/shared_ui/mock_offline_pack.js",
+   "line": 56,
+   "what": "status_level 3 / Level III (Siaga) in a mock offline pack",
+   "shown_as_current": false,
+   "fetch_overrides": false,
+   "evidence": "not traced: imported by shared_ui/use_offline_pack.js:3,8 as the default pack with is_mock:true until IndexedDB has a pack; screen label not checked. K3 decided by the landing-strip path."
+  }
+ ],
+ "cpd": {
+  "summary_line": "30_NullExtra__Project-Magma: files=102 measured_lines=18590 duplications=0 dup_lines=0 dup_pct=0.0 errors=ecmascript:skipped1",
+  "dup_pct": 0.0,
+  "top": [],
+  "vendored_or_generated_in_top": []
+ },
+ "proprietary": [],
+ "compose": {
+  "path": "",
+  "services": [],
+  "covers_all_server_parts": false
+ },
+ "config_validation": {
+  "found": true,
+  "evidence": "backend/app/core/config.py:14-44 pydantic BaseSettings with typed fields (CACHE_TTL_SECONDS: int, OFFLINE_PACK_TTL_SECONDS: int, MIN_POLL_INTERVAL_SECONDS: int, BACKEND_PORT: int); Settings() is built at import of main.py via app.add_middleware(... allow_origins=get_cors_origins_list()) main.py:32-38 -> config.py:87-90 get_settings(); an invalid int raises ValidationError and stops startup. All fields have defaults, no Literal/bounds."
+ },
+ "magma_client": {
+  "magma_call_sites": [
+   "backend/app/modules/magma/service.py:143-164 _fetch_live_v2 (PVMBG_API_BASE_URL + Bearer)",
+   "backend/app/modules/magma/service.py:167-176 _fetch_live_public",
+   "backend/app/core/token_vault.py:202-203 login /api/login/stakeholder (imported only by magma/service.py:13)"
+  ],
+  "single_module": "backend/app/modules/magma/service.py (+ backend/app/core/token_vault.py, the MAGMA login/token part, used only by magma/service.py); family_forum/service.py:15 and fact_check/service.py:14 call fetch_magma_resource",
+  "outside_calls": []
+ },
+ "pipelines": [],
+ "dependency_bot": {
+  "found": false,
+  "path": ""
+ },
+ "monitoring": {
+  "found": false,
+  "evidence": "no sentry/prometheus/opentelemetry in backend/requirements.txt, frontend/package.json or code (grep)"
+ },
+ "mistakes_checked": {
+  "K1": {
+   "result": "yes",
+   "evidence": "User-created records (family forum citizen reports) are written to a local SQLite file: family_forum/router.py:39-45 -> family_forum/service.py:335 INSERT INTO forum_posts; database.py:14 sqlite3.connect on config.py:58-67 path (./backend/.genting_store.sqlite3, /tmp on Vercel). Live backend target per repo: render.yaml:2,5 type web, plan free, no disk (frontend/.env.example:2 points the frontend at onrender.com); the other in-repo targets are also ephemeral (vercel.json serverless function, /tmp; Dockerfile with no volume). Restart/redeploy loses posts. create_incident_post (family_forum/service.py:282-360) inserts unconditionally (no DATA_MODE gate, no external store)."
+  },
+  "K2": {
+   "result": "no",
+   "evidence": "Schema in code: database.py:36-87 CREATE TABLE IF NOT EXISTS for all four tables the code queries (forum_incidents, forum_posts, api_response_cache, auth_token_cache)."
+  },
+  "K3": {
+   "result": "yes",
+   "evidence": "Main path: in live mode (render.yaml:13-14 DATA_MODE=live) a failed MAGMA fetch with no stale cache returns the snapshot (core/cache_manager.py:137-141 fallback_loader; magma/service.py:276-284, 184-185 volcano_list_status -> backend/snapshots/magma_dashboard_sample.json:5 level counts Siaga 3, Waspada 2, Normal 1). Label only in header X-Data-Source (magma/router.py:18-19), never read by the frontend (no grep hit). Shown on the Beranda main screen by VolcanoStatusStrip.jsx:134-157 with note 'Ringkasan status gunung api resmi PVMBG Indonesia.' (volcano_status_service.js:88-92). LandingPageView.jsx and App.jsx have no sample/backup/demo label; App.jsx:117 OfflineStatusBar shows offline-pack state (OfflineStatusBar.jsx:36-58), not the data source. R13/Q-B: unlabelled fallback in the live deploy counts. (The TokenVaultError path service.py:285-286 also returns it, but is not relied on.)"
+  },
+  "K4": {
+   "result": "no",
+   "evidence": "CPD: files=102 measured_lines=18590 duplications=0 dup_pct=0.0 (one JS file skipped by the lexer: use_leaflet_map.js, lexical error at line 368). Below 2%."
+  },
+  "K5": {
+   "result": "N/A",
+   "evidence": "No proprietary runtime component: basemap OSM tiles (wms_layers_config.js:5, use_leaflet_map.js:113), MAGMA public WMS, Open-Meteo/Nominatim/Overpass/OSRM (config.py:35-40); Firebase Hosting is plain hosting (firebase.json); Google Fonts not counted; wa.me is a share link, not an API. frontend deps: dompurify, idb, leaflet, react."
+  }
+ },
+ "practices_checked": {
+  "S1": {
+   "result": "no",
+   "evidence": "No compose/k8s file in the repo (top-level listing); only a single Dockerfile, which is not S1."
+  },
+  "S2": {
+   "result": "no",
+   "evidence": "No migration files; the schema is one CREATE TABLE IF NOT EXISTS script run at start (database.py:36-87). BORDERLINE-S2-SINGLE."
+  },
+  "S3": {
+   "result": "yes",
+   "evidence": "config.py:14-44 pydantic BaseSettings with typed int fields; instantiated at app import main.py:32-38 (get_cors_origins_list -> get_settings, config.py:47-50, 87-90), so an invalid value raises ValidationError and stops startup (R8/Q-E: typed settings count). BORDERLINE-S3-TYPED: only plain typed settings, all with defaults, no required field/bounds/Literal (DATA_MODE is free str)."
+  },
+  "S4": {
+   "result": "yes",
+   "evidence": "Every MAGMA API call of the running backend is in backend/app/modules/magma/service.py:143-176 (_fetch_live_v2/_fetch_live_public via PVMBG_API_BASE_URL) plus the MAGMA login in backend/app/core/token_vault.py:202-203, which only magma/service.py:13 imports (R4 split client). Other modules call into it: family_forum/service.py:15, fact_check/service.py:14 (fetch_magma_resource). fact_check/service.py:390 only builds a press-release link string (no call). Frontend MAGMA use is only the public WMS GetMap/GetFeatureInfo (wms_layers_config.js:1-3, wms_query_service.js:71; R3 ignored). Frontend calls only its own backend (shared_api_client.js)."
+  },
+  "S5": {
+   "result": "no",
+   "evidence": "No .github/ or other CI files in the repo."
+  },
+  "S6": {
+   "result": "no",
+   "evidence": "No .github/dependabot.yml or renovate config."
+  },
+  "S7": {
+   "result": "no",
+   "evidence": "No metrics/tracing/error tracking: no sentry/prometheus/opentelemetry in requirements or package.json or code; /api/health (main.py:55-65) does not count."
+  }
+ },
+ "unlisted": [],
+ "flags": [],
+ "notes": [
+  "BORDERLINE-S3-TYPED: S3 rests on plain pydantic typed settings with defaults only.",
+  "BORDERLINE-S2-SINGLE: only schema is the init_database script run at start (S2 no).",
+  "S4 borderline under Q-A: the login lives in core/token_vault.py (not MAGMA-named) but it is the MAGMA token part of the client, imported only by modules/magma/service.py; treated as one split client (R4).",
+  "K1 live backend: three in-repo backend deploy paths (Render free, Vercel, Docker); frontend .env.example names onrender.com; all three have no persistent disk, so the choice does not change K1.",
+  "CPD JS lexer skipped frontend/src/features/map_view/use_leaflet_map.js (degree sign at line 368)."
+ ]
+}

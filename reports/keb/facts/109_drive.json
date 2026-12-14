@@ -1,0 +1,159 @@
+{
+  "team": "NavigaSiaga",
+  "folder": "109_drive",
+  "row_original": 109,
+  "commit": "drive/zip",
+  "parts": [
+    {
+      "path": "NavigaSiaga-JalurAman/backend",
+      "stack": "Node.js Express 5",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "unknown",
+      "deploy_evidence": "no Dockerfile, compose, vercel.json, render.yaml, Procfile or other deploy config in the source"
+    },
+    {
+      "path": "NavigaSiaga-JalurAman/frontend",
+      "stack": "Next.js 16 / React 19 / react-leaflet",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "unknown",
+      "deploy_evidence": "next.config.mjs has no output/deploy settings; no deploy config"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "active-user presence (id, name, phone, coords, lastSeen), re-posted by every client every 3 s and dropped after 30 min idle",
+      "where_stored": "memory",
+      "evidence": "backend/src/app.js:18 (Map), :68 set, :42-46 expiry; frontend/src/app/page.js:139-164 setInterval POST every 3000 ms",
+      "ephemeral_target": false
+    },
+    {
+      "what": "user profile (name, phone, age, coords)",
+      "where_stored": "browser",
+      "evidence": "frontend/src/app/page.js:76, :115 localStorage",
+      "ephemeral_target": false
+    },
+    {
+      "what": "family check-ins",
+      "where_stored": "browser",
+      "evidence": "frontend/src/app/page.js:55-72 useState seed, :221-233 setFamilyMembers (React state only, not sent to server)",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": false,
+    "engine": "",
+    "query_evidence": [],
+    "schema_evidence": [],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "backend/src/services/magmaService.js",
+      "line": 98,
+      "what": "fallback hazards with status 'Level II (Waspada)' Sinabung (:98), Marapi (:111), 'Level III (Siaga)' Semeru (:124), plus eruption height/wind",
+      "shown_as_current": true,
+      "fetch_overrides": true,
+      "evidence": "getFallbackVolcanoData() used as base payload at :142; replaced by live MAGMA /volcano/var data at :206 when credentials are set (:144) and the fetch returns hazards; kept when credentials missing/'sim_' prefix, fetch error (:210-212) or empty live list; lastUpdated=now (:91); shown at frontend/src/app/page.js:470"
+    }
+  ],
+  "cpd": {
+    "summary_line": "109_drive: files=9 measured_lines=983 duplications=0 dup_lines=0 dup_pct=0.0 errors=ecmascript:skipped2",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "backend/src/app.js:5-11 loads dotenv and PORT default only; magmaService.js:11-12 reads MAGMA_APP_ID/SECRET_KEY and :144 silently skips live fetch when unset; zod at app.js:20-23 validates request bodies only"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "backend/src/services/magmaService.js:25 (login POST)",
+      "backend/src/services/magmaService.js:153 (/volcano/var)",
+      "backend/src/services/magmaService.js:154 (/volcano/vona)"
+    ],
+    "single_module": "backend/src/services/magmaService.js (exports getGeologicalHazards, used by backend/src/app.js:7, :31, :90)",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "no Sentry/OpenTelemetry/Prometheus in either package.json or code; only console.log"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Only server-side state is activeUsers Map (backend/src/app.js:18, :68), live presence re-posted every 3 s and expiring after 30 min (:42-46): session-like, not user-created records. Profile in browser localStorage, family check-ins in React state. No DB; deploy target unknown."
+    },
+    "K2": {
+      "result": "N/A",
+      "evidence": "No database: backend deps are express, axios, node-cache, turf, zod, helmet, cors, dotenv (backend/package.json); no DB client or queries."
+    },
+    "K3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Hard-coded statuses in getFallbackVolcanoData(): backend/src/services/magmaService.js:98 'Level II (Waspada)' Sinabung, :111 Marapi, :124 'Level III (Siaga)' Semeru, used as base payload :142 and kept when credentials are unset/'sim_' (:144), on fetch error (:210-212) or empty live list (:199). No fallback flag in the payload (:88-91 sets source 'MAGMA Indonesia, PVMBG' and lastUpdated=now). Shown on the main screen hazards list frontend/src/app/page.js:470 ({h.status}) and map popup frontend/src/components/EvacuationMap.jsx:148, with header 'Live Routing' (page.js:341) and 'Sumber: MAGMA Indonesia, PVMBG' (page.js:353); no sample/demo/cadangan label on that screen (grep of frontend/src for fallback|contoh|simulasi|sample|demo|cadangan|offline: only 'Skenario Simulasi Erupsi' route-scenario buttons in RoutingTab.jsx:49, a different tab, and form placeholders)."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD (standard ecmascript lexer, same command as all teams): 109_drive: files=9 measured_lines=983 duplications=0 dup_lines=0 dup_pct=0.0 errors=ecmascript:skipped2 (< 2%). Note: the lexer skipped some JS files; a typescript-lexer re-read is a pending ruling (review_notes, JS-LEXER)."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No proprietary runtime component: tiles OpenStreetMap (frontend/src/components/EvacuationMap.jsx:103), routing OSRM (backend/src/services/routeService.js:4), MAGMA is a public data API; next/font/google (frontend/src/app/layout.js:1) is a font, not a runtime service."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No docker-compose/k8s/Helm file anywhere in the extracted source (file listing of NavigaSiaga-JalurAman/)."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No database, no migrations."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): backend/src/app.js:5-11 only loads dotenv and defaults PORT; magmaService.js:11-12 reads MAGMA_APP_ID/SECRET_KEY and :144 silently skips the live fetch when unset (no stop). zod schema app.js:20-23 is used inside the /api/safe-route handler (:85), not at startup."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA calls are in backend/src/services/magmaService.js: login :25, /volcano/var :153, /volcano/vona :154; base URLs only at :9-10. app.js:7 imports getGeologicalHazards (used :31, :90); frontend only calls the backend (frontend/src/app/page.js:170, :182). Root page.js is an unused copy of the frontend page with no MAGMA call."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No CI workflow files (.github/workflows, .gitlab-ci.yml absent)."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No metrics/tracing/error tracking; only console logging (magmaService.js:49, :208, :211; app.js:69)."
+    }
+  },
+  "unlisted": [
+    "NavigaSiaga-JalurAman/page.js is a byte-identical stray copy (521 lines) of frontend/src/app/page.js at the repo root (cmp: identical); not imported by anything. CPD skipped both files (lexical error U+2022 at line 379), so the copy is outside the K4 measure.",
+    "semua-kode-jalur-aman.txt (506 lines) is a text dump of the source files (snapshot tool output, .snapshots/), not code."
+  ],
+  "flags": [],
+  "notes": [
+    "K4: under the current rule (files CPD cannot tokenise are left out) dup_pct=0.0, so K4=no. If the juror wants the identical root copy page.js counted, CPD would need to tokenise page.js (e.g. after the U+2022 lex error is worked around); a 521-line copy against ~1500 own lines would put dup_pct far above 2%. The root copy is unused (not a hand-kept copy that must be edited in two places), which argues for no.",
+    "K3: the fallback is also used when credentials are unset or start with 'sim_' (magmaService.js:144), not only on fetch failure, and it carries lastUpdated=now with source 'MAGMA Indonesia, PVMBG' (:89-91). Judged as a fallback (no) because a configured deployment replaces it with live data.",
+    "K1: activeUsers Map is presence data (name, phone, coords) treated as session-like; deploy target unknown.",
+    "Main session 14 Dec 2026: typescript-lexer K4 change reverted (lexers count differently); pending ruling JS-LEXER.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed K3:no>yes. K3 no->yes: R13 counts unlabelled hard-coded fallback values (credentials unset, fetch failure, empty list); the hazards list and map show them as live MAGMA data with no sample/backup label."
+  ]
+}

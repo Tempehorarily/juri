@@ -1,0 +1,11 @@
+{"folder": "81_RyzzUnavailable__loka", "row": 81,
+ "items": {
+   "S1": {"result": "no", "previous": "no", "evidence": "No docker-compose/k8s/Helm file in repo (git ls-files); only Dockerfile + fly.toml:1-38 and fly.prelive.toml."},
+   "S3": {"result": "no", "previous": "no", "evidence": "server.js:23-24 MAGMA_APP_ID/SECRET_KEY default to ''; server.js:76-77 only logs 'kredensial belum diisi' and continues to app.listen server.js:80. No process.exit/throw on config in server.js or src/*.js; docker-entrypoint.sh:1-7 only chown + exec."},
+   "S4": {"result": "yes", "previous": "yes", "evidence": "All MAGMA calls in one module src/magma.js:114 (login) and src/magma.js:167 (data GET); server.js:14,33-38 only passes the base URL into buatMagma. Grep of fetch( across server.js, src/, public/ finds no other MAGMA call: public/app.js:1219,1248 call own /api; public/sw.js:165,299 own assets/tiles. KRB WMS (public/krb.js:73, configurable via src/app.js:30) ignored under R3."},
+   "K1": {"result": "N/A", "previous": "N/A", "evidence": "No user/operator records: server stores only MAGMA caches (server.js:41-59, src/cache.js) and token/login state (src/magma.js); browser keeps only a tier preference (public/tier.js:46). Caches/tokens are not records."},
+   "K3": {"result": "no", "previous": "no", "evidence": "No hard-coded per-volcano level in shipped code: public/gunung.js:12-17 is only a level-label dictionary; levels shown (public/sheet.js:225, public/panel.js:85) come from /api via cacheStatus (server.js:47-52) fed by src/magma.js. Archive mode (src/mode.js:5-8, fly.prelive.toml:51) serves cache files from the volume, not values in the repo. Sample data only in test/pembantu/data-contoh.js (tests)."},
+   "K5": {"result": "N/A", "previous": "N/A", "evidence": "No proprietary runtime component: basemap OSM tiles public/app.js:277 (src/keamanan.js:7); facilities from Overpass public/fasilitas.js:15 (open source); KRB WMS configurable (src/app.js:30, public/krb.js:73); Leaflet self-served; MAGMA is a public data API. Grep for arcgis/carto/mapbox/google/maptiler/sentry/firebase in public/ and src/ found none."}
+ },
+ "proprietary_counted": [],
+ "notes": ["No item changed; all six re-verified in code under the 14 Dec rulings."]}

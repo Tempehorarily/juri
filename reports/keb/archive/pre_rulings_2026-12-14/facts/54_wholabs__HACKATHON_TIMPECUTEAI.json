@@ -1,0 +1,66 @@
+{
+  "team": "PECUT EAI",
+  "folder": "54_wholabs__HACKATHON_TIMPECUTEAI",
+  "row_original": 54,
+  "commit": "8ef7c49 2026-12-13 22:54:29 +0700",
+  "parts": [
+    {"path": ".", "stack": "Next.js 16 / React 19 / TypeScript, Prisma 7 + PostgreSQL/PostGIS", "role": "fullstack", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "no Dockerfile, compose, vercel.json, netlify.toml, render.yaml or other deploy config in repo (find over repo); package.json:9-11 dev/build/start only"}
+  ],
+  "user_state": [
+    {"what": "users, sessions, citizen reports, alerts, aid, warehouse, education, push subscriptions, audit log", "where_stored": "database", "evidence": "prisma/schema.prisma:6-9 (postgresql); lib/prisma.ts:10-18 (DATABASE_URL via PrismaPg); lib/kentong-api.ts:1700 prisma().citizenReport.create", "ephemeral_target": false},
+    {"what": "report photo attachments and education images", "where_stored": "database", "evidence": "prisma/schema.prisma:390 and :560 `data Bytes` (ReportAttachment, EducationArticleImage); lib/kentong-api.ts:1413 reportAttachment.findUnique", "ephemeral_target": false}
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL + PostGIS via Prisma",
+    "query_evidence": ["lib/kentong-api.ts:1700 prisma().citizenReport.create", "lib/kentong-api.ts:1328 prisma().pushSubscription.findMany", "lib/ai-assistant.ts:104-136 magmaResource/hazardZone/evacuationPoint/alert/educationArticle queries"],
+    "schema_evidence": ["prisma/schema.prisma: 30 models (lines 131-600)", "prisma/migrations/*/migration.sql: CREATE TABLE for all 30 models (grep of CREATE TABLE names matches the model list)"],
+    "migrations": ["prisma/migrations/20261210193000_kentong_foundation", "prisma/migrations/20261211100000_kentong_operational_backend", "prisma/migrations/20261211220000_magma_usage", "prisma/migrations/20261212180448_education_article_image", "prisma/migrations/20261212230500_warehouse_inventory", "prisma/migrations/20261213120000_education_article_image_carousel", "prisma/migrations/migration_lock.toml"]
+  },
+  "status_data_literals": [],
+  "cpd": {
+    "summary_line": "54_wholabs__HACKATHON_TIMPECUTEAI: files=51 measured_lines=16479 duplications=5 dup_lines=112 dup_pct=0.7",
+    "dup_pct": 0.7,
+    "top": ["lib/kentong-api.ts:142 <-> lib/kentong-api.ts:1636 (26 lines, 140 tokens)", "lib/kentong-api.ts:771 <-> lib/kentong-api.ts:959 (13 lines)", "lib/magma/sync.ts:296 <-> lib/notifications.ts:172 (6 lines)", "lib/kentong-api.ts:2461 <-> :2486 (6 lines)", "lib/magma/sync.ts:231 <-> lib/notifications.ts:70 (5 lines)"],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {"family": "Firebase (Cloud Messaging, firebase-admin + @firebase/messaging)", "used_at": "lib/notifications.ts:2-3,65; lib/firebase-messaging.ts:55-80; app/firebase-messaging-sw.js/route.ts:6-20", "required": false, "optional_evidence": "lib/notifications.ts:41-43 getFirebaseWebConfig returns null when FCM_* unset; lib/kentong-api.ts:1335-1341 and app/firebase-messaging-sw.js/route.ts:7-12 answer 503 'Konfigurasi Firebase Web FCM belum lengkap'; lib/notifications.ts:10-14 throws on missing server config, caught in app/api/cron/notifications/route.ts:20-29 (502); only web push is affected, in-app notifications stay in the database (prisma Notification model)", "alt_in_code": "", "alt_stated": "", "approval_claimed": "", "counted": false}
+  ],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "Checks are lazy, per call: lib/prisma.ts:10-13 (DATABASE_URL on first getPrisma()), lib/magma/client.ts:57-69 zod envSchema inside getConfig() called on MAGMA requests, lib/notifications.ts:10-14, lib/ai-assistant.ts:52-57 (503 in handler). No instrumentation.ts or startup hook; next.config.ts has no env check."},
+  "magma_client": {
+    "magma_call_sites": ["lib/magma/client.ts:87 (login/token fetch)", "lib/magma/client.ts:222 fetchMagmaJson (used by lib/magma/sync.ts:215)", "lib/kentong-api.ts:770 fetch `${baseUrl}/api/public/geohazard/map-layer/layers`", "lib/kentong-api.ts:958 fetch `${baseUrl}/api/public/geohazard/my-location`"],
+    "single_module": "lib/magma/ (client.ts) for authenticated v2 calls",
+    "outside_calls": ["lib/kentong-api.ts:770 (MAGMA public geohazard layers JSON API, direct fetch using getMagmaApiBaseUrl)", "lib/kentong-api.ts:958 (MAGMA public geohazard my-location JSON API, direct fetch)"]
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "grep sentry|opentelemetry|prom-client|crashlytics|glitchtip over lib, app, package.json: no hits; package.json:20-33 has no monitoring dependency"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "All user/operator data is written through Prisma to PostgreSQL (prisma/schema.prisma:6-9, lib/prisma.ts:10-18, e.g. lib/kentong-api.ts:1700 citizenReport.create); photos stored as Bytes in DB (schema.prisma:390, :560). No fs.writeFile or module-level arrays/Maps holding user data (grep over lib/app; module-level Sets are constant lists, rate-limit values are counters)."},
+    "K2": {"result": "no", "evidence": "Database used (Prisma/Postgres); prisma/schema.prisma defines 30 models and the 6 migrations in prisma/migrations/ contain CREATE TABLE for all 30 (e.g. CitizenReport, ReportAttachment, User, Alert)."},
+    "K3": {"result": "no", "evidence": "No volcano status/level literals in data/constants: app/components/kentong/home-screen.tsx:198-210 activityLevelLabel only maps a level number to a label; level comes from /api/v1/volcanoes/monitoring (home-screen.tsx:373,432) backed by synced MAGMA data. prisma/seed.ts holds no volcano data. citizen-feature-screen.tsx:558 is a legend of the four level names. Design mockups in app/stitch_design_prompt_kentong_mobile/*/code.html are not routed."},
+    "K4": {"result": "no", "evidence": "CPD summary: dup_pct=0.7 (< 2.0). Top duplication lib/kentong-api.ts:142 <-> lib/kentong-api.ts:1636 (26 lines), own code; no vendored/generated file in top."},
+    "K5": {"result": "no", "evidence": "One proprietary family, Firebase Cloud Messaging, is optional: lib/notifications.ts:41-43 returns null when FCM_* unset and the push routes answer 503 (lib/kentong-api.ts:1335-1341, app/firebase-messaging-sw.js/route.ts:7-12); server dispatch error caught at app/api/cron/notifications/route.ts:20-29. Map tiles default to OSM and are configurable (app/components/kentong/disaster-map.tsx:69-70,182). AI assistant uses an operator-configured OpenAI-compatible endpoint (lib/ai-assistant.ts:49-57,164-172), no named vendor, and returns 503 when unset."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No docker-compose/compose.yaml or k8s/Helm manifest in the repo (find over repo root)."},
+    "S2": {"result": "yes", "evidence": "Prisma migrate migrations: prisma/migrations/20261210193000_kentong_foundation/migration.sql ... 20261213120000_education_article_image_carousel/migration.sql (6 dated migrations + migration_lock.toml) creating all 30 tables used; run by package.json:15 `prisma migrate deploy`."},
+    "S3": {"result": "no", "evidence": "Only lazy checks at first use (lib/prisma.ts:10-13, lib/magma/client.ts:57-69 getConfig, lib/notifications.ts:10-14, lib/ai-assistant.ts:52-57 in handler); no instrumentation.ts or startup validation."},
+    "S4": {"result": "no", "evidence": "Authenticated calls go through lib/magma/client.ts:87,222, but lib/kentong-api.ts:770 and :958 fetch MAGMA public geohazard JSON endpoints directly (outside the lib/magma module)."},
+    "S5": {"result": "no", "evidence": "No .github directory or other CI file in the repo (ls -a root)."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate.json."},
+    "S7": {"result": "no", "evidence": "No Sentry/OpenTelemetry/Prometheus/Crashlytics init (grep over lib, app, package.json)."}
+  },
+  "unlisted": [],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "Deploy target unknown: no deploy config in repo.",
+    "AI assistant provider is not named in code or .env.example (AI_API_URL empty at .env.example:30); OpenAI-compatible chat payload with configurable URL = standard protocol with configurable endpoint; not counted as a proprietary component.",
+    "Firebase web SDK in the service worker is loaded from gstatic (app/firebase-messaging-sw.js/route.ts:15-16), part of the same Firebase family.",
+    "InaRISK layers (agency-feature-screen.tsx:477,511) are a public government data feed, not proprietary.",
+    "lib/kentong-api.ts:770 and :958 do reuse getMagmaApiBaseUrl and reserveMagmaRequest from lib/magma, but the fetch itself is outside the module.",
+    "Repo AGENTS.md is the Next.js generated agent-rules block, not text addressed to graders."
+  ]
+}

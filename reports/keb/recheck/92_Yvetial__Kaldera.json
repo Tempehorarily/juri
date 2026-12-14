@@ -1,0 +1,43 @@
+{
+  "folder": "92_Yvetial__Kaldera",
+  "row": 92,
+  "items": {
+    "S1": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "No compose/k8s/Helm/Dockerfile in the repo: find for *compose*, Dockerfile*, *.yml, *.yaml returns only config/weather_rules.yaml."
+    },
+    "S3": {
+      "result": "yes",
+      "previous": "yes",
+      "evidence": "backend/app/__init__.py:56 create_app calls _validate_config at startup; :109-110 raises RuntimeError('MAGMA_MODE harus mock atau live') on an invalid value (any non-test environment); :112-133 production raises on weak SECRET_KEY, mock mode, AUTO_CREATE_DB, FORCE_HTTPS without proxy hops; :140-148 raises in production when MAGMA credentials are missing in live mode."
+    },
+    "S4": {
+      "result": "yes",
+      "previous": "yes",
+      "evidence": "All MAGMA HTTP calls in backend/app/magma/client.py (:204 login, :356-358 _request with base_url + path). Others call into it via get_magma_client (backend/app/utils.py:116-122). grep for esdm/MAGMA_BASE_URL: config.py:76 default URL, api/source.py:39 and utils.py:81 only echo the URL as text (no request), frontend help-page.tsx:142 is a link. No frontend fetch to MAGMA hosts; other httpx users are weather/openmeteo.py and weather/bmkg.py (not MAGMA)."
+    },
+    "K1": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "User records are SQLAlchemy tables (backend/app/models.py:247 HikePlan, :274 Checkin, :291 SosEvent, :319 HikerAccount, :368 PushSubscription) via DATABASE_URL (backend/app/config.py:62-64, SQLite default). Deploy target unknown (no deploy config), so a SQLite file cannot make K1; module-level dicts are a retry counter and a cache, not records."
+    },
+    "K3": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Toni ruling Q-B (14 Dec 2026: count only what the live deploy shows): mock is the default but production startup refuses mock (backend/app/__init__.py:119-123). Hard-coded levels in a default mock/seed mode used only before live MAGMA access is set up are not K3."
+    },
+    "K5": {
+      "result": "N/A",
+      "previous": "N/A",
+      "evidence": "No proprietary runtime component. Hosts in own code (grep of https?:// in frontend/src and backend/app): tiles.openfreemap.org, openstreetmap.org, demotiles.maplibre.org, open-meteo, BMKG, geoservices.big.go.id (government), s3.amazonaws.com terrain tiles (open data), vsi.esdm.go.id, commons.wikimedia.org. SMTP host configurable (backend/app/config.py:149)."
+    }
+  },
+  "proprietary_counted": [],
+  "notes": [
+    "K3 no>yes under R13: fixture volcano levels are shown in the default mock mode with no sample label on the volcano detail screen; the home 'Mode demo' chip depends on trail data, not MAGMA mode, and reads 'Data langsung' with the normal seed.",
+    "Main session: K3 set to no, production refuses mock mode.",
+    "Main session: K3 reverted to yes (pending Toni Q-B).",
+    "Main session: K3 no under Toni ruling Q-B."
+  ]
+}

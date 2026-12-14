@@ -1,0 +1,180 @@
+{
+  "team": "Lihat Kebunku Telyu",
+  "folder": "47_RanzyahAdinata__ESDM-TaniLereng",
+  "row_original": 47,
+  "live_row": 46,
+  "commit": "ea3bea5 2026-12-13 18:52:34 +0700",
+  "parts": [
+    {
+      "path": "frontend",
+      "stack": "React 19 + Vite (JS)",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "Vercel (static service)",
+      "deploy_evidence": "vercel.json:4-9 services.frontend root frontend"
+    },
+    {
+      "path": "backend",
+      "stack": "Node.js Express 4",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "Vercel serverless function",
+      "deploy_evidence": "vercel.json:10-13 services.backend entrypoint src/app.js; api/index.js:1-4 re-exports backend app as serverless function"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "user accounts (users table)",
+      "where_stored": "database",
+      "evidence": "backend/src/routes/auth.js:142 supabase.from('users')",
+      "ephemeral_target": true
+    },
+    {
+      "what": "farm cards, farm blocks, field checks, field notes (incl. photos)",
+      "where_stored": "database",
+      "evidence": "backend/src/routes/workspace.js:93-106,143,180,311,350 supabase.from(...)",
+      "ephemeral_target": true
+    },
+    {
+      "what": "offline copy of the user's workspace on device",
+      "where_stored": "browser",
+      "evidence": "frontend/src/services/localStore.js:1,116 idb openDB (per-device by design)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "MAGMA response cache (not user data)",
+      "where_stored": "memory",
+      "evidence": "backend/src/services/cacheService.js:9 const store = new Map() (cache, never K1)",
+      "ephemeral_target": true
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "Supabase Postgres",
+    "query_evidence": [
+      "backend/src/routes/auth.js:142 .from('users')",
+      "backend/src/routes/workspace.js:93-106 farm_cards/farm_blocks/field_checks/field_notes",
+      "backend/src/services/magmaService.js:43 .from('magma_cache')"
+    ],
+    "schema_evidence": [
+      "supabase/migrations/001_create_users.sql:10 create table public.users",
+      "supabase/migrations/002_create_tanilereng_tables.sql:12,23,54,80,98 magma_cache, farm_cards, farm_blocks, field_checks, field_notes",
+      "supabase/migrations/003_add_avatar_to_users.sql:2 ALTER TABLE public.users"
+    ],
+    "migrations": [
+      "supabase/migrations/001_create_users.sql",
+      "supabase/migrations/002_create_tanilereng_tables.sql",
+      "supabase/migrations/003_add_avatar_to_users.sql"
+    ]
+  },
+  "status_data_literals": [],
+  "cpd": {
+    "summary_line": "47_RanzyahAdinata__ESDM-TaniLereng: files=48 measured_lines=18266 duplications=1 dup_lines=44 dup_pct=0.2 errors=ecmascript:skipped1",
+    "dup_pct": 0.2,
+    "top": [
+      "ecmascript lines=22 tokens=112 x2: backend/src/routes/admin.js:15; backend/src/routes/auth.js:14"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "Esri/ArcGIS (World Imagery tiles)",
+      "used_at": "frontend/src/components/SlopeTerrain3D.jsx:24",
+      "required": true,
+      "optional_evidence": "none: SATELLITE_STYLE is hard-coded and used unconditionally at SlopeTerrain3D.jsx:171 (style: SATELLITE_STYLE); no config check",
+      "alt_in_code": "none for the 3D view: the only raster source is esriSatellite (SlopeTerrain3D.jsx:21-44), no layer switcher; the separate 2D map (SlopeMap.jsx:63) uses OSM but is not a switch/fallback for the 3D imagery",
+      "alt_stated": "none: grep for alternatif/alternative/open source/self-host/pengganti/replace/esri/arcgis/satelit in README.md, docs/COMPLIANCE_CHECKLIST.md and code comments finds no sentence naming an open-source replacement for Esri imagery; COMPLIANCE_CHECKLIST.md:29 is a generic statement; README.md:241-256 component table omits Esri",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "backend/src/config/env.js:12-37 reads env with '' / default fallbacks; isMagmaConfigured/isAuthConfigured only reported in health route (routes/health.js:13-15) and checked per request (magmaService.js:197); no startup throw/exit (grep process.exit: none)"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "backend/src/services/magmaService.js:122 login/stakeholder",
+      "backend/src/services/magmaService.js:214,220 data endpoints (fetchMagmaEndpoint)",
+      "backend/src/routes/magma.js:914-915 WMS GetMap/GetFeatureInfo proxy to MAGMA_API_BASE/public/geohazard/map-layer/wms (public WMS tiles, ignored per S4)"
+    ],
+    "single_module": "backend/src/services/magmaService.js (routes/magma.js:3 imports fetchMagmaEndpoint and MAGMA_API_BASE)",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "grep sentry/opentelemetry/prom-client/crashlytics in frontend/src and backend/src: none"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): User records go to Supabase Postgres: backend/src/routes/auth.js:142 .from('users'), backend/src/routes/workspace.js:93-106,143,180,311,350 (farm_cards, farm_blocks, field_checks, field_notes). Only in-memory Map is the MAGMA cache (backend/src/services/cacheService.js:9), not records."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Tables queried (users, farm_cards, farm_blocks, field_checks, field_notes, magma_cache; e.g. workspace.js:93-106, magmaService.js:43) are all created in supabase/migrations/001_create_users.sql:10 and 002_create_tanilereng_tables.sql:12,23,54,80,98."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No hard-coded volcano level/status values in frontend/src or backend/src (grep Normal/Waspada/Siaga/Awas: only advice text, e.g. mitigationAdvisor.js:306,421). The only hard-coded zone label is 'MENENGAH' in the help illustration frontend/src/components/GuideModal.jsx:106,128 (a guide mockup of a ground-movement zone, not a volcano status on a main screen). Zone data comes from MAGMA via the backend (WorkspaceContext.jsx:291)."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: dup_pct=0.2 (< 2.0). Top duplication: backend/src/routes/admin.js:15 / backend/src/routes/auth.js:14 (22 lines, own code)."
+    },
+    "K5": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Esri World Imagery tiles are required in the 3D view (frontend/src/components/SlopeTerrain3D.jsx:21-27), but an open layer of the same kind is already used in the app: OpenStreetMap tiles in frontend/src/components/SlopeMap.jsx:62-65, and named in docs (README.md:252 OpenStreetMap, docs/COMPLIANCE_CHECKLIST.md:29). Cleared by the R16 map-layer reading. Other components: Supabase (open source), AWS terrarium DEM (open data), OSM/Nominatim/Overpass/Open-Meteo (open data): not counted."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No docker-compose/k8s/Helm/Dockerfile anywhere in the repo (find *compose*, Dockerfile*: none). Deploy is vercel.json:3-18 (static frontend + serverless backend)."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "Numbered SQL migrations for all used tables: supabase/migrations/001_create_users.sql:10, 002_create_tanilereng_tables.sql:12-98, 003_add_avatar_to_users.sql:2."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): backend/src/config/env.js:12-31 reads every setting with a '' or default fallback and never throws; isMagmaConfigured/isSupabaseConfigured/isAuthConfigured (env.js:33-40) only return booleans; backend/src/config/supabase.js:12-14 returns null when unconfigured; backend/src/server.js:4 and backend/src/app.js:13-60 start with no check; no throw/process.exit in config, app.js or server.js."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA API calls in the running backend are in backend/src/services/magmaService.js (login :122, data :214/:220 via fetchMagmaEndpoint); backend/src/routes/magma.js:3 imports fetchMagmaEndpoint. The only other MAGMA fetch is the public WMS proxy backend/src/routes/magma.js:914-915 (/public/geohazard/map-layer/wms, ignored per R3). Other fetches in routes/magma.js (:109, :211 Nominatim, :310 Overpass, :954, :1035 Open-Meteo) are not MAGMA. Frontend only calls own backend (frontend/src/services/api.js:12); magma.esdm.go.id in frontend is attribution links only."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No CI files (.github absent, no .gitlab-ci.yml)."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OpenTelemetry/Prometheus/Crashlytics init in frontend/src or backend/src."
+    }
+  },
+  "unlisted": [],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "PROPRIETARY families: Esri/ArcGIS World Imagery (counted). Not counted: Supabase (open-source service), Google Fonts (fonts), AWS terrarium elevation tiles (open data), Google Maps/Earth links at SlopeTerrain3D.jsx:159-160 (outbound links, not runtime calls), OSM/Nominatim/Overpass/Open-Meteo (open data).",
+    "S4: routes/magma.js:915 fetches MAGMA WMS through the backend proxy using MAGMA_API_BASE from magmaService.js, directly with fetch instead of fetchMagmaEndpoint; treated as public WMS tiles (ignored by the S4 rule).",
+    "Deploy: vercel.json services (frontend static + backend serverless); api/index.js is a legacy serverless entrypoint re-exporting the backend app.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed K5:yes>no. K5 yes->no: R16 map-layer reading, a proprietary imagery layer (Esri) is cleared when an open layer of the same kind (OpenStreetMap tiles, SlopeMap.jsx:63) is used anywhere in the app."
+  ]
+}

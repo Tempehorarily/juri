@@ -1,0 +1,88 @@
+{
+  "team": "penyelamat bumi",
+  "folder": "71_Muhammad-Haikal-MH__penyelamat-bumi",
+  "row_original": 71,
+  "live_row": 70,
+  "commit": "c24e517 2026-12-13 23:32:59 +0700",
+  "parts": [
+    {"path": "backend/", "stack": "Python FastAPI + psycopg (PostgreSQL/PostGIS)", "role": "backend", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "no deploy config in repo (no Dockerfile/compose/Procfile/vercel.json for backend); README.md:94 runs `uvicorn main:app --reload`; main.py:484-486 can also serve the exported frontend via STATIC_DIR"},
+    {"path": "frontend/", "stack": "Next.js 15 (TypeScript), MapLibre GL, three.js", "role": "frontend", "server_side": false, "deploy_target": "unknown", "deploy_evidence": "next.config.ts:7 optional static export (NEXT_EXPORT=1); no own API routes under src/app (only layout.tsx, page.tsx); no deploy config"},
+    {"path": "docker/postgres/", "stack": "PostgreSQL 17 + PostGIS + pgvector image", "role": "other", "server_side": true, "deploy_target": "docker run (manual)", "deploy_evidence": "docker/postgres/Dockerfile:1-5; README.md:83-85 docker build/run with named volume"},
+    {"path": "ai/", "stack": "Python training/collection scripts (hand-run)", "role": "other", "server_side": false, "deploy_target": "n/a (offline scripts)", "deploy_evidence": "ai/latih_lstm.bat, ai/collect_magma_var.py:107 calls the own backend at localhost:8000"},
+    {"path": "tts/", "stack": "Python Piper TTS local server (optional)", "role": "other", "server_side": true, "deploy_target": "local only", "deploy_evidence": "tts/piper_server.py:121-122 binds 127.0.0.1 only"}
+  ],
+  "user_state": [],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL (PostGIS, pgvector)",
+    "query_evidence": [
+      "backend/magma_state.py:89 SELECT token FROM auth; :131 quota_events; :145 cache",
+      "backend/forecast.py:63,104 INSERT INTO seismic_daily; :113 SELECT FROM seismic_daily",
+      "backend/main.py:208,213 SELECT FROM seismic_daily",
+      "backend/eruption_outlook.py:56 SELECT FROM seismic_daily",
+      "backend/routing/risk_service.py:55,58,165,168 routing_areas, hazard_events",
+      "backend/routing/risk_store.py:203 road_edges/edge_hazard"
+    ],
+    "schema_evidence": [
+      "backend/magma_state.py:48-74 CREATE SCHEMA/TABLE IF NOT EXISTS auth, cache, quota_events (run in MagmaState init)",
+      "backend/routing/risk_store.py:17-66 SCHEMA: CREATE EXTENSION postgis, CREATE TABLE routing_areas, road_edges, hazard_events, hazard_grid, edge_hazard; ensure_schema() at :76-77, called from import_area :101",
+      "ai/collect_magma_var.py:25-36 CREATE TABLE IF NOT EXISTS seismic_daily (the only schema for seismic_daily; backend/forecast.py writes to it without creating it)"
+    ],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {"file": "frontend/src/data/mockGeohazard.ts", "line": 110, "what": "VOLCANOES demo records with level/levelLabel (e.g. :117 level 4 Awas Anak Krakatau, :163 level 3 Siaga Merapi)", "shown_as_current": false, "fetch_overrides": true, "evidence": "only consumers: hooks/useDisasterQueries.ts:34-46 useVolcanoesQuery (no caller anywhere in frontend/src) and components/panels/UnifiedSidePanel.tsx:168-171 matchedDemoForOfficial (computed, never referenced). Map markers use live MAGMA ga_status: components/map/SuaraBumiMap.tsx:42,617-619 via useMagmaVolcanoesQuery -> services/magma.ts:339 /api/magma/volcanoes"},
+    {"file": "frontend/src/data/mockGeohazard.ts", "line": 68, "what": "MAGMA_STATUS_SUMMARY level counts with lastSyncWib '18 Sep 2026', labelled 'Simulasi Data Terstruktur'", "shown_as_current": false, "fetch_overrides": true, "evidence": "only used in useDisasterQueries.ts:39,43 (useVolcanoesQuery, which has no caller)"},
+    {"file": "frontend/src/data/mockGeohazard.ts", "line": 528, "what": "USER_LOCATION_SCENARIOS with safetyStatus/headlines mentioning Level IV Awas", "shown_as_current": false, "fetch_overrides": true, "evidence": "lib/geoUtils.ts:87-88 resolveActiveScenario uses only preset name+coordinates and rebuilds via buildScenarioFromCoords (:130-150, safetyStatus 'unknown', 'DATA RESMI BELUM TERSEDIA'); hard-coded statuses are not rendered"},
+    {"file": "frontend/src/data/mockGeohazard.ts", "line": 832, "what": "INARISK_REGION_ZONES impact labels (e.g. :1143 'Aman (Gunung Level I Normal)')", "shown_as_current": false, "fetch_overrides": false, "evidence": "used only in geoUtils.ts:29 evaluateLocationAgainstSimulation for an active simulation; rendered at UnifiedSidePanel.tsx:1013-1022 inside simulation UI labelled 'Simulasi' (:447, :1080, :1107)"}
+  ],
+  "cpd": {
+    "summary_line": "71_Muhammad-Haikal-MH__penyelamat-bumi: files=83 measured_lines=19611 duplications=0 dup_lines=0 dup_pct=0.0",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "backend/magma_service.py:57-62 checks quotas and DATABASE_URL, and magma_state.py:36-37 raises on missing DATABASE_URL, but only lazily inside get_transport() (lru_cache), first called from request handlers (main.py:113) or the sync task after its first sleep (main.py:43-45). lifespan (main.py:58-68) validates nothing; app starts without the settings."},
+  "magma_client": {
+    "magma_call_sites": [
+      "backend/magma_transport.py:117-122 (data endpoints, get_json/get_json_path)",
+      "backend/magma_auth.py:44-47 (login/token POST)",
+      "backend/magma_cap.py:30-31 and :116-117 (public CAP feed / CAP VEN via own httpx client on MAGMA_BASE_URL)",
+      "backend/magma_public.py:45-55 (public geohazard my-location via own httpx client on MAGMA_BASE_URL)"
+    ],
+    "single_module": "",
+    "outside_calls": ["backend/magma_cap.py:31", "backend/magma_cap.py:117", "backend/magma_public.py:52-55", "backend/magma_auth.py:44-47"]
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "no Sentry/OpenTelemetry/Prometheus/Crashlytics in backend/requirements.txt, frontend/package.json or code (grep sentry|opentelemetry|prometheus: none); only logging (main.py:37) and /api/health (main.py:87)"},
+  "mistakes_checked": {
+    "K1": {"result": "N/A", "evidence": "No user-created or operator-entered data is kept. POST handlers are stateless computations: routing/service.py:19-27 (/exit returns data_unavailable), routing/risk_service.py:182-184 (/risk-demo compute), voicestudio.py:173 (/narrate; voicestudio.py:8 OrderedDict is an audio cache). Module dicts forecast.py:30-31 are model cache/refresh timestamps. DB holds MAGMA token, API cache, quota counters, collected MAGMA seismic data and imported OSM road network (magma_state.py:53-74, risk_store.py:17-66) - caches/tokens/counters are never K1. routing/network.py:64 writes a network artifact from an operator CLI build (not user data)."},
+    "K2": {"result": "no", "evidence": "All queried tables have a schema in the source: auth/cache/quota_events at backend/magma_state.py:53-74; routing_areas/road_edges/hazard_events/hazard_grid/edge_hazard at backend/routing/risk_store.py:19-66; seismic_daily (queried at backend/forecast.py:63,113, main.py:208, eruption_outlook.py:56) at ai/collect_magma_var.py:26-36. No migrations, but CREATE TABLE SQL exists for every table."},
+    "K3": {"result": "no", "evidence": "Volcano level literals in frontend/src/data/mockGeohazard.ts:110-350 (VOLCANOES) and :68 (MAGMA_STATUS_SUMMARY) are not on any rendered path: useVolcanoesQuery (hooks/useDisasterQueries.ts:34) has no caller, UnifiedSidePanel.tsx:168 matchedDemoForOfficial is never used. Map status comes from live MAGMA ga_status (SuaraBumiMap.tsx:42,617-619). Scenario/zone literals are rebuilt without status (geoUtils.ts:87-88,130-150) or shown only inside labelled simulation UI (UnifiedSidePanel.tsx:1013-1022, 1107)."},
+    "K4": {"result": "no", "evidence": "71_Muhammad-Haikal-MH__penyelamat-bumi: files=83 measured_lines=19611 duplications=0 dup_lines=0 dup_pct=0.0 (below 2%)"},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component. External hosts in own code: MAGMA, BMKG, USGS (public data APIs), Open-Meteo, OSM tiles/Nominatim (geoUtils.ts:205), OpenFreeMap tiles, Google Fonts (fonts, not counted). maplibre-gl is open source (frontend/package.json). VoiceStudio TTS is restricted to loopback/private hosts (voicestudio.py:39-61); tts/piper_server.py is open-source Piper. No Firebase/Mapbox/Google Maps/LLM API/Sentry etc. found."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No compose or k8s file in the repo (find for docker-compose*/compose*.yml: none). Only docker/postgres/Dockerfile for the DB, started by hand (README.md:83-85); backend not containerised."},
+    "S2": {"result": "no", "evidence": "No versioned migrations; schema is created from code at runtime with CREATE TABLE IF NOT EXISTS (backend/magma_state.py:48-74, backend/routing/risk_store.py:17-77, ai/collect_magma_var.py:26)."},
+    "S3": {"result": "no", "evidence": "Checks at backend/magma_service.py:57-62 and magma_state.py:36-37 run lazily in get_transport() on first request (main.py:113), not at startup; lifespan main.py:58-68 has no validation; MAGMA_APP_ID/SECRET_KEY missing is not checked at start (main.py:94 only reports it)."},
+    "S4": {"result": "no", "evidence": "MAGMA host calls are spread over four sibling files in flat backend/ (not one file, class or folder): magma_transport.py:117-122, magma_auth.py:44-47, magma_cap.py:30-31,116-117 and magma_public.py:52-55 each open their own httpx client on MAGMA_BASE_URL (magma_service.py:13). They share base URL, state and quota via magma_service.get_transport, and the rest of the code (main.py, forecast.py) only calls these magma_* modules; frontend calls only the own backend (services/magma.ts:339)."},
+    "S5": {"result": "no", "evidence": "No CI files (.github/, .gitlab-ci.yml absent; repo top-level listing)."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate.json."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error tracking init; only logging (main.py:37) and health route (main.py:87)."}
+  },
+  "unlisted": [
+    "seismic_daily schema lives only in hand-run ai/collect_magma_var.py:26-36; the backend (forecast.py:104) writes to the table but never creates it, so a fresh backend-only install has no seismic_daily until that script is run (not K2 by wording: the schema is in the source)."
+  ],
+  "flags": [],
+  "notes": [
+    "BORDERLINE-S2-SINGLE: the only schema is CREATE TABLE IF NOT EXISTS run from code at start/first use (magma_state.py:48-74, risk_store.py:76-77), no migration files.",
+    "S4 judgement: the MAGMA client is a family of magma_*.py files (service/transport/auth/cap/public) in flat backend/, sharing config/state; by the wording 'one file, or one class/folder' it is not a single module. Recheck if Toni accepts a prefix-named file group as a module.",
+    "ai/collect_magma_var.py:107 calls the own backend (http://localhost:8000), not the MAGMA host, so it is not a MAGMA call site (no BORDERLINE-S4-SCRIPT case).",
+    "routing/hazards.py:18 'esdm.go.id' is a source label string, not a fetch (no BORDERLINE-S4-ASSET case).",
+    "Implementasi/Dokumentasi facts used only as a map of parts."
+  ]
+}

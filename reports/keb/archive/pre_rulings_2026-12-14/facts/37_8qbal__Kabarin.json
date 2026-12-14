@@ -1,0 +1,210 @@
+{
+  "team": "Mecara",
+  "folder": "37_8qbal__Kabarin",
+  "row_original": 37,
+  "live_row": 36,
+  "commit": "b374738 2026-12-13 20:22:47 +0700",
+  "parts": [
+    {
+      "path": "backend",
+      "stack": "Rust (axum, sqlx SQLite)",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "Railway (Docker)",
+      "deploy_evidence": "Dockerfile:1-16 (builds backend, KABARIN_DB=sqlite:///vol/kabarin.db); .railwayignore:1-5; frontend/vercel.json:3 rewrites /api to *.up.railway.app"
+    },
+    {
+      "path": "frontend",
+      "stack": "React 19 + TypeScript + Vite PWA",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "Vercel (static)",
+      "deploy_evidence": "frontend/vercel.json:1-6"
+    },
+    {
+      "path": "tools",
+      "stack": "Python",
+      "role": "other",
+      "server_side": false,
+      "deploy_target": "none (hand-run data-prep scripts)",
+      "deploy_evidence": "tools/fill_krb.py:1-10 docstring 'One-off'"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "hikers (check-ins)",
+      "where_stored": "sqlite-file",
+      "evidence": "backend/src/people.rs:205 INSERT INTO hikers",
+      "ephemeral_target": false
+    },
+    {
+      "what": "households (registered KK)",
+      "where_stored": "sqlite-file",
+      "evidence": "backend/src/people.rs:316 INSERT INTO households",
+      "ephemeral_target": false
+    },
+    {
+      "what": "safety reports (aman/bantuan, web/sms/petugas)",
+      "where_stored": "sqlite-file",
+      "evidence": "backend/src/reports.rs:512 INSERT INTO reports",
+      "ephemeral_target": false
+    },
+    {
+      "what": "in-memory state: MAGMA snapshot, USGS cache, rate limiter, token memo (caches/counters, never K1)",
+      "where_stored": "memory",
+      "evidence": "backend/src/lib.rs:131,148,150; backend/src/magma_auth.rs:24",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "SQLite via sqlx",
+    "query_evidence": [
+      "backend/src/people.rs:205",
+      "backend/src/people.rs:316",
+      "backend/src/reports.rs:274",
+      "backend/src/reports.rs:512"
+    ],
+    "schema_evidence": [
+      "backend/migrations/0001_init.sql:1-86 CREATE TABLE hikers, households, reports, zone_state, unmatched_sms, zone_closures, magma_snapshots, api_token",
+      "backend/migrations/0002_login_state.sql:3-7 CREATE TABLE api_login_state"
+    ],
+    "migrations": [
+      "backend/migrations/0001_init.sql",
+      "backend/migrations/0002_login_state.sql",
+      "run at startup: backend/src/db.rs:23 sqlx::migrate!(\"./migrations\").run(&pool), called from backend/src/main.rs:11"
+    ]
+  },
+  "status_data_literals": [
+    {
+      "file": "data/demo-snapshot.json",
+      "line": 9,
+      "what": "volcano levels of a MAGMA snapshot fetched 2026-12-10",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "Loaded only when KABARIN_DEMO_SNAPSHOT=1 and no stored snapshot (backend/src/main.rs:44-47); marked demo_snapshot in API (backend/src/api.rs:150,238); dashboard shows 'Ini data contoh MAGMA per {time}. Bukan data langsung.' (frontend/src/pages/Dashboard.tsx:109-111, frontend/src/i18n.ts:49); cleared when a real poll replaces it (backend/src/magma.rs:622)"
+    },
+    {
+      "file": "data/replay/*.json",
+      "line": 0,
+      "what": "historical replay timelines (Marapi 2023-12, Lewotobi 2024-11)",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "dated replay feature (backend/src/api.rs:324-335 'simulated replays available for the demo'); historical, not current status"
+    },
+    {
+      "file": "frontend/dev/mock-api.ts",
+      "line": 32,
+      "what": "mock API levels for local dev",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "dev-only mock under frontend/dev/, not on the main path"
+    }
+  ],
+  "cpd": {
+    "summary_line": "37_8qbal__Kabarin: files=59 measured_lines=9532 duplications=1 dup_lines=10 dup_pct=0.1",
+    "dup_pct": 0.1,
+    "top": [
+      "python lines=5 tokens=122 x2: tools/make_seed.py:64; tools/worldpop_rings.py:26"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "backend/src/lib.rs:72-73 KABARIN_PETUGAS_TOKEN required: ok_or_else(anyhow!(\"KABARIN_PETUGAS_TOKEN is required\"))?; also numeric env values parsed with ? (lib.rs:77-105); run at startup in backend/src/main.rs:10 `let cfg = Config::from_env()?;` (main returns anyhow::Result, so the process stops with the message)"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "backend/src/magma.rs:435-444 (volcano list etc. via get_ok with cfg.magma_base)",
+      "backend/src/magma_auth.rs:166-169 POST {base}/api/login/stakeholder",
+      "backend/src/krb.rs:50-58 GET {base}/api/public/geohazard/my-location (called from backend/src/people.rs:336 and main.rs:15/59)",
+      "tools/fill_krb.py:20, tools/fetch_radius.py:15, tools/check_radius.py:15, tools/worldpop_rings.py:11 (hand-run scripts)"
+    ],
+    "single_module": "",
+    "outside_calls": [
+      "backend/src/krb.rs:50-58",
+      "backend/src/magma_auth.rs:166-169",
+      "tools/fill_krb.py:20",
+      "tools/fetch_radius.py:15",
+      "tools/check_radius.py:15",
+      "tools/worldpop_rings.py:11"
+    ]
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "Only tracing_subscriber logs (backend/src/main.rs:5-9); no Sentry/OpenTelemetry/Prometheus in Cargo.toml or frontend/package.json"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "UNVERIFIABLE",
+      "evidence": "User data (hikers, households, reports) is in a SQLite file (people.rs:205,316; reports.rs:512). Backend deploys as a Docker container on Railway (Dockerfile; .railwayignore; frontend/vercel.json:3). Dockerfile:9-11 puts the DB at /vol/kabarin.db with comment '/vol wajib berupa volume'; a Railway volume is set in the platform, not in the repo, so whether the disk persists cannot be checked. Not in process memory (in-memory items are caches/counters/tokens only). No proof of an ephemeral target, so no deduction."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "SQLite queries (people.rs:205,316; reports.rs:274,512) are covered by backend/migrations/0001_init.sql:1-86 and 0002_login_state.sql (all tables used), run by db.rs:23."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Only status literals are data/demo-snapshot.json (opt-in KABARIN_DEMO_SNAPSHOT=1, main.rs:44-47), labelled on screen as a dated sample (Dashboard.tsx:109-111, i18n.ts:49) and replaced by the live poll (magma.rs:622); replay files are dated history; frontend/dev/mock-api.ts is dev-only. Live levels come from the MAGMA poller (main.rs:55)."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD rerun with Rust added (main session, 14 Dec 2026): 37_8qbal__Kabarin: files=59 measured_lines=9532 duplications=1 dup_lines=10 dup_pct=0.1 (< 2%)."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "No proprietary runtime component: map uses Leaflet + OSM tiles (frontend/src/components/ZoneMap.tsx:69); external calls are MAGMA, BMKG (magma.rs:216), USGS (crosscheck.rs:15) public data; SMS gateway is simulated (README.md:58), generic webhook /api/sms/inbound (api.rs:41); hosting Vercel/Railway not counted."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "No docker-compose/k8s file in the repo; only a single Dockerfile (not S1)."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "Versioned sqlx migrations backend/migrations/0001_init.sql and 0002_login_state.sql covering all tables used, applied at startup by backend/src/db.rs:23 sqlx::migrate!(\"./migrations\").run(&pool)."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "backend/src/lib.rs:72-73 required KABARIN_PETUGAS_TOKEN -> error 'KABARIN_PETUGAS_TOKEN is required'; run at startup backend/src/main.rs:10 Config::from_env()? before binding the server; main returns anyhow::Result so the process exits with the message."
+    },
+    "S4": {
+      "result": "no",
+      "evidence": "Backend MAGMA calls are spread over three modules: magma.rs:435-444 (data), magma_auth.rs:166-169 (login), krb.rs:50-58 (geohazard my-location, built and sent directly in krb.rs). krb.rs is not part of a single MAGMA client module. (Hand-run tools/*.py also call MAGMA hosts.)"
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/ or other CI files in the repo."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "Only tracing logs (main.rs:5-9); no metrics/tracing exporter/error tracking."
+    }
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "K1: Railway volume for /vol cannot be verified from the repo; Dockerfile comment requires it. Recorded UNVERIFIABLE (no deduction).",
+    "K4: Rust backend outside the CPD measure (no Rust lexer in the pinned CPD language list).",
+    "S2: two migration files, not a single schema run, so BORDERLINE-S2-SINGLE does not apply.",
+    "S4 is no because of krb.rs in the backend itself; BORDERLINE-S4-SCRIPT not decisive (tools/*.py also call MAGMA hosts).",
+    "Implementasi facts used only as a map of parts.",
+    "Main session: CPD rerun with Rust added to the language list; K4 unchanged (no)."
+  ]
+}

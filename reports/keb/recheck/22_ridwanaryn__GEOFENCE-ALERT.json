@@ -1,0 +1,42 @@
+{
+  "folder": "22_ridwanaryn__GEOFENCE-ALERT",
+  "row": 22,
+  "items": {
+    "S1": {
+      "result": "yes",
+      "previous": "yes",
+      "evidence": "docker-compose.yml:2-19 postgres (postgis, volume pgdata :12, migrations :14); backend :21-36 with DATABASE_URL pointing at service postgres (:34) and depends_on postgres healthy (:27-29); web :38-53. Backend and web are the only server-side parts; mobile is a device app."
+    },
+    "S3": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "backend/src/config/env.ts:18-33 only reads process.env with defaults, no schema/check/exit; backend/src/index.ts:3-17 calls buildApp and listen, process.exit(1) at :14 only on listen failure; backend/src/app.ts:36-48 no config validation. Web (Next.js) has no startup env check."
+    },
+    "S4": {
+      "result": "yes",
+      "previous": "no",
+      "evidence": "All MAGMA API calls of the running app are in backend/src/ingestion/: magmaV2Client.ts:204 (login), :244 (v2 getJson); magmaPublicClient.ts:35 (my-location), :57 (CAP feed), :107 (CAP item). magmaPublicClient imports FetchLike from magmaV2Client (:4); the rest of the app only calls into them (app.ts:50-58,65; scheduler.ts:26,71,75). Grep for esdm.go.id/MAGMA_BASE_URL: other hits are scripts/verify-magma-once.mjs:20 (hand-run script, R1), WMS URLs web/src/components/HazardMap.tsx:99 and mobile/lib/features/map_home/map_home_screen.dart:631 (R3). Web/mobile call only own backend (web/src/lib/api.ts:37)."
+    },
+    "K1": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Records stored in PostgreSQL by default: backend/src/app.ts:37-39 (MemoryStore only if USE_MEMORY_DB), env.ts:24 default false, .env.example:11 USE_MEMORY_DB=false; deploy target is compose with named volume pgdata (docker-compose.yml:12,55-56)."
+    },
+    "K3": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Main session hand-check: default zones (local_database.dart:206, source DEMO_MOCK not displayed) are replaced by sync (map_home_screen.dart:103-104); when sync fails the screen shows \"Mode Offline · Geofence Lokal Aktif\" (app_localizations.dart:9, map_home_screen.dart:107). Labelled as offline/local data -> no (R13, as row 20). BORDERLINE for Toni."
+    },
+    "K5": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Only proprietary family Firebase (FCM). Optional in code: backend/src/services/fcmService.ts:62 initialises only when FIREBASE_SERVICE_ACCOUNT_PATH exists, :77 returns without sending when disabled; mobile/lib/core/network/fcm_handler.dart:55-111 try/catch no-op. Map tiles are OpenStreetMap (web HazardMap.tsx:64, mobile map_home_screen.dart:624). No other proprietary service in web/backend package.json or mobile pubspec.yaml (grep)."
+    }
+  },
+  "proprietary_counted": [],
+  "notes": [
+    "S4 no->yes: R1 (scripts/verify-magma-once.mjs is a hand-run verification script, ignored) and R4 (magmaV2Client.ts + magmaPublicClient.ts in backend/src/ingestion form one client module).",
+    "K3 no->yes: R13 (hard-coded volcano levels shown on the mobile main map as a fallback when sync fails/never synced, labelled only 'Offline Mode', not sample/demo; backend mock fallback stamps eventOccurredAt=now).",
+    "Main session: K3 overridden to no (offline label shown on sync failure). Borderline."
+  ]
+}

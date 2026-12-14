@@ -1,0 +1,67 @@
+{
+  "team": "polines ijin tampil",
+  "folder": "58_gazfath12__tim-polines-ijin-tampil",
+  "row_original": 58,
+  "live_row": 57,
+  "commit": "45a3560 2026-12-13 22:47:39 +0700",
+  "parts": [
+    {"path": "apps/api", "stack": "Node/Express 5 + TypeScript + Supabase JS", "role": "backend", "server_side": true, "deploy_target": "Vercel serverless function (also a local Docker image)", "deploy_evidence": "apps/api/vercel.json:3 rewrites to /api (apps/api/api/index.ts:1); apps/api/Dockerfile:1; docker-compose.yml:2"},
+    {"path": "apps/worker", "stack": "Cloudflare Worker (TypeScript) + Supabase JS", "role": "other", "server_side": true, "deploy_target": "Cloudflare Workers (cron * * * * *)", "deploy_evidence": "apps/worker/wrangler.toml:1-8"},
+    {"path": "apps/web", "stack": "Next.js 16 + React 19 + Leaflet (PWA)", "role": "frontend", "server_side": false, "deploy_target": "unknown", "deploy_evidence": "no deploy config in apps/web"},
+    {"path": "apps/android-widget", "stack": "Kotlin AppWidgetProvider (prototype, no Gradle files)", "role": "mobile", "server_side": false, "deploy_target": "unknown", "deploy_evidence": "apps/android-widget/README.md:1 (prototype, open in Android Studio)"}
+  ],
+  "user_state": [
+    {"what": "user accounts (NIK encrypted), user locations, evacuation sessions", "where_stored": "database", "evidence": "apps/api/src/modules/auth.repository.ts:14, apps/api/src/modules/locations.repository.ts:31, apps/api/src/modules/evacuation.repository.ts:142 (Supabase Postgres via apps/api/src/config/supabase.ts:8)", "ephemeral_target": false},
+    {"what": "auth token, user name, onboarding flags", "where_stored": "browser", "evidence": "apps/web/src/lib/api.ts:77-80", "ephemeral_target": false},
+    {"what": "MAGMA bearer token, login guard, retry-after (cache/tokens, never K1)", "where_stored": "external", "evidence": "apps/worker/src/magmaClient.ts:115,138,157,215 (Cloudflare KV)", "ephemeral_target": false}
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL/PostGIS via Supabase",
+    "query_evidence": ["apps/api/src/modules/auth.repository.ts:9 users", "apps/api/src/modules/locations.repository.ts:13 user_locations", "apps/api/src/modules/evacuation.repository.ts:13-16 evacuation_sessions, disaster_events, users, mitigation_guides", "apps/api/src/modules/disasters.repository.ts:9 evacuation_shelters", "apps/worker/src/sync.ts:81 api_sync_logs, :145 volcanoes, :248 disaster_events", "apps/api/src/modules/geofence.repository.ts:16 rpc check_user_hazard_zones", "apps/worker/src/deadManSweep.ts:14 rpc process_expired_evacuations"],
+    "schema_evidence": ["supabase/migrations/0001_init.sql:12 users, :34 user_locations, :57 disaster_events, :97 evacuation_sessions, :134 mitigation_guides, :144 evacuation_shelters, :163 api_sync_logs, :231 process_expired_evacuations()", "supabase/migrations/0002_volcanoes.sql:5 volcanoes", "supabase/migrations/0004_geofence_earthquake_recency.sql:6 check_user_hazard_zones()"],
+    "migrations": ["supabase/migrations/0001_init.sql", "supabase/migrations/0002_volcanoes.sql", "supabase/migrations/0003_geofence_volcano_fallback.sql", "supabase/migrations/0004_geofence_earthquake_recency.sql", "supabase/migrations/0005_seed_mitigation_guides.sql", "supabase/migrations/0006_demo_mode.sql"]
+  },
+  "status_data_literals": [
+    {"file": "apps/web/src/components/SatelliteMapClient.tsx", "line": 155, "what": "Merapi summit marker popup 'Waspada (Level II)' plus 15 km 'Awas' radius (line 135)", "shown_as_current": true, "fetch_overrides": false, "evidence": "else-branch of `if (events && events.length > 0)` (SatelliteMapClient.tsx:90,126): shown when the user has no token (map/page.tsx:75 returns before any fetch), before data loads, and when the live API returns zero events, not only on fetch failure. No demo/date label; map page /map is a main screen."},
+    {"file": "apps/android-widget/app/src/main/java/id/phandu/widget/PhanduWidgetProvider.kt", "line": 35, "what": "widget status text 'Gunung Merapi: SIAGA' with 'Sumber: MAGMA Indonesia, PVMBG' (line 37)", "shown_as_current": true, "fetch_overrides": false, "evidence": "onUpdate sets fixed text, no network call anywhere in the widget part; layouts widget_small_status.xml:50, widget_large_list.xml:65 also fixed 'Siaga (Level III)'. Part README calls it a prototype, but the widget screen does not say demo."},
+    {"file": "apps/api/src/modules/demo.service.ts", "line": 42, "what": "Merapi AWAS demo scenario", "shown_as_current": false, "fetch_overrides": false, "evidence": "labelled '[SIMULASI DEMO]' in title and message (demo.service.ts:42,55), triggered by user; not K3"}
+  ],
+  "cpd": {"summary_line": "58_gazfath12__tim-polines-ijin-tampil: files=104 measured_lines=9950 duplications=0 dup_lines=0 dup_pct=0.0", "dup_pct": 0.0, "top": [], "vendored_or_generated_in_top": []},
+  "proprietary": [
+    {"family": "Esri/ArcGIS tiles", "used_at": "apps/web/src/components/SatelliteMapClient.tsx:59", "required": true, "optional_evidence": "", "alt_in_code": "", "alt_stated": "", "approval_claimed": "", "counted": true},
+    {"family": "Cloudflare KV (platform store)", "used_at": "apps/worker/src/magmaClient.ts:115", "required": true, "optional_evidence": "", "alt_in_code": "", "alt_stated": "", "approval_claimed": "", "counted": true}
+  ],
+  "compose": {"path": "docker-compose.yml", "services": ["api"], "covers_all_server_parts": false},
+  "config_validation": {"found": true, "evidence": "apps/api/src/config/env.ts:4-38 zod schema, loadEnv() throws 'Invalid environment configuration' on missing JWT_SECRET/NIK keys/SUPABASE_*; run at import (env.ts:38) from apps/api/src/index.ts:2 and apps/api/src/app.ts:5"},
+  "magma_client": {"magma_call_sites": ["apps/worker/src/magmaClient.ts:131", "apps/worker/src/magmaClient.ts:197"], "single_module": "apps/worker/src/magmaClient.ts", "outside_calls": ["scripts/magma-login.sh:13", "scripts/check-magma-endpoints.mjs:487", "scripts/inject-volcanoes.sh:35"]},
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "no Sentry/OpenTelemetry/Prometheus imports in apps/; pino logging only"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "User data (users, user_locations, evacuation_sessions) is written to Supabase Postgres: auth.repository.ts:14, locations.repository.ts:31, evacuation.repository.ts:142. No module-level arrays/Maps mutated in handlers, no fs writes in apps/api or apps/worker. Worker KV holds only token/guard/quota (cache)."},
+    "K2": {"result": "no", "evidence": "All queried tables and RPCs are created in supabase/migrations: 0001_init.sql:12,34,57,97,134,144,163,231; 0002_volcanoes.sql:5; 0004_geofence_earthquake_recency.sql:6."},
+    "K3": {"result": "yes", "evidence": "apps/android-widget/app/src/main/java/id/phandu/widget/PhanduWidgetProvider.kt:35 always shows 'Gunung Merapi: SIAGA' credited to MAGMA (line 37) with no fetch in the part; apps/web/src/components/SatelliteMapClient.tsx:135,155 show Merapi 'Awas' radius and 'Waspada (Level II)' whenever events are empty or the user has no token (SatelliteMapClient.tsx:90,126; map/page.tsx:75), not only on fetch failure, with no demo/date label."},
+    "K4": {"result": "no", "evidence": "58_gazfath12__tim-polines-ijin-tampil: files=104 measured_lines=9950 duplications=0 dup_lines=0 dup_pct=0.0 (below 2%)."},
+    "K5": {"result": "yes", "evidence": "Esri World Imagery/Reference tiles are the only basemap, required: apps/web/src/components/SatelliteMapClient.tsx:59,67; no layer switcher or open basemap in code; docs/DEPENDENCIES.md:68 lists Esri with only 'fallback cached tiles' (not an open-source alternative). Cloudflare KV also required (apps/worker/src/magmaClient.ts:115, wrangler.toml:10), no alternative stated."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "docker-compose.yml:2 has only service 'api'; the server-side worker part (apps/worker, Cloudflare Workers) is not started; database is hosted Supabase."},
+    "S2": {"result": "yes", "evidence": "Numbered Supabase migrations supabase/migrations/0001_init.sql:12 .. 0006_demo_mode.sql:2 cover all tables the code uses."},
+    "S3": {"result": "yes", "evidence": "apps/api/src/config/env.ts:27-35 zod safeParse throws with the list of missing settings; env.ts:38 runs at module load, imported by apps/api/src/index.ts:2 and app.ts:5 (Vercel entry apps/api/api/index.ts:1)."},
+    "S4": {"result": "no", "evidence": "Runtime MAGMA calls are only in apps/worker/src/magmaClient.ts:131,197, but own scripts also call the MAGMA host: scripts/magma-login.sh:13, scripts/check-magma-endpoints.mjs:487, scripts/inject-volcanoes.sh:35."},
+    "S5": {"result": "no", "evidence": "No .github/workflows or other CI file (.github holds only copilot-instructions.md, instructions/, pull_request_template.md)."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking init; only pino logging (apps/api/src/config/logger.ts)."}
+  },
+  "unlisted": ["apps/web/src/lib/push.ts:45 posts push subscriptions to /api/v1/notifications/subscribe, but the API router (apps/api/src/modules/index.ts:14-22) has no notifications route"],
+  "flags": ["PROPRIETARY: Esri/ArcGIS tiles (counted), Cloudflare KV (counted)"],
+  "notes": [
+    "BORDERLINE-S4-SCRIPT: the only MAGMA calls outside apps/worker/src/magmaClient.ts are hand-run scripts in scripts/ (magma-login.sh, check-magma-endpoints.mjs, inject-volcanoes.sh); S4 = no by current wording.",
+    "BORDERLINE-S1-ONE: docker-compose.yml has a single service (api).",
+    "BORDERLINE-K5-CACHE: Cloudflare KV is used only as token/login-guard/retry-after cache (magmaClient.ts:115-215). K5 is yes from Esri alone either way.",
+    "K3 web-map literal is also used on fetch failure (map/page.tsx catch keeps fallback layer); that path belongs to I13, but the no-token and zero-events paths make it K3.",
+    "AI_SIMPLIFIER_ENABLED exists in apps/worker/src/types.ts:11 and wrangler.toml:17 but no LLM call exists in code; not a component.",
+    "Many AI-assistant rule folders (.cursor, .roo, .trae, .windsurf, .opencode, .clinerules) describe a Laravel/Redis stack that is not the submitted code; ignored."
+  ]
+}

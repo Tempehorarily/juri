@@ -1,0 +1,272 @@
+{
+  "team": "Fourthree ngerjain pas demis",
+  "folder": "66_magma-app-my-cuak__magma-apps-be;66_magma-app-my-cuak__magma-apps-fe;66_magma-app-my-cuak__magma-apps-mobile",
+  "row_original": 66,
+  "commit": "be 1fc1e3f 2026-12-13 01:57:46 +0700; fe d2197a8 2026-12-13 23:28:19 +0700; mobile c7f6ac1 2026-12-13 23:12:06 +0700",
+  "parts": [
+    {
+      "path": "66_magma-app-my-cuak__magma-apps-be",
+      "stack": "Go, Fiber v3, PostGIS, Redis/Asynq (app + worker + migrate)",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "VPS via SSH, docker compose",
+      "deploy_evidence": "be/.github/workflows/deploy.yml:106 (Deploy to VPS), :140 ssh-action; be/compose.yaml (db, redis, migrate, app, worker), be/compose.deploy.yaml"
+    },
+    {
+      "path": "66_magma-app-my-cuak__magma-apps-fe",
+      "stack": "Next.js 16 / React 19 BFF with server route handlers (app/api/*)",
+      "role": "frontend",
+      "server_side": true,
+      "deploy_target": "unknown",
+      "deploy_evidence": "no vercel.json/Dockerfile/compose in fe; fe/.github/workflows/ci.yml only tests/lints/builds"
+    },
+    {
+      "path": "66_magma-app-my-cuak__magma-apps-mobile",
+      "stack": "Flutter (Dart ^3.7)",
+      "role": "mobile",
+      "server_side": false,
+      "deploy_target": "iOS TestFlight",
+      "deploy_evidence": "mobile/.github/workflows/ios-testflight.yml:1,20"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "check-ins, SOS events, families, members, locations, places, operator accounts/sessions, broadcast batches",
+      "where_stored": "database",
+      "evidence": "be/internal/app/safety/repository/safety_repository.go:37 (INSERT INTO checkins), :48 (INSERT INTO sos_events)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "mobile demo-preview session, display name, cached family data",
+      "where_stored": "device",
+      "evidence": "mobile/lib/features/auth/data/repositories/auth_repository_impl.dart:214-220 (secure storage + local cache)",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL/PostGIS (+ Redis queue)",
+    "query_evidence": [
+      "be/internal/app/safety/repository/safety_repository.go:37",
+      "be/internal/app/safety/repository/safety_repository.go:48"
+    ],
+    "schema_evidence": [
+      "be/database/migrations/000001..000006 *.up.sql define 25 tables incl. users, families, family_members, checkins, sos_events, locations, member_last_location, operator_accounts, operator_sessions, broadcast_batches, notification_outbox, outbox_events; every table found in INSERT/UPDATE/FROM in be/internal/*.go is among them"
+    ],
+    "migrations": [
+      "be/database/migrations/000001_identity_family.up.sql",
+      "000002_spatial_location_safety.up.sql",
+      "000003_mobile_mutations.up.sql",
+      "000004_magma.up.sql",
+      "000005_broadcast.up.sql",
+      "000006_family_profile_places_fcm.up.sql (each with .down.sql)",
+      "run by be/cmd/migrate (compose.yaml migrate service: /app/migrate up)"
+    ]
+  },
+  "status_data_literals": [
+    {
+      "file": "66_magma-app-my-cuak__magma-apps-mobile/lib/features/hazard_info/data/repositories/hazard_info_repository.dart",
+      "line": 269,
+      "what": "_fallbackVolcanoes(): Merapi statusLevel 3 (:278), Semeru 3 (:294), Lewotobi Laki-laki 4 (:310)",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "fetchHazards :22-57: logged-in live session uses BE /api/v1/hazards (MAGMA-fed) first; then optional MAGMA proxy; literals returned only when both fail/are absent (:46-57) or when the user chose the explicit demo-preview login (useLiveBackend false, hazard_provider.dart:10; loginDemoPreview auth_repository_impl.dart:211). Screen shows source label 'Data Referensi Lokal' (hazard_entities.dart:110, hazard_feed_page.dart:283) but no snapshot date."
+    },
+    {
+      "file": "66_magma-app-my-cuak__magma-apps-be/database/seed/demo.sql",
+      "line": 65,
+      "what": "'Gunung Demo' level 2, data_mode 'simulation'",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "demo seed only (compose.yaml seed service profile 'demo'); labelled simulation; mobile shows 'Simulasi Backend (Seed)' (hazard_entities.dart:109)"
+    }
+  ],
+  "cpd": {
+    "summary_line": "66_magma-app-my-cuak__magma-apps-be: files=351 measured_lines=52201 duplications=6 dup_lines=278 dup_pct=0.5",
+    "dup_pct": 0.5,
+    "top": [
+      "typescript lines=37 tokens=148 x2: fe/lib/ai/aiRouteHandlers.ts:181; fe/lib/ai/aiRouteHandlers.ts:265",
+      "typescript lines=25 tokens=177 x2: fe/lib/geo/distanceCalc.ts:17; fe/lib/geo/hazardMath.ts:10",
+      "typescript lines=24 tokens=145 x2: fe/features/broadcast/broadcastEditorUtils.ts:202; fe/lib/ai/knowledgeContracts.ts:173",
+      "typescript lines=20 tokens=102 x2: fe/lib/ai/aiRouteHandlers.ts:70; fe/lib/api/broadcastRouteHelpers.ts:49",
+      "dart lines=19 tokens=108 x2: mobile/lib/app/theme/app_theme.dart:215; :422",
+      "go lines=14 tokens=124 x2: be/internal/app/family/repository/places_timeline_repository.go:130; be/internal/app/safety/repository/safety_repository.go:72"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "Firebase (Auth incl. Google Sign-In, FCM; BE ID-token verification and FCM HTTP v1)",
+      "used_at": "mobile/lib/features/auth/data/datasources/firebase_auth_datasource.dart:34; mobile/lib/features/auth/data/repositories/auth_repository_impl.dart:91; be/internal/infra/server/routes.go:59; be/pkg/firebase/fcm.go:162",
+      "required": true,
+      "optional_evidence": "FCM is optional in BE (be/pkg/firebase/fcm.go:115-116 returns disabled client when no service account), but Firebase Auth is required for real mobile login: be/internal/app/identity/service/identity_service.go:46-47 returns Unavailable when no verifier; without Firebase the mobile app only offers demo preview (mobile/lib/core/firebase/firebase_bootstrap.dart comment 'Mode Demo tetap jalan')",
+      "alt_in_code": "",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": true
+    },
+    {
+      "family": "Google Gemini (@google/genai)",
+      "used_at": "fe/lib/ai/geminiClient.ts:55",
+      "required": false,
+      "optional_evidence": "fe/lib/ai/geminiClient.ts:63-67 AI_ENABLED=false disables the AI assistant with 'alur broadcast manual tetap tersedia'; :78-84 same when GEMINI_API_KEY unset",
+      "alt_in_code": "",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "CARTO basemaps",
+      "used_at": "fe/lib/api/external/cartoClient.ts:14; mobile/lib/features/family_map/presentation/widgets/family_map_canvas.dart:59; mobile/lib/features/preparedness/presentation/pages/preparedness_page.dart:1028; be/internal/infra/server/demo/dashboard.js:243 (dev demo page)",
+      "required": true,
+      "optional_evidence": "",
+      "alt_in_code": "fe/features/monitoring/mapBasemaps.ts:26-33 OpenStreetMap (and HOT, OpenTopoMap) options in layer switcher fe/features/monitoring/MapBasemapSwitcher.tsx:18,76. Mobile maps use CARTO only (no switcher).",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Esri ArcGIS World Imagery tiles",
+      "used_at": "fe/features/monitoring/mapBasemaps.ts:55",
+      "required": false,
+      "optional_evidence": "one optional 'Satelit' choice in the layer switcher; default is CARTO, OSM options alongside (mapBasemaps.ts:18-60)",
+      "alt_in_code": "fe/features/monitoring/mapBasemaps.ts:27-29 OpenStreetMap",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "66_magma-app-my-cuak__magma-apps-be/compose.yaml",
+    "services": [
+      "db (postgis)",
+      "redis",
+      "migrate",
+      "app",
+      "worker",
+      "seed (profile demo)"
+    ],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "be/internal/infra/env/env.go:132-162 Validate(): e.g. :143-144 'DB_USER and DB_NAME are required', :133-134 MAGMA pair; run at startup be/cmd/app/main.go:30-31 (error -> main.go:22-24 log + os.Exit(1)), also be/cmd/worker/main.go:49, be/cmd/migrate/main.go:39"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "be/pkg/magma/client.go:17,34,53 (BE worker client, created at be/cmd/worker/main.go:79-80)",
+      "fe/lib/api/external/magmaClient.ts:280,302,305 (FE BFF client, MAGMA_API_BASE_URL)",
+      "mobile/lib/core/network/dio_provider.dart:183-186 magmaPublicDioProvider (base AppConfig.magmaPublicBaseUrl = https://vsi.esdm.go.id/data/api, app_config.dart:108-112) used by mobile/lib/features/geohazard/data/repositories/geohazard_repository_impl.dart:74-76 (GET /public/geohazard/my-location, api_endpoints.dart:37)"
+    ],
+    "single_module": "",
+    "outside_calls": [
+      "fe/lib/api/external/magmaClient.ts:302 (second, independent MAGMA client in FE)",
+      "mobile/lib/features/geohazard/data/repositories/geohazard_repository_impl.dart:74 (third, direct MAGMA public API call from mobile)"
+    ]
+  },
+  "pipelines": [
+    {
+      "file": "66_magma-app-my-cuak__magma-apps-be/.github/workflows/deploy.yml",
+      "steps": [
+        "go test",
+        "docker build-push app (:82 push: true) and worker (:97) to GHCR",
+        "Deploy to VPS via appleboy/ssh-action (:106, :140)"
+      ],
+      "builds_or_deploys": true
+    },
+    {
+      "file": "66_magma-app-my-cuak__magma-apps-mobile/.github/workflows/ios-testflight.yml",
+      "steps": [
+        "build iOS IPA",
+        "upload to TestFlight (:1, :20)"
+      ],
+      "builds_or_deploys": true
+    },
+    {
+      "file": "66_magma-app-my-cuak__magma-apps-fe/.github/workflows/ci.yml",
+      "steps": [
+        "npm ci",
+        "tests",
+        "lint",
+        "typecheck",
+        "next build (no artefact upload, no deploy)"
+      ],
+      "builds_or_deploys": false
+    }
+  ],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": true,
+    "evidence": "be/internal/infra/server/http_server.go:64 GET /metrics promhttp.Handler(); be/cmd/worker/main.go:64-65 prometheus registry, :116 /metrics; be/internal/queue/queue_worker.go:74,80 job counters/histograms"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Records (check-ins, SOS, families) go to PostgreSQL be/internal/app/safety/repository/safety_repository.go:37,48; compose db with named volume pgdata be/compose.yaml:19-20,99 on VPS deploy (be/.github/workflows/deploy.yml:106). FE broadcast routes forward to the backend (fe/lib/api/broadcastRouteHandlers.ts:17,36); no FE module-level record store or file writes found (grep new Map/Set, writeFile)."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Queries in be/internal (e.g. safety_repository.go:37 checkins, :48 sos_events) hit tables all defined in be/database/migrations/000001-000006 *.up.sql (25 CREATE TABLE)."
+    },
+    "K3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Hard-coded levels mobile/lib/features/hazard_info/data/repositories/hazard_info_repository.dart:269-318 (Merapi 3 :278, Semeru 3 :294, Lewotobi Laki-laki 4 :310) are returned when the backend fetch fails or in preview (:22-57; _fetchFromCuakBackend returns null on error :105-106), and also substituted under the 'Live Proxy MAGMA' label when the proxy returns no volcanoes (:36-42). They reach the main tab FamilyMapPage (mobile/lib/app/app.dart:84-85, tab 0): family_map_page.dart:201,213 passes hazards to family_map_canvas.dart:94-101 (level>=3 danger circles) and :110-122 (markers coloured by level, tooltip '<name> — Level III (Siaga)' via hazard_entities.dart:34-38), plus member_detail_sheet.dart:101 '(Level III (Siaga))'. The map screen shows no sample/demo/backup/offline label for hazard data (only the network/pending-sync bar, family_map_page.dart:236-238). The feed tab's 'Data Referensi Lokal' (hazard_feed_page.dart:283) is on another screen and is not a demo/backup label."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: files=351 measured_lines=52201 duplications=6 dup_lines=278 dup_pct=0.5 (< 2%). Top duplication fe/lib/ai/aiRouteHandlers.ts:181 & :265 (37 lines), own code; no vendored/generated file in the top list."
+    },
+    "K5": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Counted family: Firebase Auth. Required for real mobile login: be/internal/infra/server/routes.go:55-59 (verifier nil without project ID), be/internal/app/identity/service/identity_service.go:46-47 returns Unavailable without verifier; mobile/lib/features/auth/data/datasources/firebase_auth_datasource.dart:34. FCM optional (be/pkg/firebase/fcm.go:115-116). Gemini optional (fe/lib/ai/geminiClient.ts:63-67). CARTO cleared by OSM in fe/features/monitoring/mapBasemaps.ts:27; Esri optional switcher layer. Alternative search: grep -rniE 'keycloak|supabase|authentik|zitadel|kratos|appwrite|pocketbase|ntfy|web-push|gotify|unifiedpush|self-host|open.?source|alternatif|alternative|pengganti' over all three folders: only be/references/SKILL.md:70,77 (Supabase as storage client of another project, RescueByte; not an alternative for Firebase Auth) and fe/prd.md:40 (SMS as alternative channel to push, concerns optional FCM). No open-source alternative named for Firebase Auth."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): be/compose.yaml:11-96 starts db (postgis), redis, migrate, app, worker, all wired via DB_HOST: db / REDIS_ADDR: redis:6379 (:2,:7). But the FE Next.js part is server-side (fe/app/api/*/route.ts, e.g. fe/app/api/magma/volcano/list/route.ts, fe/app/api/broadcast/route.ts) and is in no compose/k8s file (find over all three folders: only be/compose.yaml, be/compose.deploy.yaml, be/Dockerfile*). Not all server-side parts (R7)."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "be/database/migrations/000001_identity_family.up.sql:1 ... be/database/migrations/000006_family_profile_places_fcm.up.sql:1 (numbered up/down pairs, golang-migrate), covering all tables used; run by compose.yaml migrate service (/app/migrate up)."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): be/internal/infra/env/env.go:132-162 Validate() rejects invalid/missing settings (e.g. :143-144 'DB_USER and DB_NAME are required', :146-147 DB_PORT range); called at startup be/cmd/app/main.go:30-31, error stops the process be/cmd/app/main.go:22-24 (log + os.Exit(1))."
+    },
+    "S4": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Three MAGMA clients across parts (R5): be/pkg/magma/client.go:17 (BaseURL vsi.esdm.go.id/data, used by worker be/cmd/worker/main.go:79-80); FE BFF own axios client fe/lib/api/external/magmaClient.ts:295-306 (/api/v2/volcano/list); mobile calls MAGMA directly via magmaPublicDioProvider mobile/lib/core/network/dio_provider.dart:183-186 from mobile/lib/features/geohazard/data/repositories/geohazard_repository_impl.dart:74-76 (/public/geohazard/my-location, not WMS). Outside calling files: fe/lib/api/external/magmaClient.ts, mobile geohazard_repository_impl.dart."
+    },
+    "S5": {
+      "result": "yes",
+      "evidence": "be/.github/workflows/deploy.yml:82,97 docker build-push to GHCR and :106,:140 SSH deploy to VPS; also mobile/.github/workflows/ios-testflight.yml builds IPA and uploads to TestFlight."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or Renovate config in any of the three repos (find over all three folders)."
+    },
+    "S7": {
+      "result": "yes",
+      "evidence": "Prometheus: be/internal/infra/server/http_server.go:64 GET /metrics with promhttp.Handler(); worker registry be/cmd/worker/main.go:64-65,116 and job metrics be/internal/queue/queue_worker.go:74,80."
+    }
+  },
+  "unlisted": [
+    "httpSMS SMS gateway (fe/lib/api/external/httpsms.ts:8 https://api.httpsms.com) is an open-source project (self-hostable), so not a K5 component; .env.example calls the FE path 'legacy reference; live dispatch uses Go backend'.",
+    "Mobile map screens use CARTO tiles only (family_map_canvas.dart:59) with no OSM fallback in the mobile app; the CARTO family is cleared by the FE switcher. No score effect (K5 already yes via Firebase)."
+  ],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "Multi-part team (be/fe/mobile) scored once; CPD run covers all three folders under the be slug.",
+    "K3 borderline: in the explicit demo-preview session the mobile hazard feed shows literal levels with label 'Data Referensi Lokal' and per-volcano text 'VAR PVMBG · Diperbarui 6 jam berkala' (hazard_info_repository.dart:284) but no snapshot date; judged not the main path (live login uses BE MAGMA data). Re-check if Toni rules demo-preview screens count as main path.",
+    "S1 decided no because the FE BFF is server-side and is not in any compose file; BE compose itself is complete (db, redis, migrate, app, worker).",
+    "S4 decided no because MAGMA is called from three independent modules across the three parts (each part has its own client). Re-check if Toni rules S4 per part.",
+    "Proprietary families: Firebase (counted), Gemini (optional, not counted), CARTO (OSM switcher in FE, not counted), Esri World Imagery (optional switcher layer, not counted).",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed K3:no>yes. K3 no->yes (R13): unlabelled hard-coded volcano levels reach the main family map tab as a fallback when the backend fetch fails (and in preview); fallback-only no longer clears K3, and the map screen has no sample/backup label."
+  ]
+}

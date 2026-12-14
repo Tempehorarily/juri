@@ -1,0 +1,69 @@
+{
+  "team": "Cyb0x1 - Terbaik",
+  "folder": "104_midasautos__selamat-api;104_najwayogi__PANDU",
+  "row_original": 104,
+  "live_row": 103,
+  "commit": "selamat-api 368fc10 2026-12-13 23:51:47 +0700; PANDU af93e13 2026-12-13 23:28:27 +0700",
+  "parts": [
+    {"path": "104_midasautos__selamat-api", "stack": "NestJS 10 / TypeScript, TypeORM (MySQL or sql.js file)", "role": "backend", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "no Dockerfile/compose/vercel/render/Procfile or other deploy config in repo"},
+    {"path": "104_najwayogi__PANDU", "stack": "SvelteKit 3 / Svelte 5 static SPA PWA (adapter-static), MapLibre GL", "role": "frontend", "server_side": false, "deploy_target": "unknown", "deploy_evidence": "vite.config.ts:22 adapter-static only; no deploy config in repo"}
+  ],
+  "user_state": [
+    {"what": "users, points, evacuation locations/entries, eruption, facilities, field events/assignments/instructions/settings, audit log", "where_stored": "database", "evidence": "104_midasautos__selamat-api/src/database/database.module.ts:7-24 (TypeORM: MySQL when MYSQL_HOST set, else sql.js file data/selamat.db); repositories e.g. src/field/field.service.ts:26-33", "ephemeral_target": false},
+    {"what": "sql.js fallback DB file when MYSQL_HOST is empty", "where_stored": "sqlite-file", "evidence": "104_midasautos__selamat-api/src/database/database.module.ts:13-14", "ephemeral_target": false},
+    {"what": "citizen reports queue, settings, offline data (per device)", "where_stored": "browser", "evidence": "104_najwayogi__PANDU/src/lib/utils/storage.ts, src/lib/utils/idb.ts, src/lib/utils/antrean.ts", "ephemeral_target": false}
+  ],
+  "database": {
+    "used": true,
+    "engine": "MySQL (mysql2) or sql.js via TypeORM",
+    "query_evidence": ["104_midasautos__selamat-api/src/field/field.service.ts:26-33 (@InjectRepository on 8 entities)", "src/auth/auth.service.ts:22", "src/points/points.service.ts:24"],
+    "schema_evidence": ["TypeORM entities: src/auth/entities/user.entity.ts:6 @Entity('users'), src/field/field.entity.ts:5,16,28,38,49, src/points/entities/point.entity.ts:27, src/evacuation/entities/evacuation.entity.ts:3,12, src/eruption/entities/eruption.entity.ts:3, src/facilities/entities/facility.entity.ts:6, src/audit/audit.ts:6", "src/database/database.module.ts:11 autoLoadEntities + synchronize: true creates tables from entities"],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {"file": "104_najwayogi__PANDU/src/lib/api/mock-core.ts", "line": 20, "what": "mock default volcano level 2 (Waspada) returned by mockApi.getVolcanoStatus (src/lib/api/mock.ts:84-93)", "shown_as_current": false, "fetch_overrides": true, "evidence": "Used only when PUBLIC_USE_MOCK is not 'false' (src/env.ts:25, src/lib/api/client.ts:13); screen labels it: src/lib/components/StatusCard.svelte:45 'Data contoh, bukan status sebenarnya' with sample={isMock || simulation.active} at src/routes/(warga)/beranda/+page.svelte:49. Live path: backend src/status/status.service.ts:29-46 fetches MAGMA /api/v2/volcano/var/SMR."}
+  ],
+  "cpd": {
+    "summary_line": "104_midasautos__selamat-api: files=115 measured_lines=7867 duplications=0 dup_lines=0 dup_pct=0.0",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "No startup check that stops: src/magma/magma.service.ts:27-28 only logs an error when MAGMA_APP_ID/SECRET empty; src/auth/auth.module.ts:18-20 warns and generates a random JWT secret; src/auth/auth.service.ts:38-39 warns on missing passwords; frontend src/env.ts gives defaults for every PUBLIC_ var."},
+  "magma_client": {
+    "magma_call_sites": ["104_midasautos__selamat-api/src/magma/magma.service.ts:23,86-88,120-127 (login + get)", "callers via MagmaService.get: src/magma/magma.controller.ts:20-52, src/status/status.service.ts:30, src/points/krb.service.ts:26"],
+    "single_module": "104_midasautos__selamat-api/src/magma/magma.service.ts",
+    "outside_calls": ["104_midasautos__selamat-api/scripts/sample-krb.mjs:40,46 (hand-run data generation script, direct fetch of vsi.esdm.go.id/data/api/public/geohazard/my-location; README.md:167)"]
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "No Sentry/OpenTelemetry/Prometheus/Crashlytics in either part (grep of both repos)."},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "All operator/user data goes through TypeORM repositories (src/database/database.module.ts:11-24; e.g. src/field/field.service.ts:26-33). sql.js file fallback (database.module.ts:14) is on an unknown deploy target (ephemeral_target false). In-memory Maps are rate-limit/login-fail counters (src/auth/auth.service.ts:19, src/points/points.service.ts:21) and MAGMA cache (src/magma/magma.service.ts:19): never K1. data/status-cache.json (status.service.ts:44) is a cache. Frontend data is per-device browser storage."},
+    "K2": {"result": "no", "evidence": "Code queries via TypeORM repositories (src/field/field.service.ts:26-33); every table is defined by an @Entity class (user.entity.ts:6, field.entity.ts:5/16/28/38/49, point.entity.ts:27, evacuation.entity.ts:3/12, eruption.entity.ts:3, facility.entity.ts:6, audit/audit.ts:6) and created via synchronize: true (database.module.ts:11)."},
+    "K3": {"result": "no", "evidence": "Only volcano status literal is the mock default level (PANDU src/lib/api/mock-core.ts:20, mock.ts:84-93), shown with label 'Data contoh, bukan status sebenarnya' (src/lib/components/StatusCard.svelte:45; beranda/+page.svelte:49 sample={isMock}). Real path: backend status.service.ts:29-46 fetches MAGMA var/SMR. data/semeru.json holds dusun/KRB zone data (static, labelled dummy at line 2), not status."},
+    "K4": {"result": "no", "evidence": "CPD summary: files=115 measured_lines=7867 duplications=0 dup_pct=0.0 (< 2%). Svelte components are outside the CPD measure (no lexer)."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component: MapLibre GL (open source) with tile style from PUBLIC_TILE_URL, empty = plain style (src/lib/components/MapView.svelte:374-377; .env.example:4-6 names OpenFreeMap); README.md:372-373 states Mapbox services are not used. WhatsApp only as user-clicked wa.me share links (bantuan/+page.svelte:88, petugas pesan/+page.svelte:192), no API call. Google Public DNS-over-HTTPS (src/magma/dns-fallback.ts:25) is a DNS-failure fallback only, not a K5 product."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No docker-compose / k8s / Helm file in either repo."},
+    "S2": {"result": "no", "evidence": "No migration files; tables created by TypeORM synchronize: true (src/database/database.module.ts:10-11, comment says migrations are to come)."},
+    "S3": {"result": "no", "evidence": "Missing settings only log warnings and continue: src/magma/magma.service.ts:27-28 logger.error, src/auth/auth.module.ts:18-20 random JWT secret, src/auth/auth.service.ts:38-39 warn. No check that stops startup."},
+    "S4": {"result": "no", "evidence": "App MAGMA calls go through src/magma/magma.service.ts (MagmaService.get, used by magma.controller.ts, status.service.ts:30, krb.service.ts:26), but own script scripts/sample-krb.mjs:40,46 fetches vsi.esdm.go.id directly. Frontend calls only the backend (src/lib/api/http.ts:14). BORDERLINE-S4-SCRIPT."},
+    "S5": {"result": "no", "evidence": "No CI workflow files (.github absent in both repos)."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config in either repo."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking init (grep sentry|opentelemetry|prometheus empty); only Nest Logger/console."}
+  },
+  "unlisted": [
+    "Frontend PUBLIC_USE_MOCK defaults to true when unset (src/env.ts:25), so a build without .env runs on mock data (labelled as sample on screen).",
+    "Backend reads .token from ../magma-backend (src/magma/magma.service.ts:41-44), a sibling folder not in the submission (fallback only)."
+  ],
+  "flags": [],
+  "notes": [
+    "BORDERLINE-S4-SCRIPT: the only MAGMA call outside src/magma/magma.service.ts is the hand-run data script scripts/sample-krb.mjs (README.md:167). Under current wording S4 = no; S4 would be yes if hand-run scripts are excluded.",
+    "Deploy target unknown for both parts (no deploy config).",
+    "CPD covers TS/JS only (115 files); .svelte components are outside the measure."
+  ]
+}

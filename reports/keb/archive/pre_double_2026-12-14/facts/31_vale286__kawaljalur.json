@@ -1,0 +1,168 @@
+{
+  "team": "One and Only",
+  "folder": "31_vale286__kawaljalur",
+  "row_original": 31,
+  "commit": "49b460a 2026-12-13 20:49:26 +0700",
+  "parts": [
+    {
+      "path": ".",
+      "stack": "Next.js 16 / React 19 / TypeScript, node:sqlite, Leaflet",
+      "role": "fullstack",
+      "server_side": true,
+      "deploy_target": "docker compose (app + Caddy) on a VPS with named volume for SQLite; code also supports Vercel mode (env.ts:240-242) with no vercel.json",
+      "deploy_evidence": "docker-compose.yml:1-47, Dockerfile:1-36, Caddyfile:1-12"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "shipments and decision_logs created by dispatcher",
+      "where_stored": "sqlite-file",
+      "evidence": "src/lib/db.ts:42-64 (tables), src/app/api/shipments/route.ts:20-23; path from docker-compose.yml:15 SQLITE_DB_PATH on volume kawaljalur_sqlite (docker-compose.yml:18,44)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "shipments and decisions in Vercel/DISABLE_SQLITE mode",
+      "where_stored": "browser",
+      "evidence": "src/app/api/shipments/route.ts:16-17 returns storageMode localStorage; src/lib/local-store.ts:4-47 window.localStorage",
+      "ephemeral_target": false
+    },
+    {
+      "what": "login_attempts (rate-limit counter), api_cache (cache) - never K1",
+      "where_stored": "sqlite-file",
+      "evidence": "src/lib/db.ts:35-40,66-71",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "SQLite (node:sqlite)",
+    "query_evidence": [
+      "src/app/api/shipments/route.ts:21-23 SELECT ... FROM shipments"
+    ],
+    "schema_evidence": [
+      "src/lib/db.ts:31-72 CREATE TABLE IF NOT EXISTS api_cache, shipments, decision_logs, login_attempts"
+    ],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "data/snapshot/volcano-var.json",
+      "line": 1,
+      "what": "saved MAGMA volcano var/list snapshot",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "Used only by buildFallbackResult (src/lib/magma-client.ts:185-202) when no token, cooldown or fetch error; labelled stale with fetchedAt and 'Menggunakan snapshot/cache (bukan data terkini)' (magma-client.ts:199-202), shown as 'Bukan data terkini' in src/components/HeaderBar.tsx:117-121. Fallback path -> I13 territory, not K3."
+    },
+    {
+      "file": "data/corridors/zone-samples.json",
+      "line": 1,
+      "what": "geohazard my-location samples per route segment (KRB zone 'volcano' entries with indga)",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "Hazard-zone membership (static reference). Volcano status in messages comes from live snapshot: src/lib/rules.ts:209-217 matchedVolcano.status."
+    }
+  ],
+  "cpd": {
+    "summary_line": "31_vale286__kawaljalur: files=36 measured_lines=7960 duplications=0 dup_lines=0 dup_pct=0.0",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "docker-compose.yml",
+    "services": [
+      "app",
+      "caddy"
+    ],
+    "covers_all_server_parts": true
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "src/lib/env.ts:223-257 only reads with '' defaults; src/lib/auth.ts:25-29 throws on missing SESSION_SECRET only when signing a token inside a request; no instrumentation/startup check found (src/ has only app, components, lib)"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "src/lib/magma-client.ts:14,247",
+      "src/app/api/wms/feature-info/route.ts:3,41 (public WMS GetFeatureInfo)",
+      "scripts/warm-cache.mjs:10,98",
+      "scripts/sample-corridors.mjs:17,275",
+      "fetch-samples.js:7,102,158"
+    ],
+    "single_module": "src/lib/magma-client.ts (app runtime)",
+    "outside_calls": [
+      "scripts/warm-cache.mjs:98 (MAGMA /api/v2 endpoints with own BASE_URL and token)",
+      "fetch-samples.js:102 (login/stakeholder), fetch-samples.js:158",
+      "scripts/sample-corridors.mjs:275 (/api/public/geohazard/my-location)"
+    ]
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "package.json:16-28 has no Sentry/OpenTelemetry/prom-client; no init code found in src"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Live deploy is docker compose on a VPS (docker-compose.yml, Dockerfile:37); shipments/decision_logs in SQLite (src/lib/db.ts) on named volume kawaljalur_sqlite (docker-compose.yml:14,17,53): persistent. Vercel mode (no vercel.json) is a non-live alternative path and stores records in browser localStorage anyway."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Queries src/app/api/shipments/route.ts:21-23; schema CREATE TABLE for all tables in src/lib/db.ts:35-71."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Volcano data comes from live MAGMA fetch (src/lib/magma-client.ts:247). Snapshot fallback (data/snapshot/*.json via readSnapshotRow :127-154, buildFallbackResult :185-205) always sets meta.error 'Menggunakan snapshot/cache (bukan data terkini)' (:201); main screen shows a visible amber strip 'Bukan data terkini (diambil: ...)' whenever any meta has an error (src/components/KawalJalurApp.tsx:371-376,431-437), plus HeaderBar badge (src/components/HeaderBar.tsx:117-121). Labelled fallback stays no."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "31_vale286__kawaljalur: files=36 measured_lines=7960 duplications=0 dup_lines=0 dup_pct=0.0 (no duplications listed)."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No proprietary runtime component: basemap OSM tiles (src/components/MapCanvas.tsx:302), MAGMA WMS (MapCanvas.tsx:33); grep for carto|mapbox|esri|google|arcgis|firebase|openai|gemini in src and package.json finds only next/font/google (src/app/layout.tsx:2), a build-time font, not a runtime service. Dependencies package.json:110-122 all open source."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): docker-compose.yml:1-29 service app is the only server-side part (Next.js fullstack); embedded SQLite (node:sqlite) at SQLITE_DB_PATH on named volume kawaljalur_sqlite (docker-compose.yml:14,17,53); caddy reverse proxy docker-compose.yml:34-50. No DB server needed."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No migration files; schema is inline CREATE TABLE IF NOT EXISTS in src/lib/db.ts:31-72 (clears K2, not S2)."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No startup check: src/lib/env.ts:56-66 reads settings with '' defaults; next.config.mjs:1-11 has no validation; the only throws are src/lib/auth.ts:28 (SESSION_SECRET missing, raised when signing a token inside a request) and src/lib/db.ts:14,27 (runtime guards on DB access), not at startup."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA API calls of the running app go through src/lib/magma-client.ts (BASE_URL :14, fetch :247, used via fetchWithCache :315-318). Ignored: src/app/api/wms/feature-info/route.ts:3,41 (public WMS GetFeatureInfo, R3); src/components/MapCanvas.tsx:33 (public WMS, R3); DetailPanel.tsx MagmaPhoto image files (R2); scripts/warm-cache.mjs, scripts/sample-corridors.mjs, fetch-samples.js are hand-run tools (package.json:107-108 npm one-shot scripts; Dockerfile:37 runs only npm start) (R1)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/ or other CI files in repo."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OpenTelemetry/metrics deps in package.json:16-28 or init code in src/. Compose healthcheck (docker-compose.yml:22-29) is a health route, never counts."
+    }
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "Root AGENTS.md in repo is an AI-assistant instruction file; no text addressed to graders found.",
+    "S4 borderline: runtime app is single-module; the outside calls are in maintenance/sample scripts (warm-cache is a package.json script). Rule requires every own file, so no.",
+    "src/app/api/wms/feature-info/route.ts proxies public WMS GetFeatureInfo; treated as WMS, ignored for S4 either way.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed S4:no>yes. S4 no->yes: R1 (warm-cache, sample-corridors, fetch-samples are hand-run scripts, ignored) and R3 (WMS feature-info proxy ignored); running app uses only src/lib/magma-client.ts."
+  ]
+}

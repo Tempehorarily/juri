@@ -1,0 +1,69 @@
+{
+  "team": "jozzzjizzz",
+  "folder": "33_drive",
+  "row_original": 33,
+  "commit": "3bedfc0 2026-12-13 18:19:55 +0700 (git inside source-code.zip in Drive folder)",
+  "parts": [
+    {"path": "evakuaksi/backend", "stack": "Node 22 / Express 5 / TypeScript / node:sqlite", "role": "backend", "server_side": true, "deploy_target": "team's own machine (systemd + nginx + Cloudflare Tunnel), persistent disk", "deploy_evidence": "infra/systemd/evakuaksi-backend.service:28 (ExecStart node backend/dist/server.js), :35 ReadWritePaths runtime data dir"},
+    {"path": "evakuaksi/frontend", "stack": "React 19 / Vite 7 / TypeScript / Leaflet PWA", "role": "frontend", "server_side": false, "deploy_target": "static files served by nginx on the same machine", "deploy_evidence": "infra/nginx/evakuaksi.runtime.conf:52 (root web/current), :133 proxy_pass to backend"},
+    {"path": "evakuaksi/packages/contracts", "stack": "TypeScript shared types", "role": "other", "server_side": false, "deploy_target": "n/a (workspace package)", "deploy_evidence": "packages/contracts/package.json"},
+    {"path": "evakuaksi/infra", "stack": "nginx + systemd unit files + cloudflared", "role": "other", "server_side": true, "deploy_target": "same machine", "deploy_evidence": "infra/systemd/evakuaksi-nginx.service, infra/systemd/evakuaksi-tunnel.service:19"}
+  ],
+  "user_state": [
+    {"what": "user's preparedness/family plan", "where_stored": "browser", "evidence": "frontend/src/services/storage/localStorageAdapter.ts:10-11 (PLAN_STORAGE_KEY), :160-161 setItem", "ephemeral_target": false},
+    {"what": "last hazard snapshot (cache of MAGMA response)", "where_stored": "browser", "evidence": "frontend/src/services/storage/hazardSnapshot.ts (HAZARD_SNAPSHOT_KEY), cache only", "ephemeral_target": false},
+    {"what": "server-side MAGMA response cache, quota events, cooldown, rejected tokens (caches/counters, not user data)", "where_stored": "sqlite-file", "evidence": "backend/src/storage/magma-db.ts:15-54; backend/src/magma/token-rejection-store.ts:28; target has persistent disk (evakuaksi-backend.service:35)", "ephemeral_target": false}
+  ],
+  "database": {
+    "used": true,
+    "engine": "SQLite (node:sqlite)",
+    "query_evidence": ["backend/src/storage/quota-gate.ts:103 FROM quota_clock, :175 FROM upstream_cooldown, :196 FROM quota_events", "backend/src/storage/response-cache.ts:126 INSERT INTO response_cache", "backend/src/magma/token-rejection-store.ts:72 FROM rejected_magma_tokens"],
+    "schema_evidence": ["backend/src/storage/magma-db.ts:15 CREATE TABLE quota_events, :30 upstream_cooldown, :37 quota_clock, :44 response_cache", "backend/src/magma/token-rejection-store.ts:28 CREATE TABLE IF NOT EXISTS rejected_magma_tokens"],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {"file": "fixtures/volcanoes.json", "line": 7, "what": "synthetic volcano 'GUNUNG CONTOH' with officialStatus null", "shown_as_current": false, "fetch_overrides": true, "evidence": "fixtures/report-v1.json:14 and location.json:43 endpoint 'SYNTHETIC TEST FIXTURE - NOT LIVE'; fixtures used only in MAGMA_MODE=fixture (backend/src/magma/fixture-client.ts:18); production requires live mode (backend/src/config/env.ts:29-39, server.ts:113-120)"},
+    {"file": "frontend/src/features/preparedness/rulesCatalog.ts", "line": 226, "what": "glossary term 'Level I-IV (Normal, Waspada, Siaga, Awas)' (static reference, not a current status)", "shown_as_current": false, "fetch_overrides": false, "evidence": "educational glossary entry"}
+  ],
+  "cpd": {"summary_line": "33_drive: files=79 measured_lines=15295 duplications=0 dup_lines=0 dup_pct=0.0", "dup_pct": 0.0, "top": [], "vendored_or_generated_in_top": []},
+  "proprietary": [
+    {"family": "Cloudflare Tunnel (hosted ingress service; cloudflared client is open source)", "used_at": "infra/systemd/evakuaksi-tunnel.service:19", "required": true, "optional_evidence": "", "alt_in_code": "", "alt_stated": "docs/third-party-components.md:53-61 (Nginx + Certbot on a public-IP server named as open-source alternative for public ingress)", "approval_claimed": "docs/third-party-components.md:72-75 (cites committee clarification and says the committee suggested Cloudflare Tunnel)", "counted": false}
+  ],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": true, "evidence": "backend/src/config/env.ts:3-40 zod env schema (enums, port range, production requires MAGMA_MODE=live), loadConfig throws at :49-50; called at startup backend/src/server.ts:111 before listen; live mode checks required token file and private data/secrets dirs at startup (backend/src/bootstrap/live-runtime.ts:121-122, :136); failure ends at server.ts:188-205 with console.error 'Application startup failed' and exitCode 1 (message is generic: the specific error text is discarded)"},
+  "magma_client": {
+    "magma_call_sites": ["backend/src/magma/upstream-client.ts:14-15 BASE, :229 this.fetcher(...)"],
+    "single_module": "backend/src/magma/upstream-client.ts (app runtime)",
+    "outside_calls": ["scripts/magma-login.mjs:87 (POST /api/login/stakeholder, operator login script that creates the token)", "scripts/magma-discovery.mjs:13,86 (direct GET to vsi.esdm.go.id/data)"]
+  },
+  "pipelines": [
+    {"file": ".github/workflows/ci.yml", "steps": ["checkout", "setup node", "bash scripts/qa/verify-workspace.sh (npm ci, typecheck, lint, npm run build, test, audit)", "python3 scripts/release/test_publish_assets.py", "python3 scripts/release/test_nginx_assets.py"], "builds_or_deploys": false}
+  ],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "no Sentry/OpenTelemetry/Prometheus/Crashlytics in own code or manifests; cloudflared --metrics flag in the unit file is the tunnel client's own metrics, not the app's"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "Backend has only GET routes (backend/src/routes/magma.ts:73,102,119; app.ts:88 health); server SQLite holds caches/quota counters only, on a persistent-disk host (infra/systemd/evakuaksi-backend.service:35). User data (preparedness plan) is per-device in browser localStorage by design (frontend/src/services/storage/localStorageAdapter.ts:10-11,160-161)."},
+    "K2": {"result": "no", "evidence": "SQLite tables used (quota-gate.ts:103,175,196; response-cache.ts:126; token-rejection-store.ts:72) are all created in code: magma-db.ts:15,30,37,44 and token-rejection-store.ts:28."},
+    "K3": {"result": "no", "evidence": "Only volcano data literals are synthetic fixtures labelled 'SYNTHETIC TEST FIXTURE - NOT LIVE' (fixtures/report-v1.json:14, location.json:43) with officialStatus null (fixtures/volcanoes.json:7), used only in fixture mode; production requires live MAGMA mode (env.ts:29-39, server.ts:113-120). rulesCatalog.ts:226 is a glossary of level names, not a current status."},
+    "K4": {"result": "no", "evidence": "CPD: 33_drive: files=79 measured_lines=15295 duplications=0 dup_lines=0 dup_pct=0.0 (< 2%); no duplications listed."},
+    "K5": {"result": "no", "evidence": "One proprietary family: Cloudflare Tunnel hosted ingress (infra/systemd/evakuaksi-tunnel.service:19), borderline hosting/ingress. Cleared anyway: open-source alternative named for that component in docs/third-party-components.md:53-61 (Nginx + Certbot). Committee suggestion also claimed (:72-75). counted=false."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No compose/Kubernetes/Helm file in the source (find for Dockerfile*, *compose*, *.yml/*.yaml found only .github/workflows/ci.yml). Deployment uses systemd units (infra/systemd/*.service), which are not S1."},
+    "S2": {"result": "no", "evidence": "No migration files; schema is CREATE TABLE IF NOT EXISTS in code (backend/src/storage/magma-db.ts:14-55), which clears K2 but is not versioned migrations."},
+    "S3": {"result": "yes", "evidence": "zod env schema backend/src/config/env.ts:3-40 (enum/range checks; superRefine at :29-39 rejects production without MAGMA_MODE=live with message 'Production requires live mode'); loadConfig throws 'Invalid application configuration' (:49-50); run at startup backend/src/server.ts:111 before app.listen (:139); live mode also requires token file and private dirs (live-runtime.ts:121-122,136). Process stops with exitCode 1 and console.error 'Application startup failed' (server.ts:188-205). Weak point: all env fields have defaults and the specific error text is discarded, so the printed message is generic."},
+    "S4": {"result": "no", "evidence": "App calls MAGMA only via backend/src/magma/upstream-client.ts:14-15,229, but other own files call the MAGMA host directly: scripts/magma-login.mjs:66-68,87 (login to /api/login/stakeholder) and scripts/magma-discovery.mjs:13,86. Other script fetches (magma-live-http-acceptance.mjs:13, magma-http-process-acceptance.mjs:43) target the local backend; smoke/preload scripts only assert the origin in a fetch stub. HazardMap.tsx:12 is the public WMS tile URL (ignored)."},
+    "S5": {"result": "no", "evidence": ".github/workflows/ci.yml runs scripts/qa/verify-workspace.sh (npm run build, tests, lint, audit) and nginx/publisher tests, but no step uploads an artifact, publishes a release or deploys."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml (.github has only workflows/) and no renovate config."},
+    "S7": {"result": "no", "evidence": "No Sentry/OpenTelemetry/Prometheus/error-tracking init in backend/src or frontend/src; dependencies are express, helmet, zod (backend/package.json) and UI libs (frontend/package.json)."}
+  },
+  "unlisted": [],
+  "flags": ["PROPRIETARY", "PROPRIETARY-APPROVAL-CLAIMED"],
+  "notes": [
+    "Source is source-code.zip inside the Drive folder, extracted to JOZZZJIZZZ_EvakuAksi/source-code_extracted/evakuaksi; it contains a .git (commit 3bedfc0).",
+    "Cloudflare Tunnel is ingress for a self-hosted machine, close to plain hosting; recorded as a proprietary component for the committee, counted=false (alternative stated).",
+    "S3 is borderline on the 'clear message' clause: the zod error text is caught and replaced by a generic 'Application startup failed'. Juror may flip it (score would become 5).",
+    "S4 is 'no' only because of operator scripts (login, discovery) outside the runtime client; the runtime app itself uses one module.",
+    "No PROMPT-INJECTION text found."
+  ]
+}

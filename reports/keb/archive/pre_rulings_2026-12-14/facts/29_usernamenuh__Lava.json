@@ -1,0 +1,76 @@
+{
+  "team": "Do'a Ibu Luar Biasa",
+  "folder": "29_usernamenuh__Lava",
+  "row_original": 29,
+  "commit": "8ba55cd 2026-12-13 22:28:10 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python 3.11 FastAPI + SQLAlchemy (PostgreSQL, SQLite fallback)", "role": "backend", "server_side": true, "deploy_target": "docker compose (also Railway per docs, same volumes)", "deploy_evidence": "docker-compose.yml:21-53 (lava-backend build ./backend, volume lava-rag-storage at :40); backend/Dockerfile CMD uvicorn; docs/DEPLOY_RAILWAY.md:13-20 (service + volume table)"},
+    {"path": "frontend", "stack": "React 19 + Vite + TypeScript, built and served by Nginx", "role": "frontend", "server_side": false, "deploy_target": "docker compose (nginx container)", "deploy_evidence": "docker-compose.yml:55-70; frontend/Dockerfile:1,9,18 (node build -> nginx static)"},
+    {"path": "docker-compose.yml (third-party services)", "stack": "postgres:15 x2, redis:7, evoapicloud/evolution-api v2.3.7", "role": "other", "server_side": true, "deploy_target": "docker compose", "deploy_evidence": "docker-compose.yml:2-3,72-73,88-89,96-97"}
+  ],
+  "user_state": [
+    {"what": "citizen reports, user locations/subscriptions, chat history, WA sessions, alerts, admin users, AI provider config, RAG document metadata/chunks, MAGMA token", "where_stored": "database", "evidence": "backend/models/*.py (19 __tablename__ models, e.g. citizen_report.py:16, user_location.py:14); backend/db/session.py:24,31 engines from settings.DATABASE_URL; compose DATABASE_URL to lava-db postgres with volume docker-compose.yml:13", "ephemeral_target": false},
+    {"what": "uploaded RAG knowledge-base files", "where_stored": "local-file", "evidence": "backend/services/rag_pipeline.py:42 (Path(settings.RAG_STORAGE_DIR)), :369 and :472 write_bytes; docker-compose.yml:40 volume lava-rag-storage:/app/storage/rag_documents; docs/DEPLOY_RAILWAY.md:20 Railway volume for same path", "ephemeral_target": false},
+    {"what": "in-memory dicts: webhook message-id dedupe (routes/v1/webhook.py:22,35-37), login failure counters (routes/v1/auth.py:24,37), MAGMA response cache (magma_client.py:52), last-login-attempt (magma_auth.py:33, also persisted via _save_row), AI config cache (ai_config_service.py:66), geocode cache (utils/geo_location.py:419)", "where_stored": "memory", "evidence": "caches / dedupe / rate-limit counters only - never K1", "ephemeral_target": false}
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL 15 via SQLAlchemy async/sync (SQLite fallback for local dev)",
+    "query_evidence": ["backend/services/citizen_report_service.py:249,258 select(CitizenReport)", "backend/main.py:38 select(AdminUser)"],
+    "schema_evidence": ["backend/models/ (19 SQLAlchemy models with __tablename__)", "backend/db/session.py:45 Base.metadata.create_all, run at startup backend/main.py:58"],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {"file": "frontend/src/features/notifications/Notifications.tsx", "line": 122, "what": "admin simulation presets 'G. Merapi (Siaga)' / 'G. Semeru (Siaga)' (line 140)", "shown_as_current": false, "fetch_overrides": false, "evidence": "Only preset chips for the admin 'Simulasi & uji kirim peringatan' panel (lines 365-371); summaries say 'Simulasi'; sent alert marked is_simulation / source 'PVMBG - Simulasi Demo LAVA' (lines 354-357). Not a current-status display."},
+    {"file": "backend/services/agent_router.py", "line": 91, "what": "PVMBG_LEVEL_SPECS: definitions of levels I-IV", "shown_as_current": false, "fetch_overrides": false, "evidence": "static reference text explaining what each level means, not a per-volcano status"},
+    {"file": "backend/services/alert_monitor.py", "line": 301, "what": "level = 1 default when MAGMA ga_status unparsable", "shown_as_current": false, "fetch_overrides": true, "evidence": "lines 298-301: level read from fetched MAGMA volcano list (ga_status); default only on parse failure (I13 territory)"}
+  ],
+  "cpd": {
+    "summary_line": "29_usernamenuh__Lava: files=91 measured_lines=26748 duplications=1 dup_lines=50 dup_pct=0.2",
+    "dup_pct": 0.2,
+    "top": ["python lines=25 tokens=168 x2: backend/services/magma_client.py:520; backend/services/magma_client.py:576"],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {"family": "Groq (chat LLM + Whisper STT)", "used_at": "backend/services/ai_config_service.py:36 (api.groq.com chat URL); backend/services/whisper_transcriber.py:29,378-390", "required": false, "optional_evidence": "ai_config_service.py:263-264 provider config None without API key; llm_client.py:112-114 no provider -> return None, callers fall back (agent_router.py:2378 'if llm_reply'); whisper_transcriber.py:346-348 raises when key unset, caught at whatsapp_processor.py:296-300 with a 'send text instead' reply", "alt_in_code": "", "alt_stated": "README.md:266 'alternatif lokal: Ollama / MIT'", "approval_claimed": "", "counted": false},
+    {"family": "Google Gemini (chat + optional embeddings)", "used_at": "backend/services/ai_config_service.py:46; backend/services/rag_embeddings.py:121", "required": false, "optional_evidence": "ai_config_service.py:263-264 (no key -> None); rag_embeddings.py:154 only when RAG_EMBEDDING_PROVIDER=gemini and key set (default 'local', config.py)", "alt_in_code": "local embedding provider default (rag_embeddings.py)", "alt_stated": "", "approval_claimed": "", "counted": false},
+    {"family": "OpenRouter", "used_at": "backend/services/ai_config_service.py:55", "required": false, "optional_evidence": "ai_config_service.py:263-264 (no key -> None); llm_client.py:112-114", "alt_in_code": "", "alt_stated": "", "approval_claimed": "", "counted": false},
+    {"family": "Microsoft Edge TTS (edge-tts online voices)", "used_at": "backend/services/tts_service.py:9,95", "required": true, "optional_evidence": "", "alt_in_code": "", "alt_stated": "README.md:270 'alternatif lokal: Piper TTS / MIT'", "approval_claimed": "", "counted": false},
+    {"family": "Google Translate (translate.googleapis.com)", "used_at": "backend/services/regional_language.py:488-491", "required": false, "optional_evidence": "regional_language.py:459 returns None unless REGIONAL_DEEP_TRANSLATOR_FALLBACK set (default False, core/config.py:45-46)", "alt_in_code": "", "alt_stated": "", "approval_claimed": "", "counted": false}
+  ],
+  "compose": {"path": "docker-compose.yml", "services": ["lava-db", "lava-backend", "lava-frontend", "lava-evolution-db", "lava-evolution-redis", "lava-evolution-api"], "covers_all_server_parts": true},
+  "config_validation": {"found": false, "evidence": "core/config.py:20-130 Settings uses os.getenv with defaults (DB falls back to SQLite at :26-27, JWT secret random at token_urlsafe); missing MAGMA APP_ID/SECRET_KEY only logs '[MAGMA_AUTH] Disabled' and returns False (magma_auth.py:42-44,170-175), startup continues (main.py:57-62). No startup stop on missing setting."},
+  "magma_client": {
+    "magma_call_sites": ["backend/services/magma_client.py:223,232,237,246 (session.get/post data calls, base settings.MAGMA_BASE_URL :34,93)", "backend/services/magma_auth.py:200-206 (requests.post login /api/login/stakeholder)"],
+    "single_module": "",
+    "outside_calls": ["backend/services/magma_auth.py:202 (login POST; imported directly by main.py:23 and routes/v1/admin.py:48, not via magma_client)"]
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "grep sentry|prometheus|opentelemetry|otel|glitchtip|crashlytics|datadog|newrelic over backend, frontend/src, manifests: no hits; only logging + /health (main.py:108)"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "User/operator data in PostgreSQL via SQLAlchemy models (backend/models/*, db/session.py:24,31; compose lava-db with volume docker-compose.yml:13). Uploaded RAG files on local disk (rag_pipeline.py:369,472) but on a persistent volume (docker-compose.yml:40; Railway volume docs/DEPLOY_RAILWAY.md:20). Module-level dicts are caches/dedupe/rate-limit only (webhook.py:22, auth.py:24, magma_client.py:52)."},
+    "K2": {"result": "no", "evidence": "Queries e.g. citizen_report_service.py:258 select(CitizenReport); schema defined by 19 SQLAlchemy models (backend/models/*.py __tablename__) created by Base.metadata.create_all (db/session.py:45) at startup (main.py:58). No raw SQL tables outside models (grep CREATE TABLE/ALTER/text( found none)."},
+    "K3": {"result": "no", "evidence": "Volcano levels come from MAGMA (alert_monitor.py:298-301 ga_status from fetched list). Only literals: level definitions (agent_router.py:91-120, static reference) and admin simulation presets labelled 'Simulasi' (Notifications.tsx:122,140, panel title :365, is_simulation :354-357), not shown as current status."},
+    "K4": {"result": "no", "evidence": "CPD: files=91 measured_lines=26748 duplications=1 dup_lines=50 dup_pct=0.2 (< 2.0). Top: magma_client.py:520 / :576 (own code, 25 lines)."},
+    "K5": {"result": "no", "evidence": "5 proprietary families, none counted: Groq/Gemini/OpenRouter optional (ai_config_service.py:263-264, llm_client.py:112-114; Whisper key check whisper_transcriber.py:346-348 caught at whatsapp_processor.py:296); Groq also alt stated README.md:266 (Ollama); Edge TTS alt stated README.md:270 (Piper TTS); Google Translate optional (regional_language.py:459). WhatsApp is reached through self-hosted open-source Evolution API (Apache-2.0, configurable EVOLUTION_API_URL config.py:69) - not counted per 'open-source services even when hosted'; see notes."}
+  },
+  "practices_checked": {
+    "S1": {"result": "yes", "evidence": "docker-compose.yml:2-97 starts lava-db (postgres, volume :13), lava-backend (build ./backend :21-22, depends_on lava-db), lava-frontend (:55-56), plus Evolution API with its postgres and redis (:72,88,96). Covers all server-side parts and their databases."},
+    "S2": {"result": "no", "evidence": "No migration files (find for alembic/migrat*/*.sql: none); schema via create_all only (db/session.py:45)."},
+    "S3": {"result": "no", "evidence": "No startup validation that stops: config.py uses defaults (:26-27 SQLite fallback); missing MAGMA creds logged as 'Disabled' and continues (magma_auth.py:170-175); lifespan main.py:57-62 has no check."},
+    "S4": {"result": "no", "evidence": "MAGMA HTTP calls in two files: data calls in services/magma_client.py:223-246 and login POST in services/magma_auth.py:202. magma_auth is imported directly by main.py:23 and routes/v1/admin.py:48, so login does not pass through magma_client; services/ is a shared folder (24 unrelated modules), not a MAGMA module. Strict reading of 'one file, or one class/folder' -> no. Borderline, see notes."},
+    "S5": {"result": "no", "evidence": "No .github/ directory or other CI files in repo."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking init (grep sentry/prometheus/opentelemetry etc.: none). Only logging.basicConfig (main.py:26) and /health (main.py:108)."}
+  },
+  "unlisted": [],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "S4 borderline: magma_auth.py (login/token) + magma_client.py (data, imports magma_auth) form a tight two-file MAGMA pair; no other file calls the MAGMA host. Scored no under the literal 'one file, or one class/folder' rule because the shared services/ folder is not a MAGMA folder and main.py/admin.py import magma_auth directly. If the main session rules an auth+client file pair counts as one module, S4 becomes yes (score 7).",
+    "K5/WhatsApp: the bot channel depends on WhatsApp (Meta network) via the self-hosted open-source Evolution API v2.3.7 (Baileys), docker-compose.yml:96-97, services/evolution_client.py. Not counted as a proprietary component here (code calls an open-source self-hosted service with configurable URL; WhatsApp Cloud API is not used). The team's own inventory lists 'WhatsApp / Baileys' as a platform (docs/Hak-Ekonomi/Inventaris_Komponen_Pihak_Ketiga_LAVA.csv:544). Main session may want a uniform ruling for Evolution/Baileys-based WhatsApp bots.",
+    "Repo-root AGENTS.md is a developer AI-agent setup guide, not text addressed to graders: no PROMPT-INJECTION.",
+    "Frontend uses OSM tiles only (LeafletHazardMap.tsx:88) - not proprietary.",
+    "Deploy target: Dockerfiles + compose in repo; Railway only in docs (.railwayignore present, no railway.json/toml). Both describe persistent volumes."
+  ]
+}

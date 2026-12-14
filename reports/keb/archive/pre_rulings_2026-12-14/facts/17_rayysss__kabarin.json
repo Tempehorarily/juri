@@ -1,0 +1,45 @@
+{
+  "team": "kemarin kita gagal di gdgoc itb jadi kita coba daftar disini",
+  "folder": "17_rayysss__kabarin",
+  "row_original": 17,
+  "commit": "928a913 2026-12-13 19:17:51 +0700",
+  "parts": [
+    {"path": "server.js, lib/", "stack": "Node.js 22 (node:http, no framework), web-push", "role": "backend", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "No deploy config in repo (no Dockerfile/compose/vercel.json/Procfile etc.); README.md:83 only suggests running behind a Caddy reverse proxy"},
+    {"path": "public/", "stack": "plain HTML/CSS/JS PWA + Leaflet, served by server.js", "role": "frontend", "server_side": false, "deploy_target": "unknown", "deploy_evidence": "Served as static files by server.js:43-47"}
+  ],
+  "user_state": [
+    {"what": "Web Push subscriptions with place coordinates", "where_stored": "local-file", "evidence": "server.js:57 loads subscriptions.json from DATA_DIR; server.js:148-149 subs[id]=...; writeJson('subscriptions.json') (atomic write server.js:62-67); DATA_DIR default 'var' server.js:35", "ephemeral_target": false},
+    {"what": "Saved places (names, zones) per device", "where_stored": "browser", "evidence": "public/app.js localStorage use (e.g. public/app.js:36); validate.js:328 notes names stay on device", "ephemeral_target": false}
+  ],
+  "database": {"used": false, "engine": "", "query_evidence": [], "schema_evidence": [], "migrations": []},
+  "status_data_literals": [
+    {"file": "data/sample.json", "line": 4, "what": "Sample volcano levels/statuses (Merapi Level III Siaga, Sinabung/Semeru Level II, Merbabu Level I)", "shown_as_current": false, "fetch_overrides": true, "evidence": "Used only when MAGMA_BASE_URL is unset (lib/magma.js:15, lib/magma.js:75); snapshot marked sample:true (lib/magma.js:105); UI banner 'DATA CONTOH untuk uji coba, bukan status resmi.' (public/app.js:64); recommendation texts start 'DATA CONTOH'. Labelled demo data, replaced by live MAGMA fetch when configured."}
+  ],
+  "cpd": {"summary_line": "17_rayysss__kabarin: files=6 measured_lines=692 duplications=0 dup_lines=0 dup_pct=0.0", "dup_pct": 0.0, "top": [], "vendored_or_generated_in_top": []},
+  "proprietary": [],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "No startup check. MAGMA_BASE_URL is optional (sample mode, lib/magma.js:15); MAGMA_APP_ID/SECRET checked only inside getToken at fetch time (lib/magma.js:27) and the error is caught and logged in refresh (server.js:76-78); VAPID keys optional (server.js:53)."},
+  "magma_client": {"magma_call_sites": ["lib/magma.js:18 api() fetch on MAGMA_BASE_URL", "lib/magma.js:30 login", "lib/magma.js:79-82 v2 data endpoints", "lib/magma.js:95 geohazard my-location"], "single_module": "lib/magma.js", "outside_calls": []},
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "Only console.error logging (server.js:77, 90, 189); no Sentry/OTel/Prometheus in code or package.json"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "Subscriptions are persisted to a local JSON file (server.js:57, 148-149, 62-67) in DATA_DIR; deploy target unknown (no deploy config), so local file is not ephemeral by rule; not memory-only. Other state is caches (zoneCache server.js:39) or browser-side."},
+    "K2": {"result": "N/A", "evidence": "No database used; storage is a JSON file (server.js:59-67)."},
+    "K3": {"result": "no", "evidence": "Volcano levels in data/sample.json:4-7 are used only without MAGMA_BASE_URL (lib/magma.js:75) and labelled on screen 'DATA CONTOH untuk uji coba, bukan status resmi' (public/app.js:64); live fetch (lib/magma.js:76-85) replaces them."},
+    "K4": {"result": "no", "evidence": "CPD: files=6 measured_lines=692 duplications=0 dup_pct=0.0 (< 2%)."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component: map tiles OSM (server.js:50 CSP, README.md:65), Nominatim (public/app.js:246), Web Push via standard VAPID with open-source web-push lib (server.js:29, 54), Leaflet. MAGMA is a public government API."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No compose/k8s file in repo (file listing)."},
+    "S2": {"result": "no", "evidence": "No database, no migrations."},
+    "S3": {"result": "no", "evidence": "No startup validation that stops on a missing setting; checks are lazy inside getToken (lib/magma.js:27) and errors are caught (server.js:76-78)."},
+    "S4": {"result": "yes", "evidence": "All MAGMA calls go through lib/magma.js (api() at lib/magma.js:17-21; login :30; data :79-82; geohazard :95). grep for esdm.go.id and MAGMA_BASE_URL finds no other own code file calling MAGMA (only README, .env.example, test, sample data); server.js imports fetchSnapshot/fetchLocation (server.js:30); browser only calls own /api routes (public/app.js:34,146)."},
+    "S5": {"result": "no", "evidence": "No CI workflow files (.github absent)."},
+    "S6": {"result": "no", "evidence": "No dependabot/renovate config."},
+    "S7": {"result": "no", "evidence": "Only console logging; no metrics/tracing/error tracking."}
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": ["Line numbers for lib/magma.js are file line numbers (api at 17-21, fetchSnapshot 74-89, fetchLocation 93-98).", "Vue/Svelte not used; CPD covered all 6 own JS files."]
+}

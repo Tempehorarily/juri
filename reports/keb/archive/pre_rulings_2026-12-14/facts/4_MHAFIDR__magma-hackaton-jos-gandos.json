@@ -1,0 +1,43 @@
+{
+  "team": "Jos Gandos", "folder": "4_MHAFIDR__magma-hackaton-jos-gandos", "row_original": 4, "commit": "0388dd6 2026-12-13 07:07:13 +0700",
+  "parts": [
+    {"path": "server.js", "stack": "Node.js / Express 5", "role": "backend", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "no Dockerfile, compose, vercel.json, render.yaml, Procfile or other deploy config in repo; package.json:13 start = node server.js"},
+    {"path": "public/", "stack": "vanilla JS + three.js (served by server.js:224-225)", "role": "frontend", "server_side": false, "deploy_target": "unknown", "deploy_evidence": "static files served by the Express server"}
+  ],
+  "user_state": [
+    {"what": "MAGMA token cache (.token-cache.json) - token, not user data (never K1)", "where_stored": "local-file", "evidence": "server.js:30, server.js:59", "ephemeral_target": false},
+    {"what": "in-memory cache of MAGMA responses - cache, never K1", "where_stored": "memory", "evidence": "server.js:142-146", "ephemeral_target": false},
+    {"what": "sound mute preference (per-device by design)", "where_stored": "browser", "evidence": "public/sound.js:12, public/sound.js:36", "ephemeral_target": false}
+  ],
+  "database": {"used": false, "engine": "", "query_evidence": [], "schema_evidence": [], "migrations": []},
+  "status_data_literals": [
+    {"file": "public/content.js", "line": 7, "what": "LEVEL_GUIDE: generic explanation per level (meaning/advice), not a volcano's current status", "shown_as_current": false, "fetch_overrides": true, "evidence": "content.js:76-80 scenario uses name/status/level passed from MAGMA data (app.js:152 option from g.status/g.level; util.js:72 from API body); scenario texts 'berstatus Normal/Waspada/Siaga' are training scenarios chosen by the fetched level"}
+  ],
+  "cpd": {"summary_line": "4_MHAFIDR__magma-hackaton-jos-gandos: files=6 measured_lines=4016 duplications=0 dup_lines=0 dup_pct=0.0", "dup_pct": 0.0, "top": [], "vendored_or_generated_in_top": []},
+  "proprietary": [],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "server.js:35-37 only console.warn when MAGMA_APP_ID/MAGMA_SECRET_KEY are missing; server keeps starting (server.js:232). Credential check at server.js:85 runs inside login() per request, not at startup."},
+  "magma_client": {"magma_call_sites": ["server.js:95 (login, LOGIN_URL server.js:21)", "server.js:125 (magmaGet, BASE_URL server.js:16)"], "single_module": "server.js (login/getToken/magmaGet; refreshCache uses magmaGet at server.js:165-166)", "outside_calls": []},
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "no Sentry/OpenTelemetry/Prometheus imports; package.json:20-24 deps only dotenv, express, three; only console logging"},
+  "mistakes_checked": {
+    "K1": {"result": "N/A", "evidence": "App keeps no user-created data: server.js stores only a token file (server.js:30,59) and a MAGMA response cache in memory (server.js:142-146); browser keeps a mute flag (sound.js:36). No accounts, reports or subscriptions."},
+    "K2": {"result": "N/A", "evidence": "No database: package.json:20-24 deps dotenv, express, three only; no SQL/ORM in server.js."},
+    "K3": {"result": "no", "evidence": "Status/level shown to users come from MAGMA via /api/disasters (app.js:508, util.js:72, app.js:152). content.js:7 LEVEL_GUIDE and content.js:76-80 are generic level guides/training scenarios keyed by the fetched level; no per-volcano status literal."},
+    "K4": {"result": "no", "evidence": "CPD: files=6 measured_lines=4016 duplications=0 dup_pct=0.0 (< 2%)."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component: server calls only MAGMA (server.js:95,125); client fetches only own proxy (app.js:508); three.js is open source served locally (server.js:224). No map SDK, Firebase, LLM or push service found."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No compose/k8s file in repo (find for *compose*, Dockerfile returned nothing)."},
+    "S2": {"result": "no", "evidence": "No database, no migrations."},
+    "S3": {"result": "no", "evidence": "server.js:35-37 only warns (console.warn) on missing MAGMA_APP_ID/SECRET_KEY and continues to app.listen (server.js:232); no stop on missing setting."},
+    "S4": {"result": "yes", "evidence": "All MAGMA HTTP calls are in server.js: login fetch server.js:95 and magmaGet fetch server.js:125; the rest (refreshCache server.js:165-166) calls magmaGet. grep of public/ for magma/vsi.esdm hosts and fetch: only app.js:508 fetching own proxy '/api/disasters' (app.js:13)."},
+    "S5": {"result": "no", "evidence": "No .github/workflows or other CI file."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking init; only console logging (server.js:36,61,176,228)."}
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": ["Deploy target unknown (no deploy config). Token cache file on disk is a token, not K1.", "public/scene.js (2542 lines) is JS and was in CPD measure; index.html inline scripts not measured."]
+}

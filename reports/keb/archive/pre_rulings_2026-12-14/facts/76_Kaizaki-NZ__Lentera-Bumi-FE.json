@@ -1,0 +1,68 @@
+{
+  "team": "bismillah kali ini menang",
+  "folder": "76_Kaizaki-NZ__Lentera-Bumi-FE;76_masean24__Lentera-Bumi-BE",
+  "row_original": 76,
+  "commit": "FE 2cf8d96 2026-12-14 00:33:19 +0700; BE 8233796 2026-12-13 21:23:21 +0700",
+  "parts": [
+    {"path": "76_Kaizaki-NZ__Lentera-Bumi-FE", "stack": "Next.js 16 / React 19 / TypeScript, Leaflet", "role": "frontend", "server_side": true, "deploy_target": "Coolify (Docker, Next.js standalone server)", "deploy_evidence": "76_Kaizaki-NZ__Lentera-Bumi-FE/Dockerfile:1-41 (standalone server.js); docs/DEPLOY-COOLIFY.md:1-3; server-side route handler src/app/api/[...path]/route.ts:1-14 (proxy to BACKEND_URL)"},
+    {"path": "76_masean24__Lentera-Bumi-BE", "stack": "Fastify 5 / TypeScript, pg (PostgreSQL) or node:sqlite fallback, web-push", "role": "backend", "server_side": true, "deploy_target": "Coolify / self-host Docker (compose with postgres + volume)", "deploy_evidence": "76_masean24__Lentera-Bumi-BE/Dockerfile:1-38; docker-compose.yml:8-56; Caddyfile (example reverse proxy)"}
+  ],
+  "user_state": [
+    {"what": "Web Push subscriptions (user-created, with KRB/kabupaten filters)", "where_stored": "database", "evidence": "76_masean24__Lentera-Bumi-BE/src/routes/push.ts:286 -> src/db/postgres.ts:432 INSERT INTO push_subscriptions (Postgres via DATABASE_URL, src/db/index.ts:16-25); fallback src/db/sqlite.ts:417 when DATABASE_URL empty", "ephemeral_target": false},
+    {"what": "FE user settings (home locations, emergency bag checklist)", "where_stored": "browser", "evidence": "76_Kaizaki-NZ__Lentera-Bumi-FE/src/klien/rumah.ts, src/klien/tas-siaga.ts (per-device by design)", "ephemeral_target": false}
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL (pg driver, compose postgres:16 or managed Supabase Postgres via connection string); node:sqlite fallback",
+    "query_evidence": ["76_masean24__Lentera-Bumi-BE/src/db/postgres.ts:194 INSERT INTO cache_entries", "src/db/postgres.ts:316 INSERT INTO auth_tokens", "src/db/postgres.ts:432 INSERT INTO push_subscriptions", "worker_state table"],
+    "schema_evidence": ["76_masean24__Lentera-Bumi-BE/sql/001_init.sql:9,21,33,72 CREATE TABLE cache_entries/auth_tokens/push_subscriptions/worker_state", "src/db/sqlite.ts:22,32,44,74 CREATE TABLE (sqlite)", "src/db/postgres.ts:161-165 runs sql/001_init.sql at init; docker-compose.yml:17 mounts it as initdb"],
+    "migrations": ["sql/001_init.sql (single idempotent schema file, run at start)"]
+  },
+  "status_data_literals": [
+    {"file": "76_Kaizaki-NZ__Lentera-Bumi-FE/mocks/data.ts", "line": 0, "what": "mock API data (statuses) for NEXT_PUBLIC_API_TIRUAN=1 mode", "shown_as_current": false, "fetch_overrides": true, "evidence": "only loaded when MODE_TIRUAN (src/klien/api.ts:41,76-77); production build refuses tiruan mode (next.config.ts:11-20)"},
+    {"file": "76_masean24__Lentera-Bumi-BE/src/magma/mockUpstream.ts", "line": 0, "what": "mock upstream MAGMA payloads", "shown_as_current": false, "fetch_overrides": true, "evidence": "used only in MAGMA_MODE mock/hybrid (src/magma/client.ts:421); config.ts:239-241 refuses non-live mode when NODE_ENV=production; .env.example:20 MAGMA_MODE=live"},
+    {"file": "76_Kaizaki-NZ__Lentera-Bumi-FE/src/klien/rumah.ts", "line": 216, "what": "mapping level name -> family preparedness advice (static reference, not a volcano's current status)", "shown_as_current": false, "fetch_overrides": true, "evidence": "rumah.ts:216-219 static mapping keyed by level number"}
+  ],
+  "cpd": {
+    "summary_line": "76_Kaizaki-NZ__Lentera-Bumi-FE: files=174 measured_lines=32436 duplications=10 dup_lines=157 dup_pct=0.5",
+    "dup_pct": 0.5,
+    "top": ["BE src/db/postgres.ts:120 <-> src/db/sqlite.ts:91 (23 lines, 255 tokens)", "BE src/routes/hazard.ts:121 <-> :162 (22 lines)", "BE src/db/postgres.ts:524 <-> sqlite.ts:496 (11 lines)"],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {"path": "76_masean24__Lentera-Bumi-BE/docker-compose.yml", "services": ["postgres", "backend"], "covers_all_server_parts": false},
+  "config_validation": {"found": true, "evidence": "76_masean24__Lentera-Bumi-BE/src/config.ts:100-198 zod env schema, :201 rawEnvSchema.parse, :237-265 production fail-closed check throws on missing MAGMA_APP_ID/SECRET/TOKEN_ENCRYPTION_KEY/VAPID keys; run at startup src/index.ts:8 loadConfig(process.env), errors exit with message src/index.ts:47-52"},
+  "magma_client": {
+    "magma_call_sites": ["76_masean24__Lentera-Bumi-BE/src/magma/client.ts:280-286 login", "client.ts:450-451 data", "client.ts:493-499 my-location", "client.ts:723-734 public XML", "service.ts/pushWorker.ts call via client (pushWorker.ts:290,514,574; service.ts:146,203)", "MagmaClient instantiated once src/app.ts:229"],
+    "single_module": "76_masean24__Lentera-Bumi-BE/src/magma/client.ts (class MagmaClient)",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "no sentry/opentelemetry/prom-client in either package.json or src (grep); only logging and /api/kesehatan health route"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "Only user data = push subscriptions, stored in PostgreSQL via DATABASE_URL (src/db/index.ts:16-25, src/db/postgres.ts:432); compose has persistent volume pg_data (docker-compose.yml:16,51-52). FE settings are per-device browser storage by design. In-memory Maps (media.ts:100 image cache, evakuasi.ts:44 POI cache) are caches."},
+    "K2": {"result": "no", "evidence": "Tables used (postgres.ts:194,316,432) are defined in sql/001_init.sql:9,21,33,72 and sqlite.ts:22-74; schema run at init postgres.ts:161-165."},
+    "K3": {"result": "no", "evidence": "Status literals only in mock data: FE mocks/data.ts loaded only when NEXT_PUBLIC_API_TIRUAN=1 (src/klien/api.ts:41,76-77) and production build refuses it (next.config.ts:11-20); BE mockUpstream.ts only in mock/hybrid mode (client.ts:421), production requires live (config.ts:239-241). rumah.ts:216-219 is a static level->advice mapping."},
+    "K4": {"result": "no", "evidence": "CPD: files=174 measured_lines=32436 duplications=10 dup_lines=157 dup_pct=0.5 (< 2%). Top: BE src/db/postgres.ts:120 <-> src/db/sqlite.ts:91 (own dual-driver code, not vendored)."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component: maps are Leaflet + OSM tiles + public PVMBG WMS (next.config.ts CSP img-src); push is standard VAPID web-push (BE package.json web-push); DB via pg driver (Supabase only as plain Postgres, not counted); routing/geocoding OSRM/Nominatim/Overpass/Photon with configurable base URLs (config.ts); BMKG public feeds. wa.me links are user share links, not API calls."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "docker-compose.yml:8-48 starts postgres + backend only; the FE Next.js standalone server (server-side: route handler src/app/api/[...path]/route.ts proxies to BACKEND_URL) is not in any compose file (Caddyfile references frontend:3000 but no compose defines it)."},
+    "S2": {"result": "no", "evidence": "Only one schema file sql/001_init.sql run at start (postgres.ts:161-165, compose initdb mount); no versioned migration set."},
+    "S3": {"result": "yes", "evidence": "BE src/config.ts:100-198 zod schema parsed at :201 and production check :237-265 throws listing missing settings; called at startup src/index.ts:8, main().catch prints message and exits src/index.ts:47-52. FE Dockerfile:18 also stops the build when BACKEND_URL is empty."},
+    "S4": {"result": "yes", "evidence": "All MAGMA API calls (login, data, my-location, public XML/CAP) go through class MagmaClient in BE src/magma/client.ts (fetch at :286,:451,:499,:734), instantiated once src/app.ts:229; service.ts and pushWorker.ts call client methods. Grep of BE src for MAGMA hosts/magmaBaseUrl: other hits are tautanSumber attribution strings, config defaults, or WMS/image fetches (peta.ts:189 WMS GetLegendGraphic, media.ts:174 MAGMA image proxy). FE calls only own /api proxy; FE MAGMA refs are link text and WMS tile URL (kontrak/peta.ts:10)."},
+    "S5": {"result": "no", "evidence": "No .github/ or other CI files in either repo."},
+    "S6": {"result": "no", "evidence": "No dependabot.yml or renovate config in either repo."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking init (grep sentry|opentelemetry|prom-client in src and package.json: none)."}
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "BORDERLINE-S2-SINGLE: the only schema is sql/001_init.sql (one idempotent file run at start); S2 = no.",
+    "BORDERLINE-S4-ASSET: BE fetches non-API files on the MAGMA host outside client.ts: src/routes/peta.ts:189-198 WMS GetLegendGraphic PNG and src/routes/media.ts:174 MAGMA image proxy (/api/gambar). Treated as WMS/asset, not API calls; S4 = yes under current wording.",
+    "S1: compose in BE repo covers backend + postgres; the frontend is a separate server-side Next.js part deployed separately on Coolify, so S1 = no.",
+    "Hybrid MAGMA mode may serve mock upstream data on failure (client.ts:421); failure fallback belongs to I13, not K3; production forces live.",
+    "CPD measured both folders together under FOLDER 76_Kaizaki-NZ__Lentera-Bumi-FE."
+  ]
+}

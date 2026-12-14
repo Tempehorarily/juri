@@ -1,0 +1,229 @@
+{
+  "team": "Satu Tambah Satu Sama Dengan Tiga",
+  "folder": "60_Elnathz__JagaMobileApp",
+  "row_original": 60,
+  "commit": "415f021 2026-12-14 00:16:35 +0700",
+  "parts": [
+    {
+      "path": "services/backend",
+      "stack": "Rust axum + sqlx + PostgreSQL",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "VPS via docker compose (db + migrate + api, postgres volume)",
+      "deploy_evidence": "infra/docker-compose.prod.yml:16-108; scripts/deploy.sh; .github/workflows/backend-release.yml:91,120"
+    },
+    {
+      "path": "apps/mobile",
+      "stack": "Flutter (Android APK)",
+      "role": "mobile",
+      "server_side": false,
+      "deploy_target": "APK built in CI",
+      "deploy_evidence": ".github/workflows/android-apk.yml:34-35"
+    },
+    {
+      "path": "web",
+      "stack": "static download page (HTML/CSS/JS) served by nginx",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "nginx container behind Caddy edge",
+      "deploy_evidence": "infra/proxy/docker-compose.web.yml"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "all accounts, households, residents, reports, operations, assistance, sync events",
+      "where_stored": "database",
+      "evidence": "services/backend/migrations/0001_init_core.sql:34 (households); queries e.g. services/backend/src/api/sync.rs:1489",
+      "ephemeral_target": false
+    },
+    {
+      "what": "mobile offline store (own projection/outbox per device)",
+      "where_stored": "device",
+      "evidence": "apps/mobile/lib/core/database/jaga_database.dart:75",
+      "ephemeral_target": false
+    },
+    {
+      "what": "login rate-limit counters (never K1)",
+      "where_stored": "memory",
+      "evidence": "services/backend/src/auth/rate_limit.rs:15",
+      "ephemeral_target": false
+    },
+    {
+      "what": "WMS tile byte cache (never K1)",
+      "where_stored": "memory",
+      "evidence": "services/backend/src/api/wms.rs:49",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL 16 (sqlx)",
+    "query_evidence": [
+      "services/backend/src/api/sync.rs:1489",
+      "services/backend/src/api/realtime.rs:207",
+      "services/backend/src/bin/seed.rs:204"
+    ],
+    "schema_evidence": [
+      "services/backend/migrations/0001_init_core.sql:34",
+      "services/backend/migrations/0003_volcanoes_reports_cycles.sql:5",
+      "65 CREATE TABLE across 11 migrations; every table name in FROM/INTO/UPDATE/JOIN in src/ matched a CREATE TABLE (leftovers were CTE names/keywords and _sqlx_migrations)"
+    ],
+    "migrations": [
+      "services/backend/migrations/0001_init_core.sql ... 0011_paper_transcriptions.sql (11 numbered sqlx migrations), run by services/backend/src/main.rs:42,57 and compose migrate service infra/docker-compose.prod.yml:35"
+    ]
+  },
+  "status_data_literals": [
+    {
+      "file": "services/backend/src/bin/seed.rs",
+      "line": 212,
+      "what": "fixture report 'Laporan Simulasi v1' with level_raw NULL for 'Gunung Contoh (SIMULASI)'",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "No level literal; labelled SIMULASI; app shows 'Tidak tersedia pada data ini' when level missing (apps/mobile/lib/app/state/app_controller.dart:1067)"
+    },
+    {
+      "file": "apps/mobile/lib/core/repository/fake_jaga_repository.dart",
+      "line": 259,
+      "what": "fake report for Gunung Merapi, no level, sourceLabel 'SIMULASI. Bukan data resmi PVMBG.'",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "Used only when no API_BASE_URL is set (apps/mobile/lib/core/providers/core_providers.dart:44-56); CI APK sets API_BASE_URL (.github/workflows/android-apk.yml:34)"
+    }
+  ],
+  "cpd": {
+    "summary_line": "60_Elnathz__JagaMobileApp: files=128 measured_lines=76712 duplications=26 dup_lines=973 dup_pct=1.3 errors=dart:skipped5",
+    "dup_pct": 1.3,
+    "top": [
+      "dart 24 lines x3: apps/mobile/lib/features/koordinator/coordinator_outreach_widgets.dart:1118; roster_accounts_screen.dart:1308; roster_accounts_screen.dart:1425",
+      "dart 31 lines x2: coordinator_outreach_widgets.dart:1351; roster_accounts_screen.dart:2182",
+      "dart 27 lines x2: apps/mobile/lib/core/network/auth_api.dart:301; apps/mobile/lib/core/network/public_api.dart:314"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "infra/docker-compose.prod.yml",
+    "services": [
+      "db (postgres 16, volume postgres_data)",
+      "migrate",
+      "seed (profile tooling)",
+      "api (jaga_backend)"
+    ],
+    "covers_all_server_parts": true
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "services/backend/src/config.rs:126 DATABASE_URL missing -> ConfigError::MissingEnv ('missing required environment variable'); also invalid MAGMA_MODE/BIND_ADDR and live-mode MAGMA settings rejected (config.rs:142,162,209-243); run at startup by services/backend/src/main.rs:47 `Config::from_env()?` which aborts main"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "services/backend/src/magma/live.rs:274 (volcanoes)",
+      "services/backend/src/magma/live.rs:314 (reports)",
+      "services/backend/src/magma/live.rs:484-487 (auth POST)",
+      "services/backend/src/magma/live.rs:778 (bearer GET)"
+    ],
+    "single_module": "services/backend/src/magma/live.rs (LiveMagmaClient, endpoint_url at :199, base URL from config.rs:209)",
+    "outside_calls": []
+  },
+  "pipelines": [
+    {
+      "file": ".github/workflows/android-apk.yml",
+      "steps": [
+        "flutter test (one file)",
+        "flutter build apk --release",
+        "upload-artifact app-release.apk"
+      ],
+      "builds_or_deploys": true
+    },
+    {
+      "file": ".github/workflows/backend-release.yml",
+      "steps": [
+        "calls backend.yml (fmt/clippy/test/audit + compose image build)",
+        "docker push image",
+        "SSH deploy of verified digest"
+      ],
+      "builds_or_deploys": true
+    },
+    {
+      "file": ".github/workflows/backend.yml",
+      "steps": [
+        "fmt",
+        "clippy",
+        "audit",
+        "secret scan",
+        "cargo test",
+        "build/verify release image with compose"
+      ],
+      "builds_or_deploys": true
+    }
+  ],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "grep sentry|opentelemetry|prometheus|crashlytics in backend src, mobile lib and manifests: none; only tracing JSON logs (main.rs:17-20), which never count"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "User/operator data is in PostgreSQL (migrations 0001-0011; queries e.g. services/backend/src/api/sync.rs:1489) on compose with volume postgres_data (infra/docker-compose.prod.yml:25,108). Only in-memory maps are rate-limit counters (auth/rate_limit.rs:15) and WMS cache (api/wms.rs:49), never K1. Mobile drift DB is per-device by design."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Postgres queried via sqlx (e.g. services/backend/src/api/sync.rs:1489 households); schema in services/backend/migrations/0001_init_core.sql:34 and 10 more numbered migrations; all queried table names matched a CREATE TABLE."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "No volcano level/status literals. Fixture/seed report has level_raw NULL and is labelled SIMULASI (services/backend/src/bin/seed.rs:212, src/magma/mod.rs:68-80); mobile fake report has no level and label 'SIMULASI. Bukan data resmi PVMBG.' (fake_jaga_repository.dart:259-268), used only without API_BASE_URL (core_providers.dart:44-56)."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD rerun with Rust added (main session, 14 Dec 2026): 60_Elnathz__JagaMobileApp: files=128 measured_lines=76712 duplications=26 dup_lines=973 dup_pct=1.3 errors=dart:skipped5 (< 2%)."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "No proprietary runtime component: map uses OSM tiles (apps/mobile/lib/features/maps/volcano_map_screen.dart:1152, flutter_map); no Firebase/FCM (push port disabled by default, app_config.dart ENABLE_BACKGROUND_PUSH defaultValue false); backend Cargo deps all OSS; MAGMA/PVMBG WMS are public data. mobile_scanner uses on-device Google ML Kit (pubspec.yaml qr section) = platform SDK, outside K5 scope (see notes)."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "yes",
+      "evidence": "infra/docker-compose.prod.yml:16-108 starts db (postgres, volume), migrate and api (the only server-side part). The web part is a static page (separate nginx compose infra/proxy/docker-compose.web.yml), not a server-side app."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "11 numbered sqlx migrations services/backend/migrations/0001_init_core.sql ... 0011_paper_transcriptions.sql for the app's own tables; applied by services/backend/src/main.rs:42,57 and compose migrate service infra/docker-compose.prod.yml:35."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "services/backend/src/config.rs:126 missing DATABASE_URL -> ConfigError::MissingEnv('missing required environment variable'); config.rs:142,162,209 reject invalid/missing mode and live settings; called at startup services/backend/src/main.rs:47 `Config::from_env()?` which stops main with the error."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "All MAGMA API calls go through services/backend/src/magma/live.rs (endpoint_url :199 used at :274, :314, :484; GET :778). grep of own non-test files for vsi.esdm.go.id/magma.esdm.go.id: config.rs:11 (approved base URL constant), api/wms.rs:20 (public WMS tile proxy, ignored), mobile app_controller.dart:1079 (host check on an official link, not a call). No other caller."
+    },
+    "S5": {
+      "result": "yes",
+      "evidence": ".github/workflows/android-apk.yml:34-35 builds release APK and uploads it as artifact; .github/workflows/backend-release.yml:91 docker push and :120 SSH deploy."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config (.github has ISSUE_TEMPLATE, pull_request_template.md, workflows only)."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OpenTelemetry/Prometheus/Crashlytics in services/backend/Cargo.toml deps, backend src or apps/mobile/pubspec.yaml; only tracing JSON logs (main.rs:17-20) and health routes, which never count."
+    }
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "Production compose runs the API in MAGMA_MODE fixture (infra/docker-compose.prod.yml api environment), so the deployed app serves labelled SIMULASI data, not live MAGMA; no level literals, so not K3. Recorded for the juror.",
+    "mobile_scanner (QR scanning) pulls in Google ML Kit on Android (closed, on-device, no network service). Treated as a platform SDK outside the K5 scope; the team itself notes a pending licence gate (docs/LICENSES.md:11). If the juror rules ML Kit a proprietary component, it has no named OSS alternative in-repo (only 'Verify OSS compliance or open-source fallback'), but QR import also has a manual paste path.",
+    "CPD covers only the Dart mobile code and web JS; the Rust backend (~32.7k lines) is not measured (no CPD lexer). 5 Dart files were skipped by the lexer (records syntax).",
+    "Repo contains AGENTS.md files for the team's own coding agents; no text addressing graders.",
+    "Main session: CPD rerun with Rust added to the language list; K4 unchanged (no)."
+  ]
+}

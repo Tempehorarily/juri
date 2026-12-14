@@ -1,0 +1,82 @@
+{
+  "team": "Siap Siaga ICT",
+  "folder": "98_faridannas1196__siap-siaga",
+  "row_original": 98,
+  "live_row": 97,
+  "commit": "f5856e4 2026-12-13 20:21:40 +0700",
+  "parts": [
+    {"path": "Backend", "stack": "Node.js Express 5 + MySQL (mysql2)", "role": "backend", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "no Dockerfile/compose/vercel.json/Procfile/render.yaml anywhere in repo; Frontend/src/config.js:2 VITE_API_URL points the SPA at this API"},
+    {"path": "Frontend", "stack": "React + Vite + Leaflet", "role": "frontend", "server_side": false, "deploy_target": "unknown (app URL is *.vercel.app but no vercel.json in repo)", "deploy_evidence": "none in repo"},
+    {"path": "Chatbot", "stack": "Next.js 16 (local TF-IDF engine, API route)", "role": "other", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "none in repo; Chatbot/lib/siagaAI/engine.ts:185-253 calls Backend"},
+    {"path": "ChatbotLokal", "stack": "Python Streamlit + Ollama", "role": "other", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "not wired to Frontend; local tool"},
+    {"path": "server.js (repo root)", "stack": "Node.js Express legacy prototype", "role": "backend", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "not called by Frontend (no /api/subscribe, /api/test-email etc. in Frontend/src); not the running app"}
+  ],
+  "user_state": [
+    {"what": "accounts (users), incident reports, content, alerts, notifications, OTP codes", "where_stored": "database", "evidence": "Backend/config/db.js:4-13 mysql2 pool from DB_* env; Backend/models/reportModel.js:24 INSERT INTO incident_reports; Backend/models/userModel.js:11 users", "ephemeral_target": false},
+    {"what": "uploaded avatars/report photos/thumbnails/videos", "where_stored": "local-file", "evidence": "Backend/middleware/uploadMiddleware.js:6-9,20-22 multer diskStorage to Backend/uploads/*", "ephemeral_target": false},
+    {"what": "email subscribers and push subscriptions (legacy root server only)", "where_stored": "memory", "evidence": "server.js:30-31 databaseEmailWarga / databasePushSubscribers arrays; server.js:50,91 routes; not part of running app", "ephemeral_target": false},
+    {"what": "MAGMA bearer token (cache, not a record)", "where_stored": "local-file", "evidence": "Backend/services/magmaService.js:5,49-56", "ephemeral_target": false}
+  ],
+  "database": {
+    "used": true,
+    "engine": "MySQL",
+    "query_evidence": ["Backend/models/userModel.js:11 SELECT ... FROM users", "Backend/models/reportModel.js:24 INSERT INTO incident_reports", "Backend/models/contentModel.js:65 INSERT INTO content", "Backend/models/alertModel.js:19 INSERT INTO alerts", "Backend/models/notificationModel.js:241 INSERT INTO notifications"],
+    "schema_evidence": ["Backend/models/otpModel.js:15-25 CREATE TABLE IF NOT EXISTS otp_codes (only)", "Backend/services/newsNotifier.js:14-20 CREATE TABLE IF NOT EXISTS news_email_log (only)", "no *.sql file in repo (find); grep 'CREATE TABLE' only hits those two; 'incident_reports' appears only in reportModel.js and notificationModel.js; no ORM models defining users/content/alerts/notifications/incident_reports"],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {"file": "Frontend/src/data/beritaData.js", "line": 66, "what": "news headline 'Status Gunung Merapi Bertahan di Level Siaga'", "shown_as_current": false, "fetch_overrides": false, "evidence": "beritaData.js not imported anywhere (grep 'beritaData' in Frontend/src: none) - dead file"},
+    {"file": "Backend/data/newsFallback.js", "line": 64, "what": "same headline", "shown_as_current": false, "fetch_overrides": false, "evidence": "newsFallback not required anywhere in Backend (grep) - dead file"},
+    {"file": "Chatbot/lib/siagaAI/knowledge.ts", "line": 565, "what": "Level I-IV definitions (reference text), points to magma.esdm.go.id for current status (line 570)", "shown_as_current": false, "fetch_overrides": false, "evidence": "static reference, not a current status"},
+    {"file": "Frontend/src/components/DisasterMap.jsx", "line": 232, "what": "volcano status shown on map comes from live magmaService.getVolcanoStatus()", "shown_as_current": true, "fetch_overrides": true, "evidence": "DisasterMap.jsx:232-241 sets status only from fetch result; EdukasiTipsPage.jsx:93,174-176 same"}
+  ],
+  "cpd": {
+    "summary_line": "98_faridannas1196__siap-siaga: files=118 measured_lines=19843 duplications=2 dup_lines=180 dup_pct=0.9",
+    "dup_pct": 0.9,
+    "top": ["ecmascript lines=69 tokens=227 x2: Backend/data/newsFallback.js:1; Frontend/src/data/beritaData.js:3 (hand-kept data copy, own)", "ecmascript lines=21 tokens=111 x2: Backend/controllers/contentController.js:1; Backend/controllers/reportController.js:1"],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {"family": "Gmail SMTP (nodemailer service 'gmail')", "used_at": "Backend/services/mailService.js:9-15", "required": true, "optional_evidence": "not optional for registration: Backend/controllers/authController.js:72-85 register requires OTP; :391-406 OTP request fails if sendOtpEmail throws; mailService.js:48-51 throws when unset (newsNotifier skips, but signup cannot complete)", "alt_in_code": "none: host fixed by service:'gmail' (mailService.js:10), no SMTP host setting", "alt_stated": "none: grep smtp/mailgun/postfix/mailhog/sendgrid/resend/brevo in repo found nothing", "approval_claimed": "", "counted": true},
+    {"family": "GNews API", "used_at": "Backend/services/gnewsService.js:183-190", "required": false, "optional_evidence": "Frontend/src/pages/BeritaPage.jsx:50-56,80-82 Promise.allSettled: MAGMA news still shown when GNews fails; gnewsService.js:164-167 throws when key unset, Backend/services/newsNotifier.js:98 notifier off when mail unset", "alt_in_code": "", "alt_stated": "", "approval_claimed": "", "counted": false},
+    {"family": "Esri ArcGIS Online tiles", "used_at": "Frontend/src/components/DisasterMap.jsx:39,41,45 (default base layer 'satelit' line 49)", "required": false, "optional_evidence": "", "alt_in_code": "Frontend/src/components/DisasterMap.jsx:28-35 OpenStreetMap base layer in the same layer switcher", "alt_stated": "", "approval_claimed": "", "counted": false},
+    {"family": "Groq LLM (legacy root server.js only)", "used_at": "server.js:5,10,444", "required": false, "optional_evidence": "root server.js is a legacy prototype not called by the Frontend; not part of the running app", "alt_in_code": "", "alt_stated": "ChatbotLokal/requirements.txt:5 ollama (open-source local LLM) used in ChatbotLokal; Chatbot uses a local engine", "approval_claimed": "", "counted": false}
+  ],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": true, "evidence": "Backend/config/jwt.js:3-5 throws Error('JWT_SECRET wajib diatur ...') at module load; loaded at startup via Backend/server.js:9 -> routes/authRoutes.js:3 -> controllers/authController.js:7 (and middleware/authMiddleware.js:4), so the Backend stops with a message when JWT_SECRET is missing"},
+  "magma_client": {
+    "magma_call_sites": ["Backend/services/magmaService.js:72-78 login/stakeholder", "Backend/services/magmaService.js:118 geohazard-dashboard/gunung-api", "Backend/services/magmaService.js:204 WMS proxy (R3, ignored)", "Backend/services/magmaService.js:225-232 public/geohazard/my-location", "Backend/services/magmaService.js:~250 press releases"],
+    "single_module": "Backend/services/magmaService.js (API_ROOT line 4); used by Backend/routes/magmaRoutes.js:7 and Backend/services/riskService.js:5; Frontend/src/services/magmaService.js:4 and Chatbot/lib/siagaAI/engine.ts:212,253 call only the own backend /api/magma/*",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "grep sentry/prometheus/opentelemetry/prom-client/newrelic/datadog: no hits outside lockfiles"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "Running Backend keeps records in MySQL (Backend/config/db.js:4-13; models/*.js). Uploads go to local disk (uploadMiddleware.js:6-9) but deploy target is unknown (no deploy config), so only in-memory storage could count. In-memory subscriber arrays exist only in legacy root server.js:30-31, which the Frontend never calls (not the live app, R11). gnewsService newsArchive / weather / magma caches are caches."},
+    "K2": {"result": "yes", "evidence": "Code queries users, incident_reports, content, alerts, notifications (Backend/models/userModel.js:11, reportModel.js:24, contentModel.js:65, alertModel.js:19, notificationModel.js:241) but no schema exists for them: no .sql file, 'CREATE TABLE' only for otp_codes (otpModel.js:16) and news_email_log (newsNotifier.js:15), no ORM models. Not a missing module or unsubmitted part (R12 does not apply)."},
+    "K3": {"result": "no", "evidence": "Volcano status on screens comes only from the live fetch (DisasterMap.jsx:232-241, EdukasiTipsPage.jsx:93,174-176 via Backend magmaService). The 'Level Siaga' Merapi headline in Frontend/src/data/beritaData.js:66 and Backend/data/newsFallback.js:64 is in dead files (not imported anywhere). knowledge.ts:565-568 is level-definition reference text."},
+    "K4": {"result": "no", "evidence": "CPD: dup_pct=0.9 (< 2%). Top: newsFallback.js/beritaData.js 69 lines (own hand-kept copy), contentController.js/reportController.js 21 lines. No vendored/generated file in top."},
+    "K5": {"result": "yes", "evidence": "Gmail SMTP is required for signup OTP (authController.js:72-85, 391-406; mailService.js:9-15 service:'gmail', 48-51 throws when unset), host fixed in code, no open-source mail alternative named anywhere in repo. Others cleared: GNews optional (BeritaPage.jsx:50-56 allSettled), Esri tiles (OSM layer DisasterMap.jsx:28-35), Groq only in non-running legacy server.js (Ollama in ChatbotLokal)."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No compose/k8s/Helm file in repo (find for *compose*.y*ml, Dockerfile)."},
+    "S2": {"result": "no", "evidence": "No migration files; only two runtime CREATE TABLE IF NOT EXISTS (otpModel.js:16, newsNotifier.js:15); main tables have no schema."},
+    "S3": {"result": "yes", "evidence": "Backend/config/jwt.js:3-5 `if (!jwtSecret) throw new Error('JWT_SECRET wajib diatur pada environment backend.')` at module load; loaded during startup via Backend/server.js:9 require('./routes/authRoutes') -> authRoutes.js:3 -> authController.js:7 require('../config/jwt'). Server process stops before listen."},
+    "S4": {"result": "yes", "evidence": "Only own file with MAGMA host: Backend/services/magmaService.js:4,72 (grep vsi.esdm/magma.esdm: other hits are text in Chatbot/lib/siagaAI/knowledge.ts:570,1152, .env.example, and a link string in legacy server.js:340). magmaRoutes.js:7 and riskService.js:5 import it; Frontend/src/services/magmaService.js:4 and Chatbot engine.ts:212,253 call own backend. WMS proxied through same module (R3)."},
+    "S5": {"result": "no", "evidence": "No .github/ or other CI files."},
+    "S6": {"result": "no", "evidence": "No dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No Sentry/Prometheus/OpenTelemetry init (grep)."}
+  },
+  "unlisted": [
+    "Legacy root server.js keeps email/push subscribers in memory (server.js:30-31) - not the running app",
+    "Dead data files Frontend/src/data/beritaData.js and Backend/data/newsFallback.js (hand-kept copies, not imported)",
+    "MAGMA bearer token cached to a local file Backend/.magma-token.json (magmaService.js:5,52) - cache, not K1"
+  ],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "PROPRIETARY families: Gmail SMTP (counted), GNews (optional), Esri ArcGIS tiles (OSM alternative in switcher), Groq (legacy non-running server.js; Ollama in repo). CARTO only named in .env.example (VITE_MAP_API_KEY), never used in code; Google Maps only plain hyperlinks; Gemini only a dependency/env name, no code use.",
+    "Deploy target unknown for all parts: no deploy config in repo.",
+    "S3 is a hand-written throw, not plain typed settings (no BORDERLINE-S3-TYPED)."
+  ]
+}

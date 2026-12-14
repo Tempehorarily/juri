@@ -1,0 +1,189 @@
+{
+  "team": "Langganan Kantin Nyai",
+  "folder": "69_gitraya1400__KAMASI",
+  "row_original": 69,
+  "commit": "4d06252 2026-12-13 23:12:37 +0700",
+  "parts": [
+    {
+      "path": "kamasi/",
+      "stack": "Next.js 16 (Node 22) + pg (PostgreSQL/PostGIS)",
+      "role": "fullstack",
+      "server_side": true,
+      "deploy_target": "docker compose (web + postgres)",
+      "deploy_evidence": "kamasi/docker-compose.yml:1-47, kamasi/Dockerfile"
+    },
+    {
+      "path": "kamasi/scripts/*.py",
+      "stack": "Python 3.13 offline data scripts",
+      "role": "other",
+      "server_side": false,
+      "deploy_target": "none (hand-run)",
+      "deploy_evidence": "kamasi/scripts/requirements.txt"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "operational data (lembar, laporan, penugasan, relawan, contacts, audit)",
+      "where_stored": "database",
+      "evidence": "kamasi/src/lib/db/index.ts:130-145 (pg pool, schema run at start); kamasi/src/lib/db/schema.ts (33 CREATE TABLE)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "uploaded report photos",
+      "where_stored": "local-file",
+      "evidence": "kamasi/src/app/api/laporan/route.ts:126-127 writes to UPLOAD_DIR (kamasi/src/lib/ops/penugasan.ts:16); compose mounts volume kamasi_uploads:/app/uploads (kamasi/docker-compose.yml:36-37)",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL/PostGIS",
+    "query_evidence": [
+      "kamasi/src/app/api/volcanoes/[code]/cctv/route.ts:99 INSERT INTO visuals",
+      "kamasi/src/lib/pipeline/jobs.ts:112 db.queryOne (kv_cache)"
+    ],
+    "schema_evidence": [
+      "kamasi/db/schema.postgres.sql (33 CREATE TABLE, mounted as initdb in docker-compose.yml:15)",
+      "kamasi/src/lib/db/schema.ts:1 POSTGRES_SCHEMA_SQL (33 CREATE TABLE IF NOT EXISTS + ALTER TABLE ADD COLUMN IF NOT EXISTS at :516,:520), run at startup by kamasi/src/lib/db/index.ts:137"
+    ],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "kamasi/data/snapshot/magma_snapshot.json",
+      "line": 3,
+      "what": "MAGMA snapshot (volcano levels/status) with fetched_at 2026-12-12, used for DATA_MODE=snapshot (default) and to seed DB (kamasi/src/lib/db/seed.ts:187-232)",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "Shown with 'Data per <fetchedAt> WIB' and 'Snapshot, bukan data terkini' badge: kamasi/src/components/common/HazardAttributionFooter.tsx:17-20, used in kamasi/src/components/peta/PetaView.tsx:443; live mode ingests status via kamasi/src/lib/pipeline/jobs.ts:1058-1067"
+    },
+    {
+      "file": "kamasi/src/lib/copilot/sandboxStore.ts",
+      "line": 320,
+      "what": "demo sandbox simulated level-up event",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "titled '[SIMULASI] ...' at sandboxStore.ts:325 (copilot tour sandbox)"
+    }
+  ],
+  "cpd": {
+    "summary_line": "69_gitraya1400__KAMASI: files=160 measured_lines=31368 duplications=48 dup_lines=344 dup_pct=1.1",
+    "dup_pct": 1.1,
+    "top": [
+      "seed.ts:244 / jobs.ts:718 (19 lines, 770 tokens, x2)",
+      "seed.ts:258,296,336,425,475 / jobs.ts:732 (5 lines x6)",
+      "schema.ts:79,96,131,149 (7 lines x4)"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "Mapbox (mapbox-gl v3 + Mapbox styles/tiles)",
+      "used_at": "kamasi/src/components/map/MapboxMapAdapter.tsx:84; kamasi/src/components/peta/OpsMapMapbox.tsx:260; kamasi/src/components/penugasan/TugasMap.tsx:121; kamasi/package.json mapbox-gl ^3.37.0",
+      "required": false,
+      "optional_evidence": "Token checked and map disabled with a message when unset: MapboxMapAdapter.tsx:83 and :271-279, OpsMapMapbox.tsx:259 and :439-445, TugasMap.tsx:120 and :217; other features keep working (kamasi/docs/DEPENDENCIES.md:74)",
+      "alt_in_code": "",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "kamasi/docker-compose.yml",
+    "services": [
+      "postgres (postgis/postgis:16-3.4-alpine)",
+      "web (build Dockerfile)"
+    ],
+    "covers_all_server_parts": true
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "kamasi/src/lib/env.ts:22-47 getServerConfig gives defaults for every value (AUTH_SECRET, DATABASE_URL, MAGMA_* fall back to defaults/empty); no check that stops startup. kamasi/src/instrumentation.ts:1-9 only starts the pipeline worker."
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "kamasi/src/lib/magma/client.ts:173 (login), :218 fetchMagmaV2, :262 fetchMagmaPublic",
+      "kamasi/src/lib/pipeline/jobs.ts:102 fetch(`${cfg.magmaBaseUrl}/api/public/cap/feed`)",
+      "kamasi/src/app/api/proxy/wms/route.ts:41,56 (WMS proxy, ignored)",
+      "kamasi/src/app/api/proxy/media/route.ts:21 (MAGMA image assets, allowlist kamasi/src/lib/security.ts:142-146)",
+      "kamasi/scripts/sampel_zona_krb.py:36 (hand-run script)"
+    ],
+    "single_module": "kamasi/src/lib/magma/client.ts",
+    "outside_calls": [
+      "kamasi/src/lib/pipeline/jobs.ts:102 (CAP feed API call)"
+    ]
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "grep sentry|opentelemetry|prom-client|glitchtip|crashlytics in src and package.json: no hits"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Live deploy path is docker compose (kamasi/docker-compose.yml); records in PostgreSQL (kamasi/src/lib/db/index.ts:130-145, pgdata volume compose :12); uploads written under /app/uploads mounted as named volume kamasi_uploads (docker-compose.yml:35-36). In-memory globalThis maps are caches/counters only."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Schema present: kamasi/db/schema.postgres.sql (33 CREATE TABLE) and kamasi/src/lib/db/schema.ts:1 run at startup (kamasi/src/lib/db/index.ts:137)."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Volcano levels come from dated snapshot (kamasi/src/lib/db/seed.ts:180-232) and are shown on the map screen (kamasi/src/components/map/MapboxMapAdapter.tsx:167-168 via kamasi/src/components/peta/PetaView.tsx:63) with HazardAttributionFooter on the same screen (PetaView.tsx:443-446); stale is always true outside live mode (kamasi/src/app/api/peta/route.ts:38) so the badge 'Snapshot, bukan data terkini' shows (kamasi/src/components/common/HazardAttributionFooter.tsx:18-21). Dasbor shows no volcano levels (DasborView.tsx:105-126 only scope labels). Sandbox event labelled [SIMULASI] (sandboxStore.ts:325)."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "69_gitraya1400__KAMASI: files=160 measured_lines=31368 duplications=48 dup_lines=344 dup_pct=1.1 (< 2.0). Top: seed.ts:244 / jobs.ts:718 (19 lines), own code, not vendored."
+    },
+    "K5": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Only proprietary runtime component: Mapbox (mapbox-gl + Mapbox styles). Optional in code: MapboxMapAdapter.tsx:83 skips map init without token and :271-279 shows a message; other features keep working. Also OpenStreetMap named in repo docs (kamasi/docs/SECURITY_AUDIT.md:100, kamasi/docs/DEPENDENCIES.md:41). Grep for openai|anthropic|gemini|twilio|firebase|smtp|sendgrid|redis|supabase in src and package.json: no runtime proprietary service (wa.me is a share link)."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): kamasi/docker-compose.yml:2-19 postgres (postgis) service, :21-38 web service (only server-side part, Next.js fullstack) with DATABASE_URL @postgres:5432 (:31) and depends_on postgres (:36-38). No other deploy config in repo."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No migration files; only a single schema (kamasi/db/schema.postgres.sql and the same SQL in kamasi/src/lib/db/schema.ts run at start with ADD COLUMN IF NOT EXISTS at :516,:520). BORDERLINE-S2-SINGLE."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): kamasi/src/lib/env.ts:30-55 getServerConfig only fills defaults (AUTH_SECRET, DATABASE_URL, MAGMA_* fall back), no validation that stops startup; kamasi/src/instrumentation.ts:1-9 only starts the pipeline worker; startPipelineWorker (kamasi/src/lib/pipeline/jobs.ts:1037-1039) logs DB warmup errors and continues. No process.exit in src."
+    },
+    "S4": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Client module kamasi/src/lib/magma/client.ts:177,220,231,263, but kamasi/src/lib/pipeline/jobs.ts:102 (outside calling file) fetches the MAGMA CAP feed API `${cfg.magmaBaseUrl}/api/public/cap/feed` directly; this runs in the live app (setInterval cap_poll, jobs.ts:1064, started by instrumentation.ts:6-7). jobs.ts is the pipeline/orchestration module, not a client sibling (R4 not met). WMS proxy (proxy/wms/route.ts:56, R3) and media proxy (proxy/media/route.ts:21, R2) ignored."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No CI workflow files (.github absent at repo root and kamasi/)."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OpenTelemetry/Prometheus init in src or package.json."
+    }
+  },
+  "unlisted": [],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "PROPRIETARY: Mapbox (1 family, not counted: optional in code).",
+    "BORDERLINE-S2-SINGLE: the only schema is one SQL file / one schema run at start.",
+    "BORDERLINE-S4-ASSET: kamasi/src/app/api/proxy/media/route.ts:21 fetches MAGMA-host image assets; irrelevant to the S4 result because jobs.ts:102 is an API call outside the client.",
+    "Schema SQL is kept twice by hand (kamasi/db/schema.postgres.sql and kamasi/src/lib/db/schema.ts); SQL not measured by CPD.",
+    "scripts/sampel_zona_krb.py:36 calls MAGMA in a hand-run offline script.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. No item changed; all six re-verified under the final rulings."
+  ]
+}

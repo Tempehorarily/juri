@@ -1,0 +1,157 @@
+{
+  "team": "Tim Mundur",
+  "folder": "9_Maetrea-Hub__Geo-Sentinel",
+  "row_original": 9,
+  "live_row": 9,
+  "commit": "d8db0f8 2026-12-13 17:21:35 +0700",
+  "parts": [
+    {
+      "path": "server",
+      "stack": "Node.js (Fastify 5, node:sqlite, web-push)",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "unknown",
+      "deploy_evidence": "No deploy config file in repo (no Dockerfile/compose/vercel/render etc.). docs/menjalankan.md:55-60 describes running `npm start` on a VPS behind Caddy (docs only)."
+    },
+    {
+      "path": "web",
+      "stack": "React 19 + Vite 8 + Leaflet",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "served by the server from web/dist",
+      "deploy_evidence": "docs/menjalankan.md:57 (server serves web/dist); server/src/index.js imports @fastify/static"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "anonymous users with push subscription and ntfy topic",
+      "where_stored": "sqlite-file",
+      "evidence": "server/src/index.js:184, server/src/index.js:316, server/src/db.js:7 (DATA_DIR/geosentinel.db)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "watch points (geofence)",
+      "where_stored": "sqlite-file",
+      "evidence": "server/src/index.js:229, server/src/db.js:23-30",
+      "ephemeral_target": false
+    },
+    {
+      "what": "alert history",
+      "where_stored": "sqlite-file",
+      "evidence": "server/src/db.js:36-46",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "SQLite (node:sqlite DatabaseSync)",
+    "query_evidence": [
+      "server/src/index.js:102 SELECT * FROM users",
+      "server/src/index.js:229 INSERT INTO points",
+      "server/src/wms.js:49 SELECT FROM blobs"
+    ],
+    "schema_evidence": [
+      "server/src/db.js:9-89 CREATE TABLE IF NOT EXISTS kv, users, points, seen_events, alerts, api_usage, events, eruption_details, var_reports",
+      "server/src/db.js:116-125 alert_throttle",
+      "server/src/wms.js:21 blobs"
+    ],
+    "migrations": [
+      "Inline try/ALTER TABLE statements in server/src/db.js:91-144 (not versioned migration files)"
+    ]
+  },
+  "status_data_literals": [],
+  "cpd": {
+    "summary_line": "9_Maetrea-Hub__Geo-Sentinel: files=59 measured_lines=12930 duplications=0 dup_lines=0 dup_pct=0.0 errors=ecmascript:skipped2",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "server/src/config.js:3-5 req() throws 'Environment variable X wajib diisi (lihat .env.example)'; used at config.js:21-22 for MAGMA_APP_ID and MAGMA_SECRET_KEY at module load; config.js:15 rejects bad TRUST_PROXY; server/src/index.js:8 imports config at startup, so the server stops before listening."
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "server/src/magma.js:110 (login fetch)",
+      "server/src/magma.js:155-176 buildUrl/fetchOnceMore/rawFetch (data endpoints via cached())",
+      "server/src/media.js:64 CCTV/helicorder images from MAGMA origin via magma.js fetchOnceMore",
+      "server/src/wms.js:53,98,251 WMS GetMap/GetLegendGraphic/GetFeatureInfo (WMS, ignored)"
+    ],
+    "single_module": "server/src/magma.js (all login/token/data calls; cap.js, services.js, history.js, routes-analysis.js, media.js call its cached()/fetchOnceMore)",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "grep for sentry|prometheus|opentelemetry|crashlytics in server/src and web/src: no hits"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): User records (users, points, alerts) in SQLite file server/src/db.js:7 under DATA_DIR; no deploy config in repo (target unknown, docs say VPS), so only in-memory storage could make K1 yes; in-memory Maps are caches/rate-limit counters."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Queries (index.js:102, 229) target tables created in server/src/db.js:9-125 and wms.js:21 (CREATE TABLE IF NOT EXISTS)."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No hard-coded volcano level/status literals: web/src/Explain.jsx:186-223 'level' values are advice severity tiers, web/src/icons.jsx:282-285 DISTANCE_RINGS are distance tiers; volcano status comes from MAGMA via services.js/magma.js."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD summary: dup_pct=0.0, duplications=0 (59 files, 12930 lines). Note: server/src/alerts.js and server/scripts/third-party-licenses.js skipped by the lexer (ecmascript.err), not measured."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No proprietary runtime component: tiles are OSM (web/src/MapView.jsx:75,81) and EOX Sentinel-2 cloudless open data (MapView.jsx:69); push uses standard Web Push (server/src/index.js:286 push-service hosts) and ntfy with configurable host (config.js:32); Overpass/Open-Meteo/USGS are open/public data."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): git ls-files: no compose, Dockerfile, k8s or Helm file in the repo."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "Schema is inline CREATE TABLE IF NOT EXISTS plus try/ALTER TABLE in server/src/db.js:91-144; no versioned migration files."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): server/src/config.js:3-5 req() throws 'Environment variable X wajib diisi' for missing setting; config.js:21-22 MAGMA_APP_ID/MAGMA_SECRET_KEY evaluated at module load; config.js:13-15 rejects invalid TRUST_PROXY at config.js:27; server/src/index.js:8 imports config before app.listen (index.js:436), so startup stops."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): server/src/magma.js:104,110 (login) and magma.js:156,169,172 (data via buildUrl/fetchOnceMore) are the only MAGMA API fetches. grep esdm.go.id|config.baseUrl: media.js:7,64 is image download via magma.js fetchOnceMore (R2 ignored); wms.js:14,53,98 is public WMS (R3 ignored); other hits are plain links/text (advice.js, routes-analysis.js:200, web/src). web/src/api.js:12 calls only own server."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/workflows or other CI files."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No metrics/tracing/error-tracking init (grep sentry|prometheus|opentelemetry: none)."
+    }
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "CPD skipped server/src/alerts.js (758 lines) and server/scripts/third-party-licenses.js for lexer errors; duplication in those files not measured.",
+    "S4 borderline: media.js builds MAGMA-origin image URLs but the HTTP call goes through magma.js fetchOnceMore; wms.js fetches WMS directly (ignored by rule).",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. No item changed under the final rulings."
+  ]
+}

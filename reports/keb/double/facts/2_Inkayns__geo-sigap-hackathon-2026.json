@@ -1,0 +1,84 @@
+{
+  "team": "GEO-SIGAP AI",
+  "folder": "2_Inkayns__geo-sigap-hackathon-2026",
+  "row_original": 2,
+  "commit": "22789cd 2026-12-13 10:30:36 +0700",
+  "parts": [
+    {"path": "web/", "stack": "PHP Laravel 11 + vanilla JS/Leaflet, MySQL", "role": "fullstack", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "No Dockerfile/compose/vercel/render/Procfile/CI in repo; only web/.htaccess + web/index.php (shared-hosting style), no platform config"},
+    {"path": "apk/source/", "stack": "Kotlin Jetpack Compose Android, Leaflet in WebView", "role": "mobile", "server_side": false, "deploy_target": "APK (apk/GEO-SIGAP.apk)", "deploy_evidence": "apk/GEO-SIGAP.apk committed; talks to BFF at SarBeaconStore.kt:38 DEFAULT_BFF_SERVER_URL"}
+  ],
+  "user_state": [
+    {"what": "citizen registrations (citizens_registry)", "where_stored": "database", "evidence": "web/app/Http/Controllers/Api/CitizenController.php:101 CitizenRegistry::create", "ephemeral_target": false},
+    {"what": "victim confirmations", "where_stored": "database", "evidence": "web/app/Http/Controllers/Api/ConfirmationController.php:73 VictimConfirmation::create", "ephemeral_target": false},
+    {"what": "admin users", "where_stored": "database", "evidence": "web/app/Http/Controllers/Admin/AdminPanelController.php:288 User::create", "ephemeral_target": false},
+    {"what": "SAR beacons (server)", "where_stored": "database", "evidence": "web/app/Http/Controllers/Admin/AdminPanelController.php:373 $beacon->save(); model web/app/Models/SarBeacon.php", "ephemeral_target": false},
+    {"what": "alert dispatch logs", "where_stored": "database", "evidence": "web/app/Http/Controllers/Api/BroadcastController.php:140 AlertDispatchLog::create", "ephemeral_target": false},
+    {"what": "operator-entered credentials vault (settings, not records)", "where_stored": "local-file", "evidence": "web/app/Services/Engine/secret_vault.php:136 file_put_contents(vault_file_path()) storage/app/geosigap/.vault.enc", "ephemeral_target": false},
+    {"what": "transient live alert signal with TTL (single flag, not a record)", "where_stored": "local-file", "evidence": "web/app/Services/AlertSignalService.php:34", "ephemeral_target": false},
+    {"what": "SAR beacons / pending confirmations on phone", "where_stored": "device", "evidence": "apk/source/app/src/main/kotlin/com/geonova/geosigap/SarBeaconStore.kt:95-97 SharedPreferences", "ephemeral_target": false}
+  ],
+  "database": {
+    "used": true,
+    "engine": "MySQL (Laravel Eloquent + raw mysqli)",
+    "query_evidence": ["web/app/Http/Controllers/Api/CitizenController.php:101", "web/app/Http/Controllers/Admin/AdminPanelController.php:134 VictimConfirmation::query()", "web/app/Services/GeoSigapService.php:59 new mysqli(...)", "web/app/Services/Engine/laravel_helpers.php:117 ApiCache::updateOrCreate"],
+    "schema_evidence": ["web/database/migrations/2026_12_11_000001_create_geo_sigap_tables.php:12,20,43,64,81,107 (api_cache, population_zones, citizens_registry, alert_dispatch_logs, sar_beacons, victim_confirmations)", "web/database/migrations/2026_12_12_000002_add_admin_and_api_logs.php:11,27 (users admin columns, api_usage_logs)", "database/schema.sql:4-131 and web/database/schema.sql CREATE TABLE"],
+    "migrations": ["web/database/migrations/2026_12_11_000001_create_geo_sigap_tables.php", "web/database/migrations/2026_12_12_000002_add_admin_and_api_logs.php", "(framework defaults 0001_01_01_00000{0,1,2})"]
+  },
+  "status_data_literals": [
+    {"file": "apk/source/app/src/main/assets/magma_official_snapshot.json", "line": 1, "what": "bundled snapshot of 69 volcanoes with pvmbg_level/status (e.g. KRA level 3 'Level III (Siaga)', time 2026-12-04)", "shown_as_current": true, "fetch_overrides": false, "evidence": "Loaded at HazardCalculator.kt:117 -> GeoSigapMobileApp.kt:141-144 initial liveHub/hazards; replaced only if BFF fetch succeeds (GeoSigapMobileApp.kt:216-219, HazardCalculator.kt:561 returns null on failure). Shown on Beranda tab under 'Pantauan Live 69 Gunung Api Indonesia' (GeoSigapMobileApp.kt:748) as 'Lv N' badges (GeoSigapMobileApp.kt:941) and level counts (885-889). connectionLabel 'Data Resmi PVMBG (Menghubungkan Live Server...)' (HazardCalculator.kt:537) is never rendered (grep: only defined, EmergencyModels.kt:109). No sample/demo/offline label."},
+    {"file": "web/app/Services/Engine/magma_mapper.php", "line": 270, "what": "magma_demo_dataset volcano levels (Level III/IV)", "shown_as_current": false, "fetch_overrides": false, "evidence": "Used only when no creds/demo mode/live fails AND storage snapshot missing (magma_client.php:256-262); items mostly labelled 'Simulasi · ...', status '... · DEMO', source 'SIMULASI DEMO' (magma_mapper.php:387-392). Not decisive; K3 rests on the Android snapshot."},
+    {"file": "web/app/Services/Engine/magma_client.php", "line": 188, "what": "server snapshot storage/app/geosigap/magma_official_snapshot.json used when MAGMA fails; web pill shows 'Data Resmi MAGMA PVMBG' (public/assets/app.js:662)", "shown_as_current": true, "fetch_overrides": false, "evidence": "File not in repo (storage/ gitignored); not decisive"},
+    {"file": "web/app/Services/Engine/pvmbg_levels.php", "line": 10, "what": "definitions of levels 1-4 (reference)", "shown_as_current": false, "fetch_overrides": true, "evidence": "Static reference definitions, not K3"}
+  ],
+  "cpd": {
+    "summary_line": "2_Inkayns__geo-sigap-hackathon-2026: files=69 measured_lines=13704 duplications=4 dup_lines=153 dup_pct=1.1 errors=ecmascript:skipped1",
+    "dup_pct": 1.1,
+    "top": ["php 35 lines x2: web/app/Http/Controllers/Admin/AdminAuthController.php:17 ~ web/app/Http/Controllers/Api/MobileAdminAuthController.php:16", "kotlin 15 lines x3: HazardCalculator.kt:1550/1574/1598", "php 18 lines x2: AdminAuthController.php:106 ~ MobileAdminAuthController.php:79", "kotlin 16 lines x2: HazardCalculator.kt:1573/1597"],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {"family": "Esri/ArcGIS tiles (World Imagery, World Topo, labels)", "used_at": "web/public/assets/app.js:272; apk/source/app/src/main/kotlin/com/geonova/geosigap/MobileMapView.kt:276-278", "required": false, "optional_evidence": "", "alt_in_code": "Layer switcher with BIG Rupabumi Indonesia government basemap: web/public/assets/app.js:279 big_rbi + 288-292 basemap-select; Android MobileMapView.kt:279,301-304 big_rbi mode", "alt_stated": "", "approval_claimed": "", "counted": false},
+    {"family": "Google Maps tiles (mt1.google.com hybrid)", "used_at": "apk/source/app/src/main/kotlin/com/geonova/geosigap/MobileMapView.kt:280,295", "required": false, "optional_evidence": "Only a fallback after Esri tile error (MobileMapView.kt:289-296); also BIG RBI basemap in app", "alt_in_code": "MobileMapView.kt:279 BIG RBI", "alt_stated": "", "approval_claimed": "", "counted": false},
+    {"family": "CARTO basemap tiles", "used_at": "apk/source/app/src/main/kotlin/com/geonova/geosigap/MobileMapView.kt:281,300", "required": false, "optional_evidence": "Second fallback only after tile errors (MobileMapView.kt:297-301)", "alt_in_code": "MobileMapView.kt:279 BIG RBI", "alt_stated": "", "approval_claimed": "", "counted": false},
+    {"family": "Fonnte WhatsApp gateway", "used_at": "web/app/Services/Engine/wa_formatter.php:73; called web/app/Http/Controllers/Api/BroadcastController.php:138", "required": false, "optional_evidence": "wa_formatter.php:70-72 empty token -> 'simulated_wa', broadcast continues with email (BroadcastController.php:164-165)", "alt_in_code": "", "alt_stated": "", "approval_claimed": "", "counted": false},
+    {"family": "Meta WhatsApp Cloud API / Twilio Voice", "used_at": "web/app/Services/Engine/whatsapp_gateway.php:302,447", "required": false, "optional_evidence": "send_wa_single/trigger_voice_escalation/dispatch_family_circle_alert are never called by any route/controller (grep), and default provider 'simulation' (whatsapp_gateway.php:284-288,436)", "alt_in_code": "", "alt_stated": "", "approval_claimed": "", "counted": false},
+    {"family": "Gmail SMTP (default host)", "used_at": "web/app/Services/Engine/email_gateway.php:312", "required": false, "optional_evidence": "Empty creds -> preview only (email_gateway.php:318-327)", "alt_in_code": "SMTP host configurable via MAIL_HOST/vault (web/config/geosigap.php:33, email_gateway.php:312) = standard protocol with configurable endpoint", "alt_stated": "", "approval_claimed": "", "counted": false}
+  ],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "web/app/Providers/AppServiceProvider.php:20-23 boot() empty; web/bootstrap/app.php has no config check; config/geosigap.php only env() defaults and (int) casts; GeoSigapService.php:57-73 swallows DB connect failure (returns null)"},
+  "magma_client": {
+    "magma_call_sites": ["web/app/Services/Engine/magma_client.php:88 (login)", "web/app/Services/Engine/magma_client.php:137,143 (magma_authed_get)", "web/app/Services/Engine/magma_client.php:159 (my-location)"],
+    "single_module": "web/app/Services/Engine/magma_client.php (base URL magma_client.php:11-16, token, magma_authed_get, magma_get, magma_get_all, magma_get_my_location); callers only call into it: MagmaController.php:23,32,55,83,131,169; BroadcastController.php:52; hazard_engine.php:431; SecurityVaultController.php:51. Android app calls only the team BFF (HazardCalculator.kt:559-560), no MAGMA host.",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "grep sentry/bugsnag/prometheus/opentelemetry/crashlytics/firebase: no hits in own code or Gradle files"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "Records (citizens, confirmations, users, SAR beacons, dispatch logs) in MySQL via Eloquent (CitizenController.php:101, ConfirmationController.php:73, AdminPanelController.php:288, BroadcastController.php:140). Local files hold only the credential vault (secret_vault.php:136, settings) and a TTL alert signal (AlertSignalService.php:34, single flag) - not records; deploy target unknown anyway. Phone data per-device (SarBeaconStore.kt:95-97)."},
+    "K2": {"result": "no", "evidence": "Tables used (citizens_registry, sar_beacons, victim_confirmations, alert_dispatch_logs, api_cache, population_zones, api_usage_logs, users) are created in web/database/migrations/2026_12_11_000001_create_geo_sigap_tables.php:12-107 and 2026_12_12_000002_add_admin_and_api_logs.php:11-27; also database/schema.sql:4-131."},
+    "K3": {"result": "yes", "evidence": "Android app bundles apk/source/app/src/main/assets/magma_official_snapshot.json:1 (69 volcanoes with pvmbg_level/status, e.g. KRA level 3 Siaga). Loaded HazardCalculator.kt:117, set as initial state GeoSigapMobileApp.kt:141-144, shown on the main Beranda tab under 'Pantauan Live 69 Gunung Api Indonesia' (GeoSigapMobileApp.kt:748) as 'Lv N' badges (GeoSigapMobileApp.kt:941) and level counts (GeoSigapMobileApp.kt:885-889). Replaced only when the BFF fetch succeeds (GeoSigapMobileApp.kt:216-219); on failure fetchLiveMagmaHub returns null (HazardCalculator.kt:561) and the snapshot stays. The connection label (HazardCalculator.kt:537) is never rendered; no sample/demo/offline label on that screen."},
+    "K4": {"result": "no", "evidence": "dup_pct=1.1 < 2.0 (files=69 measured_lines=13704 duplications=4 dup_lines=153). Top: AdminAuthController.php:17 ~ MobileAdminAuthController.php:16 (35 lines, own code). No vendored/generated file in top (leaflet.js measured but 5 lines, not in any duplication)."},
+    "K5": {"result": "no", "evidence": "6 proprietary families, none counted: Esri tiles cleared by BIG RBI government basemap in layer switcher (web/public/assets/app.js:279,288-292; MobileMapView.kt:279,301); Google and CARTO tiles are fallback-only (MobileMapView.kt:289-301); Fonnte optional (wa_formatter.php:70-72); Meta Cloud/Twilio code never called (whatsapp_gateway.php:281,431); Gmail SMTP host configurable (email_gateway.php:312, config/geosigap.php:33)."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No docker-compose/k8s/Helm file in repo (find for Dockerfile*/ *compose*: none)."},
+    "S2": {"result": "yes", "evidence": "Own versioned Laravel migrations: web/database/migrations/2026_12_11_000001_create_geo_sigap_tables.php:12 (api_cache), :20 population_zones, :43 citizens_registry, :64 alert_dispatch_logs, :81 sar_beacons, :107 victim_confirmations; web/database/migrations/2026_12_12_000002_add_admin_and_api_logs.php:11 (users admin columns), :27 api_usage_logs - the tables the app uses."},
+    "S3": {"result": "no", "evidence": "No startup validation: web/app/Providers/AppServiceProvider.php:20-23 empty boot(); web/bootstrap/app.php:11-31 no config check; web/config/geosigap.php:4-36 env() defaults and (int) casts only; GeoSigapService.php:70-72 swallows DB connect error."},
+    "S4": {"result": "yes", "evidence": "Every MAGMA HTTP call of the running app is in web/app/Services/Engine/magma_client.php (login :88, magma_authed_get :137/:143, my-location :159; base URL :11-16). Other files only call into it: MagmaController.php:83 passes endpoint paths to the shared magma_authed_get, MagmaController.php:23,32,55,131,169, BroadcastController.php:52, hazard_engine.php:431, SecurityVaultController.php:51. grep of vsi.esdm.go.id/magma.esdm.go.id: other hits are config default (config/geosigap.php:9), a form default (dashboard.blade.php:628), a link string (email_gateway.php:42) and a message text (SecurityVaultController.php:59). Android calls only the team BFF (HazardCalculator.kt:559-560)."},
+    "S5": {"result": "no", "evidence": "No .github/workflows or other CI file in repo."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No Sentry/OpenTelemetry/Prometheus/Crashlytics init; grep found nothing in web/app, web/config or apk Gradle/Kotlin."}
+  },
+  "unlisted": [
+    "Admin login controllers create tables at runtime with Schema::create (AdminAuthController.php:21,52; MobileAdminAuthController.php:20) in parallel to migrations.",
+    "Two Laravel schema sources (migrations + database/schema.sql + web/database/schema.sql) must be kept in step by hand."
+  ],
+  "flags": ["PROPRIETARY: Esri/ArcGIS tiles (not counted), Google Maps tiles (not counted), CARTO tiles (not counted), Fonnte WhatsApp (not counted), Meta WhatsApp Cloud API/Twilio (unused code, not counted), Gmail SMTP default host (configurable, not counted)"],
+  "notes": [
+    "S4 note: MagmaController.php:82-112 holds its own list of MAGMA endpoint paths but sends every request through the shared magma_authed_get in magma_client.php; counted as one client (Q-A: files sending through one shared MAGMA request function).",
+    "K3 note: web part also falls back to a server snapshot labelled 'Data Resmi MAGMA PVMBG' (app.js:662) but that snapshot file is not in the repo; K3 rests on the Android bundled snapshot.",
+    "S2: two own migration files (not BORDERLINE-S2-SINGLE).",
+    "CPD: ecmascript skipped web/public/assets/app.js (lexical error at line 634), per the standard lexer (R15)."
+  ]
+}

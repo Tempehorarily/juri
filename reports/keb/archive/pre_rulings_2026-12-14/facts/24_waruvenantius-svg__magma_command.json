@@ -1,0 +1,61 @@
+{
+  "team": "NusaCode",
+  "folder": "24_waruvenantius-svg__magma_command",
+  "row_original": 24,
+  "live_row": 23,
+  "commit": "dd25560 2026-12-13 21:46:08 +0800",
+  "parts": [
+    {"path": ".", "stack": "PHP 8.3 / Laravel 13, Blade + Leaflet, Web Push (minishlink/web-push), MySQL", "role": "fullstack", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "no Dockerfile, compose, Procfile or platform config in the repo; bootstrap/app.php:18 trusts proxies (tunnel/hosting) only"}
+  ],
+  "user_state": [
+    {"what": "Web Push subscriptions with location/kabupaten (langganan_push)", "where_stored": "database", "evidence": "app/Http/Controllers/MagmaController.php:185 LanggananPush::updateOrCreate; app/Models/LanggananPush.php:13 table langganan_push; .env.example DB_CONNECTION=mysql", "ephemeral_target": false},
+    {"what": "MAGMA API response log (log_api_magma) - operational log, not user data", "where_stored": "database", "evidence": "app/Services/MagmaService.php:273 LogApiMagma::create", "ephemeral_target": false}
+  ],
+  "database": {
+    "used": true,
+    "engine": "MySQL via Eloquent (DB_CONNECTION=mysql in .env.example)",
+    "query_evidence": ["app/Http/Controllers/MagmaController.php:33 GunungApi::orderBy", "app/Http/Controllers/MagmaController.php:185 LanggananPush::updateOrCreate", "app/Services/MagmaService.php:273 LogApiMagma::create", "app/Http/Controllers/MagmaController.php:99 IstilahKebencanaan::kategori"],
+    "schema_evidence": ["database/migrations/2026_12_10_000001_create_gunung_api_table.php:11", "database/migrations/2026_12_10_000002_create_log_api_magma_table.php:11", "database/migrations/2026_12_10_000003_create_panduan_bahasa_awam_table.php:11", "database/migrations/2026_12_10_000004_create_istilah_kebencanaan_table.php:11", "database/migrations/2026_12_10_000005_create_titik_kumpul_table.php:11", "database/migrations/2026_12_10_000006_create_langganan_push_table.php:11"],
+    "migrations": ["database/migrations/2026_12_10_000001..000006 (6 create migrations, all own tables)", "database/migrations/2026_12_13_000001_perlebar_endpoint_push_pada_langganan_push.php", "database/migrations/2026_12_13_000002_buat_level_aktivitas_boleh_kosong.php"]
+  },
+  "status_data_literals": [
+    {"file": "database/seeders/DatabaseSeeder.php", "line": 22, "what": "Gunung Inerie level_aktivitas 'waspada', status_teks, rekomendasi, waktu_data_magma now()-2h, status_cache 'segarkan'", "shown_as_current": false, "fetch_overrides": true, "evidence": "Main card: MagmaController.php:42 calls MagmaService::ambilDataGunung (live MAGMA fetch); seeded DB values only reach the card through modeDemo (MagmaService.php:136/207/317-342) on fetch failure, labelled 'MODE DEMO / CACHE' (index.blade.php:81-82, detail.blade.php:70-74). Map popups/nearest list show DB level (MagmaController.php:132, index.blade.php:383,585) which magma:sync overwrites on a successful fetch (MagmaService.php:219-229; scheduled every 15 min routes/console.php:14). Seeded value persists only while the fetch fails -> failure-fallback path (I13 territory), not K3. Note: map popup has no demo label and the seeded time is relative (now()-2h)."},
+    {"file": "database/seeders/GunungApiNasionalSeeder.php", "line": 87, "what": "national volcano list with level_aktivitas null, status 'Menunggu sinkronisasi...'", "shown_as_current": false, "fetch_overrides": true, "evidence": "levels deliberately empty (comment lines 11-15); reference data only"}
+  ],
+  "cpd": {
+    "summary_line": "24_waruvenantius-svg__magma_command: files=24 measured_lines=1644 duplications=0 dup_lines=0 dup_pct=0.0",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "No startup check. config/services.php:6-8 reads MAGMA_* with env() (base URL has a default); MagmaService.php:29-31 assigns them in the constructor; missing VAPID keys only log a warning at send time (MagmaService.php:351-353). AppServiceProvider.php:35-50 registers singleton/commands only."},
+  "magma_client": {
+    "magma_call_sites": ["app/Services/MagmaService.php:86 POST login/stakeholder", "app/Services/MagmaService.php:157 GET /v2/volcano/..."],
+    "single_module": "app/Services/MagmaService.php (base URL from config/services.php:8)",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "No Sentry/OpenTelemetry/Prometheus packages in composer.json require; only Log:: calls and Laravel health route /up (bootstrap/app.php:12), which never count."},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "User data (push subscriptions + location) stored in the database via Eloquent: MagmaController.php:185 LanggananPush::updateOrCreate; DB_CONNECTION=mysql (.env.example). No module-level arrays or local file writes of user data. Cache/token (MagmaService.php:111) never K1."},
+    "K2": {"result": "no", "evidence": "Tables used (gunung_api, langganan_push, log_api_magma, panduan_bahasa_awam, istilah_kebencanaan, titik_kumpul) all created by own migrations database/migrations/2026_12_10_000001..000006 (Schema::create at line 11 each)."},
+    "K3": {"result": "no", "evidence": "DatabaseSeeder.php:22 seeds Inerie 'waspada', but the main card is filled from the live MAGMA fetch (MagmaController.php:42 -> MagmaService.php:132-171); seeded values only appear via modeDemo on fetch failure (MagmaService.php:136,207,317-342) with a 'MODE DEMO / CACHE' label (index.blade.php:81-82). DB levels on the map are overwritten by magma:sync on success (MagmaService.php:219-229, routes/console.php:14). Failure fallback = I13, not K3. GunungApiNasionalSeeder.php:87 leaves level null."},
+    "K4": {"result": "no", "evidence": "CPD: files=24 measured_lines=1644 duplications=0 dup_pct=0.0 (< 2%). Blade templates are outside the measure."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component: maps are Leaflet + OSM tiles (index.blade.php:372, detail.blade.php:232); push is the open Web Push/VAPID standard via minishlink/web-push (MagmaService.php:365), not FCM SDK; Tailwind/Leaflet via CDN are open-source libraries; MAGMA is a public government API."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No docker-compose / k8s / Helm file in the repo (file listing)."},
+    "S2": {"result": "yes", "evidence": "Own versioned Laravel migrations for the app tables: database/migrations/2026_12_10_000001_create_gunung_api_table.php:11 ... 2026_12_10_000006_create_langganan_push_table.php:11, plus alter migrations 2026_12_13_000001:17 and 2026_12_13_000002:17. No framework default migrations only."},
+    "S3": {"result": "no", "evidence": "No startup validation of required settings; config/services.php:6-8 plain env() reads, AppServiceProvider.php:35-50 has no check; VAPID check at MagmaService.php:351 is inside a send call and only logs."},
+    "S4": {"result": "yes", "evidence": "All MAGMA HTTP calls in app/Services/MagmaService.php (login :86, data :157, base URL from config/services.php:8). grep for vsi.esdm.go.id/magma.esdm.go.id/MAGMA base URL over own code: other hits are only config/services.php:8 (config), .env.example, docs, and plain links/text in detail.blade.php:86,177 (not API calls). Controller and commands call MagmaService (MagmaController.php:42,74; SyncMagmaData.php:22)."},
+    "S5": {"result": "no", "evidence": "No .github/workflows or other CI file in the repo."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking init; composer.json require has only laravel/framework, laravel/tinker, minishlink/web-push."}
+  },
+  "unlisted": ["Map popup level (index.blade.php:383) comes from the DB without a demo/date label; with seeded data and no successful sync it would show the seeded 'WASPADA' for Inerie (failure path, I13 territory)."],
+  "flags": [],
+  "notes": ["Deploy target unknown (no deploy config). Single Laravel part.", "CPD covers PHP and public JS only; Blade views (largest file index.blade.php 969 lines) are outside the measure.", "Volcano codes are invented (e.g. INERIE001) rather than MAGMA codes; whether the live fetch ever succeeds cannot be verified statically."]
+}

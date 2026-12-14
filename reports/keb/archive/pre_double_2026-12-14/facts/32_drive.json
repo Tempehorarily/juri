@@ -1,0 +1,178 @@
+{
+  "team": "Langsung Anya Ga Se",
+  "folder": "32_drive",
+  "row_original": 32,
+  "live_row": 31,
+  "commit": "drive/zip",
+  "source_url": "https://drive.google.com/drive/folders/1qJtU3QisiJPD9lHms8BzR5LhAAKEX4mP",
+  "parts": [
+    {
+      "path": "SiagaBumi-main/duel_server.py + magma.py",
+      "stack": "Python 3 stdlib (http.server)",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "unknown",
+      "deploy_evidence": "No deploy config file (no render.yaml/Procfile/Dockerfile). README.md:89-96 describes a manual Render Web Service setup (docs only). Local launcher: 'Jalankan SiagaBumi.bat'."
+    },
+    {
+      "path": "SiagaBumi-main/index.html, js/, css/",
+      "stack": "vanilla HTML/CSS/JS",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "served by duel_server.py (duel_server.py:254-270)",
+      "deploy_evidence": "duel_server.py:263-270 static file serving"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "Live duel rooms and players (ROOMS, PLAYERS): transient match sessions, removed after 120 s idle",
+      "where_stored": "memory",
+      "evidence": "duel_server.py:34-35, duel_server.py:62-69, duel_server.py:158-165",
+      "ephemeral_target": false
+    },
+    {
+      "what": "Learning progress, quiz scores, game best, duel win/loss stats (user's own)",
+      "where_stored": "browser",
+      "evidence": "js/app.js:3-4, js/siaga72.js:29-30, js/duel.js:9-11",
+      "ephemeral_target": false
+    },
+    {
+      "what": "MAGMA token and volcano data cache (token/cache, never K1)",
+      "where_stored": "local-file",
+      "evidence": "magma.py:27-28, magma.py:90, magma.py:138",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": false,
+    "engine": "",
+    "query_evidence": [],
+    "schema_evidence": [],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "SiagaBumi-main/js/data.js",
+      "line": 3,
+      "what": "var V with level 1-4 for 69 volcanoes, report dates 4-5 Dec 2026 (comment line 1: 'Cuplikan data gunung api (contoh ...)')",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "duel_server.py:259-262 serves magma.data_js() (magma.py:172-190, from MAGMA cache refreshed every 600 s, magma.py:120-141) instead of js/data.js whenever a cache exists; magma_cache.json is shipped. When not live the screen says 'Data contoh MAGMA (4-5 Des 2026), bukan status terkini' (js/side.js:6, js/siaga72.js:65, index.html:19)."
+    },
+    {
+      "file": "SiagaBumi-main/magma_cache.json",
+      "line": 1,
+      "what": "shipped cache of MAGMA list, dated 13-12-2026 14:27 WIB",
+      "shown_as_current": true,
+      "fetch_overrides": true,
+      "evidence": "Overwritten by refresh() magma.py:138; shown with its date and stale marker after 3 h (magma.py:181-188, js/side.js:6)."
+    }
+  ],
+  "cpd": {
+    "summary_line": "32_drive: files=13 measured_lines=1482 duplications=0 dup_lines=0 dup_pct=0.0",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "YouTube (video embed)",
+      "used_at": "js/app.js:45, js/app.js:66 (iframe youtube-nocookie.com)",
+      "required": false,
+      "optional_evidence": "js/app.js:45-46: card shows 'Video belum tersedia' when a link is empty; rest of the app works without it",
+      "alt_in_code": "",
+      "alt_stated": "README.md:107 names self-hosted HTML5 <video> as open-source replacement",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "magma.py:122-125 only skips the MAGMA fetch and uses cache when keys are missing; no startup stop. duel_server.py:273-278 has no settings check."
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "magma.py:88",
+      "magma.py:110",
+      "magma.py:117"
+    ],
+    "single_module": "magma.py (BASE at magma.py:24, _call at magma.py:72-78); duel_server.py uses magma.start/data_js/STATE only (duel_server.py:258, 260, 278)",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "Only print logging (magma.py:94,140,145,149); request logging disabled (duel_server.py:225-226)."
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Only in-memory server state is ROOMS/PLAYERS (duel_server.py:34-35), transient duel match sessions, not user records. User progress/scores are in browser localStorage (js/app.js:3-4, js/duel.js:9-11). magma_token.txt / magma_cache.json are token and cache (magma.py:27-28,90,138), never records. Deploy target is unknown (README.md:89-101 describes Render only in docs, no deploy config)."
+    },
+    "K2": {
+      "result": "N/A",
+      "evidence": "No database: Python stdlib only (requirements.txt empty, README.md:104), no SQL/ORM/DB client in duel_server.py or magma.py."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Two hard-coded sources: (a) js/data.js:3 sample levels, served only when no cache exists (duel_server.py:258-262, magma.py:175-176); then every screen labels it 'Data contoh MAGMA (4-5 Des 2026), bukan status terkini' (js/side.js:6,11; js/siaga72.js:65,146; js/agais.js:69; index.html:19 'data contoh'). (b) shipped magma_cache.json:1 snapshot dated 13-12-2026 14:27, served as LIVE when keys are missing or fetch fails (magma.py:122-125,147-150,172-190); since it is older than STALE_AFTER 3 h (magma.py:31,183), the page-wide note in the main container (.w>p.note, rewritten at magma.py:184-190, index.html:19) says 'Data ini mungkin sudah tidak terkini', the side panel says 'mungkin tidak terkini' (js/side.js:6), and Pos Pengamatan says the same (js/siaga72.js:65). Visible stale/sample labels on the screens, so labelled fallbacks stay no (R13)."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "32_drive: files=13 measured_lines=1482 duplications=0 dup_lines=0 dup_pct=0.0 (below 2%)."
+    },
+    "K5": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Only proprietary runtime component: YouTube embed (js/app.js:45,66; js/video.js:3). Optional in code (js/app.js:45-46 shows 'Video belum tersedia' when a link is empty) and OSS alternative named in README.md:107 (self-hosted HTML5 <video>). URL grep over *.js/*.html/*.py/*.css finds no other external services besides government links/MAGMA API."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No docker-compose, k8s or Helm file in SiagaBumi-main (full file list read: README.md, .bat, requirements.txt, magma.py, duel_server.py, index.html, css/, js/, img/). Server-side part duel_server.py (with magma.py) is not started by any compose file."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No database, no migrations."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): duel_server.py:273-279 startup only binds the port (sys.exit on bind failure is a runtime error, not a setting check) and calls magma.start(); magma.py:122-125 refresh() logs 'kunci MAGMA tidak ada ... memakai cache' and continues when keys are missing, inside a background thread. No check stops startup on an invalid/missing setting (R8: warn-and-continue does not count)."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA API calls are in magma.py: BASE magma.py:24, _call magma.py:72-78, login magma.py:88, volcano list magma.py:110,117. duel_server.py only calls magma.start/data_js/STATE (duel_server.py:258,260,277). Frontend js/*.js makes no MAGMA calls (only fetch is /api/duel/ at js/duel.js:48); the only other MAGMA-host strings are links/text (index.html:19, js/agais.js:31,69, js/app.js:21)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No CI workflow files (.github absent)."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No metrics/tracing/error tracking; only print logs (magma.py:94,140,145,149)."
+    }
+  },
+  "unlisted": [],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "Drive zip extracted; no git history. 'Video Tutorial' folder and the original zip sit outside the scan dir.",
+    "Inline <script> in index.html:22-26 (menu builder) is outside the CPD measure.",
+    "README.md:90 states the app needs an always-on server because duel rooms live in memory; deploy target not proven by a config file, so recorded as unknown.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. No item changed. K3 borderline: the shipped magma_cache.json snapshot is shown with LIVE=true; it is cleared because the screen shows a visible stale label ('mungkin sudah tidak terkini') once older than 3 h, which the shipped snapshot always is at the live date."
+  ]
+}

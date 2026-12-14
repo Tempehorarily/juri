@@ -1,0 +1,49 @@
+{
+  "team": "teman teman",
+  "folder": "88_wuriarynt__MAGMA_API_Project",
+  "row_original": 88,
+  "commit": "792a78c 2026-12-13 23:59:17 +0700",
+  "parts": [
+    {"path": ".", "stack": "Python 3 / Streamlit (app.py, src/, tampilan/) + hand-run data scripts (src/export_data.py, src/download_ven_all.py, src/fetch_extra.py, src/check_ven_coverage.py, magma_data/*.py)", "role": "fullstack", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "No deploy config in repo: no Dockerfile, compose, Procfile, CI; .streamlit/config.toml holds only [theme]. App URL suggests Streamlit Community Cloud, but no file shows it."}
+  ],
+  "user_state": [],
+  "database": {"used": false, "engine": "", "query_evidence": [], "schema_evidence": [], "migrations": []},
+  "status_data_literals": [
+    {"file": "data/var_data.json", "line": 7, "what": "committed MAGMA VAR snapshot (69 volcanoes) with gunung_api.status levels; produced by hand-run src/export_data.py:20-27 from the API", "shown_as_current": false, "fetch_overrides": false, "evidence": "Loaded by src/var_service.py:8,22 and mapped to status_label at src/var_service.py:38-39; shown as 'Status resmi: Level X' at tampilan/beranda.py:90 and on map/cards. No runtime fetch replaces it (live app never imports src/magma_client.py). Labelled as a dated snapshot on the default path: tampilan/beranda.py:122 'Laporan resmi terakhir: <tanggal from data>' (Ringkasan is the default detail tab, beranda.py:229-240, called from tampilkan at beranda.py:283); beranda.py:38 'status resmi saat data diambil'; peta.py:29 same wording with pointer to sidebar time; beranda.py:264 'Data tidak diperbarui otomatis; cek MAGMA Indonesia'; app.py:67-76 sidebar 'Status resmi diambil: <time>' plus '(sudah N hari lalu; cek MAGMA untuk yang terbaru)' when older than 24 h, and 'Bukan kanal peringatan resmi'."}
+  ],
+  "cpd": {"summary_line": "88_wuriarynt__MAGMA_API_Project: files=33 measured_lines=3741 duplications=0 dup_lines=0 dup_pct=0.0", "dup_pct": 0.0, "top": [], "vendored_or_generated_in_top": []},
+  "proprietary": [],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "src/config.py:13-14 raises ValueError when MAGMA_APP_ID/MAGMA_SECRET_KEY are unset, but src/config.py is imported only by src/magma_client.py:8, which is imported only by the hand-run scripts (export_data.py:5, download_ven_all.py:6, fetch_extra.py:11, check_ven_coverage.py:6). The Streamlit app import chain (app.py:6-13 -> src.dashboard_stats, src.lokasi, src.var_service, src.ven_service, tampilan.*) never reaches it. The app's only env read is tampilan/darurat.py:9 os.getenv('KENALI_BUMI_URL', '') with a default."},
+  "magma_client": {"magma_call_sites": ["src/magma_client.py:27 requests.post login", "src/magma_client.py:141 requests.get data"], "single_module": "src/magma_client.py (BASE_URL at line 11; login_magma, get_token, get_data); callers import get_data: src/export_data.py:5, src/download_ven_all.py:6, src/fetch_extra.py:11, src/check_ven_coverage.py:6", "outside_calls": []},
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "No sentry/prometheus/opentelemetry or similar in any .py or requirements.txt"},
+  "mistakes_checked": {
+    "K1": {"result": "N/A", "evidence": "App keeps no user/operator data. Only writes: API cache src/cache_manager.py:67-98 (cache), token file src/magma_client.py:48-55 (token), offline exports src/export_data.py:25-34 (hand-run data refresh). st.session_state in app.py:46-50, tampilan/peta.py:18-21 is per-session UI state. No upload/form/subscription."},
+    "K2": {"result": "N/A", "evidence": "No database: requirements.txt has no DB driver/ORM; data comes from committed JSON/CSV files (src/var_service.py:8, src/ven_service.py)."},
+    "K3": {"result": "no", "evidence": "Status levels come from committed API snapshot data/var_data.json:7 (not hand-written literals), shown via tampilan/beranda.py:90 with no runtime fetch, but the screen labels it as a dated snapshot: beranda.py:122 shows the report date from the data on the default Ringkasan tab; beranda.py:38 and peta.py:29 say 'status resmi saat data diambil'; beranda.py:264 'Data tidak diperbarui otomatis; cek MAGMA Indonesia'; app.py:70-71 adds an 'N hari lalu; cek MAGMA' warning. Caveat: data/var_meta.json is not committed, so the sidebar 'diambil' time falls back to file mtime (src/var_service.py:72-73) = checkout time; the 'no' rests on the data-derived report date and the not-auto-updated wording, not on that stamp. Refresh script exists: src/export_data.py:17-34."},
+    "K4": {"result": "no", "evidence": "CPD: files=33 measured_lines=3741 duplications=0 dup_lines=0 dup_pct=0.0 (< 2%)."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component. Maps use Plotly map_style='open-street-map' (tampilan/komponen.py:44,150,188) and go.Scattergeo (komponen.py:219-233). WhatsApp is only a wa.me share link (tampilan/darurat.py:102-103), not the Cloud API. Google Fonts link only in docs/index.html:7 (fonts not counted; app uses self-hosted woff2 in tampilan/fonts/). No st.map/pydeck/components/iframe use in app.py, tampilan/, src/. Hosting not counted."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No docker-compose/k8s/Helm file in repo (file list read)."},
+    "S2": {"result": "no", "evidence": "No database and no migration files."},
+    "S3": {"result": "no", "evidence": "The only fail-fast config check (src/config.py:13-14) runs only when hand-run MAGMA scripts import src/magma_client.py:8; the Streamlit app import chain (app.py:6-13) never loads src/config.py, so nothing is validated when the app starts."},
+    "S4": {"result": "yes", "evidence": "All own MAGMA HTTP calls are in src/magma_client.py (BASE_URL :11, login post :27, data get :141). grep for requests./urllib/httpx/vsi.esdm/magma.esdm over all .py finds no other calling file; export_data.py:5, download_ven_all.py:6, fetch_extra.py:11, check_ven_coverage.py:6 import get_data from it."},
+    "S5": {"result": "no", "evidence": "No .github/workflows or other CI file."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking init in code or requirements.txt."}
+  },
+  "unlisted": [
+    "data/var_meta.json (written by src/export_data.py:30-34) is not committed, so app.py:67-71 'Status resmi diambil' shows file mtime (src/var_service.py:72-73), i.e. checkout time, which can make an old snapshot look freshly fetched."
+  ],
+  "flags": [],
+  "notes": [
+    "The live Streamlit app makes no MAGMA call at runtime; it reads committed snapshots. MAGMA calls are only in hand-run refresh scripts, all through src/magma_client.py.",
+    "BORDERLINE-S4-ASSET: VAR photo URLs on magma.vsi.esdm.go.id (from data/var_data.json) are used as CSS background images in tampilan/gaya.py:241-242 (browser loads them); not an own API call, host not hard-coded. S4 result unchanged.",
+    "S3 decides 1 point: if Toni counts a fail-fast check in the hand-run data-refresh scripts (src/config.py:13-14) as startup validation, S3 becomes yes and the score 7.",
+    "K3 rests on the dated labels; medium confidence because the sidebar fetch time is an mtime fallback.",
+    "Implementasi facts used only as a map (single part, app URL)."
+  ]
+}

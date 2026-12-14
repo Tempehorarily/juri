@@ -9,9 +9,24 @@ Project: scoring MAGMA API Hackathon 2026 submissions as **Juri Kode**. Toni sco
 2. `aspects/implementasi.md`: formula, facts fields, reading set, I1-I20, P1-P7, stack equivalents. **Section 10 lists every ruling.**
 3. `aspects/checks.md`: regulation checks (for flags).
 4. `tools/agent_prompt.md`: the exact per-team instructions, which hold the rulings in short form.
-`aspects/api.md` and `keberlanjutan.md` are drafts for other jurors. Do not score them.
+API MAGMA is scored by another juror, not Toni: no rules here, do not score it (draft removed 14 Dec 2026, in git history). Keberlanjutan: see the NEXT ASPECT block below.
 
-## NEXT ASPECT: Dokumentasi (decided by Toni, 14 Dec 2026)
+## NEXT ASPECT: Keberlanjutan (decided by Toni, 14 Dec 2026)
+- Dokumentasi is finished (only the paste is left); keep its rules and outputs frozen like Implementasi.
+- Toni now also scores **Keberlanjutan** (sheet column "Nila Keberlanjutan"). v1 in `aspects/keberlanjutan.md`, prompt `tools/keb_agent_prompt.md`, checker `tools/keb_check_facts.py`, task blocks `tools/keb_task_block.py`, team list `tools/keb_teams.csv` (all 106 teams, scan dirs; row 55 = 0). Outputs `reports/keb/`.
+  - Score = 5 + min(P, 5) − M; mistakes K1-K5, practices S1-S7.
+  - **Low overlap** with Implementasi/Dokumentasi: nothing already scored there is checked again (no I18/I2/I15/I16/I19/I20, no docs, no licence, no logging/health/test CI).
+  - K4 duplication uses PMD CPD (new pinned tool: `nix-shell -p pmd`, `tools/keb_cpd.sh`, `tools/keb_cpd_all.sh`, `tools/keb_cpd_summary.py`); setting A: 100 tokens, dup_pct ≥ 2% (Toni); a copy made by a build/sync script in the repo does not count.
+  - K5 proprietary components: runtime services only (not hosting, not public data APIs), per product family, counted once per team; cleared if optional in code, OSS alternative wired in code, or an OSS alternative named for that component in the in-repo source (Toni chose reading A).
+  - CPD done for all 106 teams (`reports/keb/cpd/`). Tool changes during the run, all teams: Rust added; files with a "Code generated ... DO NOT EDIT" header skipped; build/sync-script copies (rows 68, 78, 94) excluded per team via `tools/keb_cpd_excludes.csv` (read by `tools/keb_cpd_all.sh`).
+  - Full run v1 **done** (all 106 teams; Toni said "just smoke test all of it"). Draft `reports/keb/scores.csv` via `python3 -I tools/keb_build_scores.py` (mean 6.41, range 3-10, before rulings). Borderline log `reports/keb/review_notes.txt`.
+  - Rulings R1-R16 decided by Toni and **applied to all 106 teams** (14 Dec 2026): targeted re-check of S1, S3, S4, K1, K3, K5 (`tools/keb_recheck_prompt.md` → `reports/keb/recheck/`, merged by `tools/keb_apply_recheck.py`); K2 (rows 7, 89) and K4 (row 107 rerun without vendored MapLibre) applied directly. Archive `reports/keb/archive/pre_rulings_2026-12-14/`. Wording in `aspects/keberlanjutan.md` §11 and `tools/keb_agent_prompt.md`.
+  - Toni answered the follow-up questions Q-A..Q-E (`reports/keb/rulings_open_2026-12-14.md`, wording in §11) and they are applied to all teams: S4 strict on domain modules (37, 107), K3 counts only what the live deploy shows (12, 24, 64, 65, 89, 92, 104 cleared), no S4 when only scripts call MAGMA (88, 91, 106), row 93 K5 cleared.
+  - Double scoring done (rows 2, 19, 30, 47, 64, 75, 86, 92, 98, 107; `reports/keb/double/`): 8 of 10 identical scores; row 75 kept run A, row 107 6→5 (inline K3 fallback; sweep of all K3=no teams found no other). Archive `reports/keb/archive/pre_double_2026-12-14/`.
+  - **Final:** mean 6.69, range 4-10 (`reports/keb/full_run_2026-12-14.md`). Next: Toni pastes `reports/keb/paste_column.txt` (rebuild: `python3 -I tools/keb_paste_column.py`).
+  - CPD's JS lexer misses duplicates (rows 77, 99, 109); Toni ruled R15: keep the standard lexer, note it for the committee (row 109 has a byte-identical unused copy of page.js).
+
+## PREVIOUS ASPECT: Dokumentasi (decided by Toni, 14 Dec 2026)
 - Implementasi is **finished and frozen**. Do not change its rules, facts, `reports/scores.csv` or `tools/agent_prompt.md`.
 - Toni now also scores **Dokumentasi** (sheet column "Nilai dokumentasi"). Model and items **decided 14 Dec 2026**, written in `aspects/dokumentasi.md` (v1) and `tools/dok_agent_prompt.md`; checker `tools/dok_check_facts.py`.
   - Score = 5 + min(P, 5) − M; mistakes D1-D9, practices Q1-Q7. D7 (AI disclosure) is **held**, not scored.

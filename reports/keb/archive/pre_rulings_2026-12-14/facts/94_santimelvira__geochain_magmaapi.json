@@ -1,0 +1,185 @@
+{
+  "team": "Berikan Nama Tim",
+  "folder": "94_santimelvira__geochain_magmaapi",
+  "row_original": 94,
+  "commit": "c7897e7 2026-12-13 20:11:18 +0700",
+  "parts": [
+    {
+      "path": "backend",
+      "stack": "Node/TypeScript, Express 5, pg",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "Vercel serverless function",
+      "deploy_evidence": "backend/vercel.json:1-9 (rewrite /api/(.*) -> /api/index.ts); backend/api/index.ts:1-3 exports app"
+    },
+    {
+      "path": "frontend",
+      "stack": "Next.js 16, React 19, Leaflet",
+      "role": "frontend",
+      "server_side": true,
+      "deploy_target": "unknown",
+      "deploy_evidence": "no vercel.json in frontend/; frontend/next.config.ts rewrites /api to BACKEND_INTERNAL_URL (Next server, proxy only, stores no data)"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "road condition reports (GeoTrust) created by officers, verification status/audit trail",
+      "where_stored": "database",
+      "evidence": "backend/src/lib/db/postgres.ts:187 (INSERT INTO public.geochain_road_reports); backend/src/services/reportStore.ts:644-656 createRoadReportAsync uses DB when isDatabaseAvailable(), falls back to local JSON file (reportStore.ts:25-28, 441-453) only when DATABASE_URL unset or DB unreachable",
+      "ephemeral_target": true
+    },
+    {
+      "what": "aid dispatch orders",
+      "where_stored": "database",
+      "evidence": "backend/src/lib/db/postgres.ts:297 (INSERT INTO public.geochain_aid_dispatches); dispatchService.ts:300,326,384,422 isDatabaseAvailable() branches; local file fallback dispatchService.ts:73",
+      "ephemeral_target": true
+    },
+    {
+      "what": "MAGMA token and API snapshots (cache)",
+      "where_stored": "database",
+      "evidence": "backend/src/lib/db/postgres.ts:80,103 geochain_kv_cache; backend/src/lib/cache/fileCache.ts:17-26 memory + .cache files (cache, never K1)",
+      "ephemeral_target": true
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL (Supabase) via pg Pool with DATABASE_URL",
+    "query_evidence": [
+      "backend/src/lib/db/postgres.ts:80 SELECT ... FROM public.geochain_kv_cache",
+      "backend/src/lib/db/postgres.ts:178 SELECT ... FROM public.geochain_road_reports",
+      "backend/src/lib/db/postgres.ts:288 SELECT ... FROM public.geochain_aid_dispatches"
+    ],
+    "schema_evidence": [
+      "backend/supabase/schema.sql:8 CREATE TABLE geochain_kv_cache",
+      "backend/supabase/schema.sql:19 CREATE TABLE geochain_road_reports",
+      "backend/supabase/schema.sql:44 CREATE TABLE geochain_aid_dispatches",
+      "backend/supabase/init.ts:24-26 runs schema.sql (npm run db:init)"
+    ],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "backend/src/constants/attribution.ts",
+      "line": 9,
+      "what": "VOLCANO_LEVEL_MAP: label/colour lookup for levels 1-4, not a per-volcano current status",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "lookup table keyed by level number from MAGMA data; KRB_VOLCANO_ZONES (line 40) are static hazard-zone descriptions"
+    },
+    {
+      "file": "backend/src/services/reportStore.ts",
+      "line": 30,
+      "what": "seed road reports labelled '[Data Skenario Uji ...]' / '(Simulasi ...)'; magmaContext holds volcano names and distances only, no level",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "reportStore.ts:36-58, 72-93 labelled simulation; no volcano status literal"
+    }
+  ],
+  "cpd": {
+    "summary_line": "94_santimelvira__geochain_magmaapi: files=77 measured_lines=16376 duplications=3 dup_lines=176 dup_pct=1.1",
+    "dup_pct": 1.1,
+    "top": [
+      "backend/src/types/magma.ts:1 <-> frontend/src/types/magma.ts:1 (200 lines)",
+      "backend/src/constants/attribution.ts:1 <-> frontend/src/constants/attribution.ts:1 (186 lines)",
+      "backend/src/types/georoute.ts:1 <-> frontend/src/types/georoute.ts:1 (93 lines)",
+      "backend/src/types/geotrust.ts <-> frontend/src/types/geotrust.ts (59 lines); infrastructure.ts (57); dispatch.ts (44); common.ts (42)",
+      "backend/src/services/reportStore.ts:494 <-> :660 (45 lines); reportStore.ts:555 <-> :724 (24 lines); backend/src/routes/apiRouter.ts:346 <-> :423 (19 lines)"
+    ],
+    "vendored_or_generated_in_top": [
+      "frontend/src/types/*.ts (common, dispatch, georoute, geotrust, infrastructure, magma, index) - generated copy of backend/src/types by scripts/sync-contracts.mjs:45-60 (npm run sync:contracts, package.json scripts)",
+      "frontend/src/constants/attribution.ts - generated copy of backend/src/constants/attribution.ts by scripts/sync-contracts.mjs:65-82 (only the import path is rewritten, lines 28-33)"
+    ]
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "backend/src/config/env.ts:25-30 throws 'AUTH_SESSION_SECRET wajib diset minimal 32 karakter pada lingkungan produksi.' when NODE_ENV=production and secret missing/short; called at module load backend/src/app.ts:5 (const env = getServerEnv()), app imported by backend/api/index.ts:1 and backend/src/index.ts:1"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "backend/src/services/magmaService.ts:115 (login /api/login/stakeholder)",
+      "backend/src/services/magmaService.ts:193 (data endpoints via fetchWithTimeout)",
+      "backend/src/services/magmaService.ts:531 (/api/public/geohazard/my-location)"
+    ],
+    "single_module": "backend/src/services/magmaService.ts",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "grep sentry|opentelemetry|prom-client|newrelic|datadog|glitchtip over backend/src, frontend/src and both package.json: no match"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "User data (road reports, dispatch orders) is written to PostgreSQL via DATABASE_URL: backend/src/lib/db/postgres.ts:187, 297; reportStore.ts:644-656 and dispatchService.ts:300 use the DB when configured. Local JSON file (reportStore.ts:441-453, dispatchService.ts:73) is only a fallback when DATABASE_URL is unset/DB unreachable; deploy docs (docs/panduan-deploy-supabase-vercel.md:24) require DATABASE_URL on Vercel. Data is in a database, so not K1."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Tables queried in backend/src/lib/db/postgres.ts (geochain_kv_cache, geochain_road_reports, geochain_aid_dispatches) are all created in backend/supabase/schema.sql:8,19,44; applied by backend/supabase/init.ts:24-26."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "No per-volcano status/level literal. backend/src/constants/attribution.ts:9-38 VOLCANO_LEVEL_MAP is a label lookup by level number; KRB_VOLCANO_ZONES (:40-61) static zone descriptions; seed reports reportStore.ts:36-93 are labelled '[Data Skenario Uji]'/'Simulasi' and carry no volcano level. Volcano status comes from MAGMA via backend/src/services/magmaService.ts:193."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD rerun by main session with CPD_EXCLUDE=frontend/src/types/ and frontend/src/constants/attribution.ts (copied from backend by scripts/sync-contracts.mjs:18-22,45-82; build/sync copy ruling): 94_santimelvira__geochain_magmaapi: files=77 measured_lines=16376 duplications=3 dup_lines=176 dup_pct=1.1 (< 2%)."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "No proprietary runtime component. External services: MAGMA (public data API), OSM tiles (frontend/src/components/map/GeoChainMap.tsx:93), Overpass, Open-Meteo (backend/src/services/elevationService.ts:5), OSRM (routingService.ts:129), OpenRouteService (open-source, configurable ORS_BASE_URL env.ts:46, OSRM fallback routingService.ts:100), optional generic webhook (dispatchService.ts:195-196). Database is PostgreSQL via connection string (Supabase = open-source service)."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "No docker-compose/compose/k8s file anywhere in the repo (find for docker-compose*, compose*.yml, Dockerfile: none)."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "Only a single backend/supabase/schema.sql (CREATE TABLE IF NOT EXISTS) run by backend/supabase/init.ts:24-26; no versioned migration files. BORDERLINE-S2-SINGLE."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "backend/src/config/env.ts:25-30 throws Error('AUTH_SESSION_SECRET wajib diset minimal 32 karakter pada lingkungan produksi.') when NODE_ENV=production and the secret is missing; runs at startup via module-level backend/src/app.ts:5 const env = getServerEnv(), imported by backend/api/index.ts:1 and backend/src/index.ts:1."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "All MAGMA HTTP calls are in backend/src/services/magmaService.ts:115, 193, 531 (using env.magmaBaseUrl, backend/src/config/env.ts:38). grep of vsi.esdm.go.id/magma.esdm.go.id/magmaBaseUrl over all own files: other hits are only hyperlinks/attribution text (frontend page.tsx:308, LandingNavbar.tsx:74, AttributionBanner.tsx:55, LiveHazardSnapshot.tsx:257, constants/attribution.ts:5) and a comment in scripts/smoke-test-live.mjs:6. Frontend calls only /api/magma on own backend (LiveHazardSnapshot.tsx:47, services/api.ts:16)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/ directory, no CI workflow files."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml, no renovate.json."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OpenTelemetry/Prometheus init; only console logging (app.ts error handler) which does not count."
+    }
+  },
+  "unlisted": [
+    "Local JSON file fallback for reports/dispatches (reportStore.ts:441-453) on Vercel serverless would lose data silently if DB is unreachable (fallback path, judged elsewhere).",
+    "Stray binary file 'hboard-conflict-backup' (20 KB) at repo root."
+  ],
+  "flags": [],
+  "notes": [
+    "K4 needs CPD rerun excluding generated frontend/src/types/*.ts and frontend/src/constants/attribution.ts (scripts/sync-contracts.mjs).",
+    "S3 covers one required setting (AUTH_SESSION_SECRET) and only in production; DATABASE_URL and MAGMA credentials are not validated at startup.",
+    "BORDERLINE-S2-SINGLE: single schema.sql run by db:init.",
+    "Frontend has no deploy config in repo (docs describe a second Vercel project); it stores no data.",
+    "Main session: K4 UNVERIFIABLE resolved by rerun excluding the sync-script copies; K4 = no."
+  ]
+}

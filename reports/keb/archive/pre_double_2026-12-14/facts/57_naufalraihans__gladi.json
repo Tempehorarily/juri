@@ -1,0 +1,159 @@
+{
+  "team": "Pasuka Rongawi",
+  "folder": "57_naufalraihans__gladi",
+  "row_original": 57,
+  "live_row": 56,
+  "commit": "a4f4552 2026-12-13 22:41:56 +0700",
+  "parts": [
+    {
+      "path": "gladiMagma/backend",
+      "stack": "Go (Echo) + Postgres",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "docker compose (db + api + web)",
+      "deploy_evidence": "gladiMagma/deploy/compose.yml:22-56 (services db, api, web, migrate profile tools); gladiMagma/deploy/Dockerfile backend target"
+    },
+    {
+      "path": "gladiMagma/apps",
+      "stack": "SvelteKit (node server, /v1 proxy)",
+      "role": "frontend",
+      "server_side": true,
+      "deploy_target": "docker compose service web",
+      "deploy_evidence": "gladiMagma/deploy/compose.yml:44-56; gladiMagma/deploy/Dockerfile web target (node build); apps/src/routes/v1/[...path]/+server.ts:8 proxy to BE_URL"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "player accounts, sessions, attempts/scores, superadmin settings and audit, MAGMA api_tokens",
+      "where_stored": "database",
+      "evidence": "backend/internal/repository/auth.go, postgres.go (INSERT INTO players/sessions/attempts/app_settings/settings_audit); compose.yml:35-36 named volume database",
+      "ephemeral_target": false
+    },
+    {
+      "what": "prototype progress, chosen role, sound toggle (per browser)",
+      "where_stored": "browser",
+      "evidence": "apps/src/lib/progress.ts:1-4,35; apps/src/lib/roles.ts:93; apps/src/lib/sound.ts:29",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL 16 (lib/pq)",
+    "query_evidence": [
+      "backend/internal/repository/*.go: FROM/INTO players, sessions, attempts, incidents, scenarios, app_settings, settings_audit, api_tokens, source_status, weather_snapshots",
+      "backend/internal/database/migrate.go:20 sql.Open(\"postgres\")"
+    ],
+    "schema_evidence": [
+      "backend/internal/database/migrations/000001_init.up.sql:3,29,42,56,62,79,90 CREATE TABLE incidents, weather_snapshots, scenarios, players, attempts, api_tokens, source_status",
+      "backend/internal/database/migrations/000005_auth_settings.up.sql:8-10,22,33,47 players columns, sessions, app_settings, settings_audit"
+    ],
+    "migrations": [
+      "000001_init",
+      "000002_phase3",
+      "000003_phase4",
+      "000004_phase5",
+      "000005_auth_settings (each .up.sql + .down.sql), runner backend/internal/database/migrate.go:15-60 (embed, sorted, one tx per file), cmd/migrate"
+    ]
+  },
+  "status_data_literals": [],
+  "cpd": {
+    "summary_line": "57_naufalraihans__gladi: files=41 measured_lines=9733 duplications=2 dup_lines=124 dup_pct=1.3",
+    "dup_pct": 1.3,
+    "top": [
+      "go lines=43 tokens=296 x2: backend/cmd/magmaimport/main.go:190; backend/cmd/seedvolcano/main.go:92",
+      "go lines=19 tokens=135 x2: backend/internal/repository/phase4.go:121; backend/internal/repository/postgres.go:249"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "gladiMagma/deploy/compose.yml",
+    "services": [
+      "db (postgres:16-alpine, volume database)",
+      "api (Go backend)",
+      "web (SvelteKit node)",
+      "migrate (profile tools, one-shot)"
+    ],
+    "covers_all_server_parts": true
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "backend/internal/config/config.go:52-81 only reads env with defaults; backend/cmd/server/main.go:31-40,95-102 treats empty DATABASE_URL / MAGMA creds as 'feature off' with a log, no stop on a missing required setting"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "backend/internal/source/magma.go:360 (login POST), :372",
+      "backend/internal/source/magma.go:448 (getRaw GET), :464"
+    ],
+    "single_module": "backend/internal/source/magma.go (MagmaClient); used by cmd/server/main.go:96 and cmd/magmasnapshot/main.go:95 via source.NewMagmaClient",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "grep sentry|otel|opentelemetry|prometheus|metrics over own .go/.ts/.svelte/.json: no hits; only log.Printf and /healthz"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Records (players, sessions, attempts, settings) stored in Postgres via backend/internal/repository; compose.yml:11 DATABASE_URL to db service, :35-36 named volume database. No in-memory record store."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Every table the repository queries (players, sessions, attempts, incidents, scenarios, app_settings, settings_audit, api_tokens, source_status, weather_snapshots) is created in backend/internal/database/migrations/000001_init.up.sql:3-90 and 000005_auth_settings.up.sql:8-47."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No hard-coded volcano level values shown as data: apps/src/lib/api.ts:235-245 and RiskLegend.svelte:6-8 only map incident.mag_level to legend labels; IncidentCard.svelte:35 reads mag_level from API. apps/src/lib/fixture.ts:1-16 is a BMKG earthquake fixture labelled 'FIXTURE PROTOTYPE ... BUKAN DATA PRODUKSI'. cmd/seedvolcano/main.go:39 is a hand-run seed tool."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: '57_naufalraihans__gladi: files=41 measured_lines=9733 duplications=2 dup_lines=124 dup_pct=1.3' < 2.0. Top duplication: backend/cmd/magmaimport/main.go:190 ~ backend/cmd/seedvolcano/main.go:92 (own code, hand-kept; not vendored/generated)."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No proprietary runtime component. Map: OSM tiles apps/src/lib/components/MapScene.svelte:172. AI: generic OpenAI-compatible endpoint, configurable base URL (config.go:71-73) and optional (cmd/server/main.go:54-62, deterministic path otherwise); no named vendor (.env.example:33, _docs/plan/06-open-questions.md:19)."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): gladiMagma/deploy/compose.yml:26-41 db postgres:16-alpine with volume; :42-49 api (Go backend) with DATABASE_URL postgres://...@db:5432/gladi (:11) and depends_on db healthy (:21-23); :50-62 web (SvelteKit node server, BE_URL http://api:8080). All server-side parts started and app wired to the DB service."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "Five numbered up/down migration pairs backend/internal/database/migrations/000001_init ... 000005_auth_settings covering the app's own tables; runner backend/internal/database/migrate.go:15-60 applies *.up.sql in order; compose.yml migrate service command [migrate]."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): backend/internal/config/config.go:52-81 only reads env with defaults, no validation; backend/cmd/server/main.go:33-40 empty DATABASE_URL just skips DB (log at :108), :95-102 empty MAGMA creds log and continue. Only log.Fatalf at main.go:37 is a DB connection failure, not a settings check. apps/src/routes/v1/[...path]/+server.ts:8 BE_URL defaulted inside a request handler."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA HTTP calls in backend/internal/source/magma.go:360/372 (login) and :448/464 (getRaw). Other own HTTP calls: source/bmkg.go:68/83 (BMKG), usecase/scenario.go:625/636 and usecase/settings.go:308/331 (AI provider). Running app constructs the client at cmd/server/main.go:96 only; frontend calls only the /v1 proxy (apps/src/routes/v1/[...path]/+server.ts:8-24)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No CI files: no .github/ in repo root or gladiMagma/, no .gitlab-ci.yml (survey ci/lint empty)."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config in the repo."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OpenTelemetry/Prometheus init; grep found none. Only log.Printf and healthz (backend/internal/delivery/http/healthz.go)."
+    }
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "cmd/magmaimport/main.go:37 and cmd/seedvolcano/main.go:38 read a snapshot under _docs/fixtures/magma/..., which is not in the submitted repo (dev seed tools only; not a K item).",
+    "Implementasi/Dokumentasi facts used only as a map of parts.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. No item changed; all six re-verified under the final rulings."
+  ]
+}

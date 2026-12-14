@@ -1,0 +1,42 @@
+{
+  "folder": "65_drive",
+  "row": 65,
+  "items": {
+    "S1": {
+      "result": "yes",
+      "previous": "yes",
+      "evidence": "rantara/deploy/docker-compose.yml:4 postgres (volume pgdata :12), :21 redis, :33 api with DATABASE_URL pointing at service postgres :46 and REDIS_URL at redis :47, depends_on healthy :38-42, :71 ml, :81 web, :94 caddy. All three server-side parts (api, ml, web) plus the DB server they use are started and wired."
+    },
+    "S3": {
+      "result": "yes",
+      "previous": "yes",
+      "evidence": "rantara/apps/api/internal/config/config.go:66-67 returns error 'DATABASE_URL wajib diisi' (bounds checks :70-80 for MAGMA_MIN_INTERVAL_SECONDS / SESSION_TTL_HOURS); rantara/apps/api/cmd/api/main.go:40-44 config.Load() at startup, logs 'config tidak valid' and os.Exit(1)."
+    },
+    "S4": {
+      "result": "yes",
+      "previous": "yes",
+      "evidence": "All MAGMA API calls of the running app are in rantara/apps/api/internal/magma (adapter.go:703/723, :922/933; auth_stakeholder.go:97/115). Non-test grep of http.NewRequestWithContext in apps/api: other hits are ML client (extraction/ml_client.go:58), web push (notify/service.go:388), loadcheck CLI (cmd/loadcheck/main.go:85, hand-run, R1), image proxy (http/geohazard_proxy.go:248, MAGMA image files, R2), LLM/SMTP/webpush testers, and testMAGMA (integration/testhook.go:122) which is registered by default (testhook.go:20) but unconditionally replaced at startup by an adapter-based tester (cmd/api/main.go:192), so the running app never calls it. Web (apps/web/src/lib/api.ts:22,57) calls only the own API; apps/ml has no MAGMA calls."
+    },
+    "K1": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Live target is docker compose on a VPS (deploy/README.md:36-53). Records in Postgres (cmd/api/main.go:49 store.Open(cfg.DatabaseURL)) on named volume pgdata (docker-compose.yml:12, :109); evidence uploads written by action/evidence.go:198 into UPLOAD_STORAGE_DIR mounted on named volume uploads (docker-compose.yml:59-61, :110). Package-level maps in apps/api are read-only allowlists/config (e.g. http/volcanoes.go:13, integration/service.go:481,510)."
+    },
+    "K3": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Toni ruling Q-B (14 Dec 2026: count only what the live deploy shows): seeded levels shown only while bearer credentials are unset; after a successful fetch the latest real row wins. Hard-coded levels in a default mock/seed mode used only before live MAGMA access is set up are not K3."
+    },
+    "K5": {
+      "result": "N/A",
+      "previous": "N/A",
+      "evidence": "No proprietary runtime component: web deps next/react/tanstack/clsx/tailwind-merge/zod only (apps/web/package.json:13-22); ml deps fastapi/uvicorn/pydantic/httpx (apps/ml/pyproject.toml); LLM is Ollama with configurable URL (compose :77); SMTP host configurable (integration/service.go:491); web push is standard VAPID. Grep for gmail|googleapis|mapbox|firebase|openai|gemini|arcgis|esri|carto|maptiler|twilio|sendgrid|supabase|sentry|aws|azure over apps, packages, db, deploy (excluding node_modules/.next): only false positives (base64.RawStdEncoding, rawSchema)."
+    }
+  },
+  "proprietary_counted": [],
+  "notes": [
+    "K3 no>yes (R13): the seed statuses are a fallback shown when MAGMA credentials are unset (standby) or the fetch fails; R13 counts unlabelled fallbacks. Borderline, not treated as labels: the 'Kesegaran data' KPI shows 'Terkini' for 15 min after seeding (fetched_at default now(); stale_after_minutes 15, seeds/0001_demo.sql:137) and only then 'Kedaluwarsa' (overview-panel.tsx:174-177), which is a freshness badge, not a sample label; the 'sesuai cakupan demo' hint (overview-panel.tsx:158) labels the volcano count card, not the statuses; the footer 'Analisis skenario tim. Bukan kanal peringatan resmi PVMBG' (overview-panel.tsx:205-206) is a general disclaimer. If Toni reads 'Kedaluwarsa' as a label, K3 returns to no.",
+    "S4 unchanged: dead duplicate MAGMA login in integration/testhook.go:109-144 is overridden at main.go:192 before the server starts (not code the running app uses); image proxy geohazard_proxy.go:248 ignored under R2.",
+    "Main session: K3 no under Toni ruling Q-B."
+  ]
+}

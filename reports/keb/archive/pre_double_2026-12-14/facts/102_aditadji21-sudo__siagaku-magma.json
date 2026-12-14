@@ -1,0 +1,193 @@
+{
+  "team": "Hamba Allah",
+  "folder": "102_aditadji21-sudo__siagaku-magma",
+  "row_original": 102,
+  "commit": "e35d9e4 2026-12-13 18:25:20 +0700",
+  "parts": [
+    {
+      "path": "backend/ + worker_entry.py",
+      "stack": "Python FastAPI (one code, two runtimes: local uvicorn or Cloudflare Python Worker)",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "Cloudflare Workers (demo); Docker image (alternative)",
+      "deploy_evidence": "wrangler.jsonc:3 main worker_entry.py, wrangler.jsonc:21-24 KV binding, wrangler.jsonc:27 crons; Dockerfile:11 uvicorn backend.app:app"
+    },
+    {
+      "path": "frontend/",
+      "stack": "vanilla JS + Leaflet (vendored), PWA service worker",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "Cloudflare Workers ASSETS binding / served by FastAPI StaticFiles locally",
+      "deploy_evidence": "wrangler.jsonc:16-20 assets directory ./frontend; backend/app.py:221-222"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "rate-limit counters per IP (never K1)",
+      "where_stored": "memory",
+      "evidence": "backend/app.py:53,65-72",
+      "ephemeral_target": true
+    },
+    {
+      "what": "cache of MAGMA data, MAGMA token, job timestamps (cache/token, never K1)",
+      "where_stored": "sqlite-file (local) / memory + Workers KV (worker)",
+      "evidence": "backend/store.py:298-299 docstring says only MAGMA data, token and job timestamps; store.py:352-364 put; store.py:400-408 persist to KV",
+      "ephemeral_target": false
+    },
+    {
+      "what": "WMS tile cache and GetFeatureInfo point cache (cache)",
+      "where_stored": "local-file / Cache API / memory",
+      "evidence": "backend/runtime.py:215-229; backend/wms.py:321,374-376",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "SQLite cache table (local mode); Workers KV key-value (worker mode)",
+    "query_evidence": [
+      "backend/store.py:356-358 INSERT OR REPLACE INTO cache",
+      "backend/store.py:371 SELECT value, fetched_at FROM cache"
+    ],
+    "schema_evidence": [
+      "backend/store.py:337-339 CREATE TABLE IF NOT EXISTS cache (key, value, fetched_at)"
+    ],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "backend/fixtures/volcano_list.json",
+      "line": 0,
+      "what": "Postman example response with ga_status values",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "only used by tests: tests/conftest.py:16, tests/test_aturan.py:17 via backend/magma.py:50-53 (docstring: only for tests); no app path loads fixtures"
+    },
+    {
+      "file": "backend/data/gunung_koordinat.json",
+      "line": 2,
+      "what": "volcano names/coordinates/elevation only, explicitly no status",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "gunung_koordinat.json:2-3 'tanpa status'; backend/domain.py:84-87 used only when cache empty, then level None -> 'Status belum tersedia' (domain.py:90,99)"
+    }
+  ],
+  "cpd": {
+    "summary_line": "102_aditadji21-sudo__siagaku-magma: files=21 measured_lines=5112 duplications=0 dup_lines=0 dup_pct=0.0",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "Cloudflare Workers platform services (Workers KV binding SIAGAKU_KV, Cache API, Cron Triggers)",
+      "used_at": "backend/runtime.py:239,249 (SIAGAKU_KV get/put); backend/runtime.py:204,228 (caches.default); worker_entry.py:27-36 (scheduled); wrangler.jsonc:21-27",
+      "required": false,
+      "optional_evidence": "",
+      "alt_in_code": "backend/runtime.py:33 MODE switch on SIAGAKU_RUNTIME; local mode uses SQLite (backend/store.py:334-343,354-361), file tile cache (backend/runtime.py:196-201,218-222) and asyncio scheduler (backend/sync.py:94-106, started at backend/app.py:36-37); Dockerfile:11 runs this portable path",
+      "alt_stated": "README.md:28-30 one code two runtimes (local: uvicorn, SQLite, httpx)",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "backend/sync.py:101-103 only logs a warning when MAGMA credentials are missing and the app keeps running; worker_entry.py:30-34 logs an error and continues; backend/magma.py:79-80 raises only inside a call (per-request), not at startup"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "backend/magma.py:83-85 POST /api/login/stakeholder",
+      "backend/magma.py:104-106 GET /api/v2/**",
+      "backend/magma.py:126-128 GET /api/public/geohazard/my-location"
+    ],
+    "single_module": "backend/magma.py (base URL from config magma.py:34-36); callers: backend/sync.py:39, backend/domain.py:240",
+    "outside_calls": []
+  },
+  "pipelines": [
+    {
+      "file": ".github/workflows/uji.yml",
+      "steps": [
+        "pytest",
+        "pip-audit",
+        "npm audit"
+      ],
+      "builds_or_deploys": false
+    }
+  ],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "wrangler.jsonc:29 observability enabled = Cloudflare Workers logs (platform logging, not metrics/tracing/error tracking init in code); no Sentry/OpenTelemetry/Prometheus in backend or frontend (grep)"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No user-created records: store holds only MAGMA data, token and job timestamps (backend/store.py:10); rate-limit counters and tile/point caches are not records."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Only table used is 'cache' (store.py:357,371) and its schema is created in code: store.py:337-339 CREATE TABLE IF NOT EXISTS cache. Workers KV is key-value (schemaless)."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Status comes only from the MAGMA cache (backend/domain.py:84). Fallback backend/data/gunung_koordinat.json:2-3 holds names/coordinates only, no status. Fixtures with ga_status are loaded only by magma.fixture (backend/magma.py:48-52), called only from tests/conftest.py:16 and tests/test_aturan.py:17; data_embed.py embeds only backend/data/*."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: files=21 measured_lines=5112 duplications=0 dup_pct=0.0 (< 2%). data_embed.py is generated by tools/embed_data.py; no duplications listed."
+    },
+    "K5": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Only proprietary family: Cloudflare Workers services (KV, Cache API, Cron). Cleared under (2): OSS/portable path wired in code: backend/runtime.py MODE switch, local mode uses SQLite (store.py) + file tile cache + asyncio scheduler (backend/app.py:33-35, sync.py:66-72), Dockerfile runs uvicorn. Basemap is OpenStreetMap (frontend/js/app.js:237)."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No docker-compose/k8s/Helm file in the repo (git ls-files: only Dockerfile, wrangler.jsonc)."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No migration files; only an inline CREATE TABLE IF NOT EXISTS for a cache table (store.py:337-339)."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Missing MAGMA settings only log a warning and the app keeps running: backend/sync.py:68-70 (start() returns after log.warning), started from lifespan backend/app.py:33-35; worker_entry.py:30-34 logs an error and continues; backend/magma.py:79-80 raises only inside a call (per request/job). No startup check that stops."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA API calls of the running app are in backend/magma.py:83 (POST login), :104 (GET v2), :126 (GET my-location), base from config magma.py:34-36. Other runtime.http_get callers: backend/wms.py:86,162 = public WMS vsi.esdm.go.id/.../map-layer/wms (wms.py:17), ignored per R3. Frontend fetches only own /api/* paths (frontend/js/app.js:125-134, papan.js:51,87,94,135); magma.esdm.go.id/storage images (sw.js:76) are image files, ignored per R2."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": ".github/workflows/uji.yml has only pytest and pip-audit/npm audit jobs; no build or deploy step."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config (.github holds only workflows/)."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No metrics/tracing/error tracking init; wrangler.jsonc:29 observability is platform logs."
+    }
+  },
+  "unlisted": [],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "BORDERLINE-S4-ASSET: frontend loads KRB map images directly from magma.esdm.go.id/storage (url_gambar in backend/data/peta_krb.json:6; used at frontend/js/papan.js:41 and frontend/js/app.js:266; cached by frontend/sw.js:76). Non-API asset, so S4 kept yes under current wording.",
+    "The Cloudflare KV store is used only as a cache (store.py:290-299); not counted anyway because the SQLite local path is wired in code.",
+    "README.md:69-72 says the Cloudflare use was reported to the committee and any requested permission would be followed up; this is not a claimed approval.",
+    "Dockerfile:5 copies requirements.txt which is not in the repo (I20/D8 territory, not checked here).",
+    "tools/digitasi/build.py:22 only holds a source URL string; no HTTP call.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. No item changed under the rulings: S4 stays yes (public WMS in wms.py ignored per R3, storage images per R2); K5 Cloudflare cleared by the wired local runtime path."
+  ]
+}

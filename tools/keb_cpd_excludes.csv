@@ -1,0 +1,5 @@
+row,exclude_regex,reason
+68,/68_ZimrionVarethos__wero/web/public/app/,Flutter web build copied by web/scripts/sync-flutter-web.cjs
+94,/94_santimelvira__geochain_magmaapi/frontend/src/(types/|constants/attribution\.ts),copied from backend by scripts/sync-contracts.mjs
+78,/78_ryanmaulanabp__GEO-GUARD/public/maplibre/,maplibre dist copied from node_modules by package.json script copy:map-worker
+107,/107_rifkyseawn__lokasiaga/public/maplibre-gl-worker\.js$,vendored MapLibre GL minified worker (third-party)

@@ -1,0 +1,218 @@
+{
+  "team": "tahu bulat dadakan",
+  "folder": "53_drive",
+  "folders": [
+    "53_drive"
+  ],
+  "row_original": 53,
+  "live_row": 52,
+  "commit": "drive/zip",
+  "parts": [
+    {
+      "path": "GeoSAGA/backend",
+      "stack": "Node 22 + TypeScript + Fastify 5 + pg (PostgreSQL)",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "Vercel (Fastify function); also Dockerfile + compose for self-host",
+      "deploy_evidence": "backend/vercel.json:3 framework fastify; backend/app.ts:12 'Vercel discovers this entrypoint'; backend/Dockerfile:19 CMD node dist/server.js; compose.yaml:2-4"
+    },
+    {
+      "path": "GeoSAGA/apps/web",
+      "stack": "React 19 + Vite 6 PWA + Leaflet",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "Vercel static (rewrites /api to geosaga-api.vercel.app)",
+      "deploy_evidence": "apps/web/vercel.json:3-12"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "GeoLearn CMS entries (articles/modules, uploaded article images as bytea), admin accounts, admin sessions, login limits",
+      "where_stored": "database",
+      "evidence": "backend/src/geolearn-store.ts:88-90 INSERT INTO geolearn.entries (image Buffer); backend/src/geolearn-admin.ts:90,106-108; backend/src/geolearn-auth.ts:28,53; pool from GEOLEARN_DATABASE_URL backend/app.ts:13, geolearn-runtime.ts:13-30",
+      "ephemeral_target": false
+    },
+    {
+      "what": "Resident (warga) accounts via Google OAuth",
+      "where_stored": "external",
+      "evidence": "backend/src/resident-auth.ts:7-20,31-33 Supabase Auth (session in HttpOnly cookie)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "Gamification XP, emergency plan, leaderboard cache (per-device)",
+      "where_stored": "browser",
+      "evidence": "apps/web/src/services/gamificationService.ts:173; apps/web/src/components/EmergencyPlanCard.tsx:102,119; apps/web/src/services/leaderboardService.ts:101",
+      "ephemeral_target": false
+    },
+    {
+      "what": "MAGMA token, API budget, report cache",
+      "where_stored": "database",
+      "evidence": "backend/src/magma/postgres-token-store.ts:19; postgres-api-budget.ts:23; postgres-report-cache.ts:21 (token/cache/rate-limit: never K1)",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL (pg; Supabase pooler in .env.example)",
+    "query_evidence": [
+      "backend/src/geolearn-store.ts:38,90,100 geolearn.entries",
+      "backend/src/geolearn-auth.ts:28,40,42,53 geolearn.admin_accounts/admin_sessions/login_limits",
+      "backend/src/magma/postgres-token-store.ts:10,19 magma_auth",
+      "backend/src/magma/postgres-api-budget.ts:23,32 magma_api_budget",
+      "backend/src/magma/postgres-report-cache.ts:12,21 magma_report_cache"
+    ],
+    "schema_evidence": [
+      "backend/migrations/001_magma_auth.sql:1 CREATE TABLE magma_auth",
+      "backend/migrations/002_magma_api.sql:1,9 magma_api_budget, magma_report_cache",
+      "backend/migrations/004_geolearn_admin.sql:3,6,13,21,27 geolearn schema + 4 tables",
+      "backend/migrations/007_report_runtime.sql:9 geosaga_report_runtime_scope"
+    ],
+    "migrations": [
+      "backend/migrations/001_magma_auth.sql",
+      "002_magma_api.sql",
+      "003_protect_magma_tables.sql",
+      "004_geolearn_admin.sql",
+      "005_geolearn_roles.sql",
+      "006_geoprofile_runtime.sql",
+      "007_report_runtime.sql"
+    ]
+  },
+  "status_data_literals": [
+    {
+      "file": "backend/src/fixtures.ts",
+      "line": 1,
+      "what": "simulation fixtures for lookup/reports, all text prefixed 'SIMULASI', dated 2026-12-01, attribution 'SIMULASI — GeoSAGA bukan kanal peringatan resmi PVMBG' (no volcano level literal; volcano: null)",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "backend/src/fixtures.ts:1-11,16-23; used only in simulation mode when no live adapter app.ts:156-158"
+    },
+    {
+      "file": "apps/web/src/data/merapiHazardGeoJSON.ts",
+      "line": 61,
+      "what": "KRB III/II/I hazard-zone geometry (static reference, not status)",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "apps/web/src/data/merapiHazardGeoJSON.ts:12,61,83,105"
+    },
+    {
+      "file": "apps/web/src/services/hazardService.ts",
+      "line": 116,
+      "what": "Level I-IV strings only as a validator of the proxy response; displayed level comes from fetched payload",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "apps/web/src/services/hazardService.ts:114-121,247-250; apps/web/src/components/LiveHazardStatusCard.tsx:311-312 renders magmaData.alert_level"
+    }
+  ],
+  "cpd": {
+    "summary_line": "53_drive: files=114 measured_lines=28032 duplications=1 dup_lines=50 dup_pct=0.2",
+    "dup_pct": 0.2,
+    "top": [
+      "typescript lines=25 tokens=116 x2: apps/web/src/utils/geolearnCsv.ts:204; apps/web/src/utils/geolearnCsv.ts:321"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "compose.yaml",
+    "services": [
+      "backend (build ./backend, GEOSAGA_MODE simulation, healthcheck)",
+      "db (postgres:17, profiles: [db], volume postgres-data)"
+    ],
+    "covers_all_server_parts": true
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "backend/src/server.ts:12-17 throws on invalid GEOSAGA_MODE/PORT; server.ts:19-23 throws 'Mode live memerlukan DATABASE_URL dan MAGMA_APP_ID.' when live mode lacks them; top-level module code run at start by backend/package.json:10 (npm start) and backend/Dockerfile:19 (CMD node dist/server.js). The Vercel entry backend/app.ts:12-31 has no such check (all settings optional there)."
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "backend/src/magma/auth.ts:92,98 login/stakeholder",
+      "backend/src/magma/reports.ts:378,396 v2 press-release (base MAGMA_BASE_URL types.ts:59)",
+      "backend/src/magma/geoprofile.ts:262,273 public geohazard my-location"
+    ],
+    "single_module": "backend/src/magma/ (folder; services.ts:10-37 is the entry the app and CLI use)",
+    "outside_calls": []
+  },
+  "pipelines": [
+    {
+      "file": ".github/workflows/ci.yml",
+      "steps": [
+        "workflow_dispatch only (ci.yml:4-5)",
+        "npm ci",
+        "npm run build (frontend) / npm test (backend)",
+        "npm audit",
+        "merge check + secret check scripts"
+      ],
+      "builds_or_deploys": false
+    }
+  ],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "grep sentry|opentelemetry|prom-client|crashlytics|glitchtip|datadog|newrelic over apps/web/src and backend/src: no hits; only console logs and /health (app.ts:79)"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Records (GeoLearn entries, admin accounts) are stored in PostgreSQL (backend/src/geolearn-runtime.ts:27; facts map geolearn-store.ts:88-90, geolearn-auth.ts:28); resident accounts in Supabase Auth (resident-auth.ts:7-20). Push endpoint backend/src/app.ts:114-122 sends immediately and keeps only a rate-limit timestamp (nextPushAt), not a record. In-memory Maps (alerts.ts:33, packs.ts:13, learn.ts:38) are caches/static catalogs."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Database used (geolearn-store.ts:38,90; postgres-token-store.ts:10; postgres-api-budget.ts:23; postgres-report-cache.ts:12) and every queried table is created in backend/migrations: 001_magma_auth.sql:1, 002_magma_api.sql:1,9, 004_geolearn_admin.sql:6,13,21,27, 007_report_runtime.sql:9."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Level strings in apps/web/src/services/hazardService.ts:48-50,117-119 are only a type/validator of the fetched payload; LiveHazardStatusCard.tsx:24-25 only maps a level to a badge class. Other level mentions are glossary/quiz text (glossaryData.ts:235-251, geoLearnModules.ts:142-187). Backend fixtures (backend/src/fixtures.ts) carry no volcano level and are labelled SIMULASI. Grep over apps/web/src found no hard-coded current level for a named volcano."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "53_drive: files=114 measured_lines=28032 duplications=1 dup_lines=50 dup_pct=0.2 (< 2%). Top: apps/web/src/utils/geolearnCsv.ts:204 and :321 (own code, 25 lines)."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Grep for arcgisonline|cartocdn|mapbox|maptiler|googleapis|firebase|openai|gemini|anthropic|twilio|sendgrid|onesignal|smtp.gmail over apps/web/src, apps/web/public, index.html, vite.config.ts, backend/src, backend/app.ts: only Google Fonts (index.html:14,17, not counted), fcm.googleapis.com as a Web Push endpoint allowlist (alert-push.ts:20; push uses open VAPID standard), and OSM tiles (HazardMap.tsx:49). Supabase Auth is open source and optional (resident-auth.ts:11)."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): The app uses a PostgreSQL server for user/operator records (GeoLearn CMS entries, admin accounts: backend/src/geolearn-runtime.ts:13-30 Pool from GEOLEARN_DATABASE_URL, used by backend/app.ts:13 and backend/src/server.ts:42). compose.yaml:13-15 puts the db service behind profiles: [\"db\"], and the backend service (compose.yaml:2-7) gets only GEOSAGA_MODE: simulation: no DATABASE_URL/GEOLEARN_DATABASE_URL and no depends_on, so it is not connected to the db."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "Seven numbered SQL migrations backend/migrations/001_magma_auth.sql:1 ... 007_report_runtime.sql:9 for all tables the app queries; run by backend/src/magma-auth-cli.ts:22-30 (001-003) and backend/src/geolearn-cli.ts:41-44 (004-005). 006/007 are applied by hand per backend/.env.example comments."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): backend/src/server.ts:14-17 throws 'Konfigurasi GEOSAGA_MODE atau PORT tidak valid.' and server.ts:21-23 throws 'Mode live memerlukan DATABASE_URL dan MAGMA_APP_ID.' at module start (Docker CMD backend/Dockerfile:18). The live Vercel entry backend/app.ts also validates at module start: app.ts:30 geoLearnOrigin() throws on an invalid GEOLEARN_ADMIN_ORIGIN (backend/src/geolearn-runtime.ts:7-8), app.ts:31 residentAuthConfig() throws on an invalid Supabase setting (backend/src/resident-auth.ts:14-17), app.ts:13 geoLearnPool() throws when TLS verification is disabled (geolearn-runtime.ts:19)."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA API calls of the running app are in backend/src/magma/: auth.ts:92 (login/stakeholder), reports.ts:378 and geoprofile.ts:262 (base MAGMA_BASE_URL types.ts:59); app entries use them via magma/services.ts (backend/app.ts:8,26-28; server.ts:3,44). geomap-tile-plan.ts:3 is the public WMS (R3, ignored). Grep of esdm/vsi/magma URLs over apps/web/src, apps/web/public, backend/src, backend/app.ts, scripts: no other caller; frontend calls only the own proxy."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": ".github/workflows/ci.yml:4-5 workflow_dispatch only; steps npm ci / npm run build / npm test / npm audit (ci.yml:40-42) with no artifact upload, release or deploy step."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": ".github contains only workflows/ci.yml; no dependabot.yml or renovate config found."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OpenTelemetry/Prometheus/Crashlytics init in backend/src or apps/web/src (grep, no hits); only console logs and /health app.ts:79."
+    }
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "BORDERLINE-S1-ONE: a default `docker compose up` starts only the backend service, because db is gated by profiles: [\"db\"] (compose.yaml:15); the backend service is not wired to the db (no DATABASE_URL, no depends_on) and runs in simulation mode. Counted as yes because the compose file lists the only server-side part and its Postgres database.",
+    "Google sign-in for residents is a Google OAuth provider configured inside Supabase Auth; own code only calls Supabase (resident-auth.ts:31-33) and the feature is optional (resident-auth.ts:10 returns undefined when unset; app.ts:80 mounts only if configured). Not listed as a proprietary component.",
+    "Deployed backend entry backend/app.ts runs buildApp('simulation', ...) with all DB adapters optional; S3 validation exists only in src/server.ts (Docker/npm start path).",
+    "Submitted AGENTS.md / GeoSAGA_Master_Project_Instruction.md address the team's own AI tooling, not graders: no PROMPT-INJECTION.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed S1:yes>no. S1 yes->no by R7: the app uses a Postgres server but compose puts it behind an optional profile and the backend service is not wired to it (no connection URL)."
+  ]
+}

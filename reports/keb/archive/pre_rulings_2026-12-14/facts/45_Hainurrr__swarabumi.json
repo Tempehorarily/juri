@@ -1,0 +1,52 @@
+{
+  "team": "Beduaan Maha", "folder": "45_Hainurrr__swarabumi", "row_original": 45, "live_row": 44, "commit": "2082cc0 2026-12-13 21:28:28 +0700",
+  "parts": [
+    {"path": ".", "stack": "PHP Laravel 12 + Blade/Alpine/Vite", "role": "fullstack", "server_side": true, "deploy_target": "Heroku (heroku-php-apache2)", "deploy_evidence": "Procfile:1"},
+    {"path": "hf-tts-space", "stack": "Python FastAPI + transformers", "role": "backend", "server_side": true, "deploy_target": "Hugging Face Space (docker sdk)", "deploy_evidence": "hf-tts-space/Dockerfile:1; hf-tts-space/README.md:5 (sdk: docker)"}
+  ],
+  "user_state": [
+    {"what": "TTS audio cache (text_hash -> base64 audio)", "where_stored": "database", "evidence": "app/Services/LocalAiAudioService.php:432 (AudioCache updateOrCreate)", "ephemeral_target": false},
+    {"what": "MAGMA response cache + stale backup, token, rate-limit markers", "where_stored": "database", "evidence": "app/Services/MagmaApiService.php:1230-1231 (Cache::put); .env.example CACHE_STORE=database", "ephemeral_target": false}
+  ],
+  "database": {"used": true, "engine": "PostgreSQL (sqlite option)", "query_evidence": ["app/Services/LocalAiAudioService.php:253 AudioCache::query()->where('text_hash')", "app/Models/AudioCache.php:12 table audio_caches", ".env.example CACHE_STORE=database, SESSION_DRIVER=database, QUEUE_CONNECTION=database"], "schema_evidence": ["database/migrations/2026_12_10_112158_create_audio_caches_table.php:14", "database/migrations/0001_01_01_000001_create_cache_table.php", "database/migrations/0001_01_01_000000_create_users_table.php (sessions)"], "migrations": ["database/migrations/2026_12_10_112158_create_audio_caches_table.php (own)", "0001_01_01_000000/1/2 (Laravel defaults)"]},
+  "status_data_literals": [
+    {"file": "resources/data/magma_snapshots/volcano_var.json (and other snapshot JSONs)", "line": 0, "what": "archived MAGMA responses incl. volcano levels", "shown_as_current": false, "fetch_overrides": true, "evidence": "Used only in staleFallback when API unreachable and stale cache empty (app/Services/MagmaApiService.php:1263-1282), dated SNAPSHOT_CAPTURED_AT (:62), banner 'Data Arsip / Fallback ... (arsip <date>)' resources/views/layouts/app.blade.php:84, dashboard/index.blade.php:68-75. Failure fallback -> I13 territory, not K3."},
+    {"file": "tests/Fixtures/magma/*.json", "line": 0, "what": "mock fixtures with levels used when MAGMA_USE_MOCK=true", "shown_as_current": false, "fetch_overrides": true, "evidence": "Mock mode is a config switch (config/services.php magma.use_mock default false); when on, layout shows banner 'DATA SIMULASI, bukan informasi resmi' resources/views/layouts/app.blade.php:67-69. .env.example sets MAGMA_USE_MOCK=true (dev template)."},
+    {"file": "config/swarabumi_fallback.php", "line": 44, "what": "broadcast templates per level 1-4 with {level} placeholders", "shown_as_current": false, "fetch_overrides": true, "evidence": "Templates only; actual status/level slot-filled from data, not literal current status."}
+  ],
+  "cpd": {"summary_line": "45_Hainurrr__swarabumi: files=36 measured_lines=8757 duplications=4 dup_lines=164 dup_pct=1.9", "dup_pct": 1.9, "top": ["app/Services/MagmaApiService.php:351 <-> :614 (26 lines)", "app/Services/DisasterEducationService.php:168 <-> LocalAiAudioService.php:758 (24 lines)", "HoaxCheckerService.php:1074 <-> MagmaApiService.php:1018 (17 lines)", "DisasterEducationService.php:114 <-> LocalAiAudioService.php:714 (15 lines)"], "vendored_or_generated_in_top": []},
+  "proprietary": [
+    {"family": "Groq (LLM API)", "used_at": "app/Services/DisasterEducationService.php:185; app/Services/LocalAiAudioService.php:775", "required": false, "optional_evidence": "app/Services/DisasterEducationService.php:117-121 and LocalAiAudioService.php:717-718: missing api key -> fallback_reason missing_api_key, deterministic fallback", "alt_in_code": "OpenAI-compatible base URL configurable: config/services.php groq.base_url = env('AI_BASE_URL'); DisasterEducationService.php:124", "alt_stated": "", "approval_claimed": "", "counted": false},
+    {"family": "Hugging Face Inference API (router.huggingface.co)", "used_at": "app/Services/LocalAiAudioService.php:326-344", "required": false, "optional_evidence": "app/Services/LocalAiAudioService.php:316-324: no token -> audioFallbackResult (browser Web Speech fallback)", "alt_in_code": "Self-hosted open-source TTS space wired via HF_TTS_SPACE_URL: LocalAiAudioService.php:307-314; hf-tts-space/app.py (FastAPI + facebook/mms-tts)", "alt_stated": "", "approval_claimed": "", "counted": false}
+  ],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "app/Providers/AppServiceProvider.php:22-27 only forces https; bootstrap/app.php no env checks; config/services.php uses defaults; hf-tts-space/app.py:177 secret optional per request. Missing keys handled per request with fallbacks."},
+  "magma_client": {"magma_call_sites": ["app/Services/MagmaApiService.php:390 (public geohazard my-location)", "app/Services/MagmaApiService.php:535 (login stakeholder)", "app/Services/MagmaApiService.php:740 (v2 data endpoints)"], "single_module": "app/Services/MagmaApiService.php (singleton, AppServiceProvider.php:16)", "outside_calls": []},
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "no sentry/otel/prometheus in composer.json, package.json, hf-tts-space/requirements.txt, app/, config/"},
+  "mistakes_checked": {
+    "K1": {"result": "N/A", "evidence": "No user-created data kept. Routes (routes/web.php) are read/translate/check endpoints; only writes are caches in DB (AudioCache, LocalAiAudioService.php:432; Cache::put MagmaApiService.php:1230). Caches are never K1."},
+    "K2": {"result": "no", "evidence": "AudioCache queried (LocalAiAudioService.php:253) and table created in database/migrations/2026_12_10_112158_create_audio_caches_table.php:14; cache/sessions/jobs tables from Laravel default migrations present."},
+    "K3": {"result": "no", "evidence": "Snapshot JSONs used only on fetch failure with empty stale cache (MagmaApiService.php:1263-1282), dated (:62) and bannered (layouts/app.blade.php:84). Mock fixtures only under MAGMA_USE_MOCK with 'DATA SIMULASI' banner (layouts/app.blade.php:67-69). Main path fetches MAGMA (MagmaApiService.php:740)."},
+    "K4": {"result": "no", "evidence": "CPD: files=36 measured_lines=8757 duplications=4 dup_lines=164 dup_pct=1.9 (< 2.0). Top: MagmaApiService.php:351 <-> :614, own code; no vendored/generated file in top."},
+    "K5": {"result": "no", "evidence": "Groq: optional (DisasterEducationService.php:117-121) and OpenAI-compatible base URL configurable (config/services.php AI_BASE_URL). Hugging Face Inference: optional (LocalAiAudioService.php:316-324) and self-hosted alternative wired (LocalAiAudioService.php:307-314, hf-tts-space/). Base map is OSM (volcano-map.js:187). None counted."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No docker-compose / k8s in repo; only hf-tts-space/Dockerfile and Procfile."},
+    "S2": {"result": "yes", "evidence": "Own migration database/migrations/2026_12_10_112158_create_audio_caches_table.php:14 for table audio_caches used at LocalAiAudioService.php:253/432; plus Laravel default migrations for cache/sessions/jobs."},
+    "S3": {"result": "no", "evidence": "No startup validation: AppServiceProvider.php:22-27 and bootstrap/app.php have no required-setting check; missing keys handled per request (DisasterEducationService.php:118, LocalAiAudioService.php:316)."},
+    "S4": {"result": "yes", "evidence": "All MAGMA HTTP calls in app/Services/MagmaApiService.php (:390, :535, :740) via getBaseUrl() (:77); grep of app/, resources/, routes/, config/, hf-tts-space/ shows no other own file calling the MAGMA host. resources/js/config/wms-layers.js:1,154,270 are public WMS tiles/GetLegendGraphic (ignored); HoaxCheckerService.php:1179 is only a reference link string."},
+    "S5": {"result": "no", "evidence": "No .github/workflows or other CI file in repo."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No Sentry/OpenTelemetry/Prometheus in manifests or code."}
+  },
+  "unlisted": [],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "BORDERLINE-S2-SINGLE: the only own (non-default) migration is one file, 2026_12_10_112158_create_audio_caches_table.php; scored yes by current wording.",
+    "BORDERLINE-S4-ASSET: frontend fetches WMS GetLegendGraphic JSON from vsi.esdm.go.id (resources/js/config/wms-layers.js:154,270); treated as part of public WMS, not an API call.",
+    ".env.example sets MAGMA_USE_MOCK=true while config default is false; mock mode is clearly bannered as simulation.",
+    "Heroku target has ephemeral disk but all state is in the configured DB (pgsql)."
+  ]
+}

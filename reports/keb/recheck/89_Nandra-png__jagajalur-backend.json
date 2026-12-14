@@ -1,0 +1,42 @@
+{
+  "folder": "89_Nandra-png__jagajalur-backend",
+  "row": 89,
+  "items": {
+    "S1": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "find over both repos: no compose/k8s/Helm/Dockerfile; backend repo holds only README.md."
+    },
+    "S3": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "frontend/src/lib/session.ts:20-26 getSecret() and src/lib/crypto.ts:7-14 getKeyMaterial() throw only when called (session.ts:32 signing, crypto.ts:52-53 phone encryption), i.e. inside a request; no instrumentation.ts, no env schema run at boot; next.config.ts has no check."
+    },
+    "S4": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "grep for magma.esdm.go.id / vsi.esdm.go.id / esdm.go.id over src and scripts: no hits. The submitted code makes no MAGMA API call (frontend talks only to BACKEND_URL, src/lib/backend/client.ts:56); the backend that would call MAGMA was not submitted, so there is no MAGMA client module to credit."
+    },
+    "K1": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Records (trips, decisions, alerts) live in the in-memory store (src/lib/store.ts globalThis store) only in demo mode when BACKEND_URL is empty (src/lib/backend/client.ts:15-20); the documented default .env.example BACKEND_URL=http://127.0.0.1:4000 sends writes to the external API (client.ts:56). Deploy target unknown and no deploy config, so the live mode cannot be shown to be the in-memory one."
+    },
+    "K3": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Toni ruling Q-B (14 Dec 2026: count only what the live deploy shows): demo fallback only when BACKEND_URL is empty. Hard-coded levels in a default mock/seed mode used only before live MAGMA access is set up are not K3."
+    },
+    "K5": {
+      "result": "N/A",
+      "previous": "N/A",
+      "evidence": "No proprietary runtime component: maplibre-gl with tiles.openfreemap.org (open), EOX Sentinel-2 and s3.amazonaws.com public terrain tiles (src/middleware.ts:19,21); an open OSM-based basemap is used, which clears any imagery layer anyway. No SMS/email/AI SDK in package.json or src (grep nodemailer/twilio/fonnte/whatsapp: none)."
+    }
+  },
+  "proprietary_counted": [],
+  "notes": [
+    "K3 no>yes by R13: the demo-seed level is a fallback (BACKEND_URL empty) and reaches the Rombongan registration screen and the trip card with only a MAGMA/PVMBG credit and time stamp, no sample label on those screens; the label exists only on the Papan board. Borderline: the card is a frozen snapshot by design and the documented default sets BACKEND_URL, but R13 counts fallbacks and ignores time stamps/credits.",
+    "K1 kept no: R11 has no fallback clause; in-memory storage applies only in demo mode and the documented default points at the external backend (not submitted, PARTIAL-SOURCE).",
+    "Main session: K3 no under Toni ruling Q-B."
+  ]
+}

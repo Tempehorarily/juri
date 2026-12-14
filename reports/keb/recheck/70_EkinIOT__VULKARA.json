@@ -1,0 +1,11 @@
+{"folder": "70_EkinIOT__VULKARA", "row": 70,
+ "items": {
+   "S1": {"result": "no", "previous": "no", "evidence": "No docker-compose/k8s/Helm file anywhere in the repo (root listing: backend, docs, web, .env.example, README.md; grep for compose/Dockerfile/Procfile found nothing)."},
+   "S3": {"result": "yes", "previous": "yes", "evidence": "backend/app/config.py:78-80 raises RuntimeError('APP_SECRET_KEY wajib diisi di luar APP_ENV=dev'); config.py:86-87 raises on invalid MAGMA_MODE; config.py:88-92 refuses mock outside dev; load_settings() runs at startup in create_app backend/app/main.py:49, via app_factory main.py:96-97 (uvicorn --factory). Stops startup with a message (R8)."},
+   "S4": {"result": "no", "previous": "no", "evidence": "The running app makes no MAGMA API call at all: LiveMagmaClient.fetch only raises MagmaNotConfigured ('belum diimplementasikan', backend/app/magma_client.py:112-117); no http(s) URL or httpx call to a MAGMA host in any .py/.js/.html. No outside calling file exists, but there is no MAGMA client to credit."},
+   "K1": {"result": "no", "previous": "no", "evidence": "User/operator records are SQLAlchemy tables (backend/app/models.py) via DATABASE_URL (backend/app/config.py:94-98, default local SQLite file); no deploy config in repo, deploy target unknown, and no in-memory record storage (R11: unknown target, only in-memory can make K1 yes)."},
+   "K3": {"result": "no", "previous": "no", "evidence": "Only volcano levels are fictional 'Gunung Contoh' in backend/app/fixtures/magma_mock.json used in mock mode; every page loads web/js/layout.js which shows a visible banner 'SIMULASI. Gunung dan rekomendasi di halaman ini fiktif, bukan data MAGMA.' and '(data simulasi)' when mode is mock (web/js/layout.js:62-70). Labelled, so not K3. web/js/data-contoh.js holds notification-chain statuses, not volcano status."},
+   "K5": {"result": "N/A", "previous": "N/A", "evidence": "No proprietary runtime component: grep of .py/.js/.html/.md for google/mapbox/esri/carto/firebase/openai/gemini/twilio/smtp found nothing; docs/KOMPONEN.md:61 states no online map, notification service or third-party dataset."}
+ },
+ "proprietary_counted": [],
+ "notes": ["No item changed under the rulings."]}

@@ -1,0 +1,59 @@
+{
+  "team": "Nomor Model: BS154", "folder": "75_dennis-ny__vulkas", "row_original": 75, "commit": "db974d7 2026-12-13 23:32:46 +0700",
+  "parts": [
+    {"path": "apps/api", "stack": "Bun + Hono + Prisma (PostgreSQL)", "role": "backend", "server_side": true, "deploy_target": "self-hosted VPS via docker compose (compose.prod.yaml + compose.traefik.yaml)", "deploy_evidence": ".github/workflows/deploy-dev.yml:32 docker compose -f compose.prod.yaml -f compose.traefik.yaml --profile vpn up -d --build; apps/api/Containerfile prod stage"},
+    {"path": "apps/web", "stack": "Astro 5 static + React + MapLibre, served by Caddy (gateway)", "role": "frontend", "server_side": false, "deploy_target": "same VPS, gateway container", "deploy_evidence": "compose.prod.yaml gateway service, apps/web/Containerfile prod"},
+    {"path": "packages/shared", "stack": "TypeScript workspace library", "role": "other", "server_side": false, "deploy_target": "bundled", "deploy_evidence": "package.json workspace"},
+    {"path": "mobile", "stack": "Capacitor 7 Android wrapper of hosted URL", "role": "mobile", "server_side": false, "deploy_target": "APK (manual)", "deploy_evidence": "mobile/package.json, mobile/scripts/apply-android-overlay.mjs"}
+  ],
+  "user_state": [
+    {"what": "citizen devices, circles, members, locations, safety statuses, operators, sessions, recommendations, assignments, agency tasks, audit logs", "where_stored": "database", "evidence": "apps/api/src/app.ts:53 createPrismaCitizenStore(); routes/circles/routes.ts:138-139, routes/operator/auth.ts:49, routes/operator/pic.ts:285, routes/operator/pic-ops.ts:323 all default to createPrisma*Store; db.ts PrismaClient (postgresql)", "ephemeral_target": false},
+    {"what": "broadcast-all flag per drill id (not a record)", "where_stored": "memory", "evidence": "apps/api/src/routes/operator/radar-store.ts:20 module Set broadcastAllDrillIds; drills themselves stored via Prisma (createPrismaOperatorRadarStore)", "ephemeral_target": false}
+  ],
+  "database": {"used": true, "engine": "PostgreSQL (Prisma; Neon in prod per .env.example comment)",
+    "query_evidence": ["apps/api/src/db.ts:6 new PrismaClient", "apps/api/src/routes/circles/store.ts:180 createPrismaCircleStore"],
+    "schema_evidence": ["apps/api/prisma/schema.prisma: 27 models", "27 CREATE TABLE across migrations (matches 27 @@map tables)"],
+    "migrations": ["apps/api/prisma/migrations/20261211154500_init/migration.sql", "apps/api/prisma/migrations/20261213000100_agency_tasks/migration.sql", "apps/api/Containerfile prod CMD runs bunx prisma migrate deploy"]},
+  "status_data_literals": [
+    {"file": "docs/MAGMA - OPEN API v2 (Public).postman_collection.json", "line": 0, "what": "MAGMA example responses used as SNAPSHOT LOKAL data (volcano list/status)", "shown_as_current": false, "fetch_overrides": true, "evidence": "Used without credentials (worker/sync-worker.ts:238-240, Q-B) and as fallback on live failure in volcano3d/service.ts:337-348 with meta.mode 'SNAPSHOT LOKAL', which the 3D page shows as a visible badge: Volcano3dPage.tsx:647-648 dataMode -> AttributionFooter (1031/1067/1510) -> shared/AttributionFooter.tsx:122 'SNAPSHOT LOKAL'"},
+    {"file": "apps/web/src/components/volcano3d/Volcano3dPage.tsx", "line": 65, "what": "LEVEL_GROUPS label list (level -> name), not status data", "shown_as_current": false, "fetch_overrides": true, "evidence": "Volcano3dPage.tsx:65-70 label map; education simulation levels labelled 'SIMULASI LATIHAN EVAKUASI — BUKAN KEJADIAN NYATA' (Volcano3dEducationPlayer.tsx:127)"}
+  ],
+  "cpd": {"summary_line": "75_dennis-ny__vulkas: files=171 measured_lines=68983 duplications=30 dup_lines=1482 dup_pct=2.1", "dup_pct": 2.1,
+    "top": ["pic-ops.ts:224 <-> pic.ts:215 (49 lines)", "pic-store.ts:891 <-> pic-store.ts:1628 (44 lines)", "events/routes.ts:77 <-> :156 (37 lines)", "api risk/risk-engine.ts:78 <-> web lib/circle-api.ts:352 (35 lines, hand-kept copy across parts)", "pic-store.ts:855 <-> :1593 (33 lines)"],
+    "vendored_or_generated_in_top": []},
+  "proprietary": [
+    {"family": "Firebase (FCM push, Android firebase-messaging)", "used_at": "apps/api/src/push/fcm.ts:174; mobile/scripts/apply-android-overlay.mjs:106", "required": false, "optional_evidence": "apps/api/src/push/fcm.ts:50-60 readFcmConfigFromEnv returns null when FCM_PROJECT_ID etc. unset; .env.example says leave empty, Web Push VAPID keeps working", "alt_in_code": "Web Push VAPID (RFC 8030, web-push lib) apps/api/src/push/vapid.ts:99-100", "alt_stated": "", "approval_claimed": "", "counted": false},
+    {"family": "Esri ArcGIS World Imagery tiles", "used_at": "apps/web/src/components/volcano3d/map3d-config.ts:48", "required": false, "optional_evidence": "one basemap in a switcher", "alt_in_code": "map3d-config.ts:12-44 OSM, OpenTopoMap and Sentinel-2 cloudless basemaps in the same switcher", "alt_stated": "", "approval_claimed": "", "counted": false},
+    {"family": "LLM API (OpenAI-compatible cloud provider)", "used_at": "apps/api/src/llm/client.ts:377", "required": false, "optional_evidence": "llm/client.ts:293-318 provider 'none' when LLM_BASE_URL empty (heuristic parser)", "alt_in_code": "OpenAI-compatible base URL configurable (Ollama/vLLM), .env.example names Ollama/vLLM", "alt_stated": ".env.example Ollama / vLLM", "approval_claimed": "", "counted": false}
+  ],
+  "compose": {"path": "compose.yaml; compose.prod.yaml; compose.traefik.yaml", "services": ["api", "web (dev) / gateway (prod)", "vpn (profile)"], "covers_all_server_parts": false},
+  "config_validation": {"found": true, "evidence": "apps/api/src/magma/client.ts:162-167 normalizeBaseUrl throws 'MAGMA_BASE_URL harus menggunakan protokol https:' (and new URL() throws on invalid); runs at startup: app.ts route registration -> volcano3d/routes.ts:20-21 createVolcano3dService() default arg -> volcano3d/service.ts:286 getMagmaClient() -> client.ts:735-737 createMagmaClient -> :182 normalizeBaseUrl; uncaught at module load so the server does not start. Covers one setting only."},
+  "magma_client": {"magma_call_sites": ["apps/api/src/magma/client.ts:368 login fetch", "apps/api/src/magma/client.ts:555 data fetch (apiV2/publicJson via officialUrl :634/:665/:674)"], "single_module": "apps/api/src/magma/ (client.ts + whitelist.ts); callers worker/sync-worker.ts:230, volcano3d/service.ts:286, risk/geohazard-cache.ts:148 use getMagmaClient()", "outside_calls": []},
+  "pipelines": [{"file": ".github/workflows/deploy-dev.yml", "steps": ["git reset to origin/dev on self-hosted runner", "docker compose ... up -d --build", "health check", "image prune"], "builds_or_deploys": true}],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "no Sentry/OpenTelemetry/prom-client/Crashlytics in any manifest or source (grep); only logs and /api/health"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "All user records go through Prisma stores by default (app.ts:53, circles/routes.ts:138-139, operator/auth.ts:49, pic.ts:285, pic-ops.ts:323, citizen/routes.ts:217); createMemory* stores are for tests only. radar-store.ts:20 broadcastAllDrillIds is a per-drill flag, not a record (drills persisted via Prisma)."},
+    "K2": {"result": "no", "evidence": "Prisma schema.prisma 27 models and 27 CREATE TABLE in prisma/migrations/*/migration.sql cover every table used."},
+    "K3": {"result": "no", "evidence": "No volcano level literals in own code/data (grep of apps/packages). Postman-collection snapshot levels appear only without credentials (sync-worker.ts:238-240, Q-B) or as volcano3d fallback with a visible 'SNAPSHOT LOKAL' badge on the same screen (service.ts:337-348 snapshotMeta -> Volcano3dPage.tsx:647 -> AttributionFooter.tsx:122). Volcano3dPage.tsx:65-70 is a label map; edu simulation labelled (Volcano3dEducationPlayer.tsx:127)."},
+    "K4": {"result": "yes", "evidence": "CPD: files=171 measured_lines=68983 dup_lines=1482 dup_pct=2.1 (>= 2.0; 2.15 exact). Top duplication pic-ops.ts:224 <-> pic.ts:215 (49 lines), own hand-written code; no vendored/generated file in the top list; api risk-engine.ts:78 <-> web circle-api.ts:352 is a hand-kept copy across parts."},
+    "K5": {"result": "no", "evidence": "Proprietary components exist (Firebase FCM, Esri imagery, cloud LLM) but none counted: FCM optional (fcm.ts:50-60) with Web Push VAPID wired (vapid.ts); Esri in switcher with OSM/OpenTopoMap/Sentinel-2 (map3d-config.ts:12-48); LLM optional and OpenAI-compatible configurable base URL (llm/client.ts:293-318), Ollama/vLLM named in .env.example."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "compose.yaml / compose.prod.yaml / compose.traefik.yaml start api + web/gateway (+ optional vpn) but no PostgreSQL service; app uses a Postgres server via DATABASE_URL (schema.prisma:6-9, Neon per .env.example). R7: DB server must be started by compose."},
+    "S2": {"result": "yes", "evidence": "apps/api/prisma/migrations/20261211154500_init/migration.sql and 20261213000100_agency_tasks/migration.sql (27 tables); applied by apps/api/Containerfile prod CMD 'bunx prisma migrate deploy'."},
+    "S3": {"result": "yes", "evidence": "apps/api/src/magma/client.ts:162-167 hand-written check throws on non-https/invalid MAGMA_BASE_URL; reached at startup via app.ts -> createVolcano3dRoutes() (volcano3d/routes.ts:20-21) -> createVolcano3dService (service.ts:286 getMagmaClient) -> createMagmaClient (client.ts:182); uncaught at module load so the server stops with the message. R8: hand-written check rejecting an invalid value counts even with defaults. Only one setting is checked."},
+    "S4": {"result": "yes", "evidence": "Only apps/api/src/magma/client.ts performs MAGMA HTTP calls (:368 login, :555 data, URLs from whitelist.ts officialUrl). grep of vsi.esdm.go.id/magma.esdm.go.id/MAGMA_BASE_URL in own code: only client.ts:19/183 plus web href links (CircleDetailAndSimScreens.tsx:411, Volcano3dInspector.tsx:503/737, not API calls). Callers sync-worker.ts:230, volcano3d/service.ts:286, geohazard-cache.ts:148 use getMagmaClient()."},
+    "S5": {"result": "yes", "evidence": ".github/workflows/deploy-dev.yml:32 'docker compose -f compose.prod.yaml -f compose.traefik.yaml --profile vpn up -d --build' on self-hosted runner (build + deploy step)."},
+    "S6": {"result": "no", "evidence": "no .github/dependabot.yml or renovate config (find)."},
+    "S7": {"result": "no", "evidence": "no Sentry/OpenTelemetry/Prometheus/Crashlytics init in code or manifests (grep); health route and logs do not count."}
+  },
+  "unlisted": [],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "S3 rests on a single-setting check (MAGMA_BASE_URL protocol) inside the MAGMA client factory, reached at startup through the eager volcano3d route construction; borderline in spirit, yes by R8 wording.",
+    "K3: 'SNAPSHOT LOKAL' badge treated as a visible snapshot/offline label (clears R13 fallback). Geohazard my-location falls back to the Postman snapshot on upstream failure (risk/geohazard-cache.ts:146-160); its payload is hazard-zone info, not a status level reading on the main screen as far as read.",
+    "ProtonVPN via gluetun (compose.prod.yaml vpn profile, MAGMA_HTTP_PROXY optional in client.ts:199-203) is network infrastructure, optional in code; not a K5 runtime component.",
+    "Neon is reached via standard Postgres connection string: not proprietary. AWS terrain tiles (dem.ts:6) are open data."
+  ]
+}

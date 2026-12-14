@@ -1,0 +1,72 @@
+{
+  "team": "IsoTuruSangar",
+  "folder": "34_Kafiii0__Geonerva",
+  "row_original": 34,
+  "live_row": 33,
+  "commit": "04a0c04 2026-12-13 23:41:02 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python FastAPI + SQLite + networkx", "role": "backend", "server_side": true, "deploy_target": "Vercel (fastapi service, serverless function)", "deploy_evidence": "vercel.json:13-17 services.backend framework fastapi entrypoint app/main.py; vercel.json:20 /api/(.*) -> backend"},
+    {"path": "frontend", "stack": "React 19 + Vite + TypeScript + maplibre-gl", "role": "frontend", "server_side": false, "deploy_target": "Vercel (vite static)", "deploy_evidence": "vercel.json:5-11 services.frontend framework vite"}
+  ],
+  "user_state": [
+    {"what": "User-created road-closure scenarios (name + blocked edge ids), created by POST /api/scenarios and read back later by id in /route, /scenarios, /scenarios/{id}/isolation", "where_stored": "sqlite-file", "evidence": "backend/app/api/routes.py:229-244 -> backend/app/services/nerva_shadow.py:49-60 INSERT INTO scenarios; DB path backend/app/config.py:36-42 = /tmp/geonerva.db when VERCEL env is set; backend/app/main.py:25 Database(...) at startup", "ephemeral_target": true},
+    {"what": "magma_cache, magma_auth_state, volcano_directory, volcano_networks tables (upstream cache, token, OSRM-generated network cache)", "where_stored": "sqlite-file", "evidence": "backend/app/storage/database.py:27-72; backend/app/services/volcano_network.py:69,85", "ephemeral_target": true}
+  ],
+  "database": {
+    "used": true,
+    "engine": "SQLite (file)",
+    "query_evidence": ["backend/app/services/nerva_shadow.py:52 INSERT INTO scenarios", "backend/app/services/nerva_shadow.py:74-76 SELECT ... FROM scenarios", "backend/app/services/volcano_network.py:69 SELECT ... FROM volcano_networks"],
+    "schema_evidence": ["backend/app/storage/database.py:23-72 CREATE TABLE IF NOT EXISTS magma_cache, magma_auth_state, scenarios, volcano_directory, volcano_networks, run by Database.__init__ (line 11) at app startup (main.py:25)"],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {"file": "frontend/src/components/LandingPage.tsx", "line": 121, "what": "Default counts Siaga 3 / Waspada 24 / total 69 volcanoes (`?? 3`, `?? 24`, `?? 69`) on landing page", "shown_as_current": true, "fetch_overrides": true, "evidence": "LandingPage.tsx:120-122 used only while `directory` (App.tsx:151, fetched from /api/magma/volcanoes) is null, i.e. before load or on fetch failure; replaced by MAGMA counts when loaded. Fallback/loading default, not K3 (I13 territory)."},
+    {"file": "backend/app/services/magma_client.py", "line": 32, "what": "STATUS_LABEL_MAP level number -> label (Level I-IV)", "shown_as_current": false, "fetch_overrides": true, "evidence": "Static label map, not a status value"}
+  ],
+  "cpd": {
+    "summary_line": "34_Kafiii0__Geonerva: files=24 measured_lines=7393 duplications=3 dup_lines=47 dup_pct=0.6",
+    "dup_pct": 0.6,
+    "top": [
+      "python lines=10 tokens=102 x2: backend/app/services/external_hazards.py:72; backend/app/services/live_route.py:45",
+      "python lines=9 tokens=120 x2: backend/app/services/volcano_network.py:54; backend/app/storage/study_data.py:26",
+      "python lines=5 tokens=101 x2: backend/app/services/live_route.py:41; backend/app/services/volcano_network.py:18"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {"family": "Esri/ArcGIS (World Imagery + reference label tiles)", "used_at": "frontend/src/components/MerapiMap.tsx:140,148", "required": false, "optional_evidence": "", "alt_in_code": "OSM basemap source/layer frontend/src/components/MerapiMap.tsx:152-157,173-181; layer switcher MerapiMap.tsx:854-863 toggled by button MerapiMap.tsx:974-977", "alt_stated": "README.md:119 'Esri World Imagery (proprietary, dengan OpenStreetMap sebagai alternatif)'", "approval_claimed": "", "counted": false}
+  ],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "backend/app/config.py:8-45 pydantic BaseSettings, but every field has a default (magma_api_base_url default \"\" line 20); only range constraints (ge=3 etc.) on numeric fields with defaults; no required setting stops startup."},
+  "magma_client": {
+    "magma_call_sites": ["backend/app/services/magma_client.py:353-363 login", "backend/app/services/magma_client.py:542-543 volcano list", "backend/app/services/magma_client.py:598-599, 618 public web scrape", "backend/app/services/magma_client.py:738-754 var latest", "backend/app/services/magma_hub.py:99-116 ven/vona/ground-movement/earthquake/press-release via own httpx client"],
+    "single_module": "",
+    "outside_calls": ["backend/app/services/magma_hub.py:104-116 (own httpx.AsyncClient GETs to {magma_api_base_url}/api/v2/...; only the token comes from magma_client)"]
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "No Sentry/OTel/Prometheus in backend/requirements.txt or frontend/package.json; grep of backend/app and frontend/src found none."},
+  "mistakes_checked": {
+    "K1": {"result": "yes", "evidence": "User-created scenarios: POST /api/scenarios (backend/app/api/routes.py:229-244) inserts into SQLite (backend/app/services/nerva_shadow.py:49-60); later read by id (nerva_shadow.py:70-87, routes.py:207-214). DB file is /tmp/geonerva.db on Vercel (backend/app/config.py:36-42); backend deploys as Vercel fastapi serverless function (vercel.json:13-17), no persistent disk: instances lose/split scenarios. Note: the frontend does not call /scenarios; the feature is an API feature documented in FEATURES.md:18-20."},
+    "K2": {"result": "no", "evidence": "Schema for all used tables in backend/app/storage/database.py:23-72 (CREATE TABLE IF NOT EXISTS ... scenarios, volcano_networks, ...)."},
+    "K3": {"result": "no", "evidence": "Only status-like literals are LandingPage.tsx:121-122 fallback counts (?? 3 / ?? 24), used only until /api/magma/volcanoes loads (App.tsx:151) or if it fails; live MAGMA data replaces them. Fallback, not K3."},
+    "K4": {"result": "no", "evidence": "CPD: files=24 measured_lines=7393 duplications=3 dup_lines=47 dup_pct=0.6 (< 2.0). Top: external_hazards.py:72 / live_route.py:45 (own code, 10 lines)."},
+    "K5": {"result": "no", "evidence": "Only proprietary family Esri tiles (MerapiMap.tsx:140,148); OSM alternative wired via layer switcher (MerapiMap.tsx:152-181, 854-863) and stated in README.md:119. NASA FIRMS, BMKG, Open-Meteo, OSRM, Nominatim are public/open data, not counted; Google Fonts not counted."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No compose/Dockerfile/k8s files in repo (find returned none)."},
+    "S2": {"result": "no", "evidence": "No migration files; schema created at startup by one CREATE TABLE IF NOT EXISTS block in backend/app/storage/database.py:23-72. BORDERLINE-S2-SINGLE."},
+    "S3": {"result": "no", "evidence": "backend/app/config.py:8-45: all settings have defaults; nothing stops startup on a missing setting."},
+    "S4": {"result": "no", "evidence": "MAGMA calls in two modules: magma_client.py (login, list, var, web scrape) and magma_hub.py:99-116 (own httpx GETs to {base}/api/v2/volcano/ven/latest etc.)."},
+    "S5": {"result": "no", "evidence": "No .github/ directory or other CI config."},
+    "S6": {"result": "no", "evidence": "No dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error tracking in manifests or code."}
+  },
+  "unlisted": [],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "BORDERLINE-S2-SINGLE: the only schema is one CREATE TABLE IF NOT EXISTS block run at startup (backend/app/storage/database.py:23-72).",
+    "K1 rests on the scenarios API (backend-only feature, not called by the frontend); confidence medium on whether this counts as data the app must keep.",
+    "Implementasi facts used only as a map of parts."
+  ]
+}

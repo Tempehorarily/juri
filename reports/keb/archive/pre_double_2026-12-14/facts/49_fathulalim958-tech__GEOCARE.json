@@ -1,0 +1,193 @@
+{
+  "team": "Tim dadakan",
+  "folder": "49_fathulalim958-tech__GEOCARE",
+  "row_original": 49,
+  "commit": "473e27c 2026-12-13 19:09:37 +0700",
+  "parts": [
+    {
+      "path": ".",
+      "stack": "Next.js 15 (App Router, TypeScript) with API route handlers, maplibre-gl",
+      "role": "fullstack",
+      "server_side": true,
+      "deploy_target": "unknown",
+      "deploy_evidence": "No deploy config in repo (no vercel.json, Dockerfile, compose, netlify.toml...). README.md:126-127 only describes importing into Vercel; src/services/flights/openSky.ts:20 checks process.env.VERCEL."
+    }
+  ],
+  "user_state": [
+    {
+      "what": "Officer-created incident reports (title, description, location, status, base64 photo), created/updated/deleted via POST /api/reports, PATCH/DELETE /api/reports/[id]",
+      "where_stored": "memory",
+      "evidence": "src/services/reports/store.ts:5 (private reports array), :92 (unshift on create), :110 (update), :116 (delete), :121-145 (singleton on globalThis); src/app/api/reports/route.ts:224 communityReportStore.create; src/app/api/reports/[id]/route.ts:103,156",
+      "ephemeral_target": false
+    },
+    {
+      "what": "Saved simulation history (max 30 records)",
+      "where_stored": "local-file",
+      "evidence": "src/services/simulator/historyStore.ts:151 CACHE_FILE .cache/simulation-history.json, :179 writeFileSync, :195-201 save; src/app/api/simulator/history/route.ts:56",
+      "ephemeral_target": false
+    },
+    {
+      "what": "MAGMA token state (token, never K1)",
+      "where_stored": "local-file",
+      "evidence": "src/services/magma/tokenManager.ts:1-4 (fs, token cache)",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": false,
+    "engine": "",
+    "query_evidence": [],
+    "schema_evidence": [],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "src/services/magma/mockData.ts",
+      "line": 26,
+      "what": "Mock volcano dataset: level 4 'Level IV (Awas)' Lewotobi (:26-27), level 3 Merapi (:55), level 2 (:85), level 1 (:115), each isSimulated: true, updatedAt relative to now (minutesAgo)",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "Used by MockMagmaAdapter (client.ts:403-411) when USE_MOCK_MAGMA != 'false' (client.ts:607) and as last fallback when live fetch fails with no stale cache (client.ts:695-713). LiveMagmaApiAdapter (client.ts:414 ff.) replaces it when USE_MOCK_MAGMA=false, which README.md:82-83 sets for live. In mock mode the HUD shows a 'Simulasi Data' / 'Fallback Simulasi' badge (TopHudBar.tsx:208-211) and simulator shows 'Data Simulasi' (ImpactSimulatorShell.tsx:710-712). Note: code default (env unset) is mock; badge has no date. Failure-fallback path belongs to I13."
+    }
+  ],
+  "cpd": {
+    "summary_line": "49_fathulalim958-tech__GEOCARE: files=68 measured_lines=21373 duplications=1 dup_lines=4 dup_pct=0.0",
+    "dup_pct": 0.0,
+    "top": [
+      "typescript lines=2 tokens=102 x2: src/components/map/markerIcons.ts:224; src/components/map/markerIcons.ts:230"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "Esri/ArcGIS (World_Boundaries_and_Places reference tile overlay)",
+      "used_at": "src/components/map/hypsometricProtocol.ts:19-20, used in src/components/map/GeologicalMapCanvas.tsx:118-121,163",
+      "required": false,
+      "optional_evidence": "",
+      "alt_in_code": "Layer switcher offers open OSM basemap: BASEMAP_SEQUENCE ['esri-world-topo','osm-standard'] src/components/CommandCenterShell.tsx:69-72; OSM style src/components/map/GeologicalMapCanvas.tsx:178-184; labels TopHudBar.tsx:82-84",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Groq API (LLM)",
+      "used_at": "src/services/ai/orchestrator.ts:49-58, call :302,:369",
+      "required": false,
+      "optional_evidence": "src/services/ai/orchestrator.ts:33-41 no AI_API_KEY -> provider 'none'; :586-588 runStructuredFallback when no AI reply",
+      "alt_in_code": "OpenAI-compatible endpoint with configurable AI_BASE_URL (orchestrator.ts:46)",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "OpenAI API (LLM)",
+      "used_at": "src/services/ai/orchestrator.ts:68-72",
+      "required": false,
+      "optional_evidence": "src/services/ai/orchestrator.ts:33-41, :586-588",
+      "alt_in_code": "baseUrl: rawBase || api.openai.com (orchestrator.ts:72), configurable OpenAI-compatible base URL",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Gemini (Google Generative Language API)",
+      "used_at": "src/services/ai/orchestrator.ts:78-84 (config only; :570 only calls groq/openai, gemini path falls to structured fallback)",
+      "required": false,
+      "optional_evidence": "src/services/ai/orchestrator.ts:33-41, :570-588",
+      "alt_in_code": "",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "No env schema or startup check: grep for process.exit / throw on missing env found nothing; env read lazily with defaults (e.g. tokenManager.ts:28-31 default base URL, auth.ts:24-28 fallback JWT secret). No instrumentation.ts."
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "src/services/magma/http.ts (magmaRequestJson/magmaRequestBuffer, https.request)",
+      "src/services/magma/tokenManager.ts:21,28-31,224,232 (login via magmaRequestJson)",
+      "src/services/magma/client.ts:420-422 (data endpoints), :736-743 (location awareness)"
+    ],
+    "single_module": "src/services/magma/ (http.ts + tokenManager.ts + client.ts); rest of code imports magmaService (page.tsx:3, simulator/page.tsx:3, api/geology, api/magma/location-awareness, api/ai/copilot, api/simulator/analyze, services/ai/tools.ts, services/simulator/geographicDataService.ts)",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "grep sentry|opentelemetry|prometheus|crashlytics|glitchtip|datadog|newrelic in src and package.json: none"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Officer-created incident reports kept only in process memory: src/services/reports/store.ts:5 private reports array, :92 this.reports.unshift(created) on create; written via POST /api/reports (src/app/api/reports/route.ts:224). No database. Deploy target unknown, but storage is in-memory, so K1 = yes under R11."
+    },
+    "K2": {
+      "result": "N/A",
+      "evidence": "No database: package.json dependencies have no DB driver/ORM; storage is in memory and local JSON files."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Hard-coded levels in src/services/magma/mockData.ts:26,55,85,115 reach the screen in mock mode (client.ts:607-608) and as failure fallback (client.ts:696-713), both with dataSourceMode 'SIMULATION_MOCK' (client.ts:409, :704). The main screen HUD shows a visible badge 'Simulasi Data' / 'Fallback Simulasi' for SIMULATION_MOCK and 'Cache Cadangan' for stale cache (src/components/hud/TopHudBar.tsx:204-211, rendered by CommandCenterShell.tsx:720-721); simulator screen shows 'Data Simulasi' (ImpactSimulatorShell.tsx:710-712). Labelled fallback stays no (R13)."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: files=68 measured_lines=21373 duplications=1 dup_lines=4 dup_pct=0.0; only duplication src/components/map/markerIcons.ts:224 / :230 (own code). Below 2%."
+    },
+    "K5": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Esri World_Boundaries_and_Places tiles (src/components/map/hypsometricProtocol.ts:18-20) are a reference/label overlay and the app already uses open OSM tiles (GeologicalMapCanvas.tsx:176-178 '(c) OpenStreetMap contributors'; BASEMAP_SEQUENCE CommandCenterShell.tsx:69-72 includes 'osm-standard') -> cleared. Groq/OpenAI/Gemini LLM optional in code: src/services/ai/orchestrator.ts:33-41 no AI_API_KEY -> provider 'none' with structured guidance fallback. None counted."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No docker-compose, k8s or Helm file in the repo (git ls-files listing); single Next.js server part has no compose."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No database, no migration files."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No startup check: next.config.ts:1-8 only sets reactStrictMode/poweredByHeader; no instrumentation.ts; no process.exit in src; env read lazily inside services (orchestrator.ts:33-41 falls back to provider 'none' when AI_API_KEY unset; client.ts:607 USE_MOCK_MAGMA default)."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA API calls are inside src/services/magma/ (http.ts magmaRequestJson/magmaRequestBuffer, tokenManager.ts login, client.ts LiveMagmaApiAdapter and getLocationAwareness); rest of app calls magmaService (src/app/page.tsx:10, src/app/simulator/page.tsx:8). grep for esdm/magmaRequest outside src/services/magma finds only src/app/api/magma/wms/route.ts:2,5,148 = public MAGMA WMS proxy (ignored, R3). One part, one split module (R4)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/workflows or other CI file."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OpenTelemetry/Prometheus/Crashlytics init; only structured console logging (openSky.ts logAdsbEvent)."
+    }
+  },
+  "unlisted": [],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "Deploy target unknown (no deploy config; README.md:126-127 mentions Vercel only as docs).",
+    "MAGMA WMS proxy route src/app/api/magma/wms/route.ts handles GetMap/GetFeatureInfo/GetLegendGraphic for public WMS layers; treated as WMS tiles (ignored for S4).",
+    "Non-counted external services: OpenSky Network (research non-profit ADS-B feed, src/services/flights/openSky.ts:16-18) with fallback to open community feeds adsb.lol / airplanes.live / adsb.fi (openSky.ts:403-411, :630-631); adsbdb metadata; Open-Meteo; Nominatim; Overpass; OSM tiles; AWS Terrarium open DEM; Google Fonts. Not counted under K5 scope (open/public data, fonts).",
+    "USE_MOCK_MAGMA defaults to mock when unset (client.ts:607); labelled on screen. Relevant to I13/MOCK-DATA, not K3.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. No item changed. K3 re-verified under R13: both mock-mode and failure fallback carry a visible on-screen label (TopHudBar.tsx:208-211)."
+  ]
+}

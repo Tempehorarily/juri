@@ -1,0 +1,177 @@
+{
+  "team": "PijarPoliwangi",
+  "folder": "36_LegarSuryantara__GEMA-TANGGUH-MAGMA-API-POLIWANGI",
+  "row_original": 36,
+  "live_row": 35,
+  "commit": "8597ce1 2026-12-13 21:10:04 +0700",
+  "parts": [
+    {
+      "path": "/",
+      "stack": "React 18 + Vite PWA",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "Vercel static (APP_URL *.vercel.app); also Render static and Nginx container",
+      "deploy_evidence": "vercel.json:1-40; render.yaml:44-48; deploy/frontend.Dockerfile; docker-compose.yml:39-46"
+    },
+    {
+      "path": "backend/",
+      "stack": "Node 22 + Express 5 + Knex + MySQL 8",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "Render web service (no disk) + Aiven MySQL; also docker compose",
+      "deploy_evidence": "render.yaml:5-10 (runtime node, rootDir backend, no disk block); backend/Dockerfile; docker-compose.yml:24-37"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "Field-report photos uploaded by users (photo_file name stored in DB, file written to local uploads dir and served by GET /api/reports/photo/:filename)",
+      "where_stored": "local-file",
+      "evidence": "backend/api/middleware/upload.middleware.js:65-67 fs.writeFile to uploadDir; backend/api/controller/report.controller.js:111-122 (uploadDir from config, photo_file saved); report.controller.js:189-190 serves from same dir; render.yaml:5-41 Render web service with no disk; backend/README.MD:117-119 team states uploads/ is wiped on every deploy/restart on Render",
+      "ephemeral_target": true
+    },
+    {
+      "what": "Users, shelters, field reports, vulnerable residents, logistics, SOS requests, push subscriptions",
+      "where_stored": "database",
+      "evidence": "backend/api/database/*.database.js (TABLE constants); DATABASE_URL mysql via backend/api/config/env.config.js:18",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "MySQL 8 via Knex",
+    "query_evidence": [
+      "backend/api/database/*.database.js TABLE = users, shelters, field_reports, vulnerable_residents, logistics, sos_requests, magma_token; magma_cache/magma_events/push_* in magma.database.js, push.database.js"
+    ],
+    "schema_evidence": [
+      "backend/database/migrations/*: createTable for users, magma_token, magma_cache, magma_events, push_subscriptions, push_deliveries, shelters, field_reports, vulnerable_residents, logistics, sos_requests"
+    ],
+    "migrations": [
+      "backend/database/migrations/20261211000100_create_users.js ... 20261213001200_create_sos_requests.js (12 Knex migration files)"
+    ]
+  },
+  "status_data_literals": [
+    {
+      "file": "src/data/hazards.js",
+      "line": 11,
+      "what": "Gunung Raung level 'Level III (Siaga)', VONA ORANGE, quake M5.2 etc. (prototype static data)",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "Used for the hazard card only when USE_MOCK (src/pages/BerandaWarga.jsx:126,141); USE_MOCK defaults false in code (src/lib/api.js:10-12), render.yaml:51-52 and deploy/frontend.Dockerfile set VITE_USE_MOCK=false; live path builds card from backend hazards (BerandaWarga.jsx:54-60). HazardTabs.jsx:12-33 uses only label/icon. Root .env.example sets VITE_USE_MOCK=true (dev template)."
+    },
+    {
+      "file": "src/lib/emergencyProtocol.js",
+      "line": 6,
+      "what": "Level I-IV labels mapped to protocols",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "Static reference mapping of level -> protocol, not a current status"
+    },
+    {
+      "file": "backend/api/fixtures/magma/*.json",
+      "line": 0,
+      "what": "Recorded MAGMA responses used in MAGMA_MODE=fixture",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "backend/api/service/magma.client.service.js:124 fixture only when mode=fixture; env.config.js:22 default fixture, but render.yaml:28-29 sets MAGMA_MODE=live for the deployed backend"
+    }
+  ],
+  "cpd": {
+    "summary_line": "36_LegarSuryantara__GEMA-TANGGUH-MAGMA-API-POLIWANGI: files=128 measured_lines=13265 duplications=1 dup_lines=26 dup_pct=0.2 errors=ecmascript:skipped1",
+    "dup_pct": 0.2,
+    "top": [
+      "ecmascript lines=13 tokens=127 x2: src/lib/villageTiles.js:68; src/lib/villageTiles.js:81"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "docker-compose.yml",
+    "services": [
+      "db (mysql:8.4, volume db_data)",
+      "backend (build ./backend, volume uploads)",
+      "web (deploy/frontend.Dockerfile, nginx)"
+    ],
+    "covers_all_server_parts": true
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "backend/api/config/env.config.js:12-49 Joi schema (JWT_SECRET required :16, DATABASE_URL required :18, MAGMA_BASE_URL required :23, MAGMA creds required in live mode :6-10,:24-25); :56-60 throws 'Konfigurasi .env tidak valid' listing problems; backend/app.js:71-76 loadConfig() at startup, console.error + process.exit(1)"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "backend/api/service/magma.client.service.js:113 fetch(`${baseUrl}${apiPath}`) (data endpoints, public my-location)",
+      "backend/api/service/magma.token.service.js:86-95 POST /api/login/stakeholder (token login)"
+    ],
+    "single_module": "backend/api/service/magma.client.service.js with its token manager backend/api/service/magma.token.service.js (token manager is injected only into the client: backend/app.js:80-81; client calls tokens.getToken/invalidate at magma.client.service.js:126-131). Poller (magma.poller.service.js:89) and destana.service.js:68 call the client.",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "no Sentry/OpenTelemetry/prom-client in package.json, backend/package.json, src, backend/api"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): User-uploaded field-report photos (records) written to local folder: backend/api/middleware/upload.middleware.js:64-67 (fs.writeFile into uploadDir), backend/api/controller/report.controller.js:109-122 (photo_file stored with report). Live backend deploy config render.yaml:5-11 is a Render node web service with no disk block; backend/README.MD:116-118 states uploads/ (foto laporan) is deleted on every deploy/restart. vercel.json only serves the static frontend. The compose uploads volume (docker-compose.yml:37-38) is not the live path."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Tables queried in backend/api/database/*.database.js all have Knex migrations in backend/database/migrations/ (12 files, createTable for users, magma_token, magma_cache, magma_events, push_subscriptions, push_deliveries, shelters, field_reports, vulnerable_residents, logistics, sos_requests)."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): src/data/hazards.js:11 levels shown only when USE_MOCK (src/pages/BerandaWarga.jsx:126,141); USE_MOCK defaults false in code (src/lib/api.js:10-12) and is set false in render.yaml:50-51 and deploy/frontend.Dockerfile:12, so mock mode is not a default mode; live path shows backend data or a waiting message (BerandaWarga.jsx:54-60,130-131). src/components/relawan/ActionBoard.jsx:19 hard-codes 'Status: Level III (Siaga)' but ActionBoard is imported nowhere (grep of src/), so it never reaches a screen. TECH_INFO (hazards.js:105-110) is not a level/status and is used only in non-live model. emergencyProtocol.js is a static level->protocol mapping."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD summary: dup_pct=0.2 (< 2.0). Only duplication: src/lib/villageTiles.js:68 and :81 (13 lines, own code)."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No proprietary runtime component: external hosts in src/, backend/api, public/ are only tile.openstreetmap.org (src/lib/mapTiles.js:7) and Google Fonts CSS (src/styles/global.css:1, font, not a runtime service); runtime deps (package.json, backend/package.json) are all open source (leaflet, dexie, express, knex, mysql2, web-push with VAPID). Render/Vercel/Aiven are hosting."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): docker-compose.yml:8-22 db (mysql:8.4, volume db_data); :24-39 backend (build ./backend, DATABASE_URL at :30 points at service db:3306, depends_on db healthy :32-34); :41-49 web (frontend nginx). Backend is the only server-side part and is wired to the DB service."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "12 versioned Knex migrations backend/database/migrations/20261211000100_create_users.js ... 20261213001200_create_sos_requests.js covering every table used; run at start (backend/Dockerfile CMD npx knex migrate:latest; render.yaml:10)."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): backend/api/config/env.config.js:12-49 Joi schema (JWT_SECRET required min 32 :16, DATABASE_URL mysql uri required :18, MAGMA_BASE_URL required :23, live-mode creds :6-10/:24-25, APP_DATA_KEY :34-38); :56-60 throws 'Konfigurasi .env tidak valid' with problem list; backend/app.js:71-77 loadConfig() at startup, console.error + process.exit(1)."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Only two files call MAGMA: backend/api/service/magma.client.service.js:113 (fetch `${baseUrl}${apiPath}`, all data endpoints) and backend/api/service/magma.token.service.js:86-95 (login), token manager injected only into the client (backend/app.js:80-81). Poller and destana service go through the client. Grep of src/, backend/api, backend/app.js, public/ for fetch and MAGMA hosts: frontend only calls own backend (src/lib/api.js:81); other esdm.go.id strings are attribution links (hazard.service.js:10, destana.service.js:13, StatusCard.jsx:66) or comments. Sibling-module client = one module (R4)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/ or other CI file in the repo (top-level listing)."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No metrics/tracing/error-tracking init (no Sentry, OpenTelemetry, prom-client in manifests or code); morgan logging and /api/health do not count."
+    }
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "S4: the MAGMA layer is two sibling files (data client + token manager used only by the client); judged as one module. Re-check if Toni reads 'one file' strictly.",
+    "K1 is a known limitation stated by the team (backend/README.MD:117-119); the docker compose path with an uploads volume would keep the photos.",
+    "Root .env.example sets VITE_USE_MOCK=true (dev template); code default and all deploy configs set false.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. No item changed. K3: also checked ActionBoard.jsx hard-coded 'Level III (Siaga)'; component is dead code (not imported)."
+  ]
+}

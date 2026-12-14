@@ -1,0 +1,260 @@
+{
+  "team": "Jawaban Anda",
+  "folder": "12_cyrzll__jagatara",
+  "row_original": 12,
+  "live_row": 12,
+  "commit": "7fb541f 2026-12-13 14:26:40 +0700",
+  "parts": [
+    {
+      "path": "api/",
+      "stack": "Bun + Hono + Drizzle (MySQL/MariaDB)",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "VPS (PM2, git pull + bun install + db:migrate + pm2 reload)",
+      "deploy_evidence": ".github/workflows/deploy.yml:228-244 (SSH to VPS, cd api, bun run db:migrate, pm2 reload)"
+    },
+    {
+      "path": "apps/",
+      "stack": "React + Vite + Leaflet (web)",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "VPS (PM2 'vite-app', built on VPS)",
+      "deploy_evidence": ".github/workflows/deploy.yml:246-254"
+    },
+    {
+      "path": "apps/android/",
+      "stack": "Capacitor Android (WebView of apps/)",
+      "role": "mobile",
+      "server_side": false,
+      "deploy_target": "APK built in CI and copied to VPS api/build/apk",
+      "deploy_evidence": ".github/workflows/deploy.yml:170-218"
+    },
+    {
+      "path": "landing-page/",
+      "stack": "Astro + React",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "unknown",
+      "deploy_evidence": "no deploy config for landing-page found"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "users, family groups/members, locations, notification settings, devices, checklists",
+      "where_stored": "database",
+      "evidence": "api/src/db/migrations/0000_silent_angel.sql:44-219 (tables), api/src/db/schema/*.ts",
+      "ephemeral_target": false
+    },
+    {
+      "what": "uploaded avatar images",
+      "where_stored": "local-file",
+      "evidence": "api/src/modules/users/avatar-storage.ts:109-113 (Bun.write to uploadDir)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "push token on device",
+      "where_stored": "device",
+      "evidence": "apps/src/lib/storage.js:7 (Capacitor Preferences)",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "MySQL/MariaDB via drizzle-orm + mysql2",
+    "query_evidence": [
+      "api/src/integrations/magma/sync.service.ts:420-438 (insert volcanoes onDuplicateKeyUpdate)",
+      "api/src/routes/alerts.route.ts:4-5 (db, disasters/volcanoes schema)"
+    ],
+    "schema_evidence": [
+      "api/src/db/schema/*.ts (mysqlTable definitions)",
+      "api/drizzle.config.ts:6-9 (schema -> ./src/db/migrations)"
+    ],
+    "migrations": [
+      "api/src/db/migrations/0000_silent_angel.sql",
+      "api/src/db/migrations/0001_magma_token.sql",
+      "api/src/db/migrations/0002_tricky_kree.sql",
+      "api/src/db/migrate.ts:42 (drizzle migrate)"
+    ]
+  },
+  "status_data_literals": [
+    {
+      "file": "api/src/db/seeds/volcanoes.data.ts",
+      "line": 32,
+      "what": "seed activityLevel for 6 volcanoes (e.g. Merapi 3)",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "seed only (api/src/db/seed.ts:89); MAGMA sync overwrites activityLevel: api/src/integrations/magma/sync.service.ts:432, scheduler started api/src/index.ts:21"
+    },
+    {
+      "file": "apps/src/constants/hazard.js",
+      "line": 1,
+      "what": "level definitions/labels (Level I-IV) - static reference, not a per-volcano status",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "apps/src/constants/hazard.js:1-33"
+    },
+    {
+      "file": "landing-page/src/data/landingData.js",
+      "line": 202,
+      "what": "landing map volcano markers (names, coordinates, descriptions; no level literal)",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "landing-page/src/components/NusantaraMapSection.jsx:67-70 (liveData.volcanoMarkers replaces static list; static markers carry no activityLevel)"
+    }
+  ],
+  "cpd": {
+    "summary_line": "12_cyrzll__jagatara: files=222 measured_lines=44007 duplications=2 dup_lines=64 dup_pct=0.1 errors=ecmascript:skipped1",
+    "dup_pct": 0.1,
+    "top": [
+      "typescript lines=29 tokens=121 x2: api/src/integrations/magma/sync.service.ts:637; :805",
+      "typescript lines=3 tokens=143 x2: api/src/modules/notifications/dispatcher.service.ts:442; :473"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "CARTO basemaps",
+      "used_at": "apps/src/lib/leaflet.js:14-16,24-41 (both base layers cartocdn), used by apps/src/features/map/MapPage.jsx:204 and apps/src/components/map/LeafletMap.jsx:17",
+      "required": true,
+      "optional_evidence": "",
+      "alt_in_code": "",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Firebase (FCM)",
+      "used_at": "api/src/modules/notifications/fcm.ts:67-144; apps/src/lib/push-notifications.js:23-24",
+      "required": false,
+      "optional_evidence": "api/src/modules/notifications/fcm.ts:39-41 (null config when env unset) + dispatcher.service.ts:74 (skip push when !isConfigured); apps/src/lib/push-notifications.js:25-28 (isFcmConfigured gate); apps/android/app/build.gradle:85-90 (plugin applied only if google-services.json)",
+      "alt_in_code": "WebSocket notification hub api/src/modules/notifications/ws-hub.ts",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "api/src/config/env.ts:13-52 zod schema parsed at import (env.ts:73, imported by index.ts:2) but every field is optional or has a default (DB user/password, JWT_SECRET, MAGMA creds optional); missing settings never stop startup. JWT_SECRET production check is at token-sign time (api/src/lib/jwt.ts:34-37), i.e. inside request handling."
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "api/src/integrations/magma/client.ts:180 (baseUrl from env.MAGMA_API_URL), :188 (fetchFn)"
+    ],
+    "single_module": "api/src/integrations/magma/client.ts (MagmaClient); used by sync.service.ts:17,273 and routes/alerts.route.ts:6-9,375 (magmaClient.fetchCapFeedXml)",
+    "outside_calls": []
+  },
+  "pipelines": [
+    {
+      "file": ".github/workflows/build-app.yml",
+      "steps": [
+        "typecheck",
+        "test",
+        "lint",
+        "vite build + upload-artifact jagatara-web-dist (:153-158)",
+        "Android APK assemble + upload-artifact (:226-251)"
+      ],
+      "builds_or_deploys": true
+    },
+    {
+      "file": ".github/workflows/deploy.yml",
+      "steps": [
+        "APK build + upload (:170-218)",
+        "SSH deploy to VPS: git pull, bun install, db:migrate, pm2 reload (:220-258)"
+      ],
+      "builds_or_deploys": true
+    },
+    {
+      "file": ".github/workflows/task-issue.yml",
+      "steps": [
+        "issue automation"
+      ],
+      "builds_or_deploys": false
+    },
+    {
+      "file": ".github/workflows/delete-merged-branch.yml",
+      "steps": [
+        "branch cleanup"
+      ],
+      "builds_or_deploys": false
+    }
+  ],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "no Sentry/OpenTelemetry/Prometheus/Crashlytics in api/package.json, apps/package.json, android build.gradle or source grep"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Records in MySQL (migrations api/src/db/migrations/0000_silent_angel.sql:239-261 etc.); avatars written with Bun.write to a local dir (api/src/modules/users/avatar-storage.ts:109-113) on a VPS with persistent disk (deploy.yml:318-336 pm2 reload in existing app dir). Only module-level Map is rate-limit buckets (api/src/middleware/rate-limit.ts:17), not records."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Drizzle schema api/src/db/schema/*.ts and migrations api/src/db/migrations/0000-0002 cover the tables queried (e.g. volcanoes insert sync.service.ts:420; CREATE TABLE volcanoes 0000_silent_angel.sql:239)."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Toni ruling Q-B (14 Dec 2026: count only what the live deploy shows): seeded levels shown only until MAGMA credentials are configured; the sync then overwrites them. Hard-coded levels in a default mock/seed mode used only before live MAGMA access is set up are not K3."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: dup_pct=0.1 (< 2.0). Top duplication is own code within api/src/integrations/magma/sync.service.ts:637/:805 (29 lines); nothing vendored/generated."
+    },
+    "K5": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): CARTO basemaps required (apps/src/lib/leaflet.js:14-16,24-41) but an open layer of the same kind is named in repo docs: docs/TASKS.md:351 'tile layer dasar (OpenStreetMap / CartoDB)', also :266 and :401 (OSM basemap option). Firebase FCM optional: api/src/modules/notifications/fcm.ts:39-41 (null config when env unset), dispatcher.service.ts:74 (skip push when !isConfigured), apps/src/lib/push-notifications.js:26-28 (isFcmConfigured gate), apps/android/app/build.gradle:84-90 (plugin only with google-services.json). Grep for other proprietary (mapbox, maptiler, arcgis, gemini, openai, firebase) in source: none else; Google Fonts not counted."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): find for *compose*, k8s yaml, Chart.yaml: none in repo; deploy is PM2 on VPS (.github/workflows/deploy.yml:318-336)."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "Drizzle migrations api/src/db/migrations/0000_silent_angel.sql:1-239 (all app tables), 0001_magma_token.sql:1, 0002_tricky_kree.sql (ALTER user_locations); run by api/src/db/migrate.ts:42 and deploy.yml (bun run db:migrate)."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): api/src/config/env.ts:13-52 zod schema with checks that reject invalid values (NODE_ENV enum :14, PORT int 1-65535 :15, MAGMA_API_URL url() :19-22, MAGMA_TIMEOUT_MS range :23-26, MYSQL_DB_PORT range :39); envSchema.parse (throws) :57, run at import :73; imported by server entry api/src/index.ts:2 (start script api/package.json:5 'bun run src/index.ts') with no try/catch, so an invalid value stops startup."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA calls via MagmaClient api/src/integrations/magma/client.ts:180-188,253 (base URL env.MAGMA_API_URL); callers sync.service.ts (this.client.getVolcanoList :410) and routes/alerts.route.ts:371 (magmaClient.fetchCapFeedXml). Grep of api/src for fetch(/Bun.spawn/curl outside integrations/magma/: only wilayah/client.ts:115 (wilayah.id/Nominatim) and fcm.ts:81,151 (Google). MAGMA host strings elsewhere are link strings (alerts.route.ts:15-16,154; apps disaster.utils.js:298-321) or seed sourceUrl (volcanoes.data.ts:35); landing-page has no MAGMA host; frontend calls backend only; WMS ignored (R3)."
+    },
+    "S5": {
+      "result": "yes",
+      "evidence": ".github/workflows/deploy.yml:220-258 SSH deploy to VPS (git pull, db:migrate, pm2 reload) and APK build/upload :170-218; .github/workflows/build-app.yml:153-158 uploads web dist artifact."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config (file search)."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No metrics/tracing/error-tracking init in api/apps manifests or source (grep sentry|opentelemetry|prom-client|crashlytics: none)."
+    }
+  },
+  "unlisted": [
+    "Landing page hotlinks Unsplash images (landing-page/src/data/landingData.js:28 etc.) - not a K5 category, recorded only"
+  ],
+  "flags": [
+    "PROPRIETARY (CARTO basemaps, Firebase FCM; none counted after rulings)"
+  ],
+  "notes": [
+    "S3 borderline: a zod env schema exists and runs at startup, but it has no required field, so it never stops on a missing setting.",
+    "K5 borderline on docs/TASKS.md:351 mentioning OpenStreetMap as a base tile option; read as task history (OSM later removed, TASKS.md:401), not a stated alternative.",
+    "Landing page deploy target unknown; it has no server-side part.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed S3:no>yes, K3:no>yes, K5:yes>no. S3 no>yes: R8 (all-default zod schema that rejects invalid values and stops startup counts). | K5 yes>no: R16 map-layer reading (OpenStreetMap basemap named in docs/TASKS.md:351 clears CARTO). | K3 no>yes: R13 fallback clause (seeded levels stamped with seed time and credited to MAGMA are shown when MAGMA credentials are unset). Borderline for hand-check: the seed is a manual README setup step (README.md:120), not run by deploy.yml (which runs only db:migrate :323); on the live VPS the sync presumably overwrites them if credentials are set.",
+    "Main session: K3 no under Toni ruling Q-B."
+  ]
+}

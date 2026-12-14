@@ -1,0 +1,43 @@
+{
+  "team": "SRAWUNG BUMI", "folder": "25_drive", "row_original": 25, "live_row": 24, "commit": "drive/zip",
+  "parts": [{"path": "25_drive/_extracted/SRAWUNG_CODE-main/", "stack": "Next.js 16 / TypeScript / pg (PostGIS), MapLibre", "role": "fullstack", "server_side": true, "deploy_target": "Vercel (serverless functions) for web; admin laptop runs the same app locally (MULAI_SRAWUNG.cmd)", "deploy_evidence": "vercel.json:3-7 (framework nextjs, functions src/app/api/**)"}],
+  "user_state": [
+    {"what": "events, embargo log", "where_stored": "database", "evidence": "src/lib/events.ts:45-74 (hasDb() -> pool.query INSERT; else safeWrite to LOCAL_DIR/events.json)", "ephemeral_target": false},
+    {"what": "route zonings, field findings + photos", "where_stored": "database", "evidence": "src/lib/gis-storage.ts:87-88,199-213 (DB when DATABASE_URL, local file only in dev; comment gis-storage.ts:3-4)", "ephemeral_target": false},
+    {"what": "consents, simulations, audit log, analysis requests/reports, api-mode settings, pdf cache", "where_stored": "database", "evidence": "src/lib/consent-store.ts:26; src/lib/simulation.ts:251; src/lib/audit.ts:20; src/lib/analysis-queue.ts:29; src/lib/analysis-reports.ts:40; src/lib/api-mode.ts:46", "ephemeral_target": false},
+    {"what": "AHP/MCA matrix set by admin", "where_stored": "local-file", "evidence": "src/lib/mca.ts:15,84; write blocked on Vercel at src/app/api/admin/mca/route.ts:32 (laptop only, persistent disk)", "ephemeral_target": false},
+    {"what": "accounts", "where_stored": "external", "evidence": "src/lib/auth.ts:80-120 (accounts from env vars, not stored by app)", "ephemeral_target": false}
+  ],
+  "database": {"used": true, "engine": "PostgreSQL/PostGIS (pg)", "query_evidence": ["src/lib/events.ts:58", "src/lib/storage.ts:162-168", "src/lib/analysis-queue.ts:82"], "schema_evidence": ["db/schema.sql:4 (CREATE TABLE magma_auth_token ...)", "db/postgis.sql (events, route_zonings, field_findings, consents, simulations, audit_log, analysis_requests, analysis_reports, api_mode_settings, pdf_cache, embargo_log, ref_*, sync_*)", "src/lib/storage.ts:41-77 STORAGE_SCHEMA_SQL", "all queried table names found in a CREATE TABLE (grep of FROM/INTO/UPDATE/JOIN vs CREATE TABLE)"], "migrations": ["scripts/db_setup.ts:2 applies idempotent db/postgis.sql; src/lib/pg-config.ts:61-80 schema_meta hash marker; no versioned migration files"]},
+  "status_data_literals": [
+    {"file": "src/lib/magma-mock.ts", "line": 24, "what": "mock volcano levels labelled [SIMULASI]", "shown_as_current": false, "fetch_overrides": true, "evidence": "mock only when MAGMA_API_MODE=mock and blocked in production unless MAGMA_ALLOW_MOCK (src/lib/magma-client.ts:46-53); values labelled [SIMULASI]"},
+    {"file": "data/snapshot/volcano_list_status.json", "line": 1, "what": "MAGMA snapshot (demo seed)", "shown_as_current": false, "fetch_overrides": true, "evidence": "src/lib/snapshot-seed.ts:1-3,50 seed used only when cache/DB has no entry, always marked stale with original fetchedAt; src/lib/storage.ts:168,180; badge LIVE/CACHE with fetch time src/components/shell/MagmaBadge.tsx:19-26"}
+  ],
+  "cpd": {"summary_line": "25_drive: files=183 measured_lines=23010 duplications=13 dup_lines=75 dup_pct=0.3", "dup_pct": 0.3, "top": ["typescript lines=10 tokens=134 x2: src/app/api/routes/[id]/overlay/route.ts:7; src/app/api/routes/[id]/support/route.ts:9", "typescript lines=7 tokens=102 x2: src/lib/storage.ts:194; src/lib/storage.ts:242"], "vendored_or_generated_in_top": []},
+  "proprietary": [],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "only lazy checks inside request paths: src/lib/auth.ts:29-34 getSessionSecret throws when called; src/instrumentation.ts:1-35 register() installs ESDM guard and worker, no env validation"},
+  "magma_client": {"magma_call_sites": ["src/lib/magma-client.ts:172,388-393,487", "src/lib/cap-feed.ts:46", "src/lib/route-zoning.ts:408", "scripts/refresh_snapshot.ts:85"], "single_module": "src/lib/magma-client.ts (main client)", "outside_calls": ["src/lib/cap-feed.ts:46 (vsi.esdm.go.id CAP feed)", "src/lib/route-zoning.ts:402-408 (my-location via MAGMA_API_BASE_URL)", "scripts/refresh_snapshot.ts:11,85"]},
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "no Sentry/OpenTelemetry/Prometheus in package.json or src (grep); src/lib/api-usage.ts is a usage counter, not monitoring"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "User/operator data goes to PostgreSQL when DATABASE_URL is set (src/lib/gis-storage.ts:50-53 hasDb; src/lib/events.ts:45-68; src/lib/consent-store.ts:26; src/lib/simulation.ts:251; src/lib/analysis-queue.ts:29). Local-file fallback is documented dev-only (gis-storage.ts:3-4; local-dir.ts:3-4 'produksi WAJIB memakai DATABASE_URL'). Admin MCA matrix is a local file but writes are blocked on Vercel (src/app/api/admin/mca/route.ts:32) and run on the admin laptop with persistent disk. Accounts come from env (auth.ts:80-120)."},
+    "K2": {"result": "no", "evidence": "Queries e.g. src/lib/events.ts:58, storage.ts:164; every queried table (events, route_zonings, field_findings, consents, simulations, audit_log, analysis_requests, analysis_reports, api_mode_settings, pdf_cache, embargo_log, ref_*, sync_*, magma_cache, osm_cache, event_briefings, magma_auth_token) has CREATE TABLE in db/postgis.sql, db/schema.sql or src/lib/storage.ts:41-77."},
+    "K3": {"result": "no", "evidence": "Only status literals are mock values labelled [SIMULASI] (src/lib/magma-mock.ts:24), used only in explicit mock mode blocked in production (magma-client.ts:46-53). MAGMA snapshot seed is dated and marked stale, used only when cache is empty (snapshot-seed.ts:1-3,50) and replaced by fetch; UI badge shows LIVE/CACHE + fetch time (MagmaBadge.tsx:19-26)."},
+    "K4": {"result": "no", "evidence": "CPD: '25_drive: files=183 measured_lines=23010 duplications=13 dup_lines=75 dup_pct=0.3'; top duplication routes/[id]/overlay/route.ts:7 vs support/route.ts:9 (own code, 10 lines). Below 2%."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component: map is maplibre-gl v5 + tile.openstreetmap.org (next.config.ts:12-13), Overpass (open), MAGMA/IGT government data, PostgreSQL via DATABASE_URL (Supabase optional, open source). Grep for Google/Mapbox/Esri/Firebase/LLM/push/etc. found only a comment (RefLayerToggles.tsx:32)."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No compose/Dockerfile/k8s in the source (find)."},
+    "S2": {"result": "no", "evidence": "Single idempotent schema files db/postgis.sql + db/schema.sql applied by scripts/db_setup.ts and a schema_meta hash (pg-config.ts:61-80); no versioned migration files."},
+    "S3": {"result": "no", "evidence": "No startup validation: src/instrumentation.ts register() has no env check; AUTH_SESSION_SECRET check (auth.ts:29-34) runs lazily inside requests."},
+    "S4": {"result": "no", "evidence": "Main client src/lib/magma-client.ts, but other own files call MAGMA: src/lib/cap-feed.ts:46, src/lib/route-zoning.ts:408, scripts/refresh_snapshot.ts:85 (WMS proxy api/wms/route.ts ignored)."},
+    "S5": {"result": "no", "evidence": "No CI workflow files (.github absent)."},
+    "S6": {"result": "no", "evidence": "No dependabot/renovate config."},
+    "S7": {"result": "no", "evidence": "No Sentry/OpenTelemetry/Prometheus init (grep of package.json and src)."}
+  },
+  "unlisted": ["On Vercel without DATABASE_URL, writes fall back to /tmp (src/lib/local-dir.ts:11-13) and would be lost; docs state production must set DATABASE_URL, so not counted."],
+  "flags": [],
+  "notes": ["Drive zip; no git history (commit drive/zip).", "Vue/inline scripts not applicable; CPD covered TS/JS only."]
+}

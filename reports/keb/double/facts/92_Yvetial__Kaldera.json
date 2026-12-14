@@ -1,0 +1,69 @@
+{
+  "team": "Spectra",
+  "folder": "92_Yvetial__Kaldera",
+  "row_original": 92,
+  "commit": "55d1aa6 2026-12-13 23:52:43 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python / Flask 3 / Flask-SQLAlchemy / APScheduler / httpx", "role": "backend", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "No Dockerfile, compose, Procfile, render/vercel/fly config in repo. README.md section 7.5 describes a systemd unit + Caddy (VPS) in docs only, not as a config file."},
+    {"path": "frontend", "stack": "React 19 / Vite / TypeScript / MapLibre / PWA (vite-plugin-pwa)", "role": "frontend", "server_side": false, "deploy_target": "unknown", "deploy_evidence": "No deploy config in repo."}
+  ],
+  "user_state": [
+    {"what": "hiker accounts and hike records", "where_stored": "database", "evidence": "backend/app/api/account.py:79, backend/app/api/account.py:169 (db.session.add); models backend/app/models.py:319, :338", "ephemeral_target": false},
+    {"what": "hike plans, check-ins, SOS events", "where_stored": "database", "evidence": "backend/app/plans/routes.py:102, :238, :307; models backend/app/models.py:247, :274, :291", "ephemeral_target": false},
+    {"what": "push subscriptions", "where_stored": "database", "evidence": "backend/app/api/push.py:88; model backend/app/models.py:368", "ephemeral_target": false},
+    {"what": "manager users", "where_stored": "database", "evidence": "backend/app/models.py:306; created by CLI backend/app/cli.py:50", "ephemeral_target": false},
+    {"what": "offline hike queue on the device", "where_stored": "browser", "evidence": "frontend/src/offline/sync.ts:136 (IndexedDB queue, uploaded to server)", "ephemeral_target": false}
+  ],
+  "database": {
+    "used": true,
+    "engine": "SQLAlchemy; SQLite by default (DATABASE_URL configurable)",
+    "query_evidence": ["backend/app/api/account.py:60 HikerAccount.query.filter", "backend/app/api/account.py:133 HikeRecord.query.filter_by", "backend/app/api/source.py:30 Volcano.query"],
+    "schema_evidence": ["backend/app/models.py:37-378 SQLAlchemy models for all tables (volcano ... push_subscription)", "backend/app/cli.py:42-47 init-db runs db.create_all()", "backend/app/__init__.py:304-308 create_all when AUTO_CREATE_DB"],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {"file": "backend/tests/fixtures/magma/*.json", "line": 0, "what": "MAGMA fixture responses (volcano list/status) used only in MAGMA_MODE=mock", "shown_as_current": false, "fetch_overrides": false, "evidence": "backend/app/magma/client.py:433-455 _mock_request reads fixtures only in mock mode; backend/app/__init__.py:119-123 refuses MAGMA_MODE=mock when APP_ENV=production unless ALLOW_MOCK_IN_PRODUCTION is set (Q-B: mock refused in production)"},
+    {"file": "frontend/src/lib/status.ts", "line": 19, "what": "level metadata table (1-4 -> Normal/Waspada/Siaga/Awas colours); a lookup, not a volcano's status", "shown_as_current": false, "fetch_overrides": true, "evidence": "frontend/src/lib/status.ts:19-60"},
+    {"file": "backend/app/cli.py", "line": 87, "what": "seed-demo: KRB hazard-zone sample points (static hazard geometry, validation_status 'sample'), hand-run CLI", "shown_as_current": false, "fetch_overrides": false, "evidence": "backend/app/cli.py:87-177"}
+  ],
+  "cpd": {
+    "summary_line": "92_Yvetial__Kaldera: files=193 measured_lines=31100 duplications=3 dup_lines=78 dup_pct=0.3",
+    "dup_pct": 0.3,
+    "top": ["python 17 lines x2: backend/app/api/geo.py:45; backend/app/api/geo.py:78", "typescript 12 lines x2: frontend/src/lib/share-card.ts:73; frontend/src/offline/sync.ts:142", "python 10 lines x2: backend/app/cli.py:202; backend/app/trails/seed.py:259"],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": true, "evidence": "backend/app/__init__.py:104-149 _validate_config raises RuntimeError (stops startup) on invalid MAGMA_MODE (:109-110), and in production on weak SECRET_KEY (:115-118), mock mode (:119-123), AUTO_CREATE_DB (:124-127), FORCE_HTTPS without proxy hops (:128-133), live mode without MAGMA credentials (:140-148); called from create_app at backend/app/__init__.py:56, which runs at startup via backend/run.py:16"},
+  "magma_client": {
+    "magma_call_sites": ["backend/app/magma/client.py:203 (login POST)", "backend/app/magma/client.py:356 (all data requests via self._http.request)"],
+    "single_module": "backend/app/magma/client.py (MagmaClient); obtained via backend/app/utils.py:116 get_magma_client; used by backend/app/magma/poller.py (scheduled in-process, :425) and backend/app/cli.py",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "grep for sentry/opentelemetry/prometheus in backend/app, frontend/src, requirements.txt, frontend/package.json: no hits"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "All user/operator records (accounts, hike records, plans, check-ins, SOS, push subscriptions) go to the SQLAlchemy database (backend/app/api/account.py:79,169; backend/app/plans/routes.py:102,238,307; backend/app/api/push.py:88). Deploy target unknown (no deploy config; systemd VPS only in README), so only in-memory storage could make K1 yes; the only module-level dict is a weather/analysis cache (backend/app/api/analysis.py:39), never a record."},
+    "K2": {"result": "no", "evidence": "SQLAlchemy models define every table the code queries (backend/app/models.py:37-378) and init-db runs db.create_all() (backend/app/cli.py:42-47)."},
+    "K3": {"result": "no", "evidence": "No hard-coded per-volcano status/level in constants or data. MAGMA fixtures (backend/tests/fixtures/magma) are served only in MAGMA_MODE=mock (backend/app/magma/client.py:433-455) and production startup refuses mock mode (backend/app/__init__.py:119-123) -> Q-B not K3. frontend/src/lib/status.ts:19-60 is a level->label/colour lookup. seed-demo (backend/app/cli.py:87) holds KRB hazard-zone sample points, static geometry."},
+    "K4": {"result": "no", "evidence": "CPD: 92_Yvetial__Kaldera: files=193 measured_lines=31100 duplications=3 dup_lines=78 dup_pct=0.3 (< 2%). Top duplication backend/app/api/geo.py:45 / :78 (own code, not vendored)."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component. Map tiles OpenFreeMap/OpenStreetMap (frontend/src/maps/styles.ts:7-13), MapLibre; terrain from DEMNAS BIG government service (backend/app/api/terrain.py:29-32, public government data, not counted) with open AWS Terrain Tiles fallback (:33); weather BMKG + Open-Meteo (backend/app/config.py:109-114); push via standard Web Push/VAPID (pywebpush, requirements.txt); SMTP host configurable (backend/app/config.py:149); ML is local scikit-learn. Grep for Firebase/Google Maps/Mapbox/LLM/Sentry/OneSignal etc. found no use (fcm.googleapis.com only in a Web Push endpoint allowlist, backend/app/security/validators.py:187)."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No compose/k8s/Helm file in the repo (find for *compose*, Dockerfile*: none)."},
+    "S2": {"result": "no", "evidence": "No migration files; schema created by db.create_all() (backend/app/cli.py:46, backend/app/__init__.py:308)."},
+    "S3": {"result": "yes", "evidence": "backend/app/__init__.py:109-110 raise RuntimeError('MAGMA_MODE harus mock atau live') on invalid value, plus production checks :112-148; _validate_config called in create_app at backend/app/__init__.py:56, executed at startup by backend/run.py:16. Hand-written check, not typed settings."},
+    "S4": {"result": "yes", "evidence": "Only backend/app/magma/client.py sends MAGMA requests (login :203, data :356), base URL from config (:124). Grep for vsi.esdm/magma.esdm/MAGMA_BASE_URL in own code: config default (backend/app/config.py:76), a link built for display (backend/app/api/source.py:39/63 via parsers.var_source_url, not a call), help-page link (frontend/src/pages/help-page.tsx:142), cli echo. Poller (backend/app/magma/poller.py, scheduled in-process :425) and CLI obtain the client via backend/app/utils.py:116. Frontend calls only /api (frontend/src/services/api.ts:95)."},
+    "S5": {"result": "no", "evidence": "No .github/workflows or other CI file."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No Sentry/OpenTelemetry/Prometheus init; health/stats endpoint (backend/app/api/health.py) does not count."}
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "Deploy: no deploy config in repo; README.md section 7.5 documents a systemd + Caddy VPS setup (docs only).",
+    "MAGMA_MODE default is 'mock' (backend/app/config.py:79); ALLOW_MOCK_IN_PRODUCTION (backend/app/config.py:179) can override the production refusal for a demo. If the live demo runs mock fixtures, K3 might need re-checking; under Q-B (production refuses mock) it is not K3.",
+    "DEMNAS terrain is served from a BIG ArcGIS ImageServer: public government data API, not counted as proprietary."
+  ]
+}

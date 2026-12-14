@@ -1,0 +1,176 @@
+{
+  "team": "HADASAN",
+  "folder": "108_IkhsanDimas__magma",
+  "row_original": 108,
+  "live_row": 107,
+  "commit": "cfd6c2d 2026-12-13 23:28:10 +0700",
+  "parts": [
+    {
+      "path": "app/, routes/, config/, database/, api/index.php (Laravel 13 backend + Blade view)",
+      "stack": "php/laravel",
+      "role": "fullstack",
+      "server_side": true,
+      "deploy_target": "vercel (vercel-php serverless function)",
+      "deploy_evidence": "vercel.json:6-8 functions api/index.php runtime vercel-php@0.9.0; api/index.php:3 requires public/index.php. Procfile:1 and nixpacks.toml (php artisan serve) are an alternative target."
+    },
+    {
+      "path": "public/js/api-integration.js, public/js/app.js, public/js/data.js, resources/views/siaga.blade.php",
+      "stack": "vanilla js + leaflet",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "vercel (static from public/)",
+      "deploy_evidence": "vercel.json:4 outputDirectory public; vercel.json:15-17 static routes"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "checklist progress and preferences (selected volcano, location)",
+      "where_stored": "browser",
+      "evidence": "public/js/app.js:9-10 CHECKLIST_KEY/PREFS_KEY localStorage",
+      "ephemeral_target": false
+    },
+    {
+      "what": "MAGMA data copies (volcanoes, activity_reports) and sync_logs (operational log of MAGMA requests), not user data",
+      "where_stored": "database",
+      "evidence": "app/Services/MagmaApiService.php:220 Volcano::upsert; :277 ActivityReport::updateOrCreate; :372 SyncLog::create; .env.example:26 DB_CONNECTION=pgsql",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL (Supabase per .env.example:26-41) via Laravel Eloquent",
+    "query_evidence": [
+      "app/Http/Controllers/Api/VolcanoController.php:61 Volcano::where('code')",
+      "app/Http/Controllers/Api/VolcanoController.php:174 Volcano::byLevel()->with('latestReport')",
+      "app/Services/MagmaApiService.php:220 Volcano::upsert",
+      "app/Services/MagmaApiService.php:277 ActivityReport::updateOrCreate",
+      "app/Services/MagmaApiService.php:372 SyncLog::create"
+    ],
+    "schema_evidence": [
+      "database/migrations/2026_12_12_112746_create_volcanoes_table.php:14 Schema::create('volcanoes') with all columns used (code, current_level, level_since, pos_pga_name, metadata, last_synced_at)",
+      "database/migrations/2026_12_12_112756_create_activity_reports_table.php:14",
+      "database/migrations/2026_12_12_112807_create_sync_logs_table.php:14",
+      "database/seeders/VolcanoSeeder.php"
+    ],
+    "migrations": [
+      "2026_12_12_104101_create_personal_access_tokens_table.php",
+      "2026_12_12_112746_create_volcanoes_table.php",
+      "2026_12_12_112756_create_activity_reports_table.php",
+      "2026_12_12_112807_create_sync_logs_table.php",
+      "plus Laravel defaults 0001_01_01_00000{0,1,2}"
+    ]
+  },
+  "status_data_literals": [
+    {
+      "file": "public/js/data.js",
+      "line": 323,
+      "what": "seed volcano list with currentLevel (e.g. Merapi currentLevel: 3, updatedAt 2026-12-10) and level history",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "public/js/app.js:431-448 live /api/volcanoes result transformed by transformApiDataToSnapshot (app.js:497-555, currentLevel from item.ga_status at :509) replaces volcanoes; seed used only at app.js:452-463 when API returns nothing and at :478-483 in catch (failure fallback, I13 territory, not K3). Header data.js:1-19 says FALLBACK ONLY."
+    },
+    {
+      "file": "database/seeders/VolcanoSeeder.php",
+      "line": 58,
+      "what": "seeded volcano rows with levels in DB",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "MagmaApiService.php:47-51 live fetch upserts DB (:220); DB returned only as fallback at :66 when live and cache fail"
+    }
+  ],
+  "cpd": {
+    "summary_line": "108_IkhsanDimas__magma: files=25 measured_lines=4057 duplications=0 dup_lines=0 dup_pct=0.0",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "app/Providers/AppServiceProvider.php:15-22 boot only forces https; config/magma.php:29-30 app_id/secret via env() with no check; MagmaApiService.php:116-119 handles a missing token inside a request (not startup). No other startup check found."
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "app/Services/MagmaAuthService.php:67-68 Http::timeout(10)->post(baseUrl.'/api/login/stakeholder')",
+      "app/Services/MagmaApiService.php:124-126 Http::timeout()->withToken()->get(baseUrl.endpoint)"
+    ],
+    "single_module": "app/Services/ (MagmaAuthService login + MagmaApiService data; MagmaApiService uses MagmaAuthService, controllers call MagmaApiService)",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "grep for sentry|bugsnag|opentelemetry|prometheus|newrelic|datadog in own php/js/json: no hits; only Log:: calls and LOG_CHANNEL=stderr (logging does not count)"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No user-created records server-side: DB holds MAGMA copies and sync logs (MagmaApiService.php:220,277,372) in external Postgres; user checklist/prefs in browser localStorage (public/js/app.js:9-10); token cache is not a record."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Queries on volcanoes/activity_reports/sync_logs (VolcanoController.php:61,174; MagmaApiService.php:220,277,372) are covered by own migrations database/migrations/2026_12_12_112746_create_volcanoes_table.php:14, ..._112756_create_activity_reports_table.php:14, ..._112807_create_sync_logs_table.php:14."
+    },
+    "K3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Hard-coded levels in public/js/data.js:323 (Merapi currentLevel 3, also :354,:385,...), loaded as rawSeed (public/js/app.js:12). When /api/volcanoes fails or returns nothing, fetchVolcanoes returns [] (public/js/api-integration.js:59-75) and app.js:452-463 puts the seed into state.snapshot with usingCachedFallback=false, lastSyncedAt=now; catch path app.js:476-483 does the same. renderSourceStatus app.js:574-588 then sets the header chip (resources/views/siaga.blade.php:37-39) to 'Live' and hides the stale banner (app.js:590). Seed level reaches the main status badge (app.js:762-786). The 'Seed Data - Fallback Only' text exists only in a code comment (data.js:1-19) and in sourceInfo.provider (data.js:24), which no screen renders (grep 'provider' in app.js: only :547). A one-off alert ('Gagal memuat data gunungapi', api-integration.js:72,278) is not a label on the screen saying the values are backup data."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: files=25 measured_lines=4057 duplications=0 dup_pct=0.0 (< 2%). Note: Blade template resources/views/siaga.blade.php is outside the measure."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No proprietary runtime component: Leaflet with OpenStreetMap tiles (public/js/app.js:1103); DB is PostgreSQL (Supabase host only via connection settings, .env.example:26-41); Google Maps only as plain hyperlinks (app.js:824,1186). Nothing to clear."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No docker-compose/k8s/Helm file in the repo (top level: vercel.json, Procfile, nixpacks.toml only)."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "Own versioned Laravel migrations for the tables the app uses: database/migrations/2026_12_12_112746_create_volcanoes_table.php:14, 2026_12_12_112756_create_activity_reports_table.php:14, 2026_12_12_112807_create_sync_logs_table.php:14; run at start by Procfile:1 'php artisan migrate --force'."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): app/Providers/AppServiceProvider.php:15-22 boot only forces https; bootstrap/app.php has no config check; config/magma.php:28 base_url via env() with default, app id/secret via env() without check; missing token handled per request at app/Services/MagmaApiService.php:116-119 (logs and returns null, not startup). grep throw/abort/exit in config/, bootstrap/, app/Providers: none."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Running app's MAGMA calls only in app/Services/: login MagmaAuthService.php:67-68 (Http::timeout(10)->post(baseUrl.'/api/login/stakeholder')), data MagmaApiService.php:124-126 (Http::timeout()->withToken()->get(baseUrl.endpoint)); MagmaApiService uses MagmaAuthService (R4: split client counts as one). Frontend calls only own /api (public/js/api-integration.js:13,34). Other esdm.go.id strings are links (siaga.blade.php:433, VolcanoSeeder.php:58,97, config/magma.php:180). test_integration.php is hand-run (R1)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/ or other CI files in the repo."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OTel/Prometheus init; only Log:: logging (does not count)."
+    }
+  },
+  "unlisted": [
+    "Frontend shows 'Live' label for seed/historical fallback data (app.js:452-463 sets usingCachedFallback=false; renderSourceStatus app.js:579-588) - I13/MOCK territory, not scored here.",
+    "On Vercel CACHE_STORE=array (vercel.json env) so the MAGMA token/data cache is per-invocation; a scalability concern for the MAGMA login limit, not a K item."
+  ],
+  "flags": [],
+  "notes": [
+    "S4 module counted as the app/Services/ folder (two classes, auth + data).",
+    "S2: three own migration files, not BORDERLINE-S2-SINGLE.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed K3:no>yes. K3 no->yes under R13: the unlabelled seed fallback (data.js levels) is shown on the main screen with a 'Live' chip and hidden banner when the API fetch fails or is empty; fallback-only use no longer clears K3."
+  ]
+}

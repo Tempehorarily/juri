@@ -1,0 +1,183 @@
+{
+  "team": "Info Proyek Kanda?",
+  "folder": "20_westindolie__sigap",
+  "row_original": 20,
+  "live_row": 19,
+  "commit": "a4e38ba 2026-12-13 19:05:18 +0700",
+  "parts": [
+    {
+      "path": "sigap-api",
+      "stack": "Node 22 (no runtime deps, node:http)",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "Vercel serverless functions",
+      "deploy_evidence": "sigap-api/vercel.json (functions api/index.js, rewrites /api/*); self-host option sigap-api/scripts/server.mjs:1-12"
+    },
+    {
+      "path": "sigap_app",
+      "stack": "Flutter (dio, sqflite, flutter_map)",
+      "role": "mobile",
+      "server_side": false,
+      "deploy_target": "APK (GitHub releases per app URL)",
+      "deploy_evidence": "sigap_app/pubspec.yaml; no build config beyond Flutter template"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "kandang (barns), ternak, checklist progress, chat messages, checks, reminders, settings",
+      "where_stored": "device",
+      "evidence": "sigap_app/lib/core/db.dart:10-12 (LocalStore: 'Semua data hanya di HP'), db.dart:60-79 (sqflite sigap.db)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "backend: only in-memory response cache and rate-limit counters (never K1)",
+      "where_stored": "memory",
+      "evidence": "sigap-api/lib/cache.js:5 (store Map cache), sigap-api/lib/app.js:23 (rate-limit Map)",
+      "ephemeral_target": true
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "SQLite on device (sqflite)",
+    "query_evidence": [
+      "sigap_app/lib/core/db.dart:30-33 (insertRow/rows/updateRows/deleteRows on chat_messages, checks, followup_reminders)",
+      "sigap_app/lib/core/db.dart:60-61 openDatabase sigap.db"
+    ],
+    "schema_evidence": [
+      "sigap_app/lib/core/db.dart:66-79 CREATE TABLE kandang, ternak, status_cache, checklist_progress",
+      "sigap_app/lib/core/db.dart:37-53 CREATE TABLE chat_messages, checks, followup_reminders"
+    ],
+    "migrations": [
+      "inline sqflite onUpgrade sigap_app/lib/core/db.dart:86-88 (version 2); no migration files"
+    ]
+  },
+  "status_data_literals": [
+    {
+      "file": "sigap_app/assets/fallback.json",
+      "line": 3,
+      "what": "levels/level_since of all volcanoes, snapshot fetched_at 2026-12-12",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "Used only when the API call fails with a network error: sigap_app/lib/data/magma_repository.dart:117-124 (on ApiException network -> fallbackStatus, offline: true); marked stale/fromFallback magma_repository.dart:156-158; UI label 'data cadangan' add_kandang_screen.dart:260. Failure fallback, not K3."
+    }
+  ],
+  "cpd": {
+    "summary_line": "20_westindolie__sigap: files=61 measured_lines=10107 duplications=0 dup_lines=0 dup_pct=0.0 errors=dart:skipped1",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "Google Gemini API",
+      "used_at": "sigap-api/lib/gemini.js:546,619",
+      "required": false,
+      "optional_evidence": "sigap-api/lib/gemini.js:616 (no GEMINI_API_KEY -> 503 'belum dikonfigurasi'); app falls back to local answers sigap_app/lib/features/tanya_sigap/presentation/chat_controller.dart:338-339,399-400; README sigap-api/README.md:28 'Opsional'",
+      "alt_in_code": "",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Google Maps (directions deep link)",
+      "used_at": "sigap_app/lib/features/shelter_map/shelter_map_screen.dart:108-110",
+      "required": false,
+      "optional_evidence": "launchUrl hands a URL to the OS/external app; the code does not call a Google service. In-app route uses OSRM",
+      "alt_in_code": "sigap_app/lib/features/shelter_map/shelter_map_screen.dart:69-72 (OSRM route), sigap_app/lib/widgets/map_bits.dart:11 (OSM tiles)",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "sigap-api/lib/magma.js:28 `if (!baseUrl) throw new Error('MAGMA_BASE_URL belum diisi')` inside createMagmaClient, called from createApp sigap-api/lib/app.js:86-87; createApp runs at module load: sigap-api/api/index.js:5 and sigap-api/scripts/server.mjs:7. Credentials (APP_ID/SECRET or TOKEN) are checked lazily at login magma.js:433 (alternatives), Gemini key optional."
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "sigap-api/lib/magma.js:451 (login), magma.js:487 (rawGet), used by sigap-api/lib/service.js:227-360 and sigap-api/lib/cadangan.js:87,93"
+    ],
+    "single_module": "sigap-api/lib/magma.js",
+    "outside_calls": [
+      "sigap-api/lib/app.js:68,74 (fetch https://vsi.esdm.go.id/outpost-hub/visual-images/render/ camera photos, bypassing magma.js)",
+      "sigap-api/scripts/login-once.mjs:60 (own fetch to MAGMA /api/login/stakeholder, manual token helper)"
+    ]
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "grep sentry|crashlytics|opentelemetry|prometheus over own code: no hits; only console.error app.js:383"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): User records (kandang, ternak, chats, checks, reminders) are in device SQLite by design: sigap_app/lib/core/db.dart:10-12,60-79. Backend (Vercel) holds only a response cache (sigap-api/lib/cache.js:5) and rate-limit counters (sigap-api/lib/app.js:23), which are not records (R11)."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Device SQLite tables used (db.dart:30-33) are all created in code: db.dart:66-79 and 37-53 (CREATE TABLE)."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Only hard-coded levels: sigap_app/assets/fallback.json:3 (fetched_at 2026-12-12), used only when the API is unreachable (sigap_app/lib/data/magma_repository.dart:117-124). It keeps its own snapshot date, not the current time (magma_repository.dart:156, 164-165), and is labelled on the main screen: home_screen.dart:175-176 tags 'OFFLINE' and 'DATA CADANGAN' shown in line 242 next to 'Diperbarui <snapshot date>'; detail_screen.dart:304-305 adds '(data cadangan bawaan aplikasi)'; add_kandang_screen.dart:260 ' · data cadangan'. Visible backup label with its real date, so not shown as current (R13). Borderline: line 242 also says 'MAGMA' as the source."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: files=61 measured_lines=10107 duplications=0 dup_pct=0.0 (< 2%). Note: dart skipped 1 file (tanya_screens.dart, lexer error at line 483)."
+    },
+    "K5": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Google Gemini optional in code: sigap-api/lib/gemini.js:76 throws 503 'belum dikonfigurasi' with no GEMINI_API_KEY; app has local answers (chat_controller.dart:338-339,399-400). Google Maps is only an external directions deep link (shelter_map_screen.dart:108), with OSRM route (line 72) and OSM tiles (sigap_app/lib/widgets/map_bits.dart:11) in-app. grep firebase|mapbox|esri|arcgis|carto|maptiler|openai|supabase|twilio|onesignal|googleapis: only gemini.js:6."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): find for *compose*/Dockerfile*/k8s/Helm over the repo: none. Server part sigap-api deploys as Vercel function (sigap-api/vercel.json)."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No migration files; schema is inline CREATE TABLE in sigap_app/lib/core/db.dart with an inline onUpgrade step (db.dart:86-88). Clears K2, not S2."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): sigap-api/lib/magma.js:28 `if (!baseUrl) throw new Error('MAGMA_BASE_URL belum diisi')` in createMagmaClient, called by createApp sigap-api/lib/app.js:85-93, which runs at module load in sigap-api/api/index.js:5 (Vercel function) and sigap-api/scripts/server.mjs:7; the throw stops startup with a message (R8)."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA API calls of the running app go through sigap-api/lib/magma.js (login magma.js:61, GET magma.js:97); service.js and cadangan.js:87,93 call only the magma client (fetchCapVona(magma,...)). Flutter app talks only to SIGAP API (sigap_app/lib/core/config.dart:7). Previous outside calls are ignored: sigap-api/lib/app.js:68-74 is a camera-photo download from vsi.esdm.go.id (R2); sigap-api/scripts/login-once.mjs:60 is a hand-run token helper (R1)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No CI workflow files (.github absent at root and in both parts)."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No metrics/tracing/error-tracking init in own code; only console.error (app.js:383)."
+    }
+  },
+  "unlisted": [],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "PROPRIETARY families: Google Gemini API (optional, not counted); Google Maps directions deep link (not a code-called service, OSRM wired, not counted).",
+    "S4 borderline: the outside MAGMA call in app.js is a camera-photo proxy to the MAGMA image server (not a WMS tile); login-once.mjs is a manual helper. Strict reading of 'every own HTTP call' gives no.",
+    "S3 checks one required setting (MAGMA_BASE_URL); credentials are checked lazily because a pre-issued MAGMA_TOKEN is an alternative.",
+    "CPD skipped sigap_app/lib/features/tanya_sigap/presentation/tanya_screens.dart (928 lines, Dart lexer error).",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed S4:no>yes. S4 no->yes: camera-photo download in app.js is ignored under R2 and scripts/login-once.mjs is a hand-run helper ignored under R1; all remaining MAGMA calls are in magma.js. | K3 kept no: fallback snapshot is tagged 'DATA CADANGAN'/'OFFLINE' with its own 2026-12-12 date on the main screen (borderline because it is still credited to MAGMA)."
+  ]
+}

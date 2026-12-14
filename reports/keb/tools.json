@@ -1,0 +1,1 @@
+{"date": "2026-12-14", "pmd_cpd": "7.28.0 (nix-shell -p pmd)", "cpd_flags": "--encoding UTF-8 --minimum-tokens 100 --format xml", "runner": "tools/keb_cpd.sh / tools/keb_cpd_all.sh", "measure": "tools/keb_cpd_summary.py (union of duplicated lines / physical lines)", "k4_threshold_pct": 2.0}

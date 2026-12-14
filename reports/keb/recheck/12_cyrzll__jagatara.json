@@ -1,0 +1,43 @@
+{
+  "folder": "12_cyrzll__jagatara",
+  "row": 12,
+  "items": {
+    "S1": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "find for *compose*, k8s yaml, Chart.yaml: none in repo; deploy is PM2 on VPS (.github/workflows/deploy.yml:318-336)."
+    },
+    "S3": {
+      "result": "yes",
+      "previous": "no",
+      "evidence": "api/src/config/env.ts:13-52 zod schema with checks that reject invalid values (NODE_ENV enum :14, PORT int 1-65535 :15, MAGMA_API_URL url() :19-22, MAGMA_TIMEOUT_MS range :23-26, MYSQL_DB_PORT range :39); envSchema.parse (throws) :57, run at import :73; imported by server entry api/src/index.ts:2 (start script api/package.json:5 'bun run src/index.ts') with no try/catch, so an invalid value stops startup."
+    },
+    "S4": {
+      "result": "yes",
+      "previous": "yes",
+      "evidence": "All MAGMA calls via MagmaClient api/src/integrations/magma/client.ts:180-188,253 (base URL env.MAGMA_API_URL); callers sync.service.ts (this.client.getVolcanoList :410) and routes/alerts.route.ts:371 (magmaClient.fetchCapFeedXml). Grep of api/src for fetch(/Bun.spawn/curl outside integrations/magma/: only wilayah/client.ts:115 (wilayah.id/Nominatim) and fcm.ts:81,151 (Google). MAGMA host strings elsewhere are link strings (alerts.route.ts:15-16,154; apps disaster.utils.js:298-321) or seed sourceUrl (volcanoes.data.ts:35); landing-page has no MAGMA host; frontend calls backend only; WMS ignored (R3)."
+    },
+    "K1": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Records in MySQL (migrations api/src/db/migrations/0000_silent_angel.sql:239-261 etc.); avatars written with Bun.write to a local dir (api/src/modules/users/avatar-storage.ts:109-113) on a VPS with persistent disk (deploy.yml:318-336 pm2 reload in existing app dir). Only module-level Map is rate-limit buckets (api/src/middleware/rate-limit.ts:17), not records."
+    },
+    "K3": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Toni ruling Q-B (14 Dec 2026: count only what the live deploy shows): seeded levels shown only until MAGMA credentials are configured; the sync then overwrites them. Hard-coded levels in a default mock/seed mode used only before live MAGMA access is set up are not K3."
+    },
+    "K5": {
+      "result": "no",
+      "previous": "yes",
+      "evidence": "CARTO basemaps required (apps/src/lib/leaflet.js:14-16,24-41) but an open layer of the same kind is named in repo docs: docs/TASKS.md:351 'tile layer dasar (OpenStreetMap / CartoDB)', also :266 and :401 (OSM basemap option). Firebase FCM optional: api/src/modules/notifications/fcm.ts:39-41 (null config when env unset), dispatcher.service.ts:74 (skip push when !isConfigured), apps/src/lib/push-notifications.js:26-28 (isFcmConfigured gate), apps/android/app/build.gradle:84-90 (plugin only with google-services.json). Grep for other proprietary (mapbox, maptiler, arcgis, gemini, openai, firebase) in source: none else; Google Fonts not counted."
+    }
+  },
+  "proprietary_counted": [],
+  "notes": [
+    "S3 no>yes: R8 (all-default zod schema that rejects invalid values and stops startup counts).",
+    "K5 yes>no: R16 map-layer reading (OpenStreetMap basemap named in docs/TASKS.md:351 clears CARTO).",
+    "K3 no>yes: R13 fallback clause (seeded levels stamped with seed time and credited to MAGMA are shown when MAGMA credentials are unset). Borderline for hand-check: the seed is a manual README setup step (README.md:120), not run by deploy.yml (which runs only db:migrate :323); on the live VPS the sync presumably overwrites them if credentials are set.",
+    "Main session: K3 no under Toni ruling Q-B."
+  ]
+}

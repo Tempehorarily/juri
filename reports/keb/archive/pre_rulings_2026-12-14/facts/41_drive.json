@@ -1,0 +1,46 @@
+{
+  "team": "KRAKATAU",
+  "folder": "41_drive",
+  "row_original": 41,
+  "live_row": 40,
+  "commit": "drive/zip",
+  "parts": [
+    {"path": "geo-guard-source/web-app", "stack": "static HTML + JS + vendored Leaflet 1.9.4 (index.html built from template.html by build.py)", "role": "frontend", "server_side": false, "deploy_target": "unknown", "deploy_evidence": "No deploy config in source; README.md:6 names a GitHub Pages URL but no workflow/config file."},
+    {"path": "geo-guard-source/ml", "stack": "python (pandas, sklearn, xgboost) offline scripts", "role": "other", "server_side": false, "deploy_target": "unknown", "deploy_evidence": "Hand-run data/ML scripts (README.md:15-19); outputs to local Downloads folder, not served."}
+  ],
+  "user_state": [],
+  "database": {"used": false, "engine": "", "query_evidence": [], "schema_evidence": [], "migrations": []},
+  "status_data_literals": [
+    {"file": "geo-guard-source/web-app/data/eq.json", "line": 1, "what": "69 volcanoes with lv/st (alert level/status) and rd (report date), produced offline by web-app/volrep.py:46-49 from a MAGMA latest-activity CSV export", "shown_as_current": false, "fetch_overrides": false, "evidence": "Shown in template.html:148/192/287 (Level pill, popup, marker tooltip). Tooltip shows 'Report <date>' (template.html:287), popup shows Report date + 'Older report' pill when >30 days (template.html:191,194) and footer 'latest data {date}, not live ... check MAGMA for the current status' (template.html:209). README.md:24 'a snapshot dated 8 Dec 2026'. Labelled dated snapshot."}
+  ],
+  "cpd": {"summary_line": "41_drive: files=11 measured_lines=742 duplications=0 dup_lines=0 dup_pct=0.0", "dup_pct": 0.0, "top": [], "vendored_or_generated_in_top": []},
+  "proprietary": [],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "No server and no config loading; Python scripts use hard-coded paths (not checked here)."},
+  "magma_client": {"magma_call_sites": [], "single_module": "", "outside_calls": []},
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": ""},
+  "mistakes_checked": {
+    "K1": {"result": "N/A", "evidence": "No user/operator data kept: static site that only fetches data/eq.json and data/provinces.json (template.html:345); no server part, no write of user data. ML scripts write analysis outputs to local Downloads (seismo_ml.py:17) - not user data."},
+    "K2": {"result": "N/A", "evidence": "No database: no SQL/ORM/DB client in any .py or template.html; data comes from static JSON/CSV files."},
+    "K3": {"result": "no", "evidence": "Volcano levels/status are literals in web-app/data/eq.json (from volrep.py:46-49), but the screen labels them as a dated snapshot: tooltip 'Report <date>' (template.html:287), popup report date + 'Older report' pill (template.html:191,194), footer 'latest data {0}, not live ... check MAGMA for the current status' (template.html:209)."},
+    "K4": {"result": "no", "evidence": "41_drive: files=11 measured_lines=742 duplications=0 dup_lines=0 dup_pct=0.0 (no duplications; vendored leaflet.js was in the CPD file list but produced no duplication, so no rerun needed)."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component: no tile layer at all (only L.geoJSON of local provinces.json, template.html:350-353), no external API/SDK; grep for google|mapbox|esri|arcgis|carto|maptiler|firebase|openai|gemini|groq|recaptcha|onesignal found nothing in own code/docs."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No server-side part and no compose/k8s file in the source."},
+    "S2": {"result": "no", "evidence": "No database, no migrations."},
+    "S3": {"result": "no", "evidence": "No startup config validation (no server, no env loading)."},
+    "S4": {"result": "no", "evidence": "No own HTTP call to MAGMA: grep for esdm/magma in *.py and template.html finds only volrep.py:3 reading a local CSV export ('/home/claude/work/volc/magma_latest.csv'); MAGMA URLs in data/eq.json are report links (template.html:209). Teams with no MAGMA call cannot earn S4."},
+    "S5": {"result": "no", "evidence": "No CI workflow files (no .github/ or other CI) in the source."},
+    "S6": {"result": "no", "evidence": "No dependabot.yml or renovate config; no manifests at all."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking init in template.html or Python scripts."}
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "web-app/prep.py and volrep.py read upstream files not included in the source (prep.py:2 '/home/claude/work/webgis/data/', volrep.py:3) as README.md:14 states; the runtime app itself (template.html + data/*.json + leaflet) is complete, so PARTIAL-SOURCE not flagged.",
+    "Volcano data is a one-off offline MAGMA export snapshot dated 8 Dec 2026 (README.md:24); updating it needs a manual rerun of volrep.py with a new export - labelled in the UI, so not K3."
+  ]
+}

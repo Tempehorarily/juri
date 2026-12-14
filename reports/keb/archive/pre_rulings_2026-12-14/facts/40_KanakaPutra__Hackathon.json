@@ -1,0 +1,224 @@
+{
+  "team": "Kata Ojan Harus Menang",
+  "folder": "40_KanakaPutra__Hackathon",
+  "row_original": 40,
+  "live_row": 39,
+  "commit": "fa0feed 2026-12-13 18:00:20 +0700",
+  "parts": [
+    {
+      "path": ".",
+      "stack": "Laravel 13 + Livewire 4 + Fortify + Flux (Livewire starter kit), Blade, vanilla JS in public/js, Leaflet",
+      "role": "fullstack",
+      "server_side": true,
+      "deploy_target": "unknown",
+      "deploy_evidence": "No Dockerfile, compose, vercel.json, Procfile or other deploy config in repo; .github/workflows/tests.yml is test-only"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "User accounts incl. admin flag (Fortify registration, admin command/controller)",
+      "where_stored": "database",
+      "evidence": "app/Actions/Fortify/CreateNewUser.php:27 User::create; app/Console/Commands/CreateAdminCommand.php:61; .env.example DB_CONNECTION=sqlite",
+      "ephemeral_target": false
+    },
+    {
+      "what": "Sessions, cache, queue jobs (database driver) - not user data",
+      "where_stored": "database",
+      "evidence": ".env.example SESSION_DRIVER=database, CACHE_STORE=database, QUEUE_CONNECTION=database",
+      "ephemeral_target": false
+    },
+    {
+      "what": "MAGMA token persisted to storage/app/magma-token.json (token, never K1)",
+      "where_stored": "local-file",
+      "evidence": "app/Services/MagmaService.php:1358-1365",
+      "ephemeral_target": false
+    },
+    {
+      "what": "Email-alert cooldown keys (cache, never K1)",
+      "where_stored": "database",
+      "evidence": "app/Services/MagmaService.php:431 Cache::put",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "sqlite (default via Laravel DB config; any Laravel driver)",
+    "query_evidence": [
+      "app/Actions/Fortify/CreateNewUser.php:27 User::create",
+      "app/Console/Commands/CreateAdminCommand.php:61 User::create",
+      "app/Http/Controllers/AdminRegisterController.php:32 ->save()",
+      ".env.example SESSION_DRIVER/CACHE_STORE/QUEUE_CONNECTION=database"
+    ],
+    "schema_evidence": [
+      "database/migrations/0001_01_01_000000_create_users_table.php (users, password_reset_tokens, sessions)",
+      "database/migrations/0001_01_01_000001_create_cache_table.php",
+      "database/migrations/0001_01_01_000002_create_jobs_table.php",
+      "database/migrations/2024_01_01_000000_create_passkeys_table.php",
+      "database/migrations/2025_08_14_170933_add_two_factor_columns_to_users_table.php",
+      "database/migrations/2026_12_10_000001_add_is_admin_to_users_table.php"
+    ],
+    "migrations": [
+      "database/migrations/2026_12_10_000001_add_is_admin_to_users_table.php (own; adds users.is_admin used by app/Console/Commands/CreateAdminCommand.php:43,65, app/Http/Controllers/AdminRegisterController.php:30, app/Models/User.php:32)",
+      "others are Laravel/Livewire starter-kit defaults (users, cache, jobs, passkeys, two_factor)"
+    ]
+  },
+  "status_data_literals": [
+    {
+      "file": "resources/views/gunung-api.blade.php",
+      "line": 17,
+      "what": "PVMBG level definitions (Level I-IV labels/descriptions), static reference, not per-volcano status",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "Items grouped by level come from $magmaData (MitigationController -> MagmaService); fallback directory (lines 133-150) shows only name/region/coords with 'Belum ada data live' text"
+    },
+    {
+      "file": "resources/views/components/volcano-status-board.blade.php",
+      "line": 2,
+      "what": "Level I-IV legend; initial volcano cards from config('magma.volcano_coordinates') show name/region only with a neutral dot and badge 'Menunggu API Resmi MAGMA'",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "volcano-status-board.blade.php:41,157-175; config/magma.php volcano_coordinates holds coordinates/elevation only, comment 'Official activity levels must always come directly from MAGMA API'"
+    }
+  ],
+  "cpd": {
+    "summary_line": "40_KanakaPutra__Hackathon: files=39 measured_lines=8098 duplications=0 dup_lines=0 dup_pct=0.0 errors=ecmascript:skipped2",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "Google Maps Platform (Google satellite tiles; Google Maps deep links in alert email)",
+      "used_at": "public/js/disaster-map.js:81; app/Notifications/VolcanoProximityAlert.php:99-104 (hyperlinks only, not API calls)",
+      "required": false,
+      "optional_evidence": "",
+      "alt_in_code": "Layer switcher with open basemaps: public/js/disaster-map.js:19 LAYER_ORDER ['relief','satellite','modern','topo'], default 'relief' (:37) = CyclOSM (:107), modern = HOT OSM (:90), topo = OpenTopoMap (:99)",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "ip-api.com (IP geolocation)",
+      "used_at": "app/Services/WindWeatherService.php:29-33",
+      "required": false,
+      "optional_evidence": "Only reached when the client sends no lat/lon (WindWeatherService.php:191-199); otherwise browser GPS (public/js/wind-status.js:242-251) or manual city search via Open-Meteo geocoding (WindWeatherService.php:128) is used; failure returns a 'pilih kota secara manual' message",
+      "alt_in_code": "Browser geolocation + Open-Meteo geocoding search wired as the primary paths",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "BigDataCloud (reverse geocoding)",
+      "used_at": "app/Services/WindWeatherService.php:80",
+      "required": false,
+      "optional_evidence": "Used only to label coordinates when no label is given (:208); on any failure falls back to a coordinate label (:86-110 formatCoordinateLabel); manual search passes its own label (WindStatusController label param)",
+      "alt_in_code": "Code fallback to a formatted coordinate label (not an open-source service)",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "app/Providers/AppServiceProvider.php:24-41 boot() sets date/DB/password defaults only; bootstrap/app.php has no env check; config/magma.php uses env() with defaults, MAGMA_APP_ID/SECRET not validated at startup"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "app/Services/MagmaService.php:85-87 (POST {baseUrl}/api/login/stakeholder)",
+      "app/Services/MagmaService.php:1290-1293 (GET baseUrl().path with token)",
+      "app/Services/MagmaService.php:1315 baseUrl() from config('magma.base_url')"
+    ],
+    "single_module": "app/Services/MagmaService.php",
+    "outside_calls": []
+  },
+  "pipelines": [
+    {
+      "file": ".github/workflows/tests.yml",
+      "steps": [
+        "checkout",
+        "setup-php",
+        "setup-node",
+        "composer setup (install, key, migrate, npm build)",
+        "composer ci:check (pint lint, phpstan, artisan test)"
+      ],
+      "builds_or_deploys": false
+    }
+  ],
+  "dependency_bot": {
+    "found": false,
+    "path": ".github/dependabot.yml (package-ecosystem github-actions only; no composer/npm runtime manifest)"
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "No Sentry/OpenTelemetry/Prometheus/Bugsnag in composer.json, package.json, app, config, bootstrap; bootstrap/app.php:13 health '/up' only"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "User data (accounts) is stored in the database via Eloquent (app/Actions/Fortify/CreateNewUser.php:27, app/Console/Commands/CreateAdminCommand.php:61), default SQLite; deploy target unknown (no deploy config), so only in-memory storage could make K1 yes, and none exists. Token file (MagmaService.php:1365) and cooldown cache are tokens/cache, never K1."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Tables used (users with is_admin/two-factor, sessions, cache, jobs, passkeys) all have migrations in database/migrations/ (6 files incl. 2026_12_10_000001_add_is_admin_to_users_table.php). Notification is mail-only (app/Notifications/VolcanoProximityAlert.php:42-44), so no notifications table needed."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "No per-volcano status/level literals. config/magma.php volcano_coordinates holds only name/region/coords/elevation (comment: official levels must come from MAGMA API). Level I-IV legends in resources/views/gunung-api.blade.php:17-55 and components/volcano-status-board.blade.php:2-38 are static definitions; initial cards (volcano-status-board.blade.php:157-175) show name/region with badge 'Menunggu API Resmi MAGMA'."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: '40_KanakaPutra__Hackathon: files=39 measured_lines=8098 duplications=0 dup_lines=0 dup_pct=0.0 errors=ecmascript:skipped2' -> 0.0% < 2%. No duplication listed. Note: CPD skipped public/js/mitigation-hub.js and public/js/navbar.js (lexical error on U+2022), about 1,850 lines outside the measure."
+    },
+    "K5": {
+      "result": "no",
+      "evidence": "Three proprietary families, none counted: Google (satellite tile layer public/js/disaster-map.js:81) cleared by layer switcher with open basemaps (CyclOSM default :107, HOT OSM :90, OpenTopoMap :99); ip-api.com (WindWeatherService.php:29) reached only when no GPS coords, GPS and Open-Meteo geocoding wired as primary paths (:191-199, :128); BigDataCloud reverse geocode (WindWeatherService.php:80) falls back to a coordinate label on any failure (:86-110). See notes on the BigDataCloud/ip-api clearance."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "No docker-compose/k8s/Helm files in the repo (top-level listing; laravel/sail is only a dev dependency in composer.json with no compose file)."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "Own versioned Laravel migration database/migrations/2026_12_10_000001_add_is_admin_to_users_table.php:14-16 adds users.is_admin, used by app/Console/Commands/CreateAdminCommand.php:43,65 and app/Http/Controllers/AdminRegisterController.php:30; run by composer.json scripts.setup 'php artisan migrate --force'. Other migrations are starter-kit defaults. BORDERLINE-S2-SINGLE"
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "No startup validation: app/Providers/AppServiceProvider.php:24-41 boot() only sets defaults; bootstrap/app.php has no env check; config/magma.php:11-13 reads MAGMA_* with env() and defaults, no required check."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "All MAGMA API calls are in app/Services/MagmaService.php (login :85-87, data GET :1290-1293, base URL :1315 from config('magma.base_url')). grep for vsi.esdm.go.id/magma.esdm.go.id/magma.base_url across app, routes, resources, public/js: other hits are only links/text (resources/views/gunung-api.blade.php:533 href, public/js/mitigation-hub.js:802 and kaldera-chatbot.js:133 text, magma-attribution component). Controllers use MagmaService via DI (app/Http/Controllers/MitigationController.php:13)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": ".github/workflows/tests.yml runs composer setup and composer ci:check (pint, phpstan, artisan test) only; npm build is inside setup but no artefact upload, release or deploy step."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": ".github/dependabot.yml covers only package-ecosystem 'github-actions'; no composer or npm (runtime manifests) entry; no renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No metrics/tracing/error-tracking init: none in composer.json require, package.json dependencies, app/, config/, bootstrap/. Only health route bootstrap/app.php:13 '/up' (does not count)."
+    }
+  },
+  "unlisted": [],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "Proprietary families recorded (none counted): Google Maps Platform (satellite tiles + deep links), ip-api.com, BigDataCloud.",
+    "K5 judgement: ip-api.com and BigDataCloud are cleared because the feature works without them via code paths (GPS/Open-Meteo search; coordinate-label fallback), not by a config check. No borderline tag covers 'cleared by code fallback rather than a config check'; main session may want to re-check this reading. README.md:231-233 lists them as 'Publik (Gratis, tanpa API key)' but names no open-source alternative for them.",
+    "The optional LLM in app/Services/ChatService.php:445-462 uses an Ollama-style /api/chat endpoint from config services.llm.url (disabled when unset): open-source/self-hosted, not proprietary. SMTP mailer is configurable (MAIL_* in .env.example).",
+    "BORDERLINE-S2-SINGLE: the only own migration is one file (add_is_admin_to_users_table) altering a starter-kit table; S2 set yes by current wording.",
+    "K4: CPD skipped public/js/mitigation-hub.js and public/js/navbar.js (lexical error, U+2022 character), about 1,850 lines outside the measure; duplication in or with those files is not measured.",
+    "resources/views/documents.blade.php ('uploaded files') is an unrouted starter-kit view; no upload storage path in routes."
+  ]
+}

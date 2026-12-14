@@ -1,0 +1,250 @@
+{
+  "team": "OSSYWAY",
+  "folder": "18_bangdhidotcom__ossyway",
+  "row_original": 18,
+  "commit": "94aff41 2026-12-13 19:00:01 +0700",
+  "parts": [
+    {
+      "path": "src/ (Vite SPA)",
+      "stack": "React 18 + TypeScript + Vite",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "Cloudflare Pages (per README/blueprint; public/_redirects)",
+      "deploy_evidence": "README.md:278 'Cloudflare Pages + Worker'; public/_redirects"
+    },
+    {
+      "path": "workers/ai-proxy.ts",
+      "stack": "Cloudflare Worker (TypeScript) + KV",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "Cloudflare Workers",
+      "deploy_evidence": "wrangler.jsonc:13-23 (main workers/ai-proxy.ts, kv_namespaces magma_cache)"
+    },
+    {
+      "path": "android/ + capacitor.config.ts",
+      "stack": "Capacitor 9 Android wrapper of the SPA",
+      "role": "mobile",
+      "server_side": false,
+      "deploy_target": "APK (local build)",
+      "deploy_evidence": "capacitor.config.ts:14-18 webDir dist"
+    },
+    {
+      "path": "scripts/pipeline/",
+      "stack": "Python stdlib data pipeline",
+      "role": "other",
+      "server_side": false,
+      "deploy_target": "GitHub Actions cron (commit-back of dataset)",
+      "deploy_evidence": ".github/workflows/ingest-hazard-data.yml"
+    },
+    {
+      "path": "video/",
+      "stack": "Remotion demo video",
+      "role": "other",
+      "server_side": false,
+      "deploy_target": "unknown",
+      "deploy_evidence": "not a runtime part"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "active location + history",
+      "where_stored": "browser",
+      "evidence": "src/lib/location.ts:104 localStorage.setItem",
+      "ephemeral_target": false
+    },
+    {
+      "what": "assistant chat state",
+      "where_stored": "browser",
+      "evidence": "src/state/hazardStore.tsx:263-265 sessionStorage.setItem",
+      "ephemeral_target": false
+    },
+    {
+      "what": "last seen level / VAR text for local notifications",
+      "where_stored": "browser",
+      "evidence": "src/lib/notify.ts:29, :127",
+      "ephemeral_target": false
+    },
+    {
+      "what": "MAGMA token, data caches, rate-limit counters (not user data)",
+      "where_stored": "external",
+      "evidence": "workers/ai-proxy.ts:131-136, 239, 264-265, 543 (Cloudflare KV)",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": false,
+    "engine": "Cloudflare KV used only as key-value cache (token/data/rate-limit)",
+    "query_evidence": [
+      "workers/ai-proxy.ts:511 env.magma_cache.get(KV_STATUS)"
+    ],
+    "schema_evidence": [],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "src/lib/syntheticDataset.ts",
+      "line": 27,
+      "what": "SYNTHETIC_VOLCANO_STATUS 'Gunung Studi Kasus' level 3 'LEVEL III (SIAGA)', as-of '11:00 WIB'",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "Initial state/fallback only: src/state/hazardStore.tsx:274-288 replaced by getVolcanoStatus(); src/lib/magmaClient.ts:124-128 synthetic only when Worker fails and no cache; worker returns mock only without credentials or on fetch failure (workers/ai-proxy.ts:506-547). Mock mode shows amber banner 'Data Bahaya Cadangan ... cadangan statis (Level III SIAGA, per 11:00 WIB)' (src/components/layout/FallbackBanner.tsx:46-51), rendered in AppShell.tsx:29. Fallback-only and labelled -> not K3 (I13 territory)."
+    },
+    {
+      "file": "src/lib/contextBuilder.ts",
+      "line": 49,
+      "what": "status_level 3 default in context payload",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "contextBuilder.ts:149 uses volcanoStatus.level from store when built"
+    }
+  ],
+  "cpd": {
+    "summary_line": "18_bangdhidotcom__ossyway: files=78 measured_lines=13212 duplications=8 dup_lines=268 dup_pct=2.0",
+    "dup_pct": 2.03,
+    "top": [
+      "python lines=27 tokens=226 x2: scripts/pipeline/build_live_graph.py:84; scripts/pipeline/build_live_graph_multi.py:65",
+      "python lines=23 tokens=188 x2: scripts/pipeline/build_live_graph.py:161; scripts/pipeline/build_live_graph_multi.py:145",
+      "python lines=18 tokens=119 x2: scripts/pipeline/fetch_osm_poi.py:40; scripts/pipeline/fetch_osm_shelters.py:47",
+      "python lines=17 tokens=126 x2: scripts/pipeline/build_live_shelters.py:141; scripts/pipeline/shelters_multi.py:169"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "Cloudflare Workers KV binding (+ request.cf geo-IP)",
+      "used_at": "workers/ai-proxy.ts:511 (env.magma_cache.get), :543 put; wrangler.jsonc:19-23; workers/ai-proxy.ts:1053 request.cf",
+      "required": true,
+      "optional_evidence": "none: binding used without a presence check on the live path (ai-proxy.ts:511, 217, 252)",
+      "alt_in_code": "none (no Redis/other store switch)",
+      "alt_stated": "none found (grep alternatif/alternative/open source/redis/self-host in docs and comments; BLUEPRINT_OSSYWAY.md:870 names GitHub Pages only as alternative for Pages hosting, not for KV)",
+      "approval_claimed": "",
+      "counted": true
+    },
+    {
+      "family": "Google Gemini API",
+      "used_at": "workers/ai-proxy.ts:758-759",
+      "required": false,
+      "optional_evidence": "workers/ai-proxy.ts:752-753 'if (!key) return null' -> Groq/deterministic fallback (ai-proxy.ts:823-845); Env comment ai-proxy.ts:54 'opsional — tanpa ini = deterministik'",
+      "alt_in_code": "deterministic fallback",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Groq API",
+      "used_at": "workers/ai-proxy.ts:783",
+      "required": false,
+      "optional_evidence": "workers/ai-proxy.ts:777-778 'if (!key) return null' -> deterministic fallback",
+      "alt_in_code": "deterministic fallback",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "Worker checks MAGMA_APP_ID/MAGMA_SECRET_KEY per request and silently falls back to mock (workers/ai-proxy.ts:506-508, 567); no startup check that stops with a message."
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "workers/ai-proxy.ts:173 (login)",
+      "workers/ai-proxy.ts:412 (VAR)",
+      "workers/ai-proxy.ts:457 (volcano list)",
+      "workers/ai-proxy.ts:584 (directory)",
+      "workers/ai-proxy.ts:955 (geohazard location)"
+    ],
+    "single_module": "workers/ai-proxy.ts",
+    "outside_calls": []
+  },
+  "pipelines": [
+    {
+      "file": ".github/workflows/ingest-hazard-data.yml",
+      "steps": [
+        "checkout",
+        "setup-python",
+        "fetch_hazards.py",
+        "build_corridors.py",
+        "build_mock_dataset.py",
+        "GeoJSON size check",
+        "commit back public/data"
+      ],
+      "builds_or_deploys": false
+    }
+  ],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "No Sentry/OpenTelemetry/Prometheus/Crashlytics in src/, workers/, package.json. wrangler.jsonc:16 'observability: enabled' is Cloudflare Workers logs (platform config, logs) -> not S7."
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No server-side user records: KV holds only token/login lock/rate-limit/cache (workers/ai-proxy.ts:131-136, 185, 239, 264-265, 543, 632). User location/chat/notify state is per-device browser storage (src/lib/location.ts:104, src/state/hazardStore.tsx:263-265)."
+    },
+    "K2": {
+      "result": "N/A",
+      "evidence": "No database; Cloudflare KV used as key-value cache only (schemaless) — workers/ai-proxy.ts:511, 543."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Fallback statuses (syntheticDataset.ts:27-36) are shown under an amber banner saying MAGMA is unreachable and static backup data is shown (FallbackBanner.tsx:46-51) and the status bar says \"data cadangan\" (StatusBar.tsx:77); labelled fallback -> no (R13, main session hand-check)."
+    },
+    "K4": {
+      "result": "yes",
+      "evidence": "CPD: files=78 measured_lines=13212 dup_lines=268 dup_pct=2.0 (268/13212 = 2.03% >= 2.0). Top: scripts/pipeline/build_live_graph.py:84 ~ build_live_graph_multi.py:65 (27 lines); hand-kept copy — build_live_graph_multi.py:4-5 docstring 'logika IDENTIK dengan build_live_graph.py ... diparameterisasi per area'; no script generates it. All top entries are own pipeline code."
+    },
+    "K5": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Family Cloudflare Workers KV: binding env.magma_cache used without a presence check on every live path (workers/ai-proxy.ts:74, 217, 221, 252, 511, 569, 945, 1009, 1086; wrangler.jsonc:19-23); a store used as cache still counts when code needs it to run (R16). No alternative wired (no Redis/memory switch). Search: grep -rniE 'redis|alternati|open.?source|self.?host|kv' and 'deno kv|upstash|memcache|in-memory|lru|sqlite|valkey' over docs/, README.md, spesifikasi_proyek_ossyway.md, workers/, wrangler.jsonc: no open-source alternative named for KV; docs/COMPONENTS.md:57 lists 'Cloudflare KV ... Layanan komersial (tier gratis)'; docs/BLUEPRINT_OSSYWAY.md:870 names GitHub Pages only as alternative for Pages hosting; OSSYWAY-Dokumentasi.html:346 'rate-limit in-memory Worker' is a description, not an alternative store. Gemini (ai-proxy.ts:752-753) and Groq (:777-778) optional -> not counted."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No docker-compose/k8s/Helm file in git ls-files (282 files); only server-side part is the Cloudflare Worker (wrangler.jsonc)."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No database and no migration files."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Worker has no startup check; missing MAGMA_APP_ID/MAGMA_SECRET_KEY is checked per request and silently returns mock (workers/ai-proxy.ts:506-508, 567; :1133 reports mode in a handler). Not a stop-at-startup check (R8)."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA calls are in workers/ai-proxy.ts (base URL at :167 login, :451, :580 directory, :953 geohazard location). Grep for vsi.esdm|magma.esdm|MAGMA_BASE over .ts/.tsx/.py/.mjs/.js/.jsonc/.yml finds only workers/ai-proxy.ts and wrangler.jsonc:29 (config). Browser calls only the Worker: src/lib/magmaClient.ts:118 `${WORKER_URL}/api/volcano/status`. Pipeline scripts make no MAGMA call (R1 would ignore them anyway)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": ".github/workflows/ingest-hazard-data.yml only regenerates data files and commits them back; no app build artefact or deploy step."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config (.github contains only workflows/)."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No metrics/tracing/error-tracking init in code; wrangler.jsonc:16 observability is platform logging config."
+    }
+  },
+  "unlisted": [],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "Android google-services plugin is the Capacitor template default, applied only if google-services.json exists (android/app/build.gradle:64-69); no Firebase SDK used in own code -> not a component.",
+    "NASA FIRMS (ai-proxy.ts:1020) and Open-Meteo (ai-proxy.ts:1095) are public science/open data -> not proprietary.",
+    "Map tiles are OpenStreetMap (src/components/map/HazardMap.tsx:65).",
+    "K4 dup_pct is right at the threshold (2.03%); a Python-only duplication in pipeline scripts (offline data tooling, not runtime).",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. K3 no>yes: R13 counts a fallback mock credited to MAGMA/PVMBG (Attribution.tsx:20, Data.tsx:139) and stamped with the current fetch time (StatusBar.tsx:77); the 'cadangan statis' banner has no date and is not a sample/demo label. Borderline because the banner is honest that MAGMA is unreachable; hand-check suggested. | Main session: K3 overridden to no (labelled fallback, R13)."
+  ]
+}

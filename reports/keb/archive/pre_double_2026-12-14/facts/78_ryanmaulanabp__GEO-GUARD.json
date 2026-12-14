@@ -1,0 +1,181 @@
+{
+  "team": "Sahabat Selamanya",
+  "folder": "78_ryanmaulanabp__GEO-GUARD",
+  "row_original": 78,
+  "live_row": 77,
+  "commit": "a7dcdc5 2026-12-13 22:56:03 +0700",
+  "parts": [
+    {
+      "path": ".",
+      "stack": "Next.js 16 (App Router, TypeScript), MapLibre GL + Leaflet, API route handlers as MAGMA/AI proxy",
+      "role": "fullstack",
+      "server_side": true,
+      "deploy_target": "Vercel (serverless functions)",
+      "deploy_evidence": "vercel.json:2 (functions maxDuration for app/api/**); README.md:189 (Vercel env setup)"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "AI assistant chat history (user's own)",
+      "where_stored": "browser",
+      "evidence": "components/AppShell.tsx:91 (localStorage.setItem), components/AppShell.tsx:607",
+      "ephemeral_target": false
+    },
+    {
+      "what": "MAGMA token cache and response cache (cache, not user data)",
+      "where_stored": "local-file",
+      "evidence": "lib/magma-client.ts:15-16 (os.tmpdir() cache files), lib/magma-client.ts:117",
+      "ephemeral_target": true
+    }
+  ],
+  "database": {
+    "used": false,
+    "engine": "",
+    "query_evidence": [],
+    "schema_evidence": [],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "lib/simulation-data.ts",
+      "line": 95,
+      "what": "SIMULATION_VOLCANOES with status levels (e.g. LWO status 4)",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "Used only in user-selected simulation mode: components/AppShell.tsx:374 (dataSource === 'simulation'), default mode 'live' at components/AppShell.tsx:176; SimulationPanel.tsx:147 labels it as simulation dataset"
+    },
+    {
+      "file": "lib/magma-fallback.ts",
+      "line": 32,
+      "what": "Fallback volcano payload built from SIMULATION_VOLCANOES",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "Returned only in the catch of the live fetch: app/api/magma/volcanoes/route.ts:88-89 (failure fallback, I13 territory, not K3)"
+    }
+  ],
+  "cpd": {
+    "summary_line": "78_ryanmaulanabp__GEO-GUARD: files=59 measured_lines=17715 duplications=5 dup_lines=128 dup_pct=0.7",
+    "dup_pct": 0.7,
+    "top": [
+      "typescript lines=30 tokens=181 x2: lib/magma-client.ts:423; lib/magma-client.ts:489",
+      "typescript lines=14 tokens=136 x2: app/api/assistant/route.ts:42; lib/simulation-data.ts:575"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "Esri/ArcGIS tile services (reference overlays: boundaries/places, transportation)",
+      "used_at": "components/Map2DLeaflet.tsx:1096; components/GlobeMap.tsx:170,178",
+      "required": true,
+      "optional_evidence": "",
+      "alt_in_code": "",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "OpenRouter (LLM API)",
+      "used_at": "app/api/assistant/route.ts:20,432",
+      "required": false,
+      "optional_evidence": "app/api/assistant/route.ts:379-387 returns an error for the assistant only when OPENROUTER_API_KEY is unset; all MAGMA features work without it",
+      "alt_in_code": "",
+      "alt_stated": "README.md:101 names Ollama (open source) as replacement runtime for the AI endpoint",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "Env checks only inside request paths: lib/magma-client.ts:236-243 (loginStakeholder), app/api/assistant/route.ts:379-387 (POST handler). No startup validation (next.config.ts has none)."
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "lib/magma-client.ts:14 (DEFAULT_BASE_URL)",
+      "lib/magma-client.ts:71 (getBaseUrl, MAGMA_BASE_URL)",
+      "lib/magma-client.ts:214 (fetchWithTimeout, the only fetch)",
+      "lib/magma-client.ts:258-263 (login)",
+      "lib/magma-client.ts:369 magmaFetch, :452 magmaPublicFetch, :518 magmaPublicRawFetch"
+    ],
+    "single_module": "lib/magma-client.ts",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "No Sentry/OpenTelemetry/Prometheus in package.json or app/lib/components"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No server-side user records. Server state is token/response caches only (lib/magma-client.ts:15-16 tmpdir cache files); chat history is per-browser localStorage (components/AppShell.tsx:91)."
+    },
+    "K2": {
+      "result": "N/A",
+      "evidence": "No database: package.json has no DB driver/ORM; no SQL/ORM calls in app/ or lib/."
+    },
+    "K3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Hard-coded levels lib/simulation-data.ts:95 (SIMULATION_VOLCANOES) become the live-mode fallback payload lib/magma-fallback.ts:32-50 (status per volcano, summary counts), returned with HTTP 200 in the catch at app/api/magma/volcanoes/route.ts:88-89. Client ignores the fallback flag/header: components/AppShell.tsx:284-288 sets volcanoes + volcanoSummary straight from payload; map uses them in live mode (AppShell.tsx:374-376) and SidePanel gets volcanoSummary (AppShell.tsx:971). TopBar label SAMPEL / 'Mode Sampel Simulasi' only when dataSource === 'simulation' (components/layout/TopBar.tsx:365-378); in live mode it shows 'Sync: <time>'. The only 'Snapshot Cadangan' text is in the per-volcano reporter line in the detail inspector (lib/magma-fallback.ts:56, DetailInspector.tsx:448), not on the main map/summary screen."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD rerun by main session excluding public/maplibre/ (copied from node_modules by package.json script copy:map-worker; build/sync copy ruling, tools/keb_cpd_excludes.csv): 78_ryanmaulanabp__GEO-GUARD: files=59 measured_lines=17715 duplications=5 dup_lines=128 dup_pct=0.7 (< 2%)."
+    },
+    "K5": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Esri/ArcGIS tiles are only reference/label overlays (World_Boundaries_and_Places, World_Transportation) on the open EOX Sentinel-2 Cloudless basemap (CC BY 4.0): components/Map2DLeaflet.tsx:1090-1103, components/GlobeMap.tsx:111,162-178. R16: a proprietary map layer used only as a label overlay on an open basemap is not required; also an open tile layer (OSM) is in code (components/GlobeMap.tsx:115-117) and named in README.md:98. OpenRouter: optional (app/api/assistant/route.ts:379-387) and Ollama named README.md:101."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): git ls-files: no compose/k8s/Helm file; only vercel.json (Vercel serverless)."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No database, no migrations."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): next.config.ts:1-21 has no env check; no instrumentation file. Env checks only inside request paths: lib/magma-client.ts:236-249 (MagmaApiError when credentials missing), app/api/assistant/route.ts:379-387."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA calls in lib/magma-client.ts (single fetch via fetchWithTimeout :214, login :258, magmaFetch :369, magmaPublicFetch :452, magmaPublicRawFetch :518). grep for esdm.go.id / MAGMA_BASE_URL outside magma-client.ts: only static share/detail links in lib/magma-fallback.ts:63,101,226 (not calls); scripts/extract-indonesia.mjs does not call MAGMA. app/api/magma/* routes import from @/lib/magma-client."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No CI workflow files (.github absent)."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No dependabot/renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No metrics/tracing/error-tracking init in code or package.json."
+    }
+  },
+  "unlisted": [
+    "lib/ai-client.ts (configurable AI_BASE_URL, OpenAI-compatible) is never imported; the live assistant route hard-codes the OpenRouter URL (app/api/assistant/route.ts:20), so README.md:101's 'switch to Ollama by env change only' does not match the code."
+  ],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "EOX Sentinel-2 Cloudless tiles (components/Map2DLeaflet.tsx:1091, GlobeMap.tsx:111) are CC BY 4.0 open data, not counted as proprietary. OSM tiles not counted.",
+    "OpenRouter cleared at step (1) optional; also cleared at step (3) by README.md:101 naming Ollama, although the wired route does not use the configurable ai-client.ts.",
+    "Server-side cache files in os.tmpdir() on Vercel are caches, not K1.",
+    "Main session 14 Dec 2026: vendored maplibre copy excluded from CPD; K4 stays no (0.2% -> 0.7%).",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed K3:no>yes, K5:yes>no. K3 no->yes (R13): the unlabelled fallback of hard-coded levels on fetch failure now counts; no visible label on the main screen in live mode. | K5 yes->no (R16): Esri tiles are label/reference overlays on an open basemap, not required; OSM tile layer also in code and README."
+  ]
+}

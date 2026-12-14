@@ -1,0 +1,41 @@
+{
+  "folder": "24_waruvenantius-svg__magma_command",
+  "row": 24,
+  "items": {
+    "S1": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "No docker-compose/compose/k8s/Helm/Dockerfile anywhere in the repo (find over the tree: only composer.json/lock)."
+    },
+    "S3": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "No startup check that stops the app: config/services.php:6-8 plain env() reads (base URL default); AppServiceProvider.php:11-26 registers singleton and commands only; bootstrap/app.php has no config check; VAPID check MagmaService.php:351-353 runs at send time and only logs a warning."
+    },
+    "S4": {
+      "result": "yes",
+      "previous": "yes",
+      "evidence": "All MAGMA HTTP calls in app/Services/MagmaService.php (Guzzle client :47, login POST :86, data GET :157, base URL from config/services.php:8). grep for esdm/apiBaseUrl/Http::/fetch( over app, routes, config, resources, public: other hits are config only (config/services.php:8), plain text/links (detail.blade.php:86,177, tentang.blade.php) and browser fetches to own routes (/api/push/*). Callers use the service: MagmaController.php:42,74."
+    },
+    "K1": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Records (push subscriptions with location) go to the database: MagmaController.php:185 LanggananPush::updateOrCreate, MySQL per .env.example; deploy target unknown and nothing is kept only in process memory."
+    },
+    "K3": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Toni ruling Q-B (14 Dec 2026: count only what the live deploy shows): seeded level shown unlabelled only before the first successful magma:sync; fetch-failure card is labelled 'MODE DEMO / CACHE'. Hard-coded levels in a default mock/seed mode used only before live MAGMA access is set up are not K3."
+    },
+    "K5": {
+      "result": "N/A",
+      "previous": "N/A",
+      "evidence": "No proprietary runtime component: map is Leaflet + OSM tiles (index.blade.php:372); push is standard Web Push/VAPID via minishlink/web-push (MagmaService.php:12,365); grep for google/mapbox/esri/carto/firebase/fcm/onesignal/openai/gemini/recaptcha/maptiler over app, resources, public, config, composer.json, .env.example: only a comment example 'fcm.googleapis.com' in config/services.php:16 (browser push endpoint resolve hint), no SDK or API use."
+    }
+  },
+  "proprietary_counted": [],
+  "notes": [
+    "K3 no>yes under R13: the seeded level was previously excused as a failure fallback; R13 counts fallbacks, and the map popup / nearest list on the home screen show it with no demo label, while the demo main card is stamped with the current sync time.",
+    "Main session: K3 no under Toni ruling Q-B."
+  ]
+}

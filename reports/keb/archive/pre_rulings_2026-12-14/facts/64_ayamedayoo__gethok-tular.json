@@ -1,0 +1,60 @@
+{
+  "team": "bu ika tolong acc susulan uas kami bu",
+  "folder": "64_ayamedayoo__gethok-tular",
+  "row_original": 64,
+  "commit": "4de0120 2026-12-13 23:51:08 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python 3.12 FastAPI + SQLAlchemy/Alembic + PostgreSQL/PostGIS + Valkey", "role": "backend", "server_side": true, "deploy_target": "docker compose (VPS) with named volumes; README.md:8 also links a Railway deployment (no Railway config in repo)", "deploy_evidence": "infra/docker-compose.yml:1-2 (staging/produksi), backend/Dockerfile:22"},
+    {"path": "frontend", "stack": "React + Vite + TypeScript", "role": "frontend", "server_side": false, "deploy_target": "Vercel (SPA) and GitHub Pages (mock mode); also served by Caddy in compose", "deploy_evidence": "frontend/vercel.json; .github/workflows/pages.yml:39-53; infra/docker-compose.yml caddy volume ../frontend/dist"},
+    {"path": "iot/mesh-gateway", "stack": "Python MQTT <-> Meshtastic gateway", "role": "other", "server_side": false, "deploy_target": "field device with USB LoRa board (run by hand)", "deploy_evidence": "iot/README.md:8-12; iot/mesh-gateway/gateway.py:18"},
+    {"path": "iot/node-firmware", "stack": "Meshtastic config + ESP32 Arduino firmware", "role": "other", "server_side": false, "deploy_target": "device firmware", "deploy_evidence": "iot/README.md:14-18"}
+  ],
+  "user_state": [
+    {"what": "alerts, subscribers (SMS/WA), damage reports, evacuation episodes/check-ins/pickups, users, MAGMA token (encrypted)", "where_stored": "database", "evidence": "backend/app/core/models.py:155 (subscribers); backend/migrations/versions/0001-0007; config.py:32 database_url", "ephemeral_target": false},
+    {"what": "damage report photos and visual frames (files)", "where_stored": "local-file", "evidence": "backend/app/visual/service.py:88 path.write_bytes; config.py damage_dir/visual_dir; infra/docker-compose.yml backend volumes frames:/app/data/frames, damage:/app/data/damage", "ephemeral_target": false},
+    {"what": "module-level dicts: DP privacy budget fallback and rain cache", "where_stored": "memory", "evidence": "backend/app/sains/privasi.py:124,193; backend/app/sains/lahar.py:273 (cache/counter, not user data)", "ephemeral_target": false}
+  ],
+  "database": {"used": true, "engine": "PostgreSQL/PostGIS via SQLAlchemy", "query_evidence": ["backend/app/visual/service.py:78 db.scalar(select(VisualFrame)...)", "backend/app/core/models.py:155 __tablename__ subscribers"], "schema_evidence": ["backend/app/core/models.py (28 __tablename__ entries)", "all 28 tables found in backend/migrations/versions/*.py (e.g. 0001_skema_awal.py:22 create_table alerts, 0003_absen_evakuasi.py:20 evac_episodes, 0005_kanal_sms_wa.py:18 subscribers)"], "migrations": ["backend/migrations/versions/0001_skema_awal.py", "0002_evakuasi.py", "0003_absen_evakuasi.py", "0004_laporan_kerusakan.py", "0005_kanal_sms_wa.py", "0006_isolasi_jalan_dan_mesh.py", "0007_id_pesan_mesh.py"]},
+  "status_data_literals": [
+    {"file": "frontend/src/api/mock/routes/public.ts", "line": 22, "what": "mock volcano levels (v.level) for the frontend mock mode", "shown_as_current": false, "fetch_overrides": true, "evidence": "Only with VITE_API_MODE=mock; MockBanner.tsx:13 shows 'Data contoh · latihan' banner in Public/Ops layouts (PublicLayout.tsx:65, OpsLayout.tsx:45); SourceBadge.tsx:66 'Data contoh Gethok Tular'; live mode calls backend (api/client.ts:96)"},
+    {"file": "backend/fixtures/magma/*.json", "line": 0, "what": "MAGMA example responses copied from official Postman docs, used when MAGMA_MODE=fixture", "shown_as_current": false, "fetch_overrides": true, "evidence": "backend/app/magma/client.py:183-184 fixture vs live switch; client.py:269-283 live fetch; backend/fixtures/README.md:3 dev mode only"}
+  ],
+  "cpd": {"summary_line": "64_ayamedayoo__gethok-tular: files=226 measured_lines=32485 duplications=0 dup_lines=0 dup_pct=0.0", "dup_pct": 0.0, "top": [], "vendored_or_generated_in_top": []},
+  "proprietary": [
+    {"family": "WhatsApp Business Cloud API (Meta)", "used_at": "backend/app/kanal/kirim.py:64", "required": false, "optional_evidence": "backend/app/kanal/kirim.py:36-38 wa_configured(); kanal/service.py:211-213 skips channel when not configured; kanal/routes.py:187-188 returns 503 when unset", "alt_in_code": "SMS Gateway for Android (Apache-2.0) via configurable sms_gateway_url, kirim.py:3-5,41-45", "alt_stated": "", "approval_claimed": "", "counted": false},
+    {"family": "Microsoft Planetary Computer (STAC/SAS for Sentinel-1)", "used_at": "scripts/sar_change.py:44 (hand-run script); backend/app/sains/sar.py:74 used only as attribution/source URL", "required": false, "optional_evidence": "Not a runtime call of the app: only a hand-run script fetches it; Sentinel-1/Copernicus is public science data (K5 scope: not counted)", "alt_in_code": "", "alt_stated": "", "approval_claimed": "", "counted": false}
+  ],
+  "compose": {"path": "infra/docker-compose.yml", "services": ["db (postgis)", "valkey", "backend", "ntfy", "mosquitto", "caddy", "valhalla (profile routing)"], "covers_all_server_parts": true},
+  "config_validation": {"found": false, "evidence": "backend/app/core/config.py:14-120 pydantic BaseSettings but every field has a default (no required field); JWT_SECRET checked lazily at first token in auth/security.py:36-41, FERNET_KEY at first encrypt in core/crypto.py:13-15; main.py lifespan (35-56) has no config check. infra/docker-compose.yml uses ${POSTGRES_PASSWORD:?...} and ${DOMAIN:?...} (compose-level stop, not app settings)."},
+  "magma_client": {"magma_call_sites": ["backend/app/magma/client.py:231 get_image", "backend/app/magma/client.py:277,283 _live", "backend/app/magma/client.py:309 login", "backend/app/magma/client.py:352-356 get_client (base_url from config.py:18)"], "single_module": "backend/app/magma/ (client.py + token.py)", "outside_calls": []},
+  "pipelines": [
+    {"file": ".github/workflows/ci.yml", "steps": ["ruff", "pytest", "pip-audit", "gitleaks", "npm lint/test/build", "npm audit", "playwright integration, upload logs artifact"], "builds_or_deploys": false},
+    {"file": ".github/workflows/pages.yml", "steps": ["npm ci", "vite build (mock mode)", "upload-pages-artifact", "deploy-pages"], "builds_or_deploys": true}
+  ],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "grep sentry|prometheus|opentelemetry|glitchtip|crashlytics over backend, frontend, iot manifests and code: no match"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "User data is in PostgreSQL (core/models.py, migrations 0001-0007). Uploaded photos/frames written to local dirs (visual/service.py:88) that infra/docker-compose.yml mounts as named volumes frames/damage. Module dicts privasi.py:124,193 and lahar.py:273 are counters/caches."},
+    "K2": {"result": "no", "evidence": "All 28 ORM tables (core/models.py etc.) are created in backend/migrations/versions/0001-0007 (e.g. 0005_kanal_sms_wa.py:18 subscribers)."},
+    "K3": {"result": "no", "evidence": "Volcano levels in frontend/src/api/mock/routes/public.ts:22-74 are used only in VITE_API_MODE=mock, shown under the 'Data contoh · latihan' banner (components/MockBanner.tsx:13,33); live mode reads backend which fetches MAGMA (magma/client.py:269-283). Backend fixtures are official doc examples for MAGMA_MODE=fixture (client.py:183-184)."},
+    "K4": {"result": "no", "evidence": "64_ayamedayoo__gethok-tular: files=226 measured_lines=32485 duplications=0 dup_lines=0 dup_pct=0.0"},
+    "K5": {"result": "no", "evidence": "Only proprietary runtime component is WhatsApp Cloud API (kanal/kirim.py:64), optional: wa_configured() kirim.py:36-38, skipped in kanal/service.py:211-213. Planetary Computer only in hand-run scripts/sar_change.py:44 (public science data)."}
+  },
+  "practices_checked": {
+    "S1": {"result": "yes", "evidence": "infra/docker-compose.yml starts backend (build ../backend) with db (postgis, pgdata volume), valkey, ntfy, mosquitto, caddy; the only server-side part is backend (mesh-gateway runs on a field device with the USB LoRa board, iot/README.md:8-12)."},
+    "S2": {"result": "yes", "evidence": "Alembic migrations backend/migrations/versions/0001_skema_awal.py:22 (create_table alerts), 0003_absen_evakuasi.py:20, 0005_kanal_sms_wa.py:18 ... 0007_id_pesan_mesh.py cover all app tables; run at start backend/Dockerfile:22 'alembic upgrade head'."},
+    "S3": {"result": "no", "evidence": "config.py Settings has defaults for every field; JWT_SECRET/FERNET_KEY are checked lazily at first use (auth/security.py:38-41, core/crypto.py:14-15), not at startup; lifespan main.py:35-56 has no check. Compose ${POSTGRES_PASSWORD:?} only covers compose variables."},
+    "S4": {"result": "yes", "evidence": "All MAGMA API calls (login, data endpoints, images via get_image) go through backend/app/magma/client.py (231, 277, 283, 309) with token.py; host only from config.py:18 magma_base_url; other modules call client.get (e.g. visual/service.py:73). Frontend calls only own backend (api/client.ts:96). Non-API image downloads on MAGMA hosts outside the module: visual/service.py:82 (camera frame URLs), sains/helicorder.py:520-522 (helicorder image)."},
+    "S5": {"result": "yes", "evidence": ".github/workflows/pages.yml:39,41,53 vite build + actions/upload-pages-artifact + actions/deploy-pages."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml and no renovate config (ls .github: ISSUE_TEMPLATE, pull_request_template.md, workflows)."},
+    "S7": {"result": "no", "evidence": "No Sentry/OpenTelemetry/Prometheus in backend/pyproject.toml, frontend/package.json or code (grep)."}
+  },
+  "unlisted": [],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "BORDERLINE-S4-ASSET: camera frame images (backend/app/visual/service.py:82) and helicorder images (backend/app/sains/helicorder.py:520-522) are fetched directly from *.esdm.go.id hosts outside backend/app/magma; their URLs come from MagmaClient API responses and both go through the client's quota. Decided S4 yes under current wording (API calls only).",
+    "Backend live deployment is on Railway per README.md:8 (no Railway config in repo, volume setup not visible). Uploaded damage photos/frames rely on a persistent disk; the in-repo deploy config (infra/docker-compose.yml) provides named volumes, so K1 no.",
+    "S3 near-miss: compose uses ${POSTGRES_PASSWORD:?...} and ${DOMAIN:?...} which stop 'docker compose up' with a message, but they do not validate the app's own settings; JWT_SECRET is checked only at first token creation.",
+    "Proprietary families: WhatsApp Business Cloud API (optional, not counted); Microsoft Planetary Computer (hand-run script/public science data, not counted). Basemap is OpenFreeMap (open), push via self-hosted ntfy, routing via Valhalla."
+  ]
+}

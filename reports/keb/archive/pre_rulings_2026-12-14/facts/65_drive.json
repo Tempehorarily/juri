@@ -1,0 +1,80 @@
+{
+  "team": "GEDONG SQUAD",
+  "folder": "65_drive",
+  "row_original": 65,
+  "live_row": 64,
+  "commit": "drive/zip (zip contains .git: 4d3a80b 2026-12-13 13:39:17 +0700)",
+  "parts": [
+    {"path": "rantara/apps/api", "stack": "Go (chi, pgx, go-redis)", "role": "backend", "server_side": true, "deploy_target": "docker compose (VPS behind Caddy)", "deploy_evidence": "deploy/docker-compose.yml service api (build ../apps/api, volume uploads)"},
+    {"path": "rantara/apps/web", "stack": "Next.js 15 / TypeScript", "role": "frontend", "server_side": true, "deploy_target": "docker compose (VPS behind Caddy)", "deploy_evidence": "deploy/docker-compose.yml service web (apps/web/Dockerfile)"},
+    {"path": "rantara/apps/ml", "stack": "Python FastAPI", "role": "backend", "server_side": true, "deploy_target": "docker compose (VPS behind Caddy)", "deploy_evidence": "deploy/docker-compose.yml service ml (build ../apps/ml)"}
+  ],
+  "user_state": [
+    {"what": "accounts, actions/workflow, reports, push subscriptions, config, audit (all domain data)", "where_stored": "database", "evidence": "apps/api/cmd/api/main.go:49 store.Open(cfg.DatabaseURL) (Postgres/PostGIS); db/migrations/0001_init.sql, 0008_action_workflow_notify.sql", "ephemeral_target": false},
+    {"what": "uploaded action evidence files", "where_stored": "local-file", "evidence": "apps/api/internal/domain/action/evidence.go:198 os.WriteFile into cfg.UploadDir (main.go:391); deploy/docker-compose.yml api UPLOAD_STORAGE_DIR=/var/lib/rantara/uploads with named volume uploads", "ephemeral_target": false},
+    {"what": "MAGMA tokens / cache", "where_stored": "external", "evidence": "Redis (main.go:57 OpenCache) + encrypted L2 in DB; cache/tokens are never K1", "ephemeral_target": false}
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL 16 + PostGIS (pgx), Redis cache",
+    "query_evidence": ["apps/api/internal/store/overview.go:45-56 SELECT ... FROM volcano v LEFT JOIN LATERAL (... FROM volcano_status ...)", "apps/api/internal/store/magma.go:539 INSERT INTO volcano_status"],
+    "schema_evidence": ["db/migrations/0001_init.sql:177 CREATE TABLE volcano", "db/migrations/0001_init.sql:188 CREATE TABLE volcano_status", "db/migrations/0001_init.sql:431 CREATE TABLE action", "all FROM/INTO/UPDATE/JOIN table names in apps/api/internal (non-test) compared with CREATE TABLE names in db/migrations: only CTE names/SQL words left (e.g. tenant_area is a CTE at store/simulation.go:38)"],
+    "migrations": ["db/migrations/0001_init.sql", "0002_action_evidence_geom_gist.sql", "0003_outbox_claim_lease.sql", "0004_outbox_notify.sql", "0005_extraction_provenance.sql", "0006_magma_v2_dynamic_catalog.sql", "0007_action_template_tenant_state.sql", "0008_action_workflow_notify.sql (run with golang-migrate, package.json:19 db:migrate)"]
+  },
+  "status_data_literals": [
+    {"file": "db/seeds/0001_demo.sql", "line": 107, "what": "seed volcano_status rows: semeru/merapi III Siaga, lewotobi/marapi/karangetang II Waspada, published_at now(), raw {seed:true}, inserted only WHERE NOT EXISTS", "shown_as_current": false, "fetch_overrides": true, "evidence": "MAGMA scheduler (cmd/api/main.go:231-249, magma/scheduler.go:314) calls UpsertVolcanoStatuses (store/magma.go:498-543) which inserts a new row with fetched_at now(); overview reads latest by fetched_at (store/overview.go:50-55), so the live fetch replaces the seed. Initial bootstrap data, not K3."}
+  ],
+  "cpd": {
+    "summary_line": "65_drive: files=129 measured_lines=33370 duplications=9 dup_lines=253 dup_pct=0.8",
+    "dup_pct": 0.8,
+    "top": ["go lines=36 tokens=266 x2: apps/api/internal/domain/integration/testhook.go:42; apps/api/internal/domain/notify/service.go:308", "typescript lines=19 tokens=106 x2: apps/web/src/lib/api.ts:33; apps/web/src/lib/api.ts:65", "go lines=17 tokens=125 x2: apps/api/internal/magma/registry.go:185; :206"],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "deploy/docker-compose.yml",
+    "services": ["postgres (postgis/postgis:16-3.4, volume pgdata)", "redis", "api", "ml", "web", "caddy"],
+    "covers_all_server_parts": true
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "apps/api/internal/config/config.go:66-67 returns error 'DATABASE_URL wajib diisi' (also MAGMA_MIN_INTERVAL_SECONDS / SESSION_TTL_HOURS bounds); apps/api/cmd/api/main.go:40-44 config.Load() at startup, logs 'config tidak valid' and os.Exit(1)"
+  },
+  "magma_client": {
+    "magma_call_sites": ["apps/api/internal/magma/adapter.go:703 (data endpoints)", "apps/api/internal/magma/adapter.go:922", "apps/api/internal/magma/auth_stakeholder.go:97 (login)"],
+    "single_module": "apps/api/internal/magma (Adapter.ExecuteEndpoint, used by http handlers e.g. geohazard_proxy.go:90,126,186 and the scheduler)",
+    "outside_calls": []
+  },
+  "pipelines": [
+    {"file": ".github/workflows/ci.yml", "steps": ["web: pnpm install, lint, typecheck, test", "api: go vet, go test, go build ./..., govulncheck", "ml: pip install, pytest, pip-audit", "audit: pnpm audit"], "builds_or_deploys": false}
+  ],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "apps/api/internal/obs/ holds only README.md ('Observability Placeholder'); no sentry/otel/prometheus in apps/api, apps/web/package.json, apps/ml/pyproject.toml"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "All user/operator data in Postgres (main.go:49 store.Open(DATABASE_URL)); evidence uploads written by evidence.go:198 to UPLOAD_STORAGE_DIR which deploy/docker-compose.yml mounts as named volume 'uploads' (persistent). No module-level mutable store in handlers (only read-only allowlist maps, e.g. http/volcanoes.go:13)."},
+    "K2": {"result": "no", "evidence": "Queries e.g. store/overview.go:45-56, store/magma.go:539; schema in db/migrations/0001_init.sql:177,188,431 ... 0008; every table name used in apps/api/internal SQL has a CREATE TABLE in db/migrations (remaining names are CTEs, e.g. store/simulation.go:38)."},
+    "K3": {"result": "no", "evidence": "Only status literals are the bootstrap seed db/seeds/0001_demo.sql:107-119 (inserted only if no status exists); the MAGMA scheduler (main.go:231-249 -> magma/scheduler.go:314 -> store/magma.go:498-543) inserts newer rows and the overview reads the latest by fetched_at (store/overview.go:50-55), so the fetch replaces them."},
+    "K4": {"result": "no", "evidence": "65_drive: files=129 measured_lines=33370 duplications=9 dup_lines=253 dup_pct=0.8 (< 2.0). Top: testhook.go:42 vs notify/service.go:308 (36 lines), own code, not vendored/generated."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component: web deps are next/react/tanstack/zod only (apps/web/package.json:13-22); LLM is Ollama with configurable base URL (integration/service.go:502, 523); web push is standard VAPID (service.go:499-501, notify/service.go:388); SMTP with configurable host; MAGMA/PVMBG public data. No Google/Mapbox/Esri/Firebase/etc. URLs in apps, packages or seeds."}
+  },
+  "practices_checked": {
+    "S1": {"result": "yes", "evidence": "deploy/docker-compose.yml:4 postgres, :21 redis, :33 api, :71 ml, :81 web, :94 caddy: covers all three server-side parts (api, ml, web) and the database + cache."},
+    "S2": {"result": "yes", "evidence": "db/migrations/0001_init.sql ... 0008_action_workflow_notify.sql (8 numbered own SQL migrations, forward-only, run via golang-migrate package.json:19 'db:migrate'); cover all tables the API queries (e.g. 0001_init.sql:177 volcano, :188 volcano_status, :431 action)."},
+    "S3": {"result": "yes", "evidence": "apps/api/internal/config/config.go:66-67 required DATABASE_URL check returns error 'DATABASE_URL wajib diisi' (plus bound checks at :70-80); run at startup cmd/api/main.go:40-44, logs 'config tidak valid' and os.Exit(1)."},
+    "S4": {"result": "yes", "evidence": "All live MAGMA HTTP calls are in apps/api/internal/magma (adapter.go:703, :922; auth_stakeholder.go:97); handlers and scheduler call MagmaAdapter.ExecuteEndpoint (http/geohazard_proxy.go:90,126,186; main.go:213). Web calls only own API (apps/web/src/lib/api.ts). Host grep in own code: only config defaults (config.go:51,55, integration/service.go:511) and a constant source label (http/overview.go:41). See notes: default tester integration/testhook.go:122 is replaced at startup (main.go:192); image proxy geohazard_proxy.go:248 fetches MAGMA images (BORDERLINE-S4-ASSET)."},
+    "S5": {"result": "no", "evidence": ".github/workflows/ci.yml only lint/typecheck/test, go vet/test, 'go build ./...' (compile check, no artefact uploaded, no image or deploy step), pytest and audits."},
+    "S6": {"result": "no", "evidence": ".github/ holds only workflows/ci.yml; no dependabot.yml or renovate config anywhere in the repo."},
+    "S7": {"result": "no", "evidence": "apps/api/internal/obs/README.md says 'Observability Placeholder'; no Sentry/OpenTelemetry/Prometheus init in any part; only slog access logs and /healthz,/readyz (do not count)."}
+  },
+  "unlisted": [
+    "apps/api/internal/domain/integration/testhook.go:107-140 testMAGMA does its own MAGMA login POST outside internal/magma, but cmd/api/main.go:192 replaces Testers[\"magma\"] with an adapter-based tester before the server starts, so the code is unreachable at runtime (dead duplicate of the MAGMA client)."
+  ],
+  "flags": [],
+  "notes": [
+    "BORDERLINE-S4-ASSET: apps/api/internal/http/geohazard_proxy.go:225-260 fetches MAGMA images (allowlist esdm.go.id, magma.ValidateAllowedImageURL) outside the magma package, using magma.NewSafeHTTPClientWithHosts (:35,:40). Not an API call under the current wording; S4 kept yes.",
+    "S4 juror check: the dead default MAGMA tester in integration/testhook.go:122 is an own file with a MAGMA login call, but it is overridden at main.go:192 before use; S4 decided yes because every call the running app makes goes through internal/magma. If Toni reads S4 as 'no other own code calling MAGMA at all', S4 becomes no (score 8).",
+    "Migrations are applied by hand (pnpm db:migrate), not at API startup; S2 still holds (versioned files).",
+    "Scanned SCAN_DIR 65_drive/rantara_extracted/rantara; node_modules, .next, .turbo shipped in zip were ignored. Dokumentasi_Aplikasi_RANTARA.docx outside SCAN_DIRS not read.",
+    "No PROPRIETARY flag: no proprietary runtime component found."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "folder": "37_8qbal__Kabarin",
+  "row": 37,
+  "items": {
+    "S1": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "No docker-compose/k8s/Helm file in the repo (find for *compose*, railway*: none); only a single Dockerfile:1-15 for the backend."
+    },
+    "S3": {
+      "result": "yes",
+      "previous": "yes",
+      "evidence": "backend/src/lib.rs:72-73 KABARIN_PETUGAS_TOKEN required -> anyhow!(\"KABARIN_PETUGAS_TOKEN is required\")?, numeric settings parsed with ? (lib.rs:77-105); called at startup backend/src/main.rs:10 `let cfg = Config::from_env()?;` before the server binds (main returns anyhow::Result, so the process stops with the message)."
+    },
+    "S4": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Toni ruling Q-A (14 Dec 2026, strict): backend/src/krb.rs:44-63 (hazard-zone module, not a MAGMA client) builds its own MAGMA my-location request, outside the MAGMA client files -> another caller, S4 no."
+    },
+    "K1": {
+      "result": "UNVERIFIABLE",
+      "previous": "UNVERIFIABLE",
+      "evidence": "Records (hikers people.rs:205, households people.rs:316, reports reports.rs:512) are in SQLite at Dockerfile:12 sqlite:///vol/kabarin.db on Railway (README.md:29 'database di volume /vol'; Dockerfile:10 '/vol wajib berupa volume'). The Railway volume is configured on the platform only, not in the repo, so persistence cannot be verified. Not in process memory."
+    },
+    "K3": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Only hard-coded status values are data/demo-snapshot.json, loaded only when KABARIN_DEMO_SNAPSHOT=1 (opt-in, not default; README.md:266) and no stored snapshot (backend/src/main.rs:44-47); flagged demo_snapshot in API (backend/src/api.rs:150,238) and labelled on the main Dashboard: frontend/src/pages/Dashboard.tsx:80,109-111 with i18n.ts:49 'Ini data contoh MAGMA per {time}. Bukan data langsung.'; replaced by the live poll (backend/src/magma.rs:622). Replay files are dated history; frontend/dev/mock-api.ts is dev-only."
+    },
+    "K5": {
+      "result": "N/A",
+      "previous": "N/A",
+      "evidence": "No proprietary runtime component: map is Leaflet + OpenStreetMap tiles (frontend/src/components/ZoneMap.tsx:67-69); external data calls are MAGMA, BMKG, USGS public APIs; SMS gateway simulated (README.md:58); grep of backend/src, frontend/src, Cargo.toml, package.json for twilio/firebase/openai/gemini/sentry/mapbox/esri/carto/googleapis/sendgrid: none. Hosting (Railway/Vercel) not counted."
+    }
+  },
+  "proprietary_counted": [],
+  "notes": [
+    "S4 no -> yes by R4: magma.rs + magma_auth.rs + krb.rs are sibling MAGMA client modules in the one backend part and no other running-app file calls MAGMA; tools/*.py ignored by R1.",
+    "K3 borderline (kept no): in opt-in demo mode the hiker Status page GoHomeBanner (frontend/src/components/GoHomeBanner.tsx:37-41) could show a level from the demo snapshot without the demo label; demo mode is not the default and the main Dashboard is labelled.",
+    "Main session: S4 no under Toni ruling Q-A."
+  ]
+}

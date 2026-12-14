@@ -1,0 +1,46 @@
+{
+  "team": "Kiyotaka",
+  "folder": "63_rafipramudia14-rgb__lingkar-aman",
+  "row_original": 63,
+  "commit": "4440f58 2026-12-13 21:54:18 +0700",
+  "parts": [
+    {"path": "backend/ (Flask, serves frontend/ too)", "stack": "Python 3.12 / Flask 3.1.3 / gunicorn", "role": "fullstack", "server_side": true, "deploy_target": "Docker container (README: Azure Container Apps, 1 replica)", "deploy_evidence": "Dockerfile:1-12; README.md Deploy section"},
+    {"path": "frontend/", "stack": "vanilla JS + Leaflet (unpkg)", "role": "frontend", "server_side": false, "deploy_target": "served by the Flask container", "deploy_evidence": "Dockerfile:7; backend/app.py:183-192"}
+  ],
+  "user_state": [
+    {"what": "emergency-bag checklist ticks (user's own, per device)", "where_stored": "browser", "evidence": "frontend/app.js:374,390", "ephemeral_target": false},
+    {"what": "alarm shown-once marker (per session)", "where_stored": "browser", "evidence": "frontend/app.js:216-217", "ephemeral_target": false}
+  ],
+  "database": {"used": false, "engine": "", "query_evidence": [], "schema_evidence": [], "migrations": []},
+  "status_data_literals": [
+    {"file": "backend/data/sample_volcanoes.json", "line": 2, "what": "sample levels/recommendations for MER, SMR, TPR, LWK, IBU... (labelled '_catatan: DATA CONTOH ... BUKAN data resmi', recommendations prefixed [CONTOH])", "shown_as_current": false, "fetch_overrides": true, "evidence": "Used only when MAGMA_MODE != live (backend/magma_client.py:179-183); live mode fetches /api/v2/volcano/list. In mock mode frontend shows demo banner 'Mode contoh: ... bukan data resmi' (frontend/app.js:59, frontend/index.html:22) and fetched_at time (index.html:71). Code default MAGMA_MODE is mock (magma_client.py:55); README says deploy uses Azure secrets for live credentials."},
+    {"file": "frontend/content.js", "line": 2, "what": "LEVELS: general meaning/actions of level I-IV, no status of any volcano", "shown_as_current": false, "fetch_overrides": false, "evidence": "content.js:1 'Tidak berisi status gunung tertentu' - static reference text"}
+  ],
+  "cpd": {"summary_line": "63_rafipramudia14-rgb__lingkar-aman: files=6 measured_lines=1092 duplications=0 dup_lines=0 dup_pct=0.0", "dup_pct": 0.0, "top": [], "vendored_or_generated_in_top": []},
+  "proprietary": [],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "load_env backend/app.py:20-31 only sets defaults; MagmaClient __init__ magma_client.py:55-58 uses defaults; missing MAGMA_APP_ID/SECRET only raises MagmaError per request at login (magma_client.py:110-111), not at startup"},
+  "magma_client": {"magma_call_sites": ["backend/magma_client.py:114 (login)", "backend/magma_client.py:152-154 (_request)", "backend/magma_client.py:180 (volcano/list)", "backend/magma_client.py:201 (volcano/var)", "backend/magma_client.py:228 (geohazard/my-location)"], "single_module": "backend/magma_client.py (class MagmaClient), used by backend/app.py:14,38,97,123,132,169", "outside_calls": []},
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "only logging (app.py:196, magma_client.py:29); no Sentry/OTel/Prometheus"},
+  "mistakes_checked": {
+    "K1": {"result": "N/A", "evidence": "No user/operator data kept server-side. Server memory holds only rate-limit counters (app.py:41) and MAGMA caches (magma_client.py:60-62); backend/.token_cache is a token file (magma_client.py:33,83). Caches/tokens/rate-limit are never K1. User state is browser-only (app.js:374,390)."},
+    "K2": {"result": "N/A", "evidence": "No database: requirements.txt has only flask and gunicorn; no SQL/ORM in backend/app.py or backend/magma_client.py."},
+    "K3": {"result": "no", "evidence": "Status literals only in backend/data/sample_volcanoes.json, labelled 'DATA CONTOH ... BUKAN data resmi' (line 2), used only when MAGMA_MODE != live (magma_client.py:179-183); live mode replaces them with /api/v2/volcano/list. In mock mode UI shows demo banner (app.js:59, index.html:22). content.js LEVELS is general level meaning, not a volcano status."},
+    "K4": {"result": "no", "evidence": "CPD: files=6 measured_lines=1092 duplications=0 dup_lines=0 dup_pct=0.0 (< 2%)."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component: map is Leaflet (unpkg CDN, open source) + OSM tiles (app.js:10) + public MAGMA WMS (app.js:5,15); images from Wikimedia; MAGMA is public data API. Hosting on Azure Container Apps is plain hosting (not counted)."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No compose/k8s file; only a single Dockerfile (not S1)."},
+    "S2": {"result": "no", "evidence": "No database, no migrations."},
+    "S3": {"result": "no", "evidence": "No startup validation: app.py:31-38 loads env and builds MagmaClient with defaults; missing credentials only detected per request at magma_client.py:110-111."},
+    "S4": {"result": "yes", "evidence": "All MAGMA HTTP calls (login, list, var, my-location) are in backend/magma_client.py (class MagmaClient, lines 113-114, 152-154, 180, 201, 228); app.py calls only client.volcanoes/report/my_location (app.py:97,123,132,169). grep for esdm.go.id / MAGMA_BASE_URL: other hits are the public WMS tile URL (frontend/app.js:5, ignored), CSP img-src (app.py:65), text links (index.html:23, app.js:226)."},
+    "S5": {"result": "no", "evidence": "No .github/ or other CI files."},
+    "S6": {"result": "no", "evidence": "No dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "Only Python logging; no metrics/tracing/error tracking."}
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": ["Code default MAGMA_MODE is 'mock' (magma_client.py:55) and Dockerfile does not set it; README says Azure deploy holds credentials as secrets. K3 judged no because the live fetch replaces the sample data and mock mode is labelled in the UI."]
+}

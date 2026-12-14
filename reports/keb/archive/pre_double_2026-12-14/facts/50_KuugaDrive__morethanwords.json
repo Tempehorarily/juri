@@ -1,0 +1,176 @@
+{
+  "team": "BLU-MABENTI",
+  "folder": "50_KuugaDrive__morethanwords",
+  "row_original": 50,
+  "live_row": 49,
+  "commit": "drive/zip (GitHub zip snapshot, dir morethanwords-7ecf36ef0ca5b0099343153880968f1f7aedf153; no own .git)",
+  "parts": [
+    {
+      "path": "backend",
+      "stack": "Python FastAPI + httpx + redis (Valkey)",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "docker compose (self-hosted)",
+      "deploy_evidence": "docker-compose.yml:20-40, backend/Dockerfile:1-25"
+    },
+    {
+      "path": "frontend",
+      "stack": "React + Vite + Leaflet, served by nginx",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "docker compose (nginx container)",
+      "deploy_evidence": "docker-compose.yml:43-54, frontend/Dockerfile:1-22, frontend/nginx.conf:19-28"
+    },
+    {
+      "path": "scripts",
+      "stack": "Python / Node preprocessing scripts (hand-run)",
+      "role": "other",
+      "server_side": false,
+      "deploy_target": "none (dev scripts)",
+      "deploy_evidence": "scripts/enrich_bogor_pvmbg.py:1-9 docstring"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "citizen preparedness checklist ticks per location",
+      "where_stored": "browser",
+      "evidence": "frontend/src/utils/formatters.js:125,142 (localStorage get/set)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "MAGMA bearer token, login cooldown and data cache (not user data)",
+      "where_stored": "external",
+      "evidence": "backend/app/magma_client.py:72-79 (Valkey via settings.valkey_url); docker-compose.yml:3-10 valkey with volume",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": false,
+    "engine": "none (Valkey used only as token/data cache)",
+    "query_evidence": [],
+    "schema_evidence": [],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "backend/app/magma_client.py",
+      "line": 1182,
+      "what": "status_labels map 1..4 -> Level I-IV labels (label lookup only, value comes from MAGMA VAR fetch at 1145/1198)",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "magma_client.py:1145 url /api/v2/volcano/var; 1198 status_num = int(ga.get('status')); shown via MultiHazardCatalogSection.jsx:391-395, MultiHazardSimulator.jsx:277-281"
+    },
+    {
+      "file": "backend/app/magma_client.py",
+      "line": 231,
+      "what": "mock earthquake records (USE_MOCK_DATA, default true) labelled 'simulasi' in URLs; earthquakes, not volcano status/level",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "magma_client.py:754-763 mode 'mock' when settings.use_mock_data; config.py:14; not volcano status, so outside K3"
+    }
+  ],
+  "cpd": {
+    "summary_line": "50_KuugaDrive__morethanwords: files=24 measured_lines=10303 duplications=0 dup_lines=0 dup_pct=0.0",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "docker-compose.yml",
+    "services": [
+      "valkey",
+      "backend",
+      "frontend"
+    ],
+    "covers_all_server_parts": true
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "backend/app/config.py:4-19 pydantic BaseSettings but every field has a default (magma_app_id/secret default \"\"); the only credential check is per call at magma_client.py:140-143 inside get_bearer_token (request path), no lifespan/startup hook in main.py"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "backend/app/magma_client.py:148 /api/login/stakeholder",
+      "backend/app/magma_client.py:651 /api/v2/earthquake-tsunami/filter",
+      "backend/app/magma_client.py:864 /api/public/geohazard/my-location",
+      "backend/app/magma_client.py:960 /api/v2/ground-movement/filter",
+      "backend/app/magma_client.py:1063 /api/v2/ground-movement/{id}",
+      "backend/app/magma_client.py:1145 /api/v2/volcano/var",
+      "scripts/enrich_bogor_pvmbg.py:25,75 /api/public/geohazard/my-location (hand-run preprocessing script, urllib)"
+    ],
+    "single_module": "backend/app/magma_client.py (MagmaAPIClient); main.py calls only magma_client.*",
+    "outside_calls": [
+      "scripts/enrich_bogor_pvmbg.py:25,75 (hand-run data enrichment script calling the MAGMA public geohazard API directly)"
+    ]
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "grep for sentry/prometheus/opentelemetry/crashlytics in backend, frontend, scripts: no hits; only /health route (main.py:93) which does not count"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No user/operator records: API is read-only (main.py GET routes, CORS allow_methods GET main.py:32); only user state is the checklist in browser localStorage (frontend/src/utils/formatters.js:125,142); Valkey holds token/cache only."
+    },
+    "K2": {
+      "result": "N/A",
+      "evidence": "No database: requirements.txt has no DB driver/ORM; Valkey (redis client, magma_client.py:79) is used only as token and data cache."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Volcano level comes from live VAR fetch (magma_client.py:1145); failures raise RuntimeError with no fallback data (magma_client.py:1155-1170); status_labels magma_client.py:1182-1186 is a label lookup only. Mock mode (magma_client.py:754) covers earthquakes only. bogor_analysis.py pvmbg_volcano_krb is a hazard zone, not activity level."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: files=24 measured_lines=10303 duplications=0 dup_pct=0.0 (< 2%)."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No proprietary runtime component: basemap OSM tiles (IndonesiaClusterMap.jsx:546), PVMBG WMS (:551); Valkey open source; grep for arcgis/carto/mapbox/maptiler/google/sentry/firebase/openai/gemini in frontend/src and backend/app finds only Google Open Buildings dataset attribution text (App.jsx:828, BogorDeepDiveSection.jsx:685)."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): docker-compose.yml:3-40 starts valkey (cache only, not a primary DB) and backend (the only server-side part, VALKEY_URL=redis://valkey:6379/0 at :30, depends_on valkey :37-39); frontend nginx at :43-54. No DB server used (records none; Valkey is token/data cache, magma_client.py:9)."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No database and no migration files in the repo."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): backend/app/config.py:4-19 pydantic BaseSettings with typed fields (cache_ttl_seconds: int at :10, use_mock_data: bool at :14); settings = Settings() at module level config.py:26, imported at startup by main.py:16 (app.main:app, Dockerfile CMD uvicorn). An invalid value raises pydantic ValidationError and the app does not load. Per R8 a schema rejecting invalid values counts even when every setting has a default."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All runtime MAGMA calls in backend/app/magma_client.py (login :148, earthquake :651, my-location :864, ground-movement :960/:1063, volcano VAR :1145); main.py:17 imports only magma_client; frontend calls only own backend (frontend/src/api/clusterApi.js:1-4 VITE_API_BASE_URL, fetch at :50-226). Ignored: scripts/enrich_bogor_pvmbg.py:25,75 hand-run preprocessing (R1); public WMS URLs frontend/src/components/IndonesiaClusterMap.jsx:371 and backend/app/bogor_analysis.py:734 (R3)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/workflows or other CI file in the repo."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/Prometheus/OpenTelemetry init; only /health (main.py:93-102), which never counts."
+    }
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "BORDERLINE-S4-SCRIPT: the only MAGMA call outside backend/app/magma_client.py is the hand-run preprocessing script scripts/enrich_bogor_pvmbg.py:25,75 (public geohazard endpoint). If Toni rules dev scripts excluded, S4 becomes yes (score 7).",
+    "USE_MOCK_DATA defaults to true (config.py:14, env.example:7): earthquake data is simulated unless switched; earthquake events, not volcano status, so not K3 (MOCK-DATA is a committee flag, records labelled 'simulasi').",
+    "Folder has no own .git; it is a GitHub zip snapshot (git log returns the juror repo commit).",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed S3:no>yes, S4:no>yes. S3 no->yes: R8 (pydantic schema with defaults that rejects invalid typed values at module-level startup counts). | S4 no->yes: R1 (hand-run scripts/enrich_bogor_pvmbg.py ignored) and R3 (public WMS ignored)."
+  ]
+}

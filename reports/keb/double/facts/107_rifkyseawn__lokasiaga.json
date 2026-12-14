@@ -1,0 +1,72 @@
+{
+  "team": "Asli Ini Ijazahnya",
+  "folder": "107_rifkyseawn__lokasiaga",
+  "row_original": 107,
+  "commit": "fc2a5c4 2026-12-13 23:54:17 +0700",
+  "parts": [
+    {"path": ".", "stack": "Next.js 16 (App Router, TypeScript) + PostgreSQL via Drizzle ORM (postgres-js); Python/TS pre-build data scripts", "role": "fullstack", "server_side": true, "deploy_target": "Vercel (live, README.md:3 lokasiaga-tau.vercel.app; .vercelignore; docs/deploy-sprint7.md Vercel+Supabase) / Docker compose self-host (docker-compose.yml)", "deploy_evidence": "No vercel.json; .vercelignore + README.md:3 live URL + docs/deploy-sprint7.md:12-18. Dockerfile + docker-compose.yml for local self-host."}
+  ],
+  "user_state": [
+    {"what": "officer asset status updates + inspection logs", "where_stored": "database", "evidence": "src/app/api/assets/[id]/status/route.ts:29,33 (tx.update(assets), tx.insert(inspectionLogs))", "ephemeral_target": false},
+    {"what": "public road signals (citizen reports)", "where_stored": "database", "evidence": "src/app/api/public/road-signal/route.ts:20 db.insert(roadSignals)", "ephemeral_target": false},
+    {"what": "shelter state updates by officers", "where_stored": "database", "evidence": "src/lib/shelter-store.ts:269-293 INSERT ... ON CONFLICT into shelter_states; memoryOverrides (line 81) is only a write-through cache/fallback when DB write fails", "ephemeral_target": false},
+    {"what": "evidence photos uploaded by officers", "where_stored": "external", "evidence": "src/lib/upload-security.ts:17-31 STORAGE_MODE local (UPLOADS_DIR, compose volume evidence:/app/uploads docker-compose.yml) or supabase Storage (object store via SUPABASE_URL); docs/deploy-sprint7.md:15 sets STORAGE_MODE=supabase for Vercel (platform env, not verifiable in repo)", "ephemeral_target": false},
+    {"what": "user accounts (officers)", "where_stored": "database", "evidence": "src/db/schema.ts:75 users table; seeded by scripts/seed_db.ts", "ephemeral_target": false},
+    {"what": "offline snapshots", "where_stored": "browser", "evidence": "src/lib/offline-db.ts:9-22 Dexie IndexedDB (per device cache)", "ephemeral_target": false}
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL (Supabase pooler online, postgres:16 in compose)",
+    "query_evidence": ["src/db/index.ts:9-22 postgres(DATABASE_URL) + drizzle", "src/lib/magma-client.ts:203 tx.insert(magmaReleases)", "src/app/api/assets/[id]/status/route.ts:29-33", "src/lib/shelter-store.ts:131-134 SELECT FROM shelter_states"],
+    "schema_evidence": ["src/db/schema.ts:3-101 pgTable definitions (api_tokens, magma_releases, release_deltas, assets, asset_hazard_profiles, weather_context_cache, users, inspection_logs, road_signals, rate_limits)", "src/lib/shelter-store.ts:87-100 CREATE TABLE IF NOT EXISTS shelter_states"],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {"file": "src/app/page.tsx", "line": 2640, "what": "Semeru header fallback `G. Semeru · ${officialSummary.statusText ?? \"Level III Siaga\"}`; same literal in region selector option description at line 2825", "shown_as_current": true, "fetch_overrides": false, "evidence": "officialSummary.statusText is null from parseOfficialSummary(null) (page.tsx:355-366) at initial state (467-469), when /api/magma/overview fails or returns 503 (page.tsx:651-659, 678-682). In that state meta stays default is_stale:false (page.tsx:470-478) so ComplianceBanner (ComplianceBanner.tsx:41-44) renders nothing; only a red alert 'Gagal memuat data prioritas' / 'Data prioritas belum tersedia' (page.tsx:3023-3029) appears, which is not a sample/demo/offline/backup label. Live fetch replaces it when overview succeeds."},
+    {"file": "data/national-hotspot-facilities.json", "line": 14, "what": "hotspot severity_level / status_text (e.g. Merapi Level III Siaga) built 2026-12-13", "shown_as_current": true, "fetch_overrides": true, "evidence": "national-facilities.ts:226-232 matchVolcano replaces level/status from the MAGMA VAR snapshot; VAR covers all 69 volcanoes incl. all 24 volcano hotspots (checked against data/fixtures/var.json); once VAR is synced the latest row is always kept (magma-client.ts:238-242). Literal shown only before first sync (Q-B) -> not K3."},
+    {"file": "data/fixtures/dashboard_volcano.json", "line": 4, "what": "fixture level counts (Siaga 3, Waspada 24, Normal 42) merged with simulation:false when USE_FIXTURES_FALLBACK=true and the dashboard feed is not in DB", "shown_as_current": true, "fetch_overrides": true, "evidence": "magma-client.ts:257-277 supplemental fixtures; shown at page.tsx:2727-2750 without a label. Only before the dashboard_volcano feed is first synced and only in fixture mode (env flag on the platform, unverifiable) -> Q-B, not K3."},
+    {"file": "data/fixtures/status.json", "line": 1, "what": "fixture volcano levels", "shown_as_current": false, "fetch_overrides": true, "evidence": "magma-client.ts:281-285 full fixture mode returns simulation:true -> ComplianceBanner.tsx:50-60 'MODE SIMULASI / LATIHAN POSKO - BUKAN DATA LIVE PVMBG' (labelled)."},
+    {"file": "src/lib/scoring-engine.ts", "line": 397, "what": "volcanoStatusLevel = 3 baseline", "shown_as_current": false, "fetch_overrides": true, "evidence": "operations.ts:229-230 resets it to 0 when official status is null; only caller is operations.ts:228."}
+  ],
+  "cpd": {
+    "summary_line": "107_rifkyseawn__lokasiaga: files=82 measured_lines=23737 duplications=4 dup_lines=144 dup_pct=0.6",
+    "dup_pct": 0.6,
+    "top": ["typescript lines=36 tokens=109 x2: src/components/types.ts:44; src/lib/scoring-engine.ts:50", "typescript lines=21 tokens=107 x2: src/components/types.ts:239; src/lib/shelter-store.ts:9", "typescript lines=14 tokens=119 x2: src/lib/magma-extended.ts:106; src/lib/national-hazards.ts:127", "typescript lines=1 tokens=116 x2: src/lib/shelter-store.ts:134; src/lib/shelter-store.ts:279"],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {"path": "docker-compose.yml", "services": ["db (postgres:16-alpine)", "seed (drizzle-kit push + seed)", "web (Next.js standalone)"], "covers_all_server_parts": true},
+  "config_validation": {"found": false, "evidence": "No startup validation: env read lazily inside request paths (auth.ts:20-25 SESSION_SECRET check throws ApiError 503 per request; upload-security.ts:17-31 per request). No instrumentation.ts. drizzle.config.ts:7-10 throws only for drizzle-kit (seed/CLI), not the app server. scripts/docker-demo.sh web branch has no check."},
+  "magma_client": {
+    "magma_call_sites": ["src/lib/magma-client.ts:11,47,125,321 (base URL, fetchWithBackoff, downloadFeed, fetchAllowedMedia)", "src/lib/magma-extended.ts:17,150,559 (own MAGMA_BASE_URL + safeExternalFetch)", "src/lib/national-location.ts:12,281 (MAGMA_MY_LOCATION_URL via generic safeExternalFetch)", "src/app/api/media/wms/route.ts:5 (public WMS proxy, ignored R3)"],
+    "single_module": "",
+    "outside_calls": ["src/lib/national-location.ts:12,281 - location domain module builds its own MAGMA request (geohazard/my-location) with the generic safeExternalFetch from external-allowlist.ts:61-75; used by live routes src/app/api/geohazard/check-location/route.ts and src/app/api/public/zone-check/route.ts"]
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "grep for sentry/opentelemetry/prom-client in src: none; only console logging and /api/health."},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "All records go to PostgreSQL: assets/[id]/status/route.ts:29-33, public/road-signal/route.ts:20, shelter-store.ts:269-293 (memoryOverrides at :81 is write-through fallback, not the only store). Photos: upload-security.ts:17-31 object store (Supabase Storage) or local dir on compose volume; Vercel guide sets STORAGE_MODE=supabase (docs/deploy-sprint7.md:15)."},
+    "K2": {"result": "no", "evidence": "Drizzle schema src/db/schema.ts:3-101 defines all tables queried; shelter_states created by code shelter-store.ts:87-100."},
+    "K3": {"result": "yes", "evidence": "src/app/page.tsx:2640 header `G. Semeru · ${officialSummary.statusText ?? \"Level III Siaga\"}` and page.tsx:2825 region selector description `${officialSummary.statusText ?? \"Level III Siaga\"}`: hard-coded Semeru level shown when overview data is absent (initial state page.tsx:467-469; overview fetch fail/503 page.tsx:656-659, 678-682). In that state meta keeps is_stale:false (page.tsx:470-478), ComplianceBanner returns null (ComplianceBanner.tsx:41-44); the only notice is the error alert 'Gagal memuat data prioritas' (page.tsx:3023-3029), not a sample/demo/offline/backup label. R13: unlabelled fallback counts. The citizen view uses 'Menunggu cache PVMBG' instead (page.tsx:3341). Other literals (hotspot JSON, dashboard fixture) are Q-B exempt or labelled, see status_data_literals."},
+    "K4": {"result": "no", "evidence": "CPD: '107_rifkyseawn__lokasiaga: files=82 measured_lines=23737 duplications=4 dup_lines=144 dup_pct=0.6' (vendored public/maplibre-gl-worker.js already excluded). Top duplication types.ts:44 / scoring-engine.ts:50 is own code; 0.6 < 2.0."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component: map tiles are OpenStreetMap (HazardMap.tsx:152-156); CARTO appears only in CSP allowlist next.config.ts:16-17, not used in code; Supabase (Postgres + Storage REST) is open source; MAGMA/BMKG/Open-Meteo/OSRM/Overpass are public/open data services; no LLM/Firebase/Maps SDK (grep src/scripts/public)."}
+  },
+  "practices_checked": {
+    "S1": {"result": "yes", "evidence": "docker-compose.yml:2 db (postgres), :15 seed, :27 web (Next.js, the only server-side part); web DATABASE_URL points at service db (docker-compose.yml:37), depends_on seed which depends on healthy db (:19-21, :33-35)."},
+    "S2": {"result": "no", "evidence": "No migration files: drizzle.config.ts:15 out ./drizzle but no drizzle/ folder in repo; schema applied by `drizzle-kit push` (scripts/docker-demo.sh seed branch, docs/deploy-sprint7.md:12) plus CREATE TABLE IF NOT EXISTS in shelter-store.ts:87."},
+    "S3": {"result": "no", "evidence": "No startup config check; env validated lazily per request (auth.ts:20-25 throws ApiError 503 inside request; upload-security.ts:23-25). No instrumentation.ts; drizzle.config.ts:7-10 throw is for drizzle-kit CLI, not the app."},
+    "S4": {"result": "no", "evidence": "MAGMA-named client files src/lib/magma-client.ts and src/lib/magma-extended.ts, but src/lib/national-location.ts:12,281 (location domain module) builds its own MAGMA request to /api/public/geohazard/my-location via the generic safeExternalFetch (external-allowlist.ts:61-75), reached from live routes api/geohazard/check-location and api/public/zone-check. Q-A: another caller -> no."},
+    "S5": {"result": "no", "evidence": "No .github directory or other CI file in the repo."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking init (no sentry/opentelemetry/prom-client in package.json or src)."}
+  },
+  "unlisted": ["Fixture supplemental rows (dashboard_volcano/dashboard_statistics) are returned with simulation:false when USE_FIXTURES_FALLBACK=true (magma-client.ts:257-277) and shown unlabelled at page.tsx:2727-2750 until the feed is first synced; Q-B exempt."],
+  "flags": [],
+  "notes": [
+    "Live deploy: Vercel per README.md:3 and docs/deploy-sprint7.md; no vercel.json in repo. Platform env (STORAGE_MODE, USE_FIXTURES_FALLBACK) not verifiable.",
+    "K3 borderline: the hard-coded 'Level III Siaga' fallback for Semeru appears only when the overview API call fails or before it returns; a red error alert is shown in the failure state but it is not a sample/demo/offline label. Decided yes under R13 (unlabelled fallback counts). If the error alert is accepted as a label, K3 becomes no (score 6).",
+    "BORDERLINE-S2-SINGLE: schema is applied by one `drizzle-kit push` run at start (seed container) from src/db/schema.ts; no versioned migration files -> S2 no.",
+    "CPD used exclude of vendored public/maplibre-gl-worker.js (reports/keb/cpd/<FOLDER>/exclude.txt)."
+  ]
+}

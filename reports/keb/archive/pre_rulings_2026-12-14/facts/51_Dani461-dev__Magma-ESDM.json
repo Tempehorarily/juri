@@ -1,0 +1,73 @@
+{
+  "team": "PNL After Sidang",
+  "folder": "51_Dani461-dev__Magma-ESDM",
+  "row_original": 51,
+  "live_row": 50,
+  "commit": "81c23a2 2026-12-13 22:44:38 +0700",
+  "parts": [
+    {"path": "backend/", "stack": "Python 3.12 FastAPI + SQLite", "role": "backend", "server_side": true, "deploy_target": "Railway (live demo, single service also serving frontend build); alternatives: Render free plan, docker compose (dev and prod)", "deploy_evidence": "railway.json:3 dockerfilePath Dockerfile.railway; Dockerfile.railway:16-23 copies backend/app + frontend dist, CMD uvicorn app.main:app; README.md:17 demo lensa-magma.up.railway.app; render.yaml:5-10 backend/Dockerfile, plan free; docker-compose.yml:2-21 and docker-compose.prod.yml:6-24 service backend"},
+    {"path": "frontend/", "stack": "React 19 + Vite + TypeScript + Leaflet (+ Capacitor android/ios template)", "role": "frontend", "server_side": false, "deploy_target": "served by backend on Railway (Dockerfile.railway:2-9,20); compose service web (frontend/Dockerfile, Caddy)", "deploy_evidence": "Dockerfile.railway:2-9; docker-compose.yml:23-32; docker-compose.prod.yml:26-40"},
+    {"path": "lensa/ (lensa/app FastAPI service) + gunungapi/, gerakantanah/ CLI data modules", "stack": "Python FastAPI + SQLite", "role": "other", "server_side": true, "deploy_target": "docker compose (dev) only", "deploy_evidence": "docker-compose.yml:34-43 service lensa build . ; Dockerfile:13 CMD uvicorn lensa.app.main:app"}
+  ],
+  "user_state": [
+    {"what": "Web Push subscriptions + followed villages (push_langganan, push_ikuti)", "where_stored": "sqlite-file", "evidence": "backend/app/routers/ikuti.py:115-127 -> db.simpan_langganan; db.py:199-212; config.py:39-40 DB_PATH = MAGMA_DATA_DIR/magma.sqlite3 (default backend/data)", "ephemeral_target": true},
+    {"what": "BPBD officer accounts, instansi, audit log, village-sheet approvals, report drafts, notifications", "where_stored": "sqlite-file", "evidence": "backend/app/routers/admin.py:228 db.buat_akun, admin.py:317 db.simpan_tinjauan; db.py:135-245 tables instansi, petugas_akun, admin_audit, lembar_tinjauan, notifikasi, laporan_draf", "ephemeral_target": true},
+    {"what": "in-memory dicts/sets (wilayah.py:18 rate-limit, admin_auth.py:29 login lockout, foto.py:33 failed-URL cache, lensa/app/main.py:35 rate buckets)", "where_stored": "memory", "evidence": "rate-limit counters and caches, never K1", "ephemeral_target": false}
+  ],
+  "database": {
+    "used": true,
+    "engine": "SQLite (backend magma.sqlite3; snapshot.sqlite from data team; lensa data/lensa.sqlite)",
+    "query_evidence": ["backend/app/db.py:254-1210 (all queries)", "backend/app/services/impor_snapshot.py:51,89,102,113,116 SELECT from snapshot DB", "lensa/app/db.py"],
+    "schema_evidence": ["backend/app/db.py:25-250 CREATE TABLE IF NOT EXISTS for all backend tables + ALTER loop 240-249", "lensa/app/db.py:14-126 CREATE TABLE", "lensa/gateway.py:45,52 CREATE TABLE", "gunungapi/build_kartu.py:64-65, gunungapi/rekomendasi_versi.py:169 CREATE TABLE; snapshot DB shipped as backend/seed/snapshot_data.sqlite.gz, impor_snapshot.py:32 checks table existence"],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {"file": "frontend/src/pages/Volcanoes.tsx", "line": 13, "what": "filter options Awas/Siaga/Waspada/Normal with level numbers (labels for a filter, not per-volcano status)", "shown_as_current": false, "fetch_overrides": true, "evidence": "Volcanoes.tsx:13-16 filter label list"},
+    {"file": "backend/seed/arsip_respons.json.gz", "line": 0, "what": "seeded archive of MAGMA responses loaded on an empty DB", "shown_as_current": false, "fetch_overrides": true, "evidence": "arsip_respons.py:1-5 loaded with original fetch time; status.py:96-117 mode beku -> SNAPSHOT_BANNER 'Data per {waktu} WIB...' (config.py:91-94) and STATUS_UNVERIFIED; frontend Compliance.tsx:8 shows snapshotLabel; live fetch status.py:71-72 replaces it"}
+  ],
+  "cpd": {
+    "summary_line": "51_Dani461-dev__Magma-ESDM: files=196 measured_lines=25363 duplications=2 dup_lines=48 dup_pct=0.2",
+    "dup_pct": 0.2,
+    "top": ["python lines=16 tokens=110 x2: backend/app/routers/geo.py:69; backend/app/routers/peta.py:19", "python lines=8 tokens=126 x2: backend/app/services/recommendation.py:60; backend/app/services/rekomendasi.py:166"],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {"path": "docker-compose.yml", "services": ["backend", "web", "lensa"], "covers_all_server_parts": true},
+  "config_validation": {"found": false, "evidence": "backend/app/config.py:12-21 _get/_int return defaults, MAGMA_APP_ID/SECRET default empty, no check; main.py:44-53 lifespan loads archive and starts scheduler, no validation; lensa/app/config.py:31-41 env with defaults. Only docker-compose.prod.yml:13,28 ${VAR:?...} compose interpolation on one deploy path (not server startup validation)."},
+  "magma_client": {
+    "magma_call_sites": ["backend/app/gateway.py:96-101 httpx client base_url=config.MAGMA_BASE_URL (deployed backend)", "lensa/magma_client.py:144 httpx.Client(base_url=config.base_url) used by lensa/app/routers/api.py:13, peta.py:5, services/ingest.py:7, conformity.py:7", "lensa/gateway.py:23,66 httpx.Client(base_url=BASE) used by gunungapi/*, gerakantanah/*, lensa/feed_cap.py:29"],
+    "single_module": "",
+    "outside_calls": ["lensa/magma_client.py:144", "lensa/gateway.py:66", "backend/app/routers/foto.py:26,91 (MAGMA photo images, asset fetch)", "scripts/fetch_samples.py:20,25", "backend/scripts/check_deploy.py:20,56", "backend/scripts/sample_wms_tiles.py:25 (WMS tiles)"]
+  },
+  "pipelines": [
+    {"file": ".github/workflows/ci.yml", "steps": ["backend pytest, pip-audit, SBOM upload-artifact", "lensa compile + pytest", "frontend npm ci + npm run build (not uploaded) + npm audit", "gitleaks"], "builds_or_deploys": false},
+    {"file": ".github/workflows/tests.yml", "steps": ["pytest tests", "frozen label checks", "evaluation recompute"], "builds_or_deploys": false}
+  ],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "grep sentry|opentelemetry|prometheus in backend/app, lensa/app: none; only logging and /api/health"},
+  "mistakes_checked": {
+    "K1": {"result": "yes", "evidence": "User/operator data (push subscriptions ikuti.py:115-127 -> db.py:199-212; officer accounts admin.py:228, approvals admin.py:317, drafts db.py:215) is stored only in a local SQLite file (config.py:39-40 DATA_DIR/magma.sqlite3). Live target is Railway (railway.json:3, README.md:17) with no volume configured anywhere in the repo (railway.json, Dockerfile.railway:22 only mkdir data); render.yaml:10,33-37 free plan, 'disk sementara', disk block commented out. Only the compose paths (docker-compose.yml:18, docker-compose.prod.yml:21 volume magma-data:/app/data) persist it. See note K1-MULTI-TARGET."},
+    "K2": {"result": "no", "evidence": "Schema present: backend/app/db.py:25-250 CREATE TABLE for every backend table queried in db.py; lensa/app/db.py:14-126; lensa/gateway.py:45,52; snapshot DB shipped in backend/seed/snapshot_data.sqlite.gz with creators in gunungapi/*."},
+    "K3": {"result": "no", "evidence": "Only literal status values are filter labels (Volcanoes.tsx:13-16). Status comes from MAGMA fetch (status.py:71-72); seeded archive is shown with its original date via SNAPSHOT_BANNER (config.py:91-94, status.py:115-117, Compliance.tsx:8) and marked unverified."},
+    "K4": {"result": "no", "evidence": "CPD: dup_pct=0.2 (< 2%); top duplication geo.py:69 / peta.py:19 (16 lines), own code, no vendored file in top."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component: maps are Leaflet + OSM tiles (RiskMap.tsx:13-14, peta.py:37); push is standard Web Push/VAPID via pywebpush (push.py, HOST_PUSH list are browser push endpoints); ntfy in lensa/feed_cap.py:157-161 is open source with configurable NTFY_URL; Nominatim geocoding open; Google Maps (RiskMapPage.tsx:306) and wa.me (BagikanWhatsApp.tsx:8) are only outbound links; Google Fonts not counted; Capacitor android template applies google-services only if google-services.json exists (frontend/android/app/build.gradle:47-52), none in repo."}
+  },
+  "practices_checked": {
+    "S1": {"result": "yes", "evidence": "docker-compose.yml:2-43 starts backend (backend/), web (frontend/), lensa (root Dockerfile -> lensa.app.main); all server-side parts covered; DB is SQLite in volumes (no DB server needed)."},
+    "S2": {"result": "no", "evidence": "No migration files; schema created at connect by db.py:25-250 executescript with an ad-hoc ALTER TABLE loop (240-249). BORDERLINE-S2-SINGLE."},
+    "S3": {"result": "no", "evidence": "config.py:12-21 defaults only, no required-setting check; lifespan main.py:44-53 does no validation; lensa/app/config.py:31-41 defaults. docker-compose.prod.yml:13,28 ${PUBLIC_BASE_URL:?}/${SITE_ADDRESS:?} is compose interpolation on one deploy path, not app startup validation."},
+    "S4": {"result": "no", "evidence": "Three separate MAGMA HTTP clients: backend/app/gateway.py:96, lensa/magma_client.py:144 (used by the lensa FastAPI service), lensa/gateway.py:66 (used by gunungapi/gerakantanah/feed_cap); plus foto.py:91 and scripts (see outside_calls)."},
+    "S5": {"result": "no", "evidence": "ci.yml frontend job runs npm run build but does not upload the build; the only upload-artifact is an SBOM (ci.yml backend job); no deploy step. tests.yml is test-only."},
+    "S6": {"result": "no", "evidence": ".github/ contains only workflows/; no dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No Sentry/OpenTelemetry/Prometheus init in backend/app or lensa/app; only logging and /api/health."}
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "K1-MULTI-TARGET: the repo has three deploy targets. Live demo Railway (railway.json, no volume in repo) and render.yaml (free plan, disk commented out, comment says add disk for production) lose the SQLite file on redeploy; docker-compose.yml/docker-compose.prod.yml mount a named volume on /app/data and README/RUNBOOK document compose as the public deploy path (docs/RUNBOOK.md:133 'folder data/ dipersist'). K1 set yes from the live target by current wording; main session may rule.",
+    "BORDERLINE-S2-SINGLE: only schema is one executescript at startup (db.py:25-250) plus ALTER loop.",
+    "BORDERLINE-S4-ASSET: backend/app/routers/foto.py:26,91 fetches observation photos from MAGMA hosts directly; does not decide S4 here (lensa clients already make S4 no).",
+    "Web Push (pywebpush/VAPID) is a standard protocol, not recorded as a proprietary component.",
+    "Implementasi and Dokumentasi facts used only as a map (live part = backend + frontend build via Railway)."
+  ]
+}

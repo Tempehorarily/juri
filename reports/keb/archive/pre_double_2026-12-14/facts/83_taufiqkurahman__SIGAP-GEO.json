@@ -1,0 +1,176 @@
+{
+  "team": "Josjis Horizon University",
+  "folder": "83_taufiqkurahman__SIGAP-GEO",
+  "row_original": 83,
+  "commit": "0b2951f 2026-12-13 21:57:51 +0700",
+  "parts": [
+    {
+      "path": "server.js",
+      "stack": "Node.js / Express 5",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "unknown",
+      "deploy_evidence": "no deploy config in repo (no vercel.json, Dockerfile, Procfile...); package.json:6 start = node server.js; env names KV_REST_API_URL/TOKEN (server.js:11-12) suggest Vercel KV integration but no config file shows the target"
+    },
+    {
+      "path": "public/index.html (identical copy at root index.html), public/style.css",
+      "stack": "static HTML + inline JS, Leaflet",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "served by server.js (server.js:54, 60-62)",
+      "deploy_evidence": "server.js:54 express.static(public); server.js:61 sendFile(index.html)"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "community geo reports (Geo Report Center)",
+      "where_stored": "external",
+      "evidence": "server.js:396-413 redis.get/set(GEO_REPORT_KEY) via Upstash Redis REST (server.js:10-13)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "daily quiz leaderboard scores",
+      "where_stored": "external",
+      "evidence": "server.js:476-482 redis.zscore/zadd",
+      "ephemeral_target": false
+    },
+    {
+      "what": "uploaded report photos",
+      "where_stored": "local-file",
+      "evidence": "server.js:19 uploadDir = /tmp/uploads; server.js:29-32 multer diskStorage; server.js:406 path stored in report",
+      "ephemeral_target": false
+    },
+    {
+      "what": "MAGMA token (cache, never K1)",
+      "where_stored": "external",
+      "evidence": "server.js:146 redis.set(MAGMA_TOKEN_KEY)",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "Upstash Redis (REST, key-value)",
+    "query_evidence": [
+      "server.js:340 redis.get(GEO_REPORT_KEY)",
+      "server.js:413 redis.set(GEO_REPORT_KEY, ...)",
+      "server.js:479 redis.zadd",
+      "server.js:507 redis.zrange"
+    ],
+    "schema_evidence": [
+      "key-value store, schemaless; keys created on first write (server.js:413, 479)"
+    ],
+    "migrations": []
+  },
+  "status_data_literals": [],
+  "cpd": {
+    "summary_line": "83_taufiqkurahman__SIGAP-GEO: files=1 measured_lines=562 duplications=0 dup_lines=0 dup_pct=0.0",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "Upstash Redis REST SDK (platform-specific store)",
+      "used_at": "server.js:6, server.js:10-13",
+      "required": true,
+      "optional_evidence": "none: Redis client built unconditionally (server.js:10-13); token (server.js:85), reports (server.js:340, 413) and leaderboard (server.js:476-507) all need it; server.js:14-15 only log whether the env vars are set",
+      "alt_in_code": "none: only @upstash/redis REST client, no Redis-URL/ioredis or other switch",
+      "alt_stated": "none: no README/docs in repo; grep alternatif|alternative|open.?source|self.?host|pengganti|replace in server.js and public/index.html finds only index.html:11 (Leaflet comment) and String.replace calls",
+      "approval_claimed": "",
+      "counted": true
+    }
+  ],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "server.js:100-102 checks APP_ID/SECRET_KEY only inside getMagmaToken (per request), not at startup; server.js:14-15 only log Boolean(env); server.js:554 listens without any check"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "server.js:125 login/stakeholder",
+      "server.js:165 v2/volcano/var",
+      "server.js:200 v2/earthquake-tsunami/latest",
+      "server.js:236 v2/ground-movement/latest"
+    ],
+    "single_module": "server.js (only own server file; frontend public/index.html calls only /api/* routes: index.html:958, 1283, 1318, 1327, 1395, 1403)",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "no Sentry/OpenTelemetry/Prometheus in package.json:9-14 or server.js; only console logs"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Reports stored in Upstash Redis (server.js:395-413 redis.get/set GEO_REPORT_KEY); leaderboard via redis zadd. Photos go to /tmp/uploads (server.js:19), but no deploy config in repo so target unknown; per R11 only in-memory storage could make K1 yes, and no module-level array/Map holds records."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Only database is Upstash Redis, a key-value store; keys are created on first write (server.js:413 redis.set, server.js:479 redis.zadd), schemaless use is not K2."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No hard-coded volcano status: level derived from fetched status (public/index.html:993-997 regex on fetched statusGunung); 'Siaga'/'Waspada' literals are education/quiz text (public/index.html:250, 686)."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: files=1 measured_lines=562 duplications=0 dup_pct=0.0 (< 2%). Only server.js measured; the frontend is inline JS in HTML (outside the CPD measure)."
+    },
+    "K5": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Upstash Redis REST service required: server.js:6 require('@upstash/redis'), server.js:10-13 client built unconditionally, used for token (server.js:85,146), reports (server.js:396,413), leaderboard. Not optional, no other Redis/store client wired (package.json:9-14). Alternative search: grep -i 'redis|open.?source|alternatif|alternative|self.?host|valkey|keydb' over server.js, public/index.html, index.html, package.json, .gitignore found only the Upstash import/usage, Redis comments (server.js:77,84,145; index.html:1712) and a Leaflet 'open-source' comment (index.html:11), no open-source alternative for the store. No docs in repo."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No compose/k8s/Helm file; repo files are .gitignore, index.html, package.json, package-lock.json, public/index.html, public/style.css, server.js."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No migrations; key-value store only."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): server.js:14-15 only console.log Boolean(env); APP_ID/SECRET_KEY check at server.js:100-101 is inside getMagmaToken (request path); server.js:554 app.listen with no prior check."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA API calls in server.js (login server.js:131, volcano server.js:164, earthquake server.js:199, ground movement server.js:235), all via getMagmaToken server.js:83. Frontend public/index.html only calls /api/* routes; its MAGMA refs are public WMS layers (public/index.html:781-811, ignored per R3). Root index.html is byte-identical to public/index.html (cmp)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/workflows or other CI file in repo."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No metrics/tracing/error-tracking init; package.json:9-14 deps are @upstash/redis, dotenv, express, multer only."
+    }
+  },
+  "unlisted": [
+    "Root index.html is a byte-identical hand-kept copy of public/index.html (2225 lines, inline JS); CPD does not measure inline HTML scripts, so this duplication is outside the K4 measure. Not counted.",
+    "Uploaded photos written to /tmp/uploads (server.js:19) are never served (no static route for /uploads), and /tmp is ephemeral on most platforms; app URL in sheet is *.vercel.app but no deploy config in repo, so K1 not applied."
+  ],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "Deploy target unknown (no deploy config in repo); Implementasi facts used only as a map of parts.",
+    "api.ipify.org call (server.js:68) is a diagnostic IP check endpoint, not counted as a proprietary component.",
+    "Map: Leaflet + OSM tiles (public/index.html:777) and MAGMA public WMS; no proprietary map service.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. No item changed under the rulings."
+  ]
+}

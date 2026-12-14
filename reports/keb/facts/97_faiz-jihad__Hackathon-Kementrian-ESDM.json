@@ -1,0 +1,195 @@
+{
+  "team": "TIM YANG PRODINYA GREEN FLAG ABISSS",
+  "folder": "97_faiz-jihad__Hackathon-Kementrian-ESDM",
+  "row_original": 97,
+  "commit": "80929af 2026-12-13 23:43:37 +0700",
+  "parts": [
+    {
+      "path": ".",
+      "stack": "Nuxt 4 (Vue 3 + Nitro server routes), TypeScript, PWA",
+      "role": "fullstack",
+      "server_side": true,
+      "deploy_target": "Vercel (serverless functions + cron)",
+      "deploy_evidence": "vercel.json:3-10 (schedules -> /api/internal/refresh-magma-token); package.json deps @vercel/blob"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "Anonymous usage telemetry counters (mode selections, connection sources, AI outcomes)",
+      "where_stored": "memory",
+      "evidence": "server/utils/telemetry.ts:24 (module-level summary), mutated in recordTelemetryEvent, written via server/api/telemetry.post.ts:14",
+      "ephemeral_target": true
+    },
+    {
+      "what": "MAGMA access token",
+      "where_stored": "memory",
+      "evidence": "server/utils/magmaTokenStore.ts:54 inMemoryToken, optionally persisted to Vercel Blob :187 (token: never K1)",
+      "ephemeral_target": true
+    },
+    {
+      "what": "Latest report + AI explanation + TTS audio cache, accessibility mode",
+      "where_stored": "browser",
+      "evidence": "app/composables/useMerapiDb.ts:223,306 (IndexedDB put), per-device by design",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": false,
+    "engine": "none (client IndexedDB only, created by code)",
+    "query_evidence": [],
+    "schema_evidence": [],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "shared/data/simulation.ts",
+      "line": 14,
+      "what": "activityLevel: 3, activityStatusLabel 'Level III (Siaga)' in SIMULATION_MERAPI_BUNDLE (reporter 'Data Simulasi Offline (Contoh Laporan)', dated 2026-12-12)",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "Used as useState initial value (app/composables/useMerapiReport.ts:32-33) but main content is gated behind StartupLoading until isInitialized (app/app.vue:28-30); live response replaces it (useMerapiReport.ts:180-186); simulation is shown only when fetch fails/offline with no cache (useMerapiReport.ts:128-131, 217-219) and ConnectionBanner.vue:38-44 labels it 'Contoh Data | Bukan Laporan Asli'. Failure fallback belongs to I13."
+    }
+  ],
+  "cpd": {
+    "summary_line": "97_faiz-jihad__Hackathon-Kementrian-ESDM: files=31 measured_lines=9063 duplications=0 dup_lines=0 dup_pct=0.0",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "Vercel Blob (platform store)",
+      "used_at": "server/utils/magmaTokenStore.ts:2,158,187",
+      "required": false,
+      "optional_evidence": "server/utils/magmaTokenStore.ts:70-72 isVercelBlobConfigured; read/write return null/false when unset (:150-152, :180-182); token then kept in memory / env fallback (:321-345)",
+      "alt_in_code": "",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "LLM API via openai SDK (OpenAI-compatible endpoint)",
+      "used_at": "server/utils/aiSimplifier.ts:2",
+      "required": false,
+      "optional_evidence": "server/utils/aiSimplifier.ts:1197-1212 returns static fallback explanation when AI_BASE_URL/AI_API_KEY/AI_MODEL unset; base URL configurable (.env.example AI_BASE_URL)",
+      "alt_in_code": "",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Esri/ArcGIS basemap tiles",
+      "used_at": "server/utils/wmsCache.ts:232-237",
+      "required": false,
+      "optional_evidence": "",
+      "alt_in_code": "server/utils/wmsCache.ts:679 providers ['osm','esri']: OSM is primary (buildOsmBasemapUrl :225-230), Esri only as second provider",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Microsoft Edge read-aloud TTS (node-edge-tts)",
+      "used_at": "server/utils/edgeTts.ts:2,109",
+      "required": false,
+      "optional_evidence": "",
+      "alt_in_code": "app/composables/useMerapiTts.ts:437-462 startWebSpeechFallback (browser Web Speech API), called when Edge audio is unavailable/offline (:640, :669, :685)",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "No server/plugins or startup hook; credential checks run inside request paths (magmaTokenStore.ts loginMagmaStakeholder config_invalid; aiSimplifier.ts:1197). nuxt.config.ts runtimeConfig has defaults only."
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "server/utils/magma.ts:623 (v2/volcano/var)",
+      "server/utils/magma.ts:445 (public/geohazard/my-location)",
+      "server/utils/magmaTokenStore.ts:236,244 (login/stakeholder POST)",
+      "scripts/fetch-magma-token.mjs:465 (login/stakeholder, hand-run npm script)",
+      "server/utils/wmsCache.ts:359 (public geohazard WMS tile, no auth: ignored as WMS tiles)"
+    ],
+    "single_module": "",
+    "outside_calls": [
+      "server/utils/magmaTokenStore.ts (login, separate from server/utils/magma.ts data client)",
+      "scripts/fetch-magma-token.mjs (hand-run token script)"
+    ]
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "No Sentry/OpenTelemetry/Prometheus. server/utils/telemetry.ts is anonymous usage counters (analytics), server/utils/externalLogger.ts is logging."
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Deployed on Vercel (vercel.json:3-10). Server-side memory holds only anonymous usage counters (server/utils/telemetry.ts:24), MAGMA token (magmaTokenStore.ts:54), caches and rate-limit map: none are user/operator records. User state is per-device IndexedDB (app/composables/useMerapiDb.ts)."
+    },
+    "K2": {
+      "result": "N/A",
+      "evidence": "No database; only client IndexedDB created by code (app/composables/useMerapiDb.ts)."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): shared/data/simulation.ts:6,14-15 Level III in SIMULATION_MERAPI_BUNDLE (origin 'offline-simulation') is the useState initial value (app/composables/useMerapiReport.ts:32-33) but main view is gated by StartupLoading until init (app/app.vue:27-29,87); fallback use (useMerapiReport.ts:128-130, 217-219) is shown with ConnectionBanner above both mode views (app/app.vue:109-124) labelled 'Contoh Data | Bukan Laporan Asli' (app/components/ConnectionBanner.vue:39-46). Labelled fallback -> no."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: files=31 measured_lines=9063 duplications=0 dup_pct=0.0 (< 2%). Vue SFCs outside the measure."
+    },
+    "K5": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): None counted. Vercel Blob optional (server/utils/magmaTokenStore.ts:70-72, 150-152). LLM via openai SDK optional with static fallback when AI_* unset (server/utils/aiSimplifier.ts:1197-1212), base URL configurable. Esri tiles cleared: OSM tiles used as primary provider (server/utils/wmsCache.ts:225-230, 679). Edge TTS cleared by browser Web Speech API fallback wired in code (app/composables/useMerapiTts.ts:437-445, 640, 685), a free public alternative per R16."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No docker-compose/k8s/Helm file in git ls-files (65 files); deploy is vercel.json only."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No database, no migrations."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No server/plugins or startup hook (server/ has only api/ and utils/); nuxt.config.ts:40-50 runtimeConfig defaults only; credential checks run inside request paths (server/utils/aiSimplifier.ts:1197-1212 logs warn and returns static fallback; server/utils/magmaTokenStore.ts:229-232 throws 503 in request path)."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Running-app MAGMA API calls are only in server/utils/magma.ts:441-448 (public/geohazard/my-location), :616-628 (v2/volcano/var) and server/utils/magmaTokenStore.ts:235-248 (login/stakeholder; imports validateMagmaBaseUrl from ./magma.ts at :10). Other files only call into them (server/api/merapi/report.get.ts:24-40, server/api/internal/refresh-magma-token.post.ts:25-32). Ignored: server/utils/wmsCache.ts:131-140,359 public WMS GetMap (R3); scripts/fetch-magma-token.mjs hand-run npm script (R1). Client app/ makes no MAGMA calls (only /api/telemetry, /api/merapi/tts)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/ or other CI files."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No metrics/tracing/error tracking; telemetry.ts is usage counters, externalLogger.ts is logging."
+    }
+  },
+  "unlisted": [],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "BORDERLINE-S4-SCRIPT: scripts/fetch-magma-token.mjs:465 (hand-run token script) calls MAGMA login; but S4 is no regardless because runtime login (magmaTokenStore.ts) and data (magma.ts) are in two different files of a shared utils folder.",
+    "BORDERLINE-K5-PUBLICALT: Edge TTS is cleared by the browser Web Speech API fallback, a standard platform API rather than an open-source project.",
+    "Telemetry counters in memory on Vercel are lost on restart, but they are anonymous analytics, not user/operator data (K1 N/A).",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed S4:no>yes. S4 no->yes: R1 (scripts/fetch-magma-token.mjs ignored), R3 (WMS tile proxy ignored), R4 (magma.ts + magmaTokenStore.ts are sibling modules in the same part and no other file calls MAGMA)."
+  ]
+}

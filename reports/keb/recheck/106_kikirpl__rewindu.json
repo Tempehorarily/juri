@@ -1,0 +1,41 @@
+{
+  "folder": "106_kikirpl__rewindu",
+  "row": 106,
+  "items": {
+    "S1": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "find for *compose*, Dockerfile*, vercel.json, render.yaml, fly.toml, Procfile over the repo: none. No compose/k8s file starts apps/server."
+    },
+    "S3": {
+      "result": "yes",
+      "previous": "yes",
+      "evidence": "apps/server/src/config.ts:5-15 zod EnvSchema (PORT int 1-65535, MAGMA_BASE_URL url, STATUS_TTL_MENIT int>=1); config.ts:28 EnvSchema.parse(env) throws on invalid value; called at startup apps/server/src/index.ts loadConfig(process.env) before listen; main().catch prints message and process.exit(1) (index.ts end of file). R8: defaults are fine, generic stop message counts."
+    },
+    "S4": {
+      "result": "no",
+      "previous": "yes",
+      "evidence": "Main session (R1, pending Toni Q-C): the running server never calls MAGMA (apps/server/src/routes/status.ts:6,16 reads the magma_snapshot cache only); the only MAGMA caller is the admin CLI apps/server/src/cli/magma.ts:2,10 (hand-run commands, docs/tasks/T04-klien-magma.md:31,84) through apps/server/src/magma/client.ts:42,61. Same shape as rows 88 and 91 -> no."
+    },
+    "K1": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Records (sessions, participants, votes) in SQLite file apps/server/src/db/index.ts:11 (DB_PATH config.ts:8); no deploy config in repo, so deploy target unknown and only in-memory storage could make K1 yes. In-memory maps in apps/server/src/realtime/socket.ts:42-43 hold socket sets and throttle counters (not records)."
+    },
+    "K3": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "No hard-coded current status: current status panel apps/web/src/fasil/main.ts:90-103 fetches /api/status-terkini (cache of MAGMA snapshot, routes/status.ts:16); on failure it shows the message 'Data status gunung dari cache MAGMA tidak bisa dimuat.' (main.ts:102), no fallback values. Only status literals are in the dated historical replay scenarios/semeru-2021-12-04.json:33, shown as 'Status saat itu' (apps/web/src/fasil/panel.ts:164)."
+    },
+    "K5": {
+      "result": "N/A",
+      "previous": "N/A",
+      "evidence": "No proprietary runtime component: basemap is local Protomaps pmtiles or OpenFreeMap (open) fallback apps/web/src/fasil/gaya-peta.ts:22,33-63; DEM tiles self-served gaya-peta.ts:127. grep firebase|googleapis|mapbox|arcgis|esri|carto|maptiler|openai|gemini|anthropic|twilio|sendgrid|smtp|onesignal over apps, packages, tools: only a test file (apps/web/test/fasil-peta.test.ts), no runtime use."
+    }
+  },
+  "proprietary_counted": [],
+  "notes": [
+    "No item changed under the rulings. S4: R1 makes the hand-run tools/konten-semeru scripts irrelevant; the admin CLI refresh path also uses the single client module apps/server/src/magma/client.ts.",
+    "Main session: S4 set to no (only hand-run CLI calls MAGMA), pending Toni Q-C."
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "team": "Fuad Tampoboussono",
+  "folder": "74_khalshaqzzy__MAGMA-Next",
+  "row_original": 74,
+  "live_row": 73,
+  "commit": "7736eca 2026-12-13 16:40:15 +0000",
+  "parts": [
+    {
+      "path": "apps/api",
+      "stack": "TypeScript NestJS + Kysely/pg (api main.ts + worker.ts)",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "VM via docker compose (SSH deploy)",
+      "deploy_evidence": "deploy/compose/docker-compose.remote.yml (services api, worker, migrate); .github/workflows/deploy.yml 'Ship release to the VM' -> deploy/scripts/ship-release.sh"
+    },
+    {
+      "path": "apps/web",
+      "stack": "React + Vite + MapLibre (static SPA)",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "Caddy edge container in same compose",
+      "deploy_evidence": "deploy/docker/edge/Dockerfile builds apps/web and copies dist to /srv; compose service 'edge'"
+    },
+    {
+      "path": "packages/shared",
+      "stack": "TypeScript library",
+      "role": "other",
+      "server_side": false,
+      "deploy_target": "n/a (library)",
+      "deploy_evidence": ""
+    }
+  ],
+  "user_state": [
+    {
+      "what": "BPBD contacts, dispatch batches, citizen accounts, location/impact reports, notifications, MAGMA archive",
+      "where_stored": "database",
+      "evidence": "apps/api/src/modules/contacts/contacts.service.ts:138 (selectFrom bpbd_contacts); apps/api/src/database/migrations/0001_core_schema.sql:177 (CREATE TABLE bpbd_contacts); compose volume pgdata (deploy/compose/docker-compose.remote.yml)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "Simulated SMS outbox (preview only, simulator provider, no SMS sent)",
+      "where_stored": "memory",
+      "evidence": "apps/api/src/modules/dispatch/dispatch-provider.ts:41 bounded in-memory outbox of the simulator; preview data, not data the app must keep",
+      "ephemeral_target": false
+    },
+    {
+      "what": "AI workspace snapshots (cache with expiry)",
+      "where_stored": "memory",
+      "evidence": "apps/api/src/modules/ai-orchestrator/workspace.ts:45 cache entries with expires; cache, never K1",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL 17 + PostGIS (Kysely + pg)",
+    "query_evidence": [
+      "apps/api/src/modules/contacts/contacts.service.ts:138 selectFrom('bpbd_contacts')",
+      "apps/api/src/modules/contacts/contacts.service.ts:221 selectFrom('geohazard_events')"
+    ],
+    "schema_evidence": [
+      "apps/api/src/database/migrations/0001_core_schema.sql:177 CREATE TABLE bpbd_contacts",
+      "52 CREATE TABLE statements across apps/api/src/database/migrations/*.sql"
+    ],
+    "migrations": [
+      "apps/api/src/database/migrations/0001_core_schema.sql .. 0017_location_reports.sql (17 numbered files)",
+      "apps/api/src/database/migrator.ts:10 MIGRATION_FILE pattern, checksum + lock",
+      "apps/api/src/cli/migrate.ts",
+      "compose service 'migrate' runs node apps/api/dist/cli/migrate.js"
+    ]
+  },
+  "status_data_literals": [
+    {
+      "file": "apps/web/src/mocks/fixtures/magma-snapshot.json",
+      "line": 1,
+      "what": "captured MAGMA snapshot (capturedAt 2026-12-11, statusDate) with volcano levels",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "apps/web/src/lib/data/queries.ts:26 dataProvider = useMockMode ? createMockProvider() : createLiveProvider(); apps/web/src/lib/data/mode.ts:1-2 mock only when MODE==='test' or VITE_DATA_MODE==='mock'; DataMeta.mode 'snapshot'|'live' with statusDate (provider.ts:54-58). Dated snapshot, not on the default path."
+    }
+  ],
+  "cpd": {
+    "summary_line": "74_khalshaqzzy__MAGMA-Next: files=366 measured_lines=68693 duplications=11 dup_lines=508 dup_pct=0.7",
+    "dup_pct": 0.7,
+    "top": [
+      "typescript lines=92 tokens=571 x2: apps/api/src/modules/ai-orchestrator/status-firewall.ts:104; apps/web/src/lib/data/firewall.ts:79 (hand-kept snapshot-mode copy, header comment firewall.ts:1-6)",
+      "typescript lines=69 tokens=583 x2: apps/api/src/modules/ai-orchestrator/sphere-logistics.ts:47; apps/web/src/lib/ops/sphere.ts:44"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "Google Gemini / Vertex AI (incl. Live API)",
+      "used_at": "apps/api/src/modules/ai-orchestrator/llm.client.ts:64; apps/api/src/modules/realtime/voice-live.client.ts:196",
+      "required": false,
+      "optional_evidence": "apps/api/src/modules/ai-orchestrator/llm.client.ts:40-45 UnavailableLlmClient rejects with ServiceNotConfiguredError('vertex_ai'); VOICE_PREVIEW_ENGINE auto falls back to scripted (apps/api/src/config/env.ts VOICE_PREVIEW_ENGINE)",
+      "alt_in_code": "",
+      "alt_stated": "apps/api/src/modules/compliance/software-inventory.ts:353 'Self-hosted open-weight LLM (e.g. Llama, Qwen, Gemma) via vLLM or Ollama'; :364 Whisper + open-weight LLM + Piper",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Google Maps Platform (Places, Routes, Route Optimization, Weather, Air Quality, Elevation)",
+      "used_at": "apps/api/src/modules/gcloud/google-maps.client.ts:153-275",
+      "required": false,
+      "optional_evidence": "apps/api/src/modules/gcloud/google-maps.client.ts:124-126 key() throws ServiceNotConfiguredError when key unset; :270 same for route optimization",
+      "alt_in_code": "",
+      "alt_stated": "apps/api/src/modules/compliance/software-inventory.ts:374 Overpass/Nominatim, :384 OSRM/Valhalla/GraphHopper, :394 VROOM/OR-Tools, :404 Open-Meteo, :414 OpenAQ, :424 Open-Elevation",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Google Earth Engine",
+      "used_at": "apps/api/src/modules/gee/gee.client.ts:10",
+      "required": false,
+      "optional_evidence": "apps/api/src/modules/gee/gee.client.ts:54 throws ServiceNotConfiguredError('gee') when project unset",
+      "alt_in_code": "",
+      "alt_stated": "apps/api/src/modules/compliance/software-inventory.ts:342 openEO / Open Data Cube with GDAL & rasterio",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Telegram Bot API",
+      "used_at": "apps/api/src/modules/notifications/notification-providers.ts:224",
+      "required": false,
+      "optional_evidence": "apps/api/src/modules/notifications/notification-providers.ts:107-115 channel available only when token/username/webhook secret set and external notifications enabled",
+      "alt_in_code": "",
+      "alt_stated": "apps/api/src/modules/compliance/software-inventory.ts:332 'Matrix / ntfy'",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Resend (email API)",
+      "used_at": "apps/api/src/modules/citizen-portal/citizen-auth-providers.ts:22; apps/api/src/modules/notifications/notification-providers.ts:120",
+      "required": false,
+      "optional_evidence": "apps/api/src/modules/citizen-portal/citizen-auth-providers.ts:19 sendLink only when emailApiKey && emailFrom; notification-providers.ts:110",
+      "alt_in_code": "",
+      "alt_stated": "apps/api/src/modules/compliance/software-inventory.ts:322 'Postal / Postfix'",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Google Sign-In (OAuth, citizen login)",
+      "used_at": "apps/api/src/modules/citizen-portal/citizen-auth-providers.ts:60",
+      "required": false,
+      "optional_evidence": "apps/api/src/modules/citizen-portal/citizen-auth-providers.ts:46 google provider only when client id + secret set",
+      "alt_in_code": "",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "deploy/compose/docker-compose.remote.yml",
+    "services": [
+      "postgres",
+      "migrate (profile operations)",
+      "api",
+      "worker",
+      "edge (Caddy + built apps/web)"
+    ],
+    "covers_all_server_parts": true
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "apps/api/src/config/env.ts:16 zod envSchema with required DATABASE_URL (:24); :275-281 loadConfig safeParse -> throw InvalidConfigError naming the variable; called at startup apps/api/src/main.ts:6 and apps/api/src/worker.ts:24"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "apps/api/src/modules/magma/magma-http.client.ts:106 URL(baseUrl+path), :153 fetchOnce",
+      "apps/api/src/modules/magma/magma-auth.service.ts:160 login fetch",
+      "apps/api/src/modules/magma/magma-runtime.ts:23-60 wires auth + client from config"
+    ],
+    "single_module": "apps/api/src/modules/magma/ (MagmaHttpClient + MagmaAuthService via createMagmaRuntime); other modules call this.magma.client (e.g. wms/wms-proxy.service.ts:120, cap/cap-watcher.service.ts:75)",
+    "outside_calls": []
+  },
+  "pipelines": [
+    {
+      "file": ".github/workflows/ci.yml",
+      "steps": [
+        "format/lint/typecheck/unit/build",
+        "db integration",
+        "compose config + env validation",
+        "container stack verification",
+        "gitleaks",
+        "pnpm audit"
+      ],
+      "builds_or_deploys": false
+    },
+    {
+      "file": ".github/workflows/deploy.yml",
+      "steps": [
+        "render+validate runtime env",
+        "install SSH creds",
+        "Ship release to the VM (deploy/scripts/ship-release.sh)",
+        "external smoke check"
+      ],
+      "builds_or_deploys": true
+    }
+  ],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "grep for sentry/opentelemetry/prom-client/prometheus/datadog/newrelic in apps and packages manifests and source: none; only logs, health/ready routes and worker heartbeat"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Live target is a VM via docker compose (deploy.yml -> ship-release.sh); records (contacts, citizen accounts, reports, notifications) in Postgres (apps/api/src/modules/contacts/contacts.service.ts:138; migrations 0001-0017) with named volume pgdata (docker-compose.remote.yml:22,218). In-memory items are a simulator SMS preview outbox and an expiring AI cache, not records."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Kysely queries (contacts.service.ts:138 bpbd_contacts) covered by numbered SQL migrations, e.g. migrations/0001_core_schema.sql:177 CREATE TABLE bpbd_contacts; 52 CREATE TABLE statements in 17 files."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Snapshot fixture apps/web/src/mocks/fixtures/magma-snapshot.json is used only when MODE==='test' or VITE_DATA_MODE==='mock' (apps/web/src/lib/data/mode.ts:1-2, queries.ts:26); no deploy config sets mock mode; production calls /api live with no fixture substitution on failure (queries.ts comment :21-24). Hard-coded HUD counts in pages/design/DesignWorkbench.tsx:70 are on a dev-only route excluded from production builds (apps/web/src/app/router.tsx:65-66) and labelled 'Nilai di halaman ini adalah contoh' (DesignWorkbench.tsx:261)."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: dup_pct=0.7 (< 2.0). Top duplication status-firewall.ts:104 / web lib/data/firewall.ts:79 is a hand-kept copy (counted, not generated), total still below threshold."
+    },
+    "K5": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All proprietary families are optional in code: Vertex AI/Gemini (ai-orchestrator/llm.client.ts:40-45 UnavailableLlmClient), Google Maps Platform (gcloud/google-maps.client.ts:124-126 throws ServiceNotConfiguredError when key unset), Earth Engine (gee/gee.client.ts:53), Telegram and Resend (notifications/notification-providers.ts:105-115 channel available only when configured), Resend/Google Sign-In for citizens (citizen-portal/citizen-auth-providers.ts:19,46 only when keys set). OSS alternatives also named in apps/api/src/modules/compliance/software-inventory.ts:322-424. Basemap is OpenFreeMap/OSM."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): deploy/compose/docker-compose.remote.yml:10 postgres (postgis, volume pgdata :22), :49 api and :128 worker (the only server-side parts) with DATABASE_URL @postgres:5432 at :62 and :136, :177 edge serves the built web app. migrate is behind profile operations (:36) but is a one-shot job, not an app service."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "apps/api/src/database/migrations/0001_core_schema.sql .. 0017_location_reports.sql, run by apps/api/src/database/migrator.ts:10 (versioned, checksummed) via apps/api/src/cli/migrate.ts and compose service migrate."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): apps/api/src/config/env.ts:24 DATABASE_URL z.url (postgres protocol); :275-281 loadConfig safeParse fails -> throw InvalidConfigError naming the variables; called at top level of startup in apps/api/src/main.ts:6 and apps/api/src/worker.ts:24 (uncaught throw stops the process)."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All running-app MAGMA calls are inside apps/api/src/modules/magma/ (magma-http.client.ts:106/153, magma-auth.service.ts:160, archive-sources.ts:85, wired by magma-runtime.ts); other modules use the injected client. Grep of apps/ and packages/ for vsi.esdm/magma.esdm finds only links/labels (location-report-projection.ts:18, operations.controller.ts:300, notification-delivery.ts:87 hostname allowlist, packages/shared/src/constants/compliance.ts:11) and a config assertion in the hand-run cli/copilot-provider-smoke.ts:51. Fixture capture scripts (scripts/capture-fixtures.mjs, apps/web/scripts/capture-*.mjs) are hand-run: ignored (R1). Web calls only same-origin /api."
+    },
+    "S5": {
+      "result": "yes",
+      "evidence": ".github/workflows/deploy.yml:125 step 'Ship release to the VM' runs deploy/scripts/ship-release.sh (deploy.yml:134) over SSH after CI succeeds on main."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": ".github contains only workflows/; no dependabot.yml or renovate config found."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OpenTelemetry/Prometheus/other tracing init in apps or package.json dependencies; only logging, health/ready routes and worker heartbeat."
+    }
+  },
+  "unlisted": [],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "BORDERLINE-S4-SCRIPT: the only MAGMA calls outside apps/api/src/modules/magma are hand-run fixture capture scripts (scripts/capture-fixtures.mjs, apps/web/scripts/capture-location-fixtures.mjs, apps/web/scripts/capture-wms-fixtures.mjs). S4 decided yes under current wording (runtime client is single module).",
+    "Google Sign-In has no stated alternative but is optional (citizen-auth-providers.ts:46) and email magic-link sign-in exists alongside it.",
+    "Twilio is listed only as planned (software-inventory.ts:427); modules/twilio is empty and DISPATCH_PROVIDER only allows 'simulator' (env.ts), so not recorded as a used component.",
+    "Basemap is OpenFreeMap/OSM (apps/web/src/lib/map/style.ts:26), not proprietary.",
+    "web-push (VAPID) is an open standard, not proprietary.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. No item changed. S4 borderline (hand-run fixture scripts) is now settled as yes by R1."
+  ]
+}

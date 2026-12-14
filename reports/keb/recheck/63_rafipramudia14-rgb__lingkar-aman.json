@@ -1,0 +1,11 @@
+{"folder": "63_rafipramudia14-rgb__lingkar-aman", "row": 63,
+ "items": {
+   "S1": {"result": "no", "previous": "no", "evidence": "No compose/k8s/Helm file in the repo (git ls-files: only Dockerfile, .dockerignore); single Dockerfile:1-12 is not compose."},
+   "S3": {"result": "no", "previous": "no", "evidence": "backend/app.py:20-38 load_env only setdefaults, then MagmaClient() built with defaults (backend/magma_client.py:54-58); missing MAGMA_APP_ID/SECRET is only raised per request at login (magma_client.py:109-111). No startup check that stops the app with a message."},
+   "S4": {"result": "yes", "previous": "yes", "evidence": "All MAGMA API calls of the running app are in backend/magma_client.py (urlopen at :118 login, :154 _request; used for /api/v2/volcano/list, /api/v2/volcano/var, /api/public/geohazard/my-location). backend/app.py:14,38 only uses MagmaClient. Other esdm hits: frontend/app.js:5,15 public WMS (ignored, R3), app.py:65 CSP string, app.js:226 text link."},
+   "K1": {"result": "N/A", "previous": "N/A", "evidence": "No server-side user records: server memory holds rate-limit counters (app.py:41) and MAGMA caches/token (magma_client.py:60-67, :33). User checklist is browser-only (frontend/app.js:374,390). Not records under R11."},
+   "K3": {"result": "no", "previous": "no", "evidence": "Sample levels only from backend/data/sample_volcanoes.json when MAGMA_MODE != live (magma_client.py:183-188 region, volcanoes()); meta.mode sent (magma_client.py:240) and frontend shows visible banner 'Mode contoh: level dan rekomendasi yang tampil adalah data contoh, bukan data resmi' when mode == mock (frontend/app.js:59, frontend/index.html:22). Labelled fallback stays no. Test alarm is labelled 'Contoh'/'simulasi' (app.js:233-234)."},
+   "K5": {"result": "N/A", "previous": "N/A", "evidence": "No proprietary runtime component: Leaflet + OSM tiles (frontend/app.js:10), public MAGMA WMS (app.js:5,15), Flask/gunicorn. Azure Container Apps is hosting only (README.md:61), and README.md:63 names Docker/Podman + Caddy/Nginx as open alternative anyway. grep for azure|redis|firebase|google|mapbox|sentry|openai|gemini|esri|carto in .py/.js/.html/.md found only README/DEMO hosting mentions and an app.py:35 comment."}
+ },
+ "proprietary_counted": [],
+ "notes": ["No item changed; all six re-verified in code under R1-R16."]}

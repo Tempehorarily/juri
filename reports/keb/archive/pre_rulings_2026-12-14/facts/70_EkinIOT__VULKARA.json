@@ -1,0 +1,42 @@
+{
+  "team": "PlsJuara", "folder": "70_EkinIOT__VULKARA", "row_original": 70, "commit": "7a31cf4 2026-12-10 20:08:50 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python FastAPI + SQLAlchemy", "role": "backend", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "no Dockerfile/compose/Procfile/render/vercel/etc. in repo; entry backend/app/main.py:96 app_factory (uvicorn --factory)"},
+    {"path": "web", "stack": "static HTML/CSS/vanilla JS", "role": "frontend", "server_side": false, "deploy_target": "served by backend StaticFiles", "deploy_evidence": "backend/app/main.py:92 app.mount('/', StaticFiles(directory=settings.web_dir))"}
+  ],
+  "user_state": [
+    {"what": "officer accounts, registered objects (jalur/desa/titik kumpul), officer decisions, sessions, audit log, recommendation versions", "where_stored": "database", "evidence": "backend/app/models.py:47,77,93,105,124,134 (SQLAlchemy models); backend/app/config.py:94-98 DATABASE_URL from env, default local SQLite backend/data/vulkara.db", "ephemeral_target": false}
+  ],
+  "database": {"used": true, "engine": "SQLAlchemy (any URL; default SQLite)", "query_evidence": ["backend/app/main.py:56 db.get(AppState, 'mock_step')", "backend/app/models.py ORM models used by services/api"], "schema_evidence": ["backend/app/models.py:47-184 ORM model definitions for all tables", "backend/app/main.py:51 Base.metadata.create_all(engine)"], "migrations": []},
+  "status_data_literals": [
+    {"file": "backend/app/fixtures/magma_mock.json", "line": 2, "what": "fictional volcanoes 'Gunung Contoh A/B/C' with levels 1-3 used by MockMagmaClient", "shown_as_current": false, "fetch_overrides": false, "evidence": "fixture _catatan says SIMULASI/fiktif; mock is default only in APP_ENV=dev and refused outside dev unless ALLOW_MOCK_DEMO (backend/app/config.py:85-92); UI shows banner 'SIMULASI. Gunung dan rekomendasi di halaman ini fiktif, bukan data MAGMA.' and '(data simulasi)' next to the timestamp (web/js/layout.js:62-70). Labelled demo, not K3."},
+    {"file": "web/js/data-contoh.js", "line": 16, "what": "fictional notification-chain statuses (Belum dibuka/Diterima...), not volcano status", "shown_as_current": false, "fetch_overrides": false, "evidence": "header comment lines 1-5 says DATA CONTOH, fiktif; not volcano level/status"}
+  ],
+  "cpd": {"summary_line": "70_EkinIOT__VULKARA: files=27 measured_lines=2251 duplications=0 dup_lines=0 dup_pct=0.0", "dup_pct": 0.0, "top": [], "vendored_or_generated_in_top": []},
+  "proprietary": [],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": true, "evidence": "backend/app/config.py:78-80 raises RuntimeError('APP_SECRET_KEY wajib diisi di luar APP_ENV=dev') when missing outside dev; config.py:86-92 rejects invalid MAGMA_MODE and mock outside dev; load_settings() runs at startup in create_app backend/app/main.py:49, called by app_factory main.py:96-97"},
+  "magma_client": {"magma_call_sites": [], "single_module": "backend/app/magma_client.py (LiveMagmaClient), but it makes no HTTP call: fetch() raises MagmaNotConfigured 'belum diimplementasikan' (magma_client.py:100-117)", "outside_calls": []},
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "only logging (main.py:21 logging.getLogger); no Sentry/OTel/Prometheus in requirements.txt or code"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "All user/operator data is in SQLAlchemy tables (backend/app/models.py:77 Objek, 93 User, 105 Keputusan, 134 AuditLog) reached via DATABASE_URL (backend/app/config.py:94-98); default is a local SQLite file but deploy target unknown (no deploy config), so not ephemeral. In-memory PembatasGagal (security.py) and PollGuard are rate-limit counters, never K1."},
+    "K2": {"result": "no", "evidence": "ORM models define every table used (backend/app/models.py:47-184) and are created by Base.metadata.create_all at startup (backend/app/main.py:51)."},
+    "K3": {"result": "no", "evidence": "Only status literals are fictional 'Gunung Contoh' levels in backend/app/fixtures/magma_mock.json:2 (_catatan SIMULASI); mock mode allowed only in dev or with explicit ALLOW_MOCK_DEMO (backend/app/config.py:85-92), and UI shows SIMULASI banner + '(data simulasi)' (web/js/layout.js:65-70). Labelled demo, not shown as real current status."},
+    "K4": {"result": "no", "evidence": "70_EkinIOT__VULKARA: files=27 measured_lines=2251 duplications=0 dup_lines=0 dup_pct=0.0 (< 2%); no duplications listed."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component: requirements.txt (fastapi, uvicorn, sqlalchemy, argon2-cffi, segno, httpx) and web JS use no map/push/LLM/Firebase SDK or URL; docs/KOMPONEN.md:61 states none used."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No docker-compose/k8s/Helm file in repo (full file listing read)."},
+    "S2": {"result": "no", "evidence": "No migration files; schema made by Base.metadata.create_all at startup (backend/app/main.py:51). requirements.txt has no alembic."},
+    "S3": {"result": "yes", "evidence": "backend/app/config.py:78-80 raises RuntimeError with message when APP_SECRET_KEY missing outside APP_ENV=dev; config.py:86-92 stops on invalid/forbidden MAGMA_MODE; load_settings() is run at app startup in create_app backend/app/main.py:49 (app_factory main.py:96-97)."},
+    "S4": {"result": "no", "evidence": "No own HTTP call to MAGMA exists: LiveMagmaClient.fetch only raises MagmaNotConfigured ('belum diimplementasikan', backend/app/magma_client.py:112-117); grep for vsi.esdm/magma.esdm/httpx in .py/.js/.html finds no call. Teams with no MAGMA call cannot earn S4."},
+    "S5": {"result": "no", "evidence": "No .github/workflows or other CI file in repo."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No Sentry/OpenTelemetry/Prometheus in backend/requirements.txt or code; only logging."}
+  },
+  "unlisted": ["Live MAGMA client is not implemented (backend/app/magma_client.py:100-117 raises 'belum diimplementasikan'); the app can only run on the fictional mock fixture. Belongs to other aspects (API/Implementasi), costs nothing here."],
+  "flags": [],
+  "notes": ["BORDERLINE-S2-SINGLE: the only schema creation is one create_all run at startup (backend/app/main.py:51); scored S2 = no under current wording.", "Default DATABASE_URL is local SQLite (config.py:94-98) with unknown deploy target, so not K1 per rule."]
+}

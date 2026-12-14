@@ -1,0 +1,11 @@
+{"folder": "102_aditadji21-sudo__siagaku-magma", "row": 102,
+ "items": {
+   "S1": {"result": "no", "previous": "no", "evidence": "No docker-compose/k8s/Helm file in the repo (git ls-files: only Dockerfile, wrangler.jsonc)."},
+   "S3": {"result": "no", "previous": "no", "evidence": "Missing MAGMA settings only log a warning and the app keeps running: backend/sync.py:68-70 (start() returns after log.warning), started from lifespan backend/app.py:33-35; worker_entry.py:30-34 logs an error and continues; backend/magma.py:79-80 raises only inside a call (per request/job). No startup check that stops."},
+   "S4": {"result": "yes", "previous": "yes", "evidence": "All MAGMA API calls of the running app are in backend/magma.py:83 (POST login), :104 (GET v2), :126 (GET my-location), base from config magma.py:34-36. Other runtime.http_get callers: backend/wms.py:86,162 = public WMS vsi.esdm.go.id/.../map-layer/wms (wms.py:17), ignored per R3. Frontend fetches only own /api/* paths (frontend/js/app.js:125-134, papan.js:51,87,94,135); magma.esdm.go.id/storage images (sw.js:76) are image files, ignored per R2."},
+   "K1": {"result": "N/A", "previous": "N/A", "evidence": "No user-created records: store holds only MAGMA data, token and job timestamps (backend/store.py:10); rate-limit counters and tile/point caches are not records."},
+   "K3": {"result": "no", "previous": "no", "evidence": "Status comes only from the MAGMA cache (backend/domain.py:84). Fallback backend/data/gunung_koordinat.json:2-3 holds names/coordinates only, no status. Fixtures with ga_status are loaded only by magma.fixture (backend/magma.py:48-52), called only from tests/conftest.py:16 and tests/test_aturan.py:17; data_embed.py embeds only backend/data/*."},
+   "K5": {"result": "no", "previous": "no", "evidence": "Only proprietary family: Cloudflare Workers services (KV, Cache API, Cron). Cleared under (2): OSS/portable path wired in code: backend/runtime.py MODE switch, local mode uses SQLite (store.py) + file tile cache + asyncio scheduler (backend/app.py:33-35, sync.py:66-72), Dockerfile runs uvicorn. Basemap is OpenStreetMap (frontend/js/app.js:237)."}
+ },
+ "proprietary_counted": [],
+ "notes": ["No item changed under the rulings: S4 stays yes (public WMS in wms.py ignored per R3, storage images per R2); K5 Cloudflare cleared by the wired local runtime path."]}

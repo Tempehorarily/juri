@@ -1,0 +1,53 @@
+{
+  "team": "Tektok",
+  "folder": "82_rivzee__VolcaAlert",
+  "row_original": 82,
+  "commit": "3dd751b 2026-12-13 23:41:45 +0700",
+  "parts": [
+    {"path": "app/ (FastAPI backend serving app/static/index.html)", "stack": "Python FastAPI + static HTML/JS (Leaflet)", "role": "fullstack", "server_side": true, "deploy_target": "Vercel serverless function (@vercel/python)", "deploy_evidence": "vercel.json:4-7 (builds src app/main.py use @vercel/python), vercel.json:10-14 routes all to app/main.py"},
+    {"path": "scripts/build_figcraft.py", "stack": "Python", "role": "other", "server_side": false, "deploy_target": "none (design-file build script)", "deploy_evidence": "scripts/build_figcraft.py:1642 main(), writes magma_commands.json"}
+  ],
+  "user_state": [
+    {"what": "BROADCAST_HISTORY: log of operator broadcast results (volcano, status, adapter results), returned as last 5 in /api/dashboard; not rendered by index.html (no 'riwayat_siaran' in app/static/index.html)", "where_stored": "memory", "evidence": "app/main.py:49 (module-level list), app/main.py:179 (append in POST /api/operator/broadcast), app/main.py:114 (read)", "ephemeral_target": true},
+    {"what": "MAGMA bearer token cache (token cache, never K1)", "where_stored": "local-file", "evidence": "app/magma_client.py:47, app/magma_client.py:68-75", "ephemeral_target": true}
+  ],
+  "database": {"used": false, "engine": "", "query_evidence": [], "schema_evidence": [], "migrations": []},
+  "status_data_literals": [
+    {"file": "app/volcano_catalog.py", "line": 204, "what": "Per-volcano literal level_kode (e.g. Merapi level 3, Sinabung level 2 at :96) turned into level_aktivitas 'Level III (Siaga)' via lvl_map (:40, :69) plus a literal 'riwayat_rilis' release history with fixed 2026-12-11/12 dates (:41-56)", "shown_as_current": true, "fetch_overrides": false, "evidence": "MagmaApiClient.list_volcanoes() (app/magma_client.py:77-95) and get_national_history() (app/magma_client.py:97-131) always read INDONESIA_VOLCANOES, in live mode too; MAGMA is fetched only per selected volcano in get_latest_var (:154-193). Shown: Direktori tab national counts index.html:786-788 (Level III Siaga / II / I counts), table status badge index.html:828, map marker popup 'Status:' index.html:856, 'Riwayat Pembaruan Nasional' badged 'TERBARU' index.html:632-633, main dashboard volcano selector labels index.html:1007, 'Gunung Api Aktif Lain di Wilayah' list index.html:1205-1217. The only label is the modeBadge (index.html:1019) which follows the selected volcano's is_simulation and reads 'Live API' in live mode while these lists still show literals; no snapshot date label on the directory."}
+  ],
+  "cpd": {"summary_line": "82_rivzee__VolcaAlert: files=8 measured_lines=3335 duplications=1 dup_lines=56 dup_pct=1.7", "dup_pct": 1.7, "top": ["python lines=28 tokens=117 x2: scripts/build_figcraft.py:144; scripts/build_figcraft.py:189"], "vendored_or_generated_in_top": []},
+  "proprietary": [
+    {"family": "Esri/ArcGIS (World Imagery tiles)", "used_at": "app/static/index.html:741", "required": false, "optional_evidence": "", "alt_in_code": "Layer switcher with OpenStreetMap as default layer and OpenTopoMap: app/static/index.html:733, 737, 745-750 (defaultLayer: osm)", "alt_stated": "", "approval_claimed": "", "counted": false}
+  ],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "No startup check: app/main.py:32 load_dotenv(), app/main.py:47-48 MagmaApiClient() and OPERATOR_TOKEN with default; app/magma_client.py:38-45 all os.getenv with defaults, missing credentials fall back to demo mode (:167, :189)."},
+  "magma_client": {"magma_call_sites": ["app/magma_client.py:143 (POST {base_url}/auth/login)", "app/magma_client.py:174 (GET {base_url}/var/latest)"], "single_module": "app/magma_client.py (class MagmaApiClient), used by app/main.py:23, :47", "outside_calls": []},
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "No Sentry/OpenTelemetry/Prometheus import in app/*.py (grep sentry|prometheus|opentelemetry: no code hits); requirements.txt has fastapi, uvicorn, httpx, pydantic, python-dotenv, pillow only."},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "Only in-memory store is BROADCAST_HISTORY (app/main.py:49, append :179) on Vercel serverless (vercel.json:6): an output log of operator broadcast results, not user- or operator-entered data the app relies on, and not rendered in the UI (index.html has no riwayat_siaran). Token cache (app/magma_client.py:47-75) is never K1. No subscriptions/reports/accounts stored. See note BORDERLINE-K1-LOG."},
+    "K2": {"result": "N/A", "evidence": "No database: requirements.txt has no DB driver; no SQL/ORM in app/*.py."},
+    "K3": {"result": "yes", "evidence": "Literal volcano levels in app/volcano_catalog.py:204 (Merapi level 3), :96 (Sinabung level 2) etc., mapped to level_aktivitas at :69; list_volcanoes() app/magma_client.py:77-95 and get_national_history() :97-131 always serve these literals (no MAGMA fetch replaces them, even in live mode). Shown as current on the Direktori tab national counts index.html:786-788, status table index.html:828, map popups index.html:856, history list badged 'TERBARU' index.html:632-633, and in the main dashboard volcano selector index.html:1007. Not labelled as a dated demo snapshot (modeBadge index.html:1019 follows only the selected volcano)."},
+    "K4": {"result": "no", "evidence": "CPD: 82_rivzee__VolcaAlert: files=8 measured_lines=3335 duplications=1 dup_lines=56 dup_pct=1.7 (< 2.0). Top duplication scripts/build_figcraft.py:144 / :189 is own code."},
+    "K5": {"result": "no", "evidence": "One proprietary component: Esri World Imagery tiles (app/static/index.html:741), offered in a Leaflet layer switcher whose default is OpenStreetMap (index.html:733, 745-750) with OpenTopoMap too: alternative wired in code, not counted. Notifications use open-source adapters (ntfy/Matrix, app/notifiers.py:46-117); poster tiles are OSM (app/poster_generator.py:61)."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No docker-compose/k8s files in the repo (file list read)."},
+    "S2": {"result": "no", "evidence": "No database and no migrations."},
+    "S3": {"result": "no", "evidence": "No startup validation; every setting has a default (app/magma_client.py:38-45, app/main.py:48), missing credentials silently fall back to demo mode (app/magma_client.py:167, :189)."},
+    "S4": {"result": "yes", "evidence": "All MAGMA HTTP calls are in app/magma_client.py (class MagmaApiClient): login :143, /var/latest :174; base URL configured at :39. Grep of all own files for vsi.esdm/magma.esdm/MAGMA_API_BASE_URL/base_url: other hits are only a text string in app/mitigation_engine.py:296 (no call), .env.example comment and request.base_url in app/main.py:121 (own host). app/main.py uses the module via import :23 and instance :47."},
+    "S5": {"result": "no", "evidence": "No .github/workflows or other CI file in the repo."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking init in code (app/*.py read); only /api/health (app/main.py:67), which never counts."}
+  },
+  "unlisted": [],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "BORDERLINE-K1-LOG: BROADCAST_HISTORY (app/main.py:49/:179) is an in-memory log of operator broadcasts on Vercel serverless; judged an output/audit log, not kept user/operator-entered data, so K1 = no. Re-check if Toni rules that broadcast logs count.",
+    "K3 is decided by the national directory/selector lists, which never use MAGMA; the per-volcano dashboard does fetch MAGMA in live mode (app/magma_client.py:167-188) and falls back to the catalog on failure (I13 territory, not judged here). Code default MAGMA_MODE is 'demo' (app/magma_client.py:38); .env.example:8 sets live.",
+    "PROPRIETARY families: Esri/ArcGIS tiles (not counted, OSM default in layer switcher).",
+    "Frontend is a single static HTML file with inline JS: outside the CPD measure.",
+    "app/static/index.html:698 pre-fills the operator token field with the demo default value (value not copied); Implementasi territory, not scored here."
+  ]
+}

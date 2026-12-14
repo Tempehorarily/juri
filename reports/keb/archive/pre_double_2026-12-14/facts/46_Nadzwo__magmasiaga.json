@@ -1,0 +1,154 @@
+{
+  "team": "Berkat Ayah Bunda Pasti  Bisa",
+  "folder": "46_Nadzwo__magmasiaga",
+  "row_original": 46,
+  "live_row": 45,
+  "commit": "ea0ad30 2026-12-13 20:21:49 +0700",
+  "parts": [
+    {
+      "path": "server/ + api/index.ts",
+      "stack": "Node 22, Express, TypeScript",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "Vercel functions (api/index.ts); Dockerfile also present (no compose, no volume)",
+      "deploy_evidence": "vercel.json:10-14 rewrites /api/(.*) -> /api/index; api/index.ts:140; Dockerfile:16"
+    },
+    {
+      "path": "client/src + shared/",
+      "stack": "React 19 + Vite PWA, Leaflet",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "Vercel static (dist/client)",
+      "deploy_evidence": "vercel.json:5 outputDirectory dist/client"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "family profile, home location, checklist, last snapshot",
+      "where_stored": "browser",
+      "evidence": "client/src/store/localStore.ts:1-2,11",
+      "ephemeral_target": false
+    },
+    {
+      "what": "posko triage cards",
+      "where_stored": "browser",
+      "evidence": "client/src/store/localStore.ts:12,160",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": false,
+    "engine": "",
+    "query_evidence": [],
+    "schema_evidence": [
+      "server/index.ts:3 'no database'"
+    ],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "shared/preparedness.ts",
+      "line": 497,
+      "what": "statusLevel 3 / 'Level III (Siaga), simulasi' in buildSimulationSnapshot for fictional 'Gunung Contoh'",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "Opt-in drill only: client/src/App.tsx:72,191-192 checkbox 'Mode Simulasi Latihan (data fiktif: Gunung Contoh)'; banner shared/preparedness.ts:474 'SIMULASI LATIHAN: BUKAN KONDISI NYATA'. Live status from MAGMA via server/magma.ts:527-528."
+    }
+  ],
+  "cpd": {
+    "summary_line": "46_Nadzwo__magmasiaga: files=18 measured_lines=3144 duplications=0 dup_lines=0 dup_pct=0.0",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "server/index.ts:120-131 builds MagmaClient from env and listens without checking; missing token only sets tokenSource 'missing' (server/magma.ts:410-411) and fails per request (server/magma.ts:467). api/index.ts:140 no check."
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "server/magma.ts:438 (login)",
+      "server/magma.ts:470 (getAuthed)",
+      "server/magma.ts:492 (getPublic)",
+      "scripts/get-token.mjs:42 (login, hand-run npm run token)"
+    ],
+    "single_module": "server/magma.ts (MagmaClient); server/index.ts and api/index.ts only construct it",
+    "outside_calls": [
+      "scripts/get-token.mjs:42 fetch ${BASE_URL}/api/login/stakeholder (hand-run token helper)"
+    ]
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "no Sentry/OpenTelemetry/Prometheus in any manifest or source (grep package.json, server/, client/src)"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): User records (family profile, checklist, posko triage cards) are stored in browser localStorage (client/src/store/localStore.ts:1-2,11-12,160); server keeps only a cache and rate-limit counters, no user records."
+    },
+    "K2": {
+      "result": "N/A",
+      "evidence": "No database: no SQL/ORM in server/; server/index.ts:3 states no database."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Only hard-coded level is the opt-in drill snapshot for fictional 'Gunung Contoh' (shared/preparedness.ts:496-498, label 'Level III (Siaga), simulasi'), heading 'Simulasi latihan (data fiktif)' on the screen (client/src/components/MapAndSetup.tsx:213) and banner 'SIMULASI LATIHAN: BUKAN KONDISI NYATA' (shared/preparedness.ts:474). Server stale fallback (server/magma.ts:497) serves cached real MAGMA data, not literals."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: files=18 measured_lines=3144 duplications=0 dup_pct=0.0 (< 2%)."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No proprietary runtime component: basemap OSM tiles (client/src/components/MapAndSetup.tsx:80), public MAGMA WMS (:11); no Firebase/Maps/LLM/push SDK found."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No compose/k8s/Helm file in the repo (only Dockerfile); git ls-files shows none."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No database, no migrations."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): server/index.ts:120-131 builds MagmaClient from env and calls app.listen with no check that stops startup; api/index.ts (Vercel) constructs MagmaClient with process.env.MAGMA_ACCESS_TOKEN and no validation."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA API calls of the running app are in server/magma.ts (MAGMA_BASE_URL :25, fetchImpl :405, calls :438, :470, :492); server/index.ts:121 and api/index.ts only construct MagmaClient; client calls only /api/hazards/location (client/src/App.tsx:87). Ignored: scripts/get-token.mjs:42 (hand-run npm run token helper, R1); client WMS tiles/legend client/src/components/MapAndSetup.tsx:11,48 (R2/R3)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/ or other CI directory."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No metrics/tracing/error-tracking init; /api/health (server/index.ts:74) is a health route, not monitoring."
+    }
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "BORDERLINE-S4-SCRIPT: the only MAGMA call outside server/magma.ts is scripts/get-token.mjs:42, a hand-run helper (npm run token, package.json:19) that writes the token to .env. Under the current wording S4 = no; if Toni rules hand-run scripts out, S4 becomes yes (score 6).",
+    "Vercel function (api/index.ts:140) uses access token only; Dockerfile path runs server/index.ts with login fallback.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed S4:no>yes. S4 no->yes: R1, the only outside MAGMA call is the hand-run token helper scripts/get-token.mjs:42 (npm run token), which is now ignored."
+  ]
+}

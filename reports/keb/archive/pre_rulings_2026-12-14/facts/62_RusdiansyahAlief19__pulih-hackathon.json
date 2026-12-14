@@ -1,0 +1,58 @@
+{
+  "team": "innamal a'malu binniyati",
+  "folder": "62_RusdiansyahAlief19__pulih-hackathon",
+  "row_original": 62,
+  "live_row": 61,
+  "commit": "c8655ad 2026-12-13 19:58:27 +0700",
+  "parts": [
+    {"path": "app/ (FastAPI web: app/main.py)", "stack": "python FastAPI + Jinja2 + static JS", "role": "fullstack", "server_side": true, "deploy_target": "self-hosted podman compose (VPS/mini PC) with Postgres volume; alt Render docker web + Neon Postgres", "deploy_evidence": "deploy/pulih-prod.service ExecStart podman compose -f docker-compose.yml -f docker-compose.prod.yml -f docker-compose.quick.yml up -d web worker db cloudflared; docker-compose.yml:1-40,107-113 (pgdata volume); render.yaml:3-19"},
+    {"path": "app/worker.py (python -m app.worker)", "stack": "python", "role": "other", "server_side": true, "deploy_target": "compose service worker (docker-compose.yml:42-46); embedded in web on Render (render.yaml WORKER_EMBEDDED=true)", "deploy_evidence": "docker-compose.yml:42-44; app/main.py:36-38"}
+  ],
+  "user_state": [
+    {"what": "villages, residents (warga), officers, activations, attendance, tasks, messages, SMS subscribers (pelanggan), reports, announcements", "where_stored": "database", "evidence": "app/models.py:24-316 (SQLAlchemy models); app/db.py:11-18 engine from DATABASE_URL; docker-compose.yml:4 DATABASE_URL postgres db service; docker-compose.yml:107-113 pgdata volume", "ephemeral_target": false},
+    {"what": "in-memory caches only: KRB tile cache, my-location cache, VEN filter backoff, login-attempt counter (never K1)", "where_stored": "memory", "evidence": "app/web/pusat_kendali.py:82; app/magma/client.py:67,388; app/keamanan.py:12", "ephemeral_target": false}
+  ],
+  "database": {"used": true, "engine": "PostgreSQL 16 (compose) / Neon Postgres (Render) / SQLite default for local dev", "query_evidence": ["app/magma/client.py:98-105 select(Snapshot)", "app/web/admin_aktivasi.py:55 select(func.count()).select_from(Pesan)", "app/aktivasi.py:434-438 select(Aktivasi)"], "schema_evidence": ["app/models.py:24-316 ORM models with __tablename__ for all tables used", "app/db.py:21-32 siapkan_skema: Base.metadata.create_all + one ALTER TABLE pesan ADD COLUMN", "app/main.py:29-30 called at startup ('migrasi Alembic menyusul')"], "migrations": []},
+  "status_data_literals": [
+    {"file": "app/magma/fixtures/*.json", "line": 0, "what": "MAGMA documentation sample responses (volcano levels) used in MAGMA_MODE=contoh", "shown_as_current": false, "fetch_overrides": true, "evidence": "app/config.py:16-18 mode contoh/live; app/templates/base.html:59,83 and layar.html:15 banner 'Mode contoh: data MAGMA dari contoh dokumentasi API, bukan kondisi terkini'; app/config.py:108-109 production requires MAGMA_MODE=live"},
+    {"file": "app/magma/client.py", "line": 35, "what": "LABEL_LEVEL_DOKUMENTASI level->label mapping (static reference, not a status)", "shown_as_current": false, "fetch_overrides": true, "evidence": "app/magma/client.py:35"}
+  ],
+  "cpd": {"summary_line": "62_RusdiansyahAlief19__pulih-hackathon: files=38 measured_lines=5770 duplications=0 dup_lines=0 dup_pct=0.0", "dup_pct": 0.0, "top": [], "vendored_or_generated_in_top": []},
+  "proprietary": [
+    {"family": "Esri/ArcGIS (World Imagery + boundaries tiles)", "used_at": "app/static/pusat-kendali.js:29-31", "required": false, "optional_evidence": "", "alt_in_code": "app/static/pusat-kendali.js:34-35 layer switcher 'jalan' = OSM tiles (data-dasar buttons, pusat-kendali.js:47-49); also README.md:356 states OSM alternative", "alt_stated": "README.md:356", "approval_claimed": "", "counted": false}
+  ],
+  "compose": {"path": "docker-compose.yml (+ docker-compose.prod.yml, docker-compose.quick.yml, docker-compose.tunnel.yml overlays)", "services": ["web", "worker", "db (postgres:16, pgdata volume)", "caddy", "cloudflared (overlays)"], "covers_all_server_parts": true},
+  "config_validation": {"found": true, "evidence": "app/config.py:91-128 pydantic model_validator _production_siap raises ValueError listing missing ADMIN_EMAIL/ADMIN_PASSWORD/SECRET_KEY/FERNET_KEY/DESA_* and MAGMA_APP_ID/SECRET_KEY when SEED_DEMO=false; runs at import/startup via app/db.py:12,17 (engine = make_engine() -> get_settings()) and app/main.py:49 create_app(); app/worker.py:117,133; docker-compose.prod.yml sets SEED_DEMO=false"},
+  "magma_client": {"magma_call_sites": ["app/magma/client.py:134-135 _http() httpx.Client(base_url=magma_base_url)", "app/magma/client.py:374-375 public my-location", "app/web/pusat_kendali.py:112-113 server-side proxy of MAGMA public WMS GetMap /api/public/geohazard/map-layer/wms (KRB tiles)", "scripts/cek_magma.py:70-73 httpx.get magma_base_url + /api/public/geohazard/my-location (hand-run check script)"], "single_module": "app/magma/client.py (class MagmaClient)", "outside_calls": ["scripts/cek_magma.py:70 (hand-run connection check script, direct httpx.get to MAGMA public endpoint)", "app/web/pusat_kendali.py:112 (KRB WMS tile proxy; treated as WMS tile, ignored)"]},
+  "pipelines": [
+    {"file": ".github/workflows/ci.yml", "steps": ["checkout", "setup-python", "pip install", "ruff check/format", "pytest"], "builds_or_deploys": false},
+    {"file": ".github/workflows/security.yml", "steps": ["gitleaks", "pip-audit", "bandit", "codeql", "dependency-review", "gate"], "builds_or_deploys": false}
+  ],
+  "dependency_bot": {"found": true, "path": ".github/dependabot.yml:3-5 pip ecosystem directory / (covers requirements.txt runtime manifest); also github-actions and docker"},
+  "monitoring": {"found": false, "evidence": "grep sentry/prometheus/opentelemetry/otel/glitchtip in app/ and requirements*.txt: no hits; only logging.basicConfig app/main.py:50 and /sehat health route (do not count)"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "User/operator data stored via SQLAlchemy in Postgres (app/models.py:24-316, app/db.py:11-18, docker-compose.yml:4,107-113 pgdata volume; render.yaml:17 DATABASE_URL Neon). Module-level dicts are caches/rate-limit only (pusat_kendali.py:82, magma/client.py:67,388, keamanan.py:12). No local file writes or uploads in app/."},
+    "K2": {"result": "no", "evidence": "Queries via ORM (e.g. app/magma/client.py:98-105); all tables defined as SQLAlchemy models app/models.py:24-316 and created by app/db.py:28 create_all."},
+    "K3": {"result": "no", "evidence": "Level values only in app/magma/fixtures/*.json (documentation samples) used in MAGMA_MODE=contoh, labelled on screen as 'Mode contoh ... bukan kondisi terkini' (app/templates/base.html:59,83; layar.html:15); live mode fetches MAGMA (app/magma/client.py:134-135); production forces live (app/config.py:108-109)."},
+    "K4": {"result": "no", "evidence": "CPD: files=38 measured_lines=5770 duplications=0 dup_lines=0 dup_pct=0.0 (< 2%)."},
+    "K5": {"result": "no", "evidence": "Only proprietary family: Esri World Imagery tiles (app/static/pusat-kendali.js:29-31); open alternative wired in code: OSM layer in the base-map switcher (pusat-kendali.js:34-35). Not counted. Cloudflare Tunnel (docker-compose.quick.yml/tunnel.yml) is ingress/hosting, Neon is Postgres via connection string, SMSGate and ntfy are open source, wa.me are plain links: none in K5 scope."}
+  },
+  "practices_checked": {
+    "S1": {"result": "yes", "evidence": "docker-compose.yml:1-113 starts web (FastAPI), worker (python -m app.worker, line 42-44) and db postgres:16 with pgdata volume (107-113), plus caddy; deploy/pulih-prod.service runs it. All server-side parts covered."},
+    "S2": {"result": "no", "evidence": "No migration files; schema made by Base.metadata.create_all plus one ad-hoc ALTER at startup (app/db.py:21-32; app/main.py:29 'migrasi Alembic menyusul')."},
+    "S3": {"result": "yes", "evidence": "app/config.py:91-128 pydantic model_validator raises ValueError('Konfigurasi production belum lengkap: ...') for missing required settings; evaluated at startup by get_settings() in app/db.py:12,17 (module import) and app/main.py:49; worker app/worker.py:117,133."},
+    "S4": {"result": "no", "evidence": "MagmaClient in app/magma/client.py holds the app's API calls, but scripts/cek_magma.py:70-73 calls MAGMA (/api/public/geohazard/my-location) directly with httpx (own hand-run script). app/web/pusat_kendali.py:112 KRB WMS GetMap proxy treated as WMS tile (ignored)."},
+    "S5": {"result": "no", "evidence": ".github/workflows/ci.yml only lint+pytest; .github/workflows/security.yml only scans (gitleaks, pip-audit, bandit, CodeQL). No build-artefact or deploy step."},
+    "S6": {"result": "yes", "evidence": ".github/dependabot.yml:3-5 package-ecosystem pip, directory / (requirements.txt runtime manifest), weekly."},
+    "S7": {"result": "no", "evidence": "No Sentry/Prometheus/OpenTelemetry init in app/ or requirements*.txt; logging (app/main.py:50) and /sehat health route do not count."}
+  },
+  "unlisted": [],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "BORDERLINE-S4-SCRIPT: the only MAGMA call outside app/magma/client.py in app runtime terms is scripts/cek_magma.py:70 (hand-run connection check, documented README.md:250, docs/DEPLOY_MINIPC.md:145). If the ruling excludes hand-run scripts, S4 would be yes (score 9).",
+    "BORDERLINE-S4-ASSET: app/web/pusat_kendali.py:112-113 server-side proxy fetches MAGMA public WMS GetMap (KRB raster tiles) via magma_base_url; treated as WMS tile and ignored here.",
+    "BORDERLINE-S2-SINGLE: schema is created by ORM create_all plus one ALTER at start (app/db.py:21-32); no versioned migrations.",
+    "S3 validation applies only when SEED_DEMO=false (production); docker-compose.prod.yml sets SEED_DEMO=false and the systemd unit uses the prod overlay.",
+    "Proprietary families: Esri/ArcGIS tiles (not counted, OSM alternative wired). Cloudflare Tunnel used for ingress (hosting, not K5 scope)."
+  ]
+}

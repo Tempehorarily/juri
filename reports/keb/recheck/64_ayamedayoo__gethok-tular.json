@@ -1,0 +1,43 @@
+{
+  "folder": "64_ayamedayoo__gethok-tular",
+  "row": 64,
+  "items": {
+    "S1": {
+      "result": "yes",
+      "previous": "yes",
+      "evidence": "infra/docker-compose.yml:7-8 db postgis service; :28-34 backend build ../backend with DATABASE_URL pointing at db:5432 and VALKEY_URL redis://valkey:6379; :47-48 depends_on db healthy. Backend is the only server-side part (iot mesh-gateway runs on a field device)."
+    },
+    "S3": {
+      "result": "yes",
+      "previous": "no",
+      "evidence": "backend/app/core/config.py:14 pydantic BaseSettings with rejecting types: :19 magma_mode Literal['fixture','live'], :29 app_env Literal[...], :68 tts_engine Literal, :70 Field(ge=80, le=260), :87 Field(ge=1, le=100000); instantiated at import via get_settings() in create_app (backend/app/main.py:60) called at module level main.py:125; Dockerfile CMD runs uvicorn app.main:app, so an invalid value raises ValidationError and stops startup."
+    },
+    "S4": {
+      "result": "yes",
+      "previous": "yes",
+      "evidence": "All running-app MAGMA API calls go through backend/app/magma/client.py (get :183-195, get_image :224-231, _live, login; client built at :352-356 from config.py:18) with token.py. Callers use client.get: visual/service.py:73, sains/helicorder.py:569. Outside downloads are image files only (R2): visual/service.py:82 camera frames, sains/helicorder.py:513-520 helicorder image. Frontend calls only own backend; WMS via backend proxy get_image (R3)."
+    },
+    "K1": {
+      "result": "UNVERIFIABLE",
+      "previous": "no",
+      "evidence": "Live backend is Railway (README.md:10), no Railway config in repo. Damage report photo uploads are written to local disk: evac/routes.py:584,596 -> evac/damage.py:178 store() -> :82-85 img.save(directory/uuid.jpg) under damage_dir (config.py:63). Named volume damage exists only in the non-live compose path (infra/docker-compose.yml:45). Report rows themselves are in PostgreSQL (fine). Volume on Railway would be platform-only -> UNVERIFIABLE."
+    },
+    "K3": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Toni ruling Q-B (14 Dec 2026: count only what the live deploy shows): fixture levels only in the default fixture mode, docs say switch to live. Hard-coded levels in a default mock/seed mode used only before live MAGMA access is set up are not K3."
+    },
+    "K5": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "WhatsApp Cloud API (kanal/kirim.py:64) optional: wa_configured() kirim.py:37-39, skipped kanal/service.py:211-213; SMS Gateway for Android (Apache-2.0) alternative wired kirim.py:41-46. Map: OpenFreeMap basemap (tiles.openfreemap.org), EOX s2cloudless CC BY imagery (MapView.tsx:173) and AWS Open Data terrarium tiles (basemap.ts:30) are open data. Planetary Computer only in hand-run scripts/sar_change.py."
+    }
+  },
+  "proprietary_counted": [],
+  "notes": [
+    "S3 no>yes: R8 - pydantic schema with Literal/Field bounds validated at import of app.main stops startup on an invalid value; defaults on every field are fine.",
+    "K1 no>UNVERIFIABLE: R11 - judge the live target (Railway per README.md:10, no config in repo); damage photo uploads are local files; compose volume is the non-live path; platform-only volume is UNVERIFIABLE.",
+    "K3 no>yes: R13 - backend default fixture mode serves hard-coded volcano levels as 'Sumber: MAGMA Indonesia, PVMBG' with no sample label on the live-mode Gunung screen; counts even as a default mock mode. Borderline: depends on backend MAGMA_MODE, which docs say to switch to live after testing.",
+    "Main session: K3 no under Toni ruling Q-B."
+  ]
+}

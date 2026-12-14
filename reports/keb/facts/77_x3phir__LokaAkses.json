@@ -1,0 +1,200 @@
+{
+  "team": "kidwuzhere",
+  "folder": "77_x3phir__LokaAkses",
+  "row_original": 77,
+  "live_row": 76,
+  "commit": "6d1c545 2026-12-13 23:37:23 +0700",
+  "parts": [
+    {
+      "path": ".",
+      "stack": "Next.js 16 (TypeScript) + Supabase",
+      "role": "fullstack",
+      "server_side": true,
+      "deploy_target": "Vercel (serverless functions)",
+      "deploy_evidence": "vercel.json:1 {\"framework\":\"nextjs\"}"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "road reports (citizen/volunteer)",
+      "where_stored": "database",
+      "evidence": "app/api/reports/route.ts:208 rpc submit_report; supabase/migrations/202612100001_initial.sql:63 road_reports",
+      "ephemeral_target": false
+    },
+    {
+      "what": "report photos",
+      "where_stored": "external",
+      "evidence": "app/api/reports/route.ts:158 Supabase Storage bucket report-photos",
+      "ephemeral_target": false
+    },
+    {
+      "what": "field inspection requests and observations (JSON lists)",
+      "where_stored": "external",
+      "evidence": "lib/inspections.ts:108 upload to Supabase Storage bucket magma-private via serviceClient (app/api/inspections/route.ts:17); local file lib/inspections.ts:100 and globalThis holder lib/inspections.ts:164 are only best-effort fallback/cache when the bucket fails",
+      "ephemeral_target": true
+    },
+    {
+      "what": "facilities, profiles, audit logs",
+      "where_stored": "database",
+      "evidence": "app/api/facilities/route.ts:7 rpc save_facility; supabase/migrations/202612100001_initial.sql:9,53,96",
+      "ephemeral_target": false
+    },
+    {
+      "what": "offline report queue and UI prefs",
+      "where_stored": "browser",
+      "evidence": "lib/offline.ts:5 IndexedDB; lib/map-layers.ts:208 localStorage",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "Supabase Postgres",
+    "query_evidence": [
+      "app/api/reports/route.ts:31 .from(\"road_reports\")",
+      "lib/data.ts:106 .rpc(\"graph_snapshot\")",
+      "app/api/reports/[id]/route.ts:33 .rpc(\"review_report\")",
+      "app/api/facilities/route.ts:7 .rpc(\"save_facility\")"
+    ],
+    "schema_evidence": [
+      "supabase/migrations/202612100001_initial.sql:9-96 create table profiles, study_areas, regions, road_nodes, road_edges, villages, vital_facilities, road_reports, magma_snapshots, hazard_zones, audit_logs",
+      "supabase/migrations/202612100001_initial.sql:137,157,175,199 functions graph_snapshot, submit_report, review_report, save_facility"
+    ],
+    "migrations": [
+      "supabase/migrations/202612100001_initial.sql",
+      "supabase/migrations/202612120002_field_inspections.sql"
+    ]
+  },
+  "status_data_literals": [
+    {
+      "file": "scripts/seed-magma-dummy/index.mjs",
+      "line": 112,
+      "what": "level 2 / 'Level II (Waspada)' dummy volcano status written to magma_snapshots by a hand-run seed script",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "scripts/seed-magma-dummy/index.mjs:9 and :100 label it '[SIMULASI] ... BUKAN PERINGATAN RESMI PVMBG'; :366 official_level_raw suffixed [SIMULASI]; real sync lib/magma-sync-core.ts:829 replaces it"
+    },
+    {
+      "file": "lib/magma.ts",
+      "line": 106,
+      "what": "VOLCANO_LEVEL_LABEL map 1-4 to labels (lookup table, not a status value)",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "lib/magma.ts:106-110"
+    }
+  ],
+  "cpd": {
+    "summary_line": "77_x3phir__LokaAkses: files=138 measured_lines=22552 duplications=0 dup_lines=0 dup_pct=0.0 errors=ecmascript:skipped1",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "Esri/ArcGIS basemap tiles",
+      "used_at": "lib/map-layers.ts:70",
+      "required": false,
+      "optional_evidence": "",
+      "alt_in_code": "lib/map-layers.ts:124-129 OSM basemap (configurable NEXT_PUBLIC_TILE_URL) and :57 OpenTopoMap in the same layer switcher; :162-165 default basemap is osm",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "No instrumentation.ts or startup check; lib/supabase/server.ts:19 throws service_not_configured only per call inside handlers; lib/magma-sync-core.ts:71-90 getMagmaConfig uses defaults and a 'configured' boolean"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "lib/magma-sync-core.ts:340 (login)",
+      "lib/magma-sync-core.ts:409 (fetchMagmaJson data endpoints)",
+      "app/api/magma/location/route.ts:157 (/api/public/geohazard/my-location)",
+      "app/api/magma/wms/route.ts:45 (/api/public/geohazard/map-layer/layers catalog)",
+      "app/api/magma/wms/route.ts:150 (WMS tile proxy, ignored)"
+    ],
+    "single_module": "lib/magma-sync-core.ts (config getMagmaConfig shared, but HTTP calls also made in route handlers)",
+    "outside_calls": [
+      "app/api/magma/location/route.ts:157",
+      "app/api/magma/wms/route.ts:45"
+    ]
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "no Sentry/OpenTelemetry/prom-client/Crashlytics in package.json or app/lib/components; app/api/health is a health route (never counts)"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Deployed live on Vercel (vercel.json:1). Records persist in Supabase: reports app/api/reports/route.ts:208 rpc submit_report, photos :158 Supabase Storage; inspections lib/inspections.ts:108 upload to Supabase Storage bucket via serviceClient (app/api/inspections/route.ts:17); local file lib/inspections.ts:100 and globalThis holder are only best-effort cache alongside the bucket write."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "All queried tables and RPCs (road_reports, villages, regions, road_edges, profiles, study_areas, magma_snapshots, hazard_zones, audit_logs; graph_snapshot, submit_report, review_report, save_facility) are created in supabase/migrations/202612100001_initial.sql:9-199."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No hard-coded volcano level reaches a screen: grep for Waspada/Siaga/Awas/level literals in app, components, lib, public finds only lookup table lib/magma.ts:106-110; components/map-view.tsx:984 and components/official-data-view.tsx:243 render levels from fetched MAGMA data. Dummy levels only in hand-run scripts/seed-magma-dummy/index.mjs:112, labelled [SIMULASI] (:9, :100)."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD (standard ecmascript lexer, same command as all teams): 77_x3phir__LokaAkses: files=138 measured_lines=22552 duplications=0 dup_lines=0 dup_pct=0.0 errors=ecmascript:skipped1 (< 2%). Note: the lexer skipped some JS files; a typescript-lexer re-read is a pending ruling (review_notes, JS-LEXER)."
+    },
+    "K5": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Only proprietary runtime component: Esri/ArcGIS tiles lib/map-layers.ts:70,86,99,114. Cleared: open layers wired in the same switcher, OpenTopoMap lib/map-layers.ts:57 and OpenStreetMap :124-129, default basemap osm :162-165. Supabase is open source. No other proprietary services found (grep for carto/mapbox/maptiler/googleapis/firebase/sentry/openai/gemini/twilio/resend/sendgrid/smtp)."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No compose/k8s/Helm file in the repo (only vercel.json:1 {\"framework\":\"nextjs\"}); no Dockerfile."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "supabase/migrations/202612100001_initial.sql:9 and supabase/migrations/202612120002_field_inspections.sql:6: two numbered Supabase migrations creating all tables the app queries."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No startup check: next.config.ts:3 empty config, no instrumentation.ts; lib/supabase/server.ts:10,19 throw supabase_not_configured/service_not_configured only per call inside request handlers; lib/magma-sync-core.ts:71-90 getMagmaConfig applies defaults and a 'configured' boolean, never stops startup."
+    },
+    "S4": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): MAGMA client lib/magma-sync-core.ts:340 (login), :409 (data). Outside calling files in the running app: app/api/magma/location/route.ts:157 fetches /api/public/geohazard/my-location directly; app/api/magma/wms/route.ts:45 fetches /api/public/geohazard/map-layer/layers (JSON catalog, not the WMS endpoint of R3). Both only import getMagmaConfig. WMS tile proxy app/api/magma/wms/route.ts:150 ignored (R3)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/workflows or other CI file."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No metrics/tracing/error-tracking init found; only health route app/api/health."
+    }
+  },
+  "unlisted": [
+    "Migration 202612120002 creates table field_inspections, but lib/inspections.ts stores inspections as JSON objects in a Supabase Storage bucket instead (table unused by code)."
+  ],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "Non-proprietary external services: AWS Open Data terrain tiles (app/api/terrain/[z]/[x]/[y]/route.ts:9, lib/landslide-impact.ts:165, public open dataset), Open-Meteo elevation (lib/landslide-impact.ts:232), OpenTopoMap/OSM tiles, routing.openstreetmap.de in map/engine.js, next/font/google (font).",
+    "CPD skipped own file map/route-ui.inc.js (lexical error); map/ looks like a standalone prototype not imported by the Next.js app.",
+    "MAGMA WMS tile proxy app/api/magma/wms/route.ts:150 is a tile fetch, ignored for S4.",
+    "Main session 14 Dec 2026: typescript-lexer K4 change reverted (lexers count differently); pending ruling JS-LEXER.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. No item changed. S4: wms catalog (/map-layer/layers) is a JSON API call, not covered by R3; my-location route is an outside caller regardless."
+  ]
+}

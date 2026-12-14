@@ -1,0 +1,42 @@
+{
+  "folder": "14_NagataRafi__sigap-posko",
+  "row": 14,
+  "items": {
+    "S1": {
+      "result": "yes",
+      "previous": "yes",
+      "evidence": "docker-compose.yml:2-19 db (postgis/postgis:16-3.4, volume sigap_pgdata) and :21-38 server (build ./server); server wired to db via DATABASE_URL ...@db:5432 (docker-compose.yml:31) and depends_on db (:32-34). Server is the only server-side part (Flutter app is client)."
+    },
+    "S3": {
+      "result": "yes",
+      "previous": "no",
+      "evidence": "server/app/core/config.py:10 pydantic BaseSettings with constrained fields: :36 jwt_expire_minutes Field(ge=5, le=1440), :39 magma_mode Literal['mock','real','snapshot'], :50-55 Field(ge=...), :58 routing_provider Literal, :64-65 upload limits. Instantiated at import/startup: server/app/main.py:13 get_settings() inside create_app(), main.py:38 app = create_app() -> invalid value raises ValidationError and startup stops (R8: schema with defaults counts)."
+    },
+    "S4": {
+      "result": "yes",
+      "previous": "yes",
+      "evidence": "All MAGMA API calls in server/app/services/magma_client.py (RealMagmaClient: :403 WAF warmup URL, :452-460 login, :592-631 status, geoserver layer :691/:702). admin.py:236-249 only constructs RealMagmaClient and calls its methods; magma_client.py:751-764 factory. Search for esdm.go.id / magma_base_url / magma_geoserver_url / httpx in server/app and app/lib: only other httpx use is route.py:36 (OSRM routing). Flutter only uses the public WMS URL (app_config.dart:15, ignored by R3) and calls own backend /magma/status (remote_magma_repository.dart:24)."
+    },
+    "K1": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Records in PostgreSQL (server/app/models, compose db service docker-compose.yml:2-13 with named volume sigap_pgdata). Uploaded photos in upload_dir mounted as named volume sigap_uploads:/app/uploads (docker-compose.yml:38,52-54). Only deploy config for the server is compose."
+    },
+    "K3": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Mock-mode statuses carry a visible \"Data contoh\" chip and sample-mode banner on the home screen (beranda_screen.dart:123-149,336-348); labelled fallback -> no (R13, main session hand-check, as row 63)."
+    },
+    "K5": {
+      "result": "N/A",
+      "previous": "N/A",
+      "evidence": "No proprietary runtime component: tiles OSM (app/lib/features/map/presentation/osm_map_widget.dart:98); routing OSRM default / ORS configurable (server/app/core/config.py:58-60); app/pubspec.yaml and server/requirements.txt have no Firebase/Google Maps/Mapbox/Esri/LLM/push SDK; grep esri|arcgis|carto|mapbox|maptiler|google|firebase|gemini|openai|onesignal|stadia|thunderforest in app/lib, server/app, manifests: no hits."
+    }
+  },
+  "proprietary_counted": [],
+  "notes": [
+    "S3 no>yes: R8 - pydantic BaseSettings with Literal/Field(ge,le) constraints is built at startup (main.py:38); an invalid value stops startup even though every setting has a default.",
+    "K3 no>yes: R13 - Flutter default mock mode (USE_MOCK default true) shows hard-coded Merapi Level III / Semeru Level II stamped with the current time (issuedAt now-10min, fetchedAt now, 'fresh', MAGMA attribution). Borderline: items carry a visible 'Data contoh' chip and a mock-mode banner, but no real date; release builds use USE_MOCK=false.",
+    "Main session: K3 overridden to no (labelled fallback, R13)."
+  ]
+}

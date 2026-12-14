@@ -1,0 +1,43 @@
+{
+  "folder": "18_bangdhidotcom__ossyway",
+  "row": 18,
+  "items": {
+    "S1": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "No docker-compose/k8s/Helm file in git ls-files (282 files); only server-side part is the Cloudflare Worker (wrangler.jsonc)."
+    },
+    "S3": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Worker has no startup check; missing MAGMA_APP_ID/MAGMA_SECRET_KEY is checked per request and silently returns mock (workers/ai-proxy.ts:506-508, 567; :1133 reports mode in a handler). Not a stop-at-startup check (R8)."
+    },
+    "S4": {
+      "result": "yes",
+      "previous": "yes",
+      "evidence": "All MAGMA calls are in workers/ai-proxy.ts (base URL at :167 login, :451, :580 directory, :953 geohazard location). Grep for vsi.esdm|magma.esdm|MAGMA_BASE over .ts/.tsx/.py/.mjs/.js/.jsonc/.yml finds only workers/ai-proxy.ts and wrangler.jsonc:29 (config). Browser calls only the Worker: src/lib/magmaClient.ts:118 `${WORKER_URL}/api/volcano/status`. Pipeline scripts make no MAGMA call (R1 would ignore them anyway)."
+    },
+    "K1": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "No server-side user records: KV holds only token/login lock/rate-limit/cache (workers/ai-proxy.ts:131-136, 185, 239, 264-265, 543, 632). User location/chat/notify state is per-device browser storage (src/lib/location.ts:104, src/state/hazardStore.tsx:263-265)."
+    },
+    "K3": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Fallback statuses (syntheticDataset.ts:27-36) are shown under an amber banner saying MAGMA is unreachable and static backup data is shown (FallbackBanner.tsx:46-51) and the status bar says \"data cadangan\" (StatusBar.tsx:77); labelled fallback -> no (R13, main session hand-check)."
+    },
+    "K5": {
+      "result": "yes",
+      "previous": "yes",
+      "evidence": "Family Cloudflare Workers KV: binding env.magma_cache used without a presence check on every live path (workers/ai-proxy.ts:74, 217, 221, 252, 511, 569, 945, 1009, 1086; wrangler.jsonc:19-23); a store used as cache still counts when code needs it to run (R16). No alternative wired (no Redis/memory switch). Search: grep -rniE 'redis|alternati|open.?source|self.?host|kv' and 'deno kv|upstash|memcache|in-memory|lru|sqlite|valkey' over docs/, README.md, spesifikasi_proyek_ossyway.md, workers/, wrangler.jsonc: no open-source alternative named for KV; docs/COMPONENTS.md:57 lists 'Cloudflare KV ... Layanan komersial (tier gratis)'; docs/BLUEPRINT_OSSYWAY.md:870 names GitHub Pages only as alternative for Pages hosting; OSSYWAY-Dokumentasi.html:346 'rate-limit in-memory Worker' is a description, not an alternative store. Gemini (ai-proxy.ts:752-753) and Groq (:777-778) optional -> not counted."
+    }
+  },
+  "proprietary_counted": [
+    "Cloudflare Workers KV"
+  ],
+  "notes": [
+    "K3 no>yes: R13 counts a fallback mock credited to MAGMA/PVMBG (Attribution.tsx:20, Data.tsx:139) and stamped with the current fetch time (StatusBar.tsx:77); the 'cadangan statis' banner has no date and is not a sample/demo label. Borderline because the banner is honest that MAGMA is unreachable; hand-check suggested.",
+    "Main session: K3 overridden to no (labelled fallback, R13)."
+  ]
+}

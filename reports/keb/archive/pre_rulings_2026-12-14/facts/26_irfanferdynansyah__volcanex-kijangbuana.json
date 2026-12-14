@@ -1,0 +1,65 @@
+{
+  "team": "kijangbuana",
+  "folder": "26_irfanferdynansyah__volcanex-kijangbuana",
+  "row_original": 26,
+  "commit": "5aaee6f 2026-12-13 17:51:21 +0700",
+  "parts": [
+    {"path": "server.js", "stack": "Node.js/Express (ESM)", "role": "backend", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "No deploy config in repo (no vercel.json/render.yaml/Dockerfile). server.js:45,228 branch on process.env.VERCEL; README.md:9 names an onrender.com URL as a placeholder ('Ganti dengan URL hasil deploy Anda'). Target unknown."},
+    {"path": "index.html", "stack": "static HTML + inline JS (Leaflet, Chart.js, Tailwind CDN)", "role": "frontend", "server_side": false, "deploy_target": "unknown", "deploy_evidence": "Served by server.js:32 express.static and server.js:34-36."}
+  ],
+  "user_state": [
+    {"what": "MAGMA volcano payload snapshot (cache of public API data, not user data)", "where_stored": "local-file", "evidence": "server.js:45-47,131-136", "ephemeral_target": false},
+    {"what": "Token, volcano payload and WMS tile caches", "where_stored": "memory", "evidence": "server.js:49-53", "ephemeral_target": false},
+    {"what": "Safety checklist ticks (per page session)", "where_stored": "browser", "evidence": "index.html:1919 checkedSafetyIds = new Set() (in-page only; no localStorage use found)", "ephemeral_target": false}
+  ],
+  "database": {"used": false, "engine": "", "query_evidence": [], "schema_evidence": [], "migrations": []},
+  "status_data_literals": [
+    {"file": "index.html", "line": 1683, "what": "DEMO_VOLCANOES[].statusLevel / statusLabel literals for 6 volcanoes (e.g. Semeru statusLevel 3 'Level III (Siaga)' at 1683-1684; others at 1717, 1750, 1781, 1812, 1841)", "shown_as_current": true, "fetch_overrides": false, "evidence": "connectAndSyncLiveProxy index.html:3057-3064 replaces only statusLabel (and latestEruption) on a name match; statusLevel is never replaced, and renderDashboard index.html:2210-2211 and the alert feed 2271-2273 pick the 'high-risk' volcanoes by the literal statusLevel."},
+    {"file": "index.html", "line": 2217, "what": "Dashboard counters: Level IV = 1 volcano, Level III = 5 volcanoes, hard-coded (2217-2223)", "shown_as_current": true, "fetch_overrides": false, "evidence": "Not touched by the fetch (3048-3099); after a successful fetch the badges switch to 'LIVE MAGMA' (3075-3088) while these literals stay."},
+    {"file": "index.html", "line": 2235, "what": "Activity timeline: 'Gunung Lewotobi Laki-laki — Level IV (Awas)' 19:05 WIB, 'Gunung Merapi — Level III (Siaga)' 18:15 WIB (2235-2251), no date", "shown_as_current": true, "fetch_overrides": false, "evidence": "Hard-coded array in renderDashboard; never replaced by MAGMA data."}
+  ],
+  "cpd": {
+    "summary_line": "26_irfanferdynansyah__volcanex-kijangbuana: files=1 measured_lines=239 duplications=0 dup_lines=0 dup_pct=0.0",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {"family": "Esri/ArcGIS (World Imagery basemap tiles)", "used_at": "index.html:2460", "required": true, "optional_evidence": "none: added unconditionally as the only basemap on all three maps (index.html:2460, 2754, 2899)", "alt_in_code": "none: no layer switcher or OSM basemap; only MAGMA WMS overlays (2465-2481)", "alt_stated": "none: grep for alternatif/alternative/open source/self-host/pengganti/replace/openstreetmap/osm over index.html, README.md, server.js finds no statement", "approval_claimed": "", "counted": true}
+  ],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "server.js:67-69 throws on missing MAGMA_APP_ID/SECRET_KEY, but inside getMagmaToken(), called per request (server.js:112, 199); startup (server.js:228-237) does no check."},
+  "magma_client": {
+    "magma_call_sites": ["server.js:75 (login POST)", "server.js:116 (gunung-api)", "server.js:203 (WMS proxy fetch)"],
+    "single_module": "server.js",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "Only console.log/console.warn in server.js; no Sentry/OTel/Prometheus."},
+  "mistakes_checked": {
+    "K1": {"result": "N/A", "evidence": "No user-created or operator data is kept server-side: server.js stores only token/data/WMS caches in memory (49-53) and a MAGMA payload snapshot file (131-136), which are caches. No accounts, reports or subscriptions."},
+    "K2": {"result": "N/A", "evidence": "No database: package.json dependencies are cors, dotenv, express only; server.js has no DB client."},
+    "K3": {"result": "yes", "evidence": "index.html:1683-1684 (and 1717, 1750, 1781, 1812, 1841) hold statusLevel/statusLabel literals; renderDashboard index.html:2210-2211 selects high-risk volcanoes by the literal statusLevel, 2217-2223 hard-code 'Level IV: 1, Level III: 5' counts, 2235-2251 hard-code timeline events 'Lewotobi Laki-laki — Level IV (Awas)' and 'Merapi — Level III (Siaga)' with times but no date. The MAGMA fetch (index.html:3057-3064) replaces only statusLabel, never statusLevel, the counters or the timeline, yet on success the UI is relabelled 'LIVE MAGMA' (3075-3088). So the literals are shown as current on the main dashboard on the live path, not only as a failure fallback; the default 'DEMO' label (855) carries no date."},
+    "K4": {"result": "no", "evidence": "CPD summary: files=1 measured_lines=239 duplications=0 dup_pct=0.0. Note: the ~1,540-line inline <script> in index.html (1667-3205) is outside the CPD measure (no lexer for inline HTML scripts)."},
+    "K5": {"result": "yes", "evidence": "Esri World Imagery tiles index.html:2460 (also 2754, 2899) are the only basemap, added unconditionally; no OSM/open basemap or switcher in code; no in-repo statement of an open-source alternative (grep over index.html, README.md, server.js)."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No docker-compose/k8s files in the repo (ls of root: .gitignore index.html package.json package-lock.json README.md server.js)."},
+    "S2": {"result": "no", "evidence": "No database, no migrations."},
+    "S3": {"result": "no", "evidence": "Missing-credential check server.js:67-69 runs inside getMagmaToken per request, not at startup; app.listen at server.js:228-237 validates nothing."},
+    "S4": {"result": "yes", "evidence": "All own MAGMA API calls are in server.js (login 75, data 116, WMS proxy 203; base URL from env at 62, 113, 196). Frontend only calls the proxy (index.html:3049). Other vsi.esdm.go.id refs in index.html are public WMS tile/legend URLs (1152, 1158, 1538, 1920, used by L.tileLayer.wms 2465-2481) and a server code snippet shown as text inside a <pre> block (1595-1660), not executed."},
+    "S5": {"result": "no", "evidence": "No .github/workflows or other CI files."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking init; console logging only (server.js:94,138,148,223)."}
+  },
+  "unlisted": [
+    "README.md:25-32 lists .env.example and a docs/ folder (pitch deck, demo video, concept PDF) that are not in the repo (Dokumentasi matter, not scored here).",
+    "Frontend proxy URL defaults to http://localhost:3001 unless the page is on port 3001 (index.html:1921), so a deployed page on another port would stay on the demo dataset (Implementasi matter)."
+  ],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "Proprietary families: Esri/ArcGIS basemap tiles (counted). Google Fonts and CDN-served open-source libraries (Tailwind, Leaflet, Chart.js, Lucide) are not components.",
+    "K4 measure covers only server.js; the inline script in index.html cannot be measured by CPD."
+  ]
+}

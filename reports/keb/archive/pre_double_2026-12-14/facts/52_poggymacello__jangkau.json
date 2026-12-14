@@ -1,0 +1,216 @@
+{
+  "team": "Tangkuban Tech",
+  "folder": "52_poggymacello__jangkau",
+  "row_original": 52,
+  "live_row": 51,
+  "commit": "669c939 2026-12-13 23:28:42 +0700",
+  "parts": [
+    {
+      "path": "backend/",
+      "stack": "Python FastAPI + uvicorn, SQLite (stdlib)",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "VPS (Ubuntu, systemd + Caddy)",
+      "deploy_evidence": "deploy/jangkau.service:24-28 (ExecStart uvicorn app.main:app), :38 ReadWritePaths=/opt/jangkau/.cache; deploy/setup.sh:1-3; deploy/Caddyfile:16-24 (/api/* -> 127.0.0.1:8000)"
+    },
+    {
+      "path": "web/dashboard/",
+      "stack": "React + Vite + TanStack Router, MapLibre",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "static files served by Caddy on the same VPS (also a vercel.json with /api rewrite to the VPS)",
+      "deploy_evidence": "deploy/Caddyfile:27 root * /opt/jangkau/web/dashboard/dist; web/dashboard/vercel.json:3-8"
+    },
+    {
+      "path": "web/prototype/ + web/design-system/",
+      "stack": "static HTML/CSS/JS",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "Vercel static",
+      "deploy_evidence": "web/vercel.json:3-5, web/.vercelignore:1-4"
+    },
+    {
+      "path": "data/",
+      "stack": "Python build script (hand-run data preparation)",
+      "role": "other",
+      "server_side": false,
+      "deploy_target": "none (dev tool)",
+      "deploy_evidence": "data/build.py"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "subscriptions (langganan), confirmations (konfirmasi), packages (paket), zones, events, official quotes",
+      "where_stored": "sqlite-file",
+      "evidence": "backend/app/store.py:16 DEFAULT_PATH=config.CACHE_DIR/'jangkau.db', :21-46 CREATE TABLE ... langganan/konfirmasi/paket; deploy/jangkau.service:38 ReadWritePaths=/opt/jangkau/.cache (VPS disk)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "operator sessions and failed-login counters (sessions/rate counters, never K1)",
+      "where_stored": "memory",
+      "evidence": "backend/app/auth.py:32-33",
+      "ephemeral_target": false
+    },
+    {
+      "what": "operator accounts",
+      "where_stored": "external",
+      "evidence": "backend/app/auth.py:55-62 accounts read from env OPERATOR_AKUN (config, not user-created data)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "field/hiker simulation state (Merapi scenario)",
+      "where_stored": "browser",
+      "evidence": "web/dashboard/src/features/jangkau/lapangan/store.ts:9 idb (IndexedDB), :26 MockLoraBridge; per-device simulation",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "SQLite",
+    "query_evidence": [
+      "backend/app/store.py:93-94 INSERT OR REPLACE INTO gunung",
+      "backend/app/store.py:115-117 INSERT OR IGNORE INTO kejadian",
+      "backend/app/store.py:124-126 SELECT data FROM kejadian"
+    ],
+    "schema_evidence": [
+      "backend/app/store.py:21-46 _SKEMA CREATE TABLE IF NOT EXISTS gunung/kejadian/zona/paket/konfirmasi/kutipan/langganan/meta",
+      "backend/app/store.py:68 executescript(_SKEMA) in init_db",
+      "backend/app/main.py:16-17 store.init_db() in lifespan"
+    ],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "web/dashboard/src/features/jangkau/data.ts",
+      "line": 52,
+      "what": "VOLCANO Merapi level: 3 (Siaga), publishedDate '11 Des 2026'",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "Simulation scenario (data.ts:1-11). Used only when useTampilSimulasi() is true (api/sumber.ts:13-29; default mode is 'api' from backend); every simulation page is wrapped in SimulasiScope with a permanent strip 'SIMULASI — bukan data MAGMA' (components/sumber-label.tsx:54-67, components/layout/app-layout.tsx:35, routes/lembar/$siteId.tsx:12). In api mode page-header.tsx:27-37 shows g.status_teks/level from backend."
+    },
+    {
+      "file": "web/dashboard/src/features/jangkau/lapangan/store.ts",
+      "line": 547,
+      "what": "'Level III (Siaga)' in simulated field report text",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "Part of the labelled Merapi simulation (lapangan module, MockLoraBridge store.ts:26)."
+    },
+    {
+      "file": "web/prototype/prototype.js",
+      "line": 7,
+      "what": "fictional 'Gunung Contoh' Level III Siaga",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "web/prototype/index.html:14 banner 'Prototipe dengan data rekaan ... Bukan data MAGMA dan bukan peringatan.'"
+    }
+  ],
+  "cpd": {
+    "summary_line": "52_poggymacello__jangkau: files=204 measured_lines=30870 duplications=1 dup_lines=2 dup_pct=0.0 errors=ecmascript:skipped1",
+    "dup_pct": 0.0,
+    "top": [
+      "typescript lines=1 tokens=255 x2: web/dashboard/src/features/jangkau/merapi-geo.ts:10; merapi-geo.ts:12"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "backend/app/config.py:10-19 all settings have defaults (MAGMA_APP_ID/SECRET default ''); main.py:13-23 lifespan only init_db + scheduler start, no required-setting check; no SystemExit/sys.exit in backend/app; auth.py:8 missing OPERATOR_AKUN -> 503 per request (not startup)."
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "backend/app/gateway/client.py:81 httpx.Client(base_url=config.MAGMA_BASE_URL)",
+      "backend/app/config.py:10 MAGMA_BASE_URL"
+    ],
+    "single_module": "backend/app/gateway/client.py (MagmaClient); callers use it: gateway/sumber.py:66,86, main.py:75, scripts/ambil_fixtures.py:14, scripts/cek_akurasi.py:212",
+    "outside_calls": []
+  },
+  "pipelines": [
+    {
+      "file": ".github/workflows/ci.yml",
+      "steps": [
+        "backend: ruff, pytest, pip-audit",
+        "dashboard: pnpm install, pnpm build, lint, pnpm audit (build output not uploaded)",
+        "deploy job: file presence, shellcheck setup.sh, vercel.json JSON check (no deploy)",
+        "gitleaks",
+        "osv-scanner"
+      ],
+      "builds_or_deploys": false
+    }
+  ],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "no sentry/opentelemetry/prometheus in own code (grep); only logging and /api/health (main.py:58)"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): User records (langganan, konfirmasi, paket, zona) are in SQLite backend/app/store.py:16,21-46 under CACHE_DIR (config.py:20) on the live VPS target (deploy/jangkau.service ReadWritePaths=/opt/jangkau/.cache; web/dashboard/vercel.json rewrites /api to the VPS) = persistent disk. In-memory only: sessions/login counters (auth.py:32-33), which are not records."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Queries in backend/app/store.py (e.g. :93, :115, :124); schema for all tables used in store.py:21-46 (_SKEMA CREATE TABLE IF NOT EXISTS gunung, kejadian, zona, paket, konfirmasi, kutipan, langganan, meta), run by init_db store.py:68."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Merapi simulation literals (web/dashboard/src/features/jangkau/data.ts:52) reach screens only in simulation: header shows SimulasiChip when simulation build (page-header.tsx:17-23), and SimulasiScope pages show a permanent strip 'SIMULASI — bukan data MAGMA' (components/sumber-label.tsx:54-66, api/sumber.ts:20). Default deployed backend mode is replay of fixture data (deploy/jangkau.env.example:17, gateway/sumber.py:175-213), and the main screens label it: components/attribution.tsx:42,59-64 'Mode replay: data historis dari fixture' (Attribution used on peta.tsx, linimasa-api.tsx, lokasi/index.tsx, info-lokasi.tsx), info-lokasi.tsx:194-195 and lembar-token.tsx:437-438 'Mode replay: data historis PVMBG'. Prototype data is labelled invented (web/prototype/index.html:14). Cerita page is a dated historical story (features/cerita/index.tsx:21)."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: '52_poggymacello__jangkau: files=204 measured_lines=30870 duplications=1 dup_lines=2 dup_pct=0.0 errors=ecmascript:skipped1'. Top duplication: merapi-geo.ts:10 vs :12 (own data constants, 1 line). 0.0% < 2%."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No proprietary runtime component. Basemaps open: OpenFreeMap (components/ui/map.tsx:49-50, features/jangkau/map-style.ts:16), EOX Sentinel-2 cloudless CC BY 4.0 and AWS Terrain Tiles open data (map-style.ts:12,26-31). LLM optional and provider-neutral (backend/app/llm.py:1-5, aktif() needs LLM_BASE_URL+LLM_MODEL, raises LLMTidakAktif when unset). Push: standard Web Push (pywebpush) and ntfy with configurable URL. backend/requirements.txt has no proprietary SDK; web/dashboard/package.json has no firebase/@google/openai/@sentry/mapbox-gl/supabase/@aws."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): git ls-files has no docker-compose/compose/k8s/Helm file; the backend runs via systemd + Caddy (deploy/jangkau.service, deploy/setup.sh, deploy/Caddyfile)."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No migration files; schema is one CREATE TABLE IF NOT EXISTS script run at start (backend/app/store.py:21-46, :68). Clears K2, not S2."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): backend/app/config.py:10-20 plain os.getenv with defaults, no validation/stop; backend/app/main.py:12-24 lifespan only runs store.init_db() and scheduler.start(), with no check of settings; JANGKAU_MODE is not validated (sumber.py:294 falls back to replay for any value other than 'live'). An int() parse at config.py:14,17-19 is not a validation check with a message."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA API calls of the running backend go through backend/app/gateway/client.py:81 (httpx.Client base_url=config.MAGMA_BASE_URL); backend/app/gateway/sumber.py:33-39 endpoints, :67 uses client(). Grep of own .py/.ts/.tsx/.js/.mjs/.html for esdm.go.id|MAGMA_BASE_URL|httpx|requests|urllib: other httpx users are llm.py:85 (LLM) and notify/ntfy.py:63 (ntfy), not MAGMA; data/build.py (hand-run, not MAGMA, R1); scripts/cek_akurasi.py:79 calls the team's own /api/gunung (hand-run, R1). Frontend fetches only own /api (web/dashboard/src/features/jangkau/api/client.ts:83) and static /data files."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": ".github/workflows/ci.yml: dashboard job runs pnpm build (:53-54) but uploads nothing; 'deploy' job (:60-78) only checks files, shellcheck and JSON validity; no artefact upload or deploy step."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config (.github contains only workflows/)."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OpenTelemetry/Prometheus init in own code; only logging and /api/health."
+    }
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "BORDERLINE-S2-SINGLE: the only schema is one CREATE TABLE IF NOT EXISTS script run at startup (backend/app/store.py:21-46, :68); S2 = no by current wording.",
+    "Single-process design noted in deploy/jangkau.service:8 (sessions, scheduler, rate limit in memory) - sessions/counters are not K1.",
+    "CPD skipped one ecmascript file (errors=ecmascript:skipped1).",
+    "Implementasi/Dokumentasi facts used only as a map of parts.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. No item changed under the rulings: S4 stays yes (single backend client, hand-run scripts ignored per R1); K3 stays no (replay and simulation are labelled on the main screens)."
+  ]
+}

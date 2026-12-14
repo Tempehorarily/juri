@@ -1,0 +1,44 @@
+{
+  "team": "Cidang",
+  "folder": "35_kepinlagii__MAGMA-HACKTHON",
+  "row_original": 35,
+  "live_row": 34,
+  "commit": "fbe6a38 2026-12-14 00:20:44 +0700",
+  "parts": [
+    {"path": ".", "stack": "Next.js 16 (React 19, TypeScript) with API route handlers", "role": "fullstack", "server_side": true, "deploy_target": "vercel", "deploy_evidence": ".vercelignore present; DEPLOY.md:26 'Deploy ke Vercel' (no vercel.json; platform git integration)"}
+  ],
+  "user_state": [],
+  "database": {"used": false, "engine": "", "query_evidence": [], "schema_evidence": [], "migrations": []},
+  "status_data_literals": [
+    {"file": "src/components/magma/MagmaApp.tsx", "line": 71, "what": "Hard-coded volcano list with level/status/'updated' (e.g. :76-77 level 2 'Waspada', :111-112 level 3 'Siaga', updated '12 menit lalu')", "shown_as_current": true, "fetch_overrides": false, "evidence": "MagmaApp.tsx:1443 baseList = volcanoes (the constant) feeds the home screen; home hero shows StatusPill featured.status (:654) and 'Diperbarui {featured.updated}' (:666) with no demo label; MagmaApp.tsx never calls /api/* (grep: only fetch is Nominatim at :1458). Labels 'Data masih berupa contoh' only on detail/map screens (:957, :1307, :1416) and no date shown (relative 'x jam lalu')."},
+    {"file": "src/components/magma/MagmaApp.tsx", "line": 720, "what": "'Ringkasan hari ini / Status Nusantara' counts 3 Siaga / 18 Waspada / 46 Normal as literals", "shown_as_current": true, "fetch_overrides": false, "evidence": "MagmaApp.tsx:707-722 on home screen, no fetch, no demo label in that section"},
+    {"file": "src/lib/magma/mock.ts", "line": 27, "what": "MOCK_VOLCANOES levels; served by API routes when MAGMA_USE_MOCK != 'false' (client.ts:9) or on MAGMA failure (nearby/route.ts:54-58), with source 'MOCK' and note", "shown_as_current": false, "fetch_overrides": true, "evidence": "Labelled source MOCK + MOCK_NOTE in response (nearby/route.ts:26-29); live fetch replaces when mock off; failure fallback belongs to I13. Not used by the UI."}
+  ],
+  "cpd": {"summary_line": "35_kepinlagii__MAGMA-HACKTHON: files=22 measured_lines=2779 duplications=0 dup_lines=0 dup_pct=0.0", "dup_pct": 0.0, "top": [], "vendored_or_generated_in_top": []},
+  "proprietary": [],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "Only a per-request check in getAccessToken (src/lib/magma/client.ts:31-33 throws CREDENTIALS_MISSING inside a request); no startup validation; next.config.ts has none."},
+  "magma_client": {"magma_call_sites": ["src/lib/magma/client.ts:42 (login POST)", "src/lib/magma/client.ts:65 (magmaGet)"], "single_module": "src/lib/magma/client.ts", "outside_calls": []},
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "No Sentry/OTel/metrics in package.json or src."},
+  "mistakes_checked": {
+    "K1": {"result": "N/A", "evidence": "No user/operator data kept: no localStorage/sessionStorage/writeFile in src (grep); only module-level tokenCache (src/lib/magma/client.ts:6), a token cache, never K1."},
+    "K2": {"result": "N/A", "evidence": "No database: package.json dependencies are fonts, leaflet, next, react only; no queries in src."},
+    "K3": {"result": "yes", "evidence": "src/components/magma/MagmaApp.tsx:71-205 hard-codes volcano level/status (e.g. :111-112 level 3 'Siaga') and fake relative 'updated' times; :1443 baseList uses this constant; home hero shows status pill and 'Diperbarui {featured.updated}' (:654, :666) and 'Status Nusantara' counts 3/18/46 (:720-722) with no demo label and no date. The UI never fetches the team's own MAGMA-backed /api routes (only fetch in the component is Nominatim at :1458), so no MAGMA fetch replaces these values. 'Data masih berupa contoh' appears only on detail/map screens (:957, :1307, :1416), without a snapshot date."},
+    "K4": {"result": "no", "evidence": "35_kepinlagii__MAGMA-HACKTHON: files=22 measured_lines=2779 duplications=0 dup_lines=0 dup_pct=0.0 (below 2%)."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component: map tiles are OSM (src/components/magma/LeafletMap.tsx:61), reverse geocoding Nominatim (MagmaApp.tsx:1459), fonts via @fontsource; Vercel is hosting only (not counted)."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No docker-compose/k8s/Helm file in the repo (file listing)."},
+    "S2": {"result": "no", "evidence": "No database, no migrations."},
+    "S3": {"result": "no", "evidence": "Credential check only inside a request (src/lib/magma/client.ts:31-33); no startup validation."},
+    "S4": {"result": "yes", "evidence": "All MAGMA HTTP calls in src/lib/magma/client.ts (login :42, magmaGet :65, base URL :3/:13); routes call magmaGet (src/app/api/volcanoes/nearby/route.ts:33-34, src/app/api/volcanoes/[id]/route.ts:24-27, src/app/api/notifications/ven/route.ts:24). grep for vsi.esdm/magma.esdm/MAGMA_API_BASE_URL in own code finds only client.ts (plus README/DEPLOY/.env.example docs)."},
+    "S5": {"result": "no", "evidence": "No .github/workflows or other CI file."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error tracking init in src or package.json."}
+  },
+  "unlisted": ["MAGMA-backed API routes exist but the shipped UI (MagmaApp.tsx) does not use them; the server MAGMA client is effectively unused by the frontend."],
+  "flags": [],
+  "notes": ["Mock mode is the default (client.ts:9: mock unless MAGMA_USE_MOCK === 'false'); DEPLOY.md:42 tells deployers to set it false. Irrelevant to K3 because the UI does not call the API routes.", "DEPENDENCIES.md:39-43 lists Vercel as proprietary hosting with a self-host alternative; hosting is not a K5 component."]
+}

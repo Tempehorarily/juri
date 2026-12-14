@@ -1,0 +1,190 @@
+{
+  "team": "Magma Mia!",
+  "folder": "6_wise78__rantai-siaga",
+  "row_original": 6,
+  "commit": "af75786 2026-12-13 12:27:01 +0700",
+  "parts": [
+    {
+      "path": "backend/app (api)",
+      "stack": "Python 3.12, FastAPI, SQLModel/SQLite",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "VPS (Azure VM, systemd + Caddy)",
+      "deploy_evidence": "deploy/systemd/rantai-api.service:10; deploy/setup_vps.sh:51"
+    },
+    {
+      "path": "backend/app/worker",
+      "stack": "Python 3.12 asyncio worker",
+      "role": "other",
+      "server_side": true,
+      "deploy_target": "VPS (systemd)",
+      "deploy_evidence": "deploy/systemd/rantai-worker.service:10"
+    },
+    {
+      "path": "frontend",
+      "stack": "React 19 + Vite + Leaflet (PWA)",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "VPS static via Caddy",
+      "deploy_evidence": "deploy/Caddyfile"
+    },
+    {
+      "path": "ntfy (self-hosted, config only)",
+      "stack": "ntfy server",
+      "role": "other",
+      "server_side": true,
+      "deploy_target": "VPS (apt package)",
+      "deploy_evidence": "deploy/setup_vps.sh:22-28, deploy/ntfy/server.yml"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "contacts, deliveries, SMS inbox/outbox, admin users, audit log, drills",
+      "where_stored": "sqlite-file",
+      "evidence": "backend/app/db.py:11 (sqlite engine); .env.example:14 DB_PATH=var/rantai.db; routes_bpbd.py:146 db.add(contact)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "rate-limit counters and login lockouts (not K1)",
+      "where_stored": "memory",
+      "evidence": "backend/app/api/security.py:56-60; backend/app/api/main.py:46",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "SQLite (WAL) via SQLModel",
+    "query_evidence": [
+      "backend/app/api/routes_bpbd.py:146",
+      "backend/app/channels/sms.py:57"
+    ],
+    "schema_evidence": [
+      "backend/app/models.py:9-234 (20 SQLModel table=True classes)",
+      "backend/app/db.py:21 SQLModel.metadata.create_all(engine)"
+    ],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "data/glossary.yaml",
+      "line": 6,
+      "what": "level 1-4 definitions (reference glossary)",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "static level definitions, not a current status"
+    },
+    {
+      "file": "data/cards/gunungapi.yaml",
+      "line": 3,
+      "what": "action cards keyed by level 2-4",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "card selection by level, reference data"
+    },
+    {
+      "file": "data/drills/merapi_siaga.yaml",
+      "line": 2,
+      "what": "drill (Gladi) replay of recorded MAGMA fixtures, Level III",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "labelled 'Gladi'/LATIHAN (channels/sms.py:41); recorded-mode banner frontend/src/routes/PublicHome.tsx:82-85 driven by backend/app/domain/dashboard.py:173,203"
+    }
+  ],
+  "cpd": {
+    "summary_line": "6_wise78__rantai-siaga: files=94 measured_lines=8101 duplications=0 dup_lines=0 dup_pct=0.0",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "backend/app/api/main.py:53-59 raises RuntimeError('JWT_SECRET must be set in .env for live mode') inside create_app, the uvicorn factory run at startup (main.py:90); also cli.py:43-44 SystemExit for seed. Only one setting, only in live mode; other settings have defaults/None."
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "backend/app/magma/client.py:101 (httpx.AsyncClient base_url=settings.magma_base_url)",
+      "backend/app/magma/wms.py:42 (via MagmaClient.get)",
+      "scripts/record_snapshots.py:39 (via MagmaClient)",
+      "backend/app/worker/main.py:27"
+    ],
+    "single_module": "backend/app/magma/client.py (MagmaClient)",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "grep sentry|opentelemetry|prometheus|crashlytics|glitchtip in backend/app, frontend/src, manifests: none"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Records in SQLite (backend/app/db.py; config.py:21 db_path) on a VPS deployed with systemd, ReadWritePaths=/srv/rantai/var (deploy/systemd/rantai-api.service:15); not an ephemeral target. In-memory dicts are lockout/rate-limit counters only (api/main.py:46)."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Tables defined as SQLModel models backend/app/models.py:9-234 and created by SQLModel.metadata.create_all (backend/app/db.py:21)."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Recorded fixtures are used only in replay mode (config.py:16, magma/client.py:96-100). In replay, every value is labelled: banner 'Mode rekaman: data di halaman ini adalah rekaman MAGMA, bukan status terkini' (frontend/src/routes/PublicHome.tsx:82-85, driven by domain/dashboard.py:173,203), stale=true for all volcanoes (dashboard.py:183) shown as 'Kedaluwarsa · diambil ...' (StaleBadge), and original publish date shown ('laporan terakhir', PublicHome.tsx:130). Glossary/cards levels are reference data."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: files=94 measured_lines=8101 duplications=0 dup_pct=0.0 (< 2%). ecmascript.err: no JS files."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No proprietary runtime component: map tiles are OpenStreetMap (frontend/src/components/DesaMap.tsx:99), MAGMA WMS public, ntfy self-hosted (deploy/ntfy/server.yml), BMKG public feed. Azure VM is hosting only (scripts/components.py:91). grep firebase|twilio|mapbox|googleapis|openai|gemini|arcgis|carto|maptiler|sendgrid|fonnte|onesignal|smtp|supabase in backend/app, frontend/src, deploy, scripts: no hits."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No compose/k8s/Helm file in repo; server parts (API, worker, ntfy) are started by systemd units (deploy/systemd/rantai-api.service, rantai-worker.service) and deploy/setup_vps.sh."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No migration files; schema created by create_all (db.py:21)."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): backend/app/api/main.py:52-59: create_app (uvicorn factory, main.py:90-91 factory=True) loads pydantic Settings (backend/app/config.py:13-16, Literal magma_mode/delivery_mode reject invalid values) and raises RuntimeError('JWT_SECRET must be set in .env for live mode') at startup, stopping the API. R8: schema check that stops startup counts."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Only module with MAGMA HTTP: backend/app/magma/client.py:101-102 (MagmaClient, httpx.AsyncClient base_url=settings.magma_base_url). Running app uses it via backend/app/worker/main.py:27 and backend/app/magma/wms.py:42 (client.get). scripts/record_snapshots.py:68 and scripts/profile_desa.py:56 are hand-run (R1). Frontend DesaMap.tsx:6 is public WMS (R3). Other httpx calls go to BMKG (worker/jobs.py:170) and ntfy (channels/ntfy.py:83)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/workflows or other CI file."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OpenTelemetry/Prometheus init in code or manifests."
+    }
+  },
+  "unlisted": [],
+  "flags": [
+    "NO-HISTORY"
+  ],
+  "notes": [
+    "Shallow clone.",
+    "S3 judged yes on an explicit startup check for one required secret (live mode); borderline, juror may review.",
+    "Deploy target VPS on Azure VM (hosting, not K5).",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. "
+  ]
+}

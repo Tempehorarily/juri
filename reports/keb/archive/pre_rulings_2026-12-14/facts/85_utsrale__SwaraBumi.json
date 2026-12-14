@@ -1,0 +1,51 @@
+{
+  "team": "Kenapa Bandung?",
+  "folder": "85_utsrale__SwaraBumi",
+  "row_original": 85,
+  "live_row": 84,
+  "commit": "f676c24 2026-12-13 23:53:27 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python FastAPI (httpx, pydantic-settings)", "role": "backend", "server_side": true, "deploy_target": "Render web service (free plan, no disk)", "deploy_evidence": "render.yaml:1-9 (rootDir backend, uvicorn start); backend/Dockerfile also present"},
+    {"path": "frontend", "stack": "React 18 + Vite + Leaflet + ECharts", "role": "frontend", "server_side": false, "deploy_target": "Vercel static SPA", "deploy_evidence": "frontend/vercel.json:1-8 (SPA rewrite)"}
+  ],
+  "user_state": [
+    {"what": "discussion messages, confirmations (per device)", "where_stored": "browser", "evidence": "frontend/src/views/DiskusiView.jsx:122,135 -> frontend/src/utils/storage.js:19 localStorage.setItem", "ephemeral_target": false},
+    {"what": "theme, radius, alert prefs, saved locations (per device)", "where_stored": "browser", "evidence": "frontend/src/App.jsx:108,194,322,344", "ephemeral_target": false},
+    {"what": "MAGMA token cache and API response cache (cache, never K1)", "where_stored": "local-file", "evidence": "backend/app/magma_client.py:242,287 (TOKEN_CACHE_PATH/API_CACHE_PATH, :27-33)", "ephemeral_target": true}
+  ],
+  "database": {"used": false, "engine": "", "query_evidence": [], "schema_evidence": ["backend/app/config.py:22 database_url declared but never used: grep database_url/sqlite in backend/app finds only config.py:22"], "migrations": []},
+  "status_data_literals": [
+    {"file": "backend/app/magma_client.py", "line": 814, "what": "_mock_volcanoes() with level 4/3/3/2 and status labels", "shown_as_current": false, "fetch_overrides": true, "evidence": "Used only when settings.use_mock_data (magma_client.py:479-480); render.yaml:17-18 sets USE_MOCK_DATA=false so the deployed path fetches /api/v2/volcano/list (:482); mock mode is labelled 'Data contoh' in frontend/src/components/ComplianceBanner.jsx:51 and SystemComplianceModal.jsx:72 via /api/health mock_mode (main.py:91)"},
+    {"file": "frontend/src/utils/earlyWarning.js", "line": 14, "what": "SIMULATION_SCENARIOS (Merapi Level IV etc.)", "shown_as_current": false, "fetch_overrides": false, "evidence": "isSimulation: true, summary text starts 'Simulasi:', reportedAt 'Simulasi aktif' (:19-28): labelled simulation, not current status"}
+  ],
+  "cpd": {"summary_line": "85_utsrale__SwaraBumi: files=30 measured_lines=8144 duplications=0 dup_lines=0 dup_pct=0.0", "dup_pct": 0.0, "top": [], "vendored_or_generated_in_top": []},
+  "proprietary": [],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "backend/app/config.py:6-34 pydantic BaseSettings with defaults for every field (magma_app_id/secret_key default ''); the credential check is inside ensure_token at request time (magma_client.py:354-358), not at startup"},
+  "magma_client": {"magma_call_sites": ["backend/app/magma_client.py:374-376 (login)", "backend/app/magma_client.py:433-435 (_get_v2)", "backend/app/magma_client.py:452-454 (_get_public)", "backend/app/magma_client.py:647-649 (WMS tile)", "backend/app/magma_client.py:689-691 (WMS legend)"], "single_module": "backend/app/magma_client.py (MagmaClient); main.py calls only magma_client.*", "outside_calls": []},
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "grep sentry|prometheus|opentelemetry: no hits; only logging and /api/health"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "Backend exposes only GET routes (main.py:86-300), stores no user data; user data (discussion messages, saved locations, prefs) is per-device browser localStorage by design (DiskusiView.jsx:135, App.jsx:344, storage.js:19). Server files are only token/API caches (magma_client.py:242,287), never K1."},
+    "K2": {"result": "N/A", "evidence": "No database used: config.py:22 database_url is declared but never read (grep in backend/app); no SQL/ORM calls."},
+    "K3": {"result": "no", "evidence": "Mock volcano levels (magma_client.py:814-866) used only when use_mock_data (:479-480); deploy config render.yaml:17-18 USE_MOCK_DATA=false, so live fetch /api/v2/volcano/list (:482-484) is the main path; mock mode labelled 'Data contoh' (ComplianceBanner.jsx:51). earlyWarning.js:14-28 scenarios are labelled simulations."},
+    "K4": {"result": "no", "evidence": "CPD: files=30 measured_lines=8144 duplications=0 dup_pct=0.0 (< 2%)."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component: base map is OSM (PetaView.jsx:259-264), overlays are MAGMA WMS via own proxy (PetaView.jsx:432-439, main.py:194), Leaflet/ECharts are open source; Google Fonts (index.html:8-11) are fonts, not counted. grep for google maps/mapbox/firebase/LLM/push/sentry etc. found nothing in code."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No docker-compose/k8s file; only backend/Dockerfile (single Dockerfile is not S1)."},
+    "S2": {"result": "no", "evidence": "No database, no migration files."},
+    "S3": {"result": "no", "evidence": "config.py:15-23 all settings have defaults; missing MAGMA credentials are only detected per request in ensure_token (magma_client.py:354-358), not at startup."},
+    "S4": {"result": "yes", "evidence": "All MAGMA HTTP calls (login, v2 data, public geohazard, WMS tile/legend) are in backend/app/magma_client.py:374-376, 433-435, 452-454, 647-649, 689-691 using settings.magma_api_base_url; main.py:19,100,118,153,168,177,223,273 calls only magma_client; grep of vsi.esdm/magma.esdm in own code: only config.py:15 (default), render.yaml:12, frontend StateViews.jsx:61 (attribution <a href>, not a call); frontend api.js:1-9 calls only own /api/*."},
+    "S5": {"result": "no", "evidence": "No .github/workflows or other CI files."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking init; only logging config (main.py:36-37) and /api/health."}
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "Backend writes token/API caches to /tmp or backend/data (magma_client.py:27-31); cache only, not K1.",
+    "config.py:21 use_mock_data defaults to True (and .env.example:15 true); deploy config overrides to false. Not K3 because the deployed main path fetches MAGMA and mock mode is labelled in the UI. Relevant to I-aspects only."
+  ]
+}

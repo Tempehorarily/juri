@@ -1,0 +1,175 @@
+{
+  "team": "semoga adam lekas pulih, feat. natha",
+  "folder": "106_kikirpl__rewindu",
+  "row_original": 106,
+  "live_row": 105,
+  "commit": "8c1516d 2026-12-13 23:08:13 +0700",
+  "parts": [
+    {
+      "path": "apps/server",
+      "stack": "Node/TypeScript, Fastify + socket.io, node:sqlite",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "unknown",
+      "deploy_evidence": "no Dockerfile/compose/vercel/render/Procfile in repo; package.json:9 start = node apps/server/dist/index.js; index.ts:29 prints LAN URLs (laptop/LAN use)"
+    },
+    {
+      "path": "apps/web",
+      "stack": "TypeScript + Vite, maplibre-gl, pmtiles",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "served by apps/server (@fastify/static)",
+      "deploy_evidence": "apps/server/package.json:17 @fastify/static; no separate deploy config"
+    },
+    {
+      "path": "packages/shared",
+      "stack": "TypeScript library",
+      "role": "other",
+      "server_side": false,
+      "deploy_target": "n/a",
+      "deploy_evidence": "workspace package"
+    },
+    {
+      "path": "tools",
+      "stack": "Node scripts (hand-run content/tile prep)",
+      "role": "other",
+      "server_side": false,
+      "deploy_target": "n/a",
+      "deploy_evidence": "tools/package.json"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "sessions, participants, votes, stage locks, facilitator codes",
+      "where_stored": "sqlite-file",
+      "evidence": "apps/server/src/db/index.ts:11 new DatabaseSync(path); DB_PATH default ./data/app.db (config.ts:8); session/store.ts:77 insert into session",
+      "ephemeral_target": false
+    },
+    {
+      "what": "socket sets per session and throttle counters (connection state, not user data)",
+      "where_stored": "memory",
+      "evidence": "apps/server/src/realtime/socket.ts:42-43",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "SQLite (node:sqlite)",
+    "query_evidence": [
+      "apps/server/src/session/store.ts:77",
+      "apps/server/src/session/store.ts:89",
+      "apps/server/src/magma/client.ts:29"
+    ],
+    "schema_evidence": [
+      "apps/server/src/db/schema.ts:2-83 create table if not exists for all tables",
+      "apps/server/src/db/index.ts:14 db.exec(SKEMA_SQL) at open"
+    ],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "scenarios/semeru-2021-12-04.json",
+      "line": 33,
+      "what": "Level II (Waspada) and later levels for the Semeru 4 Dec 2021 replay scenario",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "historical replay, dated: scenario title 'Pembuka: Sabtu, 4 Desember 2021 pagi'; apps/web/src/fasil/panel.ts:164 labels it 'Status saat itu' with source and time. Current status comes from MAGMA snapshot cache: routes/status.ts:16 ambilStatusTerkini"
+    }
+  ],
+  "cpd": {
+    "summary_line": "106_kikirpl__rewindu: files=61 measured_lines=5931 duplications=1 dup_lines=4 dup_pct=0.1",
+    "dup_pct": 0.1,
+    "top": [
+      "typescript lines=2 tokens=113 x2: apps/server/src/scenario/terbit.ts:25; apps/server/src/scenario/terbit.ts:31"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "apps/server/src/config.ts:5-15 zod EnvSchema; config.ts:28 EnvSchema.parse(env) in loadConfig; called at startup index.ts:23 before listen; parse error -> index.ts:48-51 console.error(message) + process.exit(1). All settings have defaults or are optional (MAGMA creds optional by design)."
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "apps/server/src/magma/client.ts:36 login",
+      "apps/server/src/magma/client.ts:58-61 data GET"
+    ],
+    "single_module": "apps/server/src/magma/client.ts (createMagmaClient), used by cli/magma.ts:10 and magma/snapshot.ts/status.ts",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "grep sentry|prometheus|opentelemetry|prom-client|metrics in apps/ packages/: no hits"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Records (sessions, participants, votes) in SQLite file apps/server/src/db/index.ts:11 (DB_PATH config.ts:8); no deploy config in repo, so deploy target unknown and only in-memory storage could make K1 yes. In-memory maps in apps/server/src/realtime/socket.ts:42-43 hold socket sets and throttle counters (not records)."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Queries e.g. session/store.ts:77,89; schema for all tables in db/schema.ts:2-83 (create table if not exists), run at db/index.ts:14."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No hard-coded current status: current status panel apps/web/src/fasil/main.ts:90-103 fetches /api/status-terkini (cache of MAGMA snapshot, routes/status.ts:16); on failure it shows the message 'Data status gunung dari cache MAGMA tidak bisa dimuat.' (main.ts:102), no fallback values. Only status literals are in the dated historical replay scenarios/semeru-2021-12-04.json:33, shown as 'Status saat itu' (apps/web/src/fasil/panel.ts:164)."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: dup_pct=0.1 (<2%), one 2-line duplication within apps/server/src/scenario/terbit.ts:25/31 (own code)."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No proprietary runtime component: basemap is local Protomaps pmtiles or OpenFreeMap (open) fallback apps/web/src/fasil/gaya-peta.ts:22,33-63; DEM tiles self-served gaya-peta.ts:127. grep firebase|googleapis|mapbox|arcgis|esri|carto|maptiler|openai|gemini|anthropic|twilio|sendgrid|smtp|onesignal over apps, packages, tools: only a test file (apps/web/test/fasil-peta.test.ts), no runtime use."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): find for *compose*, Dockerfile*, vercel.json, render.yaml, fly.toml, Procfile over the repo: none. No compose/k8s file starts apps/server."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No migration files; single schema string db/schema.ts run with create-if-not-exists at db/index.ts:14 (clears K2, not S2). BORDERLINE-S2-SINGLE."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): apps/server/src/config.ts:5-15 zod EnvSchema (PORT int 1-65535, MAGMA_BASE_URL url, STATUS_TTL_MENIT int>=1); config.ts:28 EnvSchema.parse(env) throws on invalid value; called at startup apps/server/src/index.ts loadConfig(process.env) before listen; main().catch prints message and process.exit(1) (index.ts end of file). R8: defaults are fine, generic stop message counts."
+    },
+    "S4": {
+      "result": "no",
+      "evidence": "Main session (R1, pending Toni Q-C): the running server never calls MAGMA (apps/server/src/routes/status.ts:6,16 reads the magma_snapshot cache only); the only MAGMA caller is the admin CLI apps/server/src/cli/magma.ts:2,10 (hand-run commands, docs/tasks/T04-klien-magma.md:31,84) through apps/server/src/magma/client.ts:42,61. Same shape as rows 88 and 91 -> no."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/ or other CI file."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/Prometheus/OpenTelemetry init in apps/ or packages/."
+    }
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "BORDERLINE-S2-SINGLE: the only schema is one SQL string run at startup (db/schema.ts, db/index.ts:14).",
+    "S3 note: the zod env schema validates types/format and stops startup with an error message, but every setting has a default or is optional (MAGMA creds optional by design, features disabled when unset); judged yes because a zod env schema run at startup that exits on invalid config is the named evidence. Re-check if Toni requires at least one required setting.",
+    "tools/konten-semeru/siapkan-sumber.mjs fetches esdm.go.id press-release pages (www.esdm.go.id, not the MAGMA hosts) in a hand-run content script; not a MAGMA API call.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. No item changed under the rulings. S4: R1 makes the hand-run tools/konten-semeru scripts irrelevant; the admin CLI refresh path also uses the single client module apps/server/src/magma/client.ts.",
+    "Main session: S4 set to no (only hand-run CLI calls MAGMA), pending Toni Q-C."
+  ]
+}

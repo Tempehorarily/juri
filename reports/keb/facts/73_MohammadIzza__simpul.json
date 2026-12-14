@@ -1,0 +1,197 @@
+{
+  "team": "Voyage",
+  "folder": "73_MohammadIzza__simpul",
+  "row_original": 73,
+  "commit": "2391b71 2026-12-13 23:28:44 +0700",
+  "parts": [
+    {
+      "path": "api/",
+      "stack": "Python FastAPI + psycopg + APScheduler",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "docker compose on a host (systemd timer auto-deploy)",
+      "deploy_evidence": "docker-compose.yml:31-72; deploy/auto-deploy.sh:48"
+    },
+    {
+      "path": "web/",
+      "stack": "static HTML/JS + MapLibre + PMTiles, served by nginx",
+      "role": "frontend",
+      "server_side": true,
+      "deploy_target": "docker compose nginx container",
+      "deploy_evidence": "docker-compose.yml:74-98; web/nginx.conf"
+    },
+    {
+      "path": "db (postgis image) + db/init/001_schema.sql",
+      "stack": "PostgreSQL 16 + PostGIS",
+      "role": "other",
+      "server_side": true,
+      "deploy_target": "docker compose with named volume simpul_pgdata",
+      "deploy_evidence": "docker-compose.yml:8-29,130-131"
+    },
+    {
+      "path": "etl/",
+      "stack": "Python offline ETL",
+      "role": "other",
+      "server_side": true,
+      "deploy_target": "docker compose profile 'etl' (run by hand)",
+      "deploy_evidence": "docker-compose.yml:100-124"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "MAGMA status history, cache, token, computed road impact scores (ruas_dampak), ETL data",
+      "where_stored": "database",
+      "evidence": "api/app/db.py:96-110; db/init/001_schema.sql:131-197",
+      "ephemeral_target": false
+    },
+    {
+      "what": "analysis job progress (state.jobs) - transient job status, results go to DB",
+      "where_stored": "memory",
+      "evidence": "api/app/analisis.py:48,257; api/app/routers/analisis.py:230-235",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL 16 + PostGIS",
+    "query_evidence": [
+      "api/app/db.py:73-76 (simpul.cache_api)",
+      "api/app/routers/gunung_api.py:52-58 (simpul.v_status_terkini, simpul.aoi)",
+      "api/app/magma_client.py:283-285 (simpul.token_magma)",
+      "api/app/scheduler.py:40 (simpul.aoi)"
+    ],
+    "schema_evidence": [
+      "db/init/001_schema.sql:18-209 CREATE TABLE for aoi, desa, node_jalan, ruas_jalan, titik_populasi, fasilitas, desa_akses, zona_bahaya, gunung_api_status, cache_api, token_magma, ruas_dampak, meta_dataset; view v_status_terkini :149"
+    ],
+    "migrations": [
+      "db/init/001_schema.sql (single init schema, mounted to docker-entrypoint-initdb.d, docker-compose.yml:21)"
+    ]
+  },
+  "status_data_literals": [
+    {
+      "file": "api/app/magma_client.py",
+      "line": 53,
+      "what": "LEVEL_LABELS 1-4 -> official label names (reference mapping, not a per-volcano status)",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "used only when the status endpoint gives no label (comment :51-52)"
+    },
+    {
+      "file": "etl/aoi.json",
+      "line": 1,
+      "what": "AOI list (MER, SMR) with names/kabupaten only, no status",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "no level/status fields; status shown from simpul.v_status_terkini filled by MAGMA sync (api/app/routers/gunung_api.py:43-58)"
+    }
+  ],
+  "cpd": {
+    "summary_line": "73_MohammadIzza__simpul: files=18 measured_lines=3306 duplications=0 dup_lines=0 dup_pct=0.0 errors=ecmascript:skipped1",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "docker-compose.yml",
+    "services": [
+      "db (postgis)",
+      "api",
+      "web (nginx)",
+      "etl (profile etl, offline)"
+    ],
+    "covers_all_server_parts": true
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "api/app/settings.py:11-46 pydantic BaseSettings but every field has a default (magma_app_id/secret '' :31-32, admin_token default :40); Field(ge=3.0) at :33 is a range check, not a required-setting check; no startup check stops on a missing setting (api/app/main.py:32-45)"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "api/app/magma_client.py:242-275 (_call, the only httpx request; base_url from settings.magma_base_url :237)"
+    ],
+    "single_module": "api/app/magma_client.py (MagmaClient), used by api/app/scheduler.py:24 and api/app/routers/analisis.py:241",
+    "outside_calls": []
+  },
+  "pipelines": [
+    {
+      "file": ".github/workflows/ci.yml",
+      "steps": [
+        "pip install",
+        "unittest",
+        "docker compose config",
+        "docker build -t simpul-api:ci api"
+      ],
+      "builds_or_deploys": true
+    }
+  ],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "no sentry/prometheus/opentelemetry in api/requirements.txt or code; only logging + /api/health"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Live deploy is docker compose on a host; records/results stored in PostgreSQL (api/app/db.py, analisis results to simpul tables) on named volume simpul_pgdata (docker-compose.yml:20,131). Only in-memory item is analysis job progress state.jobs (api/app/analisis.py:257), transient status, not a user record."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Queries simpul.* tables (api/app/db.py:75, api/app/routers/gunung_api.py:55, api/app/magma_client.py:284); all tables/view defined in db/init/001_schema.sql:18-209, mounted as init script docker-compose.yml:21."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No hard-coded per-volcano level: LEVEL_LABELS (api/app/magma_client.py:53-58) is a label mapping; etl/aoi.json holds names only. Web shows status from the API (web/main.js:388) and 'Status MAGMA belum tersedia' when unavailable (web/main.js:403)."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: files=18 measured_lines=3306 duplications=0 dup_pct=0.0 (< 2%). Note web/main.js (764 lines) was skipped by the CPD JS lexer (U+00B7 at line 371), so the measure covers the Python files only."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No proprietary runtime component: MapLibre + self-hosted PMTiles/Protomaps basemap with OSM attribution (web/main.js:198), PostgreSQL/PostGIS, MAGMA. Grep google|mapbox|firebase|openai|gemini|esri|arcgis|carto|maptiler|stadia|telegram|twilio|recaptcha|cloudflare|sentry|supabase|smtp over repo (excluding web/vendor): only web/nginx.conf:12 (mapbox-vector-tile MIME type) and the spec doc stating no Google Maps/Mapbox (Spesifikasi :549)."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): docker-compose.yml:8-29 db (postgis/postgis:16-3.4, volume simpul_pgdata :20), api :31-72 with DATABASE_URL ...@db:5432 (:43) and depends_on db healthy (:56-58), web nginx :74-98 proxying to api (web/nginx.conf:33,44). All runtime server-side parts started; etl is a hand-run profile (:105-106)."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "Only one init schema file db/init/001_schema.sql run at first DB start (docker-compose.yml:21); no versioned migration set. A single schema clears K2 but is not S2."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): api/app/settings.py:11-46 pydantic BaseSettings with typed fields and bounds Field(default=3.0, ge=3.0) :33 and Field(default=5, ge=1) :34; instantiated at module import api/app/main.py:19 (settings = get_settings()), so an invalid env value raises ValidationError and the API process does not start."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): api/app/magma_client.py:235-275 MagmaClient._call is the only HTTP request to MAGMA (base_url settings.magma_base_url :237, httpx.AsyncClient :262); used by api/app/scheduler.py:14,22 and routers/analisis.py. Grep for esdm/httpx/requests/urllib/fetch in api, web, etl, deploy: other hits are settings default (settings.py:30), plain source links (routers/gunung_api.py:16,50; web/main.js:403) and tests; web/nginx.conf:33,44 proxy only to own api."
+    },
+    "S5": {
+      "result": "yes",
+      "evidence": ".github/workflows/ci.yml:42-43 'Build image API: docker build -t simpul-api:ci api' builds a Docker image on push to main (:4-5). Image is built, not pushed; deploy is done by a host-side systemd timer script (deploy/auto-deploy.sh) that pulls after CI passes."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": ".github/ contains only workflows/ci.yml; no dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No metrics/tracing/error tracking: api/requirements.txt has no sentry/prometheus/opentelemetry; only logging (api/app/main.py:21-29) and /api/health."
+    }
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "BORDERLINE-S2-SINGLE: the only schema is db/init/001_schema.sql run once at DB init; S2 = no by current wording.",
+    "S5 counted on the Docker image build step in ci.yml:42-43 although the image is only built (tagged :ci) and not pushed/uploaded; the workflow is otherwise test/validate. Re-check if 'build' must produce a stored artefact.",
+    "K4: web/main.js skipped by the CPD ecmascript lexer (lexical error at line 371 col 59, U+00B7); dup_pct reflects Python only.",
+    "No PROMPT-INJECTION found; CLAUDE.md in repo is ordinary AI-assistant guidance and the spec mentions 'juri' only descriptively.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed S3:no>yes. S3 no>yes by R8: pydantic schema with bounds (settings.py:33-34) is validated at import (main.py:19) and stops startup on an invalid value, even though every setting has a default."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "team": "Velography",
+  "folder": "81_RyzzUnavailable__loka",
+  "row_original": 81,
+  "commit": "fd80961 2026-12-14 02:35:53 +0800",
+  "parts": [
+    {"path": "server.js + src/ (Express API serving cached MAGMA data) + public/ (static Leaflet PWA)", "stack": "Node.js >=26, Express 5, vanilla JS, Leaflet", "role": "fullstack", "server_side": true, "deploy_target": "Fly.io (one machine, Docker image, mounted volume loka_data at /data)", "deploy_evidence": "fly.toml:7 app, fly.toml:19-21 [mounts] /data; Dockerfile:3 FROM node:26; fly.prelive.toml (archive-mode instance, own volume)"}
+  ],
+  "user_state": [
+    {"what": "No user/operator data. Server writes only MAGMA caches (cache-gunung/status/laporan.json), MAGMA token and login-state to DATA_DIR - caches/tokens are never K1", "where_stored": "local-file", "evidence": "src/cache.js:49 tulis(dataDir, namaFile, baru); src/magma.js:93,108 login-state.json; src/simpan.js:16-21", "ephemeral_target": false},
+    {"what": "Display tier preference (per device)", "where_stored": "browser", "evidence": "public/tier.js:46 localStorage.setItem", "ephemeral_target": false}
+  ],
+  "database": {"used": false, "engine": "", "query_evidence": [], "schema_evidence": [], "migrations": []},
+  "status_data_literals": [
+    {"file": "public/gunung.js", "line": 13, "what": "LABEL_LEVEL map 1..4 -> 'Level I (Normal)'..'Level IV (Awas)': label dictionary only, not a per-volcano status", "shown_as_current": false, "fetch_overrides": true, "evidence": "public/gunung.js:12-17; per-volcano levels come from /api/status-gunung (src/app.js:166) served from MAGMA cache (server.js:47-52)"}
+  ],
+  "cpd": {"summary_line": "81_RyzzUnavailable__loka: files=33 measured_lines=8927 duplications=1 dup_lines=26 dup_pct=0.3 errors=ecmascript:skipped2", "dup_pct": 0.3, "top": ["ecmascript lines=13 tokens=105 x2: public/cari-hp.js:68; public/menu.js:625"], "vendored_or_generated_in_top": []},
+  "proprietary": [],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "server.js:23-24 missing MAGMA_APP_ID/SECRET_KEY default to ''; server.js:76-78 only logs 'kredensial belum diisi' and server still starts (app.listen server.js:80). No stop on missing setting."},
+  "magma_client": {"magma_call_sites": ["src/magma.js:114 fetch(dasar + '/api/login/stakeholder?...')", "src/magma.js:167 fetch(dasar + jalur, Bearer token)"], "single_module": "src/magma.js (header line 1: 'semua panggilan ke MAGMA lewat file ini'); server.js:14 only holds the configurable default base URL and passes it to buatMagma (server.js:33-38)", "outside_calls": []},
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "No Sentry/OpenTelemetry/Prometheus in package.json (deps: dotenv, express, leaflet) or code; only console logs and /api/health (src/app.js:151)"},
+  "mistakes_checked": {
+    "K1": {"result": "N/A", "evidence": "App keeps no user/operator data: all API routes are GET read-only from caches (src/app.js:155-168; keamanan.hanyaBaca on /api src/app.js:114). Server files are MAGMA caches/token (src/cache.js:49, src/magma.js:108), which are never K1; they also sit on a Fly volume (fly.toml:19-21)."},
+    "K2": {"result": "N/A", "evidence": "No database: package.json deps are dotenv, express, leaflet only; storage is JSON files via src/simpan.js:16-21."},
+    "K3": {"result": "no", "evidence": "Only level label dictionary public/gunung.js:12-17; per-volcano status comes from MAGMA via /api/status-gunung (src/app.js:166, server.js:47-52, src/magma.js:167). No data file of volcano levels in repo (public/ has no JSON data)."},
+    "K4": {"result": "no", "evidence": "CPD: dup_pct=0.3 (< 2.0). Top: public/cari-hp.js:68 / public/menu.js:625, 13 lines, own code."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component: basemap is OSM tiles (public/app.js:277), facilities from public Overpass API instance (public/fasilitas.js:15, open-source), KRB WMS is a configurable endpoint (src/app.js:31, public/krb.js:73), Leaflet self-served (src/app.js:117), MAGMA is a public data API."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No docker-compose/k8s/Helm file; only a single Dockerfile + fly.toml."},
+    "S2": {"result": "no", "evidence": "No database, no migrations."},
+    "S3": {"result": "no", "evidence": "server.js:23-24 credentials default to ''; server.js:76-78 only logs and continues; no startup validation that stops."},
+    "S4": {"result": "yes", "evidence": "All MAGMA HTTP calls in src/magma.js:114 (login) and src/magma.js:167 (data GET); grep of src/, public/, scripts/, server.js for esdm.go.id/MAGMA_BASE_URL/baseUrl finds only server.js:14 (configurable default URL passed to buatMagma at server.js:33-38). Frontend calls only own /api (public/app.js:1219,1248)."},
+    "S5": {"result": "no", "evidence": "No .github/workflows or other CI file in repo."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking init; only console logs and /api/health."}
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": ["fly.toml:2-4 comment says only one machine must run (data and volume not shareable) - scale limited, but only cache/token are on the volume, not user data.", "CPD skipped 2 ecmascript files (errors=ecmascript:skipped2).", "Repo CLAUDE.md / PRODUCT.md read for injection: none found."]
+}

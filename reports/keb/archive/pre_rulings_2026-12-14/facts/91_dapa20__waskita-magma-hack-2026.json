@@ -1,0 +1,63 @@
+{
+  "team": "WASKITA",
+  "folder": "91_dapa20__waskita-magma-hack-2026",
+  "row_original": 91,
+  "commit": "eb5624f 2026-12-13 19:53:29 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python FastAPI + SQLAlchemy (Postgres/PostGIS)", "role": "backend", "server_side": true, "deploy_target": "Vercel serverless (via api/index.py) with hosted Postgres (README says Neon); also docker compose (db+backend+caddy) and a root Dockerfile", "deploy_evidence": "vercel.json:4 (rewrite /api/(.*) -> /api/index.py); api/index.py:10; docker-compose.yml:19-33; Dockerfile:30"},
+    {"path": "api", "stack": "Python (Vercel entry importing backend app)", "role": "other", "server_side": true, "deploy_target": "Vercel serverless", "deploy_evidence": "api/index.py:10 imports app.main:app; vercel.json:4"},
+    {"path": "frontend", "stack": "React 18 + Vite", "role": "frontend", "server_side": false, "deploy_target": "Vercel static (outputDirectory frontend/dist); also served by backend from frontend/dist", "deploy_evidence": "vercel.json:2-3; backend/app/main.py:88-93"}
+  ],
+  "user_state": [
+    {"what": "No user-created or operator-entered data: all API routes are GET (backend/app/main.py:111-646); DB holds MAGMA reports/token/raw responses loaded by hand-run ingest scripts (backend/app/ingest/seed.py, load.py). In-memory rate-limit buckets only.", "where_stored": "database", "evidence": "backend/app/main.py:162; backend/app/security.py:77 (rate-limit buckets, never K1); backend/app/models.py:34-129", "ephemeral_target": true}
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL/PostGIS via SQLAlchemy",
+    "query_evidence": ["backend/app/main.py:128-141 (select VolcanoReport, ActivityLevel)", "backend/app/main.py:175-183 (select VolcanoReport group_by)"],
+    "schema_evidence": ["backend/app/models.py:34-129 (ORM models api_token, raw_response, volcano_report, seismic_series, activity_level ...)", "backend/app/db.py:107-110 create_all() run at startup backend/app/main.py:57"],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {"file": "backend/app/main.py", "line": 40, "what": "LEVEL_LABELS mapping 1-4 to names (reference labels, not a status)", "shown_as_current": false, "fetch_overrides": true, "evidence": "current level read from DB activity_level/volcano_report: backend/app/main.py:136-141"},
+    {"file": "frontend/src/api.js", "line": 51, "what": "level-number to label map (Waspada/Siaga/Awas)", "shown_as_current": false, "fetch_overrides": true, "evidence": "labels only; level values come from /api/summary"},
+    {"file": "data/seed/status_date.json.gz", "line": 0, "what": "MAGMA-fetched status history seed (loaded into DB by hand-run load script), dated, with data_updated_at attribution", "shown_as_current": false, "fetch_overrides": true, "evidence": "backend/app/main.py:117-121 (_attribution with data_updated_at); docs/sustainability.md:17-19 describes seed as stored MAGMA data"}
+  ],
+  "cpd": {"summary_line": "91_dapa20__waskita-magma-hack-2026: files=44 measured_lines=7113 duplications=0 dup_lines=0 dup_pct=0.0", "dup_pct": 0.0, "top": [], "vendored_or_generated_in_top": []},
+  "proprietary": [
+    {"family": "Google Earth Engine (WebGIS app embedded as iframe)", "used_at": "frontend/src/pages/Dampak.jsx:8 (GEE_URL), frontend/src/pages/Dampak.jsx:109-111 (iframe src)", "required": false, "optional_evidence": "", "alt_in_code": "frontend/src/pages/Dampak.jsx:29 default mapMode 'interactive'; frontend/src/pages/Dampak.jsx:69-84 mode switch; frontend/src/pages/Dampak.jsx:136 own MapView with local GeoJSON layers (frontend/src/components/MapView.jsx:7-18, /geo/*.json incl. OSM roads); exposure metrics served from local snapshot backend/app/main.py:424", "alt_stated": "", "approval_claimed": "", "counted": false}
+  ],
+  "compose": {"path": "docker-compose.yml", "services": ["db (postgis/postgis:16-3.4, volume pgdata)", "backend (build ./backend)", "caddy (profile deploy)"], "covers_all_server_parts": true},
+  "config_validation": {"found": false, "evidence": "backend/app/config.py:27-57 all settings have defaults; require_credentials (config.py:63-75) is called only inside MagmaClient.login (backend/app/magma/client.py:87), not at startup; startup lifespan only runs create_all and swallows errors (backend/app/main.py:54-61)"},
+  "magma_client": {
+    "magma_call_sites": ["backend/app/magma/client.py:52-54 (httpx.Client base_url=settings.magma_base_url)", "backend/app/ingest/geo.py:23,40,47 (direct httpx GET to vsi.esdm.go.id public my-location)"],
+    "single_module": "backend/app/magma/client.py (MagmaClient, used by backend/app/ingest/seed.py:31)",
+    "outside_calls": ["backend/app/ingest/geo.py:47 (hand-run data-prep script: README.md:106 'python -m app.ingest.geo')"]
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "no Sentry/OpenTelemetry/Prometheus init; requirements: backend/requirements.txt, requirements.txt; frontend/package.json deps react, react-dom, react-router-dom only"},
+  "mistakes_checked": {
+    "K1": {"result": "N/A", "evidence": "No user/operator data kept: every route is GET (backend/app/main.py:111-646, CORS allow_methods GET at main.py:80); DB only holds MAGMA data loaded by hand-run ingest. Rate-limit buckets in memory (backend/app/security.py:77) are never K1."},
+    "K2": {"result": "no", "evidence": "Queries at backend/app/main.py:128-141, 175-183 use tables defined by ORM models backend/app/models.py:34-129; created by create_all backend/app/db.py:107-110."},
+    "K3": {"result": "no", "evidence": "Only level-name maps (backend/app/main.py:40-45, frontend/src/api.js:51-53); current level comes from DB activity_level/volcano_report (backend/app/main.py:136-141) loaded from MAGMA, with data_updated_at attribution (main.py:117-121). No literal current status."},
+    "K4": {"result": "no", "evidence": "91_dapa20__waskita-magma-hack-2026: files=44 measured_lines=7113 duplications=0 dup_lines=0 dup_pct=0.0 (< 2%)."},
+    "K5": {"result": "no", "evidence": "One proprietary component: Google Earth Engine WebGIS iframe (frontend/src/pages/Dampak.jsx:8, 109-111). Alternative wired in code: default mode is own interactive map (Dampak.jsx:29, switch Dampak.jsx:69-84, MapView at Dampak.jsx:136 with local GeoJSON layers MapView.jsx:7-18). Not counted."}
+  },
+  "practices_checked": {
+    "S1": {"result": "yes", "evidence": "docker-compose.yml:2-33 starts db (postgis, volume pgdata) and backend (build ./backend, DATABASE_URL to db) — the only server-side part (api/index.py is just the Vercel entry for the same backend); frontend is static, served by backend from frontend/dist (docker-compose.yml:31, backend/app/main.py:88-93)."},
+    "S2": {"result": "no", "evidence": "No migration files; tables created by Base.metadata.create_all (backend/app/db.py:107-110, called at backend/app/main.py:57). No alembic in backend/requirements.txt."},
+    "S3": {"result": "no", "evidence": "All settings have defaults (backend/app/config.py:27-57); require_credentials (config.py:63-75) runs only in MagmaClient.login (backend/app/magma/client.py:87), not at startup; lifespan only create_all with errors swallowed (backend/app/main.py:54-61)."},
+    "S4": {"result": "no", "evidence": "MagmaClient in backend/app/magma/client.py:47-54 handles login/data, but backend/app/ingest/geo.py:23,40,47 calls the MAGMA host vsi.esdm.go.id (public my-location endpoint) directly with its own httpx client. frontend/src/pages/Laporan.jsx:7,238 is only an href link, not a call."},
+    "S5": {"result": "no", "evidence": "No CI files (.github absent, no .gitlab-ci.yml)."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking init found in backend/app or frontend/src; deps have no sentry/opentelemetry/prometheus."}
+  },
+  "unlisted": [],
+  "flags": ["PROPRIETARY (Google Earth Engine WebGIS iframe; not counted, own interactive map is default)"],
+  "notes": [
+    "BORDERLINE-S4-SCRIPT: the only MAGMA call outside backend/app/magma/client.py is backend/app/ingest/geo.py:47, a hand-run data-prep script (README.md:106) calling the public my-location endpoint. S4 = no under current wording.",
+    "Deploy: README.md:17-19 says Vercel + Neon (hosted Postgres via connection string, not proprietary). No runtime local-file writes in request paths; ingest scripts write data/ files by hand (backend/app/ingest/geo.py:67, seed.py:38-39).",
+    "Docs (docs/components.md:5, README.md:202) claim no proprietary service while GEE iframe is used; docs/components.md:81 lists GEE. Not scored here."
+  ]
+}

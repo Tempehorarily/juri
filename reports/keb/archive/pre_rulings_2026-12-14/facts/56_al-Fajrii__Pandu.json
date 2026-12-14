@@ -1,0 +1,71 @@
+{
+  "team": "Cikini",
+  "folder": "56_al-Fajrii__Pandu",
+  "row_original": 56,
+  "live_row": 55,
+  "commit": "a80e769 2026-12-13 22:03:48 +0700",
+  "parts": [
+    {"path": "src/ (Vite React PWA)", "stack": "TypeScript/React/Vite", "role": "frontend", "server_side": false, "deploy_target": "Vercel static", "deploy_evidence": "vercel.json:5 SPA rewrite to /index.html"},
+    {"path": "api/ (Vercel functions)", "stack": "TypeScript/Node serverless", "role": "backend", "server_side": true, "deploy_target": "Vercel serverless functions", "deploy_evidence": "vercel.json:3-4 rewrites to /api/*; api/health.ts:4 export GET (Vercel function style)"}
+  ],
+  "user_state": [
+    {"what": "user accounts", "where_stored": "database", "evidence": "api/_lib/auth.mjs:370 INSERT INTO users", "ephemeral_target": false},
+    {"what": "field reports (road status)", "where_stored": "database", "evidence": "api/field-reports.ts:128 INSERT INTO field_reports", "ephemeral_target": false},
+    {"what": "evacuation points / safe routes / hazard zones (operator)", "where_stored": "database", "evidence": "api/routes/_safe-routing.mjs:618, :678; api/hazard-zones.ts:186", "ephemeral_target": false},
+    {"what": "user locations (SAR tracking)", "where_stored": "database", "evidence": "api/_lib/auth.mjs:265 INSERT INTO user_locations; in-memory Map (auth.mjs:237,260) used only when DATABASE_URL is not configured (auth.mjs:248)", "ephemeral_target": true}
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL (Neon serverless driver api/_lib/db.ts:1, pg Pool api/_lib/db.mjs:1)",
+    "query_evidence": ["api/field-reports.ts:128", "api/_lib/auth.mjs:165", "api/_lib/auth.mjs:265", "api/_lib/auth.mjs:370", "api/hazard-zones.ts:186", "api/routes/_safe-routing.mjs:618", "api/routes/_safe-routing.mjs:678"],
+    "schema_evidence": ["db/schema.sql: CREATE TABLE users, hazard_zones, evacuation_points, safe_routes, field_reports, rate_limit_buckets, user_locations (all 7 tables queried in api/)"],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {"file": "src/services/magmaService.ts", "line": 183, "what": "DEFAULT_VOLCANO_STATUS alertLevel 'Level III SIAGA' (Merapi), used as initial React state src/App.tsx:77", "shown_as_current": false, "fetch_overrides": true, "evidence": "App.tsx:289-295 fetchVolcanoStatus on load replaces it; magmaService.ts:650-679 live /api/magma/status first, simulated fallback only on failure or mock mode, labelled '(Data simulasi)' magmaService.ts:599"},
+    {"file": "mocks/magma/*.json", "line": 0, "what": "MAGMA response fixtures used in mock mode (VITE_MAGMA_MOCK / MAGMA_MOCK)", "shown_as_current": false, "fetch_overrides": true, "evidence": "labelled 'Data simulasi' in UI: TacticalMap.tsx:1130, :1163, :1265; api/magma/_volcanoes.ts:48"}
+  ],
+  "cpd": {
+    "summary_line": "56_al-Fajrii__Pandu: files=100 measured_lines=20665 duplications=2 dup_lines=46 dup_pct=0.2",
+    "dup_pct": 0.2,
+    "top": ["typescript lines=19 tokens=109 x2: src/features/evacuation/schemas.ts:7; src/features/safe-routing/schemas.ts:31", "typescript lines=4 tokens=130 x2: api/field-reports.ts:149; api/field-reports.ts:162"],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "No startup check: settings read lazily per request (api/_lib/db.ts:20-21 throws inside getClient on first query; api/_lib/auth.mjs:10-19 AUTH_SECRET checked inside request path). Serverless functions, no startup routine."},
+  "magma_client": {
+    "magma_call_sites": ["api/magma/_auth.ts:56 (login fetch)", "api/magma/_auth.ts:105 (data fetch, fetchMagmaWithBearerRetry)", "callers build URLs and call fetchMagmaWithBearerRetry: api/magma/_status.ts:58,106; api/magma/_volcanoes.ts:79; api/magma/_my-location.ts:74; api/cron/sync-magma.ts:58,65"],
+    "single_module": "api/magma/_auth.ts (loginMagmaStakeholder + fetchMagmaWithBearerRetry, base URL normalizeMagmaBaseUrl :27-28)",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "grep prometheus|opentelemetry|sentry|glitchtip|crashlytics in src, api, package.json: none. api/health.ts is a health route only."},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "All user/operator data written to Postgres (api/_lib/auth.mjs:265,370; api/field-reports.ts:128; api/hazard-zones.ts:186; api/routes/_safe-routing.mjs:618,678). In-memory Map memoryLocations (api/_lib/auth.mjs:237,260) is only a fallback when DATABASE_URL is unset (auth.mjs:248); memoryBuckets (:7) is a rate-limit counter (never K1)."},
+    "K2": {"result": "no", "evidence": "db/schema.sql has CREATE TABLE for all 7 tables queried in api/ (users, hazard_zones, evacuation_points, safe_routes, field_reports, rate_limit_buckets, user_locations)."},
+    "K3": {"result": "no", "evidence": "src/services/magmaService.ts:183 'Level III SIAGA' is only the initial state (App.tsx:77) replaced by the live fetch on load (App.tsx:289-295; magmaService.ts:659-668). Simulated data is a failure/mock fallback labelled '(Data simulasi)' (magmaService.ts:599; TacticalMap.tsx:1130,1163)."},
+    "K4": {"result": "no", "evidence": "CPD: dup_pct=0.2 (< 2.0). Top: src/features/evacuation/schemas.ts:7 vs src/features/safe-routing/schemas.ts:31 (19 lines), own code."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component. Map tiles OpenFreeMap (tiles.openfreemap.org) with maplibre-gl; routing via routing.openstreetmap.de (FOSSGIS OSRM), Overpass, optional OpenRouteService (open-source service, key optional .env.example); BIG satupeta (government); Postgres via DATABASE_URL (Neon = Postgres connection string). Google Maps is only an outbound link the user opens (src/features/evacuation/maps-link.ts:48, GoogleMapsModal.tsx:251), not called at runtime."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No compose/k8s file in repo (root listing: no Dockerfile/compose)."},
+    "S2": {"result": "no", "evidence": "Only db/schema.sql (single idempotent schema file, CREATE TABLE IF NOT EXISTS); no versioned migrations."},
+    "S3": {"result": "no", "evidence": "No startup validation; env read lazily per request (api/_lib/db.ts:18-21, api/_lib/auth.mjs:9-19)."},
+    "S4": {"result": "yes", "evidence": "All own HTTP calls to MAGMA go through api/magma/_auth.ts (fetch at :56 login, :105 data in fetchMagmaWithBearerRetry :74). Other files only build endpoint URLs and call it (api/magma/_status.ts:58,106; _volcanoes.ts:79; _my-location.ts:74; api/cron/sync-magma.ts:58,65). grep vsi.esdm|magma.esdm|MAGMA_BASE_URL in src/ and api/: no other fetch; frontend calls own /api/magma/* (src/services/magmaService.ts:661,695)."},
+    "S5": {"result": "no", "evidence": "No .github/workflows or other CI file."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking init (grep sentry|opentelemetry|prometheus: none)."}
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "BORDERLINE-S2-SINGLE: the only schema artefact is db/schema.sql (one file); S2 = no under current wording.",
+    "K1 note: user locations fall back to process memory (api/_lib/auth.mjs:237) when DATABASE_URL is unset; on Vercel that would be ephemeral, but the configured path is Postgres (.env.example DATABASE_URL).",
+    "K3 note: DEFAULT_VOLCANO_STATUS (magmaService.ts:179-194) carries source 'API MAGMA Indonesia' and updatedAt=now before the first fetch resolves; fallback path is labelled simulated (belongs to I13 if anything).",
+    ".env.example sets VITE_MAGMA_MOCK=1 (mock mode labelled 'Data simulasi').",
+    "docs/AGENTS-pandu.md is the team's own AI-assistant rules file, not addressed to graders (no PROMPT-INJECTION).",
+    "Two DB helpers coexist: api/_lib/db.ts (Neon HTTP driver) and api/_lib/db.mjs (pg Pool)."
+  ]
+}

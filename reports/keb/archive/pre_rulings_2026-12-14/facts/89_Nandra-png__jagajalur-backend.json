@@ -1,0 +1,51 @@
+{
+  "team": "sunib sprint",
+  "folder": "89_Nandra-png__jagajalur-backend;89_Nandra-png__jagajalur-frontend",
+  "row_original": 89,
+  "commit": "backend afeadc6 2026-12-12 06:15:43 +0700; frontend 92d1d79 2026-12-14 00:30:58 +0700",
+  "parts": [
+    {"path": "89_Nandra-png__jagajalur-backend", "stack": "none (README.md only, 1 line '# JagaJalur Backend')", "role": "backend", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "repo holds only README.md; the Fastify + PostgreSQL API described in frontend docs/setup-and-running.md:10 is not submitted"},
+    {"path": "89_Nandra-png__jagajalur-frontend", "stack": "Next.js 16 / React 19 / TypeScript (pages + Route Handlers as BFF)", "role": "fullstack", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "no vercel.json, Dockerfile, compose or other deploy config in the repo"}
+  ],
+  "user_state": [
+    {"what": "trips, decisions, alerts, audit logs, uploaded trails (demo mode only)", "where_stored": "memory", "evidence": "frontend/src/lib/store.ts:626-635 (globalThis.__jagajalurStoreV3), store.ts:1247 store.trips.push; used only when BACKEND_URL is empty (src/lib/backend/client.ts:15-20, e.g. src/app/api/gates/[id]/trails/route.ts:51 / :67)", "ephemeral_target": false},
+    {"what": "same data in backend mode", "where_stored": "external", "evidence": "frontend/src/lib/backend/client.ts:56 fetch(`${BACKEND_URL}${path}`); .env.example BACKEND_URL=http://127.0.0.1:4000 is the documented default; backend code not submitted", "ephemeral_target": false},
+    {"what": "saved trip cards on device", "where_stored": "browser", "evidence": "frontend/src/lib/kartu-idb.ts (IndexedDB via idb, per-device by design)", "ephemeral_target": false}
+  ],
+  "database": {"used": false, "engine": "PostgreSQL per docs (backend not submitted)", "query_evidence": [], "schema_evidence": ["no SQL, ORM model or migration in either submitted repo; the frontend talks only HTTP to BACKEND_URL"], "migrations": []},
+  "status_data_literals": [
+    {"file": "89_Nandra-png__jagajalur-frontend/src/lib/store.ts", "line": 176, "what": "seed gate SMR (G. Semeru) level: 3, plus EXTRA_GATES levels 1/2 at store.ts:94-116", "shown_as_current": false, "fetch_overrides": true, "evidence": "used only in demo mode (BACKEND_URL empty); the board labels it 'Data contoh · bukan data MAGMA' (src/app/papan/[gateId]/GateBoardClient.tsx:371-372) and the gate picker marks 'uji = data contoh' (src/components/domain/PilihGerbang.tsx:520); with BACKEND_URL set the pages read the API (src/app/papan/[gateId]/page.tsx:26)"}
+  ],
+  "cpd": {"summary_line": "89_Nandra-png__jagajalur-backend: files=82 measured_lines=12162 duplications=1 dup_lines=30 dup_pct=0.2", "dup_pct": 0.2, "top": ["typescript lines=15 tokens=151 x2: frontend/src/lib/store.ts:812; frontend/src/lib/store.ts:858"], "vendored_or_generated_in_top": []},
+  "proprietary": [],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "required secrets are checked lazily on use: src/lib/session.ts:20-26 getSecret() and src/lib/crypto.ts:7-14 getKeyMaterial() throw when called during a request; no instrumentation.ts or startup hook runs them"},
+  "magma_client": {"magma_call_sites": [], "single_module": "", "outside_calls": []},
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "no Sentry/OpenTelemetry/Prometheus import in package.json or src"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "The in-memory store (src/lib/store.ts:626-635, globalThis) is the documented demo mode used only when BACKEND_URL is empty (src/lib/backend/client.ts:15-20; docs/setup-and-running.md:9-12); with BACKEND_URL set (the .env.example default) every write goes to the external API (client.ts:56; e.g. trails/route.ts:51-52). Deploy target unknown. Where the missing backend stores data cannot be checked."},
+    "K2": {"result": "UNVERIFIABLE", "evidence": "No submitted code queries a database: the frontend only calls BACKEND_URL over HTTP; the Fastify + PostgreSQL backend (docs/setup-and-running.md:10) is not in the backend repo (README only). BORDERLINE-K2-GITIGNORED."},
+    "K3": {"result": "no", "evidence": "Level literals in src/lib/store.ts:176 and :94-116 are demo seed shown only when BACKEND_URL is empty, labelled 'Data contoh · bukan data MAGMA' (GateBoardClient.tsx:371-372) and 'uji = data contoh' (PilihGerbang.tsx:520); backend mode reads the API (papan/[gateId]/page.tsx:26)."},
+    "K4": {"result": "no", "evidence": "CPD: dup_pct=0.2 (<2.0); one duplication, 15 lines within src/lib/store.ts:812 and :858 (own code)."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component: maps are maplibre-gl (open source) with tiles.openfreemap.org, EOX s2maps and s3.amazonaws.com public terrain tiles (src/middleware.ts:19, PetaNyata.tsx:126); next/font/google fonts are not counted."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No compose/k8s file in either repo."},
+    "S2": {"result": "no", "evidence": "No migration files in the submitted source."},
+    "S3": {"result": "no", "evidence": "Secret checks (session.ts:21-26, crypto.ts:8-14) throw only when a request first needs the key; no startup validation (no instrumentation.ts, no env schema run at boot)."},
+    "S4": {"result": "no", "evidence": "grep for vsi.esdm.go.id / magma.esdm.go.id over both repos: no hits; the submitted code makes no MAGMA call (the backend that would is not submitted)."},
+    "S5": {"result": "no", "evidence": "No .github/workflows or other CI file in either repo."},
+    "S6": {"result": "no", "evidence": "No dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking dependency or init (package.json dependencies: idb, lucide-react, maplibre-contour, maplibre-gl, next, qrcode, react, react-dom, zod)."}
+  },
+  "unlisted": [],
+  "flags": ["PARTIAL-SOURCE"],
+  "notes": [
+    "Backend repo holds only a 1-line README; the docs describe a Fastify + PostgreSQL API that was not submitted. Scored on the frontend that is there.",
+    "BORDERLINE-K2-GITIGNORED: the database code and schema are missing because the backend was not submitted.",
+    "No MAGMA call exists in the submitted source; S4 cannot be earned.",
+    "Parts and doc map taken from reports/facts and reports/dok/facts only as a map; every item re-checked here."
+  ]
+}

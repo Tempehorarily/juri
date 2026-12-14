@@ -1,0 +1,161 @@
+{
+  "team": "Rintis Kode",
+  "folder": "3_akhdansh1__siagamagma",
+  "row_original": 3,
+  "commit": "042f769 2026-12-13 08:17:15 +0700",
+  "parts": [
+    {
+      "path": "backend",
+      "stack": "Python 3.12 FastAPI + httpx + pydantic-settings",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "self-hosted machine (Docker image possible; demo exposed via Tailscale Funnel)",
+      "deploy_evidence": "backend/Dockerfile:1-13; README.md:50-56 (tailscale funnel to 127.0.0.1:18100); docs/DOKUMENTASI.md:75"
+    },
+    {
+      "path": "android",
+      "stack": "Kotlin + Jetpack Compose, Retrofit, osmdroid",
+      "role": "mobile",
+      "server_side": false,
+      "deploy_target": "APK (Android device)",
+      "deploy_evidence": "android/app/build.gradle.kts:26-27 (BASE_URL from SIAGA_BASE_URL); docs/DOKUMENTASI.md:75"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "MAGMA token + last login attempt (token store, not user data)",
+      "where_stored": "local-file",
+      "evidence": "backend/app/magma_client.py:36-64; backend/Dockerfile:7-8",
+      "ephemeral_target": false
+    },
+    {
+      "what": "per-IP rate-limit counters (never K1)",
+      "where_stored": "memory",
+      "evidence": "backend/app/main.py:68",
+      "ephemeral_target": false
+    },
+    {
+      "what": "TTL caches of MAGMA data (never K1)",
+      "where_stored": "memory",
+      "evidence": "backend/app/main.py:51-53; backend/app/cache.py",
+      "ephemeral_target": false
+    },
+    {
+      "what": "user's own settings (notifications, radius, last location, known statuses) per device",
+      "where_stored": "device",
+      "evidence": "android/app/src/main/java/id/siagamagma/data/SettingsStore.kt:18-34",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": false,
+    "engine": "",
+    "query_evidence": [],
+    "schema_evidence": [],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "backend/app/sample_data/volcano_list.json",
+      "line": 12,
+      "what": "ga_status levels in sample responses copied from MAGMA docs (mock mode, default MAGMA_MODE=mock)",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "Mock mode only (backend/app/config.py:13, backend/app/main.py:55 picks LiveSource when live); responses carry is_sample + SAMPLE_SOURCE 'DATA CONTOH ... bukan data terkini' (backend/app/schemas.py:15, backend/app/routers/disaster.py:41-42); app shows banner 'Data contoh, bukan data resmi terkini' (android/.../ui/components/Components.kt:259-263, used HomeScreen.kt:98, VolcanoScreens.kt:164,213). .env.example:5 says live is required for demo."
+    }
+  ],
+  "cpd": {
+    "summary_line": "3_akhdansh1__siagamagma: files=37 measured_lines=4127 duplications=0 dup_lines=0 dup_pct=0.0",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "backend/app/config.py:9-56 pydantic BaseSettings: MAGMA_MODE Literal['mock','live'] (line 13), field validator raises on TTL < 30 (lines 40-45), model_validator raises 'MAGMA_MODE=live butuh MAGMA_APP_ID dan MAGMA_SECRET_KEY di .env' when live creds missing (lines 52-56); run at startup by create_app -> get_settings() (backend/app/main.py:45), the uvicorn factory in backend/Dockerfile:13"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "backend/app/magma_client.py:74 (httpx.AsyncClient base_url=settings.magma_base_url)",
+      "backend/app/magma_client.py:125 (login POST)",
+      "backend/app/magma_client.py:162 (GET with Bearer)",
+      "backend/app/magma_client.py:182 (public GET)"
+    ],
+    "single_module": "backend/app/magma_client.py (MagmaClient); callers backend/app/sources.py:36-59 use only self.client.get/get_public; endpoints in backend/app/endpoints.py",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "No Sentry/OpenTelemetry/Prometheus/Crashlytics in backend/requirements.txt or android/app/build.gradle.kts:85-108; only logging and /health (main.py:86)"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No user-created records on the server: token store (magma_client.py:36-64, token = excluded), rate-limit counters (main.py:68) and TTL caches (main.py:51-53) are never K1 (R11). User settings are per-device in Android DataStore (SettingsStore.kt:18-34)."
+    },
+    "K2": {
+      "result": "N/A",
+      "evidence": "No database: requirements.txt has fastapi/uvicorn/httpx/pydantic only; no SQL/ORM usage in backend/app."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Level literals only in backend/app/sample_data/*.json used by MockSource (sources.py:66-70, is_sample=True). Every response in mock mode has is_sample and source replaced by 'DATA CONTOH dari dokumentasi API — bukan data terkini MAGMA Indonesia, PVMBG' (schemas.py:15, routers/disaster.py:39-42); main screen shows banner 'Data contoh, bukan data resmi terkini' (Components.kt:259-263, HomeScreen.kt:98, VolcanoScreens.kt:164,213, MapScreen.kt:98); notifications prefixed '[DATA CONTOH]' (StatusCheckWorker.kt:42). Not credited to MAGMA as live. Live mode replaces with MAGMA fetches (main.py:55)."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: files=37 measured_lines=4127 duplications=0 dup_pct=0.0 (< 2%)."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No proprietary runtime component: osmdroid with OSM MAPNIK tiles (MapScreen.kt:45,62); grep of android/app/src/main *.kt for googleapis/mapbox/arcgis/esri/carto/maptiler/firebase/gemini/openai/onesignal: none; no firebase/google/maps in android/app/build.gradle.kts; backend requirements fastapi/uvicorn/httpx/pydantic only. MAGMA is a public government API (not counted)."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No docker-compose/k8s/Helm file in the repo (find for *compose* / *.yaml returned nothing); only backend/Dockerfile:1-13, a single Dockerfile."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No database, no migrations."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): backend/app/config.py:9-56 pydantic BaseSettings: magma_mode Literal['mock','live'] (:13), TTL field_validator raises ValueError (:40-45), model_validator raises 'MAGMA_MODE=live butuh MAGMA_APP_ID dan MAGMA_SECRET_KEY di .env' (:52-56). Runs at startup: create_app calls get_settings() (backend/app/main.py:45), the uvicorn --factory entry (backend/Dockerfile:13), so a ValidationError stops startup with the message (R8)."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA HTTP calls in backend/app/magma_client.py (httpx.AsyncClient base_url=settings.magma_base_url :74-75; login, get, get_public). grep for esdm.go.id / magma_base_url / httpx in own .py/.kt: other hits are config default (config.py:16), path constants (endpoints.py:4), attribution strings (schemas.py:10-15), share links in Android (VolcanoScreens.kt:321, EventsScreen.kt:235, AboutScreen.kt:127) and tests. sources.py:36-58 calls only self.client.get/get_public. Android calls only the own backend."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/workflows or other CI file in repo."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No metrics/tracing/error tracking; only logging (main.py:19) and /health (main.py:86)."
+    }
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "Default MAGMA_MODE is mock (config.py:13, .env.example:5); the Dockerfile does not set live mode, so live mode depends on env at deploy. Labelled sample data, so not K3.",
+    "Backend demo runs on a team member's desktop via Tailscale Funnel (README.md:50-56); no deploy config beyond Dockerfile. Not scored here.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. No item changed. | K3 borderline for Toni: in mock mode (the default, MAGMA_MODE=mock, config.py:13) SourceFooter also shows 'Diperbarui <server fetch time>' (Components.kt:250, routers/disaster.py:35), i.e. a current-time stamp, but on the same footer the source line reads 'DATA CONTOH ... bukan data terkini' and a sample banner is shown on every main screen, so it is not presented as current; kept no."
+  ]
+}

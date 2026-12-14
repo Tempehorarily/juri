@@ -1,0 +1,199 @@
+{
+  "team": "Conding",
+  "folder": "59_esuuun__magma-conding",
+  "row_original": 59,
+  "commit": "5e97558 2026-12-13 22:52:41 +0700",
+  "parts": [
+    {
+      "path": "apps/server (+ api/index.mjs wrapper)",
+      "stack": "Node 24, TypeScript, Express, SQLite (node:sqlite)",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "Vercel serverless function (live app, README.md:9,44); alternative config: Render docker with persistent disk",
+      "deploy_evidence": "vercel.json:5-8 (functions api/index.mjs), api/index.mjs:1 re-exports apps/server/dist/app.js; config.ts:32 SQLITE_PATH defaults to /tmp/garis.sqlite on Vercel; alternative render.yaml:3-9 (runtime docker, disk mountPath /app/data) + Dockerfile; Procfile api/worker"
+    },
+    {
+      "path": "apps/web",
+      "stack": "React 19 + Vite, MapLibre",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "Vercel static (vercel.json outputDirectory apps/web/dist)",
+      "deploy_evidence": "vercel.json:4-5"
+    },
+    {
+      "path": "packages/core",
+      "stack": "TypeScript shared library (zod)",
+      "role": "other",
+      "server_side": false,
+      "deploy_target": "bundled into server and web",
+      "deploy_evidence": "package.json workspaces"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "bookings + booking_permits (hiker bookings from /pesan and partner API)",
+      "where_stored": "sqlite-file",
+      "evidence": "apps/server/src/services/bookingService.ts:76; recallService.ts:23; db/database.ts:9",
+      "ephemeral_target": true
+    },
+    {
+      "what": "manager_acks (operator-signed read receipts / permit decisions)",
+      "where_stored": "sqlite-file",
+      "evidence": "apps/server/src/services/governanceService.ts:91",
+      "ephemeral_target": true
+    },
+    {
+      "what": "reread_responses (hiker accept/cancel answers)",
+      "where_stored": "sqlite-file",
+      "evidence": "apps/server/src/routes/reread.ts:141; recallService.ts:87",
+      "ephemeral_target": true
+    },
+    {
+      "what": "managers (accounts, seeded), manifest_exports, recalls",
+      "where_stored": "sqlite-file",
+      "evidence": "apps/server/src/db/database.ts:150-260",
+      "ephemeral_target": true
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "SQLite (node:sqlite DatabaseSync)",
+    "query_evidence": [
+      "apps/server/src/services/bookingService.ts:76",
+      "apps/server/src/services/governanceService.ts:91",
+      "apps/server/src/routes/reread.ts:141"
+    ],
+    "schema_evidence": [
+      "apps/server/src/db/database.ts:14-283 CREATE TABLE IF NOT EXISTS for all tables used (bookings, manager_acks, reread_responses, rec_versions, ...)"
+    ],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "apps/server/src/services/magmaSnapshot.ts",
+      "line": 3,
+      "what": "SNAPSHOT_VARS: volcano status levels + recommendations, SNAPSHOT_AT 2026-12-13",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "used only in catch branch of pollVarOnce (workerEngine.ts:110-124) when ARCHIVE_FALLBACK is on; time kept as SNAPSHOT_AT (workerEngine.ts:127); README.md:84 ARSIP banner. Failure fallback, belongs to I13, not K3"
+    },
+    {
+      "file": "apps/server/src/db/seed.ts",
+      "line": 84,
+      "what": "volcanoes seeded with level 0 'Belum ada data MAGMA' (no level literal)",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "seed.ts:84-87; workerEngine.ts:142-146 updates level from MAGMA"
+    },
+    {
+      "file": "apps/web/src/pages/ReplayPage.tsx",
+      "line": 32,
+      "what": "Marapi Jan 2024 replay (3 km -> 4.5 km)",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "labelled 'Replay Arsip Marapi Jan 2024' and ARSIP banner (ReplayPage.tsx:32-37), manager-triggered (manager.ts:249), not main path"
+    }
+  ],
+  "cpd": {
+    "summary_line": "59_esuuun__magma-conding: files=65 measured_lines=7354 duplications=5 dup_lines=50 dup_pct=0.7",
+    "dup_pct": 0.7,
+    "top": [
+      "apps/server/src/db/database.ts:173/209/253 (6 lines x3)",
+      "apps/server/src/routes/reread.ts:137 ~ services/recallService.ts:83 (6 lines)",
+      "apps/server/src/db/database.ts:52 ~ :69 (5 lines)"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "apps/server/src/config.ts:21-56 zod envSchema with required MAGMA_APP_ID, MAGMA_SECRET_KEY (min 1), TOKEN_ENC_KEY (length 64), JWT_SECRET (min 16); safeParse at :48, on failure throws (Vercel) or console.error + process.exit(1) (:49-56). Runs at import: api.ts:2, app.ts:7 (and app imported by api/index.mjs:1)"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "apps/server/src/services/magmaClient.ts:66-70 (login)",
+      "apps/server/src/services/magmaClient.ts:141 (data endpoints, magmaClient object :159-164)",
+      "apps/server/src/routes/tilesHealth.ts:50,59 (server-side WMS tile proxy, ignored as WMS tiles)",
+      "scripts/magma-token.mjs:14-17 (hand-run login script)"
+    ],
+    "single_module": "apps/server/src/services/magmaClient.ts",
+    "outside_calls": [
+      "scripts/magma-token.mjs:14-17 (POST /api/login/stakeholder, hand-run by `npm run magma:token`, README.md:80)"
+    ]
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "grep for sentry/opentelemetry/prom-client/metrics in apps, packages, api: no hits; only console logging and /api/health"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Live app is Vercel (README.md:9,44; vercel.json:6-13 function api/index.mjs). On Vercel SQLITE_PATH defaults to /tmp/garis.sqlite (apps/server/src/config.ts:36); user bookings are written there (apps/server/src/services/bookingService.ts:76 INSERT INTO bookings). README.md:86 admits bookings and signatures can be lost. render.yaml/Dockerfile persistent disk is a non-live alternative path, does not count (R11)."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "db/database.ts:14-283 CREATE TABLE IF NOT EXISTS for every table queried (bookings, manager_acks, reread_responses, etc.)"
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Hard-coded SNAPSHOT_VARS (apps/server/src/services/magmaSnapshot.ts) used only as fallback (workerEngine.ts:114-126) which sets data_mode='archive'; apps/web/src/components/ArchiveBanner.tsx:20-25 shows 'ARSIP: API MAGMA tidak tersambung ... bukan data terkini' on every page (App.tsx:50) when data_mode is archive (served via tilesHealth.ts:32). Labelled fallback stays no."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: dup_pct=0.7 (< 2%); top duplication database.ts:173/209/253, own code, no vendored/generated files"
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No proprietary runtime component: map style is OpenFreeMap (apps/web/src/components/RouteMap.tsx:108); grep for arcgis/carto/mapbox/googleapis/maptiler/firebase/openai/smtp in apps and packages found nothing else. Vercel is hosting only."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No docker-compose/compose/k8s/Helm file in the repo (only Dockerfile, render.yaml, Procfile)."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No migration files; schema is one CREATE TABLE IF NOT EXISTS block run at startup (db/database.ts:14-283)"
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): apps/server/src/config.ts:21-46 zod envSchema (MAGMA_APP_ID/MAGMA_SECRET_KEY min(1), TOKEN_ENC_KEY length 64, JWT_SECRET min 16); config.ts:48-56 safeParse, on failure throws 'Invalid environment configuration' (Vercel) or console.error + process.exit(1); imported at startup by apps/server/src/app.ts:7 (api/index.mjs:1 imports app)."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA API calls of the running app are in apps/server/src/services/magmaClient.ts:66-70 (login) and :141 (data endpoints). Other hits ignored: scripts/magma-token.mjs (hand-run `npm run magma:token`, R1); apps/server/src/routes/tilesHealth.ts:50,59 proxies the public WMS /api/public/geohazard/map-layer/wms GetMap (R3). Web app calls only own /api routes (apps/web/src/lib.ts:56)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/workflows or other CI file in repo"
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config"
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OpenTelemetry/Prometheus init; only console logs and health route (tilesHealth.ts)"
+    }
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "K1 dual target: live app on Vercel uses /tmp SQLite (ephemeral); repo also ships render.yaml:3-9 (docker runtime, 1 GB disk at /app/data, SQLITE_PATH /app/data/garis.sqlite) and README.md:86 points to Dockerfile/render.yaml for persistent data. K1 decided by the target the repo names as its deployment (Vercel). If the juror rules that a shipped persistent-disk config clears K1, K1 becomes no (score +1).",
+    "BORDERLINE-S2-SINGLE: the only schema is one CREATE TABLE IF NOT EXISTS block run at start (db/database.ts:14-283).",
+    "BORDERLINE-S4-SCRIPT: the only MAGMA call outside services/magmaClient.ts is the hand-run token script scripts/magma-token.mjs:14-17 (npm run magma:token). The server-side WMS tile proxy tilesHealth.ts:50,59 (/api/public/geohazard/map-layer/wms) was ignored as a WMS tile fetch; if scripts are excluded, S4 depends on that WMS reading (S4 yes if WMS proxy ignored).",
+    "CCTV image URLs come from the MAGMA visual endpoint via magmaClient and are shown as images; no hard-coded fetch of MAGMA asset files in own code.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed S4:no>yes. S4 no->yes: only outside calls were the hand-run token script (ignored by R1) and the public WMS proxy (ignored by R3)."
+  ]
+}

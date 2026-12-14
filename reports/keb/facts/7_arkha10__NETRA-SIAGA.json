@@ -1,0 +1,187 @@
+{
+  "team": "你承諾的免費資料在哪裡",
+  "folder": "7_arkha10__NETRA-SIAGA",
+  "row_original": 7,
+  "live_row": 7,
+  "commit": "23bb0bc 2026-12-13 15:54:08 +0700",
+  "parts": [
+    {
+      "path": "services/api",
+      "stack": "Python FastAPI + SQLAlchemy async + Alembic",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "VPS via docker compose (postgres+valkey+api+caddy)",
+      "deploy_evidence": "infra/docker-compose.yml:1, infra/Dockerfile.api:29, infra/scripts/deploy.sh:13-14"
+    },
+    {
+      "path": "apps/mobile",
+      "stack": "Flutter (Riverpod, dio, sqlite3)",
+      "role": "mobile",
+      "server_side": false,
+      "deploy_target": "APK (release/app-release.apk)",
+      "deploy_evidence": "release/app-release.apk (committed build)"
+    },
+    {
+      "path": "packages/api_contracts",
+      "stack": "Dart package (shared models)",
+      "role": "other",
+      "server_side": false,
+      "deploy_target": "library",
+      "deploy_evidence": "apps/mobile/pubspec.yaml api_contracts path dependency"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "users, SOS requests, dispatch assignments, communities, training records, audit logs",
+      "where_stored": "database",
+      "evidence": "services/api/app/api/v1/sos.py:167 db.add(req); infra/docker-compose.yml postgres service with postgres_data volume",
+      "ephemeral_target": false
+    },
+    {
+      "what": "cache, rate-limit windows, MAGMA tokens (Valkey or in-memory fallback)",
+      "where_stored": "memory",
+      "evidence": "services/api/app/core/cache.py:44 (InMemoryTTLCache, cache only - never K1)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "open WebSocket connections per user",
+      "where_stored": "memory",
+      "evidence": "services/api/app/services/notifications/ws_manager.py:34 (connections, not user data)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "mobile local settings/offline data",
+      "where_stored": "device",
+      "evidence": "apps/mobile/lib/core/offline/offline_store.dart:23,37 (sqlite on device, CREATE TABLE settings)",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL/PostGIS (SQLite default in dev) via SQLAlchemy ORM",
+    "query_evidence": [
+      "services/api/app/api/v1/sos.py:127 select(EmergencyRequest)",
+      "services/api/app/api/v1/sos.py:135 select(CommunityMembership)",
+      "services/api/app/api/v1/sos.py:19-31 imports ORM models from app.models.dispatch / app.models.identity"
+    ],
+    "schema_evidence": [
+      "services/api/alembic/versions/0001_initial_netra_siaga.py:24-27 only imports app.models and calls Base.metadata.create_all; it defines no tables itself (only PostGIS index DDL at :31-50)",
+      "services/api/app/db/base.py:10 Base is an empty DeclarativeBase",
+      "package app.models is NOT in the repo (git ls-files shows no services/api/app/models/); .gitignore:35 'models/' would exclude it",
+      "repo-wide grep for CREATE TABLE|mapped_column|Column( finds no server table definitions (only the mobile device table at offline_store.dart:37 and Flutter Column widgets)"
+    ],
+    "migrations": [
+      "services/api/alembic/versions/0001_initial_netra_siaga.py (create_all wrapper over missing models + indexes)"
+    ]
+  },
+  "status_data_literals": [],
+  "cpd": {
+    "summary_line": "7_arkha10__NETRA-SIAGA: files=97 measured_lines=12431 duplications=4 dup_lines=166 dup_pct=1.3",
+    "dup_pct": 1.3,
+    "top": [
+      "dart 25 lines: voice_onboarding_screen.dart:84 / voice_shell_screen.dart:80",
+      "python 23 lines: auth.py:209 / auth.py:269",
+      "dart 18 lines: route_screens.dart:163 / training_screens.dart:198",
+      "python 17 lines: community.py:304 / community.py:356"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "infra/docker-compose.yml",
+    "services": [
+      "postgres (postgis)",
+      "valkey",
+      "api",
+      "caddy",
+      "llama-server (profile ai, optional)",
+      "ntfy (profile push, optional)"
+    ],
+    "covers_all_server_parts": true
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "services/api/app/core/config.py:76-79 validate_production_safety raises ValueError('JWT_SECRET must be a random string >= 32 chars in production.') when APP_ENV=production and JWT_SECRET is the default/short; called at startup services/api/app/main.py:32 inside create_app, which runs at import main.py:126. Scope: only JWT_SECRET and only in production; other settings have defaults (config.py:18-50)."
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "services/api/app/services/magma/token_provider.py:110 (login/stakeholder)",
+      "services/api/app/services/magma/client.py:306 (data endpoints)"
+    ],
+    "single_module": "services/api/app/services/magma/ (MagmaService + MagmaTokenProvider)",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "Only an in-process counter dict for MAGMA calls (services/api/app/services/magma/client.py:102) returned as JSON by a coordinator-auth route services/api/app/api/v1/magma.py:132-142. No Prometheus/OpenTelemetry/Sentry or other monitoring integration in pyproject.toml or code."
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Records (users, SOS, communities, training) go to PostgreSQL via SQLAlchemy (services/api/app/api/v1/sos.py:167 db.add); live deploy is VPS compose with postgres named volume (infra/docker-compose.yml:10, :105). In-memory items are cache/rate limits/WS connections only."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "R12 (Toni 14 Dec 2026): the missing models/ (gitignored, .gitignore:35) is the same root cause as Implementasi I20, not deducted again here (low-overlap rule)."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No hard-coded volcano level literals: grep of services/api/app and apps/mobile/lib for normal/waspada/siaga/awas status values finds none outside the app name; status comes from MAGMA (client.py:306, mapped at client.py:422 from ga_status); stale fallback at client.py:208 is a DB cache of real fetched data, not literals."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: 7_arkha10__NETRA-SIAGA: files=97 measured_lines=12431 duplications=4 dup_lines=166 dup_pct=1.3 (< 2.0). Top: voice_onboarding_screen.dart:84 / voice_shell_screen.dart:80 (own code, 25 lines); no vendored/generated file in top."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No proprietary runtime component: services/api/pyproject.toml deps are OSS; AI is self-hosted llama.cpp with configurable base URL (config.py:38-39, optional, ai_enabled False); push via self-hosted ntfy (config.py:44-45, optional); grep of apps/mobile/lib and pubspec.yaml for firebase/google/mapbox/arcgis/openai/gemini/TileLayer/urlTemplate finds nothing."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): infra/docker-compose.yml:2 postgres (postgis, volume :10), :19 valkey, :31 api (DATABASE_URL to postgres service at :40, VALKEY_URL :41, depends_on :42-46), :50 caddy. API is the only server-side part; its DB server is started and wired."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "services/api/alembic/versions/0001_initial_netra_siaga.py:24-27 is a single Alembic revision that only calls Base.metadata.create_all on the missing app.models package; it contains no table definitions (only index DDL at :31-50), so there are no versioned migrations for the tables the app uses."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): services/api/app/core/config.py:76-79 validate_production_safety raises ValueError('JWT_SECRET must be a random string >= 32 chars in production.'); called at startup in create_app services/api/app/main.py:32, run at import main.py:126 (uvicorn app.main:app, infra/Dockerfile.api CMD); compose sets APP_ENV=production (infra/docker-compose.yml:39). Pydantic BaseSettings (config.py:8) also rejects invalid typed values at startup."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA calls in services/api/app/services/magma/: token_provider.py:110 (login/stakeholder) and client.py:306 (data endpoints). Grep for esdm.go.id / magma_base_url over .py/.dart/.sh/.yml/.json finds only config.py:29 (setting), client.py:115 (WMS URL, ignored R3) and a test. Mobile (apps/mobile/lib) has no MAGMA URL; it calls the own backend via http_api_client.dart:20-22."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No CI workflow files (.github/ absent, no .gitlab-ci.yml). infra/scripts/deploy.sh is a manual script, not a pipeline."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate.json in the repo."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "Only in-process MAGMA counters (services/api/app/services/magma/client.py:102) returned as JSON by services/api/app/api/v1/magma.py:132-142 behind coordinator auth; no Prometheus/OpenTelemetry/Sentry init and none in pyproject.toml:6-20. Treated as a status route, not a monitoring integration (borderline, see notes)."
+    }
+  },
+  "unlisted": [],
+  "flags": [
+    "PARTIAL-SOURCE"
+  ],
+  "notes": [
+    "PARTIAL-SOURCE: services/api/app/models/ (all SQLAlchemy models) is not in the repo; root .gitignore:35 'models/' (intended for AI weights) also ignores it. This drives K2=yes and S2=no; Toni may want to rule whether an accidentally gitignored model package counts as missing schema (it is in any case what was submitted).",
+    "S7 borderline: /magma/metrics (api/v1/magma.py:132) exposes 3 in-process counters for MAGMA calls as JSON; scored no because it is not a metrics/tracing/error-tracking integration. Hand-check suggested.",
+    "S3 borderline-narrow: startup check covers only JWT_SECRET in production.",
+    "App URL cell for this row says 'Juri Konten' (known special row).",
+    "Main session: K2 set to no by ruling R12.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. "
+  ]
+}

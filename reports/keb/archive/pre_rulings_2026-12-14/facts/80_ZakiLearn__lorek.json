@@ -1,0 +1,69 @@
+{
+  "team": "tunggu deadline aja",
+  "folder": "80_ZakiLearn__lorek",
+  "row_original": 80,
+  "live_row": 79,
+  "commit": "228547e 2026-12-13 23:40:51 +0700",
+  "parts": [
+    {"path": "api/", "stack": "Python FastAPI + SQLAlchemy", "role": "backend", "server_side": true, "deploy_target": "Vercel serverless function", "deploy_evidence": "vercel.json:6-9 (functions api/index.py), vercel.json:12-15 rewrite /api/* -> /api/index.py"},
+    {"path": "frontend/", "stack": "React + Vite + TypeScript + Leaflet", "role": "frontend", "server_side": false, "deploy_target": "Vercel static", "deploy_evidence": "vercel.json:3-4 buildCommand/outputDirectory frontend/dist"},
+    {"path": "scripts/", "stack": "Python (hand-run data prep/seed scripts)", "role": "other", "server_side": false, "deploy_target": "not deployed", "deploy_evidence": "vercel.json:8 excludeFiles scripts/**"}
+  ],
+  "user_state": [
+    {"what": "admin-managed evacuation points", "where_stored": "database", "evidence": "api/routers/admin_evacuation.py:59-60 db.add/commit via get_db (Postgres, api/core/db.py:14 DATABASE_URL)", "ephemeral_target": false},
+    {"what": "admin user accounts", "where_stored": "database", "evidence": "api/core/auth.py:60 SQLAlchemyUserDatabase(session, User)", "ephemeral_target": false},
+    {"what": "login rate-limit counters (not user data, never K1)", "where_stored": "memory", "evidence": "api/core/auth.py:21 _login_attempts", "ephemeral_target": true}
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL (Neon) via SQLAlchemy connection string",
+    "query_evidence": ["api/routers/admin_evacuation.py:59 db.add(row)", "api/services/cache_service.py:24 db.get(MagmaCache, ...)", "api/adapters/magma_adapter.py:84 db.get(MagmaToken, 1)"],
+    "schema_evidence": ["api/models/db_models.py:22-106 ORM models for villages, evacuation_points, users, magma_cache, magma_token", "scripts/init_db.py:23 Base.metadata.create_all"],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {"file": "api/adapters/fixtures/mock_events.json", "line": 40, "what": "volcano status_resmi 'Level III (Siaga)' etc. in mock fixture", "shown_as_current": false, "fetch_overrides": true, "evidence": "loaded only when USE_MOCK_MAGMA is true (api/adapters/magma_adapter.py:319-320, api/services/cache_service.py:20-22); default False api/core/config.py:24 and .env.example USE_MOCK_MAGMA=false; live path fetches MAGMA /api/v2/volcano/list (magma_adapter.py:323-335)"}
+  ],
+  "cpd": {
+    "summary_line": "80_ZakiLearn__lorek: files=43 measured_lines=7338 duplications=1 dup_lines=36 dup_pct=0.5",
+    "dup_pct": 0.5,
+    "top": ["python lines=18 tokens=119 x2: api/routers/admin_evacuation.py:20; api/routers/evacuation.py:36"],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "api/core/config.py:16-24 pydantic BaseSettings but every field has a default (DATABASE_URL '' , JWT_SECRET default, MAGMA_APP_ID ''); api/core/db.py:14 falls back to sqlite memory; MAGMA creds checked only per request in magma_adapter.py:94-95; scripts/init_db.py:19-20 check is in a hand-run script"},
+  "magma_client": {
+    "magma_call_sites": ["api/adapters/magma_adapter.py:98 login", "api/adapters/magma_adapter.py:143 data GET", "scripts/fetch_krb.py:81 GET public geohazard/my-location (hand-run script)"],
+    "single_module": "api/adapters/magma_adapter.py (runtime)",
+    "outside_calls": ["scripts/fetch_krb.py:81 (hand-run one-shot KRB fetcher, own httpx client)"]
+  },
+  "pipelines": [
+    {"file": ".github/workflows/ci.yml", "steps": ["gitleaks secret scan", "pytest + pip-audit", "frontend npm ci && npm run build (no artifact upload, no deploy)"], "builds_or_deploys": false}
+  ],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "no Sentry/OpenTelemetry/Prometheus in requirements.txt or frontend/package.json; only logging"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "User/operator data (evacuation points, admin accounts) stored in Postgres: api/routers/admin_evacuation.py:59-60, api/core/auth.py:60. Only in-memory state is the login rate-limit counter (api/core/auth.py:21), which is never K1."},
+    "K2": {"result": "no", "evidence": "DB queried (admin_evacuation.py:59, cache_service.py:24, magma_adapter.py:84); ORM models define all 5 tables in api/models/db_models.py:22-106, created by scripts/init_db.py:23 create_all."},
+    "K3": {"result": "no", "evidence": "Only status literals are in api/adapters/fixtures/mock_events.json:40,55,70, used only when USE_MOCK_MAGMA=true (magma_adapter.py:319-320); default False (config.py:24, .env.example). Live path fetches MAGMA volcano list/status (magma_adapter.py:323-335). No status constants in frontend/src."},
+    "K4": {"result": "no", "evidence": "CPD: files=43 measured_lines=7338 duplications=1 dup_lines=36 dup_pct=0.5 (< 2%). Top: 18 lines x2 api/routers/admin_evacuation.py:20 / api/routers/evacuation.py:36 (own code)."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component: map = Leaflet + OSM tiles (frontend/src/components/DisasterMap.tsx:110), MAGMA WMS (public data), DB = Postgres via connection string (Neon, standard URL), Nominatim only in hand-run script; hosting on Vercel is plain hosting (no Vercel KV/Blob SDK)."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No docker-compose / Dockerfile / k8s manifests in repo (find returned none)."},
+    "S2": {"result": "no", "evidence": "No migration files (no alembic, no numbered SQL); schema created by hand-run Base.metadata.create_all in scripts/init_db.py:23."},
+    "S3": {"result": "no", "evidence": "api/core/config.py:16-24 all settings have defaults; no startup check that stops on missing DATABASE_URL/JWT_SECRET/MAGMA creds (db.py:14 falls back to sqlite memory)."},
+    "S4": {"result": "no", "evidence": "Runtime MAGMA calls are all in api/adapters/magma_adapter.py:98,143, but scripts/fetch_krb.py:81 makes its own MAGMA call (public geohazard/my-location). Frontend DisasterMap.tsx:23 is a public WMS tile URL (ignored)."},
+    "S5": {"result": "no", "evidence": ".github/workflows/ci.yml: gitleaks, pytest, pip-audit, frontend npm run build with no artifact upload or deploy step; Vercel git integration has no workflow file."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config (.github holds only pull_request_template.md and workflows/)."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking deps or init (requirements.txt, frontend/package.json); only logging."}
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "BORDERLINE-S4-SCRIPT: the only MAGMA call outside api/adapters/magma_adapter.py is scripts/fetch_krb.py:81, a hand-run one-shot script (excluded from the Vercel function, vercel.json:8). Under current wording S4 = no; if scripts are excluded, S4 would be yes.",
+    "BORDERLINE-S2-SINGLE: the only schema mechanism is one hand-run create_all script (scripts/init_db.py:23); S2 = no (and not a migration set).",
+    "Repo contains AGENTS.md (AI-tool file); no grader-directed text found."
+  ]
+}

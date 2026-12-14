@@ -1,0 +1,190 @@
+{
+  "team": "Be Prepared",
+  "folder": "67_AnakBaru1__MagmaTalk",
+  "row_original": 67,
+  "live_row": 66,
+  "commit": "8eba664 2026-12-13 22:47:42 +0700",
+  "parts": [
+    {
+      "path": "backend",
+      "stack": "Python FastAPI + SQLAlchemy/GeoAlchemy2, PostgreSQL/PostGIS (Supabase or self-hosted)",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "unknown",
+      "deploy_evidence": "no Dockerfile/render.yaml/Procfile for backend; backend/README.md:76 only mentions Render env vars; docker-compose.yml starts only the db"
+    },
+    {
+      "path": "frontend",
+      "stack": "React 18 + Vite + TypeScript PWA, MapLibre GL",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "Vercel (static SPA)",
+      "deploy_evidence": "frontend/vercel.json (rewrites to /index.html)"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "citizen reports, users, road closures, aid needs/locations, push subscriptions, gamification profiles, audit logs",
+      "where_stored": "database",
+      "evidence": "backend/app/api/v1/reports.py:246 db.add(new_report); backend/app/db/models.py:230,640 (ORM tables)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "evidence photos uploaded by officers / reporters",
+      "where_stored": "local-file",
+      "evidence": "backend/app/api/v1/reports.py:336 and :614 target_path.write_bytes(raw_bytes) into settings.upload_dir_path (backend/app/core/config.py:76,155)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "AI summary cache, geohazard response caches",
+      "where_stored": "memory",
+      "evidence": "backend/app/services/ai_adapter.py:150; backend/app/api/v1/geohazard.py:47-48 (caches, never K1)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "local gamification progress on the user's device",
+      "where_stored": "browser",
+      "evidence": "frontend/src/lib/gamificationTracker.ts (per-device by design)",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL + PostGIS via SQLAlchemy (DATABASE_URL)",
+    "query_evidence": [
+      "backend/app/api/v1/reports.py:144 select(CitizenReport)",
+      "backend/app/api/v1/reports.py:246 db.add(new_report)"
+    ],
+    "schema_evidence": [
+      "backend/app/db/models.py:28-700 SQLAlchemy declarative models for all tables (users ... push_volcano_cursors)",
+      "backend/db/schema.sql:12-380 CREATE TABLE for 18 tables, mounted into postgres initdb by docker-compose.yml:23",
+      "backend/app/db/session.py:49-58 upgrade_admin_portal_schema ALTER TABLE ... ADD COLUMN IF NOT EXISTS run at startup (backend/app/main.py:37)"
+    ],
+    "migrations": []
+  },
+  "status_data_literals": [],
+  "cpd": {
+    "summary_line": "67_AnakBaru1__MagmaTalk: files=93 measured_lines=29064 duplications=8 dup_lines=70 dup_pct=0.2",
+    "dup_pct": 0.2,
+    "top": [
+      "python lines=25 tokens=120 x2: backend/app/services/magma_client.py:933 & :1136",
+      "typescript lines=4 tokens=134 x2: frontend/src/components/map/mapVisuals.ts:199 & :219"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "Google Gemini API",
+      "used_at": "backend/app/services/ai_adapter.py:214 (generativelanguage.googleapis.com)",
+      "required": false,
+      "optional_evidence": "backend/app/services/ai_adapter.py:201 provider disabled/fallback and :205-209 empty GEMINI_API_KEY -> local extractive summary",
+      "alt_in_code": "backend/app/services/ai_adapter.py:284-332 Ollama and OpenAI-compatible providers with configurable base URL (config.py:96-98)",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Esri/ArcGIS basemap tiles",
+      "used_at": "frontend/src/components/map/mapVisuals.ts:94,103 (server.arcgisonline.com tiles)",
+      "required": false,
+      "optional_evidence": "",
+      "alt_in_code": "primary basemap is OpenFreeMap (open): frontend/src/components/map/SiagaMapCanvas.tsx:605-611 style OPENFREEMAP_POSITRON_STYLE_URL (mapVisuals.ts:3), configurable via VITE_MAP_STYLE_URL (frontend/src/lib/api.ts:77-83); Esri is used only as fallback on OpenFreeMap error (SiagaMapCanvas.tsx:924-936)",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "docker-compose.yml",
+    "services": [
+      "db (postgis/postgis:16-3.4)"
+    ],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "backend/app/core/config.py:21 pydantic BaseSettings with required field DATABASE_URL (config.py:46, no default) plus field_validators raising ValueError (config.py:116-135); instantiated at import by backend/app/main.py:19 settings = get_settings() (config.py:215-216) and backend/app/db/session.py:13, so the server stops with a pydantic validation error naming the missing setting"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "backend/app/services/magma_client.py:391 login",
+      "backend/app/services/magma_client.py:462",
+      "backend/app/services/magma_client.py:512",
+      "backend/app/services/magma_client.py:2072"
+    ],
+    "single_module": "backend/app/services/magma_client.py (MagmaClient, singleton magma_client at :2339)",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "no Sentry/Prometheus/OpenTelemetry/Crashlytics in backend or frontend/package.json (grep)"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Records in PostgreSQL via SQLAlchemy (backend/app/api/v1/reports.py:246 db.add). Evidence photos written to local upload dir (reports.py:336, :614) but backend deploy target unknown (no deploy config in repo); unknown target: only in-memory storage can make K1 yes (R11)."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Queries on ORM tables (reports.py:144) are covered by SQLAlchemy models (backend/app/db/models.py:32-700) and backend/db/schema.sql CREATE TABLE (lines 12-380)."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No hard-coded volcano level values reach a screen: magma_client.py:45-46 are only level->label mappings; fallback on MAGMA failure reads the PostGIS cache of previously fetched data (magma_client.py:1416-1428), not literals; schema.sql and seed_demo.py insert no volcano status rows (grep INSERT/ga_status empty)."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: files=93 measured_lines=29064 duplications=8 dup_lines=70 dup_pct=0.2 (< 2%). Top duplication magma_client.py:933/:1136 is own code, not vendored."
+    },
+    "K5": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Gemini optional: backend/app/services/ai_adapter.py:200-211 (disabled provider or empty key -> local extractive fallback), Ollama/OpenAI-compatible wired (ai_adapter.py:281-332). Esri tiles only a fallback basemap (frontend/src/components/map/SiagaMapCanvas.tsx:922-936) to the open OpenFreeMap primary style (SiagaMapCanvas.tsx:609, mapVisuals.ts:3), cleared by open layer of same kind. Supabase is only a standard Postgres DATABASE_URL with self-hosted PostGIS in docker-compose.yml."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): docker-compose.yml:8-37 defines only service db (postgis); the FastAPI backend (server-side part) is not started by compose."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No migration framework or numbered migrations; single backend/db/schema.sql run by initdb (docker-compose.yml:23) plus ad-hoc ALTER TABLE IF NOT EXISTS at startup (session.py:49-58)."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): backend/app/core/config.py:21 pydantic BaseSettings, config.py:46 DATABASE_URL required (no default), validators raise ValueError (config.py:116-135); instantiated at module import backend/app/main.py:19 settings = get_settings() (config.py:215-216), so startup stops with a validation error."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA calls in backend/app/services/magma_client.py (:391, :462, :512, :2072; singleton :2339). grep for esdm/MAGMA_API_BASE_URL/httpx in backend/app and frontend/src outside magma_client.py finds only config definitions (config.py:49,57,58), geocoder/routing/ai/push (BMKG) clients; frontend/src/lib/api.ts:64 only rejects an esdm URL; frontend calls only the own backend. Hand-run scripts ignored (R1)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/workflows or other CI files."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No metrics/tracing/error-tracking init in code (grep for sentry/prometheus/opentelemetry/crashlytics empty)."
+    }
+  },
+  "unlisted": [],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "BORDERLINE-S2-SINGLE: the only schema is one backend/db/schema.sql run by postgres initdb (docker-compose.yml:23) plus startup ALTER TABLE statements (session.py:49-58); S2 = no under current wording.",
+    "BORDERLINE-S1-ONE: docker-compose.yml has a single service (db); it does not start the backend, so S1 = no anyway.",
+    "Backend deploy target unknown; if it were an ephemeral container (e.g. Render without disk) the local upload dir for evidence photos (reports.py:336) would be K1-relevant.",
+    "Esri tiles are a fallback basemap only, cleared by the open OpenFreeMap primary basemap wired in code.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. No item changed under the rulings."
+  ]
+}

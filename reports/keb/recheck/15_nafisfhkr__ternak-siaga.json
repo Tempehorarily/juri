@@ -1,0 +1,11 @@
+{"folder": "15_nafisfhkr__ternak-siaga", "row": 15,
+ "items": {
+   "S1": {"result": "yes", "previous": "yes", "evidence": "docker-compose.yml:2-16 db postgres:16 with volume; :17-31 backend build ./backend, DATABASE_URL :20 points at service db, depends_on db healthy. Backend is the only server-side part (Next.js frontend has only page.tsx files, no route handlers)."},
+   "S3": {"result": "yes", "previous": "yes", "evidence": "backend/app/config.py:10 pydantic BaseSettings; validators raise ValueError at :49,:51 (DATABASE_URL), :58 (CORS wildcard), :76,:78,:80 (LIVE mode); invoked at import/startup by backend/app/main.py:14 settings = get_settings(), so an invalid setting stops startup (R8: defaults fine)."},
+   "S4": {"result": "yes", "previous": "yes", "evidence": "Only backend/app/services/magma_transport.py holds the MAGMA host (:19 ALLOWED_HOST, :86-91 httpx, :143 URL build); magma_adapter.py:24-25,60, location_awareness.py:17-18,106, token_manager.py:24 call into it. grep esdm in backend/app and frontend/src: only magma_transport.py:19; frontend calls only the backend (frontend/src/lib/api.ts:147)."},
+   "K1": {"result": "no", "previous": "no", "evidence": "Records in PostgreSQL via SQLAlchemy: backend/app/database.py:31, backend/app/models.py:37-232, routers/inventory.py:126 session.add; live backend on Railway with external DATABASE_URL (config.py:17,43-52). Frontend in-memory mockApi only in mock mode (frontend/src/lib/api.ts:48)."},
+   "K3": {"result": "no", "previous": "no", "evidence": "No hard-coded status values: mock fixtures have status_level null and label 'SIMULASI — bukan data resmi MAGMA' (backend/fixtures/magma_mock.json:7,15; frontend/src/lib/mock/contractFixtures.ts:47,59); MagmaStatusCard.tsx:95 shows 'Belum tercantum pada sumber' when null; magma_adapter.py:36-40 is only a code-to-label map."},
+   "K5": {"result": "N/A", "previous": "N/A", "evidence": "No proprietary runtime component: tiles OSM (EvacuationMapClient.tsx:56, LocationPickerClient.tsx:58); Google Fonts (fonts.css:1) and CloudFront video (page.tsx:13) are static assets; grep firebase/mapbox/esri/arcgis/carto/openai/gemini/onesignal/twilio/sentry/supabase/maptiler/smtp in frontend/src, backend/app, requirements.txt, package.json: only fonts.css."}
+ },
+ "proprietary_counted": [],
+ "notes": ["No item changed."]}

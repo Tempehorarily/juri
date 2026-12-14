@@ -1,0 +1,65 @@
+{
+  "team": "yang penting makan",
+  "folder": "15_nafisfhkr__ternak-siaga",
+  "row_original": 15,
+  "live_row": 15,
+  "commit": "9a7c887 2026-12-13 19:14:59 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python FastAPI + SQLAlchemy + Alembic", "role": "backend", "server_side": true, "deploy_target": "Railway (container from backend/Dockerfile); local docker-compose", "deploy_evidence": "backend/Dockerfile:1-11; README.md:68-70 (Railway from backend/Dockerfile); docker-compose.yml:17-35"},
+    {"path": "frontend", "stack": "Next.js 15 / React / Leaflet", "role": "frontend", "server_side": false, "deploy_target": "Vercel (README only, no vercel.json)", "deploy_evidence": "README.md:85-87; no route handlers, server actions or middleware in frontend/src (only page.tsx files under src/app); calls backend via frontend/src/lib/api.ts:43-45"}
+  ],
+  "user_state": [
+    {"what": "livestock groups, vehicles, shelters, exclusion rules, plans, users, location assessments, MAGMA snapshots", "where_stored": "database", "evidence": "backend/app/models.py:37-232 (SQLAlchemy tables); backend/app/routers/inventory.py:126 session.add; backend/app/database.py:31 engine from settings.database_url", "ephemeral_target": false}
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL (local compose or Supabase hosted Postgres) via SQLAlchemy",
+    "query_evidence": ["backend/app/routers/inventory.py:126 session.add(item)", "backend/app/database.py:31 build_engine(get_settings().database_url)"],
+    "schema_evidence": ["backend/app/models.py:37-232 ORM models for 12 tables", "backend/alembic/versions/0001_foundation.py:23-235 op.create_table for users, magma_tokens, magma_snapshots, location_assessments, livestock_groups, vehicles, shelters, exclusion_rules, planning_assessments, planning_state, plans, auth_rate_limits"],
+    "migrations": ["backend/alembic/versions/0001_foundation.py", "backend/alembic/versions/0002_database_security.py", "backend/alembic/versions/0003_raw_magma_responses.py"]
+  },
+  "status_data_literals": [
+    {"file": "backend/app/services/magma_adapter.py", "line": 36, "what": "GA_STATUS_LEVELS map 1-4 -> 'Level I (Normal)'.. labels (code-to-label mapping, not a status value)", "shown_as_current": false, "fetch_overrides": true, "evidence": "backend/app/services/magma_adapter.py:36-40"},
+    {"file": "backend/fixtures/magma_mock.json", "line": 7, "what": "mock snapshot with status_level null, source_label 'SIMULASI — bukan data resmi MAGMA'", "shown_as_current": false, "fetch_overrides": true, "evidence": "backend/fixtures/magma_mock.json:7,15; frontend/src/lib/mock/contractFixtures.ts:59,67 (status_level null, labelled SIMULASI); mock only when NEXT_PUBLIC_USE_MOCK_API=true (frontend/src/lib/api.ts:48)"}
+  ],
+  "cpd": {
+    "summary_line": "15_nafisfhkr__ternak-siaga: files=76 measured_lines=21802 duplications=1 dup_lines=24 dup_pct=0.1",
+    "dup_pct": 0.1,
+    "top": ["typescript lines=12 tokens=117 x2: frontend/src/lib/mock/mockApi.ts:474; frontend/src/lib/mock/mockApi.ts:509"],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {"path": "docker-compose.yml", "services": ["db (postgres:16, volume postgres_data)", "backend (build ./backend)"], "covers_all_server_parts": true},
+  "config_validation": {"found": true, "evidence": "backend/app/config.py:10 pydantic BaseSettings; validators raise ValueError: config.py:49,51 (DATABASE_URL driver/host), 58 (CORS allowlist), 67-80 (LIVE mode requires MAGMA_APP_ID/SECRET_KEY/TOKEN_ENCRYPTION_KEY, line 78); run at startup by backend/app/main.py:14 settings = get_settings() at module import"},
+  "magma_client": {
+    "magma_call_sites": ["backend/app/services/magma_transport.py:19 ALLOWED_HOST, :86-90 httpx request, :143 URL build"],
+    "single_module": "backend/app/services/magma_transport.py (MagmaTransport/HttpxTransport); callers pass paths only: magma_adapter.py:59-84, location_awareness.py:106-109, token_manager.py:117",
+    "outside_calls": []
+  },
+  "pipelines": [{"file": ".github/workflows/ci.yml", "steps": ["backend: ruff, alembic upgrade, pytest", "frontend: npm ci, typecheck, npm run build (no artifact upload, no deploy)"], "builds_or_deploys": false}],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "grep sentry/opentelemetry/prometheus/crashlytics in backend/app and frontend/src: none"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "All user/operator data in PostgreSQL via SQLAlchemy (backend/app/models.py:37-232, backend/app/database.py:31, routers/inventory.py:126). No module-level mutable stores in request paths (grep of module-level dict/list in backend/app: only constants and __all__); no local file writes. Frontend mockApi in-memory state is mock mode only (frontend/src/lib/api.ts:48)."},
+    "K2": {"result": "no", "evidence": "Schema present: ORM models backend/app/models.py:37-232 and Alembic migrations backend/alembic/versions/0001_foundation.py:23-235 cover all 12 tables."},
+    "K3": {"result": "no", "evidence": "No volcano status/level literals shown as current. backend/app/services/magma_adapter.py:36-40 is a label map; mock fixtures have status_level null and source_label 'SIMULASI — bukan data resmi MAGMA' (backend/fixtures/magma_mock.json:7,15; frontend/src/lib/mock/contractFixtures.ts:59,67)."},
+    "K4": {"result": "no", "evidence": "15_nafisfhkr__ternak-siaga: files=76 measured_lines=21802 duplications=1 dup_lines=24 dup_pct=0.1; top: frontend/src/lib/mock/mockApi.ts:474 / :509 (own code)."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component: map tiles are OSM (frontend/src/components/EvacuationMapClient.tsx:56, LocationPickerClient.tsx:58); Google Fonts (frontend/src/styles/fonts.css:1) and a CloudFront video asset (frontend/src/app/page.tsx:13) are fonts/static CDN, not counted; Supabase Postgres is reached by standard DATABASE_URL; hosting Vercel/Railway not counted. Grep for firebase/mapbox/esri/openai/gemini/onesignal/telegram/twilio/recaptcha/sentry: none."}
+  },
+  "practices_checked": {
+    "S1": {"result": "yes", "evidence": "docker-compose.yml:2-35 starts db (postgres:16 with volume) and backend (build ./backend, depends_on db). Backend is the only server-side part; the Next.js frontend has no route handlers/server actions/middleware (frontend/src/app has only page.tsx files)."},
+    "S2": {"result": "yes", "evidence": "Alembic migrations backend/alembic/versions/0001_foundation.py:23-235 (create_table for all 12 app tables), 0002_database_security.py, 0003_raw_magma_responses.py; run in CI .github/workflows/ci.yml (alembic upgrade head)."},
+    "S3": {"result": "yes", "evidence": "backend/app/config.py:10 pydantic BaseSettings with validators that raise: config.py:49,51 (DATABASE_URL), 58 (CORS), 78 (LIVE mode without MAGMA_APP_ID/MAGMA_SECRET_KEY/TOKEN_ENCRYPTION_KEY -> 'Mode LIVE memerlukan kredensial...'); executed at startup by backend/app/main.py:14 settings = get_settings()."},
+    "S4": {"result": "yes", "evidence": "Only backend/app/services/magma_transport.py:19,86-90,143 holds the MAGMA host and performs HTTP; magma_adapter.py:59-84, location_awareness.py:106-109, token_manager.py:117 call it with paths. grep 'esdm.go.id' in backend/app and frontend/src: only magma_transport.py:19."},
+    "S5": {"result": "no", "evidence": ".github/workflows/ci.yml: lint, migration, pytest, typecheck, npm run build with no artifact upload or deploy step."},
+    "S6": {"result": "no", "evidence": ".github/ holds only pull_request_template.md and workflows/; no dependabot.yml, no renovate config."},
+    "S7": {"result": "no", "evidence": "No Sentry/OpenTelemetry/Prometheus/Crashlytics init in backend/app or frontend/src; only /health (backend/app/main.py) which never counts."}
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "Frontend Next.js treated as not server-side: no own server code; deployed to Vercel per README only (no vercel.json).",
+    "docker-compose runs backend in MOCK mode by default (docker-compose.yml:22-24); LIVE mode needs Railway variables.",
+    "Facts of Implementasi/Dokumentasi used only as a map of parts and deploy (README Railway/Vercel)."
+  ]
+}

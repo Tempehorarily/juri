@@ -1,0 +1,83 @@
+{
+  "team": "Nomor Model: BS154",
+  "folder": "75_dennis-ny__vulkas",
+  "row_original": 75,
+  "live_row": 74,
+  "commit": "db974d7 2026-12-13 23:32:46 +0700",
+  "parts": [
+    {"path": "apps/api", "stack": "Bun + Hono + Prisma (TypeScript)", "role": "backend", "server_side": true, "deploy_target": "self-hosted VPS, docker compose (compose.prod.yaml + compose.traefik.yaml)", "deploy_evidence": ".github/workflows/deploy-dev.yml:33; compose.prod.yaml:21-50"},
+    {"path": "apps/web", "stack": "Astro + React + MapLibre, served by Caddy gateway", "role": "frontend", "server_side": true, "deploy_target": "self-hosted VPS, docker compose service 'gateway' (Caddy static + reverse proxy /api)", "deploy_evidence": "compose.prod.yaml:52-70; Caddyfile:6-20"},
+    {"path": "packages/shared", "stack": "TypeScript library", "role": "other", "server_side": false, "deploy_target": "bundled into api/web", "deploy_evidence": "package.json workspaces"},
+    {"path": "mobile", "stack": "Capacitor Android wrapper + Kotlin overlay (FCM)", "role": "mobile", "server_side": false, "deploy_target": "APK (apps/web/public/vulkas.apk)", "deploy_evidence": "mobile/capacitor.config.ts; mobile/scripts/apply-android-overlay.mjs"}
+  ],
+  "user_state": [
+    {"what": "Citizen devices, emergency states, circles, operators, drills, PIC recommendations, audit log, MAGMA token", "where_stored": "database", "evidence": "apps/api/src/db.ts:7 (PrismaClient); apps/api/prisma/schema.prisma:6-10 (postgresql via DATABASE_URL)", "ephemeral_target": false},
+    {"what": "Operator-entered 'broadcast_all' setting of an evacuation drill (which drills alert every device, not only the zone)", "where_stored": "memory", "evidence": "apps/api/src/routes/operator/radar-store.ts:20 (module-level Set), :710-711 (filled when operator starts drill, input from routes/operator/drills.ts:148), read per citizen request at routes/citizen/store.ts:482; EvacuationDrill model schema.prisma:169-182 has no column for it; audit log detail radar-store.ts:723 is written but never read back (grep broadcast_all)", "ephemeral_target": false},
+    {"what": "DEM tile cache", "where_stored": "local-file", "evidence": "apps/api/src/volcano3d/dem.ts:127; compose.prod.yaml volume vulkas_dem_cache (cache, never K1)", "ephemeral_target": false},
+    {"what": "Offline circle data, settings", "where_stored": "browser", "evidence": "apps/web/src/lib/circle-offline-store.ts (idb, per-device by design)", "ephemeral_target": false}
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL (Neon hosted, via DATABASE_URL) through Prisma",
+    "query_evidence": ["apps/api/src/routes/citizen/store.ts:473 db.evacuationDrill.findMany", "apps/api/src/routes/operator/radar-store.ts:691 tx.citizenEmergencyState.create"],
+    "schema_evidence": ["apps/api/prisma/schema.prisma (27 models)"],
+    "migrations": ["apps/api/prisma/migrations/20261211154500_init/migration.sql (25 CREATE TABLE)", "apps/api/prisma/migrations/20261213000100_agency_tasks/migration.sql:3,9 (agency_accounts, agency_tasks)"]
+  },
+  "status_data_literals": [
+    {"file": "apps/api/src/magma/snapshot.ts", "line": 6, "what": "Snapshot mode reads example responses from docs/MAGMA - OPEN API v2 (Public).postman_collection.json when MAGMA credentials are unset or the live call fails", "shown_as_current": false, "fetch_overrides": true, "evidence": "magma/sources.ts:26-30 mode = LIVE API when credentials set else SNAPSHOT LOKAL; label shown at apps/web/src/components/shared/AttributionFooter.tsx:122; risk/geohazard-cache.ts:146-160 live fetch first, snapshot as fallback (I13 territory)"},
+    {"file": "apps/web/src/components/volcano3d/Volcano3dPage.tsx", "line": 66, "what": "Level label list (Level I-IV names) for a selector, not a volcano's status", "shown_as_current": false, "fetch_overrides": false, "evidence": "Volcano3dPage.tsx:66-69 static labels"}
+  ],
+  "cpd": {
+    "summary_line": "75_dennis-ny__vulkas: files=171 measured_lines=68983 duplications=30 dup_lines=1482 dup_pct=2.1",
+    "dup_pct": 2.1,
+    "top": [
+      "typescript lines=49 tokens=417 x2: apps/api/src/routes/operator/pic-ops.ts:224; apps/api/src/routes/operator/pic.ts:215 (same query-filter parser, read)",
+      "typescript lines=44 tokens=284 x2: apps/api/src/routes/operator/pic-store.ts:891; pic-store.ts:1628",
+      "typescript lines=37 tokens=192 x2: apps/api/src/events/routes.ts:77; events/routes.ts:156",
+      "typescript lines=35 tokens=157 x2: apps/api/src/risk/risk-engine.ts:78; apps/web/src/lib/circle-api.ts:352 (hand-kept copy across api/web)"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {"family": "Esri / ArcGIS World Imagery tiles", "used_at": "apps/web/src/components/volcano3d/map3d-config.ts:48", "required": false, "optional_evidence": "", "alt_in_code": "layer switcher with OSM (default), OpenTopoMap, EOX Sentinel-2: map3d-config.ts:12-43; default 'osm' at Volcano3dPage.tsx:176 and map3d-engine.ts:292", "alt_stated": "", "approval_claimed": "", "counted": false},
+    {"family": "Firebase Cloud Messaging (FCM HTTP v1 server + Android firebase-messaging)", "used_at": "apps/api/src/push/fcm.ts:6; mobile/android-overlay/VulkasFirebaseMessagingService.kt:16; mobile/scripts/apply-android-overlay.mjs:106", "required": false, "optional_evidence": "apps/api/src/push/fcm.ts:54-56 returns null (no-op) when FCM_* unset; push/vapid.ts:387 only stops when both VAPID and FCM are unset; Web Push VAPID (open standard, web-push lib) is the main channel", "alt_in_code": "Web Push VAPID: apps/api/src/push/vapid.ts (RFC 8030)", "alt_stated": "", "approval_claimed": "", "counted": false},
+    {"family": "LLM API (Gemini via OpenAI-compatible endpoint, per README.md:152)", "used_at": "apps/api/src/llm/client.ts:377", "required": false, "optional_evidence": "llm/client.ts:317-319 isEnabled() false when LLM_BASE_URL/LLM_MODEL unset; heuristic fallback", "alt_in_code": "OpenAI-compatible API with configurable base URL (llm/client.ts:293) - Ollama/vLLM can serve it", "alt_stated": "README.md:152; docs/tech_stack_dan_container.md:206-208 (Ollama / vLLM)", "approval_claimed": "", "counted": false}
+  ],
+  "compose": {"path": "compose.prod.yaml (+ compose.traefik.yaml overlay; compose.yaml for dev)", "services": ["vpn (profile, optional)", "api", "gateway (web)"], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "apps/api/src/index.ts:1-108 starts schedulers and workers with no env check; app.ts:36 only reads MAGMA creds to choose mode; magma/client.ts:166 https check runs on client creation (lazy), with a default base URL, not a required-setting check; no zod/env schema found"},
+  "magma_client": {
+    "magma_call_sites": ["apps/api/src/magma/client.ts:206 (rawFetch wrapper), :368 (login), :555 (data endpoints); base URL client.ts:19,183"],
+    "single_module": "apps/api/src/magma/client.ts (used via getMagmaClient by worker/sync-worker.ts:230, volcano3d/service.ts:286, risk/geohazard-cache.ts:148)",
+    "outside_calls": []
+  },
+  "pipelines": [
+    {"file": ".github/workflows/deploy-dev.yml", "steps": ["git reset to origin/dev on self-hosted runner", "docker compose -f compose.prod.yaml -f compose.traefik.yaml --profile vpn up -d --build (line 33)", "health check", "image prune"], "builds_or_deploys": true}
+  ],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "no sentry/opentelemetry/prom-client/crashlytics/metrics in apps, packages, mobile (grep); only console logs and /api/health"},
+  "mistakes_checked": {
+    "K1": {"result": "yes", "evidence": "Operator-entered drill broadcast setting kept only in process memory: apps/api/src/routes/operator/radar-store.ts:20 module-level Set broadcastAllDrillIds, filled at :710-711 from the operator request (routes/operator/drills.ts:148), read in citizen requests at routes/citizen/store.ts:482. EvacuationDrill (prisma/schema.prisma:169-182) has no column for it; the audit-log copy (radar-store.ts:723) is never read back. An API restart (compose restart: unless-stopped) during an active drill drops broadcast-to-all mode. All other user data is in Postgres via Prisma. Narrow case: one flag on a time-limited drill."},
+    "K2": {"result": "no", "evidence": "Prisma schema apps/api/prisma/schema.prisma (27 models) and migrations 20261211154500_init (25 CREATE TABLE) + 20261213000100_agency_tasks:3,9 cover the tables queried (e.g. citizen/store.ts:473 evacuationDrill)."},
+    "K3": {"result": "no", "evidence": "No volcano status literals shown as current. Snapshot data (magma/snapshot.ts, from the official Postman collection) is used only without credentials or on live failure; mode label LIVE API / SNAPSHOT LOKAL shown at web AttributionFooter.tsx:122, chosen at magma/sources.ts:26-30. Volcano3dPage.tsx:66-69 are level names only."},
+    "K4": {"result": "yes", "evidence": "75_dennis-ny__vulkas: files=171 measured_lines=68983 duplications=30 dup_lines=1482 dup_pct=2.1 (>= 2.0). All files in the CPD list are own code (no vendored/generated). Top: pic-ops.ts:224 / pic.ts:215 (49 lines, same filter parser, read); risk-engine.ts:78 / web circle-api.ts:352 (hand-kept api/web copy)."},
+    "K5": {"result": "no", "evidence": "3 proprietary families, none counted: Esri tiles (map3d-config.ts:48) with OSM default + open layers in switcher (map3d-config.ts:12-43, Volcano3dPage.tsx:176); FCM optional (push/fcm.ts:54-56 null when unset, vapid.ts:387) with Web Push VAPID wired; LLM via OpenAI-compatible configurable base URL (llm/client.ts:293,377), optional (:317-319), Ollama/vLLM stated (docs/tech_stack_dan_container.md:206-208). Neon = Postgres via connection string (not a component)."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "compose.prod.yaml starts api (:21) and gateway/web (:52) but no database service; the app needs PostgreSQL (schema.prisma:6-10, DATABASE_URL to Neon in .env.example). compose.traefik.yaml and compose.yaml add no database either."},
+    "S2": {"result": "yes", "evidence": "Prisma migrate files: apps/api/prisma/migrations/20261211154500_init/migration.sql (25 CREATE TABLE, e.g. :41 magma_auth) and 20261213000100_agency_tasks/migration.sql:3,9; migration_lock.toml. Two versioned migrations, own tables."},
+    "S3": {"result": "no", "evidence": "apps/api/src/index.ts:1-108 has no required-setting check before serving; app.ts:36 only picks LIVE/SNAPSHOT mode; settings default or disable features (fcm.ts:54, llm/client.ts:317). No env schema/exit on missing config."},
+    "S4": {"result": "yes", "evidence": "All MAGMA HTTP calls in apps/api/src/magma/client.ts (:206 fetch wrapper, :368 login, :555 data; base URL :19,:183). Other code uses getMagmaClient(): worker/sync-worker.ts:230, volcano3d/service.ts:286, risk/geohazard-cache.ts:148. grep for vsi.esdm.go.id / magma.esdm.go.id / MAGMA_BASE_URL in own non-test code: only client.ts, plus href links in web (CircleDetailAndSimScreens.tsx:411, Volcano3dInspector.tsx:503,737) that are not API calls."},
+    "S5": {"result": "yes", "evidence": ".github/workflows/deploy-dev.yml:33 'docker compose -f compose.prod.yaml -f compose.traefik.yaml --profile vpn up -d --build' on a self-hosted runner: build + deploy step."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config (find)."},
+    "S7": {"result": "no", "evidence": "No Sentry/OpenTelemetry/Prometheus/Crashlytics init in apps, packages or mobile (grep); only console logging and /api/health."}
+  },
+  "unlisted": [],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "K1 rests on one in-memory flag (broadcast_all of a time-limited drill); hand-check suggested. Literal wording ('broadcast settings', operator-entered, memory only) gives yes.",
+    "K4 is at 2.1%, just over the 2.0 threshold; no vendored/generated file in the CPD list.",
+    "Database is external Neon Postgres; .env.example and docs state a self-hosted PostgreSQL 16 drop-in. Not a K5 component (standard connection string).",
+    "Not components: Google Maps search hyperlink (AgencyDashboard.tsx:517), wa.me share links, AWS Terrarium elevation tiles (open data, volcano3d/dem.ts:6).",
+    "Snapshot fallback on live failure (risk/geohazard-cache.ts:155-160) is I13 territory, not K3."
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "team": "tinggal klik klik jadi",
+  "folder": "61_Hamdi-Azzahid-Nasution__tinggal_klik_klik_jadi_MAGMA",
+  "row_original": 61,
+  "commit": "026edba 2026-12-13 21:48:58 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python FastAPI + uvicorn (geopandas/shapely)", "role": "backend", "server_side": true, "deploy_target": "VPS via docker compose (service backend)", "deploy_evidence": "docker-compose.yml:4-8 (backend, backend/Dockerfile); deploy/README.md:1-5"},
+    {"path": "frontend/frontend", "stack": "React + Vite + Leaflet, served by nginx", "role": "frontend", "server_side": true, "deploy_target": "VPS via docker compose (service web, nginx reverse proxy /api)", "deploy_evidence": "docker-compose.yml:39-46; frontend/frontend/Dockerfile:16-21"},
+    {"path": "script, testing, research", "stack": "Python hand-run analysis/data scripts", "role": "other", "server_side": false, "deploy_target": "none (hand-run)", "deploy_evidence": "not referenced by compose; backend/Dockerfile copies script/ for the GIS engine only"}
+  ],
+  "user_state": [],
+  "database": {"used": false, "engine": "", "query_evidence": [], "schema_evidence": [], "migrations": []},
+  "status_data_literals": [
+    {"file": "frontend/frontend/src/services/mock.ts", "line": 10, "what": "Semeru report columnKm 2.6, VONA ORANGE at fixed time 2026-12-13T10:21+07:00 (line 7)", "shown_as_current": false, "fetch_overrides": false, "evidence": "File header mock.ts:6 'SEMUA DATA DI FILE INI ADALAH DEMONSTRASI'; shown on Volcanoes.tsx:49 with DataSourceBadge 'frontend_demo' = 'DEMONSTRATION DATA' (lib/dataSource.ts:19-21) and the report time shown (Volcanoes.tsx:55, 61); header Layout.tsx:51 'Data Sources: Not Connected (Mock Service)' (services/index.ts:10). Labelled, dated demo -> not K3."},
+    {"file": "backend/services/magma/volcano.py", "line": 34, "what": "_MOCK_VOLCANOES ga_status (SMR 3, BRO 2, RAU 2, KLD 1) and mock status groups lines 198-203", "shown_as_current": false, "fetch_overrides": true, "evidence": "Used only when MAGMA_MODE=mock (volcano.py:151, 197); response labelled source_mode='mock' and shown as 'API SIMULATION (MOCK SOURCE)' (dataSource.ts:72-75, Simulation.tsx:266). Deployed compose default is MAGMA_MODE=snapshot (docker-compose.yml:18; deploy/backend.env.example:9), live mode fetches /api/v2/volcano/list (volcano.py:167)."},
+    {"file": "backend/data/snapshots/magma_volcanoes_20261213.json", "line": 0, "what": "Saved MAGMA volcano list with ga_status (snapshot)", "shown_as_current": false, "fetch_overrides": true, "evidence": "Loaded with is_stale=True and original fetched_at (volcano.py:138-146); UI shows 'OFFLINE SNAPSHOT' badge and 'Snapshot: <fetchedAt>' (Simulation.tsx:266-275). Dated snapshot, live mode replaces it."}
+  ],
+  "cpd": {
+    "summary_line": "61_Hamdi-Azzahid-Nasution__tinggal_klik_klik_jadi_MAGMA: files=83 measured_lines=8304 duplications=5 dup_lines=294 dup_pct=3.5",
+    "dup_pct": 3.5,
+    "top": [
+      "python 57 lines x2: script/analisis_dampak_bandara.py:58 ; testing/uji_kec_terdampak.py:9",
+      "python 34 lines x2: backend/services/air_quality/service.py:186 ; backend/services/weather/service.py:193 (_get_volcano_refs copied, read)",
+      "python 21 lines x2: backend/schemas/plume.py:31 ; backend/schemas/plume.py:122",
+      "python 19 lines x2: backend/services/air_quality/client.py:68 ; backend/services/weather/client.py:82",
+      "python 16 lines x2: backend/api/plume.py:57 ; backend/api/plume.py:91"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {"family": "CARTO basemaps", "used_at": "frontend/frontend/src/lib/basemap.ts:8 (used by components/AshMap.tsx:49-52 and components/PlumeImpactMap.tsx:149,193)", "required": true, "optional_evidence": "none: without VITE_CARTO_API_KEY the CARTO URL is still used (basemap.ts:18-25)", "alt_in_code": "none: single TileLayer, no layer switcher or configurable tile URL in the app (folium OSM in script/analisis_dampak_bandara.py:236 is a hand-run script, not the app)", "alt_stated": "none: grep for alternatif/alternative/open source/self-host/pengganti/replace in docs and comments finds no replacement named for CARTO; deploy/README.md:15-18 only explains the key", "approval_claimed": "", "counted": true}
+  ],
+  "compose": {"path": "docker-compose.yml", "services": ["backend (FastAPI)", "web (nginx + built SPA)"], "covers_all_server_parts": true},
+  "config_validation": {"found": false, "evidence": "backend/config.py:8-47 pydantic BaseSettings where every field has a default (magma_base_url/app_id/secret_key = \"\"); settings = Settings() at config.py:54 only type-checks; missing MAGMA credentials are reported per request (services/magma/client.py:77, auth.py:69), not at startup. No frontend env check."},
+  "magma_client": {
+    "magma_call_sites": ["backend/services/magma/client.py:161-170 (authenticated request)", "backend/services/magma/auth.py:74-80 (POST login)", "backend/services/magma/volcano.py:167, 212, 269 (via MagmaClient.request)"],
+    "single_module": "backend/services/magma/ (client.py + auth.py); routers import it (api/magma.py:4, api/volcanoes.py:20)",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "No Sentry/OpenTelemetry/Prometheus imports in backend/requirements.txt or frontend/frontend/package.json; only logging and /api/health (not counted)."},
+  "mistakes_checked": {
+    "K1": {"result": "N/A", "evidence": "App keeps no user data: POST routes api/plume.py:39,75 and api/gis.py:26 compute and return results; no module-level store mutated in handlers (grep of backend/services and backend/api), no file writes in backend; only weather/air-quality caches and the MAGMA token in memory (not K1). No localStorage use in frontend."},
+    "K2": {"result": "N/A", "evidence": "No database: requirements.txt has no DB driver/ORM; no SQL or ORM calls in backend."},
+    "K3": {"result": "no", "evidence": "Frontend demo literals (services/mock.ts:7-11, Semeru VONA ORANGE/2.6 km) are labelled 'DEMONSTRATION DATA' (Volcanoes.tsx:49, lib/dataSource.ts:19-21) with their report time shown (Volcanoes.tsx:55,61) and header 'Not Connected (Mock Service)' (Layout.tsx:51). Backend mock statuses (services/magma/volcano.py:23-84,198-203) only in MAGMA_MODE=mock and labelled mock; deployed default is a dated snapshot labelled 'OFFLINE SNAPSHOT' with its fetched date (Simulation.tsx:266-275), and live mode fetches MAGMA (volcano.py:167)."},
+    "K4": {"result": "yes", "evidence": "CPD: files=83 measured_lines=8304 duplications=5 dup_lines=294 dup_pct=3.5 (>= 2.0). Top: script/analisis_dampak_bandara.py:58 = testing/uji_kec_terdampak.py:9 (57 lines, own hand-run scripts); backend/services/air_quality/service.py:186 = backend/services/weather/service.py:193 (_get_volcano_refs copied by hand, read). No vendored/generated file in the top. Even leaving out the testing/ folder (208 lines, missed by the test-dir filter), about 180/8096 = 2.2% remains."},
+    "K5": {"result": "yes", "evidence": "CARTO basemap required on both maps (lib/basemap.ts:8, AshMap.tsx:52, PlumeImpactMap.tsx:193); not optional (basemap.ts:18-25 still uses CARTO without a key), no open alternative wired, none named in in-repo docs/comments."}
+  },
+  "practices_checked": {
+    "S1": {"result": "yes", "evidence": "docker-compose.yml:3-63 starts backend (FastAPI, line 4) and web (nginx SPA + /api proxy, line 39); these are all server-side parts; no database used."},
+    "S2": {"result": "no", "evidence": "No database, no migrations."},
+    "S3": {"result": "no", "evidence": "backend/config.py:8-54 all settings have defaults; no startup check that stops on a missing required setting (MAGMA config missing is reported per request in services/magma/client.py:77)."},
+    "S4": {"result": "yes", "evidence": "All MAGMA HTTP calls in backend/services/magma/ (auth.py:74-80 login, client.py:161-170 requests); volcano.py:167,212,269 go through MagmaClient.request; grep for vsi.esdm.go.id/magma.esdm.go.id/magma_base_url finds no other own calling file (only config.py:23, mock URL strings in volcano.py, tests, docs, env examples); frontend calls only the own backend (services/plumeImpactService.ts:232,277)."},
+    "S5": {"result": "no", "evidence": "No .github/ or other CI files in the repo."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking init; only logging and health routes."}
+  },
+  "unlisted": [],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "CPD file filter missed the hand-run test-script folder testing/ (name not in the prune list); K4 stays yes without it (about 2.2%).",
+    "Frontend volcano list is still the frontend demo dataset (services/index.ts:12); only the Simulation page uses backend /api/volcanoes.",
+    "Proprietary: CARTO basemaps (counted). Google Fonts and Open-Meteo are not counted (font / open data)."
+  ]
+}

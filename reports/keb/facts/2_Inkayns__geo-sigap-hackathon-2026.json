@@ -1,0 +1,269 @@
+{
+  "team": "GEO-SIGAP AI",
+  "folder": "2_Inkayns__geo-sigap-hackathon-2026",
+  "row_original": 2,
+  "commit": "22789cd 2026-12-13 10:30:36 +0700",
+  "parts": [
+    {
+      "path": "web/",
+      "stack": "PHP Laravel + Blade + MySQL, Leaflet frontend (public/assets/app.js)",
+      "role": "fullstack",
+      "server_side": true,
+      "deploy_target": "unknown",
+      "deploy_evidence": "no Dockerfile, compose, Procfile or platform config in the repo (find for compose/Dockerfile/Procfile: none)"
+    },
+    {
+      "path": "apk/source/",
+      "stack": "Kotlin + Jetpack Compose, WebView Leaflet map",
+      "role": "mobile",
+      "server_side": false,
+      "deploy_target": "APK (apk/GEO-SIGAP.apk committed)",
+      "deploy_evidence": "apk/GEO-SIGAP.apk"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "citizen registry, SAR beacons, victim confirmations, alert dispatch logs, admin users, API usage logs",
+      "where_stored": "database",
+      "evidence": "web/app/Http/Controllers/Api/SarBeaconController.php:189 (SarBeacon::updateOrCreate); web/app/Http/Controllers/Admin/AdminPanelController.php:180 (VictimConfirmation::create); web/app/Http/Controllers/Api/BroadcastController.php:140 (AlertDispatchLog::create)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "operator-entered credentials / channel settings (MAGMA, Fonnte, SMTP) in an encrypted vault file",
+      "where_stored": "local-file",
+      "evidence": "web/app/Services/Engine/secret_vault.php:136-140 (file_put_contents to storage/app/geosigap/.vault.enc)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "live alert signal with 120 s TTL (transient, not kept data)",
+      "where_stored": "local-file",
+      "evidence": "web/app/Services/AlertSignalService.php:34",
+      "ephemeral_target": false
+    },
+    {
+      "what": "mobile: server URL, admin session, pending confirmations, SAR beacon state",
+      "where_stored": "device",
+      "evidence": "apk/source/app/src/main/kotlin/com/geonova/geosigap/GeoSigapMobileApp.kt:139 (SharedPreferences)",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "MySQL (Laravel Eloquent)",
+    "query_evidence": [
+      "web/app/Http/Controllers/Api/SarBeaconController.php:21",
+      "web/app/Http/Controllers/Admin/AdminPanelController.php:45",
+      "web/app/Http/Middleware/ApiUsageLoggerMiddleware.php:35",
+      "web/app/Services/Engine/laravel_helpers.php:117 (ApiCache::updateOrCreate)"
+    ],
+    "schema_evidence": [
+      "web/database/migrations/2026_12_11_000001_create_geo_sigap_tables.php:12,20,43,64,81,107 (api_cache, population_zones, citizens_registry, alert_dispatch_logs, sar_beacons, victim_confirmations)",
+      "web/database/migrations/2026_12_12_000002_add_admin_and_api_logs.php:27 (api_usage_logs)",
+      "database/schema.sql:4-131",
+      "web/database/schema.sql"
+    ],
+    "migrations": [
+      "web/database/migrations/2026_12_11_000001_create_geo_sigap_tables.php",
+      "web/database/migrations/2026_12_12_000002_add_admin_and_api_logs.php",
+      "plus Laravel defaults 0001_01_01_00000{0,1,2}"
+    ]
+  },
+  "status_data_literals": [
+    {
+      "file": "apk/source/app/src/main/assets/magma_official_snapshot.json",
+      "line": 1,
+      "what": "69 volcanoes with level_num/status (e.g. Anak Krakatau Level III Siaga), undated",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "loaded as initial state GeoSigapMobileApp.kt:141-144 with HazardCalculator.kt:536-537 isLive=false, label 'Data Resmi PVMBG (Menghubungkan Live Server...)'; replaced on startup by syncAllFromServer -> fetchLiveMagmaHub (GeoSigapMobileApp.kt:216-219, 262); stays only if the fetch fails (fallback, I13 territory)"
+    },
+    {
+      "file": "web/app/Services/Engine/pvmbg_levels.php",
+      "line": 7,
+      "what": "definitions of the 4 PVMBG levels (labels, colours, advice) - static reference, not per-volcano status",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "pvmbg_levels.php:7-80"
+    },
+    {
+      "file": "apk/source/app/src/main/kotlin/com/geonova/geosigap/GeoSigapMobileApp.kt",
+      "line": 188,
+      "what": "default test volcano Merapi level 3 for the test studio, used only if hub list is empty",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "GeoSigapMobileApp.kt:180-200 (fallback for test selector)"
+    }
+  ],
+  "cpd": {
+    "summary_line": "2_Inkayns__geo-sigap-hackathon-2026: files=69 measured_lines=13704 duplications=4 dup_lines=153 dup_pct=1.1 errors=ecmascript:skipped1",
+    "dup_pct": 1.1,
+    "top": [
+      "php 35 lines x2: web/app/Http/Controllers/Admin/AdminAuthController.php:17; web/app/Http/Controllers/Api/MobileAdminAuthController.php:16",
+      "kotlin 15 lines x3: HazardCalculator.kt:1550/1574/1598",
+      "php 18 lines x2: AdminAuthController.php:106; MobileAdminAuthController.php:79",
+      "kotlin 16 lines x2: HazardCalculator.kt:1573/1597"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "Esri/ArcGIS tiles",
+      "used_at": "web/public/assets/app.js:272; apk/source/app/src/main/kotlin/com/geonova/geosigap/MobileMapView.kt:276-278",
+      "required": false,
+      "optional_evidence": "",
+      "alt_in_code": "layer switcher offers BIG Rupabumi Indonesia (government public basemap): web/public/assets/app.js:279 + 288-292, web/resources/views/dashboard.blade.php:257; mobile GeoSigapMobileApp.kt:825 + MobileMapView.kt:306-309",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Google Maps Platform (raw mt1.google.com tiles)",
+      "used_at": "apk/source/app/src/main/kotlin/com/geonova/geosigap/MobileMapView.kt:280,294",
+      "required": false,
+      "optional_evidence": "used only as tile-error fallback (MobileMapView.kt:290-296)",
+      "alt_in_code": "BIG RBI basemap selectable (GeoSigapMobileApp.kt:825, MobileMapView.kt:306-309)",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "CARTO basemaps",
+      "used_at": "apk/source/app/src/main/kotlin/com/geonova/geosigap/MobileMapView.kt:281,300",
+      "required": false,
+      "optional_evidence": "second tile-error fallback only",
+      "alt_in_code": "BIG RBI basemap selectable (GeoSigapMobileApp.kt:825)",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Fonnte WhatsApp API",
+      "used_at": "web/app/Services/Engine/whatsapp_gateway.php:382-383; web/app/Services/Engine/wa_formatter.php:73",
+      "required": false,
+      "optional_evidence": "whatsapp_gateway.php:288 (provider simulation or empty token -> simulated send); wa_formatter.php:69-71 (empty token -> simulated_wa)",
+      "alt_in_code": "",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Meta WhatsApp Cloud API",
+      "used_at": "web/app/Services/Engine/whatsapp_gateway.php:300-302,357-359",
+      "required": false,
+      "optional_evidence": "whatsapp_gateway.php:288 (selected only by provider config; simulation when token empty)",
+      "alt_in_code": "",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Wablas WhatsApp API",
+      "used_at": "web/app/Services/Engine/whatsapp_gateway.php:407-408",
+      "required": false,
+      "optional_evidence": "whatsapp_gateway.php:288",
+      "alt_in_code": "",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Twilio Voice",
+      "used_at": "web/app/Services/Engine/whatsapp_gateway.php:447",
+      "required": false,
+      "optional_evidence": "whatsapp_gateway.php:436 (simulation unless twilio_sid/token/from set)",
+      "alt_in_code": "",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "web/app/Providers/AppServiceProvider.php boot() empty; web/bootstrap/app.php has no env check; magma_client.php:11-16 falls back to a default URL; no throw/exit on missing setting found in app/ or config/geosigap.php"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "web/app/Services/Engine/magma_client.php:88 (login)",
+      "web/app/Services/Engine/magma_client.php:137,143 (authed GET)",
+      "web/app/Services/Engine/magma_client.php:157-159 (my-location)"
+    ],
+    "single_module": "web/app/Services/Engine/magma_client.php (controllers MagmaController.php:23,32,55, BroadcastController.php:52, SecurityVaultController.php:51, hazard_engine.php:431 call its functions; mobile calls only the team's BFF, HazardCalculator.kt:559-560)",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "no Sentry/OpenTelemetry/Prometheus/Crashlytics in web/composer.json, web/package.json, apk build.gradle.kts, libs.versions.toml, or app code; ApiUsageLoggerMiddleware is DB usage logging (does not count)"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Records go to MySQL via Eloquent (SarBeaconController.php:189, AdminPanelController.php:180, BroadcastController.php:140; migrations 2026_12_11_000001_create_geo_sigap_tables.php). Deploy target unknown (no deploy config in repo), so the local vault file (secret_vault.php:136) cannot make K1; PHP keeps no cross-request process memory. Mobile state is per-device (SharedPreferences)."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Tables queried (sar_beacons, victim_confirmations, alert_dispatch_logs, api_cache, citizens_registry, population_zones, users, api_usage_logs) are created in web/database/migrations/2026_12_11_000001_create_geo_sigap_tables.php:12-107 and 2026_12_12_000002_add_admin_and_api_logs.php:27; also database/schema.sql."
+    },
+    "K3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Mobile main screen (Beranda tab, selectedTab 0, GeoSigapMobileApp.kt:566-569) titled 'Pantauan Live 69 Gunung Api Indonesia' (GeoSigapMobileApp.kt:748) lists volcanoes with 'Lv ${v.level}' (GeoSigapMobileApp.kt:909,941) from liveHub, whose initial value is the bundled asset magma_official_snapshot.json (GeoSigapMobileApp.kt:142,144; HazardCalculator.kt:115-117, 513-537; asset holds 69 volcanoes with level_num/status e.g. KRA 'Level III (Siaga)', source 'MAGMA Open API v2 (PVMBG / Badan Geologi ESDM)'). Observer shown as 'PVMBG Badan Geologi' (HazardCalculator.kt:527); connectionLabel 'Data Resmi PVMBG (Menghubungkan Live Server...)' (HazardCalculator.kt:537) is never rendered (grep connectionLabel: only definitions). The snapshot stays on screen until the fetch succeeds and permanently if it fails (GeoSigapMobileApp.kt:216-219 only replaces on success). No sample/demo/archive label. Web also: when live and cache fail, magma_client.php:263-276 falls back to magma_demo_dataset (magma_mapper.php:270), which includes 'G. Agung' 'Level I (Normal)' with no DEMO label and time now-20 min (magma_mapper.php:460-477), returned with source_label 'MAGMA Indonesia · PVMBG Badan Geologi ESDM' and updated_at now (magma_client.php:272-276), shown with pill '● Data Resmi MAGMA PVMBG' (web/public/assets/app.js:662) and 'Lv ${v.level}' cards (app.js:632)."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: dup_pct=1.1 (< 2.0); top duplications are own code (AdminAuthController.php:17 vs MobileAdminAuthController.php:16; HazardCalculator.kt:1550/1574/1598), none vendored or generated."
+    },
+    "K5": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Esri tiles (app.js:272-284; MobileMapView.kt:276-278): cleared by the government BIG Rupabumi basemap wired in the layer switcher (app.js:279-281, 288-292; MobileMapView.kt:279, 306-309) - free public alternative per R16. Google mt1 tiles and CARTO (MobileMapView.kt:280-281, 290-300) are tile-error fallbacks only. Fonnte/Meta WA Cloud/Wablas: optional, simulation when provider is 'simulation' or token empty (whatsapp_gateway.php:284-292). Twilio Voice optional (whatsapp_gateway.php:434-438). SMTP host configurable (email_gateway.php:312, config/geosigap.php:32 env MAIL_HOST) - standard protocol, not counted."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): find for *compose*, Dockerfile*, Procfile, k8s/Helm yaml in the repo: none (only web/composer.json/lock). Server-side part web/ (Laravel + MySQL) has no compose file."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "own Laravel migrations web/database/migrations/2026_12_11_000001_create_geo_sigap_tables.php:12-107 and 2026_12_12_000002_add_admin_and_api_logs.php:27 for the app tables"
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): web/app/Providers/AppServiceProvider.php:20-23 boot() empty; web/bootstrap/app.php:10-33 only routing/middleware/exceptions; grep throw/exit/die/abort in app/Providers, bootstrap, config: only filesystems 'throw' => false; web/app/Services/Engine/magma_client.php:15 defaults base URL, no startup check that stops the app."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA calls in web/app/Services/Engine/magma_client.php: login :86-88, magma_authed_get :130-145, my-location :157-159, all built on magma_base_url() :11-16 and the generic HTTP helper http_request_json (laravel_helpers.php:150). Other files only call into it: MagmaController.php:83 (magma_authed_get), magma_client.php:229. grep for esdm.go.id / geohazard / magma_base_url across *.php, *.js, *.kt (excluding vendor/leaflet): no other HTTP call (email_gateway.php:42 is a link default, SecurityVaultController.php:59 a message string, dashboard.blade.php:628 a form default). Mobile calls only the team's BFF (HazardCalculator.kt:558-559 $base/api/data.php, $base/api/magma_hub.php)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "no .github/workflows or other CI file in the repo"
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "no .github/dependabot.yml or renovate config"
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "no metrics/tracing/error-tracking init in manifests or code"
+    }
+  },
+  "unlisted": [],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "packages/GEO-SIGAP_Web_SiapRun.zip and packages/GEO-SIGAP_Android_Code_dan_APK.zip were not extracted; the repo tree already holds web/ and apk/source/.",
+    "Mobile big_rbi mode still loads Esri topo under the BIG RBI layer (MobileMapView.kt:306-309); web big_rbi option uses BIG only.",
+    "Google Maps links (wa_formatter.php:128, SarBeaconController.php:62) are user-facing URLs, not runtime API calls; not listed as a component.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed K3:no>yes. K3 no>yes under R13: the bundled PVMBG snapshot (mobile) and the unlabelled G. Agung demo entry with a current timestamp (web) are fallbacks shown on the main screen as official PVMBG/MAGMA data without a sample/demo/archive label; R13 counts fallbacks."
+  ]
+}

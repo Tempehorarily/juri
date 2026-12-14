@@ -1,0 +1,108 @@
+row,live_row,team,folder,Nila Keberlanjutan,mistakes,practices,flags,confidence
+2,2,GEO-SIGAP AI,2_Inkayns__geo-sigap-hackathon-2026,7,,"S2,S4",PROPRIETARY,medium
+3,3,Rintis Kode,3_akhdansh1__siagamagma,7,,"S3,S4",,medium
+4,4,Jos Gandos,4_MHAFIDR__magma-hackaton-jos-gandos,6,,S4,,medium
+5,5,Mesosfer,5_Mesosfer-AI__SIGAP,8,,"S2,S3,S4",,medium
+6,6,Magma Mia!,6_wise78__rantai-siaga,7,,"S3,S4",NO-HISTORY,medium
+7,7,你承諾的免費資料在哪裡,7_arkha10__NETRA-SIAGA,7,K2,"S1,S3,S4",PARTIAL-SOURCE,medium
+8,8,Let Lumpoe,8_drive,5,K1,S4,PROPRIETARY,medium
+9,9,Tim Mundur,9_Maetrea-Hub__Geo-Sentinel,7,,"S3,S4",,medium
+10,10,USU Sang Puncak,10_secretone12__puncak-siaga,6,,S3,,medium
+11,11,tel-iseng,11_theepar__tel-iseng,9,,"S1,S2,S3,S4",PROPRIETARY,medium
+12,12,Jawaban Anda,12_cyrzll__jagatara,7,K5,"S2,S4,S5","PROPRIETARY (CARTO basemaps: counted; Firebase FCM: optional, not counted)",medium
+13,13,Jos.js,13_Ahmadnidzam__Geosiga,7,,"S2,S4",PROPRIETARY,medium
+14,14,Sigap-Posko,14_NagataRafi__sigap-posko,9,,"S1,S2,S4,S5",,medium
+15,15,yang penting makan,15_nafisfhkr__ternak-siaga,9,,"S1,S2,S3,S4",,medium
+17,16,kemarin kita gagal di gdgoc itb jadi kita coba daftar disini,17_rayysss__kabarin,6,,S4,,medium
+18,17,OSSYWAY,18_bangdhidotcom__ossyway,4,"K4,K5",S4,PROPRIETARY,medium
+19,18,Kang Rongsok,19_Bagusseptian__Magnovac,6,"K1,K3","S1,S3,S4","PROPRIETARY (HiveMQ public broker, not counted: configurable MQTT host + Mosquitto in compose)",medium
+20,19,Info Proyek Kanda?,20_westindolie__sigap,6,,S3,PROPRIETARY,medium
+21,20,DOA IBU,21_dhimpi__geoforcecare,9,,"S1,S2,S3,S4",,medium
+22,21,hore hore sebelum lulus,22_ridwanaryn__GEOFENCE-ALERT,7,,"S1,S2",PROPRIETARY,medium
+23,22,tempest,23_ArchepikaXd__possiaga,6,,S1,PROPRIETARY,medium
+24,23,NusaCode,24_waruvenantius-svg__magma_command,7,,"S2,S4",,medium
+25,24,SRAWUNG BUMI,25_drive,5,,,,medium
+26,25,kijangbuana,26_irfanferdynansyah__volcanex-kijangbuana,4,"K3,K5",S4,PROPRIETARY,medium
+27,26,Sarmintong,27_dexpie__sambungdesa,5,,,,medium
+28,27,The Blackest Anomaly V2,28_Aryadph__SEGARANAV,5,K4,S4,,medium
+29,28,Do'a Ibu Luar Biasa,29_usernamenuh__Lava,6,,S1,PROPRIETARY,medium
+30,29,Innama Syududu,30_NullExtra__Project-Magma,4,K1,,,medium
+31,30,One and Only,31_vale286__kawaljalur,6,,S1,,medium
+32,31,Langsung Anya Ga Se,32_drive,6,,S4,PROPRIETARY,medium
+33,32,jozzzjizzz,33_drive,6,,S3,"PROPRIETARY,PROPRIETARY-APPROVAL-CLAIMED",medium
+34,33,IsoTuruSangar,34_Kafiii0__Geonerva,4,K1,,PROPRIETARY,medium
+35,34,Cidang,35_kepinlagii__MAGMA-HACKTHON,5,K3,S4,,medium
+36,35,PijarPoliwangi,36_LegarSuryantara__GEMA-TANGGUH-MAGMA-API-POLIWANGI,8,K1,"S1,S2,S3,S4",,medium
+37,36,Mecara,37_8qbal__Kabarin,7,,"S2,S3",,medium
+38,37,Scott Pilgrim vs. My GPA,38_fadhilr2__magma_api_hack,7,,"S3,S4",,medium
+39,38,AMBATRON,39_SatriaRidhoRamadana__GeoTron,6,,S4,PROPRIETARY,medium
+40,39,Kata Ojan Harus Menang,40_KanakaPutra__Hackathon,7,,"S2,S4",PROPRIETARY,medium
+41,40,KRAKATAU,41_drive,5,,,,medium
+42,41,K Boy,42_drive,6,,S3,"PROPRIETARY (Telegram Bot API, Exa search API, NaraRouter LLM API; none counted - all optional in code)",medium
+43,42,Trio Unyu,43_phineasoy__Siaga-Geologi-MAGMA-API,6,,S4,,medium
+44,43,PF Space,44_drive,6,K5,"S3,S4",PROPRIETARY,medium
+45,44,Beduaan Maha,45_Hainurrr__swarabumi,7,,"S2,S4",PROPRIETARY,medium
+46,45,Berkat Ayah Bunda Pasti  Bisa,46_Nadzwo__magmasiaga,5,,,,medium
+47,46,Lihat Kebunku Telyu,47_RanzyahAdinata__ESDM-TaniLereng,6,K5,"S2,S4",PROPRIETARY,medium
+48,47,Handaru ga mau jadi ketua,48_HandaruAs__GeoTemu,7,,"S2,S3",,medium
+49,48,Tim dadakan,49_fathulalim958-tech__GEOCARE,5,K1,S4,PROPRIETARY,medium
+50,49,BLU-MABENTI,50_KuugaDrive__morethanwords,6,,S1,,medium
+51,50,PNL After Sidang,51_Dani461-dev__Magma-ESDM,5,K1,S1,,medium
+52,51,Tangkuban Tech,52_poggymacello__jangkau,6,,S4,,medium
+53,52,tahu bulat dadakan,53_drive,9,,"S1,S2,S3,S4",,medium
+54,53,PECUT EAI,54_wholabs__HACKATHON_TIMPECUTEAI,6,,S2,PROPRIETARY,medium
+55,54,Semar Muda,55_williamu04__siagalawu,0,,,SOURCE-UNREACHABLE,high
+56,55,Cikini,56_al-Fajrii__Pandu,6,,S4,,medium
+57,56,Pasuka Rongawi,57_naufalraihans__gladi,8,,"S1,S2,S4",,medium
+58,57,polines ijin tampil,58_gazfath12__tim-polines-ijin-tampil,5,"K3,K5","S2,S3","PROPRIETARY: Esri/ArcGIS tiles (counted), Cloudflare KV (counted)",medium
+59,58,Conding,59_esuuun__magma-conding,5,K1,S3,,medium
+60,59,Satu Tambah Satu Sama Dengan Tiga,60_Elnathz__JagaMobileApp,10,,"S1,S2,S3,S4,S5",,medium
+61,60,tinggal klik klik jadi,61_Hamdi-Azzahid-Nasution__tinggal_klik_klik_jadi_MAGMA,5,"K4,K5","S1,S4",PROPRIETARY,medium
+62,61,innamal a'malu binniyati,62_RusdiansyahAlief19__pulih-hackathon,8,,"S1,S3,S6",PROPRIETARY,medium
+63,62,Kiyotaka,63_rafipramudia14-rgb__lingkar-aman,6,,S4,,medium
+64,63,bu ika tolong acc susulan uas kami bu,64_ayamedayoo__gethok-tular,9,,"S1,S2,S4,S5",PROPRIETARY,medium
+65,64,GEDONG SQUAD,65_drive,9,,"S1,S2,S3,S4",,medium
+66,65,Fourthree ngerjain pas demis,66_magma-app-my-cuak__magma-apps-be;66_magma-app-my-cuak__magma-apps-fe;66_magma-app-my-cuak__magma-apps-mobile,8,K5,"S2,S3,S5,S7",PROPRIETARY,medium
+67,66,Be Prepared,67_AnakBaru1__MagmaTalk,7,,"S3,S4",PROPRIETARY,medium
+68,67,Baru Selesai UAS Berangkat Ke Bandung,68_ZimrionVarethos__wero,8,,"S2,S4,S5",PROPRIETARY,medium
+69,68,Langganan Kantin Nyai,69_gitraya1400__KAMASI,6,,S1,PROPRIETARY,medium
+70,69,PlsJuara,70_EkinIOT__VULKARA,6,,S3,,medium
+71,70,penyelamat bumi,71_Muhammad-Haikal-MH__penyelamat-bumi,5,,,,medium
+72,71,RAKSA रक्षा,72_HuwaizaRafi25__raksa,7,,"S2,S4","PROPRIETARY,PARTIAL-SOURCE",medium
+73,72,Voyage,73_MohammadIzza__simpul,8,,"S1,S4,S5",,medium
+74,73,Fuad Tampoboussono,74_khalshaqzzy__MAGMA-Next,10,,"S1,S2,S3,S4,S5",PROPRIETARY,medium
+75,74,Nomor Model: BS154,75_dennis-ny__vulkas,6,"K1,K4","S2,S4,S5",PROPRIETARY,medium
+76,75,bismillah kali ini menang,76_Kaizaki-NZ__Lentera-Bumi-FE;76_masean24__Lentera-Bumi-BE,7,,"S3,S4",,medium
+77,76,kidwuzhere,77_x3phir__LokaAkses,6,,S2,PROPRIETARY,medium
+78,77,Sahabat Selamanya,78_ryanmaulanabp__GEO-GUARD,5,K5,S4,PROPRIETARY,medium
+79,78,ceo antropic,79_Ramane-Vision__siaga-lokal,9,,"S1,S3,S4,S5",,medium
+80,79,tunggu deadline aja,80_ZakiLearn__lorek,5,,,,medium
+81,80,Velography,81_RyzzUnavailable__loka,6,,S4,,medium
+82,81,Tektok,82_rivzee__VolcaAlert,5,K3,S4,PROPRIETARY,medium
+83,82,Josjis Horizon University,83_taufiqkurahman__SIGAP-GEO,5,K5,S4,PROPRIETARY,medium
+84,83,last game,84_NjieNjie__gema-siaga,3,"K1,K4",,PROPRIETARY,medium
+85,84,Kenapa Bandung?,85_utsrale__SwaraBumi,6,,S4,,medium
+86,85,Akatsuki,86_drive,7,,"S1,S5",,medium
+87,86,MAGMA-GUARD,87_etdpremium__team-magma-guard,7,,"S1,S4",PROPRIETARY,medium
+88,87,teman teman,88_wuriarynt__MAGMA_API_Project,6,,S4,,medium
+89,88,sunib sprint,89_Nandra-png__jagajalur-backend;89_Nandra-png__jagajalur-frontend,5,,,PARTIAL-SOURCE,medium
+90,89,Pejioh Bala,90_DandySultana__siaga_gampong,5,K4,S4,"PROPRIETARY: Firebase Cloud Messaging (backend/src/services/notificationProvider.ts:2-3) - optional, not counted,PROPRIETARY-APPROVAL-CLAIMED: notificationProvider.ts:21, DEPENDENCIES.md:40, docs/DEPENDENCIES_AND_LICENSES.md:14 (cleared anyway as optional),PARTIAL-SOURCE: landing/ is a gitlink (mode 160000) with no .gitmodules; landing page source not submitted,NO-HISTORY",medium
+91,90,WASKITA,91_dapa20__waskita-magma-hack-2026,6,,S1,"PROPRIETARY (Google Earth Engine WebGIS iframe; not counted, own interactive map is default)",medium
+92,91,Spectra,92_Yvetial__Kaldera,7,,"S3,S4",,medium
+93,92,Engineer from Merjosari,93_drive,6,K5,"S2,S4","PROPRIETARY (CARTO basemaps: counted; RainViewer: counted; Google Gemini: not counted, optional + alt stated; Esri/ArcGIS tiles: not counted, OSM primary)",medium
+94,93,Berikan Nama Tim,94_santimelvira__geochain_magmaapi,7,,"S3,S4",,medium
+95,94,Tim Hore,95_ammarzhrn__sigap-magma,5,,,PROPRIETARY,medium
+96,95,Meletop,96_drive,10,,"S1,S2,S3,S5,S6",,medium
+97,96,TIM YANG PRODINYA GREEN FLAG ABISSS,97_faiz-jihad__Hackathon-Kementrian-ESDM,5,,,PROPRIETARY,medium
+98,97,Siap Siaga ICT,98_faridannas1196__siap-siaga,5,"K2,K5","S3,S4",PROPRIETARY,medium
+99,98,HIMAFI WAHANA EXPRESS,99_drive,7,,"S2,S4",PROPRIETARY,medium
+100,99,Katanya Jago,100_zevanyyaa__Rutantara,9,,"S1,S2,S4,S7",,medium
+101,100,Boboboy magma mahu tampil,101_salfyea__caldera,7,,"S4,S5",PROPRIETARY,medium
+102,101,Hamba Allah,102_aditadji21-sudo__siagaku-magma,6,,S4,PROPRIETARY,medium
+103,102,E-BANK,103_geosense-app__geosense-app;103_geosense-app__geosense-backend,7,,"S3,S4",,medium
+104,103,Cyb0x1 - Terbaik,104_midasautos__selamat-api;104_najwayogi__PANDU,5,,,,medium
+105,104,Lontong Sagu,105_afrzghani__satuatap,4,K1,,"PARTIAL-SOURCE,PROPRIETARY",medium
+106,105,"semoga adam lekas pulih, feat. natha",106_kikirpl__rewindu,7,,"S3,S4",,medium
+107,106,Asli Ini Ijazahnya,107_rifkyseawn__lokasiaga,6,,S1,,medium
+108,107,HADASAN,108_IkhsanDimas__magma,7,,"S2,S4",,medium
+109,108,NavigaSiaga,109_drive,6,,S4,,medium

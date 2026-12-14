@@ -1,0 +1,252 @@
+{
+  "team": "Baru Selesai UAS Berangkat Ke Bandung",
+  "folder": "68_ZimrionVarethos__wero",
+  "row_original": 68,
+  "commit": "d1435a4 2026-12-13 22:20:36 +0700",
+  "parts": [
+    {
+      "path": "web/",
+      "stack": "Next.js 16 (TypeScript), pg, supabase-js, firebase-admin",
+      "role": "fullstack",
+      "server_side": true,
+      "deploy_target": "Vercel",
+      "deploy_evidence": "web/vercel.json (empty {}), docs/DEPLOYMENT.md Root Directory = web"
+    },
+    {
+      "path": "lib/ (+android/, ios/, web/index.html+mobile-shell.js as Flutter web shell)",
+      "stack": "Flutter/Dart",
+      "role": "mobile",
+      "server_side": false,
+      "deploy_target": "APK (web/public/wero.apk), iOS IPA via CI, Flutter web build copied into web/public/app",
+      "deploy_evidence": ".github/workflows/build_ios.yml:110-141; web/scripts/sync-flutter-web.cjs:6,17"
+    },
+    {
+      "path": "supabase/",
+      "stack": "PostgreSQL (Supabase) migrations",
+      "role": "other",
+      "server_side": true,
+      "deploy_target": "Supabase (hosted Postgres)",
+      "deploy_evidence": "supabase/migrations/*.sql; web/src/lib/db.ts:16 DATABASE_URL"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "SOS events, broadcasts, community posts/reports, family check-ins, volcano subscriptions, profiles",
+      "where_stored": "database",
+      "evidence": "web/src/app/api/sos/route.ts:25 pool.query; web/src/app/api/broadcast/route.ts:91; lib/core/providers/magma_providers.dart:30 .from('volcano_subscriptions')",
+      "ephemeral_target": false
+    },
+    {
+      "what": "rate-limit counters (not user data)",
+      "where_stored": "database",
+      "evidence": "supabase migrations create private.request_limits; web/src/lib/request-limits.ts",
+      "ephemeral_target": false
+    },
+    {
+      "what": "device settings / FCM token / last topic",
+      "where_stored": "device",
+      "evidence": "lib/services/fcm_notification_service.dart:19-20 SharedPreferences keys",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL (Supabase)",
+    "query_evidence": [
+      "web/src/app/api/sos/route.ts:25",
+      "web/src/app/api/broadcast/route.ts:16",
+      "web/src/lib/magma/sync.ts:31 into public.magma_notifications",
+      "lib/services/community_moderation_service.dart:97 .from('community_posts')",
+      "lib/core/providers/magma_providers.dart:30 .from('volcano_subscriptions')"
+    ],
+    "schema_evidence": [
+      "supabase/migrations/20261014000300_community_tables.sql:63 create table public.community_posts",
+      "supabase/migrations/20261014000500_disaster_operations.sql:104 create table public.sos_events",
+      "supabase/migrations/20261211000100_magma_cache.sql:11 create table public.volcano_subscriptions",
+      "all 18 tables used via .from(...) in web/src and lib/ have a CREATE TABLE in supabase/migrations"
+    ],
+    "migrations": [
+      "supabase/migrations/ — 17 timestamp-numbered SQL files 20261014000100_extensions.sql .. 20261213000100_family_privacy.sql"
+    ]
+  },
+  "status_data_literals": [],
+  "cpd": {
+    "summary_line": "68_ZimrionVarethos__wero: files=327 measured_lines=36915 duplications=6 dup_lines=200 dup_pct=0.5",
+    "dup_pct": 0.5,
+    "top": [
+      "ecmascript 68 lines x2: web/public/app/canvaskit/skwasm.js:80 ; web/public/app/canvaskit/skwasm_heavy.js:80",
+      "ecmascript 41 lines x2: web/public/app/canvaskit/skwasm.js:40 ; skwasm_heavy.js:40",
+      "ecmascript 39 lines x2: web/public/app/canvaskit/skwasm.js:2 ; skwasm_heavy.js:2",
+      "ecmascript 39 lines x2: web/mobile-shell.js:1 ; web/public/app/mobile-shell.js:1",
+      "dart 34 lines x2: lib/screens/family/widgets/add_contact_dialog.dart:215 ; lib/screens/operations/widgets/admin_facility_dialog.dart:245",
+      "dart 31 lines x2: lib/screens/activity_screen.dart:139 ; lib/screens/explore_screen.dart:305",
+      "dart 27 lines x2: lib/screens/operations/widgets/volunteer_sos_detail_sheet.dart:114 ; lib/widgets/sos_manage_sheet.dart:107",
+      "ecmascript canvaskit.js vs chromium/canvaskit.js (several 5-10 line blocks)"
+    ],
+    "vendored_or_generated_in_top": [
+      "web/public/app/canvaskit/** (Flutter SDK CanvasKit/skwasm runtime, third-party, part of the Flutter web build output)",
+      "web/public/app/** in general: generated Flutter web build copied by web/scripts/sync-flutter-web.cjs:6,17 (fs.cpSync of .temp/flutter-client/build/web into web/public/app)",
+      "web/public/app/mobile-shell.js: generated copy of web/mobile-shell.js (scripts/build-client-web.ps1:23 copies it into the Flutter web stage, flutter build web emits it, sync-flutter-web.cjs:17 copies it to web/public/app)"
+    ]
+  },
+  "proprietary": [
+    {
+      "family": "Firebase (FCM: firebase-admin on server, firebase_messaging on mobile)",
+      "used_at": "web/src/lib/fcm.ts:1-2,77; lib/services/fcm_notification_service.dart:52",
+      "required": false,
+      "optional_evidence": "web/src/lib/fcm.ts:74 and :99 return early (inbox) unless NOTIFICATION_PROVIDER==='fcm'; lib/main.dart:35 initializes FCM only if AppConfig.useFcm (lib/core/config/app_config.dart:67 default false, :104 set from server notificationProvider)",
+      "alt_in_code": "PostgreSQL inbox (fcm.ts:99 method 'inbox')",
+      "alt_stated": "THIRD_PARTY.md:13",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Mapbox (raster tiles + geocoding)",
+      "used_at": "web/src/components/admin/MapView.tsx:19,28; web/src/app/api/geocode/route.ts:72; lib/screens/operations/widgets/evacuation_map_view.dart:78",
+      "required": false,
+      "optional_evidence": "web/src/lib/public-map-config.ts:3-6 provider is 'osm' unless a pk. token is set; MapView.tsx:12 Mapbox source only if token; geocode/route.ts:71 Mapbox only if MAP_PROVIDER==='mapbox' and token",
+      "alt_in_code": "OSM tiles MapView.tsx:55-57; Nominatim fallback geocode/route.ts:94; layer switcher with OpenStreetMap lib/screens/operations/widgets/map_layer_button.dart:43,101",
+      "alt_stated": "THIRD_PARTY.md:13",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Google Gemini API",
+      "used_at": "web/src/app/api/assistant/chat/route.ts:31",
+      "required": false,
+      "optional_evidence": "web/src/app/api/assistant/chat/route.ts:21 returns a static answer unless AI_PROVIDER==='gemini'; :28 503 if no key",
+      "alt_in_code": "",
+      "alt_stated": "THIRD_PARTY.md:13 (local guides)",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "YouTube embed (mitigation video)",
+      "used_at": "web/src/lib/youtube.ts:18; web/src/app/api/mobile/video/route.ts:11; pubspec.yaml youtube_player_iframe",
+      "required": false,
+      "optional_evidence": "web/src/lib/youtube.ts:2 and :27 return null when YT_MOBILE_URL unset (video feature off)",
+      "alt_in_code": "",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "No startup env schema/check. web/src/lib/db.ts:16 throws DatabaseSetupError only lazily inside getPool() on first request; that is a per-request check, not startup validation. No instrumentation.ts."
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "web/src/lib/magma/client.ts:7 BASE=https://vsi.esdm.go.id/data/api",
+      "web/src/lib/magma/client.ts:58 login/stakeholder",
+      "web/src/lib/magma/client.ts:108 v2 data fetch"
+    ],
+    "single_module": "web/src/lib/magma/client.ts (used by web/src/lib/magma/sync.ts:4, web/src/app/api/magma/volcanoes/route.ts:2, web/src/app/api/magma/reports/[code]/route.ts:2)",
+    "outside_calls": []
+  },
+  "pipelines": [
+    {
+      "file": ".github/workflows/build_ios.yml",
+      "steps": [
+        "flutter analyze",
+        "flutter test (continue-on-error)",
+        "flutter build ios --release --no-codesign (:110)",
+        "package IPA",
+        "actions/upload-artifact@v4 (:123)",
+        "gh release upload (:141)"
+      ],
+      "builds_or_deploys": true
+    },
+    {
+      "file": ".github/workflows/magma_sync.yml",
+      "steps": [
+        "scheduled curl to /api/magma/cron"
+      ],
+      "builds_or_deploys": false
+    },
+    {
+      "file": ".github/workflows/bmkg_cron.yml",
+      "steps": [
+        "manual curl to /api/bmkg/cron"
+      ],
+      "builds_or_deploys": false
+    }
+  ],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "grep for sentry|opentelemetry|prometheus|crashlytics|glitchtip in own code, manifests and pubspec: no hits"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Records (SOS, broadcasts, posts, check-ins, subscriptions) stored in PostgreSQL via DATABASE_URL (web/src/lib/db.ts:16) / Supabase; live target Vercel with hosted Postgres; no in-memory or local-file record store."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Every table used (.from(...) in web/src and lib/, SQL in web/src) has CREATE TABLE in supabase/migrations, e.g. 20261211000100_magma_cache.sql:11 volcano_subscriptions, 20261014000500_disaster_operations.sql:104 sos_events, 20261014000300_community_tables.sql:63 community_posts."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): grep for volcano names and level/status literals (Normal/Waspada/Siaga/Awas, level:) in lib/ and web/src (non-test): no hard-coded volcano status; lib/models/region.dart level is administrative (CITY/REGENCY, supabase/seed.sql:2-9); lib/data/ has no volcano status data. Status comes only from MAGMA via web/src/lib/magma/client.ts:108."
+    },
+    "K4": {
+      "evidence": "CPD rerun by main session with CPD_EXCLUDE=web/public/app/ (Flutter web build copied in by web/scripts/sync-flutter-web.cjs:6-17, build/sync copy ruling): 68_ZimrionVarethos__wero: files=327 measured_lines=36915 duplications=6 dup_lines=200 dup_pct=0.5 (< 2%).",
+      "result": "no"
+    },
+    "K5": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Firebase FCM optional (web/src/lib/fcm.ts:73,98 return unless NOTIFICATION_PROVIDER==='fcm'; lib/main.dart:35 only if AppConfig.useFcm); Mapbox optional, OSM default (web/src/lib/public-map-config.ts:1-7); Gemini optional with static answer (web/src/app/api/assistant/chat/route.ts:21); YouTube embed optional (web/src/lib/youtube.ts:2). THIRD_PARTY.md:13 names PostgreSQL inbox / OSM / local guides as defaults. grep for esri|arcgisonline|carto|maptiler|google map tiles in lib and web/src: no hits."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): find for *compose*, Dockerfile*, Chart.yaml in the repo: no hits. Server-side part web/ (Next.js on Vercel) + hosted Postgres; no compose/k8s file starts them."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "supabase/migrations/ holds 17 timestamp-numbered SQL migrations (20261014000100_extensions.sql .. 20261213000100_family_privacy.sql) creating the app's own tables, e.g. 20261211000100_magma_cache.sql:11 volcano_subscriptions, 20261014000500_disaster_operations.sql:104 sos_events."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): web/src/lib/db.ts:12-17 checks DATABASE_URL lazily inside getPool() on first query (request time), not at startup; no web/src/instrumentation.ts; web/next.config.ts has no env check; other env checks are inside handlers (web/src/app/api/magma/cron/route.ts:6, web/src/app/api/assistant/chat/route.ts:21)."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA API calls in web/src/lib/magma/client.ts:7 (BASE vsi.esdm.go.id/data/api), :58/:63 login, :108 v2 data. Callers import it: web/src/lib/magma/sync.ts:4, web/src/app/api/magma/volcanoes/route.ts:2, web/src/app/api/magma/reports/[code]/route.ts:2. Flutter app calls only the own server (lib/services/magma_service.dart:15,17,22 /api/magma/...). grep vsi.esdm|magma.esdm|esdm.go.id|/data/api in own code (excluding web/public/app build copy): other hits are a link allowlist (lib/screens/activity/widgets/official_highlight_cards.dart:244), URL validator (web/src/lib/magma/types.ts:75), footer link (web/src/lib/learning/offline.ts:10) and tests; no other call."
+    },
+    "S5": {
+      "result": "yes",
+      "evidence": ".github/workflows/build_ios.yml:110 flutter build ios --release, :123 actions/upload-artifact@v4 (Wero-iOS-unsigned.ipa), :141 gh release upload."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": ".github/ holds only CODEOWNERS and workflows/; no dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OpenTelemetry/Prometheus/Crashlytics init in own code or manifests (package.json, pubspec.yaml)."
+    }
+  },
+  "unlisted": [],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "PROPRIETARY families (none counted): Firebase FCM, Mapbox, Google Gemini, YouTube embed. YouTube is not in the K5 counted list (content embed); recorded for completeness, optional anyway.",
+    "THIRD_PARTY.md:13 states FCM, Mapbox, Gemini are optional runtimes with PostgreSQL inbox, OSM map and local guides as defaults; it advises asking committee approval if needed, but claims no approval (no PROPRIETARY-APPROVAL-CLAIMED).",
+    "Supabase is open-source and not counted.",
+    "K4 rerun needed: exclude web/public/app/ (Flutter web build output incl. canvaskit, copied by web/scripts/sync-flutter-web.cjs:17). If the rerun shows dup_pct < 2.0, K4 = no and the score stays 8; if >= 2.0, K4 = yes and score 7.",
+    "Main session: K4 UNVERIFIABLE resolved by rerun excluding the sync-script copy; K4 = no.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. No item changed; all six re-verified in code under the final rulings."
+  ]
+}

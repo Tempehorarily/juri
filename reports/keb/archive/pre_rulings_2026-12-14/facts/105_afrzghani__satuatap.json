@@ -1,0 +1,63 @@
+{
+  "team": "Lontong Sagu",
+  "folder": "105_afrzghani__satuatap",
+  "row_original": 105,
+  "live_row": 104,
+  "commit": "bd79d73 2026-12-13 23:39:59 +0700",
+  "parts": [
+    {"path": "backend/", "stack": "Node.js 22 + Express 5", "role": "backend", "server_side": true, "deploy_target": "Vercel functions (vercel.json routes /api/* to api/dispatch.js, which is missing from the repo)", "deploy_evidence": "vercel.json:7-14 functions api/dispatch.js + rewrite /api/:path* -> /api/dispatch; api/ folder absent; package.json start runs backend/server.js --production"},
+    {"path": "frontend/", "stack": "React 19 + Vite 7 + Leaflet (PWA)", "role": "frontend", "server_side": false, "deploy_target": "Vercel static (outputDirectory frontend/dist)", "deploy_evidence": "vercel.json:4-6 buildCommand npm run build, outputDirectory frontend/dist"}
+  ],
+  "user_state": [
+    {"what": "Web Push subscriptions (per device: volcano code, push subscription, last status) entered by users", "where_stored": "local-file", "evidence": "backend/notifications.js:42-58 POST /api/notifications -> changeRecords -> save('push-subscriptions') (notifications.js:21-26); backend/storage.js:5-6,17-22 writeFile to SIGAP_DATA_DIR or ../.sigap/", "ephemeral_target": true},
+    {"what": "Family plan, contacts, members, offline pack", "where_stored": "browser", "evidence": "frontend/src/offline.js:8,25,47 localStorage (per-device by design)", "ephemeral_target": false},
+    {"what": "VAPID key pair, MAGMA token, request budget counter, MAGMA response caches (not user data)", "where_stored": "local-file", "evidence": "notifications.js:11-14; volcano.js:38,51,73; quota.js:10-18", "ephemeral_target": true}
+  ],
+  "database": {"used": false, "engine": "", "query_evidence": [], "schema_evidence": [], "migrations": []},
+  "status_data_literals": [
+    {"file": "backend/data/volcano-locations.json", "line": 1, "what": "69 volcanoes with name, code, latitude, longitude only (no status/level); dated retrievedAt 2026-12-11", "shown_as_current": false, "fetch_overrides": true, "evidence": "field count: only code/name/latitude/longitude; volcano.js:12-17 maps no ga_status; volcano.js:100,121 fallback gives status null, coordinatesOnly true"},
+    {"file": "frontend/src/level.js", "line": 2, "what": "label map for levels I-IV (Normal/Waspada/Siaga/Awas), not a per-volcano status", "shown_as_current": false, "fetch_overrides": true, "evidence": "level.js:11-21 converts the status from the MAGMA response to a label; main.jsx:23 shows v.status from backend"}
+  ],
+  "cpd": {"summary_line": "105_afrzghani__satuatap: files=28 measured_lines=2074 duplications=0 dup_lines=0 dup_pct=0.0", "dup_pct": 0.0, "top": [], "vendored_or_generated_in_top": []},
+  "proprietary": [
+    {"family": "Google Gemini API", "used_at": "backend/report-summary.js:32,52-54", "required": false, "optional_evidence": "backend/report-summary.js:92 `if (!geminiKey && !model) return res.sendStatus(204)` (summary feature off when unset; volcano.js:123 summaryEnabled flag)", "alt_in_code": "backend/report-summary.js:13 and :106 local Ollama (/api/chat) used when OLLAMA_MODEL is set", "alt_stated": ".env.example:15 'alternatif lokal lewat Ollama'", "approval_claimed": "", "counted": false}
+  ],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "server.js:79-80 throws at startup only when exactly one of the optional TLS_CERT_FILE/TLS_KEY_FILE pair is set; quota.js:4-5 range check of optional MAGMA_REQUEST_BUDGET (has default 4500); required MAGMA_APP_ID/MAGMA_SECRET_KEY are checked lazily per request at volcano.js:32, not at startup"},
+  "magma_client": {
+    "magma_call_sites": ["backend/volcano.js:7 base URL", "backend/volcano.js:39-41 login/stakeholder via magmaFetch", "backend/volcano.js:64 data endpoints via magmaFetch (used by monitor.js:34 and volcano.js:111,128)", "backend/location-profile.js:25-27 own hard-coded MAGMA URL, called via magmaFetch"],
+    "single_module": "",
+    "outside_calls": ["backend/location-profile.js:25-27 (builds its own vsi.esdm.go.id URL; both files share only the generic budget wrapper quota.js:21-26)"]
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "no Sentry/OpenTelemetry/Prometheus/Crashlytics in package.json or code; only console logs and /api/health"},
+  "mistakes_checked": {
+    "K1": {"result": "yes", "evidence": "User push subscriptions are stored only in a local JSON file: notifications.js:42-58 -> changeRecords (notifications.js:21-26) -> storage.js:17-22 writeFile under SIGAP_DATA_DIR or ../.sigap/ (storage.js:5-6). The only deploy config, vercel.json:7-14, runs /api/* as a Vercel serverless function (no persistent disk); no volume is configured anywhere. Entry api/dispatch.js is missing (PARTIAL-SOURCE); quota.js:3 comment assumes 'one backend process owns this volume' but no config provides one."},
+    "K2": {"result": "N/A", "evidence": "no database; storage is JSON files (storage.js) and browser localStorage"},
+    "K3": {"result": "no", "evidence": "backend/data/volcano-locations.json holds only name/code/coordinates; status comes from MAGMA v2/volcano/list (volcano.js:127-128); the fallback reference list has status null (volcano.js:100,121); level.js is a label map only"},
+    "K4": {"result": "no", "evidence": "105_afrzghani__satuatap: files=28 measured_lines=2074 duplications=0 dup_lines=0 dup_pct=0.0 (< 2%)"},
+    "K5": {"result": "no", "evidence": "only proprietary component Google Gemini (report-summary.js:32) is optional (report-summary.js:92 returns 204 when no key) and has Ollama wired in (report-summary.js:13,106) and named (.env.example:15). web-push is the open Web Push/VAPID standard, Photon endpoint is configurable (address-search.js:1), map tiles are OSM (LocationPicker.jsx:28): not proprietary."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "no docker-compose, Dockerfile, k8s or Helm files in git ls-files"},
+    "S2": {"result": "no", "evidence": "no database, no migration files"},
+    "S3": {"result": "no", "evidence": "no startup validation of required settings: MAGMA_APP_ID/MAGMA_SECRET_KEY checked only per request at volcano.js:32; server.js:79-80 only checks consistency of the optional TLS pair; quota.js:4-5 only range-checks the optional budget with default"},
+    "S4": {"result": "no", "evidence": "MAGMA host hard-coded and requests built in two files: volcano.js:7,39-41,64 and location-profile.js:25-27; they share only the generic budget wrapper magmaFetch (quota.js:21-26), which holds no MAGMA host. Frontend esdm refs (main.jsx:31, ReportLanguage.jsx:19) are plain links."},
+    "S5": {"result": "no", "evidence": "no .github/workflows or other CI file"},
+    "S6": {"result": "no", "evidence": "no .github/dependabot.yml or renovate config"},
+    "S7": {"result": "no", "evidence": "no metrics/tracing/error-tracking dependency or init (package.json deps: express, leaflet, react, react-dom, web-push)"}
+  },
+  "unlisted": [
+    "vercel.json:7-14 points /api/* to api/dispatch.js, which is not in the repo; startNotifications (server.js:95) uses setInterval, which a serverless function does not keep running.",
+    "Live app URL is on Firebase Hosting per Implementasi map, but no firebase.json in the repo."
+  ],
+  "flags": ["PARTIAL-SOURCE", "PROPRIETARY"],
+  "notes": [
+    "K1 judged on the only deploy config (vercel.json, serverless). If Toni treats the target as unknown because api/dispatch.js is missing, K1 becomes no (file storage, not memory). Hand-check.",
+    "S4 note: all MAGMA requests pass through quota.js magmaFetch (a request-budget wrapper), but the MAGMA host/URL is built in volcano.js and location-profile.js separately; judged no by the host-grep test. Re-check if a shared fetch wrapper should count.",
+    "S3 note: server.js:79-80 TLS pair check throws at startup but concerns optional settings only; judged no.",
+    "PROPRIETARY: Google Gemini (1 family), counted: false (optional + Ollama alternative).",
+    "Line numbers: server.js lines are per file (route block 35-71, TLS check 79-80, startNotifications 95)."
+  ]
+}

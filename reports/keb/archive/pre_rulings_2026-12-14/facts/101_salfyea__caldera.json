@@ -1,0 +1,57 @@
+{
+  "team": "Boboboy magma mahu tampil", "folder": "101_salfyea__caldera", "row_original": 101, "commit": "993e413 2026-12-13 23:58:08 +0700",
+  "parts": [
+    {"path": "/ (src/)", "stack": "Next.js 15 + Prisma (TypeScript)", "role": "fullstack", "server_side": true, "deploy_target": "Vercel (serverless) with Postgres (Neon)", "deploy_evidence": "vercel.json:2; package.json vercel-build -> scripts/vercel-build.mjs:4-20 (schema copied to postgresql, prisma db push in production); src/lib/db.ts:5"},
+    {"path": "worker/", "stack": "Node/tsx long-running worker", "role": "backend", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "package.json script worker; worker/index.ts:1 comment 'bukan serverless'; no deploy config for it"},
+    {"path": "android/", "stack": "Kotlin Android app (Gradle)", "role": "mobile", "server_side": false, "deploy_target": "APK (GitHub release)", "deploy_evidence": ".github/workflows/apk.yml:25-45"}
+  ],
+  "user_state": [
+    {"what": "accounts, contacts, dusun, warga, reports, push subscriptions, notifications, audit log", "where_stored": "database", "evidence": "prisma/schema.prisma:129 (Akun), :273 (LanggananPush), :287 (Warga), :296 (LaporWarga); src/lib/db.ts:8", "ephemeral_target": false},
+    {"what": "simulated SMS log (simulation only, not user data)", "where_stored": "memory", "evidence": "src/lib/sms/gateway.ts:17 terkirimSimulasi; simulated sends also written to db.lini at :30", "ephemeral_target": true}
+  ],
+  "database": {"used": true, "engine": "SQLite locally / PostgreSQL on Vercel via Prisma", "query_evidence": ["src/lib/magma/client.ts:36 db.tokenMagma.findUnique", "src/lib/notifikasi/kirim.ts:53 db.langgananPush.findMany", "worker/index.ts:93 db.kejadian.findMany"], "schema_evidence": ["prisma/schema.prisma:67-317 (24 models incl. TokenMagma, Kejadian, LanggananPush, Warga)", "scripts/vercel-build.mjs:17 prisma db push"], "migrations": []},
+  "status_data_literals": [
+    {"file": "src/mocks/status.json", "line": 6, "what": "mock status text '<TEKS STATUS CONTOH, FIKTIF>' with simulasi:true", "shown_as_current": false, "fetch_overrides": true, "evidence": "used only when NEXT_PUBLIC_PAKAI_MOCK=1 (src/lib/api.ts:4,23); text itself labelled fictional, atribusi.simulasi true"},
+    {"file": "data/simulasi/semeru-2025-11-19.json", "line": 1, "what": "historical replay of Semeru Level IV text, dated 2025-11-19, sumber 'simulasi'", "shown_as_current": false, "fetch_overrides": false, "evidence": "triggered by BPBD 'Putar simulasi' button src/app/bpbd/page.tsx:115; stored with status SIMULASI and tanggalAsliData (src/app/api/opsi-titik/preview/route.ts:30): labelled dated replay"}
+  ],
+  "cpd": {"summary_line": "101_salfyea__caldera: files=235 measured_lines=16267 duplications=0 dup_lines=0 dup_pct=0.0", "dup_pct": 0.0, "top": [], "vendored_or_generated_in_top": []},
+  "proprietary": [
+    {"family": "Google Maps Platform (Map Tiles API)", "used_at": "src/lib/petaGoogle.ts:18; src/lib/lapisanPeta.ts:118", "required": false, "optional_evidence": "src/lib/lapisanPeta.ts:112-113 returns when NEXT_PUBLIC_GOOGLE_MAPS_KEY unset; OSM/BIG/OpenTopoMap basemaps remain (lapisanPeta.ts:14-16)", "alt_in_code": "", "alt_stated": "", "approval_claimed": "", "counted": false},
+    {"family": "Esri/ArcGIS World Imagery tiles", "used_at": "src/lib/lapisanPeta.ts:12,17", "required": false, "optional_evidence": "", "alt_in_code": "layer switcher offers OpenStreetMap and OpenTopoMap basemaps, src/lib/lapisanPeta.ts:14,16", "alt_stated": "", "approval_claimed": "", "counted": false},
+    {"family": "Resend (email API)", "used_at": "src/lib/notifikasi/kirim.ts:21", "required": false, "optional_evidence": "EMAIL_DRIVER switch, default simulasi, src/lib/notifikasi/kirim.ts:16-20", "alt_in_code": "SMTP with configurable host via nodemailer, src/lib/notifikasi/kirim.ts:24-26", "alt_stated": "", "approval_claimed": "", "counted": false},
+    {"family": "Meta WhatsApp Cloud API", "used_at": "src/lib/notifikasi/kirim.ts:48", "required": false, "optional_evidence": "WA_DRIVER switch, default simulasi, src/lib/notifikasi/kirim.ts:35-36", "alt_in_code": "wppconnect driver with configurable WPP_BASE_URL, src/lib/notifikasi/kirim.ts:37-41", "alt_stated": "", "approval_claimed": "", "counted": false}
+  ],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "Only lazy checks inside functions at use time: src/lib/auth/sesi.ts:26 (SESSION_SECRET), src/lib/magma/crypto.ts:6 (TOKEN_ENC_KEY), src/lib/magma/client.ts:35 (MAGMA creds); no startup schema/instrumentation; worker/index.ts starts tick without checks"},
+  "magma_client": {"magma_call_sites": ["src/lib/magma/client.ts:59 (login) and magmaFetch", "src/lib/magma/lokasi.ts:18 (geohazard my-location)", "src/lib/magma/cap.ts:57 (CAP feed fetch)"], "single_module": "src/lib/magma/ (folder: client.ts, cap.ts, lokasi.ts); worker/index.ts:22,53,62 and src/lib/magma/area.ts:5 call magmaFetch/ambilCap from this module", "outside_calls": []},
+  "pipelines": [
+    {"file": ".github/workflows/apk.yml", "steps": ["gradle testDebugUnitTest assembleDebug", "upload-artifact app-debug.apk", "gh release create with APK"], "builds_or_deploys": true},
+    {"file": ".github/workflows/ci.yml", "steps": ["npm ci", "prisma generate", "lint", "test", "npm run build (no artefact upload/deploy)"], "builds_or_deploys": false}
+  ],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "no Sentry/OpenTelemetry/Prometheus/Crashlytics in package.json, android/app/build.gradle.kts or src (grep)"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "User/operator data in Prisma DB (prisma/schema.prisma:129,273,287,296; src/lib/db.ts:8, Postgres on Vercel via scripts/vercel-build.mjs:4-7). Only module-level array is src/lib/sms/gateway.ts:17 simulated-SMS log (simulation, also written to db.lini at :30). No fs writes in src/worker (only scripts and seed)."},
+    "K2": {"result": "no", "evidence": "Queries (e.g. src/lib/magma/client.ts:36, worker/index.ts:93) covered by Prisma models prisma/schema.prisma:67-317."},
+    "K3": {"result": "no", "evidence": "src/mocks/status.json:6 is labelled fictional and used only with NEXT_PUBLIC_PAKAI_MOCK=1 (src/lib/api.ts:4,23); data/simulasi/semeru-2025-11-19.json is a dated replay with sumber 'simulasi', started by BPBD button (src/app/bpbd/page.tsx:115). Live status from MAGMA via worker/index.ts:22."},
+    "K4": {"result": "no", "evidence": "CPD: files=235 measured_lines=16267 duplications=0 dup_pct=0.0 (< 2%)."},
+    "K5": {"result": "no", "evidence": "4 proprietary families, none counted: Google Maps optional (src/lib/lapisanPeta.ts:112-113); Esri with OSM/OpenTopoMap in layer switcher (lapisanPeta.ts:14-17); Resend with SMTP driver (src/lib/notifikasi/kirim.ts:24-26); Meta WhatsApp with wppconnect driver (kirim.ts:37-41)."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No compose/k8s file in repo (git ls-files)."},
+    "S2": {"result": "no", "evidence": "No prisma/migrations folder; schema applied by `prisma db push` (scripts/vercel-build.mjs:17, package.json db:push)."},
+    "S3": {"result": "no", "evidence": "Settings checked lazily inside functions at use time (src/lib/auth/sesi.ts:26, src/lib/magma/crypto.ts:6, src/lib/magma/client.ts:35), not at startup."},
+    "S4": {"result": "yes", "evidence": "All MAGMA HTTP calls in src/lib/magma/: client.ts:59 (login/magmaFetch), lokasi.ts:18, cap.ts:57. Other files use that module (worker/index.ts:3-12, src/lib/magma/area.ts:3). Grep of vsi./magma.esdm hosts in src/worker/scripts: remaining hits are a URL constant passed to cap.ts (worker/index.ts:53), a hyperlink (src/components/Beranda.tsx:345, src/lib/lapisanPeta.ts:6/243) and URL validation (cap.ts:56)."},
+    "S5": {"result": "yes", "evidence": ".github/workflows/apk.yml:25-27 gradle assembleDebug + upload-artifact APK; :31-45 gh release create with the APK."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config (.github has only workflows and PR template)."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking init found (grep sentry/opentelemetry/prometheus/crashlytics)."}
+  },
+  "unlisted": [],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "BORDERLINE-S2-SINGLE: the only schema mechanism is prisma/schema.prisma applied by `prisma db push` at Vercel build (scripts/vercel-build.mjs:17); no migration files.",
+    "Worker (worker/index.ts) has no deploy config; deploy target unknown.",
+    "CI web workflow (ci.yml) runs npm run build without uploading or deploying, so it does not count for S5; the APK workflow does.",
+    "Web Push uses the standard Web Push protocol (web-push, VAPID) — not counted as a proprietary component."
+  ]
+}

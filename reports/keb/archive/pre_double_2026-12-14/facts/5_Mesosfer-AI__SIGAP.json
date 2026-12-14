@@ -1,0 +1,180 @@
+{
+  "team": "Mesosfer",
+  "folder": "5_Mesosfer-AI__SIGAP",
+  "row_original": 5,
+  "live_row": 5,
+  "commit": "401461c 2026-12-13 23:35:24 +0700",
+  "parts": [
+    {
+      "path": "backend",
+      "stack": "Rust (Axum, sqlx/Postgres, redis/Valkey, reqwest)",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "VPS via docker compose",
+      "deploy_evidence": "docker-compose.yml:16-41 service backend (build ./backend); scripts/deploy.sh:13 docker compose up -d --build --wait; backend/Dockerfile"
+    },
+    {
+      "path": "frontend",
+      "stack": "React + TypeScript + Vite PWA (MapLibre, Dexie), served by nginx",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "VPS via docker compose (nginx container)",
+      "deploy_evidence": "docker-compose.yml:3-14 service frontend; frontend/Dockerfile:12-19 nginx"
+    },
+    {
+      "path": "scripts",
+      "stack": "Python + Node tooling (region pack builder, KRB importer, posko feed server, Meshtastic relay)",
+      "role": "other",
+      "server_side": false,
+      "deploy_target": "unknown (operator-run tools, not in compose)",
+      "deploy_evidence": "scripts/posko_server.mjs:16-21 CLI usage; not referenced by docker-compose.yml"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "volunteer reports",
+      "where_stored": "database",
+      "evidence": "backend/src/storage/postgres.rs:370-371 INSERT INTO volunteer_reports; in-memory MemoryDb only when DATABASE_URL unset (postgres.rs:222-224), and production refuses to start without DATABASE_URL (backend/src/main.rs:12-13; docker-compose.yml:22 SIGAP_ENV: production)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "evacuation site proposals and admin review status",
+      "where_stored": "database",
+      "evidence": "backend/src/storage/postgres.rs:125 INSERT INTO evacuation_sites; :204-205 UPDATE evacuation_sites",
+      "ephemeral_target": false
+    },
+    {
+      "what": "offline report outbox (user's own pending reports)",
+      "where_stored": "browser",
+      "evidence": "frontend/src/api/bffClient.ts:505,571 IndexedDB (Dexie) outbox, per-device by design",
+      "ephemeral_target": false
+    },
+    {
+      "what": "posko road-closure feed (operator tool)",
+      "where_stored": "local-file",
+      "evidence": "scripts/posko_server.mjs:2,21 appendFile to <feed.ndjson> on the operator's machine; target unknown, not memory",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL (sqlx) + Valkey/Redis cache",
+    "query_evidence": [
+      "backend/src/storage/postgres.rs:64-66 magma_login_window",
+      "postgres.rs:125 evacuation_sites",
+      "postgres.rs:257 magma_tokens",
+      "postgres.rs:313 hazard_snapshots",
+      "postgres.rs:371 volunteer_reports"
+    ],
+    "schema_evidence": [
+      "backend/migrations/001_init.sql:1-48 CREATE TABLE volunteer_reports, evacuation_sites, hazard_snapshots, magma_tokens, magma_login_window (all tables queried)"
+    ],
+    "migrations": [
+      "backend/migrations/001_init.sql (embedded at backend/src/storage/postgres.rs:21, run at startup postgres.rs:235 via run_migrations postgres.rs:518-529; one file, idempotent CREATE IF NOT EXISTS, no version table)"
+    ]
+  },
+  "status_data_literals": [],
+  "cpd": {
+    "summary_line": "5_Mesosfer-AI__SIGAP: files=96 measured_lines=36665 duplications=5 dup_lines=188 dup_pct=0.5",
+    "dup_pct": 0.5,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "docker-compose.yml",
+    "services": [
+      "frontend",
+      "backend",
+      "redis (valkey)"
+    ],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "backend/src/main.rs:12-13 in production, missing MAGMA credentials or DATABASE_URL returns Err('SIGAP_ENV=production requires live MAGMA credentials and DATABASE_URL') before the server binds; compose sets SIGAP_ENV: production (docker-compose.yml:22)"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "backend/src/magma/client.rs:103 shared reqwest client, base URL at :782",
+      "backend/src/magma/auth.rs:338 token/login using config.magma_base_url",
+      "callers use the module: backend/src/services/scheduler.rs:59 state.magma.fetch_cap_feed(); backend/src/routes/wms_proxy.rs:106 state.magma.fetch_wms_tile()"
+    ],
+    "single_module": "backend/src/magma/ (client.rs + auth.rs; mod.rs:1-6)",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "backend/src/main.rs:57-65 tracing_subscriber fmt layer only (logging); no Sentry/OTel/Prometheus in backend/Cargo.toml:7-29 or frontend/package.json"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Reports and sites stored in Postgres (backend/src/storage/postgres.rs:125,371); in-memory store only when DATABASE_URL unset (postgres.rs:222-225), which production refuses (main.rs:12-13, docker-compose.yml:22). Deploy target VPS via compose."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "All five queried tables are created in backend/migrations/001_init.sql:1-48, applied at startup (postgres.rs:21,235,518-529)."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No hard-coded volcano level reaches the screen: all ga_status/status_level literals are in #[cfg(test)] code (magma/mod.rs:5-6 test_mock; client.rs:919+, normalizer.rs:302+, snapshot.rs test blocks, postgres.rs:595+). Frontend shows levels from BFF data (components/VolcanoOverview.tsx:47, VolcanoCatalogPanel.tsx:53 label arrays only; api/volcanoCatalog.ts:38,98). FALLBACK_REGIONS (api/bffClient.ts:160-186) hold geometry/metadata, no status."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD rerun with Rust added (main session, 14 Dec 2026): 5_Mesosfer-AI__SIGAP: files=96 measured_lines=36665 duplications=5 dup_lines=188 dup_pct=0.5 (< 2%)."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No proprietary runtime component. Grep for mapbox/esri/arcgis/carto/maptiler/googleapis/firebase/gemini/openai/sentry/onesignal/twilio/telegram/stadia over frontend/src, frontend/package.json, index.html, nginx.conf, backend/src, Cargo.toml, scripts: only a test file (frontend/src/__tests__/antislop.test.ts). Basemap is OSM tiles + PMTiles (frontend/src/map/basemapStyle.ts:83,116); Overpass is open data (routes/roads.rs:257)."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): docker-compose.yml:2-54 starts frontend, backend, redis (valkey) only; docker-compose.yml:1 says PostgreSQL is external via DATABASE_URL; backend needs Postgres in production (backend/src/main.rs:12-13; storage/postgres.rs:222-238). DB server not started by compose (R7)."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "backend/migrations/001_init.sql (numbered SQL migration in migrations/) covers all tables used; embedded at backend/src/storage/postgres.rs:21 and run at startup postgres.rs:235 -> run_migrations :518-529. Borderline: only one file, re-executed whole each start (CREATE IF NOT EXISTS), no version table; hand-check may rule it equal to a single schema.sql (then S2 no, score 7)."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): backend/src/main.rs:6,12-13 at startup, before bind (main.rs:26), returns Err('SIGAP_ENV=production requires live MAGMA credentials and DATABASE_URL') when credentials or DATABASE_URL missing; production flag from config/settings.rs:43-44, set by docker-compose.yml:22."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA HTTP calls in backend/src/magma/ (auth.rs:338 base URL for token; client.rs shared reqwest client). Only other reqwest use outside the module is routes/roads.rs:257 (Overpass, not MAGMA). Frontend fetches only the BFF (frontend/src/api/bffClient.ts:107,240; posko/lan.ts:92 LAN feed). hazard/krb.rs:115 is a source-string comparison, not a call. scripts/import_pvmbg_krb.py:18 is a hand-run operator tool downloading KRB vector assets (R1 ignored)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/ directory and no other CI file in the repo; scripts/deploy.sh is a manual script, not a CI workflow."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No dependabot.yml or renovate config anywhere in the repo."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "Only tracing/tracing_subscriber logging (backend/src/main.rs:57-65) and a health route; no metrics, tracing exporter or error tracking."
+    }
+  },
+  "unlisted": [
+    "S2 borderline: single idempotent init SQL with no migration version tracking.",
+    "Backend memory-store fallback when DATABASE_URL is unset (dev mode) would lose reports on restart; production guard prevents it."
+  ],
+  "flags": [],
+  "notes": [
+    "Shallow clone: history not verifiable.",
+    "Static review only; nothing was built or run.",
+    "CPD measured only TS/JS/Python (55 files); the Rust backend (largest share of code) is outside the CPD language set.",
+    "Implementasi/Dokumentasi facts used only as a map of parts and deploy config.",
+    "Main session: CPD rerun with Rust added to the language list; K4 unchanged (no).",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. No item changed under the final rulings."
+  ]
+}

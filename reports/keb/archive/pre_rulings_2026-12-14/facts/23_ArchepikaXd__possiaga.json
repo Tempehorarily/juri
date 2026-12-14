@@ -1,0 +1,65 @@
+{
+  "team": "tempest", "folder": "23_ArchepikaXd__possiaga", "row_original": 23, "live_row": 22,
+  "commit": "719eca8 2026-12-13 19:30:54 +0700",
+  "parts": [
+    {"path": ".", "stack": "Node.js 22 (node:http, no framework) server + vanilla JS/Leaflet frontend in public/", "role": "fullstack", "server_side": true,
+     "deploy_target": "Docker container; docker-compose.yml with named volume possiaga-data:/data (self-host); live app named on Railway (docs/DOKUMENTASI.md:3), no railway config in repo",
+     "deploy_evidence": "Dockerfile:8 ENV DATA_DIR=/data, Dockerfile:13 CMD node src/server.mjs; docker-compose.yml:2-11 service possiaga build . with volumes [possiaga-data:/data]"}
+  ],
+  "user_state": [
+    {"what": "operator/user data: villages, volunteers, broadcasts with recipient tokens and volunteer acknowledgements, change signatures", "where_stored": "local-file",
+     "evidence": "src/store.mjs:7 file = path.join(cfg.dataDir,'db.json'); src/store.mjs:33-37 saveDb writes it; written from handlers at src/server.mjs:132,169-171,179-180,199-201 and src/magma.mjs:187-190",
+     "ephemeral_target": false},
+    {"what": "admin sessions and rate-limit counters (never K1)", "where_stored": "memory", "evidence": "src/auth.mjs:23 sessions Map, src/auth.mjs:37 hits Map", "ephemeral_target": false},
+    {"what": "MAGMA snapshot cache files and token.json (cache/token, never K1)", "where_stored": "local-file", "evidence": "src/magma.mjs:32-37 writeSnap; cli.mjs:19", "ephemeral_target": false}
+  ],
+  "database": {"used": false, "engine": "none (JSON file db.json)", "query_evidence": [], "schema_evidence": [], "migrations": []},
+  "status_data_literals": [
+    {"file": "seed/status-date.json", "line": 0, "what": "MAGMA status-date snapshot (levels/statuses) with fetched_at, read as fallback dir after data/", "shown_as_current": false, "fetch_overrides": true,
+     "evidence": "src/magma.mjs:26 readSnap tries cfg.dataDir before cfg.seedDir; refreshOnce writes fresh status-date.json to dataDir (src/magma.mjs:244,228) when a token is set; public/app.js:12-14 shows 'Mode arsip: data MAGMA terakhir diambil <date>. Bukan kondisi terkini.' when not live; public/common.js:24 stale banner with age; fetched dates shown at public/common.js:51-52"},
+    {"file": "seed/var-*.json, ven-*.json, vona-latest.json", "line": 0, "what": "MAGMA report snapshots with fetched_at", "shown_as_current": false, "fetch_overrides": true,
+     "evidence": "same readSnap path; src/magma.mjs:250 refreshes var-<code>.json; dated and labelled ARSIP when stale (src/magma.mjs:131, public/common.js:24)"}
+  ],
+  "cpd": {"summary_line": "23_ArchepikaXd__possiaga: files=14 measured_lines=1124 duplications=0 dup_lines=0 dup_pct=0.0 errors=ecmascript:skipped1", "dup_pct": 0.0, "top": [], "vendored_or_generated_in_top": [],
+    "note": "public/app.js (131 lines) skipped by CPD lexer (U+00B7 at line 124); left out of the measure"},
+  "proprietary": [
+    {"family": "Esri/ArcGIS (World_Street_Map tiles)", "used_at": "src/server.mjs:94", "required": false, "optional_evidence": "",
+     "alt_in_code": "src/server.mjs:93 OpenStreetMap tiles are the primary source; Esri is fetched only if OSM fails (src/server.mjs:94 if (!r.ok))",
+     "alt_stated": "", "approval_claimed": "", "counted": false}
+  ],
+  "compose": {"path": "docker-compose.yml", "services": ["possiaga (the single Node server part, with volume)", "caddy (optional https profile reverse proxy)"], "covers_all_server_parts": true},
+  "config_validation": {"found": false, "evidence": "src/config.mjs:12-24 only defaults (|| fallbacks); src/auth.mjs:10-15 generates a random admin password when ADMIN_PASSWORD is unset instead of stopping; src/magma.mjs:267 disables refresh when no token. No startup check that exits."},
+  "magma_client": {
+    "magma_call_sites": ["src/magma.mjs:218 fetchSave (cfg.base + v2 paths)", "src/magma.mjs:233 refreshCap (cfg.base/api/public/cap/feed)", "src/hazard.mjs:73 hazardAt (cfg.base/api/public/geohazard/my-location)", "cli.mjs:129-130 login (cfg.base/api/login/stakeholder)"],
+    "single_module": "",
+    "outside_calls": ["src/hazard.mjs:73", "cli.mjs:130"],
+    "note": "base URL is central in src/config.mjs:16; WMS layer URLs in src/magma.mjs:159 ignored (tiles)"
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "only console.log/console.error (src/server.mjs:207,213,216); no Sentry/OTel/Prometheus"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "User/operator data is in a local JSON file data/db.json (src/store.mjs:7,33-37) under DATA_DIR, which the repo's deploy config puts on a persistent named volume (docker-compose.yml:10 possiaga-data:/data; Dockerfile:8 DATA_DIR=/data). Only sessions and rate-limit counters are in memory (src/auth.mjs:23,37), which are never K1. Live Railway volume setup is outside the repo (not verifiable)."},
+    "K2": {"result": "N/A", "evidence": "No database: storage is a JSON file (src/store.mjs:21-37); no SQL/ORM/driver in package.json (only leaflet)."},
+    "K3": {"result": "no", "evidence": "No hand-written status/level literals in code; levels come from MAGMA snapshot files with fetched_at (seed/status-date.json via src/magma.mjs:64-80), overridden by the live refresh writing to data/ which readSnap prefers (src/magma.mjs:26, 228, 244). Screen labels snapshot as dated archive: public/app.js:12-14 'Mode arsip ... diambil <date>. Bukan kondisi terkini', public/common.js:24 stale banner."},
+    "K4": {"result": "no", "evidence": "CPD: '23_ArchepikaXd__possiaga: files=14 measured_lines=1124 duplications=0 dup_lines=0 dup_pct=0.0 errors=ecmascript:skipped1' (public/app.js skipped by lexer). No duplications listed; 0.0% < 2%."},
+    "K5": {"result": "no", "evidence": "Only proprietary component: Esri World_Street_Map tiles at src/server.mjs:94, used only as fallback after the OpenStreetMap tile fetch at src/server.mjs:93 fails, so an open alternative is wired in code (counted: false)."}
+  },
+  "practices_checked": {
+    "S1": {"result": "yes", "evidence": "docker-compose.yml:2-11 service possiaga (build ., volume possiaga-data:/data) starts the only server-side part (Dockerfile:13 CMD node src/server.mjs); no database used. Caddy at :12-19 is an optional profile."},
+    "S2": {"result": "no", "evidence": "No database and no migration files (find over repo: none)."},
+    "S3": {"result": "no", "evidence": "src/config.mjs:12-24 uses defaults only; missing ADMIN_PASSWORD leads to a generated password (src/auth.mjs:10-15, src/server.mjs:212-213), missing token disables refresh (src/magma.mjs:267). Nothing stops startup with a message."},
+    "S4": {"result": "no", "evidence": "MAGMA calls are in src/magma.mjs:218,233 but also in src/hazard.mjs:73 (geohazard my-location API) and cli.mjs:129-130 (stakeholder login). Base URL is shared from src/config.mjs:16, but calls are not in one module."},
+    "S5": {"result": "no", "evidence": "No .github/workflows or other CI files in the repo (survey: ci/lint empty)."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking init; only console logging (src/server.mjs:207,213,216)."}
+  },
+  "unlisted": [],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "patch2.mjs is a one-off source patch script (its edits are already in src/), not runtime.",
+    "Attribution text mentions CARTO (public/app.js:86,91) but no CARTO service is called.",
+    "docs/DOKUMENTASI.md:40 mentions an open-source alternative for SMS 'will be documented' - no SMS component exists, so irrelevant to K5.",
+    "Live app on Railway (docs/DOKUMENTASI.md:3); whether a Railway volume is mounted at /data cannot be seen from the repo."
+  ]
+}

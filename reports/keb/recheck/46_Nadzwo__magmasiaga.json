@@ -1,0 +1,11 @@
+{"folder": "46_Nadzwo__magmasiaga", "row": 46,
+ "items": {
+   "S1": {"result": "no", "previous": "no", "evidence": "No compose/k8s/Helm file in the repo (only Dockerfile); git ls-files shows none."},
+   "S3": {"result": "no", "previous": "no", "evidence": "server/index.ts:120-131 builds MagmaClient from env and calls app.listen with no check that stops startup; api/index.ts (Vercel) constructs MagmaClient with process.env.MAGMA_ACCESS_TOKEN and no validation."},
+   "S4": {"result": "yes", "previous": "no", "evidence": "All MAGMA API calls of the running app are in server/magma.ts (MAGMA_BASE_URL :25, fetchImpl :405, calls :438, :470, :492); server/index.ts:121 and api/index.ts only construct MagmaClient; client calls only /api/hazards/location (client/src/App.tsx:87). Ignored: scripts/get-token.mjs:42 (hand-run npm run token helper, R1); client WMS tiles/legend client/src/components/MapAndSetup.tsx:11,48 (R2/R3)."},
+   "K1": {"result": "no", "previous": "no", "evidence": "User records (family profile, checklist, posko triage cards) are stored in browser localStorage (client/src/store/localStore.ts:1-2,11-12,160); server keeps only a cache and rate-limit counters, no user records."},
+   "K3": {"result": "no", "previous": "no", "evidence": "Only hard-coded level is the opt-in drill snapshot for fictional 'Gunung Contoh' (shared/preparedness.ts:496-498, label 'Level III (Siaga), simulasi'), heading 'Simulasi latihan (data fiktif)' on the screen (client/src/components/MapAndSetup.tsx:213) and banner 'SIMULASI LATIHAN: BUKAN KONDISI NYATA' (shared/preparedness.ts:474). Server stale fallback (server/magma.ts:497) serves cached real MAGMA data, not literals."},
+   "K5": {"result": "N/A", "previous": "N/A", "evidence": "No proprietary runtime component: basemap OSM tiles (client/src/components/MapAndSetup.tsx:80), public MAGMA WMS (:11); no Firebase/Maps/LLM/push SDK found."}
+ },
+ "proprietary_counted": [],
+ "notes": ["S4 no->yes: R1, the only outside MAGMA call is the hand-run token helper scripts/get-token.mjs:42 (npm run token), which is now ignored."]}

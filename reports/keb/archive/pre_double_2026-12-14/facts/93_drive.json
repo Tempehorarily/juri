@@ -1,0 +1,203 @@
+{
+  "team": "Engineer from Merjosari",
+  "folder": "93_drive",
+  "row_original": 93,
+  "commit": "drive/zip",
+  "parts": [
+    {
+      "path": "93_drive/jagra-app-main_extracted/jagra-app-main",
+      "stack": "Next.js 16 (TypeScript) + Supabase",
+      "role": "fullstack",
+      "server_side": true,
+      "deploy_target": "unknown",
+      "deploy_evidence": "No deploy config file (no vercel.json, Dockerfile, etc.); README.md:95 names Vercel hosting in prose only"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "field reports (warga reports)",
+      "where_stored": "database",
+      "evidence": "src/server/services/reports.service.ts:213 (.insert into Supabase field_reports)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "report photos",
+      "where_stored": "external",
+      "evidence": "src/app/api/reports/upload/route.ts:85-89 (Supabase Storage bucket report-photos)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "alert acknowledgments (relay/estafet)",
+      "where_stored": "database",
+      "evidence": "src/server/services/relay.service.ts:108 (.upsert into alert_acknowledgments)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "profiles/accounts",
+      "where_stored": "database",
+      "evidence": "src/server/services/accounts.service.ts:23 (.from(\"profiles\"))",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "Supabase (Postgres) via supabase-js",
+    "query_evidence": [
+      "src/server/services/reports.service.ts:213 field_reports",
+      "src/server/services/relay.service.ts:42 alert_acknowledgments",
+      "src/server/services/accounts.service.ts:23 profiles",
+      "src/server/repositories/magma.repository.ts:51 magma_token_cache",
+      "src/server/repositories/magma.repository.ts:206 api_cache",
+      "src/app/api/reports/upload/route.ts:85 storage report-photos"
+    ],
+    "schema_evidence": [
+      "supabase/migrations/20261213_jagra_core_schema_and_rls.sql:4 profiles",
+      "supabase/migrations/20261213_jagra_core_schema_and_rls.sql:20 field_reports",
+      "supabase/migrations/20261213_jagra_core_schema_and_rls.sql:52 alert_acknowledgments",
+      "supabase/migrations/20261213_jagra_core_schema_and_rls.sql:73 magma_token_cache",
+      "supabase/migrations/20261213_jagra_core_schema_and_rls.sql:86 api_cache",
+      "supabase/migrations/20261213_jagra_core_schema_and_rls.sql:153 storage bucket report-photos"
+    ],
+    "migrations": [
+      "supabase/migrations/20261213_jagra_core_schema_and_rls.sql (single file)"
+    ]
+  },
+  "status_data_literals": [],
+  "cpd": {
+    "summary_line": "93_drive: files=89 measured_lines=13590 duplications=0 dup_lines=0 dup_pct=0.0",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "CARTO basemaps",
+      "used_at": "src/components/ui/map.tsx:50",
+      "required": true,
+      "optional_evidence": "",
+      "alt_in_code": "",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "RainViewer (commercial weather radar API)",
+      "used_at": "src/components/shared/jagra-map.tsx:215",
+      "required": true,
+      "optional_evidence": "",
+      "alt_in_code": "",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Google Gemini API",
+      "used_at": "src/server/repositories/gemini.repository.ts:98",
+      "required": false,
+      "optional_evidence": "src/server/repositories/gemini.repository.ts:63 (if !isGeminiConfigured() returns 'Ringkasan AI tidak tersedia', feature off; env check src/lib/env.ts:52)",
+      "alt_in_code": "",
+      "alt_stated": "README.md:94 (alternatif open source: Ollama + Llama/Qwen self-hosted)",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Esri/ArcGIS tiles",
+      "used_at": "src/app/api/poster/map-tile/route.ts:30",
+      "required": false,
+      "optional_evidence": "",
+      "alt_in_code": "src/app/api/poster/map-tile/route.ts:29 (OpenStreetMap tiles are primary; Esri is only the fallback after OSM fails)",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "src/lib/env.ts:111-126 and :73-83 throw on missing settings, but only lazily when a request handler calls them; no instrumentation/startup hook (src/proxy.ts only refreshes the session). isXConfigured() checks (env.ts:20-55) disable features rather than stop startup."
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "src/server/repositories/magma.repository.ts:157 (login /api/login/stakeholder)",
+      "src/server/repositories/magma.repository.ts:277 (magmaGetJson, all data GETs)"
+    ],
+    "single_module": "src/server/repositories/magma.repository.ts",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "No Sentry/OpenTelemetry/Prometheus in package.json or src; src/config/monitoring.ts is static village/demo config, not monitoring."
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Records go to Supabase (Postgres + Storage): reports src/server/services/reports.service.ts:213, photos src/app/api/reports/upload/route.ts:85, acknowledgments src/server/services/relay.service.ts:108, profiles src/server/services/accounts.service.ts:23. No in-memory or local-file record store."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Every table/bucket the code uses is created in supabase/migrations/20261213_jagra_core_schema_and_rls.sql:4,20,52,73,86,153 (profiles, field_reports, alert_acknowledgments, magma_token_cache, api_cache, report-photos)."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No hard-coded volcano levels reach a screen. When MAGMA is unconfigured, overview.service.ts:217-219 sets an error message and poster.service.ts:81-87 throws 503 (no fallback data). poster.service.ts:340 default nearestVolcanoLevel=1 only feeds the cascade engine input (:381) and is never displayed; the status label shown comes from fetched v.ga_status (:347-350). Level literals elsewhere are label maps only."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "93_drive: files=89 measured_lines=13590 duplications=0 dup_lines=0 dup_pct=0.0 (no duplications at 100 tokens)."
+    },
+    "K5": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): CARTO basemap (src/components/ui/map.tsx:50-51) is a proprietary map layer cleared by an open layer of the same kind already used in the app: OpenStreetMap tiles at src/app/api/poster/map-tile/route.ts:29 (poster map) and named in README.md:92. RainViewer radar (src/components/shared/jagra-map.tsx:208-260) is an overlay on the basemap, behind an enabled flag with a user toggle (overview-view.tsx:34,182; hazard-map-view.tsx:45,132) and a swallowed fetch failure (jagra-map.tsx:224 .catch, layer skipped when no radarPath :243): optional in code, not required. Gemini optional (gemini.repository.ts:63) with OSS alternative README.md:94; Esri only a fallback after OSM (map-tile/route.ts:29-30). Alternative search: grep -rniE 'openstreetmap|osm|ollama|open source' over *.md/*.ts/*.tsx."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No docker-compose/k8s/Helm/Dockerfile anywhere in jagra-app-main (find for *compose*, Dockerfile*, *.yml, *.yaml returned nothing)."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "Supabase CLI migration supabase/migrations/20261213_jagra_core_schema_and_rls.sql:4-153 creates all tables used (own tables, not framework defaults). Single migration file: BORDERLINE-S2-SINGLE."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): src/lib/env.ts:111-126 (getMagmaServerEnv) and :73-83 throw only when called, from request paths (src/server/repositories/magma.repository.ts:39); isXConfigured() at env.ts:20-55 only disable features. No instrumentation.ts or startup hook; src/proxy.ts:4-6 only refreshes the session; next.config.ts has no env check."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA HTTP calls are in src/server/repositories/magma.repository.ts:157 (login) and :277 (magmaGetJson); getMagmaServerEnv is only used at magma.repository.ts:39. Every other server fetch goes elsewhere: overview.service.ts:138-147 and poster.service.ts:278-286 call api.open-meteo.com, gemini.repository.ts:102 Gemini, map-tile/route.ts:35 OSM/Esri tiles. Services import the repository (overview.service.ts, poster.service.ts, app/api/magma/my-location/route.ts:5)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No CI workflow files (.github absent in the zip)."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OpenTelemetry/Prometheus dependency in package.json or init in src."
+    }
+  },
+  "unlisted": [],
+  "flags": [
+    "PROPRIETARY (CARTO basemaps: counted; RainViewer: counted; Google Gemini: not counted, optional + alt stated; Esri/ArcGIS tiles: not counted, OSM primary)"
+  ],
+  "notes": [
+    "BORDERLINE-S2-SINGLE: the only migration is one Supabase migration file (supabase/migrations/20261213_jagra_core_schema_and_rls.sql); S2 given as yes under current wording (versioned migration in a migration tool folder, not a plain schema.sql). If ruled no, score 5.",
+    "RainViewer classified as a commercial data API (similar to OpenWeatherMap); it is user-toggleable but on by default and has no config switch. K5 is yes from CARTO alone either way.",
+    "Repo AGENTS.md is the Next.js-generated agent block plus commit rules; not addressed to graders, not PROMPT-INJECTION.",
+    "Deploy target unknown (no deploy config); irrelevant to K1 because all user data is in Supabase.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed K5:yes>no. K5 yes>no: R16 map-layer reading clears CARTO because OSM tiles are already used in the app (map-tile/route.ts:29) and named in README.md:92; RainViewer is an optional toggled overlay (enabled flag, failure caught), so not a required component."
+  ]
+}

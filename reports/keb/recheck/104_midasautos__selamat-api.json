@@ -1,0 +1,42 @@
+{
+  "folder": "104_midasautos__selamat-api",
+  "row": 104,
+  "items": {
+    "S1": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "No docker-compose / k8s / Helm / Dockerfile in either repo (find over 104_midasautos__selamat-api and 104_najwayogi__PANDU returned nothing)."
+    },
+    "S3": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "app.module.ts:18 ConfigModule.forRoot({ isGlobal: true }) with no validationSchema/validate; missing settings only log and continue: magma.service.ts:27-28 logger.error, auth.module.ts:17-20 warn + random JWT secret, auth.service.ts:38-39 warn; main.ts:5-13 no check. Frontend is a static SPA (not server-side)."
+    },
+    "S4": {
+      "result": "yes",
+      "previous": "no",
+      "evidence": "All MAGMA calls of the running backend go through 104_midasautos__selamat-api/src/magma/magma.service.ts:88-91 (login) and :123-129 (request via get() :113); callers only call MagmaService.get: magma.controller.ts:20,26,32,37,43,52, status.service.ts:30, krb.service.ts:26. Frontend calls only the backend (PANDU src/lib/api/http.ts:14, client.ts:104 config.apiBase). Only outside MAGMA call is hand-run scripts/sample-krb.mjs:40 (README.md:167 'node scripts/sample-krb.mjs'), ignored under R1."
+    },
+    "K1": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Records stored via TypeORM (database.module.ts:11-24: MySQL when MYSQL_HOST set, else sql.js file data/selamat.db); deploy target unknown (no deploy config), so only in-memory storage could make K1 yes. In-memory Maps are cache/counters only (magma.service.ts:19 cache)."
+    },
+    "K3": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Toni ruling Q-B (14 Dec 2026: count only what the live deploy shows): frontend mock only when the backend is not configured (mock on by default). Hard-coded levels in a default mock/seed mode used only before live MAGMA access is set up are not K3."
+    },
+    "K5": {
+      "result": "N/A",
+      "previous": "N/A",
+      "evidence": "No proprietary runtime component: MapLibre GL with tile style from PUBLIC_TILE_URL, empty = plain style (MapView.svelte:374-377; .env.example names OpenFreeMap); grep of both parts for firebase|mapbox|googleapis|arcgis|esri|carto|maptiler|twilio|sendgrid|openai|gemini|onesignal|fcm|smtp|cloudinary|supabase|upstash: no hits. wa.me links are user-clicked share links; Google DNS-over-HTTPS (dns-fallback.ts:25) is a DNS-failure fallback only."
+    }
+  },
+  "proprietary_counted": [],
+  "notes": [
+    "S4 no->yes: R1, the only outside MAGMA call is the hand-run script scripts/sample-krb.mjs.",
+    "K3 no->yes: R13, hard-coded mock level (default mock mode) reaches the petugas and operator main screens without a sample label; only the warga beranda card is labelled. Borderline: depends on mock mode being the default (env.ts:12, .env.example).",
+    "Main session: K3 no under Toni ruling Q-B."
+  ]
+}

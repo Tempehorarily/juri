@@ -1,0 +1,73 @@
+{
+  "team": "bu ika tolong acc susulan uas kami bu",
+  "folder": "64_ayamedayoo__gethok-tular",
+  "row_original": 64,
+  "live_row": 63,
+  "commit": "4de0120 2026-12-13 23:51:08 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python FastAPI + SQLAlchemy/GeoAlchemy2 + Alembic, Postgres/PostGIS, Valkey", "role": "backend", "server_side": true, "deploy_target": "live: Railway per README.md:10 (no railway config in repo, so target unknown); in-repo deploy: Docker compose", "deploy_evidence": "backend/Dockerfile:24 (alembic upgrade head && seed && uvicorn); infra/docker-compose.yml:27-48"},
+    {"path": "frontend", "stack": "React 19 + Vite + TypeScript, maplibre-gl", "role": "frontend", "server_side": false, "deploy_target": "Vercel (live) + GitHub Pages (mock demo)", "deploy_evidence": "frontend/vercel.json:9-13; .github/workflows/pages.yml:38-58"},
+    {"path": "iot/mesh-gateway", "stack": "Python paho-mqtt + meshtastic", "role": "other", "server_side": false, "deploy_target": "edge computer at kecamatan/BPBD office connected by USB to a LoRa board (not a hosted server)", "deploy_evidence": "iot/mesh-gateway/gateway.py:4-6"},
+    {"path": "iot/node-firmware", "stack": "firmware/config (Meshtastic, WiFi kentongan)", "role": "other", "server_side": false, "deploy_target": "device", "deploy_evidence": "iot/node-firmware/"}
+  ],
+  "user_state": [
+    {"what": "accounts, alerts, subscribers, households, vulnerable persons, check-ins, evac pickups, mesh reports, damage reports (28 tables)", "where_stored": "database", "evidence": "backend/app/core/models.py:41-399; backend/app/core/config.py:32 database_url", "ephemeral_target": false},
+    {"what": "damage report photos", "where_stored": "local-file", "evidence": "backend/app/evac/damage.py:82-86 store(); backend/app/evac/routes.py:596; infra/docker-compose.yml:44 volume damage:/app/data/damage", "ephemeral_target": false},
+    {"what": "differential-privacy budget ledger / release cache (counter/cache, falls back to process dict when KV missing)", "where_stored": "memory", "evidence": "backend/app/sains/privasi.py:124, 193 (Valkey first via _kv())", "ephemeral_target": false}
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL + PostGIS (SQLAlchemy ORM)",
+    "query_evidence": ["backend/app/visual/service.py:55 select(VisualFrame)", "backend/app/evac/routes.py:596 damage.create(db,...)"],
+    "schema_evidence": ["backend/app/core/models.py:41-399 (28 __tablename__ models)", "backend/migrations/versions/0001_skema_awal.py:22 op.create_table('alerts') ... (28 op.create_table across 0001-0007)"],
+    "migrations": ["backend/migrations/versions/0001_skema_awal.py", "0002_evakuasi.py", "0003_absen_evakuasi.py", "0004_laporan_kerusakan.py", "0005_kanal_sms_wa.py", "0006_isolasi_jalan_dan_mesh.py", "0007_id_pesan_mesh.py"]
+  },
+  "status_data_literals": [
+    {"file": "backend/app/dampak/edukasi.py", "line": 16, "what": "level 1-4 Normal/Waspada/Siaga/Awas education material (meaning of each level)", "shown_as_current": false, "fetch_overrides": false, "evidence": "static reference explanation of levels with rujukan link edukasi.py:12; not a current status"},
+    {"file": "backend/fixtures/magma/*.json", "line": 0, "what": "recorded MAGMA payloads used only when MAGMA_MODE=fixture", "shown_as_current": false, "fetch_overrides": true, "evidence": "backend/app/magma/client.py:183-186 fixture vs live; Q-B: default fixture/mock mode is not K3"},
+    {"file": "frontend/src/api/mock/**", "line": 0, "what": "mock data, only when VITE_API_MODE=mock", "shown_as_current": false, "fetch_overrides": false, "evidence": "frontend/src/api/config.ts:1; labelled by MockBanner 'Data contoh' frontend/src/components/MockBanner.tsx:13,33 rendered in PublicLayout.tsx:65, OpsLayout.tsx:45"},
+    {"file": "backend/fixtures/simulation/merapi_naik_awas.json", "line": 4, "what": "simulation scenario level 4", "shown_as_current": false, "fetch_overrides": false, "evidence": "admin-started simulation, labelled 'SIMULASI — BUKAN DATA RESMI' frontend/src/components/SimulationWatermark.tsx:4; WargaPages.tsx:120"}
+  ],
+  "cpd": {"summary_line": "64_ayamedayoo__gethok-tular: files=226 measured_lines=32485 duplications=0 dup_lines=0 dup_pct=0.0", "dup_pct": 0.0, "top": [], "vendored_or_generated_in_top": []},
+  "proprietary": [
+    {"family": "WhatsApp Cloud API (Meta)", "used_at": "backend/app/kanal/kirim.py:64-66", "required": false, "optional_evidence": "backend/app/kanal/kirim.py:35-37 wa_configured(); callers gate on it kanal/routes.py:187, kanal/service.py:211; config.py:76 comment 'opsional, proprietary'", "alt_in_code": "SMS Gateway for Android (Apache-2.0) via configurable sms_gateway_url, kanal/kirim.py:40-57; ntfy push", "alt_stated": "", "approval_claimed": "", "counted": false}
+  ],
+  "compose": {"path": "infra/docker-compose.yml", "services": ["db (postgis)", "valkey", "backend", "ntfy", "mosquitto", "caddy (serves frontend/dist)", "valhalla (profile routing)"], "covers_all_server_parts": true},
+  "config_validation": {"found": true, "evidence": "backend/app/core/config.py:14 pydantic BaseSettings with Literal allowed values (19 magma_mode, 29 app_env, 68 tts_engine) and bounds Field(ge/le) (70, 87); instantiated at startup in create_app() backend/app/main.py:60, called at import main.py:125 -> invalid value raises ValidationError and the app does not start"},
+  "magma_client": {
+    "magma_call_sites": ["backend/app/magma/client.py:231 (WMS image), 277/283 (_live data), 309 (login)", "all other modules call MagmaClient.get()/get_image(): backend/app/magma/service.py:48-86, magma/poller.py:39, visual/service.py:73, sains/helicorder.py:569,581, evac/zones.py:98 (WMS GetFeatureInfo), api/public.py:190"],
+    "single_module": "backend/app/magma/ (client.py with token.py, quota.py, whitelist.py; client.py:1 'satu-satunya kode yang boleh memanggil API MAGMA')",
+    "outside_calls": []
+  },
+  "pipelines": [
+    {"file": ".github/workflows/ci.yml", "steps": ["ruff", "pytest", "npm lint/test/build", "npm audit", "gitleaks", "playwright smoke", "upload test logs"], "builds_or_deploys": false},
+    {"file": ".github/workflows/pages.yml", "steps": ["npm ci", "vite build (mock)", "upload-pages-artifact", "deploy-pages"], "builds_or_deploys": true}
+  ],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "no prometheus/opentelemetry/sentry in backend, frontend or iot; backend/app/dampak/metrics.py is a KPI report computed from DB tables, not a metrics/tracing integration"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "All records in Postgres via SQLAlchemy (core/models.py:41-399, DATABASE_URL config.py:32). Damage photos on local disk (evac/damage.py:82-86) with compose volume damage (infra/docker-compose.yml:44); live backend Railway per README.md:10 with no deploy config in repo -> target unknown, so only in-memory storage could make K1 yes. Only module-level dicts are DP budget/release caches (sains/privasi.py:124,193; Valkey first) and lahar rain cache (lahar.py:273): not records."},
+    "K2": {"result": "no", "evidence": "28 ORM models (core/models.py:41-399) and 28 op.create_table in backend/migrations/versions/0001-0007 (e.g. 0001_skema_awal.py:22,39,45)."},
+    "K3": {"result": "no", "evidence": "No volcano level literal reaches a main screen in live mode. Live MAGMA failure serves stale cached real payload marked stale (magma/client.py:187-190), not literals. Fixtures only in MAGMA_MODE=fixture (client.py:183) and mock data only in VITE_API_MODE=mock (frontend/src/api/config.ts:1) — Q-B, and mock is labelled 'Data contoh' (MockBanner.tsx:33). edukasi.py:16-43 is level-meaning education material, not current status. Simulation levels labelled SIMULASI (SimulationWatermark.tsx:4)."},
+    "K4": {"result": "no", "evidence": "CPD: files=226 measured_lines=32485 duplications=0 dup_pct=0.0 (< 2%)."},
+    "K5": {"result": "no", "evidence": "Only proprietary component WhatsApp Cloud API (kanal/kirim.py:64) is optional: wa_configured() kirim.py:35-37 gates its use (kanal/routes.py:187, kanal/service.py:211); SMS gateway (Apache-2.0, configurable URL) and ntfy are open alternatives. Maps: OpenFreeMap (frontend/src/api/config.ts:9), EOX cloudless CC-BY and AWS terrarium open data. Planetary Computer only in hand-run scripts/sar_change.py:44,224."}
+  },
+  "practices_checked": {
+    "S1": {"result": "yes", "evidence": "infra/docker-compose.yml:7-48 starts db (postgis) + valkey + backend with DATABASE_URL pointing to db service (line 31) and depends_on db healthy (46-48); backend is the only hosted server-side part (mesh gateway runs on an edge PC with a USB LoRa board, gateway.py:4-6); frontend static served by caddy (line 76)."},
+    "S2": {"result": "yes", "evidence": "Alembic migrations backend/migrations/versions/0001_skema_awal.py ... 0007_id_pesan_mesh.py covering the 28 ORM tables; run at start in backend/Dockerfile:24 'alembic upgrade head'."},
+    "S3": {"result": "yes", "evidence": "pydantic BaseSettings backend/app/core/config.py:14 with Literal allowed values (19, 29, 68) and Field bounds (70 ge=80 le=260, 87 ge=1 le=100000); instantiated at startup main.py:60 inside create_app() called at import main.py:125, so an invalid value raises ValidationError and uvicorn stops."},
+    "S4": {"result": "yes", "evidence": "All MAGMA HTTP (login client.py:309, data client.py:277/283, WMS client.py:231) is in backend/app/magma/client.py (client.py:1 'satu-satunya kode yang boleh memanggil API MAGMA'); other modules only call the shared MagmaClient.get() (magma/service.py:48-86, visual/service.py:73, sains/helicorder.py:569,581, evac/zones.py:98). Own httpx downloads in visual/service.py:82 and helicorder.py:520 are image file downloads (R2). Frontend never calls MAGMA (only links). scripts/sync_regions.py:15 also uses the client."},
+    "S5": {"result": "yes", "evidence": ".github/workflows/pages.yml:38-58 vite build + actions/upload-pages-artifact + actions/deploy-pages (GitHub Pages deploy of the mock demo)."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml and no renovate config (ls .github: ISSUE_TEMPLATE, pull_request_template.md, workflows)."},
+    "S7": {"result": "no", "evidence": "No Prometheus/OpenTelemetry/Sentry init anywhere; dampak/metrics.py is a KPI report from DB tables, logging only (core/logging.py)."}
+  },
+  "unlisted": [],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "PROPRIETARY: WhatsApp Cloud API (Meta) — optional, not counted.",
+    "Backend default magma_mode is 'fixture' (config.py:19) and .env.example:6 says MAGMA_MODE=fixture; whether the Railway live backend runs live mode cannot be checked from the repo. Under Q-B fixture mode is not K3 either way.",
+    "S4: visual/service.py and sains/helicorder.py build MAGMA endpoint paths themselves but send them only through the shared MagmaClient.get() request function (whitelist, token, quota) — counted as inside the client per Q-A wording 'files sending through one shared MAGMA request function'.",
+    "S3: rests on typed settings that also have allowed-values lists and numeric bounds, so not the BORDERLINE-S3-TYPED case.",
+    "S5 rests on the GitHub Pages deploy of the mock-mode demo; the live Vercel/Railway deploys use platform git integration with no file."
+  ]
+}

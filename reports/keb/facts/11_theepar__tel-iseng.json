@@ -1,0 +1,227 @@
+{
+  "team": "tel-iseng",
+  "folder": "11_theepar__tel-iseng",
+  "row_original": 11,
+  "live_row": 11,
+  "commit": "e07b807 2026-12-13 16:52:40 +0700",
+  "parts": [
+    {
+      "path": "backend",
+      "stack": "Go net/http + SQLite (modernc)",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "docker compose with named volume (homelab VPS via SSH deploy script)",
+      "deploy_evidence": "backend/compose.yaml:1-27 (service api, volume db:/app/var); backend/Dockerfile:20 VOLUME /app/var; backend/scripts/deploy.ps1:2 Server='homelab'"
+    },
+    {
+      "path": "mobile",
+      "stack": "Flutter/Dart + Kotlin (Android)",
+      "role": "mobile",
+      "server_side": false,
+      "deploy_target": "Android APK (GitHub release)",
+      "deploy_evidence": "mobile/pubspec.yaml; app URL is a GitHub release"
+    },
+    {
+      "path": "tools",
+      "stack": "Python offline data/tiles/ranking tools",
+      "role": "other",
+      "server_side": false,
+      "deploy_target": "none (offline tools)",
+      "deploy_evidence": "tools/*/README.md; CI runs their tests only"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "devices, groups, chat, forums, community shelters, SOS summaries, road closures, posko, alerts, MAGMA cache/token",
+      "where_stored": "sqlite-file",
+      "evidence": "backend/internal/store/db.go:19-36 (sql.Open sqlite at DB_PATH); backend/Dockerfile:19 DB_PATH=/app/var/app.db; backend/compose.yaml:17 volume db:/app/var",
+      "ephemeral_target": false
+    },
+    {
+      "what": "websocket forum subscriptions (transient sessions, not user data)",
+      "where_stored": "memory",
+      "evidence": "backend/internal/forum/hub.go:33",
+      "ephemeral_target": false
+    },
+    {
+      "what": "mobile per-device settings, keys, offline packs",
+      "where_stored": "device",
+      "evidence": "mobile/pubspec.yaml (flutter_secure_storage, shared_preferences, sqlite3); mobile/lib/core/storage/local_store.dart:13",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "SQLite (modernc.org/sqlite)",
+    "query_evidence": [
+      "backend/internal/store/db.go:52 (QueryRowContext on schema_migrations)",
+      "backend/internal/store/migrations/0001_init.sql:1 tables devices, user_groups, ... used by stores in internal/community, closures, forum, alerts"
+    ],
+    "schema_evidence": [
+      "backend/internal/store/migrations/0001_init.sql:1 CREATE TABLE devices",
+      "backend/internal/store/migrations/0005_road_closures.sql:1",
+      "backend/internal/store/migrations/0008_posko_forums.sql:7",
+      "backend/internal/store/migrations/0009_open_poskos.sql:1"
+    ],
+    "migrations": [
+      "backend/internal/store/migrations/0001_init.sql .. 0014_account_delete.sql (14 numbered files)",
+      "runner: backend/internal/store/db.go:16-17 (go:embed), db.go:39-79 migrate() with schema_migrations table, called from Open db.go:31"
+    ]
+  },
+  "status_data_literals": [
+    {
+      "file": "backend/internal/controllers/swagger/openapi.json",
+      "line": 792,
+      "what": "example 'Siaga (Level III)' in OpenAPI spec example",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "API documentation example only, not shown in app"
+    },
+    {
+      "file": "mobile/lib/core/app_data.dart",
+      "line": 731,
+      "what": "status label derived from fetched v.level/v.status (no literal)",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "app_data.dart:726-739 uses data from backend; no level/status literals in mobile/assets/pack/magelang-sleman.json or backend/data/regions/magelang-sleman/region.json (grep)"
+    }
+  ],
+  "cpd": {
+    "summary_line": "11_theepar__tel-iseng: files=244 measured_lines=51144 duplications=6 dup_lines=194 dup_pct=0.4",
+    "dup_pct": 0.4,
+    "top": [
+      "dart lines=27 tokens=103 x2: mobile/lib/features/settings/presentation/settings_screen.dart:427; :513",
+      "go lines=19 tokens=125 x2: backend/internal/controllers/closures.go:33; backend/internal/controllers/forum.go:48",
+      "go lines=18 tokens=142 x2: backend/internal/controllers/closures.go:87; backend/internal/controllers/community.go:141",
+      "python lines=12 tokens=105 x2: tools/dataset/dataset/dem.py:50; tools/ranking/ranking/dem.py:54"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "Firebase (FCM push: firebase_core/firebase_messaging in mobile, FCM HTTP v1 in backend)",
+      "used_at": "mobile/lib/core/notifications/push_service.dart:40; backend/internal/fcm/client.go:18",
+      "required": false,
+      "optional_evidence": "backend/cmd/server/main.go:86 push starts only if FCM_PROJECT_ID set; mobile/android/app/build.gradle.kts:47 google-services plugin only if google-services.json exists; push_service.dart:39-46 init failure caught -> push disabled (DisabledPushTransport push_service.dart:17); mobile/README.md:50 app keeps polling every sync interval without Firebase",
+      "alt_in_code": "",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Google Maps (external navigation hand-off intent / web link)",
+      "used_at": "mobile/android/app/src/main/kotlin/id/teliseng/tel_iseng/MainActivity.kt:51-53",
+      "required": false,
+      "optional_evidence": "",
+      "alt_in_code": "MainActivity.kt:52 generic geo: intent (any maps app) before the Google Maps web URL; app's own map uses OSM/self-served vector tiles (mobile/lib/shared/widgets/basemap_layer.dart:54)",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "backend/compose.yaml",
+    "services": [
+      "api (backend server, SQLite on volume db)",
+      "test (profile test only)"
+    ],
+    "covers_all_server_parts": true
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "backend/internal/config/config.go:103,112-115 SIGNING_KEY required -> error 'SIGNING_KEY is required (run `server keygen`)'; also config.go:62-100 validation of FCM_PROJECT_ID, MAGMA_BASE_URL, VALHALLA_URL, MAGMA_POLL_EVERY; run at startup backend/cmd/server/main.go:67 (serve -> config.Load), error -> main.go:61-62 log.Error + os.Exit(1)"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "backend/internal/magma/client.go:98 (login POST c.BaseURL+loginPath)",
+      "backend/internal/magma/client.go:223-236 (GET c.BaseURL+path)"
+    ],
+    "single_module": "backend/internal/magma/client.go (package magma, constructed once at backend/cmd/server/main.go:92)",
+    "outside_calls": []
+  },
+  "pipelines": [
+    {
+      "file": ".github/workflows/ci.yml",
+      "steps": [
+        "go vet",
+        "go test",
+        "check-data",
+        "flutter analyze",
+        "flutter test",
+        "python unittest"
+      ],
+      "builds_or_deploys": false
+    }
+  ],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "grep metrics|otel|sentry|crashlytics|expvar|pprof in backend/internal, backend/cmd, mobile/lib, pubspec.yaml, go.mod: no init; go.mod has only oauth2 + sqlite"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Records (devices, groups, forums, shelters, closures, posko) in SQLite at DB_PATH (backend/internal/store/db.go:19-36) on compose named volume db:/app/var (backend/compose.yaml:18) on a homelab VPS (backend/scripts/deploy.ps1:2). Only in-memory state is websocket subscriptions (forum/hub.go:33), which are sessions."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "14 numbered SQL migrations in backend/internal/store/migrations/ (e.g. 0001_init.sql:1 CREATE TABLE devices), embedded and applied by store/db.go:39-79."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Mobile levels come from fetched data (mobile/lib/features/hazard/data/magma_feed.dart:196, :328; core/models/models.dart:293); grep for literal level/status values in backend/data, mobile/assets, backend Go and mobile/lib: none. Only literal is an OpenAPI example (backend/internal/controllers/swagger/openapi.json:792), not shown in the app."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: files=244 measured_lines=51144 duplications=6 dup_lines=194 dup_pct=0.4 (< 2.0). Top: settings_screen.dart:427/:513 (own code, 27 lines)."
+    },
+    "K5": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Firebase FCM optional in code: backend push starts only if FCM_PROJECT_ID set (backend/cmd/server/main.go:85-87); mobile push init failure is caught and push disabled (mobile/lib/core/notifications/push_service.dart:39-46). Google Maps is only an external link/intent hand-off with generic geo: intent first (MainActivity.kt:51-53, mobile/lib/core/platform/maps_launcher.dart:6); in-app map uses OSM/self-served tiles. Nothing counted."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): backend/compose.yaml:3-27 service api starts the only server-side part (backend); DB is embedded SQLite on named volume db:/app/var (compose.yaml:18, :43), so no DB service needed (R7). test service is profile-only (compose.yaml:30)."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "backend/internal/store/migrations/0001_init.sql .. 0014_account_delete.sql (numbered, app tables), runner backend/internal/store/db.go:39-79 tracking schema_migrations, called from store.Open db.go:31 at startup (main.go:78)."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): backend/internal/config/config.go:65-115 rejects invalid FCM_PROJECT_ID, MAGMA_BASE_URL, VALHALLA_URL, MAGMA_ALLOWED_DEVICE_IDS, MAGMA_POLL_EVERY and missing SIGNING_KEY ('SIGNING_KEY is required'); config.Load runs at startup in serve (backend/cmd/server/main.go:67) and errors stop the process (main.go:60-62 log.Error + os.Exit(1))."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All own MAGMA HTTP calls are in backend/internal/magma/client.go:98 (login) and :227/:236 (GET); only other http calls in backend are routing/valhalla.go:63 and fcm/client.go:66 (not MAGMA). main.go:92 only constructs the client; main.go:271 token import is a hand-run CLI command that writes the DB cache, no MAGMA call (R1). Mobile has no MAGMA host reference (grep magma.esdm/vsi.esdm in mobile/lib: none); tools/ lists MAGMA as blocked (tools/dataset/dataset/sources/__init__.py:31)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": ".github/workflows/ci.yml (only workflow) runs vet/test/analyze/check-data only; no build-artefact or deploy step. Deploy is a manual PowerShell script (backend/scripts/deploy.ps1), not CI."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config (ls .github: workflows/ci.yml only)."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No metrics/tracing/error-tracking init (grep metrics|otel|sentry|crashlytics|expvar|pprof found only UI widget names); healthcheck (main.go:282-300) does not count."
+    }
+  },
+  "unlisted": [],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "PROPRIETARY families: Firebase FCM (optional, not counted), Google Maps navigation hand-off (geo: intent alternative, not counted).",
+    "S1 granted with one service: the compose file starts the team's only server-side part plus its embedded SQLite on a volume; Valhalla routing (optional) is not in compose. Worth a hand-check.",
+    "Repo contains AGENTS.md and CLAUDE.md (team's own AI-assistant files); no text addressing graders found.",
+    "tools/dataset/dataset/dem.py and tools/ranking/ranking/dem.py are a hand-kept copy (12 lines), counted in dup_pct; total still 0.4%.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. No change: all six items re-verified under the final rulings with the same results."
+  ]
+}

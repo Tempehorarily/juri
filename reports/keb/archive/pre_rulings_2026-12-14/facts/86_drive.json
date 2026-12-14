@@ -1,0 +1,224 @@
+{
+ "team": "Akatsuki",
+ "folder": "86_drive",
+ "row_original": 86,
+ "live_row": 85,
+ "commit": "drive/zip (REVISION.txt states commit 63472e9)",
+ "parts": [
+  {
+   "path": "TAPAKGEO/backend",
+   "stack": "Go (chi, modernc sqlite)",
+   "role": "backend",
+   "server_side": true,
+   "deploy_target": "VPS docker compose",
+   "deploy_evidence": "deploy/docker-compose.yml:2-28 (tapakgeo-api, volume tapakgeo_data:/data); deploy/vps/compose.yaml:12-29 (posko, volume reports:/data)"
+  },
+  {
+   "path": "TAPAKGEO/frontend",
+   "stack": "Next.js 16 / React 19 / maplibre-gl",
+   "role": "frontend",
+   "server_side": true,
+   "deploy_target": "VPS docker compose",
+   "deploy_evidence": "deploy/docker-compose.yml:30-41 (tapakgeo-next); deploy/vps/compose.yaml:2-11"
+  },
+  {
+   "path": "TAPAKGEO/mobile",
+   "stack": "Flutter (dio, flutter_map, sqflite)",
+   "role": "mobile",
+   "server_side": false,
+   "deploy_target": "APK",
+   "deploy_evidence": ".github/workflows/ci.yml:107-113"
+  },
+  {
+   "path": "TAPAKGEO/deploy",
+   "stack": "nginx, compose, Cloudflare worker (edge routing)",
+   "role": "other",
+   "server_side": false,
+   "deploy_target": "VPS + Cloudflare tunnel (hosting)",
+   "deploy_evidence": "deploy/vps/compose.yaml:44-51; deploy/vps/worker.mjs"
+  }
+ ],
+ "user_state": [
+  {
+   "what": "SAR check-in / SMS beacons (sar_beacons)",
+   "where_stored": "sqlite-file",
+   "evidence": "TAPAKGEO/backend/internal/sar/store.go:93; db/sqlite.go:47",
+   "ephemeral_target": false
+  },
+  {
+   "what": "operator sessions (session, never K1)",
+   "where_stored": "sqlite-file",
+   "evidence": "TAPAKGEO/backend/internal/db/sqlite.go:63",
+   "ephemeral_target": false
+  },
+  {
+   "what": "public feed mirror files (cache, never K1)",
+   "where_stored": "local-file",
+   "evidence": "TAPAKGEO/backend/internal/magma/mirror.go:83",
+   "ephemeral_target": false
+  },
+  {
+   "what": "offline route audit snapshot / UI lock (per device)",
+   "where_stored": "browser",
+   "evidence": "TAPAKGEO/frontend/lib/offline/store.ts:17; frontend/modules/operator/hooks/useOperatorSession.ts:18",
+   "ephemeral_target": false
+  }
+ ],
+ "database": {
+  "used": true,
+  "engine": "SQLite (modernc, WAL)",
+  "query_evidence": [
+   "TAPAKGEO/backend/internal/sar/store.go:93",
+   "TAPAKGEO/backend/internal/sar/store.go:134"
+  ],
+  "schema_evidence": [
+   "TAPAKGEO/backend/internal/db/sqlite.go:14-76 (CREATE TABLE for magma_snapshots, geohazard_point_cache, route_elevation_cache, local_lifelines, sar_beacons, operator_sessions, quota_ledger)",
+   "TAPAKGEO/backend/internal/db/sqlite.go:110 (run at Open)"
+  ],
+  "migrations": []
+ },
+ "status_data_literals": [
+  {
+   "file": "TAPAKGEO/frontend/lib/mocks/magma.ts",
+   "line": 7,
+   "what": "MER/SMR level 3, KRA level 2",
+   "shown_as_current": false,
+   "fetch_overrides": true,
+   "evidence": "used only as fallback in frontend/lib/api/evacuation.ts:96 fetchJsonWithFallback('/api/v1/magma/overview'); compliance isStale:true with staleReason 'Data fallback lokal' and date FALLBACK_ISO (lib/mocks/compliance.ts:4-12); failure fallback = I13 territory, not K3"
+  },
+  {
+   "file": "TAPAKGEO/backend/internal/geo/presets_fallback.json",
+   "line": 1,
+   "what": "volcanoBadge Level III/II strings",
+   "shown_as_current": false,
+   "fetch_overrides": true,
+   "evidence": "backend/internal/geo/presets.go:149-163 overwrites VolcanoBadge from synced MAGMA status, else 'Menunggu Sync Status MAGMA'"
+  },
+  {
+   "file": "TAPAKGEO/backend/internal/geo/stub_data.go",
+   "line": 115,
+   "what": "volcano badges in StubService",
+   "shown_as_current": false,
+   "fetch_overrides": true,
+   "evidence": "StubService is a Milestone-0 stub (geo/service.go:244); main.go:48 uses geo.NewService (live)"
+  }
+ ],
+ "cpd": {
+  "summary_line": "86_drive: files=173 measured_lines=25307 duplications=1 dup_lines=54 dup_pct=0.2",
+  "dup_pct": 0.2,
+  "top": [
+   "dart 18 lines x3: mobile/lib/features/guidance/dossier_sheet.dart:569; mobile/lib/features/operator/operator_console_screen.dart:876; mobile/lib/features/sar/sar_lost_contact_screen.dart:1282"
+  ],
+  "vendored_or_generated_in_top": []
+ },
+ "proprietary": [],
+ "compose": {
+  "path": "TAPAKGEO/deploy/docker-compose.yml",
+  "services": [
+   "tapakgeo-api (backend, SQLite on volume tapakgeo_data)",
+   "tapakgeo-next (frontend Next.js)",
+   "tapakgeo-web (nginx)"
+  ],
+  "covers_all_server_parts": true
+ },
+ "config_validation": {
+  "found": false,
+  "evidence": "TAPAKGEO/backend/internal/config/config.go:78-90 Validate() runs at startup (cmd/server/main.go:35-37 log.Fatalf) but checks only PORT/SQLITE_PATH/MAGMA_API_BASE_URL, all of which get defaults first (config.go:54-58), so a missing setting can never trigger it; required SESSION_SECRET/OPERATOR_PASSWORD_HASH are not checked at startup (security/session.go:52 silently disables)"
+ },
+ "magma_client": {
+  "magma_call_sites": [
+   "TAPAKGEO/backend/internal/magma/auth.go:238",
+   "TAPAKGEO/backend/internal/magma/auth.go:106",
+   "TAPAKGEO/backend/internal/magma/sync_worker.go:244",
+   "TAPAKGEO/backend/internal/geo/mylocation.go:104",
+   "TAPAKGEO/backend/internal/geo/wms.go:55"
+  ],
+  "single_module": "",
+  "outside_calls": [
+   "TAPAKGEO/backend/internal/geo/mylocation.go:104 (MAGMA /api/public/geohazard/my-location via geo.Service.fetch, live.go:166)",
+   "TAPAKGEO/backend/internal/geo/wms.go:55 (MAGMA WMS proxy, ignored as tile)"
+  ]
+ },
+ "pipelines": [
+  {
+   "file": "TAPAKGEO/.github/workflows/ci.yml",
+   "steps": [
+    "go test/build/vet/govulncheck",
+    "pnpm build + audit",
+    "compose config validate",
+    "flutter analyze/test",
+    "flutter build apk --release (107-108)",
+    "actions/upload-artifact apk (109-113)"
+   ],
+   "builds_or_deploys": true
+  }
+ ],
+ "dependency_bot": {
+  "found": false,
+  "path": ""
+ },
+ "monitoring": {
+  "found": false,
+  "evidence": "no Sentry/OpenTelemetry/Prometheus/Crashlytics in own code (grep); only Cloudflare Insights in CSP (analytics, never counts) and /api/health (never counts)"
+ },
+ "mistakes_checked": {
+  "K1": {
+   "result": "no",
+   "evidence": "User data (SAR beacons) in SQLite: backend/internal/sar/store.go:93; SQLITE_PATH=/data on named volume deploy/docker-compose.yml:15,18 and deploy/vps/compose.yaml:19,26 -> persistent. Feed mirror files are cache; browser IndexedDB/localStorage per device. No module-level request-mutated user store found (package vars are regexes/constant maps)."
+  },
+  "K2": {
+   "result": "no",
+   "evidence": "Queries e.g. backend/internal/sar/store.go:93/134; schema CREATE TABLE for all 7 tables in backend/internal/db/sqlite.go:14-76, executed at db/sqlite.go:110."
+  },
+  "K3": {
+   "result": "no",
+   "evidence": "Status literals only as failure fallback (frontend/lib/api/evacuation.ts:96, labelled stale with date lib/mocks/compliance.ts:4-12) or overwritten by MAGMA sync (backend/internal/geo/presets.go:149-163). Mobile lib has no status literals (grep)."
+  },
+  "K4": {
+   "result": "no",
+   "evidence": "86_drive: files=173 measured_lines=25307 duplications=1 dup_lines=54 dup_pct=0.2 (< 2%). Top: dart 18 lines x3 mobile/lib/features/guidance/dossier_sheet.dart:569 etc. (own code)."
+  },
+  "K5": {
+   "result": "N/A",
+   "evidence": "No proprietary runtime component: basemap tiles.openfreemap.org (open), routing valhalla1.openstreetmap.de (config.go:66, open), Open-Meteo (config.go:67, open), elevation tiles s3.amazonaws.com/elevation-tiles-prod terrarium (frontend/modules/evacuation/components/mapLayers.ts:29, AWS Open Data public dataset = open data), Cloudflare tunnel/worker (deploy/vps/compose.yaml:44, hosting), Cloudflare Insights (analytics). No Firebase/LLM/map SDK/push."
+  }
+ },
+ "practices_checked": {
+  "S1": {
+   "result": "yes",
+   "evidence": "deploy/docker-compose.yml:2 tapakgeo-api (backend + SQLite on volume :18), :30 tapakgeo-next (frontend), :43 nginx; covers both server-side parts. Mobile is client only."
+  },
+  "S2": {
+   "result": "no",
+   "evidence": "Only one embedded schema string run at startup (backend/internal/db/sqlite.go:14-76,110); no versioned migration files. BORDERLINE-S2-SINGLE"
+  },
+  "S3": {
+   "result": "no",
+   "evidence": "backend/internal/config/config.go:78-90 Validate() at startup (cmd/server/main.go:35-37) only checks settings that already have defaults (config.go:54-58), so it never stops on a missing setting; required SESSION_SECRET/OPERATOR_PASSWORD_HASH not validated. Frontend BACKEND_URL defaults (frontend/lib/server/tapakgeo.ts:5)."
+  },
+  "S4": {
+   "result": "no",
+   "evidence": "MAGMA calls in backend/internal/magma (auth.go:238, sync_worker.go:244) AND backend/internal/geo/mylocation.go:104 (my-location API via geo/live.go:166 fetch). Two modules."
+  },
+  "S5": {
+   "result": "yes",
+   "evidence": ".github/workflows/ci.yml:107-108 flutter build apk --release; ci.yml:109-113 actions/upload-artifact of app-release.apk."
+  },
+  "S6": {
+   "result": "no",
+   "evidence": ".github contains only workflows/ci.yml; no dependabot.yml or renovate config anywhere (find)."
+  },
+  "S7": {
+   "result": "no",
+   "evidence": "No metrics/tracing/error-tracking init (grep sentry|opentelemetry|prometheus|crashlytics in own code: none); health route and Cloudflare Insights do not count."
+  }
+ },
+ "unlisted": [],
+ "flags": [],
+ "notes": [
+  "BORDERLINE-S2-SINGLE: single embedded schema run at db.Open.",
+  "deploy/docker-compose.yml:35-37 tapakgeo-next has no compose healthcheck but Dockerfile.frontend:25 defines HEALTHCHECK, so depends_on service_healthy is satisfiable.",
+  "Live deploy uses deploy/vps/compose.yaml (prebuilt images, cloudflared tunnel); S1 judged on deploy/docker-compose.yml which builds both server parts.",
+  "S3 judged no by wording: the startup Validate exists but cannot fire for a missing setting; Toni may wish to confirm."
+ ]
+}

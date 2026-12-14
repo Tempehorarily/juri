@@ -1,0 +1,11 @@
+{"folder": "83_taufiqkurahman__SIGAP-GEO", "row": 83,
+ "items": {
+   "S1": {"result": "no", "previous": "no", "evidence": "No compose/k8s/Helm file; repo files are .gitignore, index.html, package.json, package-lock.json, public/index.html, public/style.css, server.js."},
+   "S3": {"result": "no", "previous": "no", "evidence": "server.js:14-15 only console.log Boolean(env); APP_ID/SECRET_KEY check at server.js:100-101 is inside getMagmaToken (request path); server.js:554 app.listen with no prior check."},
+   "S4": {"result": "yes", "previous": "yes", "evidence": "All MAGMA API calls in server.js (login server.js:131, volcano server.js:164, earthquake server.js:199, ground movement server.js:235), all via getMagmaToken server.js:83. Frontend public/index.html only calls /api/* routes; its MAGMA refs are public WMS layers (public/index.html:781-811, ignored per R3). Root index.html is byte-identical to public/index.html (cmp)."},
+   "K1": {"result": "no", "previous": "no", "evidence": "Reports stored in Upstash Redis (server.js:395-413 redis.get/set GEO_REPORT_KEY); leaderboard via redis zadd. Photos go to /tmp/uploads (server.js:19), but no deploy config in repo so target unknown; per R11 only in-memory storage could make K1 yes, and no module-level array/Map holds records."},
+   "K3": {"result": "no", "previous": "no", "evidence": "No hard-coded volcano status: level derived from fetched status (public/index.html:993-997 regex on fetched statusGunung); 'Siaga'/'Waspada' literals are education/quiz text (public/index.html:250, 686)."},
+   "K5": {"result": "yes", "previous": "yes", "evidence": "Upstash Redis REST service required: server.js:6 require('@upstash/redis'), server.js:10-13 client built unconditionally, used for token (server.js:85,146), reports (server.js:396,413), leaderboard. Not optional, no other Redis/store client wired (package.json:9-14). Alternative search: grep -i 'redis|open.?source|alternatif|alternative|self.?host|valkey|keydb' over server.js, public/index.html, index.html, package.json, .gitignore found only the Upstash import/usage, Redis comments (server.js:77,84,145; index.html:1712) and a Leaflet 'open-source' comment (index.html:11), no open-source alternative for the store. No docs in repo."}
+ },
+ "proprietary_counted": ["Upstash Redis"],
+ "notes": ["No item changed under the rulings."]}

@@ -1,0 +1,171 @@
+{
+  "team": "Trio Unyu",
+  "folder": "43_phineasoy__Siaga-Geologi-MAGMA-API",
+  "row_original": 43,
+  "live_row": 42,
+  "commit": "ec4bd3b 2026-12-13 21:57:03 +0700 (shallow, single commit)",
+  "parts": [
+    {
+      "path": "index.html + script.js + style.css",
+      "stack": "vanilla JS",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "unknown",
+      "deploy_evidence": "no deploy config in repo (no vercel.json, netlify.toml, Dockerfile, compose, CI)"
+    },
+    {
+      "path": "index1.html + index1.js + index1.css",
+      "stack": "vanilla JS",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "unknown",
+      "deploy_evidence": "second page; index1.html:100 loads app.js which is not in the repo, so index1.js is not wired in (dead page)"
+    },
+    {
+      "path": "server.js",
+      "stack": "Node/Express",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "unknown",
+      "deploy_evidence": "server.js:58 app.listen(3000); local dev server only, no deploy config"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "5-minute cache of MAGMA responses (cache, not user data)",
+      "where_stored": "browser",
+      "evidence": "script.js:125-133 sessionStorage bencana_cache_v1",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": false,
+    "engine": "",
+    "query_evidence": [],
+    "schema_evidence": [],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "datagunung_node.js",
+      "line": 11,
+      "what": "JSON snapshot of MAGMA /volcano/var with ga_status per volcano and since date 2026-12-11",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "script.js:3-6 MODE auto tries API_BASES ['/api', 'https://vsi.esdm.go.id/data/api/v2'] first; script.js:154-163 loadJson() (reads datagunung_node.js) only when all API bases fail. '/api/gunung' is server.js:26-33 require() of datagunung_node.js, which holds a bare JSON array (no module.exports), so it exports {} and panggil throws -> 500 -> client falls through to the live vsi.esdm.go.id call. Snapshot path = failure fallback (I13 territory), not K3."
+    },
+    {
+      "file": "index1.js",
+      "line": 63,
+      "what": "DEMO list with levels (Semeru 3, Merapi 3, Marapi 2, Kelud 1)",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "index1.js:63-68 labelled '(Contoh)', waktu 'contoh', banner index1.js:131-132 'Data contoh'; shown only when file read fails (index1.js:126-128); and index1.html:100 loads app.js (missing), so this page is not wired in"
+    },
+    {
+      "file": "script.js",
+      "line": 15,
+      "what": "STATUS map level number -> name (reference label table, not a status value)",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "script.js:15 label lookup only"
+    }
+  ],
+  "cpd": {
+    "summary_line": "43_phineasoy__Siaga-Geologi-MAGMA-API: files=14 measured_lines=3304 duplications=0 dup_lines=0 dup_pct=0.0",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "no env reading at all; config is the CONFIG constant script.js:2-12; server.js has no startup checks"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "script.js:4 API_BASES incl. https://vsi.esdm.go.id/data/api/v2",
+      "script.js:48-55 j() fetch helper",
+      "script.js:98-112 loadApi() calls volcano/var, ground-movement, volcano/vona, earthquake-tsunami"
+    ],
+    "single_module": "script.js",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "only console.error/warn (server.js:53, script.js:157)"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No user-created records: server.js:50-55 read-only routes; script.js:125-133 sessionStorage is a 5-minute cache."
+    },
+    "K2": {
+      "result": "N/A",
+      "evidence": "No database: no SQL, ORM, or DB client in package.json (only express) or code."
+    },
+    "K3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Hard-coded snapshot datagunung_node.js:1-11 (ga_status per volcano) is loaded by loadJson() script.js:113-122 when every API base fails (script.js:154-163). In json mode apply() clears the status line (script.js:140 dstat = '') and the footer shows only 'Sumber: MAGMA Indonesia / PVMBG (vsi.esdm.go.id).' (script.js:144); the label 'file JSON lokal' (script.js:122) is stored in SRC but no screen reads it. Levels reach the main result: card() script.js:267-270 'Level X - name' in #vlist (script.js:281) and evaluate() script.js:206-211 status text; today's date shown at script.js:310. No sample/archive/offline label on screen."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: files=14 measured_lines=3304 duplications=0 dup_pct=0.0 (< 2%). No duplication blocks."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No proprietary runtime component: grep for google/mapbox/esri/carto/firebase/openai/gemini/maptiler in html/js/package.json finds only Google Fonts (index.html:7-8, index1.html:7-8), fonts not counted. package.json dependencies: express only."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No docker-compose/k8s/Helm file in repo root listing (only html/js/css/json, package.json, server.js)."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No database, no migrations."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): server.js:4-58 reads no settings and has no startup check; config is a client constant script.js:2-12."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA API calls of the running app are in script.js: base script.js:4, fetch helper script.js:48-55, loadApi script.js:98-112. Grep for esdm/fetch/axios across *.js/*.html/*.json (excluding *_node.js data): other hits are display text (script.js:143-144,167; index.html:92,98), a link (script.js:255), unused config apaaja.json:17 (not loaded by code), and index1.js:77 fetching local files (page not wired: index1.html:100 loads missing app.js). server.js makes no MAGMA call."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/workflows or other CI file."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OpenTelemetry/Prometheus; only console logging."
+    }
+  },
+  "unlisted": [
+    "index1.html:100 loads app.js which is not in the repo (dead second page) - D/I territory, not scored here",
+    "Snapshot data files use a .js extension but hold plain JSON; server.js routes that require() them fail (500) - I-territory, not scored here"
+  ],
+  "flags": [],
+  "notes": [
+    "Deploy target unknown: no deploy config.",
+    "CPD denominator includes the JSON snapshot *_node.js files; dup_pct 0.0 either way, so no rerun needed.",
+    "S4 is trivially met: the frontend is one file (script.js) that holds the only MAGMA client code.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed K3:no>yes. K3 no>yes: R13 - an unlabelled fallback counts; the JSON snapshot fallback shows volcano levels with only a MAGMA source credit and no sample/archive label (the 'file JSON lokal' label in SRC is never rendered)."
+  ]
+}

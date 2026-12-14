@@ -1,0 +1,145 @@
+{
+  "team": "E-BANK",
+  "folder": "103_geosense-app__geosense-app;103_geosense-app__geosense-backend",
+  "row_original": 103,
+  "commit": "app 1fa6456 2026-12-14 01:21:51 +0900; backend b9dbe50 2026-12-14 00:45:42 +0900",
+  "parts": [
+    {
+      "path": "103_geosense-app__geosense-app",
+      "stack": "Flutter/Dart (flutter_map, http, shared_preferences)",
+      "role": "mobile",
+      "server_side": false,
+      "deploy_target": "unknown",
+      "deploy_evidence": "no deploy config; mobile app"
+    },
+    {
+      "path": "103_geosense-app__geosense-backend",
+      "stack": "NestJS 12 / TypeScript (axios, cache-manager, throttler)",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "unknown",
+      "deploy_evidence": "no Dockerfile/compose/Procfile/render/fly/vercel config; package.json 'deploy: nest deploy' and README Mau section are unmodified NestJS starter text, not a configured target"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "family groups, members, check-in tokens and check-in status (keluarga feature)",
+      "where_stored": "local-file",
+      "evidence": "103_geosense-app__geosense-backend/src/domains/keluarga/json-keluarga.repository.ts:19 (in-memory copy), :98-111 loaded from disk at init, :114-123 atomic write to KELUARGA_DATA_FILE (default .data/keluarga.json, src/config/configuration.ts:35)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "MAGMA token file",
+      "where_stored": "local-file",
+      "evidence": "src/config/configuration.ts:26 (token: never K1)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "user's saved monitoring points, seen-hazard store, offline snapshot",
+      "where_stored": "device",
+      "evidence": "103_geosense-app__geosense-app/lib/services/titik_pantau_storage.dart, hazard_seen_store.dart, offline_snapshot_store.dart (shared_preferences, per-device by design)",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": false,
+    "engine": "",
+    "query_evidence": [],
+    "schema_evidence": [],
+    "migrations": []
+  },
+  "status_data_literals": [],
+  "cpd": {
+    "summary_line": "103_geosense-app__geosense-app: files=193 measured_lines=15858 duplications=0 dup_lines=0 dup_pct=0.0",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "103_geosense-app__geosense-backend/src/config/configuration.ts:6-18 validateEnv throws 'Environment variable wajib belum diisi' for missing MAGMA_BASE_URL/MAGMA_APP_ID/MAGMA_SECRET_KEY (line 11) and non-UUID app id (line 15); wired at startup via ConfigModule.forRoot({validate: validateEnv}) src/app.module.ts:16-20"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "103_geosense-app__geosense-backend/src/magma/auth/magma-auth.service.ts:111 (POST /api/login/stakeholder)",
+      "103_geosense-app__geosense-backend/src/magma/http/magma-http.service.ts:104 (GET via HttpModule baseURL = magma.baseUrl, src/magma/magma.module.ts:13-19)"
+    ],
+    "single_module": "103_geosense-app__geosense-backend/src/magma/ (MagmaModule: auth + http + cache); all domain services inject MagmaHttpService",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": ""
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Keluarga records are persisted to a local JSON file (backend src/domains/keluarga/json-keluarga.repository.ts:98-123 load/atomic write; path config src/config/configuration.ts:35). No deploy config in either repo, so target unknown; under R11 only in-memory storage can make K1 yes. Mobile data is per-device shared_preferences."
+    },
+    "K2": {
+      "result": "N/A",
+      "evidence": "No database used: no SQL/ORM/Mongo/Supabase in backend package.json deps or src; storage is a JSON file."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No hard-coded volcano level/status values: lib/models/hazard_guidance.dart:224-235 only maps a fetched status number to a label; lib/models/geohazard_models.dart:187 is a comment. assets/mock_korelasi.json holds no volcano status and is not referenced in lib/ or pubspec.yaml (grep). Volcano data comes from the backend, which calls MAGMA."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: files=193 measured_lines=15858 duplications=0 dup_pct=0.0 (< 2%)."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No proprietary runtime component. Map tiles OSM (lib/components/radar/interactive_safety_map.dart:282); weather Open-Meteo, assembly points Overpass (open data). Grep for firebase|google_maps|mapbox|arcgis|esri|cartocdn|maptiler|openai|gemini|sentry|onesignal|twilio|supabase|redis|smtp|gmail over app lib/pubspec/android src and backend src/package.json: only a comment mention of Mapbox (wms.controller.ts:10) and Supabase (json-keluarga.repository.ts:14 comment), neither used."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No compose/k8s/Helm/Dockerfile in either part (find over both scan dirs); backend is the only server-side part and nothing starts it."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No database, no migrations."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): 103_geosense-app__geosense-backend/src/config/configuration.ts:6-17 validateEnv throws 'Environment variable wajib belum diisi' (line 11) on missing MAGMA_BASE_URL/MAGMA_APP_ID/MAGMA_SECRET_KEY and 'MAGMA_APP_ID harus berformat UUID' (line 15); wired at startup via ConfigModule.forRoot({validate: validateEnv}) src/app.module.ts:16-20, so a bad setting stops startup."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA calls are in backend src/magma/: magma-auth.service.ts:111 (POST /api/login/stakeholder) and magma-http.service.ts:104 (GET via HttpModule baseURL, magma.module.ts); domain services (vona, ven, visual, status, earthquake, wms, layers, location, cap feed/ven, ground-movement) inject MagmaHttpService. Other outbound HTTP: Open-Meteo (korelasi.service.ts:51) and Overpass (panduan.service.ts:33), not MAGMA. Flutter app has no MAGMA host; it calls only the backend (lib/config/api_config.dart:40-44). R4 split auth+http in one module; R5 single client per team."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No CI workflow files (.github absent in both repos)."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No dependabot.yml or Renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OpenTelemetry/Prometheus/Crashlytics init in backend src or Flutter lib (grep)."
+    }
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "Backend README and package.json 'deploy' script / @nestjs/mau devDependency are NestJS starter defaults; not treated as a deploy config.",
+    "Keluarga repository is behind an interface (keluarga.repository.ts) with a JSON-file implementation; comment says it can be swapped for PostgreSQL/Supabase.",
+    "Implementasi/Dokumentasi facts used only as a map of parts.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. No item changed; all six re-verified in code under the final rulings."
+  ]
+}

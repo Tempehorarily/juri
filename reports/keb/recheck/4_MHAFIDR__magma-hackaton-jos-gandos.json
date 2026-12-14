@@ -1,0 +1,11 @@
+{"folder": "4_MHAFIDR__magma-hackaton-jos-gandos", "row": 4,
+ "items": {
+   "S1": {"result": "no", "previous": "no", "evidence": "No compose/k8s/Helm/Dockerfile/yaml file in repo (find for *compose*, Dockerfile*, *.yml, *.yaml returned nothing); only server-side part server.js has no compose."},
+   "S3": {"result": "no", "previous": "no", "evidence": "server.js:35-37 only console.warn when MAGMA_APP_ID/MAGMA_SECRET_KEY are empty and startup continues to app.listen; the credential check at server.js:85-87 throws inside login() on request, not at startup (R8)."},
+   "S4": {"result": "yes", "previous": "yes", "evidence": "All MAGMA calls in server.js: login fetch server.js:95 (LOGIN_URL server.js:21) and magmaGet fetch server.js:125 (BASE_URL server.js:16); refresh uses magmaGet (server.js ~165-166). grep of public/*.js and index.html for fetch/esdm/magma hosts: only public/app.js:508 fetching own proxy API_URL. No other part."},
+   "K1": {"result": "N/A", "previous": "N/A", "evidence": "No user-created records: server keeps only a token cache file (server.js:30,41-62) and an in-memory MAGMA response cache; browser keeps a mute flag. Tokens/caches are not records (R11)."},
+   "K3": {"result": "no", "previous": "no", "evidence": "No hard-coded per-volcano level/status: grep for volcano names (Merapi, Semeru, Lewotobi...) in public/ and server.js returns nothing. Status shown comes from the fetched /api data (public/app.js:508-514); on failure the app shows an error message or keeps the old fetched data (public/app.js:516-520), no literal fallback. public/content.js:7 LEVEL_GUIDE is generic per-level guidance, and content.js:76-83 scenario uses name/status/level from the fetched option."},
+   "K5": {"result": "N/A", "previous": "N/A", "evidence": "No proprietary runtime component: server.js calls only MAGMA (server.js:95,125); front end fetches only own proxy (public/app.js:508); grep of public/ for googleapis/mapbox/arcgis/carto/CDN URLs found nothing; three.js is OSS served locally."}
+ },
+ "proprietary_counted": [],
+ "notes": ["No item changed under the final rulings."]}

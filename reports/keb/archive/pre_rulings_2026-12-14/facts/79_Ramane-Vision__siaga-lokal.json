@@ -1,0 +1,61 @@
+{
+  "team": "ceo antropic",
+  "folder": "79_Ramane-Vision__siaga-lokal",
+  "row_original": 79,
+  "commit": "4681586 2026-12-13 23:41:35 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Node 22 / TypeScript / Fastify", "role": "backend", "server_side": true, "deploy_target": "VPS via docker compose (service backend, volume magma_cache)", "deploy_evidence": "docker-compose.yml:4-17; backend/Dockerfile; .github/workflows/deploy.yml:89"},
+    {"path": "safepoints", "stack": "C# / ASP.NET Core 8", "role": "backend", "server_side": true, "deploy_target": "VPS via docker compose (service safepoints)", "deploy_evidence": "docker-compose.yml:21-33; safepoints/Dockerfile"},
+    {"path": "app", "stack": "Flutter (web + Android)", "role": "frontend", "server_side": false, "deploy_target": "web build served by Caddy in compose (service web), built by scripts/build-web.sh", "deploy_evidence": "docker-compose.yml:35-47; deploy/Caddyfile; .github/workflows/deploy.yml:55-57"}
+  ],
+  "user_state": [
+    {"what": "MAGMA bearer token (cache)", "where_stored": "local-file", "evidence": "backend/src/magma/auth.ts:39,129", "ephemeral_target": false},
+    {"what": "WMS / InaRISK tile image cache", "where_stored": "local-file", "evidence": "backend/src/map_layer.ts:125-131; backend/src/inarisk_tile.ts:113-115", "ephemeral_target": false},
+    {"what": "API response TTL cache", "where_stored": "memory", "evidence": "backend/src/cache.ts:19-42", "ephemeral_target": false},
+    {"what": "saved places and last data snapshot on the user's device", "where_stored": "device", "evidence": "app/lib/data/local_store.dart:22-31 (SharedPreferences; 'Tanpa akun, tidak ada data yang dikirim ke server')", "ephemeral_target": false}
+  ],
+  "database": {"used": false, "engine": "", "query_evidence": [], "schema_evidence": [], "migrations": []},
+  "status_data_literals": [
+    {"file": "app/assets/snapshot/snapshot.json", "line": 1, "what": "bundled archive of real server responses (incl. volcano status)", "shown_as_current": false, "fetch_overrides": true, "evidence": "used only when the server is unreachable (app/lib/main.dart:20-21, app/lib/data/archive_client.dart:13-15) and labelled 'DATA ARSIP (snapshot bawaan aplikasi, bukan data terkini)' with capture date (app/lib/ui/widgets/source_stamp.dart:33)"},
+    {"file": "app/lib/data/mock_repository.dart", "line": 7, "what": "mock volcano/risk data for UI development", "shown_as_current": false, "fetch_overrides": true, "evidence": "used only when API_BASE is empty (app/lib/config.dart:3-5, app/lib/main.dart:22); source labelled 'DATA TIRUAN (bukan MAGMA)' (mock_repository.dart:29); deploy build requires API_BASE (scripts/build-web.sh:6)"}
+  ],
+  "cpd": {"summary_line": "79_Ramane-Vision__siaga-lokal: files=84 measured_lines=10722 duplications=1 dup_lines=22 dup_pct=0.2 errors=dart:skipped6", "dup_pct": 0.2, "top": ["typescript lines=11 tokens=114 x2: backend/src/geofence.ts:50; backend/src/geofence.ts:80"], "vendored_or_generated_in_top": []},
+  "proprietary": [],
+  "compose": {"path": "docker-compose.yml", "services": ["backend", "safepoints", "web (caddy)"], "covers_all_server_parts": true},
+  "config_validation": {"found": true, "evidence": "backend/src/config.ts:5-7 (zod schema, MAGMA_APP_ID/MAGMA_SECRET_KEY required), config.ts:28-34 throws 'Konfigurasi tidak valid'; run at startup backend/src/server.ts:17, exit(1) at server.ts:55-57. Also safepoints/SafePoints.Api/Options.cs:24-29 throws on missing INTERNAL_KEY/NODE_BASE_URL, resolved before Run() at Program.cs:33"},
+  "magma_client": {
+    "magma_call_sites": ["backend/src/magma/client.ts:32-37 (data endpoints)", "backend/src/magma/auth.ts:93-96 (login)"],
+    "single_module": "backend/src/magma/ (MagmaClient + TokenManager); routes call magma.getJson (backend/src/routes/api.ts:41,57,66,70,89,103; backend/src/geofence.ts:126,140,148)",
+    "outside_calls": []
+  },
+  "pipelines": [
+    {"file": ".github/workflows/ci.yml", "steps": ["flutter analyze", "flutter test", "npm typecheck", "npm test", "dotnet test"], "builds_or_deploys": false},
+    {"file": ".github/workflows/deploy.yml", "steps": ["build Flutter web (line 55-57)", "rsync to VPS (80-84)", "docker compose up -d --build on VPS (89)", "smoke check"], "builds_or_deploys": true}
+  ],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "no Sentry/OpenTelemetry/Prometheus in backend, safepoints or app (grep of .ts/.cs/.dart/.csproj/package.json)"},
+  "mistakes_checked": {
+    "K1": {"result": "N/A", "evidence": "No user-created data kept server-side: backend stores only caches and the MAGMA token (cache.ts:19, map_layer.ts:125-131, inarisk_tile.ts:113, magma/auth.ts:129); safepoints uses AddMemoryCache only (Program.cs:17). User places are per-device (app/lib/data/local_store.dart:22-31). Caches/tokens are never K1."},
+    "K2": {"result": "N/A", "evidence": "No database: backend deps are fastify, cors, rate-limit, zod only (backend/package.json); no DB package in safepoints csproj or app pubspec."},
+    "K3": {"result": "no", "evidence": "Volcano status comes from MAGMA via backend (routes/api.ts:57). Bundled snapshot app/assets/snapshot/snapshot.json is used only when the server is unreachable (main.dart:20-21, archive_client.dart:13-15) and labelled 'DATA ARSIP' with date (source_stamp.dart:33); mock data only when API_BASE empty (config.dart:3-5, main.dart:22), labelled 'DATA TIRUAN (bukan MAGMA)' (mock_repository.dart:29)."},
+    "K4": {"result": "no", "evidence": "CPD: dup_pct=0.2 (< 2.0); only duplication backend/src/geofence.ts:50 / :80 (11 lines, own code). Note: 6 Dart files skipped by CPD; C# not in CPD languages."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component: maps use flutter_map with OSM/OpenTopoMap tiles (map_card.dart:324, safe_points_page.dart:325), MAGMA WMS, BNPB InaRISK (government data, inarisk_tile.ts:10); BMKG and Open-Meteo (external.ts:14-15); Overpass/OSRM, configurable (safepoints Options.cs:13-17,35). No Firebase/Google Maps/LLM/push SDK in pubspec.yaml, package.json or csproj. Cloudflare in front of Caddy (Caddyfile:1) is hosting/CDN, not counted."}
+  },
+  "practices_checked": {
+    "S1": {"result": "yes", "evidence": "docker-compose.yml:4 backend, :21 safepoints, :35 web (caddy) - starts both server-side parts (backend, safepoints) plus the web server; no database to include."},
+    "S2": {"result": "no", "evidence": "No database, so no migrations."},
+    "S3": {"result": "yes", "evidence": "backend/src/config.ts:6-7 required MAGMA_APP_ID/MAGMA_SECRET_KEY in zod schema; config.ts:30-33 throws with field names; loadConfig() at startup server.ts:17; process.exit(1) server.ts:55-57. Also safepoints Options.cs:25-29 throws on missing INTERNAL_KEY/NODE_BASE_URL, forced before Run() at Program.cs:33."},
+    "S4": {"result": "yes", "evidence": "All MAGMA API calls (login and data) are in backend/src/magma/: auth.ts:93-96, client.ts:32-37 (with endpoint allowlist client.ts:14). Other files call magma.getJson (routes/api.ts:41,57,66,70,89,103; geofence.ts:126,140,148). Ignored: public WMS proxy backend/src/map_layer.ts:8 and app map_layers.dart:11 (WMS tiles). backend/src/photo.ts:17-22 fetches eruption photo images from magma.vsi.esdm.go.id/img/ (asset, not API; see BORDERLINE-S4-ASSET note)."},
+    "S5": {"result": "yes", "evidence": ".github/workflows/deploy.yml:55-57 builds Flutter web, :80-84 rsync to VPS, :89 docker compose up -d --build on VPS (runs after CI success)."},
+    "S6": {"result": "no", "evidence": ".github/ holds only CODEOWNERS, pull_request_template.md, workflows; no dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking init found in backend, safepoints or app; only Fastify logger (server.ts:21) which does not count."}
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "BORDERLINE-S4-ASSET: backend/src/photo.ts:17-22 fetches eruption photo files from magma.vsi.esdm.go.id/img/ outside backend/src/magma/ (URL taken from a MAGMA API response); also backend/src/map_layer.ts:8,238 proxies the public MAGMA WMS (GetMap/GetLegendGraphic). Decided by current wording: not API calls, S4 = yes.",
+    "Scripts scripts/capture-snapshot.mjs and scripts/warm-map-tiles.mjs call the team's own deployed server, not MAGMA directly.",
+    "CPD skipped 6 Dart files (errors=dart:skipped6); C# safepoints service is outside the CPD language set.",
+    "Deploy workflow skips itself when secrets are missing (deploy.yml gate step); the build/deploy steps are still in the file."
+  ]
+}

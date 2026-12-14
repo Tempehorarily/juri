@@ -1,0 +1,220 @@
+{
+  "team": "DOA IBU",
+  "folder": "21_dhimpi__geoforcecare",
+  "row_original": 21,
+  "live_row": 20,
+  "commit": "b8b7f37 2026-12-13 20:37:19 +0700",
+  "parts": [
+    {
+      "path": "apps/web (+ crates/ linked as path deps)",
+      "stack": "Laravel Rust 0.3.0 (Axum) + Inertia React/TS",
+      "role": "fullstack",
+      "server_side": true,
+      "deploy_target": "VPS / docker compose (Caddy or Cloudflare tunnel in front)",
+      "deploy_evidence": "deploy/compose.yml:86-103 service web, deploy/docker/web.Dockerfile"
+    },
+    {
+      "path": "ml/",
+      "stack": "Python 3.12 + uv, gRPC over Unix socket (Chronos-2 battery forecaster)",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "docker compose",
+      "deploy_evidence": "deploy/compose.yml:58-72 service ml, deploy/docker/ml.Dockerfile"
+    },
+    {
+      "path": "android/",
+      "stack": "Kotlin + Jetpack Compose, Room, UniFFI to Rust crates",
+      "role": "mobile",
+      "server_side": false,
+      "deploy_target": "APK via GitHub Releases",
+      "deploy_evidence": "apps/site/README.md (links to releases/latest)"
+    },
+    {
+      "path": "apps/site",
+      "stack": "static HTML/CSS/JS, optional node serve.mjs static file server",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "unknown",
+      "deploy_evidence": "apps/site/README.md: static site, no build step; serve.mjs only serves files"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "trips, devices, presence observations, custody receipts, signed alerts, revocation lists, transparency log, audit log, zones",
+      "where_stored": "database",
+      "evidence": "apps/web/src/repositories/trips.rs:39-49 (INSERT INTO trips via laravel::db), DATABASE_URL Postgres deploy/compose.yml:17",
+      "ephemeral_target": false
+    },
+    {
+      "what": "PostgreSQL data",
+      "where_stored": "database",
+      "evidence": "deploy/compose.yml:46-47 volume db-data:/var/lib/postgresql",
+      "ephemeral_target": false
+    },
+    {
+      "what": "MAGMA token state and MAGMA response cache (not user data)",
+      "where_stored": "local-file",
+      "evidence": "crates/gfc-magma/src/token.rs:212-230; compose volume web-state:/var/lib/gfc deploy/compose.yml:100",
+      "ephemeral_target": false
+    },
+    {
+      "what": "hiker device bundles (per-device by design)",
+      "where_stored": "device",
+      "evidence": "android/app/src/main/java/id/geoforcecare/dtn/BundleDatabase.kt:29 (Room)",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL + PostGIS",
+    "query_evidence": [
+      "apps/web/src/repositories/trips.rs:39-49 INSERT INTO trips",
+      "apps/web/src/repositories/*.rs: FROM/INTO trips, devices, presence_observations, presence_current, custody_receipts, signed_alerts, alert_fragments, revocation_lists, transparency_log, rejected_observations, audit_log, zones"
+    ],
+    "schema_evidence": [
+      "apps/web/database/migrations/2026_12_11_000001_create_geoforcecare_tables.rs:12,29,62,82,111,125,174,189",
+      "apps/web/database/migrations/2026_12_12_000002_expand_gfc_schema.rs:122,141,168,197,221"
+    ],
+    "migrations": [
+      "apps/web/database/migrations/2026_12_11_000001_create_geoforcecare_tables.rs",
+      "apps/web/database/migrations/2026_12_12_000002_expand_gfc_schema.rs",
+      "apps/web/database/migrations/2026_12_12_000003_allow_krb_resident_devices_without_trip.rs",
+      "apps/web/database/migrations/2026_12_13_000001_enforce_append_only_and_dedup.rs",
+      "(framework defaults 0001_01_01_00000{0,1,2} users/cache/jobs not counted)"
+    ]
+  },
+  "status_data_literals": [
+    {
+      "file": "apps/web/src/config/magma.rs",
+      "line": 118,
+      "what": "synthetic status-date rows (Marapi 2, Ibu 2, Semeru 3) with dates",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "only when GFC_MAGMA_FIXTURES=true (default false, magma.rs:21-22, :86-89); hub mode stays SIMULASI, source string 'SIMULASI: data sintetis GFC, bukan dari MAGMA Indonesia' crates/gfc-magma/src/attributed.rs:12; ModeWatermark.tsx shown on SIMULASI screens. Labelled dated demo, not K3"
+    },
+    {
+      "file": "crates/gfc-magma/src/testdata.rs",
+      "line": 1,
+      "what": "synthetic MAGMA-shaped payloads",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "test-only module (doc comment line 1)"
+    },
+    {
+      "file": "apps/web/resources/js/components/OperatorPanel.tsx",
+      "line": 168,
+      "what": "default text 'Level II (Waspada)' in operator alert-composer form field",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "editable form default for composing a SIMULASI alert, not a displayed status"
+    }
+  ],
+  "cpd": {
+    "summary_line": "21_dhimpi__geoforcecare: files=157 measured_lines=28633 duplications=1 dup_lines=36 dup_pct=0.1",
+    "dup_pct": 0.1,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "deploy/compose.yml",
+    "services": [
+      "db (postgis/postgis)",
+      "ml",
+      "migrate",
+      "web",
+      "caddy (profile https)"
+    ],
+    "covers_all_server_parts": true
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "apps/web/src/config/services.rs:21-27 require_outside_testing(GFC_ADMIN_TOKEN, DATABASE_URL), reject_known_test_values, decode_seed errors 'must be set'; run at boot: apps/web/src/app.rs:66-69 .booted(... app.resolve::<TrustAnchors>().await?) 'missing seeds, the admin token, or the database URL stop the server'"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "crates/gfc-magma/src/client.rs:78-83 (reqwest client), :127-133 login POST, :193 GET"
+    ],
+    "single_module": "crates/gfc-magma (client.rs is the only reqwest user; apps/web uses gfc_magma::MagmaHub/MagmaClient, apps/web/src/config/magma.rs:11,77-81; examples/fetch.rs also uses MagmaClient)",
+    "outside_calls": []
+  },
+  "pipelines": [
+    {
+      "file": ".github/workflows/ci.yml",
+      "steps": [
+        "just check (fmt, clippy, ruff, gitleaks)",
+        "just test",
+        "just audit + upload-artifact of docs/audits/*.txt"
+      ],
+      "builds_or_deploys": false
+    }
+  ],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "apps/web/src/config/services.rs:153-157 Sentry Section struct (SENTRY_DSN) is never used anywhere in own code; apps/web/.env.example:10-11 OTEL exporter lines commented out; testing.rs:37 OTEL_SDK_DISABLED only for tests. No own init."
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "User/operator data written to PostgreSQL via laravel::db (apps/web/src/repositories/trips.rs:39-49 etc.), DB on compose volume db-data (deploy/compose.yml:46-47). No module-level Mutex/RwLock/static collections in apps/web/src (grep). Local files are only MAGMA token/cache (crates/gfc-magma/src/token.rs:212-230) on volume web-state (compose.yml:100). Android Room is per-device."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "All 13 tables queried in apps/web/src/repositories have CREATE TABLE in own migrations: 2026_12_11_000001_create_geoforcecare_tables.rs:12-189 and 2026_12_12_000002_expand_gfc_schema.rs:122-221."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Only status literals: SIMULASI fixture rows apps/web/src/config/magma.rs:118-121 (opt-in GFC_MAGMA_FIXTURES default false at :21-22; labelled 'SIMULASI: data sintetis ... bukan dari MAGMA' attributed.rs:12 with dates and watermark), test-only testdata.rs, an editable form default OperatorPanel.tsx:168. LIVE path fetches MAGMA via MagmaHub (magma.rs:76-81)."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD rerun with Rust added (main session, 14 Dec 2026): 21_dhimpi__geoforcecare: files=157 measured_lines=28633 duplications=1 dup_lines=36 dup_pct=0.1 (< 2%)."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "No proprietary runtime component: map is MapLibre GL + self-hosted OSM PMTiles (apps/web/resources/js/components/VolcanoMap.tsx:20,104); Android deps are androidx/Room/JNA/zxing (android/app/build.gradle.kts:87-108), no Firebase/Google Maps; no LLM/push/commercial APIs. ML downloads open-weight Chronos-2 model from Hugging Face (ml/src/gfc_ml/server.py:152) - model hosting, not on the K5 list."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "yes",
+      "evidence": "deploy/compose.yml:41-103 starts db, ml, migrate and web = all server-side parts with their PostGIS database; caddy optional profile. apps/site is a static site (serve.mjs only serves files), android is a client."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "Own versioned migrations apps/web/database/migrations/2026_12_11_000001_create_geoforcecare_tables.rs, 2026_12_12_000002_expand_gfc_schema.rs, 2026_12_12_000003_..., 2026_12_13_000001_enforce_append_only_and_dedup.rs covering all tables used; registered apps/web/src/app.rs:9,40; run by compose migrate service compose.yml:78."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "apps/web/src/config/services.rs:21-27 (require_outside_testing for GFC_ADMIN_TOKEN, DATABASE_URL; decode_seed errors '{name} must be set' :121-125; invalid GFC_OPERATING_MODE error :111-119), resolved at boot apps/web/src/app.rs:66-69 so the server stops before serving."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Only crates/gfc-magma/src/client.rs builds HTTP requests (reqwest client :78-83, login :127-133, get :193); reqwest is a dependency only of crates/gfc-magma (Cargo.toml:13). apps/web uses gfc_magma::MagmaClient/MagmaHub (apps/web/src/config/magma.rs:11,77-81). grep for vsi.esdm.go.id/magma.esdm.go.id in own code: only test values in config.rs and an <a href> link in apps/site/index.html:369; no Android/ML/frontend call."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": ".github/workflows/ci.yml only runs check/test/audit; upload-artifact uploads audit text reports (docs/audits/*.txt), not a deployable artefact; no Docker/APK build or deploy step."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": ".github contains only workflows/; no dependabot.yml or renovate config found."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "apps/web/src/config/services.rs:153-157 Sentry config struct never used; OTEL exporter only commented in apps/web/.env.example:10-11; no own metrics/tracing/error-tracking init."
+    }
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "K4 measure covers TS/Kotlin/Python only (73 files, 9551 lines); the Rust workspace and apps/web Rust code are outside CPD's languages.",
+    "S7 borderline: framework laravel-rust may ship built-in OTel export (OTEL_SDK_DISABLED in apps/web/src/testing.rs:37, commented OTLP lines in .env.example); not wired or configured by the team, so no.",
+    "Default deploy runs SIMULASI with an empty hub unless GFC_MAGMA_LIVE=true (compose.yml:25); live MAGMA path exists via MagmaHub.",
+    "Main session: CPD rerun with Rust added to the language list; K4 unchanged (no)."
+  ]
+}

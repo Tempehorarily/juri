@@ -1,0 +1,78 @@
+{
+  "team": "MAGMA-GUARD",
+  "folder": "87_etdpremium__team-magma-guard",
+  "row_original": 87,
+  "live_row": 86,
+  "commit": "56ebf9e 2026-12-13 23:05:17 +0700",
+  "parts": [
+    {"path": "apps/server", "stack": "Node 22 + TypeScript, Hono, node:sqlite", "role": "backend", "server_side": true, "deploy_target": "Docker container via docker-compose (VPS/box behind Cloudflare Tunnel per README)", "deploy_evidence": "Dockerfile:30 CMD node apps/server/dist/index.js; docker-compose.yml:2-10 (service magma-guard, volume ./data:/app/data)"},
+    {"path": "apps/web", "stack": "React 19 + Vite + Leaflet", "role": "frontend", "server_side": false, "deploy_target": "served as static build by apps/server (same container)", "deploy_evidence": "apps/server/src/index.ts:67 webDist; index.ts:78-85 SPA fallback; Dockerfile:28 copies apps/web/dist"},
+    {"path": "packages/shared", "stack": "TypeScript library", "role": "other", "server_side": false, "deploy_target": "bundled into server and web", "deploy_evidence": "package.json workspaces"}
+  ],
+  "user_state": [
+    {"what": "residents (name, phone, location, token, consent), evacuation shelters (tea), alerts, notifications, delivery log, MAGMA snapshots", "where_stored": "sqlite-file", "evidence": "apps/server/src/db/driver.ts:32 new DatabaseSync(path); apps/server/src/env.ts:84 DB_PATH default ./data/magma-guard.sqlite; apps/server/src/db/repo.ts:172 INSERT INTO resident", "ephemeral_target": false},
+    {"what": "voice-note audio blobs", "where_stored": "local-file", "evidence": "apps/server/src/blobs.ts:31 writeFile under data/blobs (apps/server/src/index.ts:50-52)", "ephemeral_target": false},
+    {"what": "runtime mode realtime/simulasi (operator toggle, reset to realtime on boot by design)", "where_stored": "memory", "evidence": "apps/server/src/engine/mode.ts:20 const state = { mode: 'realtime' }", "ephemeral_target": false}
+  ],
+  "database": {
+    "used": true,
+    "engine": "SQLite (node:sqlite)",
+    "query_evidence": ["apps/server/src/db/repo.ts:172 INSERT INTO resident", "grep of FROM/INTO/UPDATE in apps/server/src: tables volcano, tea, resident, magma_snapshot, magma_token, engine_state, alert_event, alert_notification, delivery_log"],
+    "schema_evidence": ["apps/server/src/db/schema.sql:6-108 CREATE TABLE for all 9 tables used", "applied at boot: apps/server/src/index.ts:41-43 repo.migrate(schemaSql); apps/server/src/db/repo.ts:84-91"],
+    "migrations": ["no versioned migrations; one schema.sql (CREATE TABLE IF NOT EXISTS) + one ad-hoc ALTER at repo.ts:88; npm run db:migrate runs apps/server/src/scripts/migrate.ts:25 which applies the same schema.sql"]
+  },
+  "status_data_literals": [
+    {"file": "apps/server/src/magma/source.ts", "line": 220, "what": "SEED_STATUS: MAGMA status buckets (levels, volcano lists)", "shown_as_current": false, "fetch_overrides": true, "evidence": "Used only by ReplayMagmaSource (source.ts:163-170) when no recorded snapshot exists; default DATA_SOURCE=live (env.ts:83); replay is a fallback when live fails (poller.ts:104-109) or an opt-in mode; UI labels it 'MAGMA SNAPSHOT' with fetch time (apps/web/src/pages/Pantau.tsx:192, Admin.tsx:267, Admin.tsx:1221)"},
+    {"file": "apps/server/src/scripts/seed.ts", "line": 57, "what": "current_level: 3 for SMR/MER/AWU in hand-run seed script", "shown_as_current": false, "fetch_overrides": true, "evidence": "poller.ts:129-152 syncVolcanoTable overwrites current_level from the live MAGMA status every poll"}
+  ],
+  "cpd": {
+    "summary_line": "87_etdpremium__team-magma-guard: files=44 measured_lines=8215 duplications=1 dup_lines=6 dup_pct=0.1",
+    "dup_pct": 0.1,
+    "top": ["typescript lines=3 tokens=106 x2: apps/server/src/db/repo.ts:261; apps/server/src/db/repo.ts:266"],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {"family": "WhatsApp Cloud API (Meta)", "used_at": "apps/server/src/notify/whatsapp.ts:45-46", "required": false, "optional_evidence": "apps/server/src/notify/whatsapp.ts:41-43 returns simulated when WA_ENABLED/token/phone id unset (WA_ENABLED default false, env.ts:70)", "alt_in_code": "Telegram provider switch NOTIFY_PROVIDER (index.ts:60)", "alt_stated": "README.md:181 WAHA / Baileys self-hosted or SMS/SMTP gateway", "approval_claimed": "", "counted": false},
+    {"family": "Telegram Bot API", "used_at": "apps/server/src/notify/telegram.ts:57", "required": false, "optional_evidence": "apps/server/src/notify/telegram.ts:35-37 and 44-46 return simulated when bot token/chat id unset", "alt_in_code": "", "alt_stated": "README.md:180 self-hosted MTProto bot (telethon/gramJS) or SMS/SMTP gateway", "approval_claimed": "", "counted": false},
+    {"family": "Groq (LLM API)", "used_at": "apps/server/src/notify/groq.ts:31", "required": false, "optional_evidence": "", "alt_in_code": "deterministic template fallback when LLM fails: apps/server/src/notify/composer.ts:68 .catch(() => fallbackText(input)), composer.ts:169 fallbackText (base URL is hard-coded, so not a configurable OpenAI-compatible endpoint)", "alt_stated": "README.md:182 gpt-oss-120b run locally via Ollama/vLLM", "approval_claimed": "", "counted": false},
+    {"family": "ElevenLabs TTS", "used_at": "apps/server/src/notify/tts.ts:35-42", "required": true, "optional_evidence": "best-effort only: composer.ts:76-82 catches voice failure and still sends text (no config check)", "alt_in_code": "", "alt_stated": "README.md:183 Piper TTS / Coqui TTS (self-hosted)", "approval_claimed": "", "counted": false}
+  ],
+  "compose": {"path": "docker-compose.yml", "services": ["magma-guard (build ., port 3000, volume ./data:/app/data)"], "covers_all_server_parts": true},
+  "config_validation": {"found": false, "evidence": "apps/server/src/env.ts:46-97 loadConfig only applies defaults (str/num/bool with fallbacks, random admin password); no required-setting check; index.ts:32 loadConfig then proceeds; no zod env schema"},
+  "magma_client": {
+    "magma_call_sites": ["apps/server/src/magma/client.ts:11 BASE, :143 login, :201 fetch (fetchJson), listStatus/listStatusDate/venLatest/vonaLatest/varByCode", "apps/server/src/magma/source.ts:96 LiveMagmaSource wraps MagmaClient", "apps/server/src/http/app.ts:698-704 server-side proxy of public MAGMA WMS GetLegendGraphic (asset, not API)"],
+    "single_module": "apps/server/src/magma/ (client.ts + source.ts); poller.ts:33 is the only consumer",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "no Sentry/OpenTelemetry/prom-client/metrics in apps or packages; only console logs and /api/health"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "User data (residents, shelters, alerts) is in SQLite at ./data/magma-guard.sqlite (env.ts:84, driver.ts:32); compose mounts ./data:/app/data as a persistent volume (docker-compose.yml:8-9) and the path resolves to /app/data (node-paths.ts resolveRoot); voice blobs also under data/. Only in-memory state is the runtime mode toggle (mode.ts:20), which is reset to realtime at boot by design, not user data."},
+    "K2": {"result": "no", "evidence": "Queries on 9 tables (e.g. repo.ts:172 INSERT INTO resident); apps/server/src/db/schema.sql:6-108 creates all 9, applied at boot index.ts:41-43."},
+    "K3": {"result": "no", "evidence": "Level literals only in replay seed (source.ts:220 SEED_STATUS) and seed script (seed.ts:57); live poll overwrites current_level (poller.ts:129-152); replay is fallback/opt-in and labelled 'MAGMA SNAPSHOT' with fetch time (Pantau.tsx:192, Admin.tsx:1221)."},
+    "K4": {"result": "no", "evidence": "CPD summary: files=44 measured_lines=8215 duplications=1 dup_lines=6 dup_pct=0.1 (< 2%); top: repo.ts:261 / repo.ts:266 (3 lines, own code)."},
+    "K5": {"result": "no", "evidence": "4 families: WhatsApp Cloud API optional (whatsapp.ts:41), Telegram optional (telegram.ts:35), Groq has fallback composer.ts:68 and OSS alternative stated README.md:182 (Ollama/vLLM), ElevenLabs OSS alternative stated README.md:183 (Piper/Coqui). None counted."}
+  },
+  "practices_checked": {
+    "S1": {"result": "yes", "evidence": "docker-compose.yml:2-10 service magma-guard builds Dockerfile that runs apps/server (Dockerfile:30), which is the only server-side part; the web build is served from the same container (index.ts:67-85) and the database is embedded SQLite on the ./data volume. BORDERLINE-S1-ONE."},
+    "S2": {"result": "no", "evidence": "Only apps/server/src/db/schema.sql (CREATE TABLE IF NOT EXISTS) applied at start plus an ad-hoc ALTER in repo.ts:88; no versioned migration files. BORDERLINE-S2-SINGLE."},
+    "S3": {"result": "no", "evidence": "env.ts:62-97 loadConfig gives defaults for every key; no check that stops startup on a missing setting (index.ts:32 then opens DB)."},
+    "S4": {"result": "yes", "evidence": "All MAGMA API calls (login, status, status-date, VEN, VONA, VAR) in apps/server/src/magma/client.ts (BASE :11, fetch :201), wrapped by source.ts:96 LiveMagmaSource; grep of vsi.esdm.go.id/magma.esdm.go.id in own code: other hits are share-link strings (app.ts:368, dispatcher.ts:107, state.ts:115) and a public WMS legend image proxy (app.ts:698-704). BORDERLINE-S4-ASSET."},
+    "S5": {"result": "no", "evidence": "No .github/ or other CI files in the repo."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No Sentry/OpenTelemetry/Prometheus init; only console logging and a health route."}
+  },
+  "unlisted": [
+    "Comments refer to a Cloudflare Workers twin (worker-entry.ts) that is not in the repo (index.ts:3, poller.ts:3); R2BlobStore (blobs.ts:53) is defined but unused in the Node build.",
+    "README.md:176 claims every external service can be replaced 'without changing app code', but the Groq and ElevenLabs endpoints are hard-coded (groq.ts:31, tts.ts:35)."
+  ],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "PROPRIETARY families (none counted): WhatsApp Cloud API (optional), Telegram Bot API (optional), Groq (fallback + alternative stated), ElevenLabs TTS (alternative stated). Google Maps appears only as outbound links (Pantau.tsx:367, Evakuasi.tsx:198), not a runtime service. OSM tiles and public OSRM are open services. Cloudflare Tunnel is hosting/egress.",
+    "BORDERLINE-S1-ONE: compose has a single service (server + embedded SQLite + static web).",
+    "BORDERLINE-S2-SINGLE: only migration is one schema.sql run at start.",
+    "BORDERLINE-S4-ASSET: app.ts:698-704 fetches the public MAGMA WMS GetLegendGraphic image directly, outside the client module.",
+    "BORDERLINE-K5-PUBLICALT does not apply; alternatives named are self-hosted open source."
+  ]
+}

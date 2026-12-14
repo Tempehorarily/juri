@@ -13,9 +13,9 @@ Each Juri Kode scores **one aspect for every team**. Juri Konten (Devy, Ryan, Bo
 | Aspect | Sheet columns | File | Status |
 |---|---|---|---|
 | Implementasi | Juri Implementasi / Nilai Implementasi | `aspects/implementasi.md` | **Active (Toni)**, draft 2 |
-| API MAGMA | Juri API / Nilai API | `aspects/api.md` | draft, not yet converted |
-| Keberlanjutan | Juri Keberlanjutan / Nila Keberlanjutan | `aspects/keberlanjutan.md` | draft, not yet converted |
-| Dokumentasi | Juri Dokumentasi / Nilai dokumentasi | `aspects/dokumentasi.md` | draft, not yet converted |
+| API MAGMA | Juri API / Nilai API | — | **other juror, not Toni**: no rules in this repo |
+| Keberlanjutan | Juri Keberlanjutan / Nila Keberlanjutan | `aspects/keberlanjutan.md` | **Active (Toni)**, v1 |
+| Dokumentasi | Juri Dokumentasi / Nilai dokumentasi | `aspects/dokumentasi.md` | **Active (Toni)**, v2 |
 
 `aspects/checks.md` is the shared list of regulation checks (API use, secrets, attribution, disclosure, required items). Aspect files point to it.
 

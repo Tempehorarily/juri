@@ -1,0 +1,67 @@
+{
+  "team": "K Boy",
+  "folder": "42_drive",
+  "row_original": 42,
+  "live_row": 41,
+  "commit": "drive/zip",
+  "parts": [
+    {"path": "cekmagma-main/backend (FastAPI app.main)", "stack": "python/FastAPI/SQLite", "role": "backend", "server_side": true, "deploy_target": "VPS (systemd + Caddy)", "deploy_evidence": "deploy/deploy.sh:15,21-24; deploy/systemd/siaga-api.service:10-11,17"},
+    {"path": "cekmagma-main/backend (worker app.ingest.scheduler)", "stack": "python", "role": "other", "server_side": true, "deploy_target": "VPS (systemd)", "deploy_evidence": "deploy/systemd/siaga-worker.service:10 (ExecStart python -m app.ingest.scheduler); deploy/deploy.sh:23"},
+    {"path": "cekmagma-main/bot.py + backend/telegram_bot.py", "stack": "python (Telegram polling bot)", "role": "other", "server_side": true, "deploy_target": "VPS (systemd unit copied but not enabled by deploy.sh)", "deploy_evidence": "deploy/systemd/siaga-bot.service:10; deploy/deploy.sh:21 (copied), :23 (only siaga-api and siaga-worker enabled)"},
+    {"path": "cekmagma-main/frontend", "stack": "React 19 + Vite + MapLibre PWA", "role": "frontend", "server_side": false, "deploy_target": "VPS static files served by Caddy", "deploy_evidence": "deploy/deploy.sh:18; deploy/Caddyfile:26-35 (root /srv/siaga/frontend/dist)"}
+  ],
+  "user_state": [
+    {"what": "user accounts, profiles, area responsibilities, bot settings (users, user_profiles, area_responsibilities, bot_settings tables)", "where_stored": "sqlite-file", "evidence": "backend/app/db.py:195-235; backend/app/config.py:34 (database_path ./data/siaga.db)", "ephemeral_target": false},
+    {"what": "fact-check results, chat questions/AI answers/web sources, dashboard summaries, watches", "where_stored": "sqlite-file", "evidence": "backend/app/db.py:190-194; backend/storage.py:50,65-94", "ephemeral_target": false},
+    {"what": "recent Telegram messages per chat for reply context (deque maxlen 10)", "where_stored": "memory", "evidence": "backend/telegram_bot.py:426,451 (previous_messages) - transient context cache, not data the app must keep", "ephemeral_target": false}
+  ],
+  "database": {
+    "used": true,
+    "engine": "SQLite (WAL), file on VPS persistent disk /srv/siaga/backend/data",
+    "query_evidence": ["backend/storage.py:120 INSERT INTO official_records", "backend/magma_api.py:97 SELECT FROM api_quota", "backend/app/routes/answer.py:85 get_volcano(conn, code)"],
+    "schema_evidence": ["backend/app/db.py:12-235 SCHEMA (CREATE TABLE IF NOT EXISTS for all app tables) run by init_db db.py:272-273 at startup (app/main.py:142, app/ingest/scheduler.py:17)", "backend/storage.py:53-104 CREATE TABLE IF NOT EXISTS for bot tables + inline ALTER TABLE column checks"],
+    "migrations": ["none versioned; schema_migrations table declared in db.py:13 but no numbered migration files; backend/cli/migrate_v1.py is a one-off V1->V2 data copy, not a schema migration"]
+  },
+  "status_data_literals": [],
+  "cpd": {"summary_line": "42_drive: files=87 measured_lines=10240 duplications=0 dup_lines=0 dup_pct=0.0", "dup_pct": 0.0, "top": [], "vendored_or_generated_in_top": []},
+  "proprietary": [
+    {"family": "Telegram Bot API", "used_at": "backend/telegram_bot.py:41 (TELEGRAM = https://api.telegram.org/bot...), :415,:433", "required": false, "optional_evidence": "backend/telegram_bot.py:410-412 bot main() exits with a message when TELEGRAM_BOT_TOKEN is unset; bot is a separate process (bot.py) and deploy/deploy.sh:23 enables only siaga-api and siaga-worker; the web API only imports STORE from telegram_bot (app/main.py:118) and makes no Telegram call. Note: run.py:59-66 (local one-command launcher) refuses to start without TELEGRAM_BOT_TOKEN/EXA/NARA keys.", "alt_in_code": "", "alt_stated": "", "approval_claimed": "", "counted": false},
+    {"family": "Exa search API", "used_at": "backend/telegram_bot.py:42 (EXA = https://api.exa.ai/search), :197-201", "required": false, "optional_evidence": "backend/app/routes/answer.py:67-68 and :102-105: when EXA_API_KEY/NARA_API_KEY unset, /answer and /dashboard/summary return 503 (or cached summary); other features keep working", "alt_in_code": "", "alt_stated": "", "approval_claimed": "", "counted": false},
+    {"family": "NaraRouter (hosted LLM API, router.bynara.id)", "used_at": "backend/telegram_bot.py:43 (NARA hard-coded URL), :313-314", "required": false, "optional_evidence": "backend/app/routes/answer.py:67-68 and :102-105 (same key check, 503 when unset)", "alt_in_code": "", "alt_stated": "", "approval_claimed": "", "counted": false}
+  ],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": true, "evidence": "backend/telegram_bot.py:410-412 main() raises SystemExit('Isi TELEGRAM_BOT_TOKEN, EXA_API_KEY, dan NARA_API_KEY di V2/.env') when required keys are missing, run at bot start (bot.py:121,129; deploy/systemd/siaga-bot.service:10); backend/telegram_bot.py:39-40 module-level check exits on invalid MAGMA_FETCH_ENABLED (also imported by API app/main.py:118); run.py:59-66 launcher stops with 'Isi ... di .env dulu'. Bot-part startup check; the FastAPI settings (app/config.py) have defaults only."},
+  "magma_client": {
+    "magma_call_sites": ["backend/app/magma/client.py:175 (login, s.login_url), :229 (api_v2/api_public requests) - used by app/features/radar.py:66 and app/routes/wms.py:69,104 and app/ingest/jobs/*", "backend/magma_api.py:16 (BASE hard-coded vsi.esdm.go.id), :58-60 (login), :122 (data GET) - used by backend/sync.py:10,244 -> worker app/ingest/scheduler.py:10,18"],
+    "single_module": "",
+    "outside_calls": ["backend/magma_api.py:58-60,122 (second MAGMA client with its own login/token/quota, used by the deployed worker), separate from backend/app/magma/client.py"]
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "grep for sentry/opentelemetry/prometheus in backend/app, backend/*.py, frontend/src: none wired (opentelemetry-api appears only as a transitive dep in docs/KOMPONEN-LISENSI.md:57)"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "User data (accounts, profiles, responsibilities, bot settings, fact-checks) is in SQLite (backend/app/db.py:195-235, storage.py:50) at /srv/siaga/backend/data on a VPS with persistent disk (deploy/systemd/siaga-api.service:17 ReadWritePaths, deploy/deploy.sh:15). Only in-memory structure is the bot's recent-message context deque (telegram_bot.py:426,451), a transient cache."},
+    "K2": {"result": "no", "evidence": "Database queries (storage.py:120, magma_api.py:97) are covered by CREATE TABLE schema in backend/app/db.py:12-235 (init_db db.py:272) and backend/storage.py:53-104."},
+    "K3": {"result": "no", "evidence": "No volcano level/status literals in code or data files: grep for level/status literals in backend/app, backend/*.py, frontend/src found only db.py:22 (column comment) and adapters/volcano.py:15 (reads ga_status from MAGMA). No JSON data files besides manifests. Levels come from MAGMA via SQLite (level_labels, volcanoes tables)."},
+    "K4": {"result": "no", "evidence": "CPD: '42_drive: files=87 measured_lines=10240 duplications=0 dup_lines=0 dup_pct=0.0' (< 2%). No duplications listed."},
+    "K5": {"result": "no", "evidence": "Proprietary families: Telegram Bot API, Exa search, NaraRouter LLM. All optional in code: telegram_bot.py:410-412 (bot exits without token; bot service not enabled by deploy/deploy.sh:23; web API makes no Telegram call), app/routes/answer.py:67-68,102-105 (AI answer/summary return 503 without EXA/NARA keys, other features keep working). Basemap is OpenFreeMap/MapLibre (frontend/src/components/Peta.tsx:12), open."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No docker-compose / k8s / Helm files; deployment uses systemd units + deploy/deploy.sh (not a compose file)."},
+    "S2": {"result": "no", "evidence": "No versioned migration files; schema is one CREATE TABLE IF NOT EXISTS script run at startup (backend/app/db.py:12-235, init_db :272-273) plus inline ALTER checks in storage.py:96-102. schema_migrations table (db.py:13) is declared but no numbered migrations exist."},
+    "S3": {"result": "yes", "evidence": "backend/telegram_bot.py:410-412: main() checks TELEGRAM_BOT_TOKEN, EXA_API_KEY, NARA_API_KEY and raises SystemExit with a clear message before the bot starts (run at startup via bot.py:121,129 / deploy/systemd/siaga-bot.service:10); also telegram_bot.py:39-40 exits on invalid MAGMA_FETCH_ENABLED at import (imported by API app/main.py:118)."},
+    "S4": {"result": "no", "evidence": "Two separate MAGMA clients: backend/app/magma/client.py:175,229 (API process radar/WMS and app/ingest jobs) and backend/magma_api.py:16,58-60,122 (own hard-coded BASE, login and data GET; used by sync.py:244 -> worker app/ingest/scheduler.py:18)."},
+    "S5": {"result": "no", "evidence": "No CI files (.github/ absent, no .gitlab-ci.yml). deploy/deploy.sh is a hand-run script, not a CI pipeline; .pre-commit-config.yaml is a local gitleaks hook."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No Sentry/OpenTelemetry/Prometheus init in code; only logging (app/logging_setup.py) and a health route."}
+  },
+  "unlisted": [],
+  "flags": ["PROPRIETARY (Telegram Bot API, Exa search API, NaraRouter LLM API; none counted - all optional in code)"],
+  "notes": [
+    "BORDERLINE-S2-SINGLE: the only schema is one CREATE TABLE IF NOT EXISTS script run at start (backend/app/db.py:12-235 via init_db) plus inline ALTERs in storage.py:96-102.",
+    "S3 rests on the bot part's startup check (telegram_bot.py:410-412); the FastAPI settings class (app/config.py) has defaults for all fields and does not stop on missing values.",
+    "K5 optionality: run.py:59-66 (local one-command launcher) requires TELEGRAM_BOT_TOKEN, EXA_API_KEY and NARA_API_KEY before starting anything, but the VPS deploy path (deploy/deploy.sh, systemd) does not, and the API code disables the AI features when keys are unset.",
+    "docs/KOMPONEN-LISENSI.md:5 says Telegram is off by default and enabled only after written committee permission; this is a conditional, not a claimed approval, so no PROPRIETARY-APPROVAL-CLAIMED flag. That doc lists Telegram but not Exa or NaraRouter as proprietary services.",
+    "app/routes/wms.py proxies MAGMA public WMS through client.py; ignored for S4 (tiles), but client.py also calls geohazard/my-location (radar.py:66) and v2 endpoints."
+  ]
+}

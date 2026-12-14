@@ -1,0 +1,43 @@
+{
+  "folder": "107_rifkyseawn__lokasiaga",
+  "row": 107,
+  "items": {
+    "S1": {
+      "result": "yes",
+      "previous": "yes",
+      "evidence": "docker-compose.yml:2-14 db postgres:16-alpine (volume pgdata), :15-26 seed (drizzle-kit push + seed, scripts/docker-demo.sh:14-15), :27-46 web (Next.js runner, the only server-side part) wired to the DB via DATABASE_URL=postgres://...@db:5432/lokasiaga (:37); src/db/index.ts:11 reads DATABASE_URL."
+    },
+    "S3": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "No startup check that stops the app: src/db/index.ts:11 postgres(process.env.DATABASE_URL ?? \"\"); scripts/docker-demo.sh:17-20 only reads the session file and execs node server.js; no instrumentation.ts or env schema; throws on settings occur only inside request paths (src/lib/magma-client.ts:93 credentials, src/lib/upload-security.ts:23-25 storage -> ApiError 503); drizzle.config.ts is the CLI config only."
+    },
+    "S4": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Toni ruling Q-A (14 Dec 2026, strict): src/lib/national-location.ts:12,280-284 (location module, not a MAGMA client) builds its own MAGMA my-location request, outside the MAGMA client files -> another caller, S4 no."
+    },
+    "K1": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Records are in Postgres on both deploy paths: src/db/schema.ts (pgTable users, inspection_logs, road_signals, ...), src/lib/shelter-store.ts:276-299 INSERT ... ON CONFLICT into shelter_states (memoryOverrides :81 is only kept when the DB write fails, :300-302). Photos: STORAGE_MODE=local on compose with volume evidence:/app/uploads (docker-compose.yml:38,45) or Supabase Storage on Vercel (src/lib/upload-security.ts:23-31,56-60; docs/deploy-sprint7.md:12-15). Nothing kept only in memory or on an ephemeral disk."
+    },
+    "K3": {
+      "result": "yes",
+      "previous": "no",
+      "evidence": "Double-scoring reconciliation 14 Dec 2026 (main session read the code): src/app/page.tsx:2640 header `G. Semeru · ${officialSummary.statusText ?? \"Level III Siaga\"}` (also :2825) shows the hard-coded level when the overview fetch fails (catch :675-681 sets parseOfficialSummary(null)). In that state meta keeps its initial is_stale:false (:470-478), so ComplianceBanner returns null (components/ComplianceBanner.tsx:41-44); the only notice is 'Gagal memuat data prioritas' in the facilities list (:3023-3029), which does not label the status. R13: unlabelled fallback on a main screen -> yes."
+    },
+    "K5": {
+      "result": "N/A",
+      "previous": "N/A",
+      "evidence": "No proprietary runtime component: basemap is OpenStreetMap tiles (src/components/HazardMap.tsx:153-157); grep of src, package.json, next.config.ts for carto/mapbox/maptiler/esri/googleapis/firebase/openai/gemini/sentry/smtp etc. finds only cartocdn in the CSP (next.config.ts:16-17), not used in code. Supabase Storage is open source and optional (STORAGE_MODE default local, upload-security.ts:17-21)."
+    }
+  },
+  "proprietary_counted": [],
+  "notes": [
+    "S4 no -> yes by R4: the three MAGMA-calling files (magma-client.ts, magma-extended.ts, national-location.ts) are sibling modules in src/lib of the only part, and no other running-app file calls MAGMA; the WMS proxy (R3), media image fetch (R2) and hand-run scripts (R1) are ignored. Borderline: national-location.ts is a domain lookup module rather than a file named as a client.",
+    "BORDERLINE-K3: the Semeru 'Level III Siaga' default is an invented status, but every fallback path found shows a stale/simulation/error label on the same screen; an edge case where MAGMA data is fresh but the Semeru status entry is not parsed would show it unlabelled (data-shape edge, not a designed fallback).",
+    "Main session: S4 no under Toni ruling Q-A.",
+    "Main session: K3 yes after double-scoring reconciliation (run B correct)."
+  ]
+}

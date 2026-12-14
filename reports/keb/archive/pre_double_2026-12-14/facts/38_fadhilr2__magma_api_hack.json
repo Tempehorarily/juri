@@ -1,0 +1,171 @@
+{
+  "team": "Scott Pilgrim vs. My GPA",
+  "folder": "38_fadhilr2__magma_api_hack",
+  "row_original": 38,
+  "live_row": 37,
+  "commit": "c1e0605 2026-12-13 20:58:26 +0700",
+  "parts": [
+    {
+      "path": "backend",
+      "stack": "Python FastAPI + SQLModel (SQLite) + APScheduler",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "Railway (Docker image)",
+      "deploy_evidence": "railway.toml:5-6 builder DOCKERFILE; Dockerfile:12-37"
+    },
+    {
+      "path": "frontend",
+      "stack": "React 19 + Vite + TypeScript (operator console)",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "Railway (built into the same image, served by backend)",
+      "deploy_evidence": "Dockerfile:5-10, Dockerfile:27; backend/app/main.py:114"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "drafts, events, users, sessions, area config, villages, disseminations/receipts, MAGMA token",
+      "where_stored": "sqlite-file",
+      "evidence": "backend/app/db.py:15-21 (sqlite:///database_file); backend/app/models.py:112,174,194,219; Dockerfile:22 DATABASE_PATH=/data/app.db; Dockerfile:29 comment 'mount a volume at /data'; railway.toml:2 'Also set in the dashboard: a volume mounted at /data'",
+      "ephemeral_target": false
+    },
+    {
+      "what": "receipt rate-limit counters (not K1: rate-limit)",
+      "where_stored": "memory",
+      "evidence": "backend/app/public/routes.py:43-50",
+      "ephemeral_target": false
+    },
+    {
+      "what": "MAGMA outbound call log (last 50, diagnostics, not user data)",
+      "where_stored": "memory",
+      "evidence": "backend/app/magma/client.py:91",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "SQLite via SQLModel",
+    "query_evidence": [
+      "backend/app/drafting/service.py:55 db.add(DraftEvent(...))",
+      "backend/app/drafting/service.py:97 select(Draft)",
+      "backend/app/dissemination/service.py:51 Dissemination(...)"
+    ],
+    "schema_evidence": [
+      "backend/app/models.py:17-222 SQLModel table=True classes for all 13 tables",
+      "backend/app/db.py:34-38 create_all + add_missing_columns at startup (main.py:51)"
+    ],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "frontend/src/lib/format.ts",
+      "line": 25,
+      "what": "level number -> term mapping (Level III (Siaga)...), static reference not a current status",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "mapping only; current levels come from MAGMA via backend watcher/simulation (backend/app/simulation/service.py:47-67 reads entry level/status from MAGMA data)"
+    },
+    {
+      "file": "backend/app/drafting/reference/level_tasks.yaml",
+      "line": 17,
+      "what": "tasks per volcano level from BPBD Bali manual, cited source; reference text, not current status",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "level_tasks.yaml:9-15 source citation"
+    }
+  ],
+  "cpd": {
+    "summary_line": "38_fadhilr2__magma_api_hack: files=89 measured_lines=9244 duplications=1 dup_lines=22 dup_pct=0.2",
+    "dup_pct": 0.2,
+    "top": [
+      "python lines=11 tokens=100 x2: backend/app/watcher/jobs.py:346; backend/app/watcher/jobs.py:390"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "backend/app/config.py:27 app_secret: SecretStr = Field(min_length=32) (required, no default) in pydantic BaseSettings; config.py:52-60 _seed_password raises ValueError for <8 chars; Settings() built at startup via get_settings() in create_app (backend/app/main.py:46) called at import (main.py:119), so uvicorn stops with a pydantic validation error naming the field"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "backend/app/magma/client.py:79-83 httpx.AsyncClient(base_url=settings.magma_base_url) and _fetch at client.py:153",
+      "backend/app/magma/token_store.py:180 http.post(LOGIN_PATH) using the client's http"
+    ],
+    "single_module": "backend/app/magma/ (client.py + token_store.py, cache.py, ratelimit.py); other code uses MagmaClient (main.py:56, area.py:18, scripts/magma.py:26, scripts/watcher.py:28)",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "grep sentry|opentelemetry|prometheus over backend/app and frontend/src: no hits; only logging (main.py:42)"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "UNVERIFIABLE",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Records (drafts, users, area config, villages, receipts) in SQLite: backend/app/config.py:29 database_path; Dockerfile:21 DATABASE_PATH=/data/app.db. Live deploy is Railway (railway.toml:4-6 builder DOCKERFILE). The volume at /data is only stated in comments (railway.toml:2 'Also set in the dashboard: a volume mounted at /data'; Dockerfile:29) and configured on the platform, not in the repo."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "SQLModel table models define every table used (models.py:17-222, e.g. Draft models.py:112, Dissemination models.py:219); created at startup by db.py:37 create_all (main.py:51)."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Grep of Siaga/Awas/Waspada/level literals over frontend/src and backend/app: only the level->term mapping frontend/src/lib/format.ts:25 (no status values); current levels come from MAGMA data (backend/app/localise/area.py:104 ga_status, backend/app/watcher/detect.py:34, simulation/service.py:66). No hard-coded current status, no mock/fallback status data."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: files=89 measured_lines=9244 duplications=1 dup_lines=22 dup_pct=0.2 (<2%). Top: backend/app/watcher/jobs.py:346 & :390 (own code, 11 lines)."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Grep of firebase|openai|gemini|anthropic|mapbox|google|esri|carto|smtp|twilio|fonnte|sentry|supabase|redis|tile over backend/app, frontend/src, frontend/index.html, pyproject.toml, package.json: no hits. Only external services: MAGMA and emsifa public wilayah data API (backend/app/localise/wilayah.py:19), a public data API, not counted."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No docker-compose, k8s or Helm file in the repo (root holds only Dockerfile, railway.toml, .dockerignore). A single Dockerfile is not S1."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No migration files; db.py:41-47 says 'No migrations tool for the MVP'; create_all + add_missing_columns (db.py:34-70) is not versioned migrations."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): backend/app/config.py:27 app_secret: SecretStr = Field(min_length=32), required, in pydantic BaseSettings (config.py:13); config.py:52-60 validator raises ValueError for seed passwords under 8 chars; Settings() built via get_settings() in create_app (backend/app/main.py:46), called at module import (main.py:119 app = create_app()), so uvicorn stops at startup with a validation error."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA calls in backend/app/magma/: client.py:79 httpx.AsyncClient(base_url=settings.magma_base_url), client.py:168 self._http.get; token_store.py:180 http.post(LOGIN_PATH) with the client's http (R4: one module over several files). Grep of esdm.go.id/magma_base_url/httpx/AsyncClient/fetch( over backend/app and frontend/src outside magma/: only config.py:22 (default URL), hazards/volcano.py:28 (link string, not called), localise/wilayah.py:42 (emsifa, non-MAGMA), frontend/src/api/client.ts:41 (own backend). Only one part calls MAGMA (R5)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/ or other CI files; Railway git integration has no workflow file (railway.toml is deploy config, not a pipeline)."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OTel/Prometheus init; only logging.basicConfig (main.py:42) and /api/health."
+    }
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "K1 relies on the Railway volume declared in comments (railway.toml:2, Dockerfile:29); Railway volumes are configured in the dashboard, so the mount itself is not verifiable from the repo.",
+    "Implementasi/Dokumentasi facts used only as a map of parts.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed K1:no>UNVERIFIABLE. K1 no -> UNVERIFIABLE: R11, the persistent volume is configured only on the Railway dashboard (railway.toml:2 comment), not in the repo."
+  ]
+}

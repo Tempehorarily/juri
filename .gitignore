@@ -11,3 +11,12 @@ tools/semgrep-rules/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Raw PMD CPD output (Keberlanjutan K4): XML holds teams' code fragments; regenerate with tools/keb_cpd_all.sh
+reports/keb/cpd/
+reports/keb/archive/pre_jsfix/
+reports/keb/archive/jsfix_ts_results/
+reports/keb/archive/pre_exclude_*/
+reports/keb/archive/pre_generated_96/
+reports/keb/archive/pre_rust_cpd/
+reports/keb/archive/pre_rulings_2026-12-14/cpd_107/

@@ -1,0 +1,182 @@
+{
+  "team": "The Blackest Anomaly V2",
+  "folder": "28_Aryadph__SEGARANAV",
+  "row_original": 28,
+  "live_row": 27,
+  "commit": "593eb57 2026-12-13 14:23:33 +0000",
+  "parts": [
+    {
+      "path": "backend",
+      "stack": "Python FastAPI + httpx + shapely",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "Vercel serverless (@vercel/python)",
+      "deploy_evidence": "backend/vercel.json:5-6"
+    },
+    {
+      "path": "frontend",
+      "stack": "static HTML/JS + Leaflet",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "unknown (README:17 names GitHub Pages; no config file)",
+      "deploy_evidence": "no deploy config in repo"
+    },
+    {
+      "path": "mobile",
+      "stack": ".NET MAUI WebView wrapper (net8.0-android) loading Resources/Raw/wwwroot",
+      "role": "mobile",
+      "server_side": false,
+      "deploy_target": "unknown (APK build, no config)",
+      "deploy_evidence": "mobile/SegaraNavMaui.csproj:41"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "offline snapshot of MAGMA level/ash/routes per volcano (cache, per device)",
+      "where_stored": "browser",
+      "evidence": "frontend/offline_guard.js:7, :17, :27",
+      "ephemeral_target": false
+    },
+    {
+      "what": "cache of MAGMA responses (in-memory dict + write to magma_snapshot.json) - cache, not user data",
+      "where_stored": "memory",
+      "evidence": "backend/main.py:66, :88-97",
+      "ephemeral_target": true
+    },
+    {
+      "what": "token cache and Overpass cache - never K1",
+      "where_stored": "memory",
+      "evidence": "backend/main.py:60-65",
+      "ephemeral_target": true
+    }
+  ],
+  "database": {
+    "used": false,
+    "engine": "",
+    "query_evidence": [],
+    "schema_evidence": [],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "frontend/script.js",
+      "line": 15,
+      "what": "defaultLevel: 3 (Anak Krakatau); also :128 (Lewotobi, 3), :216 (submarine volcano, 2); state.level: 3 at :293",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "volcano switch sets state.level = v.defaultLevel (script.js:1114) then calls syncWithMagmaBackend (script.js:1132), which sets state.level from /volcanoes/status (script.js:436, :475); initial load also syncs (script.js:1194). defaultLevel remains only when the fetch fails or MAGMA has no match (script.js:460, :497-511) = fallback path (I13 domain), not K3"
+    },
+    {
+      "file": "frontend/script.js",
+      "line": 284,
+      "what": "LEVEL_META labels and KRB radius per level (reference mapping, not a current status)",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "frontend/script.js:284-289"
+    },
+    {
+      "file": "backend/magma_snapshot.json",
+      "line": 1,
+      "what": "stored MAGMA response snapshot used only when the MAGMA call raises",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "backend/main.py:189-192 (fallback on HTTPException only)"
+    }
+  ],
+  "cpd": {
+    "summary_line": "28_Aryadph__SEGARANAV: files=6 measured_lines=3445 duplications=2 dup_lines=2868 dup_pct=83.3",
+    "dup_pct": 83.3,
+    "top": [
+      "ecmascript lines=1195 tokens=6907 x2: frontend/script.js:1; mobile/Resources/Raw/wwwroot/script.js:1",
+      "ecmascript lines=239 tokens=1411 x2: frontend/offline_guard.js:6; mobile/Resources/Raw/wwwroot/offline_guard.js:6"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "backend/main.py:16-24 reads env with defaults; the only credential check is inside get_magma_token (main.py:125-129), run per request, not at startup"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "backend/main.py:135-138 (login)",
+      "backend/main.py:171-177 (data GETs)"
+    ],
+    "single_module": "backend/main.py (get_magma_token + fetch_magma_v2; every route calls fetch_magma_v2)",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "no Sentry/OTel/Prometheus init in backend/main.py, frontend, or mobile/*.cs"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No user or operator records: the backend keeps only caches (token main.py:60-65, MAGMA memory/snapshot fallback main.py:66, :88-97); the frontend keeps a per-device localStorage snapshot cache (frontend/offline_guard.js:7-27). No accounts, reports or subscriptions."
+    },
+    "K2": {
+      "result": "N/A",
+      "evidence": "No database: backend/requirements.txt has no DB driver; main.py has no query code."
+    },
+    "K3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Hard-coded levels frontend/script.js:15 (defaultLevel 3, defaultDir 75, defaultReach 22), also :128 and :216, are set on volcano switch (script.js:1114-1116) and rendered (renderAll script.js:744-746: level badge, :772-775: summary 'Kolom abu teramati condong ...'). If the backend fetch fails and there is no local cache (script.js:497-510, only a console.info at :509), or MAGMA has no match (script.js:455 not entered), liveMagmaInfo stays null and the main status card (frontend/index.html:70-95) shows the hard-coded level/ash values with no sample/offline label. The cached path is labelled 'CACHE OFFLINE' (script.js:506), but the default-literal fallback path is not. The 'Simulator Erupsi (Demo)' label (index.html:52) belongs to a separate collapsed simulator panel, not the status card. The static HTML also starts with 'LEVEL III (SIAGA)' (index.html:74)."
+    },
+    "K4": {
+      "result": "yes",
+      "evidence": "CPD: dup_pct=83.3 (files=6 measured_lines=3445 dup_lines=2868). Top: frontend/script.js:1 = mobile/Resources/Raw/wwwroot/script.js:1 (1195 lines), frontend/offline_guard.js:6 = mobile/Resources/Raw/wwwroot/offline_guard.js:6 (239 lines). No build/sync script creates the mobile copy: mobile/SegaraNavMaui.csproj:41 only packs Resources\\Raw\\** as MauiAsset, no copy target; no script files in repo. Hand-kept copy of own code in two parts."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No proprietary runtime component: OSM tiles (frontend/script.js:308), Leaflet (frontend/index.html:211), Overpass mirrors (backend/main.py:26-30); Vercel is hosting. A grep for google/mapbox/esri/arcgis/carto/maptiler/firebase/onesignal/gemini/openai/sentry/twilio/smtp/supabase/redis/mongo only found README mentions (Android SDK, a GitHub Releases link, the AI-assistant disclosure), none of them runtime components."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No compose/k8s/Helm file in the repo (top-level listing: backend, frontend, mobile, index.html, README.md; no docker/compose files). Backend deploys to Vercel (backend/vercel.json:5-6)."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No database, no migrations."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): backend/main.py:16-24 reads env with defaults and no startup check; the only credential check (main.py:125-129) runs inside get_magma_token on a request and raises HTTPException 500, which does not stop startup."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA API calls are in backend/main.py: login main.py:131-138 (get_magma_token), data main.py:159-177 (fetch_magma_v2), and every route calls fetch_magma_v2 (main.py:222-296). backend/geo_engine.py has no MAGMA HTTP calls. frontend/script.js:414-415 calls only the team's own backend (API_BASE_URL); mobile/Resources/Raw/wwwroot is the same web code in a WebView."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/workflows or other CI file."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No metrics/tracing/error-tracking init in backend/main.py, frontend JS, or mobile/*.cs."
+    }
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "mobile/Resources/Raw/wwwroot/ is a byte-identical hand-kept copy of frontend/ (Implementasi facts note diff -r shows no difference); this drives the 83.3% CPD figure.",
+    "frontend/script.js:1 hard-codes the backend URL (I18 domain, not checked here).",
+    "On volcano switch the default level is rendered briefly (script.js:1131) before the async MAGMA sync replaces it.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed K3:no>yes. K3 no>yes: R13 counts unlabelled fallback values. The hard-coded defaultLevel/ash values reach the main status card when the fetch fails with no cache, or when MAGMA has no match, and nothing on that screen labels them."
+  ]
+}

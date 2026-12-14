@@ -1,0 +1,261 @@
+{
+  "team": "Meletop",
+  "folder": "96_drive",
+  "row_original": 96,
+  "live_row": 95,
+  "commit": "drive/zip",
+  "source_url": "https://drive.google.com/drive/folders/1oRymXj-i7qbzxWzCkegMEBlpTMwNwlvB?usp=drive_link",
+  "scan_dir": "96_drive/Menanjak_Meletop_MAGMA-API-Hack-2026_extracted (paths below relative to menanjak/)",
+  "parts": [
+    {
+      "path": "apps/web (+ packages/ui, packages/utils)",
+      "stack": "Next.js 16 / React 19 (server-rendered, node apps/web/server.js)",
+      "role": "frontend",
+      "server_side": true,
+      "deploy_target": "VPS via Docker Compose",
+      "deploy_evidence": "deploy/compose.yaml:158-178 (web service, deploy/web.Dockerfile:57 CMD node apps/web/server.js); .github/workflows/cd.yml:146 docker compose up on SSH host"
+    },
+    {
+      "path": "services/api cmd/api",
+      "stack": "Go stdlib net/http, pgx, goose, go-redis",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "VPS via Docker Compose",
+      "deploy_evidence": "deploy/compose.yaml:45-104 (api, Dockerfile target api)"
+    },
+    {
+      "path": "services/api cmd/worker",
+      "stack": "Go worker (MAGMA sync, weather, camera, trip-watch emails)",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "VPS via Docker Compose",
+      "deploy_evidence": "deploy/compose.yaml:106-156 (worker, Dockerfile target worker)"
+    },
+    {
+      "path": "deploy (postgres:17, valkey:8, caddy:2)",
+      "stack": "Docker Compose infra",
+      "role": "other",
+      "server_side": true,
+      "deploy_target": "VPS via Docker Compose",
+      "deploy_evidence": "deploy/compose.yaml:17-43, 180-203"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "trip-watch email subscriptions",
+      "where_stored": "database",
+      "evidence": "services/api/internal/app/deps.go:173 tripwatch.NewPGRepo(d.Pool); migrations/00006_trip_email_watches.sql",
+      "ephemeral_target": false
+    },
+    {
+      "what": "briefing / pantau (watch) records and push subscriptions",
+      "where_stored": "database",
+      "evidence": "services/api/internal/app/deps.go:224 briefing.NewPostgresStore, :231 pantau.NewPostgresStore; migrations/00004, 00005",
+      "ephemeral_target": false
+    },
+    {
+      "what": "konten (content), change history",
+      "where_stored": "database",
+      "evidence": "services/api/internal/app/deps.go:86-91 changes.NewPGRepo / konten.NewPostgresStore; memory stores only when DATABASE_URL unset (deps.go:93-96), which config.Validate refuses in production (config/config.go:355-356)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "trip plans in browser",
+      "where_stored": "browser",
+      "evidence": "apps/web/app/rencana/planner.tsx:62 (per-device saved plans)",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL 17 (pgx + sqlc), Valkey as cache only",
+    "query_evidence": [
+      "services/api/sqlc.yaml:1-82 (queries per package, schema: migrations)",
+      "services/api/internal/app/deps.go:75-85 db.Open + db.Migrate"
+    ],
+    "schema_evidence": [
+      "services/api/migrations/00001..00013 *.sql (goose, numbered; CREATE TABLE in 11 files)",
+      "services/api/internal/db: Migrate applies embedded goose migrations with advisory lock (db.go:47-55)"
+    ],
+    "migrations": [
+      "services/api/migrations/00001_init_volcano_revisions.sql",
+      "00002_summit_forecasts.sql",
+      "00003_change_history.sql",
+      "00004_briefing_awal.sql",
+      "00005_pantau_awal.sql",
+      "00006_trip_email_watches.sql",
+      "00007_volcano_guides_and_trails.sql",
+      "00008_volcano_photos.sql",
+      "00009_magma_gateway.sql",
+      "00010_volcano_snapshots.sql",
+      "00011_volcano_brief_fields.sql",
+      "00012_konten_seed_markers.sql",
+      "00013_volcano_camera_frames.sql"
+    ]
+  },
+  "status_data_literals": [
+    {
+      "file": "data/sample/landing/volcanoes.json (copy of data/fixture/, built by scripts/fixture-data.py)",
+      "line": 8,
+      "what": "level per volcano with recommendation text prefixed [DATA CONTOH SINTETIS], fetched date 2026-12-10",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "apps/web/app/_lib/volcano-list.ts:21-44 live API list wins; sample only when API_BASE_URL unset or outage with no last answer; volcano-directory.ts:124-126; stale/sample banner with date apps/web/app/rencana/[code]/page.tsx:95-97 (sampleNote 'data contoh sintetis', data-set.ts:20); production compose sets API_BASE_URL (compose.yaml:169) and config.Validate refuses DATA_MODE=fixture in production (config.go:352-353)"
+    }
+  ],
+  "cpd": {
+    "summary_line": "96_drive: files=254 measured_lines=44536 duplications=10 dup_lines=628 dup_pct=1.4",
+    "dup_pct": 1.4,
+    "top": [
+      "go 110 lines x2: services/api/internal/briefing/briefing.go:22 ; services/api/internal/pantau/pantau.go:37 (own code)",
+      "go 26 lines x7: internal/{briefing,kamera,konten,magma,pantau,store,volcano}/db.go:7 (sqlc generated)",
+      "go 46 lines x2: services/api/internal/volcano/store.go:470 ; :1308 (own code)",
+      "go 28 lines x3: internal/volcano/queries.sql.go:601,635,718 (sqlc generated)",
+      "go 28 lines x3: internal/pantau/queries.sql.go:283,316,532 (sqlc generated)"
+    ],
+    "vendored_or_generated_in_top": [
+      "services/api/internal/*/db.go (header 'Code generated by sqlc. DO NOT EDIT.', sqlc v1.31.1; generator config services/api/sqlc.yaml:1-82)",
+      "services/api/internal/*/queries.sql.go (same sqlc header; volcano, pantau, konten)"
+    ],
+    "own_only_estimate": "Local estimate dropping the 24 files with a 'Code generated ... DO NOT EDIT' header and duplications left with fewer than 2 own locations: dup_lines 628 / 44536 = 1.41% (estimate only; main session rerun decides)"
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "deploy/compose.yaml",
+    "services": [
+      "postgres",
+      "valkey",
+      "api",
+      "worker",
+      "web",
+      "caddy"
+    ],
+    "covers_all_server_parts": true
+  },
+  "config_validation": {
+    "found": true,
+    "evidence": "services/api/internal/config/config.go:128-282 LoadFrom returns errors for invalid settings (e.g. :213 APP_ENV, :220 DATA_MODE, :228 PUBLIC_BASE_URL); config.go:347-367 Validate: production requires DATABASE_URL and VALKEY_URL (:355-356), IP_HASH_SALT (:358-359), https PUBLIC_BASE_URL (:361-362), refuses fixture mode; run at startup cmd/api/main.go:25-31 and cmd/worker/main.go:25-31 (prints 'config error' and os.Exit(1))"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "services/api/internal/magma/client.go:425-439 (GET BaseURL+path, all data endpoints)",
+      "services/api/internal/magma/client.go:620-633 (login POST)",
+      "services/api/internal/kamera/kamera.go:75-95 (camera image downloads from PVMBG image hosts, allowlist :43; URLs taken from MAGMA responses; worker main.go:113)",
+      "scripts/trail-krb.mjs:15,46 (hand-run data script: MAGMA public geohazard/my-location API, writes apps/web/app/_data/krb-jalur.json)"
+    ],
+    "single_module": "services/api/internal/magma (client.go, built from config MagmaBaseURL in app/deps.go:125-133, 262-276); the web part never calls MAGMA (only the own Go API: apps/web/app/_lib/volcano-list.ts:26)",
+    "outside_calls": [
+      "scripts/trail-krb.mjs:46 (hand-run script, MAGMA data endpoint)",
+      "services/api/internal/kamera/kamera.go:91-95 (non-API image files on MAGMA hosts)"
+    ]
+  },
+  "pipelines": [
+    {
+      "file": ".github/workflows/ci.yml",
+      "steps": [
+        "npm typecheck/test/build",
+        "go fmt/vet/staticcheck/test",
+        "security scans",
+        "docker compose config + image build verification (:452-466)",
+        "upload report artifacts"
+      ],
+      "builds_or_deploys": false
+    },
+    {
+      "file": ".github/workflows/cd.yml",
+      "steps": [
+        "after CI success on main and DEPLOY_ENABLED",
+        "SSH to deploy host (:131-147): git checkout target sha, docker compose -f deploy/compose.yaml up -d --build",
+        "rollback on failure (:205-209)",
+        "upload deploy report"
+      ],
+      "builds_or_deploys": true
+    },
+    {
+      "file": ".github/workflows/status-monitor.yml",
+      "steps": [
+        "probe production /api/status, open ops-alert issue"
+      ],
+      "builds_or_deploys": false
+    },
+    {
+      "file": ".github/workflows/submission-audit.yml",
+      "steps": [
+        "submission verification bundle"
+      ],
+      "builds_or_deploys": false
+    }
+  ],
+  "dependency_bot": {
+    "found": true,
+    "path": ".github/dependabot.yml:3-24 (npm at /, gomod at /services/api, weekly)"
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "No Prometheus/OpenTelemetry/Sentry init in services/api or apps/web (grep prometheus|otel|opentelemetry|sentry|/metrics: no hits). status-monitor.yml probes a status/health endpoint (health probe, does not count); slog JSON logs only."
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Records (trip watches, briefing/pantau, konten, change history) stored in PostgreSQL: services/api/internal/app/deps.go:85-92; memory stores only when DATABASE_URL unset (deps.go:93-96), and the live deploy (VPS via deploy/compose.yaml, cd.yml) sets DATABASE_URL (compose.yaml:59,119) with named volume postgres_data (:25-26, :201)."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "13 goose migrations services/api/migrations/00001..00013 *.sql cover the tables; sqlc.yaml:5 schema: migrations; applied at start app/deps.go:81 -> internal/db Migrate (db.go:47-55)."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Hard-coded levels only in the sample/fixture landing list (data/fixture/landing/volcanoes.json, copied to data/sample by deploy/web.Dockerfile:23), used only when the Go API is unset or has never answered (apps/web/app/_lib/volcano-list.ts:21-44, 70-75). Labelled on the screens: landing Cek gunung stale banner 'Data Kedaluwarsa' + source note 'Data contoh sintetis buatan Menanjak, bukan teks PVMBG' and synthetic footnote (_sections/cek-jalur/cek-jalur.tsx:34-61; _i18n/id.ts:70), recommendation text itself prefixed '[DATA CONTOH SINTETIS]' (data/fixture/landing/volcanoes.json:12); /gunung banner with sampleName 'Data contoh sintetis, bukan laporan PVMBG' (gunung/page.tsx:48; _lib/data-set.ts:18); /rencana, /pos, /perubahan likewise (rencana/page.tsx:66, pos/page.tsx:55, perubahan/page.tsx:96). Labelled fallback stays no."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD rerun by main session after keb_cpd.sh gained the generic 'Code generated ... DO NOT EDIT' header skip (sqlc files internal/*/db.go, models.go, queries.sql.go): 96_drive: files=254 measured_lines=44536 duplications=10 dup_lines=628 dup_pct=1.4 (< 2%)."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No proprietary runtime component. Runtime deps: apps/web/package.json (next, react, qrcode-generator), packages/ui (radix, motion, vaul), services/api/go.mod (pgx, goose, go-redis). Grep of apps/web/app, services/api/internal|cmd, packages for mapbox|googleapis|firebase|sentry|gemini|openai|arcgis|cartocdn|maptiler|recaptcha|onesignal|twilio|telegram|smtp.gmail|upstash: only pantau/service.go:812 (Web Push endpoint host allowlist, standard protocol, not a component). SMTP host configurable (compose.yaml:88), S3 endpoint configurable (compose.yaml:79-86), Open-Meteo open data."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): menanjak/deploy/compose.yaml:16-198 starts postgres (:17-31, volume :25-26), valkey (:33-43, cache), api (:45-104), worker (:106-156), web (:158-178), caddy (:180-198); api and worker wired to the DB service: DATABASE_URL ...@postgres:5432 (:59, :119), VALKEY_URL redis://valkey:6379 (:60, :120); web -> API_BASE_URL http://api:8080 (:169). All server-side parts plus their database."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "Versioned goose migrations services/api/migrations/00001_init_volcano_revisions.sql .. 00013_volcano_camera_frames.sql for the app's own tables; applied by internal/db Migrate (db.go:47-55) from app/deps.go:81."
+    },
+    "S3": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): menanjak/services/api/cmd/api/main.go:24-31 and cmd/worker/main.go:24-31 call config.Load() + cfg.Validate(), print 'config error' and os.Exit(1); config.go:211-229 rejects invalid APP_ENV, DATA_MODE, PUBLIC_BASE_URL; config.go:346-366 Validate in production requires DATABASE_URL/VALKEY_URL, IP_HASH_SALT, https PUBLIC_BASE_URL, refuses fixture mode."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA API calls of the running app are in menanjak/services/api/internal/magma/client.go (:420-439 GET BaseURL+path, :615-633 login POST), built from config in internal/app/deps.go:125-133 (api) and :262-276 (worker). Search of services/api, apps/web, packages for vsi.esdm|magma.esdm|MagmaBaseURL: other hits are only attribution links/constants. Web calls only the own Go API (apps/web/app/_lib/volcano-list.ts:26). Ignored: scripts/trail-krb.mjs:15,46 (hand-run data script, not in package.json scripts; R1); internal/kamera/kamera.go:43,91-95 (camera image file downloads; R2)."
+    },
+    "S5": {
+      "result": "yes",
+      "evidence": ".github/workflows/cd.yml:131-147 deploys over SSH (git checkout target sha; docker compose -f deploy/compose.yaml up -d --build) after CI success on main (:4-7, :42-44)."
+    },
+    "S6": {
+      "result": "yes",
+      "evidence": ".github/dependabot.yml:3-24 covers npm at / (runtime package.json workspaces) and gomod at /services/api, weekly."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No metrics/tracing/error-tracking init (no prometheus/otel/sentry in services/api or apps/web). Only slog logs, health/status endpoint and a status probe workflow, which do not count."
+    }
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "BORDERLINE-S4-SCRIPT: no runtime MAGMA API call lies outside internal/magma; scripts/trail-krb.mjs:46 is a hand-run data script calling vsi.esdm.go.id/data/api/public/geohazard/my-location. If Toni excludes hand-run scripts, S4 becomes yes (score unchanged: P is already 5).",
+    "BORDERLINE-S4-ASSET: services/api/internal/kamera/kamera.go:43,91-95 downloads camera image files from PVMBG/MAGMA hosts (URLs from MAGMA responses), outside internal/magma.",
+    "K4 rerun needed without sqlc-generated files (services/api/internal/*/db.go, models.go, queries.sql.go; all carry 'Code generated by sqlc. DO NOT EDIT.'). Local estimate 1.41% (below 2%). If the rerun gives >= 2%, K4 = yes and the score becomes 9.",
+    "Score is 10 with K4 UNVERIFIABLE; P = 5 (S1,S2,S3,S5,S6).",
+    "Repo contains AGENTS.md / CLAUDE.md for the team's own AI tools; not addressed to graders, no PROMPT-INJECTION.",
+    "data/sample in the zip holds synthetic fixture data (data/sample/README.md); organiser NDA sample data was removed by the team.",
+    "Main session: K4 UNVERIFIABLE resolved; generated sqlc files skipped by header rule (applies to all teams; only row 96 had such files). K4 = no.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed S4:no>yes. S4 no -> yes: R1 (scripts/trail-krb.mjs is a hand-run data script) and R2 (kamera.go downloads image files) leave all running-app MAGMA API calls inside internal/magma/client.go."
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "team": "SRAWUNG BUMI",
+  "folder": "25_drive",
+  "row_original": 25,
+  "live_row": 24,
+  "commit": "drive/zip",
+  "parts": [
+    {
+      "path": "25_drive/_extracted/SRAWUNG_CODE-main/",
+      "stack": "Next.js 16 / TypeScript / pg (PostGIS), MapLibre",
+      "role": "fullstack",
+      "server_side": true,
+      "deploy_target": "Vercel (serverless functions) for web; admin laptop runs the same app locally (MULAI_SRAWUNG.cmd)",
+      "deploy_evidence": "vercel.json:3-7 (framework nextjs, functions src/app/api/**)"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "events, embargo log",
+      "where_stored": "database",
+      "evidence": "src/lib/events.ts:45-74 (hasDb() -> pool.query INSERT; else safeWrite to LOCAL_DIR/events.json)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "route zonings, field findings + photos",
+      "where_stored": "database",
+      "evidence": "src/lib/gis-storage.ts:87-88,199-213 (DB when DATABASE_URL, local file only in dev; comment gis-storage.ts:3-4)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "consents, simulations, audit log, analysis requests/reports, api-mode settings, pdf cache",
+      "where_stored": "database",
+      "evidence": "src/lib/consent-store.ts:26; src/lib/simulation.ts:251; src/lib/audit.ts:20; src/lib/analysis-queue.ts:29; src/lib/analysis-reports.ts:40; src/lib/api-mode.ts:46",
+      "ephemeral_target": false
+    },
+    {
+      "what": "AHP/MCA matrix set by admin",
+      "where_stored": "local-file",
+      "evidence": "src/lib/mca.ts:15,84; write blocked on Vercel at src/app/api/admin/mca/route.ts:32 (laptop only, persistent disk)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "accounts",
+      "where_stored": "external",
+      "evidence": "src/lib/auth.ts:80-120 (accounts from env vars, not stored by app)",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL/PostGIS (pg)",
+    "query_evidence": [
+      "src/lib/events.ts:58",
+      "src/lib/storage.ts:162-168",
+      "src/lib/analysis-queue.ts:82"
+    ],
+    "schema_evidence": [
+      "db/schema.sql:4 (CREATE TABLE magma_auth_token ...)",
+      "db/postgis.sql (events, route_zonings, field_findings, consents, simulations, audit_log, analysis_requests, analysis_reports, api_mode_settings, pdf_cache, embargo_log, ref_*, sync_*)",
+      "src/lib/storage.ts:41-77 STORAGE_SCHEMA_SQL",
+      "all queried table names found in a CREATE TABLE (grep of FROM/INTO/UPDATE/JOIN vs CREATE TABLE)"
+    ],
+    "migrations": [
+      "scripts/db_setup.ts:2 applies idempotent db/postgis.sql; src/lib/pg-config.ts:61-80 schema_meta hash marker; no versioned migration files"
+    ]
+  },
+  "status_data_literals": [
+    {
+      "file": "src/lib/magma-mock.ts",
+      "line": 24,
+      "what": "mock volcano levels labelled [SIMULASI]",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "mock only when MAGMA_API_MODE=mock and blocked in production unless MAGMA_ALLOW_MOCK (src/lib/magma-client.ts:46-53); values labelled [SIMULASI]"
+    },
+    {
+      "file": "data/snapshot/volcano_list_status.json",
+      "line": 1,
+      "what": "MAGMA snapshot (demo seed)",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "src/lib/snapshot-seed.ts:1-3,50 seed used only when cache/DB has no entry, always marked stale with original fetchedAt; src/lib/storage.ts:168,180; badge LIVE/CACHE with fetch time src/components/shell/MagmaBadge.tsx:19-26"
+    }
+  ],
+  "cpd": {
+    "summary_line": "25_drive: files=183 measured_lines=23010 duplications=13 dup_lines=75 dup_pct=0.3",
+    "dup_pct": 0.3,
+    "top": [
+      "typescript lines=10 tokens=134 x2: src/app/api/routes/[id]/overlay/route.ts:7; src/app/api/routes/[id]/support/route.ts:9",
+      "typescript lines=7 tokens=102 x2: src/lib/storage.ts:194; src/lib/storage.ts:242"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "only lazy checks inside request paths: src/lib/auth.ts:29-34 getSessionSecret throws when called; src/instrumentation.ts:1-35 register() installs ESDM guard and worker, no env validation"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "src/lib/magma-client.ts:172,388-393,487",
+      "src/lib/cap-feed.ts:46",
+      "src/lib/route-zoning.ts:408",
+      "scripts/refresh_snapshot.ts:85"
+    ],
+    "single_module": "src/lib/magma-client.ts (main client)",
+    "outside_calls": [
+      "src/lib/cap-feed.ts:46 (vsi.esdm.go.id CAP feed)",
+      "src/lib/route-zoning.ts:402-408 (my-location via MAGMA_API_BASE_URL)",
+      "scripts/refresh_snapshot.ts:11,85"
+    ]
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "no Sentry/OpenTelemetry/Prometheus in package.json or src (grep); src/lib/api-usage.ts is a usage counter, not monitoring"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Live target Vercel (vercel.json:3-7). Records (events, route zonings, field findings, consents, simulations, analysis requests) go to PostgreSQL when DATABASE_URL is set (src/lib/gis-storage.ts:1-6,50-53; src/lib/events.ts:45-68); README.md:156 sets DATABASE_URL on Vercel (Supabase pooler). /tmp fallback on Vercel (src/lib/local-dir.ts:1-13) is documented dev-only. Accounts from env (src/lib/auth.ts:80-120)."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Queries e.g. src/lib/events.ts:58, storage.ts:164; every queried table (events, route_zonings, field_findings, consents, simulations, audit_log, analysis_requests, analysis_reports, api_mode_settings, pdf_cache, embargo_log, ref_*, sync_*, magma_cache, osm_cache, event_briefings, magma_auth_token) has CREATE TABLE in db/postgis.sql, db/schema.sql or src/lib/storage.ts:41-77."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Mock levels src/lib/magma-mock.ts:24 are labelled '[SIMULASI]' and only used with explicit MAGMA_API_MODE=mock, blocked in production (src/lib/magma-client.ts:40-53); not a default/fallback mode. Snapshot seed (src/lib/snapshot-seed.ts:1-3,50-51) is real MAGMA archive kept stale with original fetchedAt; UI badge shows CACHE label and fetch time + age (src/components/shell/MagmaBadge.tsx:44-54); cap-feed.ts:64-69 note 'CACHE / bukan live ... diambil <date>'. Level literals elsewhere are label maps (magma-client.ts:64-67, audit-points.ts:71) or simulation input options (SimulationPanel.tsx:105-106)."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: '25_drive: files=183 measured_lines=23010 duplications=13 dup_lines=75 dup_pct=0.3'; top duplication routes/[id]/overlay/route.ts:7 vs support/route.ts:9 (own code, 10 lines). Below 2%."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): package.json dependencies all open source (maplibre-gl, pg, next, turf, pdf-lib, zod...). Map tiles OSM (next.config.ts:11-13, src/lib/osm-tiles.ts:47), Overpass (src/lib/route-support.ts:52-54), MAGMA government data. Grep for google|mapbox|esri|arcgis|carto|maptiler|firebase|openai|gemini|twilio|sendgrid|resend|smtp|onesignal|cloudinary|upstash|sentry in src: only a Google Play text hint (consent-text.ts:9) and a comment (RefLayerToggles.tsx:32). Vercel is hosting (excluded); Supabase is hosted Postgres (open source), configured by URL."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): find for *compose*, Dockerfile*, *.yml/*.yaml, Chart.yaml in SRAWUNG_CODE-main: none. Deploy is Vercel (vercel.json:1-7) plus Postgres DB server (src/lib/gis-storage.ts:50-53 hasDb), no file starts the app or the DB."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "Single idempotent schema files db/postgis.sql + db/schema.sql applied by scripts/db_setup.ts and a schema_meta hash (pg-config.ts:61-80); no versioned migration files."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): src/instrumentation.ts:1-35 register() only installs the ESDM fetch guard and a worker, no setting check; next.config.ts has no env validation; AUTH_SESSION_SECRET check src/lib/auth.ts:29-34 throws lazily inside requests; env-file.ts:15-18 checks run inside an admin request; scripts/launcher.mjs:23-29 exits only for status/stale commands (not config validation)."
+    },
+    "S4": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Main client src/lib/magma-client.ts:172,388-393,487. Outside calls by the running app: src/lib/cap-feed.ts:46 (vsi.esdm.go.id/data/api/public/cap/feed, used by src/app/api/monitor/route.ts:4, src/app/api/admin/magma/route.ts:4,19, src/instrumentation.ts:22-24) and src/lib/route-zoning.ts:402-408 (MAGMA /api/public/geohazard/my-location via fetchMyLocationRaw, called at route-zoning.ts:590 inside zoneRoute, used by src/app/api/routes/route.ts:6 and src/app/api/events/demo/route.ts:8). my-location is also called separately in magma-client.ts:483-487, so these are independent modules, not one split client (R4 not met). WMS proxy src/app/api/wms/route.ts ignored (R3); scripts/refresh_snapshot.ts ignored (R1)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No CI workflow files (.github absent)."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No dependabot/renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OpenTelemetry/Prometheus init (grep of package.json and src)."
+    }
+  },
+  "unlisted": [
+    "On Vercel without DATABASE_URL, writes fall back to /tmp (src/lib/local-dir.ts:11-13) and would be lost; docs state production must set DATABASE_URL, so not counted."
+  ],
+  "flags": [],
+  "notes": [
+    "Drive zip; no git history (commit drive/zip).",
+    "Vue/inline scripts not applicable; CPD covered TS/JS only.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. No item changed. S4 stays no: cap-feed.ts and route-zoning.ts make MAGMA API calls from the running app outside magma-client.ts (R1/R3 exclusions do not cover them)."
+  ]
+}

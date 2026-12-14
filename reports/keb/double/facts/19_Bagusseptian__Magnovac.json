@@ -1,0 +1,210 @@
+{
+ "team": "Kang Rongsok",
+ "folder": "19_Bagusseptian__Magnovac",
+ "row_original": 19,
+ "commit": "752dd55 2026-12-13 22:29:38 +0700",
+ "parts": [
+  {
+   "path": "backend",
+   "stack": "Python FastAPI + SQLAlchemy (SQLite)",
+   "role": "backend",
+   "server_side": true,
+   "deploy_target": "Render free web service (Docker, root Dockerfile serves API + built frontend)",
+   "deploy_evidence": "render.yaml:3-7 (type web, runtime docker, plan free, dockerfilePath ./Dockerfile); Dockerfile:1-24"
+  },
+  {
+   "path": "frontend",
+   "stack": "React + Vite (TS), Leaflet; Capacitor Android wrapper",
+   "role": "frontend",
+   "server_side": false,
+   "deploy_target": "built into backend image on Render (Dockerfile:3-8, 21-22); nginx container in compose for local",
+   "deploy_evidence": "Dockerfile:21 COPY --from=frontend /web/dist ./static; docker-compose.yml frontend service"
+  },
+  {
+   "path": "mosquitto",
+   "stack": "Eclipse Mosquitto MQTT broker (config)",
+   "role": "other",
+   "server_side": true,
+   "deploy_target": "compose only; live uses public broker via MQTT_HOST (render.yaml:18-19)",
+   "deploy_evidence": "docker-compose.yml:2-20"
+  },
+  {
+   "path": "firmware",
+   "stack": "ESP32 Arduino (PlatformIO/Wokwi) MQTT client",
+   "role": "other",
+   "server_side": false,
+   "deploy_target": "device",
+   "deploy_evidence": "firmware/platformio.ini"
+  }
+ ],
+ "user_state": [
+  {
+   "what": "incident reports (casualties/evacuees) entered by officers",
+   "where_stored": "sqlite-file",
+   "evidence": "backend/app/main.py:1861-1892 (db.add(IncidentReportRow) + commit); config.py:21 default sqlite:///./data/magnovac.db",
+   "ephemeral_target": true
+  },
+  {
+   "what": "officer accounts created in dashboard",
+   "where_stored": "sqlite-file",
+   "evidence": "backend/app/main.py:1968-1993 (OfficerAccountRow add/commit)",
+   "ephemeral_target": true
+  },
+  {
+   "what": "citizen alert acknowledgements, smart alerts, mitigation tasks, devices",
+   "where_stored": "sqlite-file",
+   "evidence": "backend/app/main.py:1791 (AlertAckRow), 1711 (AlertRow); models.py:663-743",
+   "ephemeral_target": true
+  }
+ ],
+ "database": {
+  "used": true,
+  "engine": "SQLite via SQLAlchemy (DATABASE_URL configurable)",
+  "query_evidence": [
+   "backend/app/main.py:1851 db.query(IncidentReportRow)",
+   "backend/app/main.py:255 db.query(OfficerAccountRow)"
+  ],
+  "schema_evidence": [
+   "backend/app/models.py:560-753 SQLAlchemy declarative models (__tablename__ for all tables)",
+   "backend/app/database.py:116 Base.metadata.create_all"
+  ],
+  "migrations": [
+   "none; ad hoc ALTER TABLE column patches in backend/app/database.py:118-144 (not versioned)"
+  ]
+ },
+ "status_data_literals": [
+  {
+   "file": "backend/app/database.py",
+   "line": 226,
+   "what": "seed SmartAlert 'Pemantauan Aktivitas Gunung Merapi — Level III (Siaga)', level=3, mode LIVE, issued_at=now, summary 'Penerusan informasi status resmi MAGMA', inserted whenever smart_alerts is empty (independent of MAGMA credentials)",
+   "shown_as_current": true,
+   "fetch_overrides": false,
+   "evidence": "database.py:226-246; served by /api/alerts main.py:1652-1681 with 'Sumber: MAGMA Indonesia, PVMBG'; shown on detail ringkasan card ObservatoryPages.tsx:2502-2517 ('Smart Alert • Level III', title, 'Rekomendasi PVMBG: ...') for users in 15 km radius, for 24 h after issue (ObservatoryPages.tsx:1103-1104). sync_official_alerts (main.py:1435+) never closes/replaces it. On Render free the SQLite file is recreated at each restart/redeploy, so the seed is re-issued with a fresh time."
+  },
+  {
+   "file": "frontend/src/utils/volcanoGeo.ts",
+   "line": 60,
+   "what": "defaultLevel per volcano in VOLCANO_CATALOG (Merapi 3 Siaga, Semeru 2 Waspada at :198-199, others 1 Normal)",
+   "shown_as_current": true,
+   "fetch_overrides": false,
+   "evidence": "Fallback when /api/v2/volcano/levels fails or misses a volcano: ObservatoryPages.tsx:899 `liveLevels[...] ?? v.defaultLevel`; shown with no label in detail 'laporan' tab list 'Gunung dalam Radius Dampak' ObservatoryPages.tsx:2740-2756 ('Level {roman} ({name})') and colour pills :2392-2394. The explorer card does label it ' (status resmi belum termuat)' at ObservatoryPages.tsx:279, but the laporan-tab list has no label. Merapi itself uses backend confirmed_level (:897)."
+  },
+  {
+   "file": "backend/data/scenarios/*.json",
+   "line": 0,
+   "what": "replay scenario levels for SIMULATION mode",
+   "shown_as_current": false,
+   "fetch_overrides": false,
+   "evidence": "Simulation mode labelled '(Simulasi)' ObservatoryPages.tsx:279; not K3"
+  }
+ ],
+ "cpd": {
+  "summary_line": "19_Bagusseptian__Magnovac: files=50 measured_lines=18833 duplications=0 dup_lines=0 dup_pct=0.0",
+  "dup_pct": 0.0,
+  "top": [],
+  "vendored_or_generated_in_top": []
+ },
+ "proprietary": [],
+ "compose": {
+  "path": "docker-compose.yml",
+  "services": [
+   "mosquitto",
+   "backend",
+   "frontend"
+  ],
+  "covers_all_server_parts": true
+ },
+ "config_validation": {
+  "found": true,
+  "evidence": "backend/app/main.py:723-736 _guard_default_secrets raises RuntimeError with message when APP_ENV=production and ADMIN_PASSWORD/SESSION_SECRET are the repo defaults; run at startup in lifespan main.py:753-755 (before init_db). Also pydantic BaseSettings typed fields config.py:13-49 loaded at import (main.py:82)."
+ },
+ "magma_client": {
+  "magma_call_sites": [
+   "backend/app/sources/magma_v2.py:387 (login /api/login/stakeholder)",
+   "backend/app/sources/magma_v2.py:532 (all v2 API requests via one request function)",
+   "backend/app/sources/magma.py:225 (magma.esdm.go.id laporan page, MagmaSource.fetch_latest)"
+  ],
+  "single_module": "backend/app/sources/magma_v2.py + backend/app/sources/magma.py (MAGMA-named client files in backend/app/sources/)",
+  "outside_calls": []
+ },
+ "pipelines": [
+  {
+   "file": ".github/workflows/ci.yml",
+   "steps": [
+    "pytest backend",
+    "npm ci",
+    "npm run build",
+    "npm run test:logic",
+    "npm audit"
+   ],
+   "builds_or_deploys": false
+  }
+ ],
+ "dependency_bot": {
+  "found": false,
+  "path": ""
+ },
+ "monitoring": {
+  "found": false,
+  "evidence": "no prometheus/opentelemetry/sentry in requirements.txt, package.json or code; only logging and /api/health"
+ },
+ "mistakes_checked": {
+  "K1": {
+   "result": "yes",
+   "evidence": "Live deploy is render.yaml:3-7 (Docker web service, plan: free, no disk block; DATABASE_URL not set so config.py:21 default sqlite:///./data/magnovac.db resolves to backend data dir config.py:59-66). Officer-created records are kept only in that SQLite file: incident reports main.py:1861-1892, officer accounts main.py:1968-1993, alert acknowledgements main.py:1791. Render free has no persistent disk; main.py:740-741 comment itself relies on keeping the free service awake to keep DB state. Compose volume (docker-compose.yml:44,58) is the local path, not live."
+  },
+  "K2": {
+   "result": "no",
+   "evidence": "SQLAlchemy declarative models define every queried table (models.py:560-753), created by Base.metadata.create_all database.py:116."
+  },
+  "K3": {
+   "result": "yes",
+   "evidence": "Seed alert database.py:226-246 hard-codes Merapi 'Level III (Siaga)' with issued_at=now and 'Penerusan informasi status resmi MAGMA', inserted whenever smart_alerts is empty regardless of MAGMA credentials; /api/alerts main.py:1652-1681 serves it; detail ringkasan card ObservatoryPages.tsx:2502-2517 shows 'Smart Alert • Level III' + 'Rekomendasi PVMBG' with no demo/sample label; never replaced by sync_official_alerts (main.py:1435+). Also fallback volcanoGeo.ts:60-61,198-199 defaultLevel used via ObservatoryPages.tsx:899 and shown unlabelled in the laporan-tab list ObservatoryPages.tsx:2740-2756 when the live levels fetch fails (R13)."
+  },
+  "K4": {
+   "result": "no",
+   "evidence": "CPD: files=50 measured_lines=18833 duplications=0 dup_pct=0.0 (< 2%)."
+  },
+  "K5": {
+   "result": "N/A",
+   "evidence": "No proprietary runtime component: maps are Leaflet + OSM tiles (OsmImpactRadarMap.tsx:132) + public MAGMA WMS; weather Open-Meteo/met.no (sources/weather.py:15-16); MQTT is a standard protocol with configurable MQTT_HOST (config.py:40, render.yaml:18) and Mosquitto in compose (public HiveMQ broker only as configured endpoint); Google Fonts excluded; Capacitor google-services plugin is template code applied only if google-services.json exists (frontend/android/app/build.gradle:48-53), none in repo; TTS via Capacitor plugin/Web Speech."
+  }
+ },
+ "practices_checked": {
+  "S1": {
+   "result": "yes",
+   "evidence": "docker-compose.yml:2-58 starts mosquitto, backend (DATABASE_URL sqlite on volume backend_db :36,44, MQTT_HOST=mosquitto :37) and frontend nginx proxying to backend (frontend/nginx.conf:9). SQLite is embedded, no DB server needed. All server-side parts covered."
+  },
+  "S2": {
+   "result": "no",
+   "evidence": "No migration files; schema via create_all + inline unversioned ALTER TABLE checks in database.py:118-144."
+  },
+  "S3": {
+   "result": "yes",
+   "evidence": "main.py:723-736 _guard_default_secrets raises RuntimeError('ADMIN_PASSWORD / SESSION_SECRET masih memakai nilai bawaan ...') in production; called first in lifespan startup main.py:753-755, so the server stops. Typed pydantic BaseSettings config.py:13-49 also validated at import (main.py:82)."
+  },
+  "S4": {
+   "result": "yes",
+   "evidence": "Grep of own code for vsi.esdm.go.id/magma.esdm.go.id/magma_base_url/magma_api_base_url: API calls only in backend/app/sources/magma_v2.py (login :387, shared request :532) and backend/app/sources/magma.py (:225 laporan page); main.py:84 and :72 only construct/import them. Other hits: config defaults, source_url strings (replay.py:164, models.py:131, magma_v2.py:1475,1520), frontend links (main.tsx:26, App.tsx:1039) and public WMS OsmImpactRadarMap.tsx:414 (R3). Frontend calls only the own backend /api. Both client files are MAGMA-named in one folder (R4, Q-A)."
+  },
+  "S5": {
+   "result": "no",
+   "evidence": ".github/workflows/ci.yml runs pytest, npm build, logic tests, npm audit; no artefact upload or deploy step."
+  },
+  "S6": {
+   "result": "no",
+   "evidence": "No .github/dependabot.yml or renovate config (.github has only workflows/)."
+  },
+  "S7": {
+   "result": "no",
+   "evidence": "No metrics/tracing/error tracking in requirements.txt, package.json or code."
+  }
+ },
+ "unlisted": [],
+ "flags": [],
+ "notes": [
+  "K3 seed alert: not a default-mock mode and not gated on MAGMA setup (Q-B does not apply): seeded whenever the alerts table is empty, mode LIVE, and on Render free re-seeded after every restart with a current timestamp. Visibility depends on the user location being inside the 15 km target radius (several preset locations are, e.g. volcanoGeo.ts:264,266).",
+  "S3 does not rest only on plain typed settings (hand-written production guard), so no BORDERLINE-S3-TYPED.",
+  "Render free plan is the live path per Dockerfile:1-2 comment and render.yaml; compose is labelled local development."
+ ]
+}

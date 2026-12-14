@@ -1,0 +1,71 @@
+{
+  "team": "Kang Rongsok",
+  "folder": "19_Bagusseptian__Magnovac",
+  "row_original": 19,
+  "commit": "752dd55 2026-12-13 22:29:38 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python FastAPI + SQLAlchemy (SQLite)", "role": "backend", "server_side": true, "deploy_target": "Render free web service (Docker, single service serving API + built frontend)", "deploy_evidence": "render.yaml:3-8 (type web, runtime docker, plan free, ./Dockerfile); Dockerfile:1-2 comment: Render deploy, compose for local dev"},
+    {"path": "frontend", "stack": "React + Vite + TypeScript (Leaflet)", "role": "frontend", "server_side": false, "deploy_target": "bundled into the Render Docker image (Dockerfile:3-8, COPY --from=frontend /web/dist ./static); local: frontend/Dockerfile + nginx via compose", "deploy_evidence": "Dockerfile:18-19"},
+    {"path": "frontend/android", "stack": "Capacitor Android wrapper", "role": "mobile", "server_side": false, "deploy_target": "APK (README section 6, GitHub Releases)", "deploy_evidence": "frontend/capacitor.config.ts"},
+    {"path": "mosquitto", "stack": "Eclipse Mosquitto MQTT broker", "role": "other", "server_side": true, "deploy_target": "compose (local); Render deploy uses public broker.hivemq.com instead", "deploy_evidence": "docker-compose.yml:2-19; render.yaml:21-22"},
+    {"path": "firmware", "stack": "ESP32 C++ (PlatformIO/Wokwi) + Python virtual device", "role": "other", "server_side": false, "deploy_target": "device / Wokwi simulator", "deploy_evidence": "firmware/platformio.ini"}
+  ],
+  "user_state": [
+    {"what": "incident reports entered by posko officers", "where_stored": "sqlite-file", "evidence": "backend/app/main.py:1871-1891 (IncidentReportRow, db.add, db.commit)", "ephemeral_target": true},
+    {"what": "officer accounts created by admin", "where_stored": "sqlite-file", "evidence": "backend/app/main.py:1981-1991 (OfficerAccountRow)", "ephemeral_target": true},
+    {"what": "smart alerts created by operators", "where_stored": "sqlite-file", "evidence": "backend/app/main.py:1711-1729 (AlertRow)", "ephemeral_target": true},
+    {"what": "citizen alert acknowledgements (condition, location)", "where_stored": "sqlite-file", "evidence": "backend/app/main.py:1791-1804 (AlertAckRow)", "ephemeral_target": true},
+    {"what": "mitigation tasks", "where_stored": "sqlite-file", "evidence": "backend/app/main.py:2142-2154 (MitigationTaskRow)", "ephemeral_target": true},
+    {"what": "devices, evacuation posts, shelter zones (operator config)", "where_stored": "sqlite-file", "evidence": "backend/app/main.py:1016, 1085, 1146", "ephemeral_target": true}
+  ],
+  "database": {
+    "used": true,
+    "engine": "SQLite via SQLAlchemy (backend/app/config.py:21, database.py:38-43; init_db runs SQLite PRAGMA unconditionally database.py:119-132; no other DB driver in backend/requirements.txt)",
+    "query_evidence": ["backend/app/main.py:1659 db.query(AlertRow)", "backend/app/main.py:1871 IncidentReportRow insert"],
+    "schema_evidence": ["backend/app/models.py:560-700+ SQLAlchemy declarative models with __tablename__ (system_settings, parameter_sets, current_states, events, devices, magma_tokens, magma_api_cache, smart_alerts, alert_acknowledgements, mitigation_tasks, incident_reports, officer_accounts)", "backend/app/database.py:116 Base.metadata.create_all"],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {"file": "backend/app/database.py", "line": 226, "what": "seed SmartAlert ALERT-INIT-001: Gunung Merapi level=3, title 'Level III (Siaga)', source_type STATUS_CHANGE, mode LIVE, issued_at=now, summary claims forwarding official MAGMA PVMBG status (database.py:226-251)", "shown_as_current": true, "fetch_overrides": false, "evidence": "Seeded whenever smart_alerts is empty (every restart on Render free, README.md:241). /api/alerts returns it (main.py:1652-1660); citizen UI shows targeted alerts issued <24 h and not closed as the active Smart Alert card/modal (frontend/src/components/ObservatoryPages.tsx:1098-1120, 2502-2518, 5044-5084) labelled 'Berdasarkan data MAGMA Indonesia, PVMBG' (EmergencyAlertOverlay.tsx:90-91). Nothing closes or replaces it: closing only applies to SIMULATION alerts (main.py:541-542); sync_official_alerts only adds new rows (main.py:1435-1570). Visible to users within 15 km of Merapi (GPS main.py:1598-1600 / App.tsx:389, or preset 'Desa Tegalmulyo' volcanoGeo.ts:264); default preset Pakem is about 16 km away, so not shown by default. Admin alert list shows it (ObservatoryPages.tsx:3546)."},
+    {"file": "frontend/src/utils/volcanoGeo.ts", "line": 60, "what": "defaultLevel per volcano (Merapi 3, others 1/2)", "shown_as_current": false, "fetch_overrides": true, "evidence": "Fallback only: getLiveLevel uses current_state / VAR report / live levels from MAGMA first (ObservatoryPages.tsx:895-900), isLevelOfficial marks the fallback as not official (ObservatoryPages.tsx:901-904); volcanoGeo.ts:329 same ?? fallback. Not K3 (I13 territory)."}
+  ],
+  "cpd": {"summary_line": "19_Bagusseptian__Magnovac: files=50 measured_lines=18833 duplications=0 dup_lines=0 dup_pct=0.0", "dup_pct": 0.0, "top": [], "vendored_or_generated_in_top": []},
+  "proprietary": [
+    {"family": "HiveMQ public MQTT broker (broker.hivemq.com)", "used_at": "render.yaml:22; firmware/src/main.cpp:53", "required": false, "optional_evidence": "", "alt_in_code": "standard MQTT protocol with configurable host: backend/app/config.py:40 mqtt_host, backend/app/mqtt_dispatcher.py:30; self-hosted Eclipse Mosquitto in docker-compose.yml:2-19 with MQTT_HOST: mosquitto (docker-compose.yml:37)", "alt_stated": "", "approval_claimed": "", "counted": false}
+  ],
+  "compose": {"path": "docker-compose.yml", "services": ["mosquitto", "backend", "frontend"], "covers_all_server_parts": true},
+  "config_validation": {"found": true, "evidence": "backend/app/main.py:723-736 _guard_default_secrets raises RuntimeError with a clear message when ADMIN_PASSWORD or SESSION_SECRET still have the repo default and APP_ENV=production; called at startup in lifespan main.py:755 (render.yaml sets APP_ENV=production). Limited to two settings, production only."},
+  "magma_client": {
+    "magma_call_sites": ["backend/app/sources/magma_v2.py:292,320,391,539,644 (MagmaOpenApiV2Client, base URL config.py:28)", "backend/app/sources/magma.py:220 (MagmaSource portal client, base URL config.py:27)"],
+    "single_module": "backend/app/sources/ (data-source folder: magma_v2.py Open API client + magma.py portal client); main.py only calls magma_v2_client / magma_source objects (main.py:72, 84, 392-397)",
+    "outside_calls": []
+  },
+  "pipelines": [{"file": ".github/workflows/ci.yml", "steps": ["pytest backend", "npm ci", "npm run build", "npm run test:logic", "npm audit"], "builds_or_deploys": false}],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "grep sentry|prometheus|opentelemetry|crashlytics|glitchtip in backend, frontend/src, frontend/package.json: no hits"},
+  "mistakes_checked": {
+    "K1": {"result": "yes", "evidence": "Operator/user data (incident reports main.py:1871-1891, officer accounts main.py:1981-1991, alerts main.py:1711-1729, acks main.py:1791-1804, tasks main.py:2142-2154) stored in a SQLite file (config.py:21, database.py:38). Deploy target is Render free Docker web service (render.yaml:3-8, Dockerfile:1-2) with no disk configured; README.md:241 itself says the SQLite DB returns to initial data every time the service restarts. Compose has a volume (docker-compose.yml:52-53) but is local dev only."},
+    "K2": {"result": "no", "evidence": "Tables used are defined as SQLAlchemy models (backend/app/models.py:560-700+, __tablename__ for every table) and created by Base.metadata.create_all (database.py:116)."},
+    "K3": {"result": "yes", "evidence": "backend/app/database.py:226-251 seeds a literal alert 'Pemantauan Aktivitas Gunung Merapi - Level III (Siaga)', level=3, mode LIVE, source STATUS_CHANGE, issued_at=now, presented as forwarding official MAGMA PVMBG status; served by /api/alerts (main.py:1652-1660) and shown to citizens near Merapi as the active Smart Alert (ObservatoryPages.tsx:1098-1120, 2502-2518) labelled 'Berdasarkan data MAGMA Indonesia, PVMBG' (EmergencyAlertOverlay.tsx:90-91). No MAGMA fetch closes or replaces it (main.py:541-542 closes only SIMULATION alerts; sync_official_alerts main.py:1435-1570 only inserts new rows); re-seeded with a fresh date on every Render restart (README.md:241). Not labelled demo. Medium confidence: not shown at the default preset location (about 16 km vs 15 km radius). defaultLevel literals in volcanoGeo.ts are a fetch-failure fallback, not K3."},
+    "K4": {"result": "no", "evidence": "19_Bagusseptian__Magnovac: files=50 measured_lines=18833 duplications=0 dup_lines=0 dup_pct=0.0 (firmware C++ outside the measure)."},
+    "K5": {"result": "no", "evidence": "Only hosted component: HiveMQ public broker (render.yaml:22, firmware/src/main.cpp:53), reached by standard MQTT with configurable host (backend/app/config.py:40, mqtt_dispatcher.py:30) and self-hosted Mosquitto wired in docker-compose.yml:2-19,37 -> cleared. No Google Maps/Mapbox/Firebase/LLM: frontend deps leaflet/react/capacitor only; map tiles OSM; weather Open-Meteo/met.no; wa.me is a share link. frontend/android/app/build.gradle:48-53 google-services plugin is Capacitor template, applied only if google-services.json exists (none; no Firebase deps)."}
+  },
+  "practices_checked": {
+    "S1": {"result": "yes", "evidence": "docker-compose.yml:1-53 starts mosquitto (broker), backend (with SQLite volume backend_db, docker-compose.yml:43-44) and frontend: covers all server-side parts and their database."},
+    "S2": {"result": "no", "evidence": "No migration files; schema via create_all plus inline ALTER TABLE checks in init_db (database.py:116-144), not versioned migrations."},
+    "S3": {"result": "yes", "evidence": "backend/app/main.py:723-736 _guard_default_secrets raises RuntimeError with a clear message if ADMIN_PASSWORD/SESSION_SECRET are unset (still repo defaults) under APP_ENV=production; runs at startup main.py:755 in lifespan; render.yaml sets APP_ENV=production. Limited: two settings, production only."},
+    "S4": {"result": "yes", "evidence": "All MAGMA HTTP calls are in backend/app/sources/: magma_v2.py:292,320,391,539,644 (Open API v2 client incl. login) and magma.py:220 (portal client). Host grep of backend/app, frontend/src, firmware: other hits are links (App.tsx:1039, main.tsx:26), WMS tile layer (OsmImpactRadarMap.tsx:414), static source_url strings (models.py:131, replay.py:164) and config (config.py:27-28); no urllib/aiohttp/requests elsewhere. main.py uses magma_v2_client/magma_source only (main.py:72,84). Two client files in one sources folder: counted under the one-folder clause; a stricter reader may say no."},
+    "S5": {"result": "no", "evidence": ".github/workflows/ci.yml: pytest, npm build, test:logic, npm audit; no artefact upload or deploy step. Render deploy via render.yaml is platform git integration, not a workflow."},
+    "S6": {"result": "no", "evidence": ".github contains only workflows/; no dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No Sentry/Prometheus/OpenTelemetry/Crashlytics init found; only logging and /api/health."}
+  },
+  "unlisted": [],
+  "flags": ["PROPRIETARY (HiveMQ public broker, not counted: configurable MQTT host + Mosquitto in compose)"],
+  "notes": [
+    "Implementasi facts used only as a map of parts.",
+    "Default admin password and MQTT passwords exist in config.py:36,43 and compose defaults (I-aspect matter, not checked here; values not copied).",
+    "K3 borderline: seed alert seen only by users within 15 km of Merapi (GPS or preset), not at default location.",
+    "S4 borderline: two MAGMA client files (magma_v2.py, magma.py) in one sources/ folder.",
+    "No PROMPT-INJECTION text seen."
+  ]
+}

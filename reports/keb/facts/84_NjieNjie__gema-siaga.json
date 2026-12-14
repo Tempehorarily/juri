@@ -1,0 +1,268 @@
+{
+  "team": "last game",
+  "folder": "84_NjieNjie__gema-siaga",
+  "row_original": 84,
+  "live_row": 83,
+  "commit": "6149160 2026-12-13 23:45:03 +0700",
+  "parts": [
+    {
+      "path": "worker/",
+      "stack": "Cloudflare Worker (JS, esbuild bundle) + Workers KV",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "Cloudflare Workers (live app workers.dev)",
+      "deploy_evidence": "scripts/build-cf-output.mjs:32-52 (worker config: MAGMA_KV kv binding, AI binding); package.json build:cf"
+    },
+    {
+      "path": "server/",
+      "stack": "Node.js 20+ Express 5",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "Render web service, plan free, no disk block (also Dockerfile without compose/volume)",
+      "deploy_evidence": "render.yaml:1-8 (type web, runtime node, plan free, startCommand npm start; no disk); Dockerfile:20 mkdir /app/.cache, no VOLUME"
+    },
+    {
+      "path": "client/",
+      "stack": "Vite vanilla JS + Leaflet",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "served as static assets by worker (ASSETS) or by server/ from dist/public",
+      "deploy_evidence": "worker/index.js:187-190; server/app.js:151"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "user accounts (email, PBKDF2 password hash, saved locations, checklist) - worker part",
+      "where_stored": "external",
+      "evidence": "worker/index.js:220-223 kvPutJson -> env.MAGMA_KV.put; used at :299, :358, :396",
+      "ephemeral_target": false
+    },
+    {
+      "what": "UX metrics aggregate - worker part",
+      "where_stored": "external",
+      "evidence": "worker/index.js:420-422 (KV key ux:metrics:aggregate)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "user accounts (email, password hash, saved locations, checklist) - server part",
+      "where_stored": "local-file",
+      "evidence": "server/app.js:160 usersFile = resolve(config.cacheDir,'users.json'); written at :278-279, :344-345, :382-383 via writeJsonFileAtomic (:122-129); cacheDir default .cache (server/config.js:31-32)",
+      "ephemeral_target": true
+    },
+    {
+      "what": "UX metrics aggregate - server part",
+      "where_stored": "local-file",
+      "evidence": "server/app.js:161 uxFile .cache/ux-metrics.json",
+      "ephemeral_target": true
+    },
+    {
+      "what": "chat rate-limit buckets (not user data)",
+      "where_stored": "memory",
+      "evidence": "worker/index.js:135-172",
+      "ephemeral_target": true
+    }
+  ],
+  "database": {
+    "used": false,
+    "engine": "none (Cloudflare KV key-value store in worker, JSON files in server)",
+    "query_evidence": [],
+    "schema_evidence": [],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "server/demoData.js",
+      "line": 198,
+      "what": "DEMO_VOLCANO_STATUS_DATE levels I-IV with volcano names suffixed '(Simulasi)'",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "used only by resolveWithFallback demoLoader (worker/magmaKvGateway.js:371-405, :524) when DATA_MODE=demo or live fetch fails; deploy DATA_MODE=auto (render.yaml:13, build-cf-output.mjs:45). Fallback path = I13 territory, not K3"
+    },
+    {
+      "file": "client/src/mapController.js",
+      "line": 16,
+      "what": "VOLCANO_LEVEL_STYLES legend (level -> colour/label)",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "style mapping only, no per-volcano status"
+    },
+    {
+      "file": "client/src/volcanoCoords.js",
+      "line": 5,
+      "what": "volcano coordinates only",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "static reference data"
+    }
+  ],
+  "cpd": {
+    "summary_line": "84_NjieNjie__gema-siaga: files=29 measured_lines=9567 duplications=7 dup_lines=388 dup_pct=4.1 errors=ecmascript:skipped1",
+    "dup_pct": 4.1,
+    "top": [
+      "43 lines/232 tokens: server/magmaClient.js:524 = worker/magmaKvGateway.js:465",
+      "30 lines/195 tokens: server/magmaClient.js:439 = worker/magmaKvGateway.js:402",
+      "29 lines: server/magmaClient.js:408 = worker/magmaKvGateway.js:372",
+      "27 lines: server/magmaClient.js:592 = worker/magmaKvGateway.js:508",
+      "22 lines: server/app.js:556 = worker/index.js:557",
+      "22 lines: server/magmaClient.js:644 = worker/magmaKvGateway.js:553",
+      "21 lines: server/app.js:578 = worker/index.js:579"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "Cloudflare Workers KV (platform store)",
+      "used_at": "worker/index.js:222 (env.MAGMA_KV.put user records); worker/magmaKvGateway.js (token/response cache)",
+      "required": true,
+      "optional_evidence": "",
+      "alt_in_code": "server/ Express runtime stores the same data in local JSON files (server/app.js:160-161, :122-129) with Dockerfile/render.yaml; same shared modules",
+      "alt_stated": "docs/COMPONENTS_AND_LICENSES.md:43 names Node.js + Express + local file-cache (server/) as the open-source alternative to Cloudflare Workers + KV",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Cloudflare Workers AI",
+      "used_at": "server/chatAssistant.js:575-578 (env.AI.run)",
+      "required": false,
+      "optional_evidence": "server/chatAssistant.js:575 `if (env?.AI && typeof env.AI.run === 'function')`; falls through to local grounded responder :638-644",
+      "alt_in_code": "OpenAI-compatible endpoint via LLM_API_URL (chatAssistant.js:600-601)",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "OpenRouter (LLM API)",
+      "used_at": "server/chatAssistant.js:538",
+      "required": false,
+      "optional_evidence": "server/chatAssistant.js:530 `if (env?.OPENROUTER_API_KEY ...)`",
+      "alt_in_code": "",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Groq (default of optional OpenAI-compatible LLM)",
+      "used_at": "server/chatAssistant.js:601",
+      "required": false,
+      "optional_evidence": "server/chatAssistant.js:600 `if (env?.LLM_API_KEY ...)`; endpoint configurable via LLM_API_URL",
+      "alt_in_code": "configurable OpenAI-compatible base URL (:601)",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Google Identity Services (Sign-In)",
+      "used_at": "client/src/authUi.js:20, :301; server/authCore.js:235 (Google certs); worker/index.js:330-342",
+      "required": false,
+      "optional_evidence": "worker/index.js:332-336 returns 503 when GOOGLE_CLIENT_ID unset; client/src/authUi.js:212-214 hides button; email and guest login keep working",
+      "alt_in_code": "",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "Esri ArcGIS World Imagery tiles",
+      "used_at": "client/src/mapController.js:7, :79",
+      "required": false,
+      "optional_evidence": "",
+      "alt_in_code": "OSM basemap switcher: client/src/mapController.js:10-12, :128-141; client/src/main.js:1801-1803; client/index.html:166",
+      "alt_stated": "",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "server/config.js:27-47 only defaults (DATA_MODE auto, empty strings); server/index.js:1-7 starts without checks; worker reads env lazily per request"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "server/magmaClient.js:182 (login), :330 (data), :711 (WMS)",
+      "worker/magmaKvGateway.js:178 (login), :302 (data), :617 (WMS)",
+      "scripts/magma-check.mjs:36 (hand-run probe)"
+    ],
+    "single_module": "",
+    "outside_calls": [
+      "worker/magmaKvGateway.js (second, hand-kept MAGMA client for the worker runtime)",
+      "scripts/magma-check.mjs:36"
+    ]
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "No Sentry/OTel/Prometheus in code. scripts/build-cf-output.mjs:53-66 turns on Cloudflare platform observability (logs/traces) in deploy config only; worker/magmaKvGateway.js:76 in-memory counters shown in /api/system/status (status info, not a metrics system)"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Live app is the Cloudflare Worker (README.md:4 https://gema-siaga.panjiaji90.workers.dev/; docs/DOKUMENTASI_APLIKASI.md:70). Worker stores user records in Workers KV: worker/index.js:220-222 kvPutJson -> env.MAGMA_KV.put (persistent). The server/ JSON-file store (server/app.js:160) on Render free (render.yaml:1-8) is a non-live alternative deploy path, which does not count under R11."
+    },
+    "K2": {
+      "result": "N/A",
+      "evidence": "No database: worker uses Cloudflare KV (key-value, schemaless), server uses JSON files; no SQL/ORM in server/, worker/ (grep database|sqlite|postgres|mongo|supabase: no hits)."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Only hard-coded volcano levels are server/demoData.js:198-242, used as fallback (worker/magmaKvGateway.js:371-410, :524). Every volcano name carries a visible '(Simulasi)' label (server/demoData.js:205-238) which is rendered on the main screen next to the level: client/src/main.js:1448 (list row shows v.name + grp.status) and client/src/mapController.js:225 (map tooltip `G. ${v.name} · ${grp.status}`). Also a global notice with DEMO_DISCLAIMER 'DATA SIMULASI / CONTOH (mode offline/fallback)' (server/constants.js:5-6; client/src/main.js:187-198). Labelled fallback = no."
+    },
+    "K4": {
+      "result": "yes",
+      "evidence": "CPD: dup_pct=4.1 (388/9567 lines, 7 duplications). Top: server/magmaClient.js:524 = worker/magmaKvGateway.js:465 (43 lines); also server/app.js:556 = worker/index.js:557. Hand-kept copies of the MAGMA gateway and routes for two runtimes; no build/sync script creates them (scripts/build-cf-output.mjs only copies dist bundle/assets)."
+    },
+    "K5": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Cloudflare Workers KV: OSS alternative named in repo docs/COMPONENTS_AND_LICENSES.md:43 (Node.js + Express + local file-cache server/) and wired in code (server/app.js:160). Workers AI optional (server/chatAssistant.js:575), OpenRouter optional (:529), Groq optional with configurable URL (:600-601). Google Sign-In optional (worker/index.js:332-336 returns 503 when unset). Esri World Imagery cleared: OSM tiles used in the app (client/src/mapController.js:10-12)."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No docker-compose/k8s/Helm file in the repo (find for *compose*: none); only Dockerfile and render.yaml."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No database, no migration files."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): server/config.js:27-47 only applies defaults/normalises (invalid DATA_MODE silently becomes 'auto', bad PORT becomes 3000), no stop; server/index.js:1-7 starts without checks; worker has no startup check (throws at worker/index.js:84-94 are request-body checks inside handlers)."
+    },
+    "S4": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Two independent MAGMA clients: worker/magmaKvGateway.js:176-178 (login), :302 (data) used by the live Worker, and a hand-kept copy for the Node/Express runtime server/magmaClient.js:176, :330 (deployable part per render.yaml:1-8). Outside calling file relative to either module: server/magmaClient.js vs worker/magmaKvGateway.js (R5 / 'hand-kept copy for another runtime' = no). scripts/magma-check.mjs ignored (R1)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/ or other CI files in the repo (ls -a root)."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OpenTelemetry/Prometheus init in code. Cloudflare observability toggle exists only in generated deploy config (scripts/build-cf-output.mjs:53-66); counters at worker/magmaKvGateway.js:76 are status info in /api/system/status."
+    }
+  },
+  "unlisted": [],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "K1 rests on the server/ (Express) part only: render.yaml defines a Render free web service with no disk, and accounts live in .cache/users.json. The live app (Cloudflare Worker) keeps the same data in KV, which is persistent. Hand-check whether a non-live deploy path should count.",
+    "BORDERLINE-S4-SCRIPT: scripts/magma-check.mjs:36 is a hand-run probe calling MAGMA; S4 is no anyway because server/magmaClient.js and worker/magmaKvGateway.js are two separate MAGMA clients.",
+    "S7 borderline note: scripts/build-cf-output.mjs:53-66 enables Cloudflare platform traces/logs in deploy config, not an in-code init; judged no.",
+    "Google Maps directions link (server/impactEngine.js:430) is an outbound URL only, not a runtime component.",
+    "CPD skipped 1 ecmascript file (errors=ecmascript:skipped1).",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed K1:yes>no. K1 yes>no: R11 - judge only the live deploy (Cloudflare Worker with KV); the Render/server JSON-file path is a non-live alternative."
+  ]
+}

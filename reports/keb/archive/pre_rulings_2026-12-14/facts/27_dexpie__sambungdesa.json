@@ -1,0 +1,67 @@
+{
+  "team": "Sarmintong",
+  "folder": "27_dexpie__sambungdesa",
+  "row_original": 27,
+  "commit": "0c1eaa8 2026-12-13 16:49:31 +0700",
+  "parts": [
+    {"path": ".", "stack": "Node.js 20+ ES modules (node:http server, no framework) + vanilla JS/HTML frontend in public/ (Leaflet, Three.js vendored)", "role": "fullstack", "server_side": true, "deploy_target": "Vercel (static public/ + serverless function api/handler.mjs; state in Supabase via PostgREST); local mode node server.mjs on 127.0.0.1", "deploy_evidence": "vercel.json:3-6 (outputDirectory public, rewrite /api/* -> /api/handler); api/handler.mjs:34-67; server.mjs:677-686 (local listen 127.0.0.1)"}
+  ],
+  "user_state": [
+    {"what": "Posko session: dusun list, impact counts, bulletin versions, acknowledgements (hosted mode)", "where_stored": "database", "evidence": "api/handler.mjs:46-61 (GET/PATCH Supabase /rest/v1/sambung_desa_demo, revision check); server.mjs:643 (hosted.commit before reply)", "ephemeral_target": false},
+    {"what": "Posko session (local mode)", "where_stored": "local-file", "evidence": "server.mjs:102-108 writeSavedState; server.mjs:679 stateFile in ~/.sambungdesa-magma/sim-state.json; runs only on local machine (listen 127.0.0.1, server.mjs:686)", "ephemeral_target": false},
+    {"what": "MAGMA token/cache/rate ledger (not user data)", "where_stored": "database", "evidence": "magma-supabase-state.mjs:396-421 (Supabase sambung_desa_magma_state); magma-state.mjs:480-543 local file variant", "ephemeral_target": false},
+    {"what": "MAGMA training-drill confirmations (labelled local training history)", "where_stored": "memory", "evidence": "magma-training.mjs:9 (Map), :61 comment 'local training history'; server.mjs:447-457. On Vercel a new createApp per request (api/handler.mjs:63) leaves knownIds empty so confirm returns 409 (magma-training.mjs:57); practice drill, not data the app must keep", "ephemeral_target": true}
+  ],
+  "database": {
+    "used": true,
+    "engine": "Postgres via Supabase PostgREST (fetch)",
+    "query_evidence": ["api/handler.mjs:46 /rest/v1/sambung_desa_demo", "magma-supabase-state.mjs:397 /rest/v1/sambung_desa_magma_state"],
+    "schema_evidence": ["docs/vercel.sql:1-10 CREATE TABLE sambung_desa_demo", "docs/vercel-magma.sql:3-15 CREATE TABLE sambung_desa_magma_state"],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {"file": "public/volcano-sim.mjs", "line": 6, "what": "BUILTIN_VOLCANO_PROFILES (MER, SMR, RANUM): coordinates, elevation, crater radius only; officialStatus set null for presets (lines 151-155)", "shown_as_current": false, "fetch_overrides": true, "evidence": "public/volcano-sim.mjs:147 officialStatus only from MAGMA volcano.status; :151-155 null for presets"},
+    {"file": "public/domain.mjs", "line": 8, "what": "Two bulletins (A/B) of a fictitious volcano Gunung Ranum, labelled 'Simulasi', dated 2026-12-10; no level/status", "shown_as_current": false, "fetch_overrides": false, "evidence": "public/domain.mjs:1 'Data fiktif untuk latihan; tidak bersumber dari MAGMA'"}
+  ],
+  "cpd": {
+    "summary_line": "27_dexpie__sambungdesa: files=17 measured_lines=8512 duplications=0 dup_lines=0 dup_pct=0.0",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "magma.mjs:605-640 configureMagma/configureMagmaV2 return a disabled stub when MAGMA env is missing (no stop); api/handler.mjs:38-39 checks SD_STAFF_KEY/SUPABASE_* inside the request handler and returns 503; server.mjs:677-686 startup has no check"},
+  "magma_client": {
+    "magma_call_sites": ["magma.mjs:7 origin vsi.esdm.go.id; magma.mjs:230-232 login; magma.mjs:273,386-489 /data/api/v2/volcano/var/", "magma-public.mjs:2 ORIGIN vsi.esdm.go.id; magma-public.mjs:340 cap/feed; :377 geohazard/my-location; :429 cap detail; :481 map-layer/layers; :511 map-layer/wms (server proxy)"],
+    "single_module": "",
+    "outside_calls": ["magma-public.mjs (public MAGMA endpoints) is a second root-level module separate from magma.mjs (V2 authenticated client); no shared folder or class"]
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "no Sentry/OpenTelemetry/Prometheus import or init in own code (grep of *.mjs, *.html, *.json outside vendor)"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "Shared posko data on the hosted (Vercel) target is in Supabase Postgres: api/handler.mjs:46-61 read/PATCH sambung_desa_demo, server.mjs:643 hosted.commit. Local mode writes ~/.sambungdesa-magma/sim-state.json (server.mjs:102-108, 679) on the operator's own machine (listen 127.0.0.1, server.mjs:686). Only in-memory store is the training-drill Map (magma-training.mjs:9, labelled local training history :61), a practice exercise, not data the app must keep."},
+    "K2": {"result": "no", "evidence": "Tables queried at api/handler.mjs:46 (sambung_desa_demo) and magma-supabase-state.mjs:397 (sambung_desa_magma_state) are created by docs/vercel.sql:1-10 and docs/vercel-magma.sql:3-15."},
+    "K3": {"result": "no", "evidence": "No volcano level/status literals: public/volcano-sim.mjs:6-30 profiles hold coordinates/elevation only and officialStatus is null for presets (:151-155), taken from MAGMA at :147; public/domain.mjs:1-11 fictitious Gunung Ranum bulletins labelled 'Simulasi', no level."},
+    "K4": {"result": "no", "evidence": "27_dexpie__sambungdesa: files=17 measured_lines=8512 duplications=0 dup_lines=0 dup_pct=0.0 (no duplications; public/qrcode.mjs is a vendored copy of qrcode-generator in the file list, but with 0 duplicated lines removing it cannot reach 2%)."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component: map tiles OpenStreetMap (public/app.mjs:216), Leaflet/Three.js vendored open source, storage Supabase via PostgREST (open source, api/handler.mjs:46), Vercel is hosting only (vercel.json). No Google/Mapbox/Firebase/AI/push SDKs found."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No docker-compose/k8s/Helm file in the repo (top-level listing: api docs public scripts tests, vercel.json only)."},
+    "S2": {"result": "no", "evidence": "Only two one-shot SQL files docs/vercel.sql and docs/vercel-magma.sql run by hand in the Supabase SQL editor (docs/VERCEL.md:3); no versioned migration set."},
+    "S3": {"result": "no", "evidence": "Missing MAGMA settings disable the feature (magma.mjs:605-640), missing Supabase/staff settings return 503 inside the request handler (api/handler.mjs:38-39); no startup check that stops with a message (server.mjs:677-686)."},
+    "S4": {"result": "no", "evidence": "MAGMA calls live in two separate root files: magma.mjs:7,230,273,386-489 (V2 authenticated) and magma-public.mjs:2,340,377,429,481,511 (public CAP/geohazard). Not one file and not one folder/class. Frontend calls only /api/magma/* (public/app.mjs:1044-1319); server.mjs only uses the portal URL as a link string (server.mjs:215)."},
+    "S5": {"result": "no", "evidence": "No .github/workflows or other CI file in the repo."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate.json (no .github folder)."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking init in own code (grep for sentry/opentelemetry/prometheus found nothing outside vendor)."}
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "S4 borderline: both MAGMA modules are self-contained server modules and the rest of the code calls them; scored no because the rule asks for one file or one class/folder.",
+    "K1 borderline note: training-drill confirmations (magma-training.mjs:9) are in process memory only; judged a practice drill, not data the app must keep. On Vercel the route cannot record (fresh instance per request).",
+    "public/qrcode.mjs (vendored qrcode-generator, public/qrcode-LICENSE.txt) is inside the CPD file list; no effect on K4 since dup_lines=0.",
+    "Vue/Svelte not used; inline HTML scripts none relevant."
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "team": "Asli Ini Ijazahnya",
+  "folder": "107_rifkyseawn__lokasiaga",
+  "row_original": 107,
+  "live_row": 106,
+  "source_url": "https://github.com/rifkyseawn/lokasiaga",
+  "commit": "fc2a5c4 2026-12-13 23:54:17 +0700",
+  "parts": [
+    {
+      "path": ".",
+      "stack": "Next.js 16 (TypeScript) + Drizzle ORM + PostgreSQL",
+      "role": "fullstack",
+      "server_side": true,
+      "deploy_target": "docker-compose (web + postgres + seed) and Vercel + Supabase per docs",
+      "deploy_evidence": "docker-compose.yml:1-50, Dockerfile:1-21, .vercelignore, docs/deploy-sprint7.md:3-14 (no vercel.json)"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "shelter status overrides entered by officers",
+      "where_stored": "database",
+      "evidence": "src/lib/shelter-store.ts:273-299 (memory Map set, then INSERT ... ON CONFLICT into shelter_states); memoryOverrides (line 81) only a fallback when DB write fails (line 302)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "evidence photos uploaded by officers",
+      "where_stored": "local-file",
+      "evidence": "src/lib/upload-security.ts:19-21,52-54 (STORAGE_MODE=local -> UPLOADS_DIR); compose mounts volume evidence:/app/uploads (docker-compose.yml:44); Vercel path uses Supabase Storage (upload-security.ts:23-31,56-61; docs/deploy-sprint7.md:12)",
+      "ephemeral_target": false
+    },
+    {
+      "what": "assets, inspection logs, road signals, users, MAGMA releases",
+      "where_stored": "database",
+      "evidence": "src/db/schema.ts:35,75,83,94 (Drizzle pgTable), src/db/index.ts:9-11 (postgres via DATABASE_URL)",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL (Drizzle ORM, postgres-js)",
+    "query_evidence": [
+      "src/lib/magma-client.ts:87 tx.select().from(apiTokens)",
+      "src/lib/shelter-store.ts:133 SELECT ... FROM shelter_states"
+    ],
+    "schema_evidence": [
+      "src/db/schema.ts:3-101 pgTable api_tokens, magma_releases, release_deltas, assets, asset_hazard_profiles, weather_context_cache, users, inspection_logs, road_signals, rate_limits",
+      "src/lib/shelter-store.ts:87-100 CREATE TABLE IF NOT EXISTS shelter_states",
+      "drizzle.config.ts:12 schema ./src/db/schema.ts"
+    ],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {
+      "file": "data/national-hotspot-facilities.json",
+      "line": 15,
+      "what": "severity_level / status_text per hotspot (e.g. Level III (Siaga)), generated_at 2026-12-13",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "src/lib/national-facilities.ts:226-230 replaces severityLevel/statusText from the MAGMA snapshot when matched; static value used only when no snapshot (fallback)"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 2640,
+      "what": "default text 'Level III Siaga' for Semeru when statusText is null",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "page.tsx:355-360 statusText null only when overview data is missing; 389-394 live MAGMA status parsed otherwise (fallback path, I13 territory)"
+    },
+    {
+      "file": "src/components/HazardMap.tsx",
+      "line": 2873,
+      "what": "default 'Lv. III Siaga' when semeruStatusText null",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "HazardMap.tsx:2871-2873 used only when the prop from MAGMA overview is null"
+    }
+  ],
+  "cpd": {
+    "summary_line": "107_rifkyseawn__lokasiaga: files=82 measured_lines=23737 duplications=4 dup_lines=144 dup_pct=0.6",
+    "dup_pct": 0.6,
+    "top": [
+      "typescript 36 lines/109 tokens x2: src/components/types.ts:44; src/lib/scoring-engine.ts:50",
+      "typescript 21 lines/107 tokens x2: src/components/types.ts:239; src/lib/shelter-store.ts:9",
+      "typescript 14 lines/119 tokens x2: src/lib/magma-extended.ts:106; src/lib/national-hazards.ts:127",
+      "ecmascript 1 line x6 and many more: public/maplibre-gl-worker.js:5 (vendored minified MapLibre GL worker)"
+    ],
+    "vendored_or_generated_in_top": [
+      "public/maplibre-gl-worker.js (MapLibre GL JS v6.22.0 worker, BSD-3, minified third-party; header lines 1-4)"
+    ]
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "docker-compose.yml",
+    "services": [
+      "db (postgres:16-alpine, volume pgdata)",
+      "seed (drizzle-kit push + seed_db.ts)",
+      "web (Next.js runner, volume evidence)"
+    ],
+    "covers_all_server_parts": true
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "No startup check: src/db/index.ts:11 uses DATABASE_URL ?? \"\"; SESSION_SECRET checked per request in src/lib/auth.ts:20-25 (throws ApiError 503 inside handlers); drizzle.config.ts:7-9 throws only for the drizzle-kit CLI, not the app; no instrumentation.ts or env schema."
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "src/lib/magma-client.ts:11,47 (base URL, fetchWithBackoff), :321 (fetchAllowedMedia)",
+      "src/lib/magma-extended.ts:17,150,559 (own MAGMA_BASE_URL constant + safeExternalFetch)",
+      "src/lib/national-location.ts:12,281 (own MAGMA my-location URL + safeExternalFetch)",
+      "src/app/api/media/wms/route.ts:5 (public WMS tile proxy, ignored)",
+      "scripts/build_data.py:31,886 and scripts/capture_fixtures.ts (hand-run data/fixture scripts)"
+    ],
+    "single_module": "",
+    "outside_calls": [
+      "src/lib/magma-extended.ts:150,559",
+      "src/lib/national-location.ts:281"
+    ]
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "No Sentry/OpenTelemetry/Prometheus in package.json:12-26 or src (grep)."
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Records are in Postgres on both deploy paths: src/db/schema.ts (pgTable users, inspection_logs, road_signals, ...), src/lib/shelter-store.ts:276-299 INSERT ... ON CONFLICT into shelter_states (memoryOverrides :81 is only kept when the DB write fails, :300-302). Photos: STORAGE_MODE=local on compose with volume evidence:/app/uploads (docker-compose.yml:38,45) or Supabase Storage on Vercel (src/lib/upload-security.ts:23-31,56-60; docs/deploy-sprint7.md:12-15). Nothing kept only in memory or on an ephemeral disk."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Drizzle schema src/db/schema.ts:3-101 defines all queried tables (e.g. apiTokens used at magma-client.ts:87); shelter_states created by CREATE TABLE IF NOT EXISTS at src/lib/shelter-store.ts:87-100."
+    },
+    "K3": {
+      "result": "yes",
+      "evidence": "Double-scoring reconciliation 14 Dec 2026 (main session read the code): src/app/page.tsx:2640 header `G. Semeru · ${officialSummary.statusText ?? \"Level III Siaga\"}` (also :2825) shows the hard-coded level when the overview fetch fails (catch :675-681 sets parseOfficialSummary(null)). In that state meta keeps its initial is_stale:false (:470-478), so ComplianceBanner returns null (components/ComplianceBanner.tsx:41-44); the only notice is 'Gagal memuat data prioritas' in the facilities list (:3023-3029), which does not label the status. R13: unlabelled fallback on a main screen -> yes."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD rerun by main session without vendored public/maplibre-gl-worker.js (tools/keb_cpd_excludes.csv): 107_rifkyseawn__lokasiaga: files=82 measured_lines=23737 duplications=4 dup_lines=144 dup_pct=0.6 (< 2%)."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No proprietary runtime component: basemap is OpenStreetMap tiles (src/components/HazardMap.tsx:153-157); grep of src, package.json, next.config.ts for carto/mapbox/maptiler/esri/googleapis/firebase/openai/gemini/sentry/smtp etc. finds only cartocdn in the CSP (next.config.ts:16-17), not used in code. Supabase Storage is open source and optional (STORAGE_MODE default local, upload-security.ts:17-21)."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): docker-compose.yml:2-14 db postgres:16-alpine (volume pgdata), :15-26 seed (drizzle-kit push + seed, scripts/docker-demo.sh:14-15), :27-46 web (Next.js runner, the only server-side part) wired to the DB via DATABASE_URL=postgres://...@db:5432/lokasiaga (:37); src/db/index.ts:11 reads DATABASE_URL."
+    },
+    "S2": {
+      "result": "no",
+      "evidence": "No migration files: drizzle.config.ts:13 out ./drizzle but no drizzle/ folder; schema applied by drizzle-kit push at scripts/docker-demo.sh:14 and docs/deploy-sprint7.md:10; shelter_states via runtime CREATE TABLE (shelter-store.ts:87)."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No startup check that stops the app: src/db/index.ts:11 postgres(process.env.DATABASE_URL ?? \"\"); scripts/docker-demo.sh:17-20 only reads the session file and execs node server.js; no instrumentation.ts or env schema; throws on settings occur only inside request paths (src/lib/magma-client.ts:93 credentials, src/lib/upload-security.ts:23-25 storage -> ApiError 503); drizzle.config.ts is the CLI config only."
+    },
+    "S4": {
+      "result": "no",
+      "evidence": "Toni ruling Q-A (14 Dec 2026, strict): src/lib/national-location.ts:12,280-284 (location module, not a MAGMA client) builds its own MAGMA my-location request, outside the MAGMA client files -> another caller, S4 no."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No CI directory (.github absent, no .gitlab-ci.yml)."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No metrics/tracing/error-tracking deps or init (package.json:12-26; grep src for sentry/opentelemetry/prom-client: none)."
+    }
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "BORDERLINE-S2-SINGLE: the only schema step is drizzle-kit push of src/db/schema.ts at seed start (scripts/docker-demo.sh:14); no migration files.",
+    "BORDERLINE-S4-SCRIPT: hand-run scripts scripts/build_data.py:31,886 and scripts/capture_fixtures.ts also call MAGMA; S4 is no regardless because of magma-extended.ts and national-location.ts.",
+    "K4: vendored public/maplibre-gl-worker.js in CPD top; rerun without it needed by rule; own duplication is at most ~0.6%.",
+    "Fallback status texts ('Level III Siaga') shown when MAGMA data missing belong to I13, not K3.",
+    "Implementasi facts used only as a map (one fullstack part).",
+    "Main session 14 Dec 2026: K4 UNVERIFIABLE resolved by rerun without the vendored MapLibre worker; K4 = no.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed S4:no>yes. S4 no -> yes by R4: the three MAGMA-calling files (magma-client.ts, magma-extended.ts, national-location.ts) are sibling modules in src/lib of the only part, and no other running-app file calls MAGMA; the WMS proxy (R3), media image fetch (R2) and hand-run scripts (R1) are ignored. Borderline: national-location.ts is a domain lookup module rather than a file named as a client. | BORDERLINE-K3: the Semeru 'Level III Siaga' default is an invented status, but every fallback path found shows a stale/simulation/error label on the same screen; an edge case where MAGMA data is fresh but the Semeru st",
+    "Main session: S4 no under Toni ruling Q-A.",
+    "Main session: K3 yes after double-scoring reconciliation (run B correct)."
+  ]
+}

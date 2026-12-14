@@ -1,0 +1,224 @@
+{
+  "team": "RAKSA रक्षा",
+  "folder": "72_HuwaizaRafi25__raksa",
+  "row_original": 72,
+  "commit": "9bfa8b6 2026-12-13 23:32:22 +0700",
+  "parts": [
+    {
+      "path": ".",
+      "stack": "PHP 8.5 / Laravel 13, Blade + Vite + Alpine + MapLibre, Reverb WebSocket, MySQL, Redis",
+      "role": "fullstack",
+      "server_side": true,
+      "deploy_target": "unknown",
+      "deploy_evidence": "no Dockerfile/compose/Procfile/render/fly/vercel config in repo; README.md:428 names Caddy but no config file"
+    },
+    {
+      "path": "(not in repo) Android app",
+      "stack": "Kotlin/Compose per README.md:430",
+      "role": "mobile",
+      "server_side": false,
+      "deploy_target": "unknown",
+      "deploy_evidence": "not submitted"
+    },
+    {
+      "path": "(not in repo) mock MAGMA server",
+      "stack": "Node.js/Express per README.md:431",
+      "role": "other",
+      "server_side": true,
+      "deploy_target": "unknown",
+      "deploy_evidence": "not submitted; dev/demo aid only"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "device subscriptions (watch points, alert settings, token hash)",
+      "where_stored": "database",
+      "evidence": "app/Http/Controllers/Api/V1/DeviceSubscriptionController.php:45 (DeviceSubscription::updateOrCreate), table from database/migrations/2026_12_11_100954_create_device_subscriptions_table.php:11",
+      "ephemeral_target": false
+    },
+    {
+      "what": "alert dispatch log",
+      "where_stored": "database",
+      "evidence": "app/Models/AlertDispatch.php:9 table alert_dispatches; migration 2026_12_11_100955",
+      "ephemeral_target": false
+    },
+    {
+      "what": "family preparedness passport (Siaga keluarga)",
+      "where_stored": "browser",
+      "evidence": "resources/js/passport/index.js:9 (IndexedDB, per-device by design)",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "MySQL (DB_CONNECTION=mysql .env.example:21), Eloquent",
+    "query_evidence": [
+      "app/Http/Controllers/Api/V1/DeviceSubscriptionController.php:37 DeviceSubscription::find",
+      "app/Services/Magma/MagmaSyncService.php:868 Volcano::all()",
+      "app/Services/Alerts/DrillService.php:54 DeviceSubscription::query()"
+    ],
+    "schema_evidence": [
+      "models app/Models/*.php set $table: volcanoes, hazard_events, weather_snapshots, villages_kemendagri, device_subscriptions, alert_dispatches, upstream_tokens",
+      "each has Schema::create in database/migrations/2026_12_11_10094x-10095x_*.php:11"
+    ],
+    "migrations": [
+      "database/migrations/2026_12_11_100949_create_upstream_tokens_table.php",
+      "2026_12_11_100950_create_volcanoes_table.php",
+      "2026_12_11_100951_create_hazard_events_table.php",
+      "2026_12_11_100952_create_weather_snapshots_table.php",
+      "2026_12_11_100953_create_villages_kemendagri_table.php",
+      "2026_12_11_100954_create_device_subscriptions_table.php",
+      "2026_12_11_100955_create_alert_dispatches_table.php",
+      "2026_12_11_160929_add_payload_to_alert_dispatches_table.php",
+      "2026_12_12_000000_add_access_token_hash_to_device_subscriptions_table.php",
+      "2026_12_13_000000_add_origin_to_hazard_tables.php",
+      "2026_12_14_000000_add_accepts_drills_to_device_subscriptions_table.php"
+    ]
+  },
+  "status_data_literals": [
+    {
+      "file": "database/data/volcano_reference.json",
+      "line": 1,
+      "what": "69 volcanoes: code, smithsonian_id, name, province, regency, lat, lon, elevation_m, timezone; no level/status field",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "app/Services/Magma/MagmaSyncService.php:860-882 seeds reference rows with activity_level null and status_label 'Tingkat belum diketahui'; levels only from official reports"
+    },
+    {
+      "file": "config/kewaspadaan.php",
+      "line": 8,
+      "what": "definitions of levels I-IV (Permen ESDM 15/2011), not per-volcano status",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "static reference text"
+    }
+  ],
+  "cpd": {
+    "summary_line": "72_HuwaizaRafi25__raksa: files=134 measured_lines=13493 duplications=5 dup_lines=147 dup_pct=1.1",
+    "dup_pct": 1.1,
+    "top": [
+      "php lines=15 tokens=124 x3: app/Services/Magma/MagmaSyncService.php:192; :283; :480",
+      "php lines=19 tokens=140 x2: app/Services/Magma/MagmaSyncService.php:192; :480"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "Esri ArcGIS Online (World Imagery tiles)",
+      "used_at": "resources/js/maps/basemap.js:38",
+      "required": false,
+      "optional_evidence": "",
+      "alt_in_code": "resources/js/maps/basemap.js:36-41 layer switcher BASEMAPS offers raksa (OpenFreeMap vector, basemap.js:69), osm (tile.openstreetmap.org, :39) and kontur (OpenTopoMap, :40); default mode is 'raksa' (basemap.js:117)",
+      "alt_stated": "README.md:642",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "app/Providers/AppServiceProvider.php:19-22 boot() empty; bootstrap/app.php has no config checks; config/raksa.php only reads env with defaults"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "app/Services/Magma/MagmaClient.php:20-27 baseUrl/publicBaseUrl, all /api/v2 and /api/public endpoints (lines 33-300)",
+      "app/Services/Magma/MagmaTokenManager.php:89-99 login /api/login/stakeholder",
+      "app/Services/Magma/OfficialTileStore.php:45,144 public WMS tiles (ignored: tiles)"
+    ],
+    "single_module": "app/Services/Magma/ (MagmaClient + MagmaTokenManager); HTTP transport through generic app/Services/Upstream/ResilientUpstreamProxy.php:97-119 (also used for BMKG/Open-Meteo), which receives URLs built in MagmaClient",
+    "outside_calls": []
+  },
+  "pipelines": [
+    {
+      "file": ".github/workflows/tests.yml",
+      "steps": [
+        "checkout",
+        "setup-php",
+        "setup-node",
+        "composer install",
+        "npm ci",
+        "npm test",
+        "npm run build",
+        "php artisan test"
+      ],
+      "builds_or_deploys": false
+    }
+  ],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "no Sentry/OTel/Prometheus/Bugsnag in composer.json, package.json, app/, config/, bootstrap/; only /up health route (bootstrap/app.php:14)"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Records (device subscriptions) stored in MySQL via Eloquent: app/Http/Controllers/Api/V1/DeviceSubscriptionController.php:45 updateOrCreate; deploy target unknown and storage is not in-memory, so K1 cannot be yes (R11). Passport data is per-device IndexedDB (resources/js/passport/index.js:9)."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Every model table (app/Models/*.php $table: volcanoes, hazard_events, weather_snapshots, villages_kemendagri, device_subscriptions, alert_dispatches, upstream_tokens) has Schema::create in database/migrations/2026_12_11_100949..100955_*.php:11; no DB::table raw use."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): database/data/volcano_reference.json has no level/status fields (keys: code, smithsonian_id, name, province, regency, lat, lon, elevation_m, timezone); MagmaSyncService.php:876-879 inserts activity_level null / 'Tingkat belum diketahui'. Grep for level literals: only home.blade.php:14 map-legend icon 'III' (symbol key) and edukasi.blade.php:51 educational level cards; DatabaseSeeder.php:17 seeds only villages."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: files=134 measured_lines=13493 duplications=5 dup_lines=147 dup_pct=1.1 (< 2.0). Top: MagmaSyncService.php:192/:283/:480 (own code)."
+    },
+    "K5": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Only proprietary family: Esri World Imagery resources/js/maps/basemap.js:38, an optional entry in BASEMAPS switcher; default mode 'raksa' (basemap.js:117), OSM :39 and OpenTopoMap :40 wired; README.md:642 names the open alternatives. LLM is configurable OpenAI-compatible endpoint (config/raksa.php:47-50). pusher-js is client for self-hosted Reverb (.env.example:36 BROADCAST_CONNECTION=reverb). Grep for other proprietary hosts (mapbox, maptiler, carto, googleapis, firebase, onesignal, twilio, telegram, gemini, openai, recaptcha, openweathermap...) in app/config/resources/js/routes/manifests: only config/broadcasting.php:56 pusher.com (unused default driver block)."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): find for *compose*, Dockerfile*, *.yml/*.yaml, Procfile (excl. vendor/node_modules): only .github/workflows/tests.yml; no compose/k8s/Helm file; app uses MySQL server (.env.example DB_CONNECTION=mysql)."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "Own versioned Laravel migrations for all app tables: database/migrations/2026_12_11_100950_create_volcanoes_table.php:11, 2026_12_11_100954_create_device_subscriptions_table.php:11, plus later alter migrations 2026_12_12_000000_add_access_token_hash_to_device_subscriptions_table.php, 2026_12_13_000000_add_origin_to_hazard_tables.php (11 own migrations beyond framework defaults)."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): app/Providers/AppServiceProvider.php:19-22 boot() empty (only provider); bootstrap/app.php:8-20 no config check; config/raksa.php reads env() with defaults; no throw/abort/exit in config/, bootstrap/, app/Providers/."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA API calls in app/Services/Magma/: MagmaClient.php:20-27 (baseUrl/publicBaseUrl), endpoints :35-186 ff.; login MagmaTokenManager.php:89-94 (R4: same module folder). Grep of Http:: users in app/: DrillService.php:60 (RAKSA_DRILL_URL, team simulation feed, config/raksa.php:8, not MAGMA), BmkgWarnings.php:47 (BMKG), GroundedExplainerService.php:127 / QuestionReader.php:264 (LLM), OfficialTileStore.php:144 (public WMS, ignored R3), ResilientUpstreamProxy.php:97 (generic transport receiving URLs from MagmaClient). No resources/js or routes call to esdm/api/v2/api/public. Other esdm hits are link strings (SitrepController.php:98, ChatResponder.php:88)."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": ".github/workflows/tests.yml:1 comment 'Hanya menguji. Tidak melakukan deployment.'; runs npm run build but no artifact upload, release or deploy step."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config (find)."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OpenTelemetry/Prometheus/Bugsnag in composer.json, package.json or app/config/bootstrap (grep); only health route /up."
+    }
+  },
+  "unlisted": [],
+  "flags": [
+    "PROPRIETARY",
+    "PARTIAL-SOURCE"
+  ],
+  "notes": [
+    "PROPRIETARY: Esri World Imagery (1 family, not counted: optional basemap, open alternatives wired in code).",
+    "PARTIAL-SOURCE: README.md:430-431 describes an Android app (Kotlin) and a Node mock MAGMA server that are not in the submitted repo; scored what is present.",
+    "DrillService.php:60 fetches config('raksa.drill_url') (RAKSA_DRILL_URL, team's simulation endpoint on its mock server, off by default) outside app/Services/Magma; it is not the MAGMA host nor the MAGMA base URL config, so not counted against S4.",
+    "MagmaClient.php:236-243 calls the public my-location endpoint directly with Http::pool (still inside MagmaClient).",
+    "Deploy target unknown (no deploy config); K1 not affected since data is in MySQL.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. No item changed: all six re-verified under rulings R1-R16."
+  ]
+}

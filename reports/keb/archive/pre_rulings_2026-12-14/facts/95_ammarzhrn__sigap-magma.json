@@ -1,0 +1,51 @@
+{
+  "team": "Tim Hore", "folder": "95_ammarzhrn__sigap-magma", "row_original": 95, "live_row": 94,
+  "commit": "0568ac8 2026-12-14 00:29:02 +0700",
+  "parts": [{"path": ".", "stack": "Next.js 16 (TypeScript, React 19, Leaflet) with route handlers", "role": "fullstack", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "no vercel.json/Dockerfile/compose or other deploy config in repo; only next.config.ts (headers/rewrites). README and code mention sigapmagma.vercel.app (src/app/layout.tsx:25) but no config file"}],
+  "user_state": [
+    {"what": "watchlist of locations", "where_stored": "browser", "evidence": "src/components/ui/FloatingCard.tsx:95,1309 (localStorage)", "ephemeral_target": false},
+    {"what": "location preference", "where_stored": "browser", "evidence": "src/app/page.tsx:55,76 (localStorage)", "ephemeral_target": false},
+    {"what": "hazards snapshot (cache)", "where_stored": "browser", "evidence": "src/app/page.tsx:258,290", "ephemeral_target": false},
+    {"what": "MAGMA token cache (token, not user data)", "where_stored": "local-file", "evidence": "src/lib/magmaClient.ts:14,78 (os.tmpdir() file); token cache is never K1", "ephemeral_target": false}
+  ],
+  "database": {"used": false, "engine": "", "query_evidence": [], "schema_evidence": [], "migrations": [], "note": "grep for prisma/supabase/mongo/sqlite/SQL in src: none; data comes from MAGMA, BMKG, USGS, OSRM"},
+  "status_data_literals": [],
+  "status_data_note": "Severity strings in src/lib/magmaAdapter.ts:97-101, src/components/ui/uiShared.ts:28-42 are mappings/labels, not per-volcano status values; src/data/education.ts:43 is educational text describing the 4 levels. No volcano list with level/status literals found.",
+  "cpd": {"summary_line": "95_ammarzhrn__sigap-magma: files=41 measured_lines=14349 duplications=2 dup_lines=56 dup_pct=0.4", "dup_pct": 0.4, "top": ["typescript lines=16 tokens=125 x2: src/lib/hazardsServer.ts:37; src/lib/magmaAdapter.ts:16", "typescript lines=12 tokens=108 x2: src/app/api/magma/press-release/route.ts:28; src/app/api/magma/volcano-live/route.ts:27"], "vendored_or_generated_in_top": []},
+  "proprietary": [
+    {"family": "Esri/ArcGIS (World_Street_Map tiles for OG image)", "used_at": "src/app/api/og/route.tsx:138", "required": false, "optional_evidence": "", "alt_in_code": "src/app/api/og/route.tsx:137-160 candidate loop falls back to tile.openstreetmap.org (:139) when the Esri tile fails", "alt_stated": "", "approval_claimed": "", "counted": false}
+  ],
+  "proprietary_note": "Interactive map basemaps are OSM, OpenTopoMap and EOX Sentinel-2 cloudless (src/components/map/MapView.tsx:55,62,69; open data, CC-BY attribution) - not counted. maps.google.com link (FloatingCard.tsx:159) and wa.me/api.whatsapp.com share links (FloatingCard.tsx:349, mapSnapshot.ts:45) are plain share URLs, not runtime API calls. next/font/google = font, not counted. OSRM public server (src/app/api/route/route.ts:7) is open source.",
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": false, "evidence": "Credential checks only at request time: src/lib/magmaClient.ts:137-139 (inside requestNewToken), src/lib/magmaAdapter.ts:550; next.config.ts has no env validation; no instrumentation file"},
+  "magma_client": {
+    "magma_call_sites": ["src/lib/magmaClient.ts:118 (fetchWithTimeout), :152-175 login, :245 magmaFetchPublic, :276 magmaFetchAuth", "used by src/lib/magmaAdapter.ts:554-622 and src/app/api/magma/{dashboard,volcano-detail,my-location,archives,press-release,areas,volcano-live}/route.ts", "src/app/api/magma/wms/route.ts:32,82"],
+    "single_module": "src/lib/magmaClient.ts",
+    "outside_calls": ["src/app/api/magma/wms/route.ts:4,32,82 - own server-side fetch to `${MAGMA_API_BASE_URL}/api/public/geohazard/map-layer/wms` (GetMap and GetFeatureInfo) with Bearer token, re-declaring DEFAULT_BASE_URL instead of using the client module"]
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "grep sentry/opentelemetry/prometheus/instrumentation in src and config: none"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "User data (watchlist, location pref) is per-device in browser localStorage (src/components/ui/FloatingCard.tsx:95,1309; src/app/page.tsx:55,76). Server keeps only a MAGMA token cache in a tmp file (src/lib/magmaClient.ts:14,78) and client-side caches (src/hooks/useHazardVisuals.ts:17-21), which are never K1."},
+    "K2": {"result": "N/A", "evidence": "No database used (no SQL/ORM/Supabase/Mongo in src)."},
+    "K3": {"result": "no", "evidence": "No volcano status/level literals in data/constants; status comes from MAGMA via src/lib/magmaAdapter.ts:554 (/api/v2/volcano/var) mapped at :97-101. src/data/education.ts:43 is educational text."},
+    "K4": {"result": "no", "evidence": "CPD: files=41 measured_lines=14349 duplications=2 dup_lines=56 dup_pct=0.4 (< 2%). Top: hazardsServer.ts:37 / magmaAdapter.ts:16 (16 lines)."},
+    "K5": {"result": "no", "evidence": "Only proprietary component: Esri ArcGIS tiles in src/app/api/og/route.tsx:138, with OSM fallback wired in the same candidate loop (:139, :145-160). Not counted."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No compose/k8s/Dockerfile in repo (ls of root)."},
+    "S2": {"result": "no", "evidence": "No database, no migrations."},
+    "S3": {"result": "no", "evidence": "No startup validation; credential checks run only inside request paths (src/lib/magmaClient.ts:137-139, src/lib/magmaAdapter.ts:550)."},
+    "S4": {"result": "no", "evidence": "src/lib/magmaClient.ts is the MAGMA client used by magmaAdapter and 7 route files, but src/app/api/magma/wms/route.ts:32,82 makes its own server-side fetch to the configured MAGMA base URL (/api/public/geohazard/map-layer/wms, GetMap + GetFeatureInfo, with Bearer token at :63-69). This is a server API call, not a tile URL in a map layer, so not ignored."},
+    "S5": {"result": "no", "evidence": "No .github/workflows or other CI file."},
+    "S6": {"result": "no", "evidence": "No dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No Sentry/OpenTelemetry/Prometheus init found."}
+  },
+  "unlisted": [],
+  "flags": ["PROPRIETARY"],
+  "notes": [
+    "BORDERLINE-S4-ASSET: the only MAGMA call outside src/lib/magmaClient.ts is a server-side WMS proxy (src/app/api/magma/wms/route.ts:82) to /api/public/geohazard/map-layer/wms (tiles + GetFeatureInfo). If a server WMS proxy is ruled as a tile/asset fetch to be ignored, S4 becomes yes (score 6).",
+    "Deploy target unknown (no deploy config); does not affect K1 since no user data is stored server-side."
+  ]
+}

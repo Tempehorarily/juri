@@ -1,0 +1,67 @@
+{
+  "team": "Spectra",
+  "folder": "92_Yvetial__Kaldera",
+  "row_original": 92,
+  "live_row": 91,
+  "commit": "55d1aa6 2026-12-13 23:52:43 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python / Flask 3 / Flask-SQLAlchemy / APScheduler / pywebpush", "role": "backend", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "no Dockerfile, compose, Procfile or platform config in repo; run.py:16 create_app, docs mention gunicorn/Caddy only in text"},
+    {"path": "frontend", "stack": "React 19 / Vite / TypeScript / MapLibre PWA", "role": "frontend", "server_side": false, "deploy_target": "unknown", "deploy_evidence": "no vercel.json/netlify.toml/firebase.json; frontend/vite.config.ts only"}
+  ],
+  "user_state": [
+    {"what": "hike plans, check-ins, SOS events, hiker accounts, hike records, push subscriptions, manager users", "where_stored": "database", "evidence": "backend/app/models.py:247 HikePlan, :274 Checkin, :291 SosEvent, :319 HikerAccount, :338 HikeRecord, :368 PushSubscription; backend/app/config.py:62-64 DATABASE_URL (default SQLite file)", "ephemeral_target": false},
+    {"what": "notification retry counter per plan (not user data)", "where_stored": "memory", "evidence": "backend/app/plans/overdue.py:24 _attempts dict, :95 increment (counter, never K1)", "ephemeral_target": false},
+    {"what": "analysis response cache (not user data)", "where_stored": "memory", "evidence": "backend/app/api/analysis.py:39 CACHE", "ephemeral_target": false}
+  ],
+  "database": {
+    "used": true,
+    "engine": "SQLAlchemy (DATABASE_URL; SQLite default)",
+    "query_evidence": ["backend/app/models.py:37-378 db.Model tables used by api/plans/push modules"],
+    "schema_evidence": ["backend/app/models.py:38-378 __tablename__ definitions for all 19 tables", "backend/app/__init__.py:304-308 db.create_all at start when AUTO_CREATE_DB", "backend/app/cli.py:42-46 init-db command runs db.create_all"],
+    "migrations": []
+  },
+  "status_data_literals": [
+    {"file": "frontend/src/lib/status.ts", "line": 19, "what": "level-number to label/color map (1 Normal .. 4 Awas)", "shown_as_current": false, "fetch_overrides": true, "evidence": "lookup table only; the level comes from the API"},
+    {"file": "backend/tests/fixtures/magma/*.json", "line": 0, "what": "MAGMA response fixtures served in MAGMA_MODE=mock", "shown_as_current": false, "fetch_overrides": true, "evidence": "backend/app/magma/client.py:339-340 mock only in mock mode, live mode fetches MAGMA at :356; backend/app/__init__.py:119-123 production refuses mock unless ALLOW_MOCK_IN_PRODUCTION; frontend home-page.tsx:216 shows 'Mode demo' vs 'Data langsung'"}
+  ],
+  "cpd": {
+    "summary_line": "92_Yvetial__Kaldera: files=193 measured_lines=31100 duplications=3 dup_lines=78 dup_pct=0.3",
+    "dup_pct": 0.3,
+    "top": ["python 17 lines x2: backend/app/api/geo.py:45; backend/app/api/geo.py:78", "typescript 12 lines x2: frontend/src/lib/share-card.ts:73; frontend/src/offline/sync.ts:142", "python 10 lines x2: backend/app/cli.py:202; backend/app/trails/seed.py:259"],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": true, "evidence": "backend/app/__init__.py:56 create_app calls _validate_config; :109-110 raises on invalid MAGMA_MODE; :112-133 production raises on weak/default SECRET_KEY, mock mode, AUTO_CREATE_DB, FORCE_HTTPS without proxy hops; :140-148 raises in production when MAGMA_APP_ID/MAGMA_SECRET_KEY missing in live mode; :297-298 raises when WEATHER_ENABLED and rules file missing"},
+  "magma_client": {
+    "magma_call_sites": ["backend/app/magma/client.py:204 login (base_url + LOGIN_PATH)", "backend/app/magma/client.py:356-358 _request (base_url + path)"],
+    "single_module": "backend/app/magma/client.py (MagmaClient), obtained via backend/app/utils.py:116-122 get_magma_client; used by backend/app/magma/poller.py:44 and backend/app/api/health.py:48",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "no Sentry/OpenTelemetry/Prometheus in requirements.txt or frontend/package.json dependencies; grep for sentry returned nothing"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "User data (plans, check-ins, SOS, accounts, hike records, push subscriptions) is in SQLAlchemy tables, backend/app/models.py:247-378, DB via DATABASE_URL backend/app/config.py:62. Deploy target unknown, so a SQLite file does not make K1. Module-level dicts are a retry counter (plans/overdue.py:24) and a cache (api/analysis.py:39), never K1."},
+    "K2": {"result": "no", "evidence": "ORM models define every table: backend/app/models.py:37-378 (__tablename__ at :38..:378); created by db.create_all backend/app/__init__.py:308 and cli.py:46 init-db."},
+    "K3": {"result": "no", "evidence": "frontend/src/lib/status.ts:19-60 is only a level-to-label map. MAGMA fixtures are served only in MAGMA_MODE=mock (backend/app/magma/client.py:339-340); live mode fetches MAGMA (client.py:356), production refuses mock unless explicitly allowed (backend/app/__init__.py:119-123), home page labels 'Mode demo' (frontend/src/pages/home-page.tsx:216). No volcano status literal in backend/data/trails/catalog.json."},
+    "K4": {"result": "no", "evidence": "92_Yvetial__Kaldera: files=193 measured_lines=31100 duplications=3 dup_lines=78 dup_pct=0.3 (< 2%). Top: backend/app/api/geo.py:45 / :78 (17 lines), own code."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component. Maps: MapLibre with OpenFreeMap/OSM tiles (frontend/src/maps/styles.ts:7-13), MapLibre demo terrain tiles (styles.ts:246). Terrain: DEMNAS BIG (government, backend/app/api/terrain.py:29-31) and AWS open Terrain Tiles fallback (terrain.py:33, open data). Push: standard Web Push/VAPID via pywebpush (requirements.txt, backend/app/push/sender.py); fcm.googleapis.com only as a browser push-service host allowlist (backend/app/security/validators.py:187). Weather: BMKG and Open-Meteo (open). Email: SMTP with configurable host (config.py:149). No LLM, Firebase SDK, Google Maps, Sentry or similar in manifests."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No docker-compose/k8s/Helm file in the repo (find for compose/Dockerfile/*.yml returned only config/weather_rules.yaml)."},
+    "S2": {"result": "no", "evidence": "No migration files (no alembic/Flask-Migrate in requirements.txt); schema only via db.create_all (backend/app/__init__.py:308, backend/app/cli.py:46). README.md:686 notes schema changes need init-db."},
+    "S3": {"result": "yes", "evidence": "backend/app/__init__.py:56 create_app runs _validate_config at startup; :140-148 raises RuntimeError with message when MAGMA_APP_ID/MAGMA_SECRET_KEY are missing in production live mode; :112-118 raises on default/weak SECRET_KEY in production; :109-110 raises on invalid MAGMA_MODE."},
+    "S4": {"result": "yes", "evidence": "All own MAGMA HTTP calls are in backend/app/magma/client.py (:204 login, :356-358 _request). Other modules use get_magma_client (backend/app/utils.py:116-122; magma/poller.py:44; api/health.py:48). grep for esdm.go.id in own code: only config.py:76 (base URL default) and a help link frontend/src/pages/help-page.tsx:142 (not a call). tools/*.py call Open-Meteo, Overpass, Wikipedia, not MAGMA."},
+    "S5": {"result": "no", "evidence": "No .github/workflows or other CI file in the repo."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No metrics/tracing/error-tracking init; only logging (backend/app/__init__.py:164-172) and a health route (api/health.py), which do not count."}
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "BORDERLINE-S2-SINGLE: the only schema creation is db.create_all from ORM models (backend/app/__init__.py:308, cli.py:46 init-db), no migration files; S2 = no under current wording.",
+    "Deploy target unknown: docs mention gunicorn behind Caddy, but no deploy config file is in the repo.",
+    "Frontend Vue/Svelte not applicable; CPD measured TS/TSX and Python."
+  ]
+}

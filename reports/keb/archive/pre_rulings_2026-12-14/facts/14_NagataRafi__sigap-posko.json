@@ -1,0 +1,227 @@
+{
+  "team": "Sigap-Posko",
+  "folder": "14_NagataRafi__sigap-posko",
+  "row_original": 14,
+  "commit": "7baeb95 2026-12-13 14:12:30 +0700",
+  "parts": [
+    {
+      "path": "server",
+      "stack": "Python 3.12 FastAPI + SQLAlchemy async + Alembic (PostGIS)",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "docker compose (server + postgis db, named volumes)",
+      "deploy_evidence": "docker-compose.yml:1-55, server/Dockerfile"
+    },
+    {
+      "path": "app",
+      "stack": "Flutter (web, Android, iOS)",
+      "role": "frontend",
+      "server_side": false,
+      "deploy_target": "Cloudflare Pages / GitHub Pages (web), GitHub Release APK",
+      "deploy_evidence": ".github/workflows/deploy-web.yml, .github/workflows/release-android.yml"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "users, assembly points, reports, posko, logistics, shifts, validator requests/scopes, validation logs",
+      "where_stored": "database",
+      "evidence": "server/app/models/*.py (__tablename__), server/app/api/v1/validator.py:139 session.add",
+      "ephemeral_target": false
+    },
+    {
+      "what": "uploaded point photos",
+      "where_stored": "local-file",
+      "evidence": "server/app/api/v1/points.py:476-478 write_bytes to settings.upload_dir; docker-compose.yml:38 volume sigap_uploads:/app/uploads",
+      "ephemeral_target": false
+    },
+    {
+      "what": "MAGMA token and snapshot JSON (cache/token, not user data)",
+      "where_stored": "local-file",
+      "evidence": "server/app/services/magma_store.py:86,119",
+      "ephemeral_target": false
+    },
+    {
+      "what": "auth token / offline home cache on device",
+      "where_stored": "device",
+      "evidence": "app/lib/core/network/offline_home_cache.dart",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL + PostGIS",
+    "query_evidence": [
+      "server/app/api/v1/validator.py:47 select(ValidatorScope...)",
+      "server/app/api/v1/validator.py:87 session.execute(... AssemblyPoint ...)"
+    ],
+    "schema_evidence": [
+      "server/app/models/*.py define 11 tables",
+      "server/migrations/versions/0001_initial_schema.py:67-319 create_table users, assembly_points, point_photos, validation_logs, posko, posko_logistics, posko_shifts, magma_sync_log",
+      "server/migrations/versions/0002_contract_v2.py:66-136 create_table validator_scope, validator_requests, point_reports"
+    ],
+    "migrations": [
+      "server/migrations/versions/0001_initial_schema.py",
+      "server/migrations/versions/0002_contract_v2.py"
+    ]
+  },
+  "status_data_literals": [
+    {
+      "file": "server/app/services/magma_client.py",
+      "line": 172,
+      "what": "MockMagmaClient sample 'Level III (Siaga)' Merapi, issued_at fixed 2026-12-08",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "raw_text prefixed '[DATA CONTOH]', is_sample=True, sample_label 'DATA CONTOH — bukan data live MAGMA Indonesia' (magma_client.py:140,179-180); MAGMA_MODE=real selects RealMagmaClient (magma_client.py:751-764)"
+    },
+    {
+      "file": "app/lib/features/magma_status/data/mock_magma_repository.dart",
+      "line": 24,
+      "what": "Mock Merapi Level III (Siaga), Semeru Level II (Waspada)",
+      "shown_as_current": false,
+      "fetch_overrides": true,
+      "evidence": "isSample:true, sampleLabel 'Data contoh' (lines 31-32,48-49); label rendered on home card beranda_screen.dart:336-348; USE_MOCK default true (app_config.dart:18-21) but all release/deploy workflows build with USE_MOCK=false default (deploy-web.yml, release-android.yml), real path remote_magma_repository.dart"
+    }
+  ],
+  "cpd": {
+    "summary_line": "14_NagataRafi__sigap-posko: files=122 measured_lines=16706 duplications=3 dup_lines=76 dup_pct=0.5",
+    "dup_pct": 0.5,
+    "top": [
+      "dart 13 lines x2: app/lib/features/points/data/remote_points_repository.dart:271; app/lib/features/validator/data/remote_validator_repository.dart:28",
+      "dart 13 lines x2: app/lib/core/network/offline_home_cache.dart:180; :288",
+      "python 12 lines x2: server/app/models/validator_request.py:23; server/app/models/validator_scope.py:18"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {
+    "path": "docker-compose.yml",
+    "services": [
+      "db (postgis/postgis:16-3.4)",
+      "server (./server Dockerfile)"
+    ],
+    "covers_all_server_parts": true
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "server/app/core/config.py:10-77 pydantic BaseSettings but every field has a default (database_url, jwt_secret_key, magma_* empty strings); no required field, no startup check in app/main.py:11-38. Missing MAGMA credentials are only checked at request time in magma_client.py:445."
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "server/app/services/magma_client.py:403 (WAF warmup vsi.esdm.go.id), :452 login, :592/:620 status"
+    ],
+    "single_module": "server/app/services/magma_client.py (RealMagmaClient); admin.py:236-249 only constructs RealMagmaClient and calls client.fetch_status()",
+    "outside_calls": []
+  },
+  "pipelines": [
+    {
+      "file": ".github/workflows/deploy-web.yml",
+      "steps": [
+        "flutter build web",
+        "upload-artifact sigap-posko-web-dist",
+        "cloudflare/wrangler-action pages deploy",
+        "actions/deploy-pages"
+      ],
+      "builds_or_deploys": true
+    },
+    {
+      "file": ".github/workflows/release-android.yml",
+      "steps": [
+        "flutter build apk --release",
+        "softprops/action-gh-release"
+      ],
+      "builds_or_deploys": true
+    },
+    {
+      "file": ".github/workflows/build-ios-unsigned.yml",
+      "steps": [
+        "flutter build ios --no-codesign",
+        "upload-artifact IPA"
+      ],
+      "builds_or_deploys": true
+    },
+    {
+      "file": ".github/workflows/server-ci.yml",
+      "steps": [
+        "ruff",
+        "pytest",
+        "pip-audit"
+      ],
+      "builds_or_deploys": false
+    },
+    {
+      "file": ".github/workflows/app-ci.yml",
+      "steps": [
+        "flutter analyze",
+        "flutter test",
+        "osv-scanner"
+      ],
+      "builds_or_deploys": false
+    }
+  ],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "grep sentry|opentelemetry|prometheus|crashlytics in server/app, app/lib, requirements.txt, pubspec.yaml: no hits"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "User data in PostgreSQL via SQLAlchemy models (server/app/models/*.py, validator.py:139 session.add). Photos written to upload_dir (points.py:476-478) which compose mounts as named volume sigap_uploads:/app/uploads (docker-compose.yml:38,53-55): persistent. Rate limiter/cache in memory are excluded."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "All 11 tables from models are created in Alembic migrations 0001_initial_schema.py:67-319 and 0002_contract_v2.py:66-136."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Status literals only in mock clients, labelled: server magma_client.py:140,172 '[DATA CONTOH]' + is_sample; app mock_magma_repository.dart:31-32 sampleLabel 'Data contoh' rendered on home card beranda_screen.dart:336-348. Real fetch replaces them (MAGMA_MODE=real -> RealMagmaClient magma_client.py:751-764; USE_MOCK=false in deploy-web.yml/release-android.yml -> remote_magma_repository.dart). Note: default modes are mock (config.py:39, app_config.dart:18-21), labelled."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: files=122 measured_lines=16706 duplications=3 dup_lines=76 dup_pct=0.5 (< 2.0). Top: remote_points_repository.dart:271 / remote_validator_repository.dart:28 (13 lines), own code."
+    },
+    "K5": {
+      "result": "N/A",
+      "evidence": "No proprietary runtime component: map tiles OSM (osm_map_widget.dart:98), MAGMA WMS public, routing OSRM default / ORS (open source) via configurable routing_base_url (config.py:58-60). Cloudflare/GitHub Pages = hosting only. pubspec.yaml and requirements.txt have no Firebase/Google Maps/Mapbox/LLM/push SDK."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "yes",
+      "evidence": "docker-compose.yml:1-55 services db (postgis) and server (build ./server) cover the only server-side part and its database."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "Alembic migrations server/migrations/versions/0001_initial_schema.py:67 (first of 8 create_table) and server/migrations/versions/0002_contract_v2.py:66 (3 create_table) cover all tables used by the app."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "config.py:10-77 all settings have defaults; no required field or startup check (main.py:11-38). MAGMA credential check only per request (magma_client.py:445)."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "All own MAGMA HTTP calls in server/app/services/magma_client.py (:403 warmup, :452 login, :592/:620 status). admin.py:236-249 uses RealMagmaClient.fetch_status(). Flutter only references the public WMS URL (app_config.dart:15), ignored. No other own file calls MAGMA hosts."
+    },
+    "S5": {
+      "result": "yes",
+      "evidence": ".github/workflows/deploy-web.yml:69 flutter build web, :76 upload-artifact, :94 cloudflare/wrangler-action pages deploy; also release-android.yml builds APK and publishes a GitHub Release."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": ".github contains only workflows/; no dependabot.yml or renovate config anywhere."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/OpenTelemetry/Prometheus/Crashlytics init in server/app or app/lib; only logging and health route."
+    }
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "Server default MAGMA_MODE=mock (config.py:39, .env.example:29) and Flutter default USE_MOCK=true; both mock paths are labelled as sample data. README.md:5 still says skeleton status.",
+    "Server production deploy target only shown by docker-compose.yml; no PaaS config."
+  ]
+}

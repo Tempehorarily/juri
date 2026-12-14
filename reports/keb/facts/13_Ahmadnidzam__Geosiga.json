@@ -1,0 +1,236 @@
+{
+  "team": "Jos.js",
+  "folder": "13_Ahmadnidzam__Geosiga",
+  "row_original": 13,
+  "commit": "5bda8e5 2026-12-13 18:44:49 +0700",
+  "parts": [
+    {
+      "path": "server",
+      "stack": "PHP 8.3 / Laravel 13 (+ Blade, Vite)",
+      "role": "backend",
+      "server_side": true,
+      "deploy_target": "unknown",
+      "deploy_evidence": "no Dockerfile/compose/Procfile/platform config in repo; bootstrap/app.php:16 comment and docs/komponen-dan-lisensi.md:74 describe a VPS behind Cloudflare Tunnel + Nginx, but no deploy config file"
+    },
+    {
+      "path": "mobile",
+      "stack": "Flutter (Android)",
+      "role": "mobile",
+      "server_side": false,
+      "deploy_target": "Android APK (pengumpulan/geosiga.apk)",
+      "deploy_evidence": "mobile/pubspec.yaml, mobile/android/app/build.gradle.kts"
+    },
+    {
+      "path": "mobile/packages/geosiga_map",
+      "stack": "Flutter package (flutter_map)",
+      "role": "other",
+      "server_side": false,
+      "deploy_target": "bundled in mobile app",
+      "deploy_evidence": "mobile/pubspec.yaml geosiga_map: path: packages/geosiga_map"
+    },
+    {
+      "path": "tools",
+      "stack": "Python scripts (offline asset building; build_magelang.py also invoked by AreaPack)",
+      "role": "other",
+      "server_side": true,
+      "deploy_target": "runs on the server host / dev machine",
+      "deploy_evidence": "server/app/Services/Hazard/AreaPack.php:73-80"
+    }
+  ],
+  "user_state": [
+    {
+      "what": "device registrations, FCM tokens, locations",
+      "where_stored": "database",
+      "evidence": "server/app/Http/Controllers/Api/DeviceController.php:37 Device::create; migration 2026_12_11_000003_create_citizen_tables.php:13",
+      "ephemeral_target": false
+    },
+    {
+      "what": "consent records, phone verifications, help requests",
+      "where_stored": "database",
+      "evidence": "server/app/Http/Controllers/Api/DeviceController.php:164 ConsentRecord::create; create_citizen_tables.php:30,39,50",
+      "ephemeral_target": false
+    },
+    {
+      "what": "pemda assembly points and local guides",
+      "where_stored": "database",
+      "evidence": "server/app/Http/Controllers/Pemda/AssemblyPointController.php:27; LocalGuideController.php:28; create_pemda_tables.php:27,38",
+      "ephemeral_target": false
+    },
+    {
+      "what": "education material uploads (files)",
+      "where_stored": "local-file",
+      "evidence": "server/app/Http/Controllers/Pemda/EducationController.php:81 $file->store('edukasi','local'); metadata in education_materials table",
+      "ephemeral_target": false
+    },
+    {
+      "what": "user settings / device session token on phone",
+      "where_stored": "device",
+      "evidence": "mobile/lib/core/device_session.dart:1,11 SharedPreferences",
+      "ephemeral_target": false
+    }
+  ],
+  "database": {
+    "used": true,
+    "engine": "MySQL/MariaDB via Laravel (server/.env.example:23 DB_CONNECTION=mysql)",
+    "query_evidence": [
+      "server/app/Http/Controllers/Api/DeviceController.php:37",
+      "server/app/Http/Controllers/LandingController.php:23 VolcanoStatus::orderByDesc",
+      "server/app/Jobs/SendAlertPush.php:24 HazardAlert::find"
+    ],
+    "schema_evidence": [
+      "server/database/migrations/2026_12_11_000001_create_hazard_tables.php:12,20,30,52",
+      "2026_12_11_000002_create_guidance_templates_table.php:13",
+      "2026_12_11_000003_create_citizen_tables.php:13,30,39,50,60",
+      "2026_12_11_000004_create_pemda_tables.php:12,27,38",
+      "2026_12_11_000005_create_education_materials_table.php:12",
+      "2026_12_11_000006_add_content_to_news_items.php"
+    ],
+    "migrations": [
+      "server/database/migrations/2026_12_11_000001..000006 (own)",
+      "0001_01_01_00000x users/cache/jobs (framework default)"
+    ]
+  },
+  "status_data_literals": [
+    {
+      "file": "server/database/data/volcanoes.json",
+      "line": 1,
+      "what": "summit coordinates only (name -> [lat,lng]), no status/level",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "Volcanoes.php:5-7 used only to place markers; static reference data"
+    },
+    {
+      "file": "mobile/lib/features/map/national_map_page.dart",
+      "line": 481,
+      "what": "level legend labels Level I-IV",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "legend text, not a volcano's status"
+    },
+    {
+      "file": "server/resources/views/components/phone.blade.php",
+      "line": 2,
+      "what": "drawn app mockup on landing page",
+      "shown_as_current": false,
+      "fetch_overrides": false,
+      "evidence": "labelled SIMULASI (line 6), no volcano level shown; real statuses come from VolcanoStatus table (LandingController.php:23) filled by MAGMA fetch"
+    }
+  ],
+  "cpd": {
+    "summary_line": "13_Ahmadnidzam__Geosiga: files=137 measured_lines=13909 duplications=0 dup_lines=0 dup_pct=0.0 errors=dart:skipped1",
+    "dup_pct": 0.0,
+    "top": [],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [
+    {
+      "family": "Firebase (Cloud Messaging)",
+      "used_at": "server/app/Services/Push/FcmPush.php:15-16; mobile/lib/core/push.dart:1-2,29",
+      "required": false,
+      "optional_evidence": "mobile/lib/core/push.dart:20-22,50-52 Firebase failure caught -> 'in-app polling only'; polling in mobile/lib/core/live_data.dart:50 (Timer.periodic 30 s); server SendAlertPush.php:46-49 logs failed sends, other features unaffected",
+      "alt_in_code": "PushChannel interface (server/app/Services/Push/PushChannel.php:6) + in-app polling fallback",
+      "alt_stated": "docs/komponen-dan-lisensi.md:70 names ntfy or UnifiedPush via PushChannel",
+      "approval_claimed": "",
+      "counted": false
+    },
+    {
+      "family": "z.ai (GLM LLM API)",
+      "used_at": "server/app/Services/Ai/ZaiClient.php:20-21",
+      "required": false,
+      "optional_evidence": "server/config/geosiga.php:26 GEOSIGA_AI_ENABLED default false; checked at AssistantController.php:24, GuidanceWriter.php:44, SummarizeNews.php:18",
+      "alt_in_code": "OpenAI-compatible API with configurable base URL (server/config/services.php ZAI_BASE_URL); offline llama.cpp model on phone (mobile pubspec llama_flutter_android)",
+      "alt_stated": "docs/komponen-dan-lisensi.md:71 templates, rule-based assistant, Qwen3.5-2B via llama.cpp",
+      "approval_claimed": "",
+      "counted": false
+    }
+  ],
+  "compose": {
+    "path": "",
+    "services": [],
+    "covers_all_server_parts": false
+  },
+  "config_validation": {
+    "found": false,
+    "evidence": "AppServiceProvider.php boot() empty (line 22-25); bootstrap/app.php has no env check; missing keys only throw inside use (ZaiClient.php:16, FcmPush.php:43, SmsGateway.php:15) - per-call, not startup"
+  },
+  "magma_client": {
+    "magma_call_sites": [
+      "server/app/Services/Magma/MagmaClient.php:150-152 (Http::baseUrl(config('magma.base_url'))), login :92-93"
+    ],
+    "single_module": "server/app/Services/Magma/MagmaClient.php (used by HazardFetcher.php:45)",
+    "outside_calls": []
+  },
+  "pipelines": [],
+  "dependency_bot": {
+    "found": false,
+    "path": ""
+  },
+  "monitoring": {
+    "found": false,
+    "evidence": "grep for sentry/crashlytics/opentelemetry/prometheus/glitchtip in server/app, server/config, composer.json, mobile/lib, pubspec.yaml, build.gradle.kts: none"
+  },
+  "mistakes_checked": {
+    "K1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Deploy target unknown (no deploy config in repo). Records stored in MySQL via Eloquent (DeviceController.php:37,164; AssemblyPointController.php:27; LocalGuideController.php:28). Uploads on local disk (EducationController.php:81) but unknown target -> only in-memory storage could make K1 yes; none found."
+    },
+    "K2": {
+      "result": "no",
+      "evidence": "Database used (DB_CONNECTION=mysql, .env.example:23); own migrations define every table used: hazard (000001), guidance_templates (000002), citizen (000003), pemda (000004), education_materials (000005)."
+    },
+    "K3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): No hard-coded volcano levels shown: 'Waspada' strings are nav/menu labels (mobile/lib/main.dart:318, home_page.dart:148, alerts_page.dart:46); drill_page.dart:28 is a labelled drill ('Latihan'); landing mockup server/resources/views/components/phone.blade.php:2,7 labelled SIMULASI with no level; volcanoes.json holds coordinates only; mobile/assets has no status data. live_data.dart:176 stored copies are cached real fetches."
+    },
+    "K4": {
+      "result": "no",
+      "evidence": "CPD: files=137 measured_lines=13909 duplications=0 dup_pct=0.0 (< 2%). No top duplications. Note: one Dart file (mobile/lib/features/route/route_page.dart) skipped by CPD lexer error; Blade templates outside the measure."
+    },
+    "K5": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): Firebase Cloud Messaging: optional in code (mobile/lib/core/push.dart:21-22 comment, :50-52 catch -> 'in-app polling only') and OSS alt named (docs/komponen-dan-lisensi.md:70 ntfy/UnifiedPush via PushChannel). z.ai: optional (server/config/geosiga.php:26 GEOSIGA_AI_ENABLED default false; AssistantController.php:24 returns 'unavailable'), OSS alt wired (llama.cpp Qwen, docs/komponen-dan-lisensi.md:71). Maps use OSM (mobile national_map_page.dart:48) and OpenFreeMap (server/resources/js/app.js:5). Grep for mapbox/arcgis/esri/carto/maptiler/google_maps/openai/twilio/pusher/sentry/supabase: no other proprietary runtime component."
+    }
+  },
+  "practices_checked": {
+    "S1": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): find for *compose*, Dockerfile*, k8s/Helm Chart.yaml under the repo: none (only server/composer.json/.lock). App uses MySQL server (server/.env.example:23) with no compose starting it."
+    },
+    "S2": {
+      "result": "yes",
+      "evidence": "Own versioned Laravel migrations for the app's tables: server/database/migrations/2026_12_11_000001_create_hazard_tables.php:12 through 2026_12_11_000006_add_content_to_news_items.php (besides framework defaults)."
+    },
+    "S3": {
+      "result": "no",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): server/app/Providers/AppServiceProvider.php:22-25 boot() empty; server/bootstrap/app.php:8-24 no env/config check; server/config/magma.php:6-9 plain env() reads with no validation; missing keys only fail at use (ZaiClient.php, FcmPush.php:42, SmsGateway.php) inside requests/jobs, not at startup."
+    },
+    "S4": {
+      "result": "yes",
+      "evidence": "Recheck 14 Dec 2026 (Toni rulings): All MAGMA API calls in server/app/Services/Magma/MagmaClient.php:150 (Http::baseUrl(config('magma.base_url'))), login :92-93; used by HazardFetcher.php:45. Only other MAGMA-host call is server/app/Services/Hazard/HazardMap.php:246 to the public WMS (server/config/geosiga.php:45 .../api/public/geohazard/map-layer/wms) -> ignored per R3. Mobile calls only own server (mobile/lib/core/geosiga_api.dart:31); tools/map-assets/build_magelang.py:74 calls Overpass, not MAGMA."
+    },
+    "S5": {
+      "result": "no",
+      "evidence": "No .github/ directory, no CI files in repo."
+    },
+    "S6": {
+      "result": "no",
+      "evidence": "No .github/dependabot.yml or renovate config."
+    },
+    "S7": {
+      "result": "no",
+      "evidence": "No Sentry/Crashlytics/OpenTelemetry/Prometheus init found in server or mobile code or manifests; only logging and /up health route."
+    }
+  },
+  "unlisted": [],
+  "flags": [
+    "PROPRIETARY"
+  ],
+  "notes": [
+    "Map facts (reports/facts) used only as a parts map.",
+    "SMS Gateway for Android (sms-gate.app) is Apache-2.0 and the URL is configurable (services.php SMS_GATEWAY_URL; SmsGateway.php:23): not a proprietary component.",
+    "Map tiles: OSM / OpenFreeMap / own bundled Magelang base map; Google Play Services is a platform SDK: not counted.",
+    "CPD skipped mobile/lib/features/route/route_page.dart (Dart lexer error on string interpolation with switch expression); a 778-line file left out of the K4 measure.",
+    "Deploy target unknown: no deploy config file; docs/comments mention a VPS behind Cloudflare Tunnel + Nginx.",
+    "Recheck 14 Dec 2026 under Toni's rulings R1-R16: changed none. No item changed; all six re-verified in code under the final rulings."
+  ]
+}

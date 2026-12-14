@@ -1,0 +1,79 @@
+{
+  "team": "Handaru ga mau jadi ketua",
+  "folder": "48_HandaruAs__GeoTemu",
+  "row_original": 48,
+  "live_row": 47,
+  "commit": "68c4ce7 2026-12-13 22:21:05 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Go (gin, GORM, Postgres)", "role": "backend", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "no deploy config in repo (no Dockerfile/compose/systemd unit); README.md:93 says 'VPS Ubuntu 24.04, nginx, Let's Encrypt, systemd' (claim only); backend/cmd/server/main.go:42 comment mentions Caddy on the same VPS"},
+    {"path": "frontend", "stack": "React 19 + Vite + Leaflet", "role": "frontend", "server_side": false, "deploy_target": "unknown", "deploy_evidence": "no deploy config"},
+    {"path": "ml", "stack": "Python FastAPI + scikit-learn", "role": "backend", "server_side": true, "deploy_target": "unknown", "deploy_evidence": "no deploy config; called by backend/internal/routing/routing.go:71-73 via GEOTEMU_ML_URL (default 127.0.0.1:8091)"}
+  ],
+  "user_state": [
+    {"what": "users, poskos, volunteers, tasks, assignments, task reports, incidents, access routes, road reports", "where_stored": "database", "evidence": "backend/internal/database/database.go:13 (gorm postgres); repositories e.g. backend/internal/posko/repository.go:90", "ephemeral_target": false},
+    {"what": "road report photos", "where_stored": "local-file", "evidence": "backend/internal/operations/handler.go:683 os.WriteFile into UPLOAD_DIR (config.go:63 default ./uploads)", "ephemeral_target": false},
+    {"what": "MAGMA bulletin cache, rate-limit visitors (not user data)", "where_stored": "memory", "evidence": "backend/internal/magma/bulletin.go:54,76; backend/internal/platform/ratelimit.go:26", "ephemeral_target": false}
+  ],
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL (GORM + raw SQL)",
+    "query_evidence": ["backend/internal/posko/repository.go:90 Table(\"poskos\")", "raw SQL FROM/INTO/UPDATE over areas, poskos, users, access_routes, target_locations, incidents, tasks, task_assignments, task_reports, road_reports (grep over backend/internal)"],
+    "schema_evidence": ["backend/migrations/*.up.sql CREATE TABLE areas, poskos, users, access_routes, incidents, tasks, task_assignments, task_reports, road_reports, target_locations", "backend/internal/database/database.go:11 comment: no AutoMigrate, tables from backend/migrations"],
+    "migrations": ["backend/migrations/000001_create_areas.up.sql ... 000013_add_reporter_gps_to_road_reports.up.sql (13 up/down pairs)", "backend/migrations/embed.go", "backend/cmd/migrate/main.go (runner, schema table geotemu_schema_migrations)"]
+  },
+  "status_data_literals": [
+    {"file": "frontend/src/data/mockGeoTemu.js", "line": 22, "what": "MAGMA_DATA_BY_AREA raung status 'Level II (Waspada)' and semeru 'Level III (Siaga)' (line 33)", "shown_as_current": false, "fetch_overrides": true, "evidence": "MAGMA_DATA_BY_AREA is not imported anywhere (only WILAYAH_LIST is imported: App.jsx:2, PublicMapView.jsx:3, which holds names/coords only). Shown level comes from /api/magma/volcanoes (PublicMapView.jsx:45,77 item.ga_status) served from live MAGMA /v2/volcano/list (backend/internal/magma/catalog.go:24)"}
+  ],
+  "cpd": {
+    "summary_line": "48_HandaruAs__GeoTemu: files=95 measured_lines=15307 duplications=4 dup_lines=160 dup_pct=1.0",
+    "dup_pct": 1.0,
+    "top": [
+      "go lines=25 tokens=170 x2: backend/internal/access/validate.go:191; backend/internal/posko/service.go:74",
+      "go lines=23 tokens=109 x2: backend/internal/platform/validate.go:49; backend/internal/user/validate.go:84",
+      "go lines=17 tokens=107 x2: backend/internal/user/validate.go:121; backend/internal/volunteer/validate.go:59",
+      "go lines=15 tokens=107 x2: backend/internal/platform/email.go:13; backend/internal/user/validate.go:66"
+    ],
+    "vendored_or_generated_in_top": []
+  },
+  "proprietary": [],
+  "compose": {"path": "", "services": [], "covers_all_server_parts": false},
+  "config_validation": {"found": true, "evidence": "backend/internal/config/config.go:65-69 returns error when DATABASE_URL empty or JWT_SECRET < 32 chars (also :72-98 invite code in production, numeric settings); run at startup backend/cmd/server/main.go:26-28 config.Load() -> log.Fatalf"},
+  "magma_client": {
+    "magma_call_sites": ["backend/internal/magma/client.go:115,128 (HTTPClient.Get, runtime data)", "backend/internal/magma/bulletin.go:231,239 (bulletin handler, runtime, same package/folder)"],
+    "single_module": "backend/internal/magma (folder) for runtime server calls",
+    "outside_calls": [
+      "backend/cmd/magma-login/main.go:168 (POST /login/stakeholder, hand-run token helper; token file then read by the server)",
+      "backend/cmd/magma-snapshot/main.go:175 (hand-run snapshot tool)",
+      "ml/collect_magma.py:34 (hand-run data collector)",
+      "ml/audit_magma_apg.py:32 (hand-run audit script)",
+      "ml/collect_magma_zones.py:49 (hand-run collector)"
+    ]
+  },
+  "pipelines": [],
+  "dependency_bot": {"found": false, "path": ""},
+  "monitoring": {"found": false, "evidence": "grep sentry|prometheus|opentelemetry|otel over backend, frontend/src, ml: no hits"},
+  "mistakes_checked": {
+    "K1": {"result": "no", "evidence": "User/operator data in Postgres via GORM (database.go:13; repositories). Road photos written to local UPLOAD_DIR (operations/handler.go:683) but deploy target unknown (no deploy config; README.md:93 claims a VPS) -> ephemeral_target false. Only in-memory maps are caches/rate-limit (bulletin.go:54, ratelimit.go:26), never K1."},
+    "K2": {"result": "no", "evidence": "Queries on 10 tables (e.g. posko/repository.go:90 Table(\"poskos\"), raw SQL over users, tasks, road_reports...); every one has CREATE TABLE in backend/migrations/0000NN_*.up.sql (target_locations in 000010)."},
+    "K3": {"result": "no", "evidence": "Only level literals are mockGeoTemu.js:22,33 (MAGMA_DATA_BY_AREA), never imported. Shown level is live: PublicMapView.jsx:45 fetch /api/magma/volcanoes, :77 level=item.ga_status, from MAGMA /v2/volcano/list (catalog.go:24)."},
+    "K4": {"result": "no", "evidence": "CPD: files=95 measured_lines=15307 duplications=4 dup_lines=160 dup_pct=1.0 (< 2.0). Top dup own code: access/validate.go:191 vs posko/service.go:74 (25 lines)."},
+    "K5": {"result": "N/A", "evidence": "No proprietary runtime component: map uses Leaflet with OSM (GeoMapCanvas.jsx:408), OpenTopoMap (:41) and EOX Sentinel-2 cloudless tiles (:40,425) via a layer switcher (MAP_MODES :43-47) -- EOX treated as open-data (Copernicus) tiles, and in any case OSM is wired as an alternative; BNPB InaRISK and BIG are public government data; Google Fonts not counted; backend deps (gin, gorm, pgx, jwt) and ml (fastapi, sklearn, shapely) are open source; no Firebase/Maps SDK/LLM/push."}
+  },
+  "practices_checked": {
+    "S1": {"result": "no", "evidence": "No docker-compose / k8s / Helm files in repo (find over repo: none)."},
+    "S2": {"result": "yes", "evidence": "backend/migrations/000001_create_areas.up.sql .. 000013_add_reporter_gps_to_road_reports.up.sql (13 numbered up/down pairs, own tables), embedded (migrations/embed.go) and applied by backend/cmd/migrate/main.go:46-60."},
+    "S3": {"result": "yes", "evidence": "backend/internal/config/config.go:65-67 errors 'DATABASE_URL belum diisi', :68-70 JWT_SECRET check, :72-74 COORDINATOR_INVITE_CODE in production; called at startup backend/cmd/server/main.go:26-28 with log.Fatalf."},
+    "S4": {"result": "no", "evidence": "Runtime server calls are in backend/internal/magma (client.go:115, bulletin.go:231), but MAGMA login is done in backend/cmd/magma-login/main.go:168 and other MAGMA calls are in backend/cmd/magma-snapshot/main.go:175, ml/collect_magma.py:34, ml/audit_magma_apg.py:32, ml/collect_magma_zones.py:49 (hand-run tools/scripts). By current wording not every call goes through one module."},
+    "S5": {"result": "no", "evidence": "No .github/ or other CI directory in repo."},
+    "S6": {"result": "no", "evidence": "No .github/dependabot.yml or renovate config."},
+    "S7": {"result": "no", "evidence": "No Sentry/Prometheus/OpenTelemetry init found (grep over all parts); only logging and /api/health (main.go:65), which never count."}
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": [
+    "BORDERLINE-S4-SCRIPT: the only MAGMA calls outside backend/internal/magma are hand-run tools/scripts (cmd/magma-login token helper, cmd/magma-snapshot, ml/collect_magma*.py, ml/audit_magma_apg.py). If those are excluded, S4 would be yes (score 8).",
+    "frontend MAGMA host refs (magmaRunout.js:1, GeoMapCanvas.jsx:893,1032) are hyperlinks to press-release pages, not API calls.",
+    "EOX s2cloudless satellite tiles (tiles.maps.eox.at) not treated as a proprietary component; even if counted, OSM street basemap is wired in the same layer switcher (GeoMapCanvas.jsx:407-410), which clears it.",
+    "ml FastAPI part has no deploy config and is not started by any compose; backend calls it via GEOTEMU_ML_URL (routing.go:71)."
+  ]
+}

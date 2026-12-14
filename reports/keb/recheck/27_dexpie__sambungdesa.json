@@ -1,0 +1,41 @@
+{
+  "folder": "27_dexpie__sambungdesa",
+  "row": 27,
+  "items": {
+    "S1": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "No docker-compose/k8s/Helm file in the repo (git ls-files: only vercel.json for deploy)."
+    },
+    "S3": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "server.mjs:677-686 startup has no check that stops; magma.mjs:605-640 configureMagma/configureMagmaV2 return a disabled stub on missing/invalid settings (continues); api/handler.mjs:38-39 SD_STAFF_KEY/SUPABASE_* checked inside the request handler (503), not at startup; api/handler.mjs:19-30 catch falls back to disabled MAGMA."
+    },
+    "S4": {
+      "result": "yes",
+      "previous": "no",
+      "evidence": "Main session (R4): all running-app MAGMA calls are in magma.mjs and magma-public.mjs (server.mjs:9-10 and api/handler.mjs:2 only import them; server.mjs:215 and public/app.mjs:888 are portal link strings; app.mjs:1044,1100,1180 call own /api). No other file calls MAGMA -> one client (R4)."
+    },
+    "K1": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "Live target Vercel (vercel.json) stores posko records in Supabase Postgres: api/handler.mjs:46-61. Local file state (server.mjs:102-108, 679) is the local-only mode (listen 127.0.0.1, server.mjs:686), not the live target. In-memory Map in magma-training.mjs:9 is a training-drill history, not user records."
+    },
+    "K3": {
+      "result": "no",
+      "previous": "no",
+      "evidence": "No hard-coded volcano level/status: public/volcano-sim.mjs:147-155 officialStatus only from MAGMA, null for presets; public/domain.mjs:1 fictitious 'Gunung Ranum' bulletins labelled data fiktif/Simulasi with no level; grep for Waspada/Siaga/Awas in public/*.mjs, *.html found none."
+    },
+    "K5": {
+      "result": "N/A",
+      "previous": "N/A",
+      "evidence": "No proprietary runtime component: basemap OpenStreetMap public/app.mjs:216; MAGMA WMS via own proxy public/app.mjs:223; Supabase via PostgREST api/handler.mjs:46 (open source); Vercel is hosting only. grep for carto/arcgis/mapbox/google in public/ found none."
+    }
+  },
+  "proprietary_counted": [],
+  "notes": [
+    "No changes. S4 considered under R4: magma.mjs and magma-public.mjs are two independent modules (separate origin constants and host allowlists, no import between them), so they stay 'no'.",
+    "Main session: S4 set to yes."
+  ]
+}

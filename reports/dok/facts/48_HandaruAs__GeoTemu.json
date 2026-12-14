@@ -1,0 +1,109 @@
+{
+  "team": "Handaru ga mau jadi ketua",
+  "folder": "48_HandaruAs__GeoTemu",
+  "row_original": 48,
+  "live_row": 47,
+  "commit": "68c4ce7 2026-12-13 22:21:05 +0700",
+  "source_url": "https://github.com/HandaruAs/GeoTemu.git",
+  "parts": [
+    {"path": "backend", "stack": "Go (Gin, GORM, PostgreSQL)", "role": "backend", "runtime": true},
+    {"path": "frontend", "stack": "React 19 + Vite (Node)", "role": "frontend", "runtime": true},
+    {"path": "ml", "stack": "Python FastAPI (optional research service, called by backend routing at GEOTEMU_ML_URL)", "role": "other", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 238},
+    {"path": "backend/README.md", "kind": "readme", "lines_or_pages": 11},
+    {"path": "ml/README.md", "kind": "readme", "lines_or_pages": 109},
+    {"path": "frontend/docs/analisis-paparan.md", "kind": "md", "lines_or_pages": 27},
+    {"path": "frontend/src/components/ui/THIRD_PARTY.md", "kind": "md", "lines_or_pages": 64},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 32},
+    {"path": "frontend/.env.example", "kind": "other", "lines_or_pages": 1},
+    {"path": "frontend/README.md", "kind": "readme", "lines_or_pages": 16, "note": "unmodified Vite template README, not team documentation"}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 7, "target_kind": "web"},
+    {"file": "README.md", "line": 14, "target_kind": "web"},
+    {"file": "README.md", "line": 15, "target_kind": "web"},
+    {"file": "ml/README.md", "line": 43, "target_kind": "web"},
+    {"file": "ml/README.md", "line": 52, "target_kind": "web"},
+    {"file": "ml/README.md", "line": 58, "target_kind": "web"},
+    {"file": "ml/README.md", "line": 66, "target_kind": "web"},
+    {"file": "ml/README.md", "line": 70, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["DATABASE_URL (required, config.go:54,65)", "JWT_SECRET (required >=32, config.go:55,68)", "COORDINATOR_INVITE_CODE (required in production, config.go:72)", "PORT/APP_ENV/CORS_ORIGIN/JWT_EXPIRES_HOURS/MAGMA_BASE_URL/MAGMA_TOKEN_FILE/MAGMA_IPV4_ONLY/UPLOAD_DIR/MAGMA_REFRESH_SECONDS/MAGMA_STALE_AFTER_MINUTES/UPLOAD_MAX_MB (defaults)", "MAGMA_TOKEN (optional, token file fallback)", "MAGMA_APP_ID, MAGMA_SECRET_KEY (cmd/magma-login/main.go:87-88)", "GEOTEMU_DEMO_COORDINATOR_PASSWORD, GEOTEMU_DEMO_VOLUNTEER_PIN (cmd/seed-demo/main.go:54-55, optional seed)", "GEOTEMU_ML_URL (default routing.go:72-74)", "GEOTEMU_ROUTING_DEMO (optional)"], "template": ".env.example (lists all required server vars); README.md:101-103,112 names them"},
+    {"part": "frontend", "names": ["none read in src (only import.meta.env.DEV/BASE_URL); vite proxy /api -> 127.0.0.1:8080 (vite.config.js:8)"], "template": "frontend/.env.example (VITE_API_URL, unused)"},
+    {"part": "ml", "names": ["GEOTEMU_TRAINING_CSV, GEOTEMU_ROUTING_DEMO, GEOTEMU_MAGMA_ZONES, GEOTEMU_RISK_JSON (main.py:58-85), GEOTEMU_HAZARD_DIR (hazard_layers.py:51) - all optional with fallbacks", "MAGMA_TOKEN for collector scripts (collect_magma.py:63, token file fallback)"], "template": "ml/README.md:7,13,25,38,102 names them"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/internal/magma/*.go calls /v2/volcano/list, /v2/volcano/list/status-date, /v2/volcano/ven/latest, /v2/volcano/ven/filter, /v2/volcano/var/, /v2/earthquake-tsunami/latest, /v2/ground-movement/latest", "config.go:59 MAGMA_BASE_URL default vsi.esdm.go.id/data/api"]},
+  "direct_runtime_deps": {"count": 28, "manifests": ["backend/go.mod require block: 9 direct (gin-contrib/cors, gin, golang-jwt/jwt/v5, pgx/v5, godotenv, x/crypto, x/time, gorm driver/postgres, gorm)", "frontend/package.json dependencies: 15 (8 @turf/*, gsap, leaflet, motion, qrcode, react, react-dom, react-router-dom)", "ml/requirements.txt: 4 (fastapi, uvicorn, scikit-learn, shapely)"]},
+  "component_list": {"path": "README.md:165-218", "entries_complete": 27, "coverage_pct": 96, "fields_present": ["name", "version", "source", "licence"], "note": "Go table 9/9 (GORM row covers gorm + driver), frontend 14/15 (qrcode missing; Turf.js @turf/* row covers the 8 turf packages), ml 4/4. All listed versions satisfy manifest constraints."},
+  "documented_commands": [
+    {"doc": "README.md:101", "command_or_path": "Copy-Item .env.example backend\\.env", "matches_source": true, "evidence": ".env.example exists; config.go:48 loads .env from backend dir"},
+    {"doc": "README.md:107", "command_or_path": "go run ./cmd/migrate", "matches_source": true, "evidence": "backend/cmd/migrate exists"},
+    {"doc": "README.md:110", "command_or_path": "go run ./cmd/magma-login", "matches_source": true, "evidence": "backend/cmd/magma-login exists"},
+    {"doc": "README.md:112-113", "command_or_path": "GEOTEMU_DEMO_COORDINATOR_PASSWORD, GEOTEMU_DEMO_VOLUNTEER_PIN, go run ./cmd/seed-demo", "matches_source": true, "evidence": "cmd/seed-demo/main.go:54-55"},
+    {"doc": "README.md:116", "command_or_path": "go run ./cmd/server", "matches_source": true, "evidence": "backend/cmd/server exists"},
+    {"doc": "README.md:120-122", "command_or_path": "Copy-Item .env.example .env; npm install; npm run dev", "matches_source": true, "evidence": "frontend/.env.example exists; package.json scripts.dev"},
+    {"doc": "README.md:125", "command_or_path": "npm run build -> frontend/dist", "matches_source": true, "evidence": "package.json scripts.build (vite build)"},
+    {"doc": "README.md:129-130", "command_or_path": "go vet/go test; npm test; TEST_DATABASE_URL", "matches_source": true, "evidence": "package.json scripts.test; TEST_DATABASE_URL in backend/internal/volunteer/repository_integration_test.go"},
+    {"doc": "README.md:82", "command_or_path": "cmd/magma-snapshot, backend/data/snapshots/", "matches_source": true, "evidence": "both exist"},
+    {"doc": "backend/README.md:6,11", "command_or_path": "go run ./cmd/migrate, go run ./cmd/seed-demo", "matches_source": true, "evidence": "exist"},
+    {"doc": "ml/README.md:6-8", "command_or_path": "pip install -r requirements.txt; GEOTEMU_ROUTING_DEMO; uvicorn main:app", "matches_source": true, "evidence": "ml/requirements.txt; main.py:61,66"},
+    {"doc": "ml/README.md:11,13", "command_or_path": "GEOTEMU_ML_URL, GEOTEMU_TRAINING_CSV", "matches_source": true, "evidence": "routing.go:72; main.py:58"},
+    {"doc": "ml/README.md:23-25,37-38", "command_or_path": "collect_magma.py, train_magma.py, GEOTEMU_RISK_JSON, collect_magma_zones.py, GEOTEMU_MAGMA_ZONES", "matches_source": true, "evidence": "files exist; main.py:74,85"},
+    {"doc": "ml/README.md:49,62,75,86", "command_or_path": "terrain_semeru.py, simulate_semeru.py, train_semeru_apg.py (--historical-prior), audit_semeru_optical.py (--runout-km)", "matches_source": true, "evidence": "files exist; train_semeru_apg.py:215; audit_semeru_optical.py:212"},
+    {"doc": "ml/README.md:63,96,101-102", "command_or_path": "../frontend/public/scenarios/semeru-apg.geojson, build_lahar_corridor.py --metadata, ../frontend/src/data/semeruApgMlV2.json, GEOTEMU_HAZARD_DIR", "matches_source": true, "evidence": "files exist; build_lahar_corridor.py:86; hazard_layers.py:51"},
+    {"doc": "frontend/docs/analisis-paparan.md:15,27", "command_or_path": "src/data/hazardExposure.js; npm test, npm run lint, npm run build", "matches_source": true, "evidence": "file exists; package.json scripts"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:115", "kind": "port", "claim": "backend port 8080", "matches_source": true, "evidence": "config.go:51 PORT default 8080"},
+    {"doc": "README.md:122", "kind": "port", "claim": "frontend http://localhost:5173", "matches_source": true, "evidence": "vite default, vite.config.js sets no port"},
+    {"doc": "README.md:126", "kind": "port", "claim": "/api proxied to 127.0.0.1:8080", "matches_source": true, "evidence": "config.go:51; vite.config.js:8"},
+    {"doc": "ml/README.md:8,11", "kind": "port", "claim": "ml on 8091, GEOTEMU_ML_URL default http://127.0.0.1:8091", "matches_source": true, "evidence": "routing.go:74"},
+    {"doc": "README.md:71-74", "kind": "endpoint", "claim": "MAGMA endpoints used", "matches_source": true, "evidence": "all 7 paths present in backend/internal/magma/*.go"},
+    {"doc": "ml/README.md:105-107", "kind": "endpoint", "claim": "GET /hazard/{area}, POST /route-exposure, /score source aturan", "matches_source": true, "evidence": "hazard_api.py:28,43; main.py:103,107"},
+    {"doc": "README.md:174-207", "kind": "version", "claim": "component versions", "matches_source": true, "evidence": "match go.mod require, package.json, requirements.txt"},
+    {"doc": "README.md:97", "kind": "version", "claim": "Go sesuai go.mod, Node 20+", "matches_source": true, "evidence": "go.mod:3; no engines field"},
+    {"doc": "README.md:126-127", "kind": "status", "claim": "production refuses start without JWT_SECRET or COORDINATOR_INVITE_CODE", "matches_source": true, "evidence": "config.go:68,72"},
+    {"doc": "README.md:153,155", "kind": "other", "claim": "photo max 2 MB JPG/PNG/WEBP; 20 req/s per IP; JSON 64 KB, unknown fields rejected", "matches_source": true, "evidence": "handler.go:23,666; cmd/server/main.go:58 RateLimit(20,40); request.go:12"},
+    {"doc": "README.md:93,125", "kind": "platform", "claim": "VPS Ubuntu, nginx, systemd", "matches_source": true, "evidence": "no deploy config in repo, no other doc contradicts"},
+    {"doc": "README.md:142", "kind": "other", "claim": "Kata sandi sengaja tidak ditulis di repositori (passwords deliberately not written in the repository)", "matches_source": false, "evidence": "contradicted by README.md:139-140 in the same repo, which lists the demo passwords (values not copied)"},
+    {"doc": "README.md:28", "kind": "other", "claim": "Video demonstrasi: link in the table 'Akses cepat untuk juri'", "matches_source": false, "evidence": "that table, README.md:12-16, has no video row or link"},
+    {"doc": "README.md:162", "kind": "count", "claim": "npm audit 202 packages", "matches_source": true, "evidence": "package-lock has 265 entries incl. dev/optional; npm audit counting differs, not treated as contradiction"}
+  ],
+  "unfinished": [
+    {"doc": "README.md:163", "kind": "placeholder", "text": "[ISI: hasil govulncheck] - stands in the dependency-scan result (D9 item); counted only under D9 per ruling, and D9 is satisfied by the npm audit line README.md:162, so no D11"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-3 name + tagline, 43-47 problem, 49-55 features per role"},
+    "D2": {"result": "no", "evidence": "README.md:97-123 Go, Node 20+, PostgreSQL 16, concrete commands for backend and frontend; ml/README.md:5-9 pip install + uvicorn"},
+    "D3": {"result": "no", "evidence": "required DATABASE_URL, JWT_SECRET, COORDINATOR_INVITE_CODE (config.go:54-72) named in README.md:102 and .env.example; magma-login vars README.md:103; ml vars ml/README.md:7,13,25,38,102"},
+    "D4": {"result": "no", "evidence": "README.md:67-84 lists MAGMA v2 endpoints, backend-only token flow (magma-login, token file), cache/stale handling"},
+    "D5": {"result": "no", "evidence": "README.md:86-93 stack table; 59-60 backend pulls MAGMA, serves frontend via own API; 125-126 nginx serves dist and proxies /api to backend"},
+    "D6": {"result": "no", "evidence": "README.md:165-207 tables with name, version, source, licence; 27/28 direct runtime deps covered (96%), only qrcode missing"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "every command, script, path and env var in documented_commands exists in the source"},
+    "D9": {"result": "no", "evidence": "README.md:162 npm audit on frontend: 0 kerentanan (govulncheck row README.md:163 is a placeholder)"},
+    "D10": {"result": "yes", "evidence": "README.md:142 says the passwords are deliberately not written in the repository, but README.md:139-140 list the demo passwords; also README.md:28 says the demo video link is in the 'Akses cepat' table, but that table (README.md:12-16) has no video"},
+    "D11": {"result": "no", "evidence": "only placeholder is README.md:163 [ISI: hasil govulncheck], which stands in for the D9 scan result and is counted only under D9 (ruling); all relative links/anchors (#akun-demo, #komponen-dan-lisensi, #keamanan, #penggunaan-asisten-ai, backend/migrations/, frontend/docs/analisis-paparan.md, FONT-LICENSE.txt) exist"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "no diagram image referenced, no Mermaid/ASCII diagram; README.md:57-65 is a numbered text description"},
+    "Q2": {"result": "no", "evidence": "no reference for the backend's own /api routes in any doc; ml/README.md:105-107 describes only 3 endpoints of the optional ml service; no OpenAPI file"},
+    "Q3": {"result": "yes", "evidence": "README.md:93 VPS Ubuntu 24.04 + nginx + Let's Encrypt + systemd; README.md:125-127 npm run build -> frontend/dist served by nginx, /api proxied to 127.0.0.1:8080, APP_ENV=production with JWT_SECRET and COORDINATOR_INVITE_CODE required"},
+    "Q4": {"result": "no", "evidence": "README.md:51-55 is a feature list per role; README.md:134-135 only how to log in; no step-by-step flow for 3 features, no screenshots"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map README.md:25,31-34 (backend/ Go, frontend/ React, ml/ Python research, backend/migrations/ schema, backend/data/snapshots/ MAGMA backups, frontend/docs/) plus developer note README.md:129-130 (go vet/go test, npm test, TEST_DATABASE_URL skip) and frontend/docs/analisis-paparan.md:27 (npm test/lint/build)"},
+    "Q7": {"result": "yes", "evidence": "frontend/docs/analisis-paparan.md:21-23 'Batas interpretasi': village boundaries not connected, no real-time update guarantee, no-intersection is not proof of safety; plus README.md:129-130 integration tests skipped without TEST_DATABASE_URL"}
+  },
+  "unlisted": [
+    "README.md:139-140 demo login in docs (values not copied) - security, belongs to Implementasi I1",
+    "frontend/.env.example:1 VITE_API_URL is not read anywhere in frontend/src (vite proxy used instead)",
+    "README.md:163 govulncheck result left as placeholder [ISI: ...]; backend dependencies have no scan result",
+    "frontend/README.md is the unmodified Vite template",
+    "ml/README.md:49-86 commands use the author's local paths (D:/MAGMA HACK/...)"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO", "UNLISTED"],
+  "notes": ["Implementasi facts used only as a map of parts (backend/frontend/ml).", "README.md:148 also claims no secrets in code/history; demo passwords in README contradict the related claim at 142 (counted once under D10)."]
+}

@@ -1,0 +1,95 @@
+{
+  "team": "Tim Mundur",
+  "folder": "9_Maetrea-Hub__Geo-Sentinel",
+  "row_original": 9,
+  "live_row": 9,
+  "commit": "d8db0f8 2026-12-13 17:21:35 +0700",
+  "parts": [
+    {"path": "server", "stack": "Node.js >=26, Fastify 5, node:sqlite", "role": "backend", "runtime": true},
+    {"path": "web", "stack": "React 19 + Vite 8 + Leaflet (PWA), built to web/dist and served by server (server/src/index.js:419-422)", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 395},
+    {"path": "docs/fitur.md", "kind": "md", "lines_or_pages": 83},
+    {"path": "docs/metode.md", "kind": "md", "lines_or_pages": 83},
+    {"path": "docs/api-magma.md", "kind": "md", "lines_or_pages": 101},
+    {"path": "docs/menjalankan.md", "kind": "md", "lines_or_pages": 141},
+    {"path": "THIRD_PARTY_LICENSES.md", "kind": "md", "lines_or_pages": 490},
+    {"path": "server/.env.example", "kind": "other", "lines_or_pages": 27},
+    {"path": "docs/img/*.jpg (7 images: dashboard, analisis-lokasi, pola, hp-saran, hp-gunung, hp-peringatan, video)", "kind": "image", "lines_or_pages": 7}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 11, "target_kind": "video"},
+    {"file": "README.md", "line": 39, "target_kind": "video"},
+    {"file": "README.md", "line": 342, "target_kind": "web"},
+    {"file": "docs/metode.md", "line": 126, "target_kind": "web"},
+    {"file": "docs/menjalankan.md", "line": 45, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "server", "names": ["MAGMA_APP_ID (required, config.js:21)", "MAGMA_SECRET_KEY (required, config.js:22)", "MAGMA_BASE_URL", "PORT", "HOST", "TRUST_PROXY", "DATA_DIR", "CORS_ORIGIN", "NTFY_BASE_URL", "NTFY_TOKEN", "VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT", "PUBLIC_URL", "OPEN_METEO_URL", "USGS_ENABLED", "USGS_URL", "MAGMA_ACCESS_UNTIL"], "template": "server/.env.example"},
+    {"part": "web", "names": [], "template": "none needed (only import.meta.env.PROD, web/src/main.jsx:13)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["server/src/config.js:20 baseUrl https://vsi.esdm.go.id/data", "server/src/magma.js (API client)"]},
+  "direct_runtime_deps": {"count": 8, "manifests": ["server/package.json: @fastify/cors, @fastify/static, fastify, web-push (4)", "web/package.json dependencies: leaflet, lucide-react, react, react-dom (4)"]},
+  "component_list": {"path": "README.md:306-320 (plus THIRD_PARTY_LICENSES.md generated list)", "entries_complete": 8, "coverage_pct": 100, "fields_present": ["name", "version", "source", "licence"]},
+  "documented_commands": [
+    {"doc": "README.md:160-162", "command_or_path": "cd web; npm ci; npm run build", "matches_source": true, "evidence": "web/package.json scripts.build=vite build; web/package-lock.json exists"},
+    {"doc": "README.md:165-167", "command_or_path": "cd ../server; npm ci; cp .env.example .env; MAGMA_APP_ID, MAGMA_SECRET_KEY", "matches_source": true, "evidence": "server/package-lock.json, server/.env.example:3-4 exist"},
+    {"doc": "README.md:170", "command_or_path": "npm start (server)", "matches_source": true, "evidence": "server/package.json scripts.start"},
+    {"doc": "README.md:179", "command_or_path": "npm test (server)", "matches_source": true, "evidence": "server/package.json scripts.test"},
+    {"doc": "README.md:180", "command_or_path": "npm run dev (server, web)", "matches_source": true, "evidence": "both package.json have scripts.dev"},
+    {"doc": "README.md:181", "command_or_path": "npm run lint (web)", "matches_source": true, "evidence": "web/package.json scripts.lint=oxlint"},
+    {"doc": "docs/menjalankan.md:32", "command_or_path": "npx web-push generate-vapid-keys (server)", "matches_source": true, "evidence": "web-push is a server dependency"},
+    {"doc": "docs/menjalankan.md:75-76", "command_or_path": "npm ci --prefix web && npm run build --prefix web && npm ci --omit=dev --prefix server; npm start --prefix server", "matches_source": true, "evidence": "scripts exist in both manifests"},
+    {"doc": "docs/menjalankan.md:102-104", "command_or_path": "npm run build:places, npm run build:facilities, npm run licenses", "matches_source": true, "evidence": "server/package.json scripts; server/scripts/build-places.js, build-facilities.js, third-party-licenses.js exist"},
+    {"doc": "docs/menjalankan.md:11-24", "command_or_path": "env var names table", "matches_source": true, "evidence": "all names read in server/src/config.js:20-47"},
+    {"doc": "docs/api-magma.md:81", "command_or_path": "server/assets/wms-layers.json", "matches_source": true, "evidence": "file exists, 7 layers"},
+    {"doc": "README.md:346", "command_or_path": "server/src/exposure.js (Overpass address)", "matches_source": true, "evidence": "server/src/exposure.js:14 OVERPASS const"},
+    {"doc": "docs/menjalankan.md:87", "command_or_path": "server/data -> DATA_DIR", "matches_source": true, "evidence": "config.js:28 default ./data (gitignored runtime dir, created at run)"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:153, docs/menjalankan.md:77", "kind": "version", "claim": "Node.js 26 (26.6 at README.md:308)", "matches_source": true, "evidence": "engines node >=26 in server/package.json and web/package.json"},
+    {"doc": "README.md:311-320", "kind": "version", "claim": "fastify 5.12.8, @fastify/cors 11.4.3, @fastify/static 11.0.0, web-push 4.0.0, react/react-dom 19.3.1, leaflet 1.9.4, lucide-react 1.89.0, vite 8.4.2, @vitejs/plugin-react 6.3.1, oxlint 1.97.0", "matches_source": true, "evidence": "all satisfy manifest ranges and equal the lockfile versions"},
+    {"doc": "README.md:170, docs/menjalankan.md:17,64", "kind": "port", "claim": "8787", "matches_source": true, "evidence": "server/src/config.js:23 PORT default 8787; .env.example:5"},
+    {"doc": "README.md:180", "kind": "port", "claim": "dev UI at 5173", "matches_source": true, "evidence": "web/vite.config.js sets no port (Vite default 5173); config.js:29 CORS default 5173"},
+    {"doc": "docs/api-magma.md:62-65", "kind": "endpoint", "claim": "GET /api/cap/feed.atom lat,lng,radius_km 1-500 default 50", "matches_source": true, "evidence": "server/src/routes-analysis.js:158-171"},
+    {"doc": "docs/api-magma.md:34", "kind": "endpoint", "claim": "GET /api/health shows usage", "matches_source": true, "evidence": "server/src/index.js:117"},
+    {"doc": "docs/menjalankan.md:109-137", "kind": "structure", "claim": "structure map of server/src, assets, test, web/src, public, scripts", "matches_source": true, "evidence": "ls: every named file/folder exists (index.js, routes-analysis.js, config.js, db.js, limit.js, magma.js, services.js, cap.js, wms.js, media.js, history.js, regions.js, exposure.js, geo.js, advice.js, patterns.js, stats.js, alerts.js, ntfy.js, external.js, rain.js, usgs.js, places.js; App.jsx, api.js, storage.js, Dashboard/AnalysisPage/GeofencePage/AlertsPage/VolcanoPage/SummaryPage/AboutPage, MapView.jsx, leaflet.jsx, PointAnalysis, AdviceCard, RainPanel, Patterns.jsx, charts.jsx, icons.jsx, palette.js)"},
+    {"doc": "README.md:310, docs/menjalankan.md:59-66", "kind": "platform", "claim": "VPS behind Caddy", "matches_source": true, "evidence": "no deploy config in repo; docs consistent with each other"},
+    {"doc": "README.md:179", "kind": "count", "claim": "68 tests", "matches_source": true, "evidence": "grep test( in server/test/*.test.js: 13+14+12+6+10+4+3+6 = 68"},
+    {"doc": "README.md:75, docs/metode.md:124", "kind": "count", "claim": "26 rules in advice.js", "matches_source": true, "evidence": "grep -c \"id: '\" server/src/advice.js = 26"},
+    {"doc": "README.md:73, docs/fitur.md:14, docs/api-magma.md:71-79", "kind": "count", "claim": "seven PVMBG WMS layers", "matches_source": true, "evidence": "server/assets/wms-layers.json layers = 7, same ids"},
+    {"doc": "README.md:138", "kind": "other", "claim": "50/min, 4500/day", "matches_source": true, "evidence": "server/src/config.js:49"},
+    {"doc": "README.md:209,276", "kind": "other", "claim": "max 10 points, radius 1-100 km, body 16 KB", "matches_source": true, "evidence": "server/src/index.js:224, :212, :31"},
+    {"doc": "README.md:144-145", "kind": "other", "claim": "server serves built web", "matches_source": true, "evidence": "server/src/index.js:419-422 web/dist via @fastify/static"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-8 name+tagline, :52-62 problem, :71-79 main features"},
+    "D2": {"result": "no", "evidence": "README.md:153 Node.js 26; :155-171 concrete npm ci / npm run build / npm start for web and server (web is served by server)"},
+    "D3": {"result": "no", "evidence": "required MAGMA_APP_ID/MAGMA_SECRET_KEY (server/src/config.js:21-22) named at README.md:167 and docs/menjalankan.md:13; template server/.env.example pointed to at README.md:275, docs/menjalankan.md:9; web reads no config"},
+    "D4": {"result": "no", "evidence": "README.md:119,126-140 MAGMA groups via server, token reuse; docs/api-magma.md:9-27 endpoint list, :29-37 login/quota"},
+    "D5": {"result": "no", "evidence": "README.md:104-123 flow MAGMA->server client->SQLite->analysis->web/notifications; :142-147 stack"},
+    "D6": {"result": "no", "evidence": "README.md:306-320 name/version/source/licence for all 8 direct runtime deps (100%)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "every command, script, path and env var in documented_commands exists"},
+    "D9": {"result": "no", "evidence": "README.md:283-288 npm audit result for server and web: found 0 vulnerabilities"},
+    "D10": {"result": "no", "evidence": "all versions, ports, endpoints, structure map, platform and counts in claims_checked match the source"},
+    "D11": {"result": "no", "evidence": "no placeholder/TODO in README.md or docs/*.md (grep + read); every relative link target exists (docs/*.md, docs/img/*.jpg, server/.env.example, THIRD_PARTY_LICENSES.md, web/src/leaflet.jsx, server/assets/wms-layers.json, server/src/advice.js, web/public/logo-geosentinel.png)"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:106-117 Mermaid flowchart: MAGMA, other sources, API client, SQLite, analysis, monitor, web, notifications with arrows"},
+    "Q2": {"result": "no", "evidence": "only GET /api/cap/feed.atom (docs/api-magma.md:61-65) and /api/health (:34) of ~45 own routes are documented; no own API reference, OpenAPI or auto-docs"},
+    "Q3": {"result": "yes", "evidence": "docs/menjalankan.md:51-89 VPS steps with Caddyfile, hosting build/run commands, production env vars, persistent disk"},
+    "Q4": {"result": "yes", "evidence": "README.md:197-258 seven numbered user flows (location check, monitoring/alerts, volcano page, WMS layers, history, ...)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map docs/menjalankan.md:107-137; developer notes README.md:177-181 (npm test, npm run lint) and docs/api-magma.md:67-99 (how to add a WMS layer)"},
+    "Q7": {"result": "yes", "evidence": "README.md:290-296 limitations (tsunami data, sector bans not drawn, points tied to one browser, Overpass); docs/menjalankan.md:39-41 Brave/iOS/Incognito notification troubleshooting"}
+  },
+  "unlisted": [],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "server/assets/facilities-id.json is named in docs/menjalankan.md:103 as the output of `npm run build:facilities`; it is not committed and not gitignored, but the doc presents it as a generated file and server/src/exposure.js:37-41 handles its absence (Overpass fallback). Not counted as D8/D11.",
+    "Implementasi facts used only as a map of parts (server, web)."
+  ]
+}

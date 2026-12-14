@@ -1,0 +1,96 @@
+{
+  "team": "Hamba Allah", "folder": "102_aditadji21-sudo__siagaku-magma", "row_original": 102, "live_row": 101,
+  "commit": "e35d9e4 2026-12-13 18:25:20 +0700",
+  "parts": [
+    {"path": "backend/ + worker_entry.py", "stack": "Python FastAPI (uvicorn local / Cloudflare Python Worker)", "role": "backend", "runtime": true},
+    {"path": "frontend/", "stack": "static HTML/JS + Leaflet (vendored), served by backend or Workers ASSETS", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 100},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 11},
+    {"path": "frontend/kit/README.txt", "kind": "txt", "lines_or_pages": 2}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 27, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["MAGMA_BASE_URL (required, no default; wrangler vars sets it for worker)", "MAGMA_APP_ID (required)", "MAGMA_SECRET_KEY (required)", "RATE_PER_MIN (default 30, app.py:55)", "SIAGAKU_RUNTIME (set by worker_entry.py:12 / wrangler vars)", "SIAGAKU_DB (default path, store.py:26)"], "template": ".env.example"},
+    {"part": "frontend", "names": [], "template": ""}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/magma.py:36 base URL from MAGMA_BASE_URL", "backend/magma.py:84 /api/login/stakeholder", "backend/sync.py:20-23 /api/v2/volcano/list, var, vona/latest, press-release"]},
+  "direct_runtime_deps": {"count": 5, "manifests": ["pyproject.toml:9 dependencies: fastapi", "pyproject.toml:20-24 optional extra lokal (local runtime): uvicorn, httpx, python-dotenv", "package.json:37-39 dependencies: leaflet (devDependencies wrangler excluded)"]},
+  "component_list": {"path": "none (README.md:10 and :72 mention Leaflet BSD-2 and a font in prose only)", "entries_complete": 0, "coverage_pct": 0, "fields_present": ["name", "licence (Leaflet only)"]},
+  "documented_commands": [
+    {"doc": "README.md:6", "command_or_path": "uv sync --extra lokal", "matches_source": true, "evidence": "pyproject.toml:20 optional-dependencies lokal"},
+    {"doc": "README.md:7", "command_or_path": "uv run --extra lokal python -m uvicorn backend.app:app --port 8000", "matches_source": true, "evidence": "backend/app.py defines app (routes at app.py:98-206)"},
+    {"doc": "README.md:8", "command_or_path": "uv run --with pytest ... pytest -q tests", "matches_source": true, "evidence": "tests/test_aturan.py, tests/conftest.py exist"},
+    {"doc": "README.md:9", "command_or_path": "http://localhost:8000/papan/SMR", "matches_source": true, "evidence": "backend/app.py:206 @app.get('/papan/{kode}')"},
+    {"doc": "README.md:10", "command_or_path": "frontend/vendor/leaflet", "matches_source": true, "evidence": "ls frontend/vendor/leaflet"},
+    {"doc": "README.md:13", "command_or_path": ".env with MAGMA_BASE_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY", "matches_source": true, "evidence": "backend/magma.py:36,80; runtime.cfg; .env.example lists them; app.py:17 loads .env"},
+    {"doc": "README.md:17", "command_or_path": "GET /health -> magma_terhubung, cache_age_s", "matches_source": true, "evidence": "backend/app.py:196-200"},
+    {"doc": "README.md:20-21", "command_or_path": "docker build -t siagaku . / docker run ...", "matches_source": true, "evidence": "Dockerfile exists (generic tool command, input file exists). NOTE: Dockerfile:5 COPY requirements.txt, which is not in the repo -> recorded UNLISTED"},
+    {"doc": "README.md:28-30", "command_or_path": "backend/runtime.py, SIAGAKU_RUNTIME, worker_entry.py", "matches_source": true, "evidence": "runtime.py:33; worker_entry.py:12"},
+    {"doc": "README.md:33-34", "command_or_path": "uv pip install --target python_modules ... fastapi", "matches_source": true, "evidence": "generic uv command; python_modules/ is produced by it (.gitignore)"},
+    {"doc": "README.md:36-37", "command_or_path": "npx wrangler deploy / uv run pywrangler deploy", "matches_source": true, "evidence": "wrangler.jsonc exists; package.json devDependency wrangler; workers-py in pyproject dev group / uv.lock:560"},
+    {"doc": "README.md:45-46", "command_or_path": "ASSETS binding frontend/, /papan/{kode}, runtime.aset_ambil", "matches_source": true, "evidence": "wrangler.jsonc assets; runtime.py:281"},
+    {"doc": "README.md:47-48", "command_or_path": "python tools/embed_data.py -> backend/data_embed.py", "matches_source": true, "evidence": "tools/embed_data.py:1-16"},
+    {"doc": "README.md:50", "command_or_path": "SIAGAKU_KV in wrangler.jsonc", "matches_source": true, "evidence": "wrangler.jsonc kv_namespaces binding SIAGAKU_KV; runtime.py:239"},
+    {"doc": "README.md:54-55", "command_or_path": "npx wrangler secret put MAGMA_APP_ID / MAGMA_SECRET_KEY", "matches_source": true, "evidence": "names read via runtime.cfg (worker_entry.py:182, magma.py)"},
+    {"doc": "README.md:59", "command_or_path": ".env.example", "matches_source": true, "evidence": "file exists"},
+    {"doc": "README.md:63", "command_or_path": "uv export ... && uvx pip-audit -r req.txt", "matches_source": true, "evidence": "uv.lock exists; generic tools"},
+    {"doc": "README.md:67-68", "command_or_path": ".github/workflows/uji.yml job audit", "matches_source": true, "evidence": "uji.yml:135-151"},
+    {"doc": "README.md:84", "command_or_path": "backend/data/peta_krb.json, backend/data/arah_ungsi.geojson", "matches_source": true, "evidence": "ls backend/data"},
+    {"doc": "README.md:94,97", "command_or_path": "backend/wms.py, frontend/sw.js", "matches_source": true, "evidence": "files exist"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:7,9", "kind": "port", "claim": "8000", "matches_source": true, "evidence": "explicit --port 8000; Dockerfile ENV PORT=8000"},
+    {"doc": "README.md:33", "kind": "version", "claim": "Python 3.13 for Pyodide wheels", "matches_source": true, "evidence": "pyproject.toml:6 requires-python >=3.13 (Dockerfile:2 uses python:3.12-slim, not a doc claim)"},
+    {"doc": "README.md:34", "kind": "version", "claim": "fastapi>=0.115,<1", "matches_source": true, "evidence": "pyproject.toml:9"},
+    {"doc": "README.md:26-27,69", "kind": "platform", "claim": "Cloudflare Workers for the demo; Docker alternative", "matches_source": true, "evidence": "wrangler.jsonc; Dockerfile"},
+    {"doc": "README.md:51-52", "kind": "other", "claim": "cron */10, */30, 0 */6 -> sync.run_due", "matches_source": true, "evidence": "wrangler.jsonc triggers; sync.py:30-32; worker_entry.py:187"},
+    {"doc": "README.md:62", "kind": "count", "claim": "34 Python runtime packages", "matches_source": true, "evidence": "uv.lock has 35 packages incl. the project itself (approximate, scan output)"},
+    {"doc": "README.md:65", "kind": "count", "claim": "npm 137 packages", "matches_source": true, "evidence": "package-lock.json 137 package entries"},
+    {"doc": "README.md:72", "kind": "other", "claim": "font Barlow (SIL OFL 1.1) is used", "matches_source": false, "evidence": "the app uses Onest: frontend/css/brand.css:3,9-10, frontend/css/papan.css:1, frontend/index.html:67 'Huruf Onest (SIL OFL)', frontend/fonts/onest-latin.woff2 + OFL-onest.txt; no Barlow anywhere in frontend/"},
+    {"doc": "README.md:80", "kind": "status", "claim": "Freshness badge hijau/kuning/merah/demo", "matches_source": false, "evidence": "backend/domain.py:47-54 returns only merah/hijau/kuning/merah; no 'demo' badge in backend or frontend/js; README.md:14 itself says 'Tidak ada mode demo'"},
+    {"doc": ".env.example:2-3", "kind": "other", "claim": "MAGMA_MODE=mock = MODE DEMO (mock data from API docs)", "matches_source": false, "evidence": "MAGMA_MODE is not read anywhere in backend/ (grep); backend/magma.py:3 'Selalu memanggil MAGMA API asli'; contradicts README.md:14 'Tidak ada mode demo'"},
+    {"doc": "README.md:81", "kind": "other", "claim": "scheduler 10/30/30 min, 6 h; login max 1x/hour", "matches_source": true, "evidence": "sync.py:20-23 (600/1800/1800/21600 s); magma.py:76"},
+    {"doc": "README.md:85-87", "kind": "count", "claim": "49 SMR symbols; 24 LWK (6 lokasi, 16 arah, 1 puskesmas, 1 pos)", "matches_source": true, "evidence": "arah_ungsi.geojson: SMR 49, LWK 24 (arah 16, lokasi 6, pos 1, puskesmas 1)"},
+    {"doc": "README.md:94", "kind": "other", "claim": "WMS tiles cached 24 h, 4 parallel, 600/hour", "matches_source": true, "evidence": "backend/wms.py:41-44"},
+    {"doc": "README.md:98", "kind": "count", "claim": "25 KRB zone tiles saved offline", "matches_source": true, "evidence": "frontend/js/app.js:128"}
+  ],
+  "unfinished": [
+    {"doc": "README.md:90", "kind": "todo", "text": "STATUS: belum diperiksa tim. Sebelum submit, 2 orang mencocokkan tiap simbol dengan gambar asli, lalu isi `diperiksa_oleh` (still undone: backend/data/peta_krb.json:34,83 diperiksa_oleh: [])"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name SiagaKu; :3 purpose (volcano info per location from MAGMA, not an official warning channel); features across README: :9 papan desa, :84-90 evacuation directions from KRB maps, :91-96 hazard zones per point, :97-99 offline PWA. Problem statement is thin but present."},
+    "D2": {"result": "no", "evidence": "README.md:5-9 uv named, uv sync --extra lokal + uvicorn run command; frontend served by the same backend (:9, :45)."},
+    "D3": {"result": "no", "evidence": "Required MAGMA_BASE_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY named at README.md:13 and in .env.example (pointed to at :56, :59); RATE_PER_MIN and SIAGAKU_DB have defaults (app.py:55, store.py:26)."},
+    "D4": {"result": "no", "evidence": "README.md:3,13-17 credentials server-side, status from MAGMA; :50-52 periodic MAGMA fetch by Cron -> sync.run_due; :79 status & recommendations quoted; :81 cache + scheduler, login max 1x/hour with token reuse; :91 PVMBG WMS via backend proxy."},
+    "D5": {"result": "no", "evidence": "README.md:28-30 one code, two runtimes (uvicorn/SQLite/httpx vs Cloudflare Workers/KV/fetch/Cron); :43 FastAPI; :45-46 static frontend via ASSETS binding; :10 Leaflet; :91 WMS via backend proxy."},
+    "D6": {"result": "yes", "evidence": "No component list with name, version, source and licence. Only prose mentions (README.md:10 Leaflet BSD-2, :72 font). 0 of 5 direct runtime deps (fastapi, uvicorn, httpx, python-dotenv, leaflet) covered = 0%."},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All 20 documented commands/paths/vars exist (see documented_commands). Broken Dockerfile (COPY requirements.txt missing) is not a doc instruction mismatch -> UNLISTED."},
+    "D9": {"result": "no", "evidence": "README.md:61-66 pip-audit 'No known vulnerabilities found' and npm audit '0 vulnerabilities'."},
+    "D10": {"result": "yes", "evidence": "README.md:72 says the font is Barlow, but the app uses Onest (frontend/css/brand.css:3, frontend/index.html:67). Also README.md:80 lists a 'demo' freshness badge that backend/domain.py:47-54 never produces (and README.md:14 says there is no demo mode); .env.example:2-3 documents MAGMA_MODE=mock 'MODE DEMO', which no code reads (backend/magma.py:3 always calls the real API)."},
+    "D11": {"result": "yes", "evidence": "README.md:90 leftover pre-submit TODO: 'Sebelum submit, 2 orang mencocokkan tiap simbol ... lalu isi `diperiksa_oleh`', still undone (backend/data/peta_krb.json:34,83 diperiksa_oleh: [])."}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "No diagram image, Mermaid or ASCII diagram in README.md."},
+    "Q2": {"result": "no", "evidence": "Only GET /health (README.md:17) and /papan/{kode} (:9) mentioned; the 16 /api/* routes in backend/app.py:98-206 are not documented; no OpenAPI file or /docs mention."},
+    "Q3": {"result": "yes", "evidence": "README.md:19-24 Docker build/run with the 3 env vars and platform notes (Render/Railway/Fly, HTTPS); :26-37,54-55 Cloudflare Workers: vendor deps, npx wrangler deploy, wrangler secret put."},
+    "Q4": {"result": "no", "evidence": "No step-by-step user flow or captioned screenshots; only one button mentioned (README.md:97-98 'Simpan untuk offline')."},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "No folder/file map; files mentioned only in passing. Developer notes exist (README.md:8 tests, :47-49 rerun embed_data.py) but the structure map is missing."},
+    "Q7": {"result": "yes", "evidence": "README.md:39-46 'Catatan implementasi': :42 'wrangler deploy' fails with ModuleNotFoundError fastapi when python_modules/ is missing (fix :33-34); :43-44 sync handlers fail with RuntimeError can't start new thread (use async def); :24 cache is emptied on each restart on diskless platforms; :23 HTTPS required for offline/location."}
+  },
+  "unlisted": [
+    "Dockerfile:5 COPY requirements.txt but no requirements.txt in the repo, so the documented `docker build` (README.md:20) would fail (Dockerfile also uses python:3.12 while pyproject requires >=3.13). Implementasi matter; not counted as D8 because the doc's command input (Dockerfile) exists.",
+    "README.md:62 says 34 runtime packages; uv.lock has 35 entries incl. the project (approximate, not counted)."
+  ],
+  "flags": ["DOC-OUTSIDE-REPO", "PROPRIETARY"],
+  "notes": [
+    "frontend/kit/README.txt is a note on a vendored copy of Taste Skill (not team docs for scoring).",
+    "PROPRIETARY: README.md:69 itself discloses Cloudflare Workers/KV/Cron (record only).",
+    "Hand-check suggested: D11 (README.md:90 TODO vs honest status statement) and D10 (font name / demo badge)."
+  ]
+}

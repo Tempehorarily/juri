@@ -1,0 +1,102 @@
+{
+  "team": "HIMAFI WAHANA EXPRESS",
+  "folder": "99_drive",
+  "row_original": 99,
+  "live_row": 98,
+  "commit": "drive/zip",
+  "parts": [
+    {"path": "HIMAFI-WAHANA-EXPRESS-HACKATHON-main/ (root: index.html, src/js, pages, assets)", "stack": "static HTML/CSS/vanilla JS ES modules + Leaflet (CDN)", "role": "frontend", "runtime": true},
+    {"path": "HIMAFI-WAHANA-EXPRESS-HACKATHON-main/backend", "stack": "Node.js >=20, Express 4, PostgreSQL (Neon), Vercel", "role": "backend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 204},
+    {"path": "BACKEND.md", "kind": "md", "lines_or_pages": 34},
+    {"path": "backend/README.md", "kind": "readme", "lines_or_pages": 153},
+    {"path": "backend/docs/api.md", "kind": "md", "lines_or_pages": 185},
+    {"path": "backend/.env.example", "kind": "other", "lines_or_pages": 75}
+  ],
+  "outside_links": [],
+  "env_vars_used": {"per_part": [
+    {"part": "frontend", "names": [], "template": "none (config in src/js/config.js, no env)"},
+    {"part": "backend", "names": ["DATABASE_URL", "JWT_SECRET", "CRON_SECRET", "VSI_TOKEN or VSI_APP_ID+VSI_SECRET_KEY", "optional: PORT, CORS_ORIGIN, PUBLIC_BASE_URL, DB_SSL, JWT_EXPIRES_IN, VSI_BASE_URL, CACHE_TTL_DEFAULT, TELEGRAM_*, DATA_MODE, TRANSLATE_PROVIDER, GOOGLE_TRANSLATE_API_KEY, LIBRETRANSLATE_*, TRANSLATE_DAILY_CHAR_LIMIT, VAPID_*, SEED_ADMIN_*, SNAPSHOT_SOURCE"], "template": "backend/.env.example (lists all config/index.js keys + SEED_ADMIN_*), pointed to by backend/README.md:43 and :73"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/src/config/index.js:22 VSI base https://vsi.esdm.go.id/data/api", "backend/src/config/vsi-endpoints.js:13-43 MAGMA v2 paths", "backend/src/lib/vsiClient.js"]},
+  "direct_runtime_deps": {"count": 11, "manifests": ["backend/package.json dependencies: bcryptjs, cors, dotenv, express, express-rate-limit, helmet, jsonwebtoken, morgan, pg, web-push, zod (11)", "package.json (root): no dependencies (scripts only); Leaflet via CDN, not a manifest dependency"]},
+  "component_list": {"path": "none", "entries_complete": 0, "coverage_pct": 0, "fields_present": [], "note": "No component list. backend/docs/api.md:137 names web-push with licence MPL-2.0 but no version/source; stack named in prose only."},
+  "documented_commands": [
+    {"doc": "README.md:29", "command_or_path": "cd backend && npm run snapshot", "matches_source": true, "evidence": "backend/package.json scripts.snapshot -> scripts/snapshot.js exists"},
+    {"doc": "README.md:30", "command_or_path": "SNAPSHOT_SOURCE env", "matches_source": true, "evidence": "backend/scripts/snapshot.js:16"},
+    {"doc": "README.md:48", "command_or_path": "npm run dev (root)", "matches_source": true, "evidence": "package.json scripts.dev = npx serve . -l 5174"},
+    {"doc": "README.md:49", "command_or_path": "python -m http.server 5174", "matches_source": true, "evidence": "generic tool; index.html exists at root"},
+    {"doc": "README.md:72-75", "command_or_path": "cd backend; npm install; npm run migrate; npm run dev", "matches_source": true, "evidence": "backend/package.json scripts migrate, dev; scripts/migrate.js exists"},
+    {"doc": "README.md:78", "command_or_path": "CORS_ORIGIN in backend/.env", "matches_source": true, "evidence": "backend/src/config/index.js:10, .env.example:8"},
+    {"doc": "README.md:86", "command_or_path": "localStorage sievert.apiBase", "matches_source": true, "evidence": "src/js/config.js:14"},
+    {"doc": "README.md:88", "command_or_path": "npm run seed; POST /api/users", "matches_source": true, "evidence": "backend/package.json scripts.seed; users.routes.js:53"},
+    {"doc": "README.md:92", "command_or_path": "backend/src/config/vsi-endpoints.js", "matches_source": true, "evidence": "file exists"},
+    {"doc": "README.md:93", "command_or_path": "src/js/components/data-source.js", "matches_source": true, "evidence": "file exists"},
+    {"doc": "README.md:126-128", "command_or_path": "DEFS in src/js/routes.js; npm run gen; src/js/pages/<group>/<slug>.js", "matches_source": true, "evidence": "routes.js:11 DEFS; package.json scripts.gen -> tools/generate-pages.mjs exists"},
+    {"doc": "README.md:167", "command_or_path": "core/questionnaire.js LEVEL_PROFILE", "matches_source": true, "evidence": "src/js/core/questionnaire.js:37"},
+    {"doc": "README.md:183", "command_or_path": "components/i18n.js EN dictionary", "matches_source": true, "evidence": "src/js/components/i18n.js:3"},
+    {"doc": "README.md:200", "command_or_path": "assets/header-map.jpg, logo-sievert*.png, manifest.webmanifest, ASSETS in config.js, .portal-header in assets/css/pages.css, CONFIG.WHATSAPP_URL", "matches_source": true, "evidence": "all exist: assets/header-map.jpg, assets/img/logo-sievert{,-wide,-64,-192,-512}.png, config.js:48,52, pages.css:12"},
+    {"doc": "README.md:40,204; BACKEND.md:26", "command_or_path": "CONFIG.TELEGRAM_BOT_URL, CONFIG.DEFAULT_LOCATION", "matches_source": true, "evidence": "src/js/config.js:50-51"},
+    {"doc": "BACKEND.md:3", "command_or_path": "USE_MOCK, API_BASE in src/js/config.js; src/js/core/api.js; src/mock/", "matches_source": true, "evidence": "config.js:13,22; core/api.js and src/mock/*.json exist"},
+    {"doc": "BACKEND.md:26-27", "command_or_path": "src/js/core/push.js, /sw.js, src/js/core/translate.js", "matches_source": true, "evidence": "files exist"},
+    {"doc": "backend/README.md:42-46", "command_or_path": "npm install; cp .env.example .env; npm run migrate; npm run seed; npm run dev", "matches_source": true, "evidence": "backend/.env.example exists; scripts migrate/seed/dev in backend/package.json"},
+    {"doc": "backend/README.md:59-61", "command_or_path": "npm test; TEST_DATABASE_URL npm run test:int", "matches_source": true, "evidence": "scripts test/test:int; tests/*.int.test.js; TEST_DATABASE_URL read at tests/translate-push.int.test.js:15"},
+    {"doc": "backend/README.md:74", "command_or_path": "env names JWT_SECRET, VSI_APP_ID, VSI_SECRET_KEY, CRON_SECRET, CORS_ORIGIN, PUBLIC_BASE_URL, NODE_ENV, TELEGRAM_*, DB_SSL", "matches_source": true, "evidence": "backend/src/config/index.js:6-36"},
+    {"doc": "backend/README.md:78-79", "command_or_path": "SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD; npm run migrate && npm run seed", "matches_source": true, "evidence": "scripts/seed.js:21"},
+    {"doc": "backend/README.md:82", "command_or_path": ".github/workflows/check-alerts.yml; /api/jobs/check-alerts", "matches_source": true, "evidence": "file at repo root .github/workflows/check-alerts.yml; jobs.routes.js:32-33"},
+    {"doc": "backend/README.md:85", "command_or_path": "npm run telegram:webhook", "matches_source": true, "evidence": "scripts.telegram:webhook -> scripts/set-telegram-webhook.js"},
+    {"doc": "backend/README.md:90-92", "command_or_path": "npm run vapid:generate; VAPID_*; GOOGLE_TRANSLATE_API_KEY; LIBRETRANSLATE_URL; 004_translate_push.sql", "matches_source": true, "evidence": "scripts/generate-vapid.js; config/index.js:44-56; db/migrations/004_translate_push.sql exists"},
+    {"doc": "backend/README.md:98-99", "command_or_path": "src/config/vsi-endpoints.js; normalizeStatusRows() in src/modules/jobs/checkAlerts.js", "matches_source": true, "evidence": "checkAlerts.js:18"},
+    {"doc": "backend/README.md:150-153", "command_or_path": "vsi-endpoints.js, proxyHandler, CHANNELS in notifier.service.js, npm start", "matches_source": true, "evidence": "notifier.service.js:10; scripts.start; lib/proxyRoute.js exists"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:92", "kind": "status", "claim": "Gunung api, gempa, gerakan tanah dan tsunami masih data contoh sampai path API diisi di backend/src/config/vsi-endpoints.js", "matches_source": false, "evidence": "backend/src/config/vsi-endpoints.js:17-43 has real MAGMA v2 paths for volcanoes, earthquakes, ground-movement (only krb/forecast/liquefaction are TODO, :46-48); BACKEND.md:23 and backend/docs/api.md:87-92 say these routes use real MAGMA data (OK)"},
+    {"doc": "backend/README.md:98", "kind": "status", "claim": "Path API VSI: semua bertanda TODO kecuali press-release", "matches_source": false, "evidence": "backend/src/config/vsi-endpoints.js:16-43 all filled; only :46-48 contain TODO"},
+    {"doc": "README.md:189", "kind": "count", "claim": "Semua 52 halaman sudah terisi", "matches_source": false, "evidence": "src/js/routes.js:11-80 DEFS has 56 entries (14 public, 5 auth, 11 masyarakat, 12 pvmbg, 1 pemda, 9 developer, 4 system); 56 pages/*.html and 56 src/js/pages/*/*.js"},
+    {"doc": "backend/README.md:143", "kind": "structure", "claim": "sievert-backend/.github/workflows/check-alerts.yml", "matches_source": false, "evidence": "no backend/.github; file is at repo root .github/workflows/check-alerts.yml (minor)"},
+    {"doc": "backend/README.md:110-145", "kind": "structure", "claim": "api/index.js, src/server.js, app.js, config/*, db/pool.js, lib/{vsiClient,cache,archive,kv,proxyRoute}.js, middlewares, services/audit.js, utils, routes/index.js, modules/{health,auth,users,gunungapi,press-release,vona,gempabumi,gerakan-tanah,kerawanan,ringkasan,reports,notifier,emergency-contacts,settings,audit,jobs}, db/migrations/001_init.sql, data/snapshot.js, scripts/*, tests/app.test.js, docs/api.md", "matches_source": true, "evidence": "find listing: all exist"},
+    {"doc": "README.md:108-119", "kind": "structure", "claim": "index.html, pages/<group>/<slug>.html, assets/css/, src/js/{routes,boot,config}.js, core/{api,auth,guard,map,questionnaire,utils}, components/{layout,states,overlay,badge,map-legend,search-box,status-summary}, src/mock/, tools/generate-pages.mjs", "matches_source": true, "evidence": "find listing: all exist"},
+    {"doc": "backend/README.md:39", "kind": "version", "claim": "Node.js >= 20", "matches_source": true, "evidence": "backend/package.json engines.node >=20"},
+    {"doc": "README.md:75; backend/README.md:46; backend/docs/api.md:3", "kind": "port", "claim": "backend port 3000", "matches_source": true, "evidence": "backend/src/config/index.js:9 default 3000"},
+    {"doc": "README.md:52,83", "kind": "port", "claim": "frontend port 5174", "matches_source": true, "evidence": "package.json scripts.dev serve -l 5174"},
+    {"doc": "backend/docs/api.md:12-185", "kind": "endpoint", "claim": "own API tables (health, auth, users, proxy, portal, ringkasan, reports, notifier, push, translate, emergency-contacts, settings, audit, jobs)", "matches_source": true, "evidence": "every method/path found in backend/src/modules/*/*.routes.js mounted at backend/src/routes/index.js:30-53 under /api (app.js:24)"},
+    {"doc": "backend/docs/api.md:33", "kind": "other", "claim": "password min 10; login/register 10 attempts/15 min", "matches_source": true, "evidence": "auth.routes.js:20; middlewares/rateLimit.js:10-11"},
+    {"doc": "README.md:7-12; backend/README.md:69-94", "kind": "platform", "claim": "Vercel (+ Neon)", "matches_source": true, "evidence": "vercel.json and backend/vercel.json; consistent in all docs"},
+    {"doc": "README.md:132", "kind": "status", "claim": "USE_MOCK sekarang false", "matches_source": true, "evidence": "src/js/config.js:22"},
+    {"doc": "README.md:9,12", "kind": "other", "claim": "domain sievert-app.vercel.app mapped in BACKENDS to sievert-api", "matches_source": true, "evidence": "config.js:8-12: key is sievert.vercel.app, but fallback PRODUCTION_API is the same sievert-api backend; outcome matches (not counted)"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:3 name SIEVERT + problem (geological disaster info from MAGMA); features README.md:14-41, 187-194; backend/README.md:3,17-21"},
+    "D2": {"result": "no", "evidence": "Frontend: README.md:45-52 npm run dev (Node) or python -m http.server 5174; backend: backend/README.md:39-47 Node>=20 + PostgreSQL, npm install, cp .env.example, migrate, seed, dev; README.md:67-84 integrated run"},
+    "D3": {"result": "no", "evidence": "Backend required vars (DATABASE_URL, JWT_SECRET, CRON_SECRET, VSI_*) all in backend/.env.example:15-43 which backend/README.md:43 and :73 point to; frontend reads no env (src/js/config.js)"},
+    "D4": {"result": "no", "evidence": "backend/docs/api.md:35-77 maps each proxy route to the MAGMA v2 endpoint, :87-92 portal routes; backend/README.md:7-8 diagram backend proxy+cache -> API VSI, :24 token/login flow (1x/hour gate, VSI_TOKEN); README.md:149"},
+    "D5": {"result": "no", "evidence": "README.md:3 HTML/CSS/JS + Leaflet/OSM; README.md:5-12 frontend->backend per domain; BACKEND.md:23 Node+Express+PostgreSQL; backend/README.md:5-15 diagram Frontend -> Express on Vercel -> API VSI / PostgreSQL Neon / Telegram"},
+    "D6": {"result": "yes", "evidence": "No component list in any doc; 0 of 11 direct runtime deps (backend/package.json dependencies) listed with name+version+source+licence (only backend/docs/api.md:137 names web-push MPL-2.0 without version/source). Coverage 0%."},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All documented commands, scripts, paths and env names exist (see documented_commands): backend/package.json scripts migrate/seed/dev/test/test:int/snapshot/telegram:webhook/vapid:generate/start; root package.json dev/gen; files cited all present"},
+    "D9": {"result": "yes", "evidence": "No dependency scan result (npm audit/osv/snyk etc.) in README.md, BACKEND.md, backend/README.md, backend/docs/api.md (grep audit|osv|snyk|trivy|vulnerab|kerentanan: only audit-log hits)"},
+    "D10": {"result": "yes", "evidence": "README.md:92 says volcano/earthquake/landslide/tsunami are still sample data until paths are filled in vsi-endpoints.js, but backend/src/config/vsi-endpoints.js:17-43 has the real paths and BACKEND.md:23 / backend/docs/api.md:87-92 say they use real MAGMA data; backend/README.md:98 'semua bertanda TODO kecuali press-release' contradicts vsi-endpoints.js:16-43; also README.md:189 '52 halaman' vs 56 routes in src/js/routes.js:11-80; backend/README.md:143 maps .github/workflows under backend/ but it is at repo root"},
+    "D11": {"result": "no", "evidence": "No placeholders/TODO/TBD/coming soon in reader-facing text; docs have no relative markdown links; every in-repo file reference checked exists. backend/README.md:96-101 'Yang perlu diisi tim' checklist is a stale status claim, counted under D10, and its other items are operational setup steps"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "backend/README.md:5-15 ASCII diagram: Frontend -> Express (Vercel) -> API VSI ESDM, PostgreSQL (Neon), Telegram Bot; GitHub Actions/cron-job.org -> check-alerts, with arrows"},
+    "Q2": {"result": "yes", "evidence": "backend/docs/api.md:12-185 method/path/access/body-query tables for all own endpoints; response format :5-6 and example meta response :42-54"},
+    "Q3": {"result": "yes", "evidence": "backend/README.md:69-94 Deploy to Vercel + Neon: import, build settings, env vars to set in production (:73-74), migrate+seed against Neon (:75-80), health check, cron setup, Telegram webhook"},
+    "Q4": {"result": "no", "evidence": "Only one step-by-step user flow (README.md:104 login -> guard -> onboarding; README.md:63); README.md:37-41 and :172-185 are feature/screen descriptions without steps or screenshots; no captioned screenshots. Borderline."},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "Structure maps README.md:106-120 and backend/README.md:107-146; developer notes README.md:124-128 (how to add a page), backend/README.md:148-153 (add endpoint/table/channel), backend/README.md:59-61 (tests)"},
+    "Q7": {"result": "no", "evidence": "No limitations/known-issues/troubleshooting section. Scattered single notes only (README.md:33 archive limits, README.md:194 sample usage stats, backend/README.md:94 Vercel Hobby note). Borderline."}
+  },
+  "unlisted": [
+    "README.md:54-61: demo login in docs (dummy accounts for USE_MOCK mode; values not copied)"
+  ],
+  "flags": ["UNLISTED"],
+  "notes": [
+    "Implementasi facts used only as a map of parts (frontend static root + backend/).",
+    "Figma file LOMBA_PVMBG is named (README.md:171) but not linked; deployed app URLs README.md:9-10 are app links, not docs.",
+    "Q4 and Q7 are borderline no; either as yes would raise the score by 1."
+  ]
+}

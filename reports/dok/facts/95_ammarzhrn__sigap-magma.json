@@ -1,0 +1,74 @@
+{
+  "team": "Tim Hore", "folder": "95_ammarzhrn__sigap-magma", "row_original": 95, "live_row": 94,
+  "commit": "0568ac8 2026-12-14 00:29:02 +0700",
+  "parts": [{"path": ".", "stack": "Next.js 16 (TypeScript, React 19, Leaflet) fullstack with route handlers", "role": "fullstack", "runtime": true}],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 223},
+    {"path": "npm-audit-report.txt", "kind": "txt", "lines_or_pages": 1},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 3}
+  ],
+  "not_docs": ["AGENTS.md (AI-assistant file, not documentation)", "public/manifest.json (PWA config)"],
+  "outside_links": [
+    {"file": "README.md", "line": 6, "target_kind": "web"},
+    {"file": "README.md", "line": 19, "target_kind": "web"},
+    {"file": "README.md", "line": 155, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [{"part": ".", "names": ["MAGMA_API_BASE_URL (default in src/lib/magmaClient.ts:38)", "MAGMA_APP_ID (src/lib/magmaClient.ts:39)", "MAGMA_SECRET_KEY (src/lib/magmaClient.ts:40)", "MAGMA_BEARER_TOKEN (optional alternative, :41)", "NEXT_PUBLIC_SITE_URL (optional, fallbacks in src/app/layout.tsx:17-23, src/app/laporan/page.tsx:65-69)", "VERCEL_PROJECT_PRODUCTION_URL (platform-provided, optional)"], "template": ".env.example (MAGMA_API_BASE_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY); README.md:164-174 points to it"}]},
+  "magma_used_in_code": {"found": true, "evidence": ["src/lib/magmaClient.ts:38-41,118,166 (MAGMA base URL, token POST)", "src/app/api/magma/wms/route.ts:32"]},
+  "direct_runtime_deps": {"count": 8, "manifests": ["package.json dependencies: @turf/turf, html-to-image, leaflet, lucide-react, next, react, react-dom, react-leaflet"]},
+  "component_list": {"path": "README.md:117-129", "entries_complete": 7, "coverage_pct": 87.5, "fields_present": ["name", "version", "source (GitHub URL)", "licence"], "note": "matches next, react, react-dom (one row), leaflet, react-leaflet, @turf/turf, lucide-react; missing html-to-image. TypeScript/Tailwind are devDependencies. Version mismatches handled under D10."},
+  "documented_commands": [
+    {"doc": "README.md:161", "command_or_path": "npm install", "matches_source": true, "evidence": "package.json + package-lock.json exist"},
+    {"doc": "README.md:167", "command_or_path": "cp .env.example .env.local", "matches_source": true, "evidence": ".env.example exists (ls)"},
+    {"doc": "README.md:171-173", "command_or_path": "MAGMA_API_BASE_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY", "matches_source": true, "evidence": "read in src/lib/magmaClient.ts:38-40"},
+    {"doc": "README.md:178", "command_or_path": "npm run dev", "matches_source": true, "evidence": "package.json scripts.dev"},
+    {"doc": "README.md:184-185", "command_or_path": "npm run build / npm run start", "matches_source": true, "evidence": "package.json scripts.build, scripts.start"},
+    {"doc": "README.md:186", "command_or_path": "npm audit --omit=dev", "matches_source": true, "evidence": "standard npm command, lockfile exists"},
+    {"doc": "README.md:73,101", "command_or_path": "public/sw.js", "matches_source": true, "evidence": "ls public"},
+    {"doc": "README.md:107", "command_or_path": "npm-audit-report.txt", "matches_source": true, "evidence": "file exists"},
+    {"doc": "README.md:155", "command_or_path": "git clone https://github.com/ammarzahran/sigap-magma.git", "matches_source": true, "evidence": "owner typo vs submitted ammarzhrn: clone URL typo -> UNLISTED"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:119", "kind": "version", "claim": "Next.js 16.5.1", "matches_source": true, "evidence": "package.json next 16.5.1"},
+    {"doc": "README.md:120", "kind": "version", "claim": "React & React DOM 19.2.4", "matches_source": false, "evidence": "package.json pins react 19.3.1 and react-dom 19.3.1 (exact, lock 19.3.1)"},
+    {"doc": "README.md:123", "kind": "version", "claim": "Leaflet 1.9.4", "matches_source": true, "evidence": "package.json ^1.9.4"},
+    {"doc": "README.md:124", "kind": "version", "claim": "React Leaflet 5.0.0", "matches_source": true, "evidence": "package.json ^5.0.0"},
+    {"doc": "README.md:125", "kind": "version", "claim": "@turf/turf 7.3.4", "matches_source": false, "evidence": "package.json ^7.5.1 (7.3.4 does not satisfy; lock 7.5.1)"},
+    {"doc": "README.md:126", "kind": "version", "claim": "Lucide React 1.16.0", "matches_source": false, "evidence": "package.json ^1.89.0 (1.16.0 does not satisfy; lock 1.89.0)"},
+    {"doc": "README.md:121-122", "kind": "version", "claim": "TypeScript 5.x, Tailwind 4.x", "matches_source": true, "evidence": "devDependencies typescript ^5, tailwindcss 4.3.3"},
+    {"doc": "README.md:148", "kind": "version", "claim": "Node.js 20.x or newer", "matches_source": true, "evidence": "no engines field; @types/node ^20; not contradicted"},
+    {"doc": "README.md:180", "kind": "port", "claim": "localhost:3000", "matches_source": true, "evidence": "next dev default; src/app/layout.tsx:23"},
+    {"doc": "README.md:98", "kind": "endpoint", "claim": "/api/hazards, /api/magma/{dashboard,my-location,volcano-detail,volcano-live,archives,press-release,areas,wms}", "matches_source": true, "evidence": "all route.ts files exist under src/app/api"},
+    {"doc": "README.md:193-217", "kind": "structure", "claim": "structure map entries", "matches_source": true, "evidence": "find src -type d; ls public, src/components/ui: all listed dirs/files exist (icon-*.png exists)"},
+    {"doc": "README.md:73", "kind": "count", "claim": "up to 450 map tiles cached", "matches_source": true, "evidence": "public/sw.js:11 MAX_CACHED_TILES = 450"},
+    {"doc": "README.md:69", "kind": "other", "claim": "3 kHz whistle", "matches_source": true, "evidence": "src/lib/survivalAudio.ts:164-166 ~3.05-3.22 kHz"},
+    {"doc": "README.md:70,205", "kind": "status", "claim": "/laporan has a citizen field-report form with strict validation", "matches_source": false, "evidence": "src/app/laporan/LaporanHubClient.tsx has only a search input (:225) and filter select; no form/onSubmit or POST route for reports in src (grep <form|onSubmit|POST: only watchlist/manual-point forms in FloatingCard and /api/route POST)"},
+    {"doc": "README.md", "kind": "platform", "claim": "no hosting platform named", "matches_source": true, "evidence": "nothing to contradict"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-3 name+description, :23-28 problems, :32-73 features"},
+    "D2": {"result": "no", "evidence": "README.md:147-187 Node.js/npm named, npm install, npm run dev, npm run build/start"},
+    "D3": {"result": "no", "evidence": "required MAGMA_APP_ID/MAGMA_SECRET_KEY (src/lib/magmaClient.ts:39-40) listed in .env.example and README.md:164-174; other vars have defaults/fallbacks"},
+    "D4": {"result": "no", "evidence": "README.md:77-104 backend proxy, Bearer token via MAGMA_APP_ID/SECRET, list of proxy routes and MAGMA data (volcano, KRB, VONA, press release, WMS)"},
+    "D5": {"result": "no", "evidence": "README.md:81-95 diagram browser -> Next.js route handlers -> MAGMA API; :117-129 stack"},
+    "D6": {"result": "no", "evidence": "README.md:117-129 table with name, version, source URL, licence; 7 of 8 direct runtime deps covered (87.5%), only html-to-image missing"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "all documented commands, files and env names exist (see documented_commands); clone URL owner typo is UNLISTED"},
+    "D9": {"result": "no", "evidence": "README.md:107 + npm-audit-report.txt:1 'found 0 vulnerabilities' (npm audit)"},
+    "D10": {"result": "yes", "evidence": "README.md:120 React 19.2.4 vs package.json react/react-dom 19.3.1 (exact pin); README.md:125 turf 7.3.4 vs ^7.5.1; README.md:126 lucide 1.16.0 vs ^1.89.0; also README.md:70,205 claim a citizen field-report form at /laporan, but src/app/laporan/LaporanHubClient.tsx has only search/filter (no form or POST route)"},
+    "D11": {"result": "no", "evidence": "no placeholders/TODO in README.md; only relative link ./npm-audit-report.txt exists"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:81-95 ASCII diagram: Browser/PWA -> Next.js Route Handlers -> MAGMA API, with arrows"},
+    "Q2": {"result": "no", "evidence": "README.md:98 lists own route paths only; no methods, parameters or example response; no OpenAPI"},
+    "Q3": {"result": "no", "evidence": "README.md:182-187 only npm run build/start; no platform or production env guide"},
+    "Q4": {"result": "no", "evidence": "README.md:32-73 feature descriptions, no step-by-step user flows or captioned screenshots"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "README.md:191-217 structure map present, but no developer note (tests, lint, adding a feature, conventions); npm audit line is part of run steps"},
+    "Q7": {"result": "no", "evidence": "no limitations/troubleshooting section; only a single caveat at README.md:58 and disclaimer :5-6"}
+  },
+  "unlisted": ["README.md:155 clone URL owner 'ammarzahran' differs from submitted 'ammarzhrn' (typo)", "README.md:16-17 team leader name/university in docs (not a login)"],
+  "flags": [],
+  "notes": ["AGENTS.md is an AI-assistant file, ignored", "README.md:135-141 AI disclosure present (D7 held)", "Implementasi facts used only as map (single Next.js part)"]
+}

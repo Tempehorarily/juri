@@ -1,0 +1,17 @@
+70: D6 borderline - source stated once for whole list (KOMPONEN.md:5 'PyPI'); scored no. Check consistency vs rows 12,18,19,20,25 and others.
+70 D6 check done: rows 12,18,19,20,25 name no registry/source anywhere near their lists; row 70 states 'PyPI, https://pypi.org/project/NAMA/' for all entries = a source per entry. Kept no. Clarification for Toni: one statement giving the registry/URL pattern for the whole list counts as the source field.
+90: zero mistakes - hand-check D6/D9 no evidence.
+108 vs 105 D9: 108 root security-audit-report.json (composer audit, unreferenced) taken as D9 yes; 105 docs/npm-audit.json taken as D9 no. Score unaffected for 108 (1 either way). Settle the rule (does an unreferenced raw scan output count?) before final.
+RESOLVED 108 vs 105 D9: 105 attached npm audit output is inside docs/ (= attached output in the docs); 108 file is a loose root JSON no doc mentions (= not in the docs). Both kept.
+DOUBLE 70: A 6 (D10,D11) vs B 7 (D10). KOMPONEN.md:67 'Jalankan ulang sebelum pengumpulan dan ganti baris ini' is a leftover TODO next to a real result (not a stand-in for D9) -> D11 yes. Kept A = 6. D6 no in both.
+DOUBLE 9: identical (10).
+DOUBLE 46: B 10, no mistakes, Q1-4,Q6,Q7 (compare above).
+DOUBLE 59: B 10 (same as A).
+DOUBLE 104: identical (6; D9,D10,D11; Q2,Q4,Q6,Q7).
+DOUBLE 79: identical (6; D6,D8,D10,D11).
+DOUBLE 33: B 10 (compare).
+DOUBLE 100: identical score/items (6; D6,D8,D9,D10); flag set differs only.
+DOUBLE 65: identical score/items (6; D6,D8,D10,D11).
+DOUBLE 52: identical (8; D10,D11).
+
+14 Dec AI-disclosure ruling: rows 42 7->8, 79 6->7, 107 6->7 (D11 no); rows 21, 42 D10 trimmed of AI-doc evidence, item kept. Archive reports/dok/archive/pre_aidoc_2026-12-14/.

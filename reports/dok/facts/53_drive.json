@@ -1,0 +1,519 @@
+{
+ "team": "tahu bulat dadakan",
+ "folder": "53_drive",
+ "folders": [
+  "53_drive"
+ ],
+ "row_original": 53,
+ "live_row": 52,
+ "commit": "drive/zip",
+ "source_url": "https://drive.google.com/drive/folders/1SRcNszr0obKHmpKJkqYhLecnpBEHThNy?usp=drive_link",
+ "parts": [
+  {
+   "path": "GeoSAGA/backend",
+   "stack": "Node 22 + TypeScript + Fastify 5 + PostgreSQL (pg)",
+   "role": "backend",
+   "runtime": true
+  },
+  {
+   "path": "GeoSAGA/apps/web",
+   "stack": "React 19 + Vite 6 + TypeScript PWA + Leaflet",
+   "role": "frontend",
+   "runtime": true
+  }
+ ],
+ "doc_files": [
+  {
+   "path": "GeoSAGA/README.md",
+   "kind": "readme",
+   "lines_or_pages": 21
+  },
+  {
+   "path": "GeoSAGA/backend/README.md",
+   "kind": "readme",
+   "lines_or_pages": 77
+  },
+  {
+   "path": "GeoSAGA/apps/web/BACKEND_INTEGRATION.md",
+   "kind": "md",
+   "lines_or_pages": 107
+  },
+  {
+   "path": "GeoSAGA/docs/architecture/API-Frontend.md",
+   "kind": "md",
+   "lines_or_pages": 131
+  },
+  {
+   "path": "GeoSAGA/docs/architecture/API.md",
+   "kind": "md",
+   "lines_or_pages": 32
+  },
+  {
+   "path": "GeoSAGA/docs/architecture/Sistem.md",
+   "kind": "md",
+   "lines_or_pages": 90
+  },
+  {
+   "path": "GeoSAGA/docs/architecture/Environment.md",
+   "kind": "md",
+   "lines_or_pages": 39
+  },
+  {
+   "path": "GeoSAGA/docs/architecture/GeoLearn-Admin.md",
+   "kind": "md",
+   "lines_or_pages": 46
+  },
+  {
+   "path": "GeoSAGA/docs/architecture/Akun-Warga.md",
+   "kind": "md",
+   "lines_or_pages": 24
+  },
+  {
+   "path": "GeoSAGA/docs/architecture/MAGMA_WMS_Cache.md",
+   "kind": "md",
+   "lines_or_pages": 114
+  },
+  {
+   "path": "GeoSAGA/docs/CI-CD.md",
+   "kind": "md",
+   "lines_or_pages": 22
+  },
+  {
+   "path": "GeoSAGA/docs/Backend-T3.md",
+   "kind": "md",
+   "lines_or_pages": 34
+  },
+  {
+   "path": "GeoSAGA/docs/PRD.md",
+   "kind": "md",
+   "lines_or_pages": 44
+  },
+  {
+   "path": "GeoSAGA/docs/UX.md",
+   "kind": "md",
+   "lines_or_pages": 47
+  },
+  {
+   "path": "GeoSAGA/docs/QA.md",
+   "kind": "md",
+   "lines_or_pages": 27
+  },
+  {
+   "path": "GeoSAGA/docs/Delivery.md",
+   "kind": "md",
+   "lines_or_pages": 41
+  },
+  {
+   "path": "GeoSAGA/docs/Keamanan.md",
+   "kind": "md",
+   "lines_or_pages": 26
+  },
+  {
+   "path": "GeoSAGA/docs/Keputusan.md",
+   "kind": "md",
+   "lines_or_pages": 34
+  },
+  {
+   "path": "GeoSAGA/docs/project-final-handover.md",
+   "kind": "md",
+   "lines_or_pages": 78
+  },
+  {
+   "path": "GeoSAGA/docs/project-implementation-report.md",
+   "kind": "md",
+   "lines_or_pages": 123
+  },
+  {
+   "path": "GeoSAGA/docs/project-audit-pm.md",
+   "kind": "md",
+   "lines_or_pages": 82
+  },
+  {
+   "path": "GeoSAGA/docs/glossary-az-status.md",
+   "kind": "md",
+   "lines_or_pages": 43
+  },
+  {
+   "path": "GeoSAGA/docs/magelang-facilities-spec.md",
+   "kind": "md",
+   "lines_or_pages": 99
+  },
+  {
+   "path": "GeoSAGA/docs/data/*.md (3 files)",
+   "kind": "md",
+   "lines_or_pages": 253
+  },
+  {
+   "path": "GeoSAGA/docs/design/*.md (4 files) + pinterest/*.jpg (moodboard)",
+   "kind": "md",
+   "lines_or_pages": 542
+  },
+  {
+   "path": "GeoSAGA/docs/product/*.md (12 older copies of docs/*)",
+   "kind": "md",
+   "lines_or_pages": 0
+  },
+  {
+   "path": "GeoSAGA/CHANGELOG.md",
+   "kind": "md",
+   "lines_or_pages": 115
+  },
+  {
+   "path": "GeoSAGA/backend/.env.example; GeoSAGA/apps/web/.env.example",
+   "kind": "other",
+   "lines_or_pages": 0
+  }
+ ],
+ "not_team_docs": [
+  "GeoSAGA/AGENTS.md, GeoSAGA/GeoSAGA_Master_Project_Instruction.md (+ docs/product copy; prompt 'Bertindaklah sebagai partner...'), docs/skills/** and apps/web/.agents/** are AI-assistant files: not documentation"
+ ],
+ "plan_or_phase_docs_not_checked_D10_D11": [
+  "docs/PRD.md (Usulan baseline)",
+  "docs/QA.md (Skenario dirancang, belum dijalankan)",
+  "docs/Delivery.md (Rencana)",
+  "docs/Keamanan.md, docs/UX.md, docs/architecture/Sistem.md, docs/architecture/Environment.md (Rancangan)",
+  "docs/architecture/API.md (Kontrak usulan, belum diimplementasikan)",
+  "docs/architecture/API-Frontend.md:2 (Baseline mock FE/BE, label as pre-build contract)",
+  "docs/Keputusan.md (Draf review PO)",
+  "docs/product/* (older copies of the same plans)",
+  "docs/design/* (design plan/draft/reference + work records)",
+  "docs/Backend-T3.md (work split / phase status)",
+  "docs/project-audit-pm.md, project-implementation-report.md, project-final-handover.md, glossary-az-status.md, magelang-facilities-spec.md, docs/data/magelang-data-collection-report.md (phase reports/records)",
+  "CHANGELOG.md (dated record)"
+ ],
+ "outside_links": [
+  {
+   "file": "GeoSAGA/backend/README.md",
+   "line": 74,
+   "target_kind": "web"
+  },
+  {
+   "file": "GeoSAGA/docs/architecture/Environment.md",
+   "line": 35,
+   "target_kind": "web"
+  },
+  {
+   "file": "GeoSAGA/docs/design/animation-assets-inventory.md",
+   "line": 4,
+   "target_kind": "gdocs"
+  },
+  {
+   "file": "GeoSAGA/docs/project-final-handover.md",
+   "line": 23,
+   "target_kind": "web"
+  }
+ ],
+ "env_vars_used": {
+  "per_part": [
+   {
+    "part": "backend",
+    "names": [
+     "HOST",
+     "PORT",
+     "GEOSAGA_MODE",
+     "DATABASE_URL",
+     "DATABASE_MIGRATION_URL",
+     "MAGMA_APP_ID",
+     "MAGMA_SECRET_KEY",
+     "GEOSAGA_GEOPROFILE_DATABASE_URL",
+     "GEOSAGA_REPORT_DATABASE_URL",
+     "GEOSAGA_PACKS_DIRECTORY",
+     "GEOSAGA_MAP_CACHE_DIRECTORY",
+     "GEOSAGA_VAPID_CONTACT",
+     "GEOSAGA_VAPID_PUBLIC_KEY",
+     "GEOSAGA_VAPID_PRIVATE_KEY",
+     "GEOSAGA_PUSH_TEST_TOKEN",
+     "GEOSAGA_ALERTS_SNAPSHOT_FILE",
+     "GEOSAGA_ALERTS_SNAPSHOT_JSON",
+     "GEOLEARN_DATABASE_URL",
+     "GEOLEARN_MIGRATION_URL",
+     "GEOLEARN_DATABASE_CA",
+     "GEOLEARN_ADMIN_ORIGIN",
+     "GEOSAGA_SUPABASE_URL",
+     "GEOSAGA_SUPABASE_PUBLISHABLE_KEY",
+     "GEOSAGA_RESIDENT_ORIGIN"
+    ],
+    "template": "backend/.env.example (all names present); docs point to it: backend/README.md:10, docs/architecture/Environment.md:27, GeoLearn-Admin.md:9, Akun-Warga.md:12"
+   },
+   {
+    "part": "apps/web",
+    "names": [
+     "VITE_MAGMA_PROXY_URL",
+     "VITE_LEADERBOARD_API_URL"
+    ],
+    "template": "apps/web/.env.example; BACKEND_INTEGRATION.md:9-17 names both"
+   }
+  ]
+ },
+ "magma_used_in_code": {
+  "found": true,
+  "evidence": [
+   "backend/src/magma/auth.ts (login), reports.ts, geoprofile.ts, types.ts base URL; services.ts wiring"
+  ]
+ },
+ "direct_runtime_deps": {
+  "count": 8,
+  "manifests": [
+   "backend/package.json dependencies: fastify, pg, sharp, web-push (4)",
+   "apps/web/package.json dependencies: @types/leaflet, leaflet, react, react-dom (4)"
+  ]
+ },
+ "component_list": {
+  "path": "none",
+  "entries_complete": 0,
+  "coverage_pct": 0,
+  "fields_present": [],
+  "note": "Only backend/README.md:74 names web-push + licence MPL-2.0 + GitHub link, no version. Delivery.md:39 says licence inventory still pending."
+ },
+ "documented_commands": [
+  {
+   "doc": "backend/README.md:8-11",
+   "command_or_path": "npm.cmd ci / npm.cmd test / copy .env.example .env / npm.cmd start",
+   "matches_source": true,
+   "evidence": "backend/package.json scripts test, start; backend/.env.example exists"
+  },
+  {
+   "doc": "backend/README.md:16",
+   "command_or_path": "docker compose up --build backend; docker compose --profile db up -d db",
+   "matches_source": true,
+   "evidence": "compose.yaml:2 service backend, :13-15 db with profile db (note: Dockerfile:5-7 does not copy tsconfig.build.json, build would fail: UNLISTED)"
+  },
+  {
+   "doc": "backend/README.md:25-27",
+   "command_or_path": "npm.cmd run build / magma:migrate / magma:login -- --attempt",
+   "matches_source": true,
+   "evidence": "package.json scripts; magma-auth-cli.ts:12 accepts migrate|--attempt"
+  },
+  {
+   "doc": "backend/README.md:42,61,72",
+   "command_or_path": "GEOSAGA_PACKS_DIRECTORY, GEOSAGA_MAP_CACHE_DIRECTORY, src/magma/geomap-snapshot.json, GEOSAGA_ALERTS_SNAPSHOT_JSON/FILE",
+   "matches_source": true,
+   "evidence": ".env.example; file exists"
+  },
+  {
+   "doc": "backend/README.md:68-70",
+   "command_or_path": "apps/web npm run dev / build / preview; npm exec -- web-push generate-vapid-keys; GEOSAGA_VAPID_*, GEOSAGA_PUSH_TEST_TOKEN",
+   "matches_source": true,
+   "evidence": "apps/web/package.json scripts; web-push in backend deps; alert-push.ts:28-29"
+  },
+  {
+   "doc": "docs/architecture/GeoLearn-Admin.md:7-20",
+   "command_or_path": "migrations 004/005, GEOLEARN_* vars, npm.cmd run geolearn:migrate, geolearn:admin, start, apps/web npm.cmd run dev",
+   "matches_source": true,
+   "evidence": "backend/migrations/004_geolearn_admin.sql, 005_geolearn_roles.sql; package.json scripts"
+  },
+  {
+   "doc": "docs/architecture/Akun-Warga.md:12-15",
+   "command_or_path": "GEOSAGA_SUPABASE_URL, GEOSAGA_SUPABASE_PUBLISHABLE_KEY, GEOSAGA_RESIDENT_ORIGIN; node --env-file=.env --env-file=.env.resident-auth dist/server.js",
+   "matches_source": true,
+   "evidence": ".env.example; .env.resident-auth is a reader-created local file (Akun-Warga.md:22); dist is build output"
+  },
+  {
+   "doc": "apps/web/BACKEND_INTEGRATION.md:9-20",
+   "command_or_path": "cp .env.example .env; VITE_MAGMA_PROXY_URL, VITE_LEADERBOARD_API_URL; npm run build",
+   "matches_source": true,
+   "evidence": "apps/web/.env.example; hazardService.ts:207, leaderboardService.ts:141; package.json build"
+  },
+  {
+   "doc": "docs/CI-CD.md:13",
+   "command_or_path": "bash scripts/ci/check-merge.sh",
+   "matches_source": true,
+   "evidence": "scripts/ci/check-merge.sh exists"
+  },
+  {
+   "doc": "docs/architecture/Environment.md:19,37",
+   "command_or_path": "backend/vercel.json, backend/app.ts, migration 003_protect_magma_tables.sql",
+   "matches_source": true,
+   "evidence": "files exist"
+  }
+ ],
+ "claims_checked": [
+  {
+   "doc": "backend/README.md:5",
+   "kind": "version",
+   "claim": "Node.js 22 atau lebih baru",
+   "matches_source": true,
+   "evidence": "backend/package.json engines node >=22; Dockerfile:1 node:22"
+  },
+  {
+   "doc": "backend/README.md:14",
+   "kind": "port",
+   "claim": "127.0.0.1:3000",
+   "matches_source": true,
+   "evidence": "server.ts:13,49 defaults 3000/127.0.0.1; .env.example PORT=3000"
+  },
+  {
+   "doc": "backend/README.md:69; GeoLearn-Admin.md:9,20",
+   "kind": "port",
+   "claim": "vite preview 4173, dev 5173",
+   "matches_source": true,
+   "evidence": "apps/web/vite.config.ts:138 port 5173, :151 port 4173"
+  },
+  {
+   "doc": "backend/README.md:16",
+   "kind": "port",
+   "claim": "Postgres 127.0.0.1:5432, db/user geosaga",
+   "matches_source": true,
+   "evidence": "compose.yaml:17-21"
+  },
+  {
+   "doc": "backend/README.md:14",
+   "kind": "status",
+   "claim": "GeoMap mengembalikan manifest kosong dan 404 untuk tile sampai pilot siap",
+   "matches_source": false,
+   "evidence": "backend/src/server.ts:36-37 always loads loadBundledMapCache() when no directory is set; bundled-map-cache.ts:2-9 serves backend/src/magma/geomap-snapshot.json (layer pmbgi:krb_gempa_bumi_indonesia with tiles); also contradicts backend/README.md:61 'Snapshot WMS resmi dibundel pada server lokal dan Vercel'"
+  },
+  {
+   "doc": "backend/README.md:14",
+   "kind": "status",
+   "claim": "Tanpa konfigurasi mode, server memakai disabled",
+   "matches_source": true,
+   "evidence": "server.ts:12"
+  },
+  {
+   "doc": "README.md:6",
+   "kind": "status",
+   "claim": "Tahap ini menghasilkan spesifikasi. Petunjuk menjalankan aplikasi dan bukti pengujian baru dapat diterbitkan setelah implementasi",
+   "matches_source": false,
+   "evidence": "Implementation exists (backend/src, apps/web/src, 11 test files) and run steps are in backend/README.md:5-11; root README is stale (supporting, same D10)"
+  },
+  {
+   "doc": "backend/README.md:72; API-Frontend.md:121-125; GeoLearn-Admin.md:39-46",
+   "kind": "endpoint",
+   "claim": "/api/alerts, /api/alerts/:id, /simulation/:severity, /push/config, /push/test, admin geolearn routes, /api/learn/*",
+   "matches_source": true,
+   "evidence": "backend/src/app.ts:88-217; geolearn-admin.ts:47-126"
+  },
+  {
+   "doc": "docs/architecture/GeoLearn-Admin.md:30,32,41",
+   "kind": "count",
+   "claim": "upload 2.5 MB, WebP < 90.000 byte, 30 per page, session 8 jam",
+   "matches_source": true,
+   "evidence": "geolearn-content.ts:82,97; geolearn-store.ts:74; geolearn-auth.ts:5"
+  },
+  {
+   "doc": "docs/architecture/Akun-Warga.md:18",
+   "kind": "count",
+   "claim": "sesi warga paling lama satu jam",
+   "matches_source": true,
+   "evidence": "resident-auth.ts:71 Math.min(ttl,3600)"
+  },
+  {
+   "doc": "backend/README.md:38",
+   "kind": "count",
+   "claim": "15 item per halaman",
+   "matches_source": true,
+   "evidence": "magma/reports.ts:19 DEFAULT_PAGE_SIZE = 15"
+  },
+  {
+   "doc": "docs/architecture/Akun-Warga.md:11; Environment.md:17",
+   "kind": "platform",
+   "claim": "Vercel frontend + Fastify backend (geosaga-api.vercel.app), Supabase Postgres",
+   "matches_source": true,
+   "evidence": "apps/web/vercel.json:6-10 rewrite to geosaga-api.vercel.app; backend/vercel.json framework fastify"
+  },
+  {
+   "doc": "apps/web/BACKEND_INTEGRATION.md:34,69,105",
+   "kind": "other",
+   "claim": "timeout 8000 ms; cache keys geosaga_magma_status_cache_v1 / geosaga_bmkg_autogempa_cache_v1",
+   "matches_source": true,
+   "evidence": "hazardService.ts:5-6"
+  }
+ ],
+ "unfinished": [],
+ "unfinished_notes": [
+  "Broken relative links exist only in plan/phase docs: docs/product/{QA,Keputusan,Keamanan,PRD}.md:2 (architecture/... from docs/product), docs/data/magelang-data-collection-report.md:65 (docs/data/... relative from docs/data), docs/design/animation-assets-inventory.md:6 docs/design/animation-assets-source/ missing; design-reference.md:72 'akan diisi'. Not checked under the plan/phase-record rule. Reader-facing guides (README.md, backend/README.md, BACKEND_INTEGRATION.md, GeoLearn-Admin.md, Akun-Warga.md, CI-CD.md): all relative links resolve, no TODO/TBD."
+ ],
+ "mistakes_checked": {
+  "D1": {
+   "result": "no",
+   "evidence": "Name GeoSAGA README.md:1; problem docs/PRD.md:6 ('Masalah dan akar penyebab'); main features docs/PRD.md:15-24 (FR-001..FR-010); demo flow README.md:6"
+  },
+  "D2": {
+   "result": "yes",
+   "evidence": "Frontend part apps/web has no install command anywhere: apps/web/BACKEND_INTEGRATION.md:9-20 gives cp .env.example and 'npm run build' only; docs/architecture/GeoLearn-Admin.md:20 and backend/README.md:68-69 give 'npm run dev'/'build'/'preview' in apps/web but no npm install/ci (the only 'npm.cmd ci' lines, backend/README.md:8 and GeoLearn-Admin.md:13, are run from backend/). Backend part is fine (backend/README.md:5-11 Node 22, npm.cmd ci, npm.cmd start). Root README.md:6 says run instructions come only after implementation."
+  },
+  "D3": {
+   "result": "no",
+   "evidence": "Backend: every process.env name read in backend/src + backend/app.ts is in backend/.env.example, docs point to it (backend/README.md:10, Environment.md:27-33, GeoLearn-Admin.md:9, Akun-Warga.md:12). Frontend: VITE_MAGMA_PROXY_URL, VITE_LEADERBOARD_API_URL named in BACKEND_INTEGRATION.md:15-16 and apps/web/.env.example (both optional)."
+  },
+  "D4": {
+   "result": "no",
+   "evidence": "backend/README.md:18-38 (operator login CLI, token stored in PostgreSQL, live mode connects GeoProfile and reports adapters, budget 60/min 5000/day); docs/architecture/API.md:7-14 upstream mapping (login/stakeholder, /v2/press-release, /public/geohazard/my-location, WMS), all calls from backend"
+  },
+  "D5": {
+   "result": "no",
+   "evidence": "docs/architecture/Sistem.md:7-9 (React/Vite/TS + Leaflet, Fastify/Node, PostgreSQL) and :21-39 flow UI -> Fastify -> adapters -> PostgreSQL/MAGMA; Environment.md:17-19 Vercel frontend + Fastify API + Supabase; Akun-Warga.md:11 /api rewrite to geosaga-api.vercel.app"
+  },
+  "D6": {
+   "result": "yes",
+   "evidence": "No component list with name, version, source and licence. Only backend/README.md:74 mentions web-push (MPL-2.0, GitHub link) without version. 0 of 8 direct runtime deps covered (0%). docs/Delivery.md:39 itself lists licence inventory as pending."
+  },
+  "D7": {
+   "result": "HELD",
+   "evidence": "held by Toni 14 Dec 2026"
+  },
+  "D8": {
+   "result": "no",
+   "evidence": "All documented scripts, files, paths and env names exist (see documented_commands): backend scripts test/start/build/magma:*/geolearn:*, compose services backend/db, migrations 003-005, scripts/ci/check-merge.sh, both .env.example files, apps/web scripts dev/build/preview."
+  },
+  "D9": {
+   "result": "yes",
+   "evidence": "No dependency scan result in the docs. docs/CI-CD.md:5-9 is a table of pass conditions ('Syarat lulus': npm audit must find no high/critical), not a recorded result; docs/Delivery.md:39 says 'audit dependency ... masih pending'; project-final-handover.md:59 is a secret-pattern scan, not a dependency scan."
+  },
+  "D10": {
+   "result": "yes",
+   "evidence": "backend/README.md:14 'GeoMap mengembalikan manifest kosong dan 404 untuk tile sampai pilot siap' contradicts backend/src/server.ts:36-37 (loadBundledMapCache() used when GEOSAGA_MAP_CACHE_DIRECTORY is empty) + backend/src/bundled-map-cache.ts:2-9 (serves geomap-snapshot.json with layer pmbgi:krb_gempa_bumi_indonesia) and the same file's backend/README.md:61 ('Snapshot WMS resmi dibundel pada server lokal dan Vercel'). Supporting: root README.md:6 says the stage only produces specifications and run instructions come after implementation, while code and backend/README.md:5-11 exist."
+  },
+  "D11": {
+   "result": "no",
+   "evidence": "Reader-facing guides (README.md, backend/README.md, apps/web/BACKEND_INTEGRATION.md, docs/architecture/GeoLearn-Admin.md, Akun-Warga.md, docs/CI-CD.md): all relative links resolve (scripted check), no TODO/TBD/placeholder. Broken links/placeholders only in plan or phase-record docs (docs/product/*, docs/design/*, docs/data/magelang-data-collection-report.md:65), not checked."
+  }
+ },
+ "practices_checked": {
+  "Q1": {
+   "result": "yes",
+   "evidence": "docs/architecture/Sistem.md:21-39 Mermaid flowchart: React/Leaflet UI -> Service worker/Cache/IndexedDB, UI -> Fastify app -> validation -> adapters -> PostgreSQL, adapters -> MAGMA, scheduled job -> MAGMA; plus sequence diagram :67-83"
+  },
+  "Q2": {
+   "result": "yes",
+   "evidence": "docs/architecture/API-Frontend.md:32-37 POST /api/profile/lookup with body example and ranges, :52-63 GET /api/reports?page with example 200 response, :70-72 GET /api/packs/:id example manifest, :119-125 alerts routes; GeoLearn-Admin.md:37-44 admin routes with bodies"
+  },
+  "Q3": {
+   "result": "yes",
+   "evidence": "docs/architecture/Environment.md:17-19 Vercel project with Root Directory backend + Fastify preset from backend/vercel.json, :29-33 production env vars (DATABASE_URL transaction pooler for Vercel runtime, MAGMA_*); GeoLearn-Admin.md:20 Vercel rewrite /api/:path* to backend + SPA fallback; backend/README.md:72 GEOSAGA_ALERTS_SNAPSHOT_JSON for Vercel; backend/README.md:16 docker compose up --build backend"
+  },
+  "Q4": {
+   "result": "yes",
+   "evidence": "docs/Delivery.md:21-24 step-by-step demo flow (Siaga + point check, save GeoReady pack then reopen offline, GeoMap layer, Siaga drill); GeoLearn-Admin.md:3 admin flow (open /admin/geolearn, login, choose Materi/Glosarium/Kuis, Tambah/Edit, publish); Akun-Warga.md:3-5 Google/guest/Siaga entry flow; backend/README.md:68-70 alert test flow (Siaga -> Peringatan kawasan Magelang -> Uji notifikasi perangkat)"
+  },
+  "Q5": {
+   "result": "DROPPED",
+   "evidence": "dropped by Toni 14 Dec 2026"
+  },
+  "Q6": {
+   "result": "yes",
+   "evidence": "Structure map: docs/project-audit-pm.md:23-36 (apps/web entry/routing, screens, learn/admin components, Siaga/PWA components, design system; backend app.ts/server.ts, learn routes, admin routes, migrations, alerts, PWA worker, each with its role). Developer note: backend/README.md:9 'npm.cmd test' (run tests) and docs/CI-CD.md:13 run scripts/ci/check-merge.sh locally"
+  },
+  "Q7": {
+   "result": "yes",
+   "evidence": "docs/project-final-handover.md:68-73 'Masalah yang Masih Terbuka' (Kota Magelang evacuation data missing; 10 sites with coordinates null; RSUD Budi Rahayu portal unreachable; live MAGMA/VAPID pending); backend/README.md:30 login results COOLDOWN/RATE_LIMITED/REJECTED/UNAVAILABLE with what to do; backend/README.md:74 push only single-device test"
+  }
+ },
+ "unlisted": [
+  "backend/README.md:16 'docker compose up --build backend': backend/Dockerfile:5-7 copies only tsconfig.json but npm run build uses tsconfig.build.json (backend/package.json:10), so the documented Docker path would fail to build; the referenced files exist, so not D8.",
+  "Root README.md is stale: written for the spec phase (README.md:4-6) and only links plan docs; the real run guide is in backend/README.md.",
+  "docs/product/* are older duplicate copies of docs/*.md with broken relative links (e.g. docs/product/PRD.md:2 architecture/API.md).",
+  "GeoSAGA_Master_Project_Instruction.md (root and docs/product) is an AI prompt; AGENTS.md, docs/skills/**, apps/web/.agents/** are AI-assistant files (not documentation).",
+  "Placeholder login editor@example.com in GeoLearn-Admin.md:16 is a fill-in example, not a demo login."
+ ],
+ "flags": [
+  "DOC-OUTSIDE-REPO"
+ ],
+ "notes": [
+  "Drive zip, extracted; no .git.",
+  "Implementasi facts used only as a map of parts and deploy (both parts on Vercel).",
+  "Many docs self-label as Rancangan/Usulan/Draf/plan or as phase reports; they count for D1-D6 and practices but were not checked for D10/D11.",
+  "D9 is borderline only if CI-CD.md:9 were read as a result; it is in the 'Syarat lulus' column."
+ ]
+}

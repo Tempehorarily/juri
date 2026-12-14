@@ -1,0 +1,104 @@
+{
+  "team": "Mecara",
+  "folder": "37_8qbal__Kabarin",
+  "row_original": 37,
+  "live_row": 36,
+  "commit": "b374738 2026-12-13 20:22:47 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Rust (axum, tokio, sqlx SQLite, reqwest)", "role": "backend", "runtime": true},
+    {"path": "frontend", "stack": "React 19 + TypeScript + Vite PWA", "role": "frontend", "runtime": true},
+    {"path": "tools", "stack": "Python data-prep scripts", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 374},
+    {"path": "DEPENDENCIES.md", "kind": "md", "lines_or_pages": 370},
+    {"path": "docs/demo-script.md", "kind": "md", "lines_or_pages": 95},
+    {"path": "docs/prd.md", "kind": "md", "lines_or_pages": 135, "note": "labelled PRD v1.0 8 Dec 2026: plan, not checked for D10/D11"},
+    {"path": "docs/superpowers/specs/2026-12-08-kabarin-design.md", "kind": "md", "lines_or_pages": 190, "note": "design spec 'status: draf': plan"},
+    {"path": "docs/superpowers/plans/2026-12-08-kabarin.md", "kind": "md", "lines_or_pages": 449, "note": "implementation plan: plan"},
+    {"path": "docs/img/dashboard.png", "kind": "image", "lines_or_pages": 1},
+    {"path": "docs/img/status.png", "kind": "image", "lines_or_pages": 1},
+    {"path": "docs/img/replay.png", "kind": "image", "lines_or_pages": 1},
+    {"path": "docs/img/kk.png", "kind": "image", "lines_or_pages": 1},
+    {"path": "CLAUDE.md, .claude/, .agents/", "kind": "other", "lines_or_pages": 0, "note": "AI-assistant files, not documentation"}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 8, "target_kind": "web"},
+    {"file": "README.md", "line": 20, "target_kind": "web"},
+    {"file": "README.md", "line": 331, "target_kind": "web"},
+    {"file": "README.md", "line": 332, "target_kind": "web"},
+    {"file": "README.md", "line": 333, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["KABARIN_PETUGAS_TOKEN (required, lib.rs:72)", "KABARIN_MAGMA_BASE", "KABARIN_DATA_DIR", "KABARIN_LANDSLIDE_RADIUS_KM", "KABARIN_POLL_SECS", "KABARIN_DB", "KABARIN_PORT", "KABARIN_APP_ID", "KABARIN_SECRET_KEY", "KABARIN_SMS_SECRET", "KABARIN_USGS_BASE", "KABARIN_RATE_PER_IP", "KABARIN_RATE_TOTAL", "KABARIN_SEED (main.rs:30)", "KABARIN_DEMO_SNAPSHOT (main.rs:44)"], "template": "none; README.md:250-267 table documents all"},
+    {"part": "frontend", "names": ["KABARIN_MOCK (vite.config.ts:7, dev only)"], "template": "README.md:267"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/src/magma_auth.rs:166 /api/login/stakeholder", "backend/src/magma.rs:435 /api/v2/volcano/list", "backend/src/magma.rs:509 /api/v2/volcano/var", "backend/src/lib.rs:71 default base https://vsi.esdm.go.id/data"]},
+  "direct_runtime_deps": {"count": 20, "manifests": ["backend/Cargo.toml [dependencies]: 12 (axum, tokio, sqlx, serde, serde_json, chrono, anyhow, tracing, reqwest, tracing-subscriber, csv, regex)", "frontend/package.json dependencies: 8 (@turf/circle, @turf/helpers, idb-keyval, leaflet, react, react-dom, react-leaflet, react-router-dom)", "tools/requirements.txt not counted (offline data-prep, not runtime)"]},
+  "component_list": {"path": "DEPENDENCIES.md", "entries_complete": 0, "coverage_pct": 0, "fields_present": ["name", "version", "licence"], "note": "Tables DEPENDENCIES.md:29-288 (Rust), 298-318 (npm prod), 347-354 (Python) have columns name/version/licence(/runtime) only; no per-entry source column (registry or URL). Section headings 'Rust (backend)'/'npm (frontend)' and the tool lines (cargo license, license-checker) name the generating tool, not a source column. All 20 direct runtime deps appear with name+version+licence (20/20 = 100% on three fields). Only the data-sources table (361-370) has a Sumber column. Strict D6 ruling: missing source column for the whole list = yes. Borderline: headings imply crates.io/npm."},
+  "documented_commands": [
+    {"doc": "README.md:126", "command_or_path": "KABARIN_PETUGAS_TOKEN=demo KABARIN_SEED=1 KABARIN_DEMO_SNAPSHOT=1 cargo run (in backend/)", "matches_source": true, "evidence": "backend/Cargo.toml [[bin]] kabarin; main.rs:30,44 read SEED/DEMO_SNAPSHOT; data/demo-snapshot.json exists"},
+    {"doc": "README.md:132-133", "command_or_path": "npm ci; npm run dev (frontend)", "matches_source": true, "evidence": "frontend/package.json scripts.dev; package-lock.json exists"},
+    {"doc": "README.md:148", "command_or_path": "cargo test", "matches_source": true, "evidence": "backend/tests/*.rs exist"},
+    {"doc": "README.md:196", "command_or_path": "cargo run -- --fill-krb", "matches_source": true, "evidence": "backend/src/main.rs:13"},
+    {"doc": "README.md:263", "command_or_path": "kabarin --remove-simulated", "matches_source": true, "evidence": "backend/src/main.rs:20"},
+    {"doc": "README.md:192", "command_or_path": "python3 -I tools/fill_krb.py; data/seed/lwk.json", "matches_source": true, "evidence": "tools/fill_krb.py:87-94; data/seed/lwk.json exists"},
+    {"doc": "README.md:205-208", "command_or_path": "npm test; npm run build; npm run dev", "matches_source": true, "evidence": "frontend/package.json scripts test/build/dev"},
+    {"doc": "README.md:228", "command_or_path": "KABARIN_MOCK=1 npm run dev", "matches_source": true, "evidence": "frontend/vite.config.ts:7 imports ./dev/mock-api.ts (exists)"},
+    {"doc": "README.md:239-242", "command_or_path": "pip install -r tools/requirements.txt; pytest tools; tools/make_qr.py; tools/fetch_radius.py LWK:4", "matches_source": true, "evidence": "tools/requirements.txt, tools/test_*.py, tools/make_qr.py:22-45, tools/fetch_radius.py:3 usage CODE[:LEVEL]"},
+    {"doc": "README.md:33-34", "command_or_path": "railway up --ci -s api; cd frontend && vercel deploy --prod --yes", "matches_source": true, "evidence": "Dockerfile, .railwayignore, frontend/vercel.json exist"},
+    {"doc": "README.md:247", "command_or_path": "Config::from_env in backend/src/lib.rs; main.rs; vite.config.ts", "matches_source": true, "evidence": "backend/src/lib.rs:65"},
+    {"doc": "docs/demo-script.md:10-16,30-31,36,79-82", "command_or_path": "backend env + cargo run; curl /api/health, /api/replay; tools/make_qr.py; POST /api/sms/inbound {from, body} with X-Kabarin-Sms-Secret", "matches_source": true, "evidence": "api.rs:35,41,45; reports.rs:640-642 SmsBody {from, body}; docs/qr/MAR.png exists"}
+  ],
+  "claims_checked": [
+    {"doc": "DEPENDENCIES.md:23-24", "kind": "version", "claim": "direct Rust deps axum 0.8, tokio 1, sqlx 0.8, ..., csv, regex", "matches_source": true, "evidence": "backend/Cargo.toml [dependencies]"},
+    {"doc": "DEPENDENCIES.md:300-315", "kind": "version", "claim": "npm prod versions react 19.3.1, leaflet 1.9.4, react-leaflet 5.0.0, react-router-dom 7.18.7, idb-keyval 6.3.0, @turf/* 7.5.1", "matches_source": true, "evidence": "frontend/package.json ranges ^19.3.1, ^1.9.4, ^5.0.0, ^7.18.7, ^6.3.0, ^7.5.1"},
+    {"doc": "DEPENDENCIES.md:328-339", "kind": "version", "claim": "dev tool versions typescript 7.0.2, vite 8.4.2, vitest 5.1.2 ...", "matches_source": true, "evidence": "frontend/package.json devDependencies"},
+    {"doc": "README.md:141", "kind": "version", "claim": "Node.js 22 or newer", "matches_source": true, "evidence": "no engines field in package.json; not contradicted"},
+    {"doc": "README.md:152,261", "kind": "port", "claim": "backend 0.0.0.0:8080 default", "matches_source": true, "evidence": "backend/src/lib.rs:86-89 unwrap_or(8080); Dockerfile EXPOSE 8080"},
+    {"doc": "README.md:208", "kind": "port", "claim": "frontend 5173, /api proxied to localhost:8080", "matches_source": true, "evidence": "vite default; vite.config.ts:52"},
+    {"doc": "README.md:250-267", "kind": "other", "claim": "env var defaults (MAGMA base, ../data, 1.0, 300, sqlite://kabarin.db?mode=rwc, 30, 300)", "matches_source": true, "evidence": "backend/src/lib.rs:70-105"},
+    {"doc": "README.md:164-166,169,58,63,213-219", "kind": "endpoint", "claim": "/api/health, /api/replay, /api/replay/<name>?at=, /api/volcanoes, /api/zones, /api/sms/inbound, POST /api/reports", "matches_source": true, "evidence": "backend/src/api.rs:26-50"},
+    {"doc": "README.md:79-86", "kind": "endpoint", "claim": "MAGMA endpoints used in magma.rs/magma_auth.rs/krb.rs", "matches_source": true, "evidence": "magma_auth.rs:166, magma.rs:435,449,457,509"},
+    {"doc": "README.md:29, 33-34", "kind": "platform", "claim": "backend Railway (Dockerfile), frontend Vercel (vercel.json proxies /api to Railway)", "matches_source": true, "evidence": "frontend/vercel.json:3 railway.app; .railwayignore; Dockerfile"},
+    {"doc": "README.md:155", "kind": "count", "claim": "300 KK Lewotobi + 40 pendaki Marapi", "matches_source": true, "evidence": "data/seed/lwk.json households=300; data/seed/mar.json hikers=40"},
+    {"doc": "README.md:88", "kind": "count", "claim": "last 20 MAGMA snapshots kept", "matches_source": true, "evidence": "backend/src/magma.rs:551 LIMIT 20"},
+    {"doc": "README.md:265", "kind": "other", "claim": "lapor kabar total limit = 10x KABARIN_RATE_TOTAL", "matches_source": true, "evidence": "backend/src/limit.rs:89"},
+    {"doc": "README.md:62", "kind": "status", "claim": "landslide zone inactive after 7 days", "matches_source": true, "evidence": "backend/src/zones.rs:246"},
+    {"doc": "README.md:360", "kind": "status", "claim": "ikon PWA hanya SVG (belum PNG)", "matches_source": false, "evidence": "frontend/vite.config.ts:44-46 manifest icons icon-192.png, icon-512.png, icon-maskable-512.png; files committed (git ls-files frontend/public); frontend/index.html:6 apple-touch-icon.png"},
+    {"doc": "README.md:373 vs docs/demo-script.md:1", "kind": "other", "claim": "Naskah demo 3 menit", "matches_source": true, "evidence": "titles agree"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-5 name+purpose, 37-46 problem, 48-66 feature table"},
+    "D2": {"result": "no", "evidence": "README.md:141 prerequisites Rust/cargo, Node 22+/npm; backend 145-149 cargo run; frontend 204-208 npm ci/npm run dev"},
+    "D3": {"result": "no", "evidence": "README.md:245-267 table lists every var read in backend/src/lib.rs:65-105, main.rs:30,44 and vite.config.ts:7; only required one KABARIN_PETUGAS_TOKEN documented as required (252)"},
+    "D4": {"result": "no", "evidence": "README.md:74-89 MAGMA endpoints, auth/token flow, through backend poller"},
+    "D5": {"result": "no", "evidence": "README.md:91-99 stack; 101-114 architecture Mermaid; 29 hosting"},
+    "D6": {"result": "yes", "evidence": "DEPENDENCIES.md:29 (Crate|Versi|Lisensi|Runtime), :298 (Paket|Versi|Lisensi): no source column (registry or URL) for any package entry; 0/20 direct runtime deps have all four fields. Name, version, licence present for all 20. Strict ruling: missing source column = D6 (borderline: section headings 'Rust'/'npm' imply registry)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "all documented commands, scripts, paths and env names exist (see documented_commands)"},
+    "D9": {"result": "yes", "evidence": "no vulnerability scan result in README.md, DEPENDENCIES.md or docs/ (grep audit/osv/snyk/trivy/vulnerab: no hit); DEPENDENCIES.md is a licence scan only"},
+    "D10": {"result": "yes", "evidence": "README.md:360 'ikon PWA hanya SVG (belum PNG)' contradicts frontend/vite.config.ts:44-46 (PNG icons 192/512/maskable in manifest) and committed frontend/public/icon-*.png, index.html:6 apple-touch-icon.png"},
+    "D11": {"result": "no", "evidence": "no placeholders/TODO in README.md, DEPENDENCIES.md, docs/demo-script.md; all relative links exist (docs/img/*.png, docs/demo/kabarin-demo.mp4, docs/demo-script.md, docs/prd.md, specs, plans, DEPENDENCIES.md, docs/qr/MAR.png)"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:103-114 Mermaid flowchart: MAGMA, my-location, data/, Backend, SQLite, PWA, SMS gateway, users with arrows"},
+    "Q2": {"result": "yes", "evidence": "docs/superpowers/plans/2026-12-08-kabarin.md:274-276,305-308,325-329,346 method+path+body/response shape for own endpoints (plan counts for practices); also README.md:164-166 curl examples, docs/demo-script.md:79-83 POST /api/sms/inbound body and response"},
+    "Q3": {"result": "yes", "evidence": "README.md:29-35 Railway (Dockerfile, volume /vol) + Vercel (vercel.json) with deploy commands; Dockerfile sets prod env; README.md:263 server online uses KABARIN_SEED=0"},
+    "Q4": {"result": "yes", "evidence": "docs/demo-script.md:48-95 step-by-step flows for check-in QR, replay, dashboard, SMS TOLONG, CSV (5 features); README.md:68-72 captioned screenshots (status, replay, kk) + 10 dashboard"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "docs/superpowers/plans/2026-12-08-kabarin.md:54-79 repository layout with role per file; developer note README.md:148 cargo test, 206 npm test, 240 pytest tools"},
+    "Q7": {"result": "yes", "evidence": "README.md:335-366 Keterbatasan with many concrete items (e.g. 339-341 zone activation time, 350 vulnerable counts only checked in form)"}
+  },
+  "unlisted": [
+    "README.md:136,149 local dev petugas token 'demo' chosen by the reader for local run; live token stated not in repo (README.md:26-27): not a published login"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "AI-assistant files CLAUDE.md, .claude/, .agents/ ignored.",
+    "PRD, design spec and implementation plan are labelled pre-build docs: used for D1-D6/practices only, not D10/D11.",
+    "D6 is borderline: complete name/version/licence for 100% of direct runtime deps, only the per-entry source column is missing; scored yes under the strict ruling.",
+    "Video docs/demo/kabarin-demo.mp4 not opened."
+  ]
+}

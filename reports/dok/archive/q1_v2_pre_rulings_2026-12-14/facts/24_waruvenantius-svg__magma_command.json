@@ -1,0 +1,97 @@
+{
+  "team": "NusaCode",
+  "folder": "24_waruvenantius-svg__magma_command",
+  "row_original": 24,
+  "live_row": 23,
+  "commit": "dd25560 2026-12-13 21:46:08 +0800",
+  "parts": [{"path": ".", "stack": "PHP 8.3 / Laravel 13, Blade + Tailwind CDN + Alpine CDN + Leaflet, PWA service worker, MySQL", "role": "fullstack", "runtime": true}],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 118},
+    {"path": "DOKUMENTASI.md", "kind": "md", "lines_or_pages": 191},
+    {"path": "Dokumentasi_MAGMA_Command_2026.html", "kind": "other", "lines_or_pages": 596},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 81}
+  ],
+  "outside_links": [
+    {"file": "DOKUMENTASI.md", "line": 8, "target_kind": "web"},
+    {"file": "DOKUMENTASI.md", "line": 87, "target_kind": "web"},
+    {"file": "Dokumentasi_MAGMA_Command_2026.html", "line": 521, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [{"part": ".", "names": ["MAGMA_APP_ID", "MAGMA_SECRET_KEY", "VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "APP_KEY", "DB_* (framework)", "CACHE_STORE (framework)", "optional with defaults: MAGMA_API_BASE_URL, MAGMA_POLL_INTERVAL_SECONDS, MAGMA_VERIFY_SSL, MAGMA_USER_AGENT, MAGMA_CURL_RESOLVE, VAPID_SUBJECT, MAGMA_GUNUNG_UTAMA"], "template": ".env.example (lists all required; docs say cp .env.example .env at DOKUMENTASI.md:90, README.md:64; HTML:531-541 table of key vars)"}]},
+  "magma_used_in_code": {"found": true, "evidence": ["app/Services/MagmaService.php:86 POST {apiBaseUrl}/login/stakeholder", "app/Services/MagmaService.php:147-151 /v2/volcano/... endpoints", "config/services.php:8 base URL default https://vsi.esdm.go.id/data/api"]},
+  "direct_runtime_deps": {"count": 3, "manifests": ["composer.json:8-13 require: laravel/framework, laravel/tinker, minishlink/web-push (php platform constraint not counted)"]},
+  "component_list": {"path": "DOKUMENTASI.md:136-150 (also Dokumentasi_MAGMA_Command_2026.html:501-514)", "entries_complete": 2, "coverage_pct": 67, "fields_present": ["name", "version", "source", "licence"]},
+  "documented_commands": [
+    {"doc": "DOKUMENTASI.md:89", "command_or_path": "composer install", "matches_source": true, "evidence": "composer.json present"},
+    {"doc": "DOKUMENTASI.md:90", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": ".env.example present"},
+    {"doc": "DOKUMENTASI.md:91", "command_or_path": "php artisan key:generate", "matches_source": true, "evidence": "artisan present; framework command"},
+    {"doc": "DOKUMENTASI.md:94", "command_or_path": "php artisan web-push:vapid-keys", "matches_source": true, "evidence": "app/Console/Commands/WebPushVapidKeys.php:10 signature"},
+    {"doc": "DOKUMENTASI.md:96", "command_or_path": "php artisan migrate --seed", "matches_source": true, "evidence": "database/migrations/* (8 files), database/seeders/DatabaseSeeder.php"},
+    {"doc": "DOKUMENTASI.md:97-98", "command_or_path": "php artisan optimize:clear; php artisan serve", "matches_source": true, "evidence": "framework commands"},
+    {"doc": "DOKUMENTASI.md:108-109", "command_or_path": "php artisan magma:sync --all / --kode=INERIE001", "matches_source": true, "evidence": "app/Console/Commands/SyncMagmaData.php:12 signature; INERIE001 in database/seeders/DatabaseSeeder.php:16"},
+    {"doc": "DOKUMENTASI.md:110", "command_or_path": "php artisan schedule:work", "matches_source": true, "evidence": "framework command; schedule in routes/console.php:14"},
+    {"doc": "DOKUMENTASI.md:116", "command_or_path": "php artisan push:send ... --kabupaten=Ngada", "matches_source": true, "evidence": "app/Console/Commands/SendPushNotification.php:11 signature"},
+    {"doc": "Dokumentasi_MAGMA_Command_2026.html (7.10 / 14.2)", "command_or_path": "php artisan magma:bersihkan-demo", "matches_source": true, "evidence": "app/Console/Commands/BersihkanDataDemo.php:18"},
+    {"doc": "DOKUMENTASI.md:123-126", "command_or_path": "public/ document root, migrate --force, optimize, artisan schedule:run cron", "matches_source": true, "evidence": "public/index.php, artisan present"},
+    {"doc": "README.md:65-75", "command_or_path": "php artisan db:seed / migrate / serve", "matches_source": true, "evidence": "DatabaseSeeder.php present"},
+    {"doc": "README.md:58", "command_or_path": "cd magma-project", "matches_source": false, "evidence": "repo folder is magma_command; folder-name typo -> UNLISTED, not D8"},
+    {"doc": "DOKUMENTASI.md:103 / HTML:531-541", "command_or_path": "env var names MAGMA_APP_ID, MAGMA_SECRET_KEY, MAGMA_API_BASE_URL, MAGMA_POLL_INTERVAL_SECONDS, MAGMA_VERIFY_SSL, MAGMA_CURL_RESOLVE, VAPID_*, CACHE_STORE", "matches_source": true, "evidence": "config/services.php:6-22, .env.example:23,65-81"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:11", "kind": "version", "claim": "Laravel (PHP 8.2+)", "matches_source": false, "evidence": "composer.json:9 \"php\": \"^8.3\" (8.2 does not satisfy); also contradicts DOKUMENTASI.md:70 'PHP 8.3' and DOKUMENTASI.md:140 '8.3+'"},
+    {"doc": "DOKUMENTASI.md:70,140", "kind": "version", "claim": "PHP 8.3 / 8.3+, Laravel 13 / ^13.17", "matches_source": true, "evidence": "composer.json:9-10; composer.lock laravel/framework v13.46.0"},
+    {"doc": "DOKUMENTASI.md:142", "kind": "version", "claim": "minishlink/web-push ^11.0", "matches_source": true, "evidence": "composer.json:12"},
+    {"doc": "DOKUMENTASI.md:143 (also HTML:507)", "kind": "version", "claim": "Guzzle HTTP Client ^7", "matches_source": false, "evidence": "composer.lock:648-649 guzzlehttp/guzzle version 8.7.0 (not within ^7)"},
+    {"doc": "DOKUMENTASI.md:146", "kind": "version", "claim": "Leaflet 1.9.4, Alpine 3, Tailwind 3 CDN", "matches_source": true, "evidence": "views load unpkg.com/leaflet@1.9.4, alpinejs@3.x.x, cdn.tailwindcss.com"},
+    {"doc": "DOKUMENTASI.md:149-150", "kind": "version", "claim": "PHPUnit ^12.5, Pint ^1.27", "matches_source": true, "evidence": "composer.json:18,21"},
+    {"doc": "DOKUMENTASI.md:101", "kind": "port", "claim": "http://localhost:8000", "matches_source": true, "evidence": "php artisan serve default port 8000; no override"},
+    {"doc": "Dokumentasi_MAGMA_Command_2026.html:274-284", "kind": "endpoint", "claim": "GET /, /gunung/{kodeGunung}, /kamus, /tentang; POST /api/push/subscribe, /api/push/update-lokasi, /api/push/uji", "matches_source": true, "evidence": "routes/web.php:6-14"},
+    {"doc": "README.md:40 / HTML 7.5", "kind": "other", "claim": "rate limits 10/min subscribe, 30/min update-lokasi, 3/min uji", "matches_source": true, "evidence": "app/Http/Controllers/MagmaController.php:175,234,282"},
+    {"doc": "DOKUMENTASI.md:58", "kind": "other", "claim": "data cache 30 min, polling >= 60 s", "matches_source": true, "evidence": "app/Services/MagmaService.php:169 addMinutes(30); config/services.php:9 default 60"},
+    {"doc": "DOKUMENTASI.md:56", "kind": "other", "claim": "Cache::lock with 5 s wait", "matches_source": true, "evidence": "app/Services/MagmaService.php:70 lock(...,10)->block(5,...)"},
+    {"doc": "DOKUMENTASI.md:110", "kind": "other", "claim": "sync every 15 minutes", "matches_source": true, "evidence": "routes/console.php:14-15 everyFifteenMinutes"},
+    {"doc": "Dokumentasi_MAGMA_Command_2026.html:565-580 (14.1)", "kind": "structure", "claim": "directory map (Commands, Controllers, Models, Services, migrations 6+2, seeders, public, views, routes)", "matches_source": true, "evidence": "file tree: all listed files exist; 8 migration files"},
+    {"doc": "README.md:101-111", "kind": "structure", "claim": "File Utama list", "matches_source": true, "evidence": "all listed paths exist"},
+    {"doc": "Dokumentasi_MAGMA_Command_2026.html:498", "kind": "count", "claim": "Basis data memuat 42 gunung api", "matches_source": false, "evidence": "database/seeders/GunungApiNasionalSeeder.php has 43 entries (grep of ['CODE' rows), and DatabaseSeeder.php does not call it; secondary to the version mismatches"},
+    {"doc": "README.md:39 vs DOKUMENTASI.md:47 / HTML:259", "kind": "other", "claim": "SW asset strategy 'cache-first' vs 'stale-while-revalidate'", "matches_source": true, "evidence": "public/sw.js:95-109 returns cache then refreshes in background (both descriptions acceptable; sw.js:4 itself says cache-first with background update)"},
+    {"doc": "all docs", "kind": "platform", "claim": "no specific hosting platform named (generic hosting with public/ docroot)", "matches_source": true, "evidence": "no deploy config in repo; nothing to contradict"}
+  ],
+  "unfinished": [
+    {"doc": "DOKUMENTASI.md:163", "kind": "placeholder", "text": "Ringkasan hasil terakhir: isi setelah menjalankan perintah di atas"},
+    {"doc": "DOKUMENTASI.md:174", "kind": "placeholder", "text": "Lengkapi daftar ini bila tim memakai asisten lain (minor; instruction left in text)"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "DOKUMENTASI.md:6 name, :21-29 problems, :31-48 main features"},
+    "D2": {"result": "no", "evidence": "single runtime part; DOKUMENTASI.md:70-76 PHP/Laravel/MySQL/Composer named; :86-99 concrete install and run commands"},
+    "D3": {"result": "no", "evidence": "required vars (MAGMA_APP_ID, MAGMA_SECRET_KEY, VAPID keys, APP_KEY, DB_*) all in .env.example:3-19,65-78; docs point to it DOKUMENTASI.md:90,93; HTML:531-541 table"},
+    "D4": {"result": "no", "evidence": "DOKUMENTASI.md:50-61 login/stakeholder flow, token cache, volcano activity endpoint, server-side only"},
+    "D5": {"result": "no", "evidence": "DOKUMENTASI.md:68-76 stack; Dokumentasi_MAGMA_Command_2026.html:126-166 architecture diagram, components and data flow"},
+    "D6": {"result": "no", "evidence": "DOKUMENTASI.md:138-150 table with name/version/source/licence; covers laravel/framework and minishlink/web-push = 2 of 3 direct runtime deps (laravel/tinker missing) = 67% >= 50%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "every command/script/path checked exists (see documented_commands); README.md:58 'cd magma-project' is a folder-name typo -> UNLISTED"},
+    "D9": {"result": "yes", "evidence": "DOKUMENTASI.md:156-165 lists composer audit/npm audit but the result is 'isi setelah menjalankan perintah di atas' (no result); Dokumentasi_MAGMA_Command_2026.html:515 says output 'dilampirkan terpisah' and it is not in the repo"},
+    "D10": {"result": "yes", "evidence": "README.md:11 'PHP 8.2+' vs composer.json:9 \"php\": \"^8.3\" (and vs DOKUMENTASI.md:70 'PHP 8.3'); also DOKUMENTASI.md:143 Guzzle '^7' vs composer.lock:648-649 guzzlehttp/guzzle 8.7.0; HTML:498 '42 gunung api' vs 43 entries in GunungApiNasionalSeeder.php"},
+    "D11": {"result": "yes", "evidence": "DOKUMENTASI.md:163 placeholder 'isi setelah menjalankan perintah di atas'"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "Dokumentasi_MAGMA_Command_2026.html:126-137 ASCII diagram: browser/PWA -> Laravel server -> MAGMA API, plus OS push service, with arrows"},
+    "Q2": {"result": "yes", "evidence": "Dokumentasi_MAGMA_Command_2026.html:274-284 method+path of own routes; :163 POST /api/push/subscribe parameters (subscription endpoint + p256dh/auth keys, kabupaten, last position); README.md:40 rate limits"},
+    "Q3": {"result": "yes", "evidence": "DOKUMENTASI.md:121-127 and HTML:543-550: docroot public/, production env vars APP_ENV/APP_DEBUG/APP_URL, migrate --force, optimize, cron schedule:run, HTTPS requirement"},
+    "Q4": {"result": "yes", "evidence": "DOKUMENTASI.md:129-134 step-by-step flow for 4 features (save region, detect location, enable/test notification, guide+checklist)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map README.md:101-111 (with what each file does) and HTML:565-580; developer notes: HTML:171 naming convention (all tables/columns in Indonesian), HTML:433 library usage note (use sendOneNotification, not sendNotification), DOKUMENTASI.md:103 CACHE_STORE must support locks"},
+    "Q7": {"result": "yes", "evidence": "DOKUMENTASI.md:177-183 five concrete limitations; HTML:488-495 troubleshooting with symptom and fix (cURL error 6, SSL issuer, 403, column too long)"}
+  },
+  "unlisted": [
+    "README.md:58 'cd magma-project' folder-name typo (repo is magma_command)",
+    "README.md:78-99 'Git Commit Timeline' with planned commits incl. a 14 Dec 'test:' commit; no tests/ directory in source (plan-like text, not checked)",
+    "storage/ directory absent from source (Laravel needs storage/framework/*); docs do not mention creating it - implementation concern, not a doc instruction",
+    "Dokumentasi_MAGMA_Command_2026.html:498 says level/rekomendasi/panduan/titik kumpul 'sengaja tidak dikarang', but database/seeders/DatabaseSeeder.php:16-92 seeds Inerie status, panduan and TitikKumpul demo data (there is a magma:bersihkan-demo command); recorded, D10 already yes",
+    "DOKUMENTASI.md:63-66 / HTML:72: team states MAGMA API returned 403 during development; app demonstrated in demo/cache mode"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "DOC-OUTSIDE-REPO only for the team's own GitHub clone URL; video, audit output and signed statement are said to be attached separately (not in repo).",
+    "Implementasi facts used only as a map (single fullstack PHP part).",
+    "P counts 6 practices, capped at 5."
+  ]
+}

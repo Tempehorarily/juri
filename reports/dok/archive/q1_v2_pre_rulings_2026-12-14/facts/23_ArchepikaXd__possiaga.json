@@ -1,0 +1,75 @@
+{
+  "team": "tempest",
+  "folder": "23_ArchepikaXd__possiaga",
+  "row_original": 23,
+  "live_row": 22,
+  "commit": "719eca8 2026-12-13 19:30:54 +0700",
+  "parts": [{"path": ".", "stack": "Node.js (no framework, ESM) server src/server.mjs + static frontend public/ with vendored Leaflet; Docker/Compose + optional Caddy", "role": "fullstack", "runtime": true}],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 15},
+    {"path": "docs/DOKUMENTASI.md", "kind": "md", "lines_or_pages": 41},
+    {"path": "docs/KOMPONEN.md", "kind": "md", "lines_or_pages": 9},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 12}
+  ],
+  "outside_links": [
+    {"file": "docs/DOKUMENTASI.md", "line": 2, "target_kind": "web", "note": "own GitHub repo link (not documentation)"},
+    {"file": "docs/DOKUMENTASI.md", "line": 3, "target_kind": "web", "note": "live app URL on Railway (not documentation)"}
+  ],
+  "env_vars_used": {"per_part": [{"part": ".", "names": ["PORT (default 3000)", "DATA_DIR (default data)", "STALE_HOURS (default 8)", "REFRESH_MIN (default 10)", "MAGMA_REFRESH (default on)", "TRUST_PROXY (default off)", "COOKIE_SECURE (default off)", "ADMIN_PASSWORD (default: generated and printed, src/auth.mjs:9, src/server.mjs:213)", "MAGMA_TOKEN (optional, src/magma.mjs:40)", "APP_ID/APP_SECRET (cli.mjs:13, only for optional login command)", "DOMAIN (docker-compose.yml caddy, default localhost)"], "template": ".env.example (lists all 12 names)", "required_without_default": []}]},
+  "magma_used_in_code": {"found": true, "evidence": ["src/config.mjs:16 base https://vsi.esdm.go.id/data", "src/magma.mjs:244-251 /api/v2/volcano/* endpoints with Bearer (219)", "cli.mjs:15 /api/login/stakeholder"]},
+  "direct_runtime_deps": {"count": 1, "manifests": ["package.json:15 dependencies {leaflet: 1.9.4} (vendored copy public/vendor/leaflet, server imports no npm package)"]},
+  "component_list": {"path": "docs/KOMPONEN.md", "entries_complete": 1, "coverage_pct": 100, "fields_present": ["name", "version", "source", "licence"], "note": "Leaflet 1.9.4 / leafletjs.com / npm / BSD-2-Clause (KOMPONEN.md:4) matches the only manifest dep; 1/1 = 100%"},
+  "documented_commands": [
+    {"doc": "README.md:5", "command_or_path": "docker compose up --build", "matches_source": true, "evidence": "docker-compose.yml + Dockerfile exist"},
+    {"doc": "README.md:6", "command_or_path": "node src/server.mjs", "matches_source": true, "evidence": "src/server.mjs exists; package.json:10 start script"},
+    {"doc": "README.md:7", "command_or_path": "ADMIN_PASSWORD / password printed in log", "matches_source": true, "evidence": "src/config.mjs:23, src/server.mjs:213"},
+    {"doc": "README.md:8", "command_or_path": "seed/", "matches_source": true, "evidence": "seed/ folder with JSON snapshots"},
+    {"doc": "README.md:11", "command_or_path": "APP_ID, APP_SECRET in .env; node cli.mjs login", "matches_source": true, "evidence": "cli.mjs:8-21 login command reads APP_ID/APP_SECRET; .env loaded by src/config.mjs:3-10"},
+    {"doc": "README.md:15", "command_or_path": "docker compose --profile https up -d; DOMAIN, TRUST_PROXY=1, COOKIE_SECURE=1", "matches_source": true, "evidence": "docker-compose.yml:16 profiles [https], :6-7,:19 env; src/config.mjs:21-22"},
+    {"doc": "docs/DOKUMENTASI.md:28", "command_or_path": "docs/KOMPONEN.md", "matches_source": true, "evidence": "file exists"},
+    {"doc": "docs/DOKUMENTASI.md:31", "command_or_path": ".env.example", "matches_source": true, "evidence": "file exists"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:6", "kind": "port", "claim": "http://localhost:3000", "matches_source": true, "evidence": "src/config.mjs:13 default 3000; docker-compose.yml:4; Dockerfile EXPOSE 3000"},
+    {"doc": "README.md:6", "kind": "version", "claim": "Node.js >= 20", "matches_source": true, "evidence": "package.json:8 engines node >=20"},
+    {"doc": "docs/DOKUMENTASI.md:28", "kind": "version", "claim": "Node.js 22, Leaflet 1.9.4", "matches_source": true, "evidence": "Dockerfile:1 node:22-alpine; package.json:15 leaflet 1.9.4; public/vendor/leaflet/leaflet.js:2 Leaflet 1.9.4"},
+    {"doc": "docs/KOMPONEN.md:3-7", "kind": "version", "claim": "Node 22 LTS, Leaflet 1.9.4, Caddy 2", "matches_source": true, "evidence": "Dockerfile:1; package.json:15; docker-compose.yml:14 caddy:2-alpine"},
+    {"doc": "docs/DOKUMENTASI.md:3", "kind": "platform", "claim": "deployed on Railway", "matches_source": true, "evidence": "no railway config, but Dockerfile deployable there; README HTTPS section describes self-host option, not a contradicting platform claim"},
+    {"doc": "docs/DOKUMENTASI.md:23-24", "kind": "other", "claim": "MAGMA endpoints status-date, var/:code, ven/latest, ven?page, vona/latest, press-release, list with Bearer server-side, interval >=10 min, 1.5 s gap, CAP feed 3 min", "matches_source": true, "evidence": "src/magma.mjs:244-251, :219, :256 sleep(1500), :233,:266; src/config.mjs:18-19"},
+    {"doc": "docs/DOKUMENTASI.md:17", "kind": "other", "claim": "auto draft with 3-hour cooldown", "matches_source": true, "evidence": "src/magma.mjs:208 3 * 36e5"},
+    {"doc": "docs/DOKUMENTASI.md:31-33", "kind": "other", "claim": "scrypt, attempt limit, HttpOnly SameSite=Strict, CSRF custom header + JSON, CSP", "matches_source": true, "evidence": "src/auth.mjs:14,37-45; src/server.mjs:14,67,142"},
+    {"doc": "docs/DOKUMENTASI.md:40-41", "kind": "status", "claim": "not yet: SMS/phone sending, QR poster, landslide/quake advanced modules, multi-kabupaten dashboard", "matches_source": true, "evidence": "grep qr: none; packs.mjs:41 only SMS text draft, no sending"},
+    {"doc": "docs/DOKUMENTASI.md:20", "kind": "status", "claim": "archive mode labelled ARSIP/SIMULASI", "matches_source": true, "evidence": "src/packs.mjs:18,41"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "name PosSiaga README.md:1, docs/DOKUMENTASI.md:5-7; problem :9-12; features :14-20"},
+    "D2": {"result": "no", "evidence": "single runtime part: README.md:5 docker compose up --build, README.md:6 Node.js >=20 + node src/server.mjs; no npm install needed (server imports no package, Leaflet vendored, Dockerfile runs no install)"},
+    "D3": {"result": "no", "evidence": "all vars have working defaults (src/config.mjs:13-23); ADMIN_PASSWORD/APP_ID/APP_SECRET/DOMAIN/TRUST_PROXY/COOKIE_SECURE named in README.md:7,11,15; .env.example lists all, pointed to in docs/DOKUMENTASI.md:31"},
+    "D4": {"result": "no", "evidence": "docs/DOKUMENTASI.md:22-25 endpoints, Bearer, server-side cache; README.md:10-12 APP_ID/APP_SECRET login via cli, token server-side"},
+    "D5": {"result": "no", "evidence": "docs/DOKUMENTASI.md:28 Node.js 22 no framework, Leaflet, JSON storage, Docker; :23 server-side fetch + cache; README.md:12 server-side only, :15 Caddy HTTPS reverse proxy (docker-compose.yml)"},
+    "D6": {"result": "no", "evidence": "docs/KOMPONEN.md:4 Leaflet 1.9.4 / npm / BSD-2-Clause covers 1/1 direct runtime dep (package.json:15) = 100%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "all documented commands, files and env vars exist (see documented_commands)"},
+    "D9": {"result": "no", "evidence": "docs/DOKUMENTASI.md:33 npm audit: found 0 vulnerabilities"},
+    "D10": {"result": "no", "evidence": "port, Node/Leaflet/Caddy versions, MAGMA endpoint list, intervals, security and status claims all match source (see claims_checked)"},
+    "D11": {"result": "no", "evidence": "no placeholder/TODO in README.md, docs/DOKUMENTASI.md, docs/KOMPONEN.md; only relative refs docs/KOMPONEN.md and .env.example exist"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "no diagram image or Mermaid/ASCII diagram in any doc"},
+    "Q2": {"result": "no", "evidence": "own /api/* routes (src/server.mjs:79-193) are not documented in any doc"},
+    "Q3": {"result": "yes", "evidence": "README.md:14-15 production HTTPS deploy: docker compose --profile https up -d with DOMAIN, TRUST_PROXY=1, COOKIE_SECURE=1; docker-compose.yml + Dockerfile production config"},
+    "Q4": {"result": "no", "evidence": "docs/DOKUMENTASI.md:14-20 is a feature list with short descriptions, no step-by-step flow or captioned screenshots"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "no folder/file structure map in any doc"},
+    "Q7": {"result": "no", "evidence": "docs/DOKUMENTASI.md:39-41 'Batasan dan pengembangan' lists features not yet built (future work), no known issue or troubleshooting item; borderline"}
+  },
+  "unlisted": [
+    "docs/DOKUMENTASI.md:36 AI-assistant disclosure present (D7 held)",
+    "patch2.mjs one-off patch script committed at root, undocumented",
+    "ArcGIS World_Street_Map tile fallback (src/server.mjs:94) not in docs/KOMPONEN.md (not a manifest dep, no D6 effect)",
+    "README.md:11 cli login writes token to local data/, while docker uses a named volume; docs do not explain running the login inside the container (MAGMA_TOKEN env is an alternative but not documented in README; it is in .env.example)"
+  ],
+  "flags": [],
+  "notes": ["Implementasi facts used only as map of parts.", "Q7 borderline: limitation section is future-work only."]
+}

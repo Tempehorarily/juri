@@ -1,0 +1,109 @@
+{
+  "team": "Spectra",
+  "folder": "92_Yvetial__Kaldera",
+  "row_original": 92,
+  "live_row": 91,
+  "commit": "55d1aa6 2026-12-13 23:52:43 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python 3 / Flask 3 / SQLAlchemy / APScheduler / scikit-learn (requirements.txt at repo root)", "role": "backend", "runtime": true},
+    {"path": "frontend", "stack": "React 19 / Vite 8 / TypeScript / MapLibre PWA", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 1075},
+    {"path": "backend/README.md", "kind": "readme", "lines_or_pages": 230},
+    {"path": "frontend/README.md", "kind": "readme", "lines_or_pages": 69},
+    {"path": "docs/OPERATIONS.md", "kind": "md", "lines_or_pages": 120},
+    {"path": "docs/ACCOUNT_SYNC.md", "kind": "md", "lines_or_pages": 63},
+    {"path": "docs/LICENSES_AND_DEPS.md", "kind": "md", "lines_or_pages": 150},
+    {"path": "docs/FRONTEND_ACCEPTANCE.md", "kind": "md", "lines_or_pages": 268},
+    {"path": "docs/security_audit.txt", "kind": "txt", "lines_or_pages": 213},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 0}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 100, "target_kind": "web"},
+    {"file": "README.md", "line": 101, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["APP_ENV","SECRET_KEY","DATABASE_URL","AUTO_CREATE_DB","DATA_DIR","HOST","PORT","MAGMA_MODE","MAGMA_BASE_URL","MAGMA_APP_ID","MAGMA_SECRET_KEY","MAGMA_FIXTURE_DIR","MAGMA_TOKEN_FILE","WATCHED_VOLCANO_CODES","POLLER_ENABLED","RUN_SCHEDULER","SMTP_*","VAPID_*","RATELIMIT_*","FLASK_DEBUG"], "template": ".env.example (all read via os.getenv with defaults, backend/app/config.py:52-189; MAGMA creds only needed for live mode); README.md:321-389 documents them and README.md:196 says cp .env.example .env"},
+    {"part": "frontend", "names": ["VITE_API_TARGET","VITE_SITE_ORIGIN"], "template": "both optional with defaults (vite.config.ts:165); documented README.md:268, README.md:573-577"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/app/magma/client.py (MAGMA client)", "backend/app/config.py:76 MAGMA_BASE_URL default https://vsi.esdm.go.id/data"]},
+  "direct_runtime_deps": {"count": 45, "manifests": ["requirements.txt: 15 runtime (Flask, Flask-SQLAlchemy, Flask-Limiter, SQLAlchemy, httpx, pydantic, APScheduler, python-dotenv, PyYAML, gunicorn, numpy, pandas, scikit-learn, joblib, pywebpush; pytest excluded as test-only)", "frontend/package.json dependencies: 30"]},
+  "component_list": {"path": "docs/LICENSES_AND_DEPS.md:16-85 (README.md:875-1009 also lists name/version/licence but no source column)", "entries_complete": 45, "coverage_pct": 100, "fields_present": ["name","version","source (URL)","licence"]},
+  "documented_commands": [
+    {"doc": "README.md:185", "command_or_path": "cd kaldera", "matches_source": false, "evidence": "repo folder name is Kaldera (clone folder-name typo) -> UNLISTED, not D8"},
+    {"doc": "README.md:188", "command_or_path": "pip install -r requirements.txt", "matches_source": true, "evidence": "requirements.txt at repo root"},
+    {"doc": "README.md:196", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": ".env.example exists at root"},
+    {"doc": "README.md:222-233", "command_or_path": "flask --app run.py init-db / seed-demo / poll-magma / seed-mountains / seed-trails", "matches_source": true, "evidence": "backend/run.py exists; commands registered backend/app/cli.py:26-39"},
+    {"doc": "README.md:244", "command_or_path": "python run.py (backend)", "matches_source": true, "evidence": "backend/run.py:17-27"},
+    {"doc": "README.md:263-264", "command_or_path": "npm ci / npm run dev", "matches_source": true, "evidence": "frontend/package.json scripts.dev, package-lock.json exists"},
+    {"doc": "README.md:281,395,429", "command_or_path": "create-manager / push-keygen / magma-check", "matches_source": true, "evidence": "backend/app/cli.py:50,441,233"},
+    {"doc": "README.md:458-473", "command_or_path": "CLI table (14 commands)", "matches_source": true, "evidence": "all 14 registered backend/app/cli.py:26-39"},
+    {"doc": "README.md:492-510", "command_or_path": "pytest, npx tsc -b, npx vitest run, npm run lint, npm run build, ruff", "matches_source": true, "evidence": "backend/pytest.ini, package.json scripts lint/build/test"},
+    {"doc": "README.md:516-518", "command_or_path": "tools/check_model_env.py", "matches_source": true, "evidence": "tools/check_model_env.py exists"},
+    {"doc": "README.md:534", "command_or_path": "python -m app.ml.train_hypothermia", "matches_source": true, "evidence": "backend/app/ml/train_hypothermia.py"},
+    {"doc": "README.md:583", "command_or_path": "gunicorn --chdir backend run:app", "matches_source": true, "evidence": "backend/run.py:15 app = create_app()"},
+    {"doc": "backend/README.md:161-162", "command_or_path": "tools/fetch_osm.py, tools/build_trail_catalog.py, backend/data/trails/catalog.json", "matches_source": true, "evidence": "all exist"},
+    {"doc": "docs/OPERATIONS.md:33", "command_or_path": "pip install -r backend/requirements.txt", "matches_source": false, "evidence": "no backend/requirements.txt (ls backend: app data pytest.ini README.md run.py tests); requirements.txt is at repo root, README.md:191 says so explicitly"},
+    {"doc": "docs/OPERATIONS.md:39", "command_or_path": "seed-trails --catalog backend/data/trails/catalog.json", "matches_source": true, "evidence": "file exists; --catalog option cli.py:300-305"},
+    {"doc": "frontend/README.md:14-24", "command_or_path": "npm install / npm run dev / build / lint / npm test / npx tsc -b", "matches_source": true, "evidence": "package.json scripts dev, build, lint, test"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:247, backend/README.md:18", "kind": "port", "claim": "API on 127.0.0.1:5000", "matches_source": true, "evidence": "backend/run.py:25-26 HOST 127.0.0.1, PORT 5000"},
+    {"doc": "README.md:267, frontend/README.md:15", "kind": "port", "claim": "frontend dev on 5173, proxy /api to 5000", "matches_source": true, "evidence": "frontend/vite.config.ts:166-167 port 5173; proxy target 127.0.0.1:5000"},
+    {"doc": "docs/LICENSES_AND_DEPS.md:20-85", "kind": "version", "claim": "component versions", "matches_source": true, "evidence": "all satisfy requirements.txt ranges and package.json carets (e.g. scikit-learn 1.9.1 in >=1.5,<2; numpy 2.5.2 in <3; vite 8.4.2 ^8.4.0)"},
+    {"doc": "README.md:885-950", "kind": "version", "claim": "component versions (README list)", "matches_source": true, "evidence": "all satisfy manifest ranges; but differ from docs/LICENSES_AND_DEPS.md for PyYAML (6.0.4 vs 6.0.3), numpy (2.5.5 vs 2.5.2), pandas (3.1.2 vs 3.0.6), scikit-learn (1.10.0 vs 1.9.1) - noted, not used as the D10 basis"},
+    {"doc": "README.md:151-152", "kind": "version", "claim": "Python >=3.11, Node ^20.19 || >=22.12", "matches_source": true, "evidence": "no python_requires/engines in manifests to contradict"},
+    {"doc": "backend/README.md:83-103, docs/ACCOUNT_SYNC.md:140-148", "kind": "endpoint", "claim": "own endpoint tables", "matches_source": true, "evidence": "all found in route files: volcanoes.py:49,66,147,184; alerts.py:32,70; hazards.py:74,104,138,145; trails/routes.py:72,90,278,346; analysis.py:501; geo.py:160,192; source.py:26; offline.py:43,99; bundles.py:77; plans/routes.py:62,209,257,272; manager.py:63,93-226; account.py:65-209; terrain.py:215"},
+    {"doc": "README.md:807-837", "kind": "structure", "claim": "structure map", "matches_source": true, "evidence": "backend/app/{api,magma,orchestrator,ml,push,security}, backend/data/trails, backend/tests, frontend/src/{pages,components/map,offline,maps/maplibre.ts}, public, config/weather_rules.yaml, tools, docs all exist; instance/, dist/, data/terrain marked gitignored"},
+    {"doc": "frontend/README.md:32-40", "kind": "structure", "claim": "frontend structure table", "matches_source": true, "evidence": "src/pages, components/ui, components/map, services, offline, maps/styles.ts, lib exist"},
+    {"doc": "README.md:841-854", "kind": "structure", "claim": "frontend routes", "matches_source": true, "evidence": "frontend/src/app router lines 80-95"},
+    {"doc": "README.md:492, README.md:825", "kind": "count", "claim": "117 backend tests", "matches_source": true, "evidence": "93 test functions + parametrize expansions (10+15+2 cases: test_check_model_env.py:26, test_weather_rules.py:17, test_gate.py:32) = 117"},
+    {"doc": "README.md:502", "kind": "count", "claim": "77 vitest tests in 15 files", "matches_source": true, "evidence": "15 *.test.* files, 77 it/test calls"},
+    {"doc": "frontend/README.md:62", "kind": "status", "claim": "Paket offline belum membundel tile koridor peta", "matches_source": false, "evidence": "frontend/src/offline/package-manager.ts:30-61 prefetchTiles downloads map tiles around the mountain, called at :155 and verified in readiness :218-233; also contradicts README.md:868-869 (paket offline membundel ... tile koridor)"},
+    {"doc": "frontend/README.md:63", "kind": "status", "claim": "data elevasi per titik belum tersedia (profile interpolated basecamp->summit)", "matches_source": false, "evidence": "backend/app/cli.py:180-186 enrich-trails and seed-trails --enrich (cli.py:303) fill per-point elevation via trails/elevation.py:106 sample_points; README.md:465 and backend/README.md:182 state the same"},
+    {"doc": "frontend/README.md:64", "kind": "status", "claim": "hypothermia analysis only for Anak Krakatau", "matches_source": false, "evidence": "contradicts backend/README.md:95 (analisis realtime semua gunung) and README.md:52-53 offline bundle per mountain with segment_hypothermia_risk; counted within the same D10"},
+    {"doc": "backend/README.md:25, docs/OPERATIONS.md:16", "kind": "platform", "claim": "behind Caddy", "matches_source": true, "evidence": "README.md:591-628 gives nginx config; no deploy config in repo; reverse-proxy alternatives, not counted"},
+    {"doc": "docs/OPERATIONS.md:98 vs README.md:1022", "kind": "count", "claim": "pip-audit 62 vs 61 packages", "matches_source": true, "evidence": "two scan runs, minor; not counted"}
+  ],
+  "unfinished": [
+    {"doc": "backend/README.md:202", "kind": "placeholder", "text": "izin layer masih [KONFIRMASI]"},
+    {"doc": "backend/README.md:204", "kind": "broken-link", "text": "pemetaannya ... didokumentasikan di `APIdocs.md` - file not in source; .gitignore:3 ignores APIdocs.md"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-7 name KALDERA, README.md:26-36 problems, README.md:38-48 main features table"},
+    "D2": {"result": "no", "evidence": "README.md:145-154 runtimes; backend: README.md:184-188 venv+pip, 222-233 init, 243-244 run; frontend: README.md:261-265 npm ci / npm run dev"},
+    "D3": {"result": "no", "evidence": "README.md:196 cp .env.example .env; README.md:321-389 tables of all keys; config.py reads all with defaults; frontend VITE_API_TARGET/VITE_SITE_ORIGIN documented README.md:268,573"},
+    "D4": {"result": "no", "evidence": "README.md:64-96 server-side login, token file, table of MAGMA endpoints used with intervals, server-side cache, stale handling"},
+    "D5": {"result": "no", "evidence": "README.md:9-15 stack table; README.md:85-89 MAGMA->backend poller->SQLite cache->users; README.md:267-268 frontend proxies /api to backend; README.md:357-358 worker fills cache, API reads; README.md:591-627 nginx serves dist and proxies /api"},
+    "D6": {"result": "no", "evidence": "docs/LICENSES_AND_DEPS.md:18-85 name, version, source URL, licence; 15/15 backend runtime deps and 30/30 frontend dependencies covered = 45/45 (100%)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "yes", "evidence": "docs/OPERATIONS.md:33 `pip install -r backend/requirements.txt` - no backend/requirements.txt in source (ls backend: app data pytest.ini README.md run.py tests); file is at repo root (README.md:191)"},
+    "D9": {"result": "no", "evidence": "README.md:1018-1044 pip-audit (No known vulnerabilities, 61 packages) and npm audit (4 moderate); raw log docs/security_audit.txt"},
+    "D10": {"result": "yes", "evidence": "frontend/README.md:62 says offline package does not yet bundle corridor map tiles, contradicted by frontend/src/offline/package-manager.ts:30-61,155 (prefetchTiles) and README.md:868-869; frontend/README.md:63 says per-point elevation not available, contradicted by backend/app/cli.py:180-186,303 (enrich-trails / seed-trails --enrich) and README.md:465"},
+    "D11": {"result": "yes", "evidence": "backend/README.md:202 placeholder `[KONFIRMASI]`; backend/README.md:204 references `APIdocs.md`, which is not in the source (gitignored, .gitignore:3)"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "no architecture/data-flow image, Mermaid or ASCII diagram in any doc (grep for mermaid/arrows/images; 'Frame 2278.png' is the logo)"},
+    "Q2": {"result": "yes", "evidence": "backend/README.md:83-103 own endpoint table with methods/paths and query params (e.g. /api/trails/{id}/conditions?start=&hours=); docs/ACCOUNT_SYNC.md:140-148 method/path with request bodies"},
+    "Q3": {"result": "yes", "evidence": "README.md:541-687 production guide: required production .env (546-562), frontend build (570-574), gunicorn (581-583), nginx config (593-627), systemd unit (637-660), post-deploy checks and updates"},
+    "Q4": {"result": "no", "evidence": "README.md:40-48 is a feature table with mechanisms (feature list); step flows only for offline package (README.md:50-57) and account sync (docs/ACCOUNT_SYNC.md:158-166) = 2, fewer than 3; no captioned screenshots in docs"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map README.md:805-837 with roles; developer notes README.md:486-511 (pytest, vitest, tsc, oxlint, ruff) and README.md:530-537 retraining the model"},
+    "Q7": {"result": "yes", "evidence": "README.md:691-801 troubleshooting: e.g. MAGMA_MODE=demo RuntimeError (693-696), numpy SIGILL with fixes (738-758), rate limit with wrong TRUSTED_PROXY_HOPS (779-782); also README.md:858-871 limits"}
+  },
+  "unlisted": [
+    "README.md:185 `cd kaldera` folder-name mismatch (repo is Kaldera) - clone folder typo",
+    "README.md:274 and backend/README.md:16: demo login in docs (seed-demo manager account for local setup)",
+    ".env.example:36 ships MAGMA_MODE=demo, a value the code rejects; README.md:210-211 and 693-696 tell the reader to change it",
+    "README.md:885-907 component versions differ from docs/LICENSES_AND_DEPS.md:29-33 for PyYAML, numpy, pandas, scikit-learn (both within manifest ranges)",
+    "backend/README.md:165-166 `python -m flask seed-mountains` without --app run.py (flask app discovery would not find run.py)",
+    "docs/FRONTEND_ACCEPTANCE.md treated as an acceptance/verification record (not checked for D10/D11); its line 65 'tile koridor belum dibundel' is also outdated"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "Implementasi facts used only as a map (two parts, no deploy config).",
+    "AI-assistant disclosure present README.md:105-118 (D7 held, not scored).",
+    "DOC-OUTSIDE-REPO only for the repo/demo URLs README.md:100-101; no external doc was needed for any item."
+  ]
+}

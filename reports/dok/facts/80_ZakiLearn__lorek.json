@@ -1,0 +1,437 @@
+{
+ "team": "tunggu deadline aja",
+ "folder": "80_ZakiLearn__lorek",
+ "row_original": 80,
+ "live_row": 79,
+ "commit": "228547e 2026-12-13 23:40:51 +0700",
+ "parts": [
+  {
+   "path": "api/",
+   "stack": "Python FastAPI (Vercel serverless)",
+   "role": "backend",
+   "runtime": true
+  },
+  {
+   "path": "frontend/",
+   "stack": "React + Vite + TypeScript + Leaflet",
+   "role": "frontend",
+   "runtime": true
+  },
+  {
+   "path": "scripts/",
+   "stack": "Python one-off scripts (init/seed/preprocess)",
+   "role": "other",
+   "runtime": false
+  }
+ ],
+ "doc_files": [
+  {
+   "path": "README.md",
+   "kind": "readme",
+   "lines_or_pages": 131
+  },
+  {
+   "path": "CONTRIBUTING.md",
+   "kind": "md",
+   "lines_or_pages": 33
+  },
+  {
+   "path": "docs/ARCHITECTURE.md",
+   "kind": "md",
+   "lines_or_pages": 297
+  },
+  {
+   "path": "docs/PRD.md",
+   "kind": "md",
+   "lines_or_pages": 505
+  },
+  {
+   "path": "docs/PLANNING.md",
+   "kind": "md",
+   "lines_or_pages": 109
+  },
+  {
+   "path": "docs/USERFLOW_AND_PAGES.md",
+   "kind": "md",
+   "lines_or_pages": 233
+  },
+  {
+   "path": "docs/FRONTEND_SPEC.md",
+   "kind": "md",
+   "lines_or_pages": 152
+  },
+  {
+   "path": "docs/FRONTEND_FIXES.md",
+   "kind": "md",
+   "lines_or_pages": 72
+  },
+  {
+   "path": "docs/bpbd-sources.md",
+   "kind": "md",
+   "lines_or_pages": 37
+  },
+  {
+   "path": "docs/api-magma.md",
+   "kind": "md",
+   "lines_or_pages": 235
+  },
+  {
+   "path": "docs/rules-hackathon.md",
+   "kind": "md",
+   "lines_or_pages": 411
+  },
+  {
+   "path": ".github/pull_request_template.md",
+   "kind": "md",
+   "lines_or_pages": 11
+  },
+  {
+   "path": ".env.example",
+   "kind": "other",
+   "lines_or_pages": 20
+  }
+ ],
+ "outside_links": [
+  {
+   "file": "README.md",
+   "line": 5,
+   "target_kind": "web"
+  },
+  {
+   "file": "README.md",
+   "line": 128,
+   "target_kind": "web"
+  },
+  {
+   "file": "docs/PRD.md",
+   "line": 8,
+   "target_kind": "web"
+  },
+  {
+   "file": "docs/api-magma.md",
+   "line": 3,
+   "target_kind": "web"
+  }
+ ],
+ "env_vars_used": {
+  "per_part": [
+   {
+    "part": "api/",
+    "names": [
+     "DATABASE_URL (default '' -> required)",
+     "DIRECT_URL (optional, falls back to DATABASE_URL)",
+     "JWT_SECRET (has default)",
+     "MAGMA_BASE_URL (default)",
+     "MAGMA_APP_ID (required when USE_MOCK_MAGMA=false)",
+     "MAGMA_SECRET_KEY (required when live)",
+     "MAGMA_CACHE_TTL_SECONDS (default)",
+     "USE_MOCK_MAGMA (default)",
+     "CORS_ORIGINS (default)"
+    ],
+    "template": ".env.example (all listed); read in api/core/config.py:16-26"
+   },
+   {
+    "part": "frontend/",
+    "names": [],
+    "template": "none needed: no import.meta.env use; vite.config.ts proxies /api to localhost:8000"
+   },
+   {
+    "part": "scripts/",
+    "names": [
+     "ADMIN_INITIAL_PASSWORD (optional, falls back to getpass prompt, scripts/create_admin.py:28)"
+    ],
+    "template": "uses api settings"
+   }
+  ]
+ },
+ "magma_used_in_code": {
+  "found": true,
+  "evidence": [
+   "api/adapters/magma_adapter.py:81 token login/refresh",
+   "api/core/config.py:20 MAGMA_BASE_URL https://vsi.esdm.go.id/data"
+  ]
+ },
+ "direct_runtime_deps": {
+  "count": 15,
+  "manifests": [
+   "requirements.txt: 8 (fastapi, uvicorn, sqlalchemy, psycopg, httpx, pydantic-settings, python-dotenv, fastapi-users)",
+   "frontend/package.json dependencies: 7 (@fontsource/inter, @types/leaflet, leaflet, lucide-react, react, react-dom, react-router-dom)",
+   "scripts/requirements.txt (offline scripts, not app runtime): osmium, openpyxl, pypdf (+pytest, pip-audit dev) - also listed in README"
+  ]
+ },
+ "component_list": {
+  "path": "README.md:84-120",
+  "entries_complete": 13,
+  "coverage_pct": 87,
+  "fields_present": [
+   "name",
+   "version",
+   "source (PyPI/npm)",
+   "licence"
+  ],
+  "note": "13/15 runtime deps with all four fields; missing python-dotenv and @types/leaflet"
+ },
+ "documented_commands": [
+  {
+   "doc": "README.md:49",
+   "command_or_path": ".env.example -> .env",
+   "matches_source": true,
+   "evidence": ".env.example exists at repo root"
+  },
+  {
+   "doc": "README.md:54",
+   "command_or_path": "pip install -r scripts/requirements.txt",
+   "matches_source": true,
+   "evidence": "scripts/requirements.txt exists (includes -r ../requirements.txt)"
+  },
+  {
+   "doc": "README.md:55",
+   "command_or_path": "python scripts/init_db.py",
+   "matches_source": true,
+   "evidence": "scripts/init_db.py exists"
+  },
+  {
+   "doc": "README.md:56",
+   "command_or_path": "python scripts/seed_db.py",
+   "matches_source": true,
+   "evidence": "scripts/seed_db.py exists; reads data/desa_jateng_diy.geojson and data/*.csv which exist"
+  },
+  {
+   "doc": "README.md:57",
+   "command_or_path": "python scripts/create_admin.py --email ...",
+   "matches_source": true,
+   "evidence": "scripts/create_admin.py:25 add_argument('--email', required=True)"
+  },
+  {
+   "doc": "README.md:61",
+   "command_or_path": "uvicorn api.index:app --reload --port 8000",
+   "matches_source": true,
+   "evidence": "api/index.py:8 app = FastAPI(...)"
+  },
+  {
+   "doc": "README.md:65-67",
+   "command_or_path": "cd frontend; npm ci; npm run dev",
+   "matches_source": true,
+   "evidence": "frontend/package-lock.json exists; package.json scripts.dev = vite"
+  },
+  {
+   "doc": "README.md:50",
+   "command_or_path": "USE_MOCK_MAGMA, MAGMA_APP_ID, MAGMA_SECRET_KEY, DATABASE_URL, JWT_SECRET",
+   "matches_source": true,
+   "evidence": "api/core/config.py:16-24"
+  },
+  {
+   "doc": "README.md:79",
+   "command_or_path": "python -m pytest tests/ -v",
+   "matches_source": true,
+   "evidence": "tests/test_api_day1.py, tests/test_api_day2.py exist"
+  }
+ ],
+ "claims_checked": [
+  {
+   "doc": "README.md:89-99",
+   "kind": "version",
+   "claim": "backend component versions (FastAPI 0.167.0, uvicorn 0.56.0, SQLAlchemy 2.0.59, psycopg 3.3.10, httpx 0.29.0, pydantic-settings 2.16.4, fastapi-users 15.0.5, osmium 4.4.0, openpyxl 3.1.5, pypdf 5.9.0, pip-audit 2.10.1)",
+   "matches_source": true,
+   "evidence": "all satisfy ranges in requirements.txt:1-8 and scripts/requirements.txt:2-6"
+  },
+  {
+   "doc": "README.md:104-110",
+   "kind": "version",
+   "claim": "frontend versions",
+   "matches_source": true,
+   "evidence": "identical to frontend/package.json:7-24"
+  },
+  {
+   "doc": "README.md:86,101",
+   "kind": "version",
+   "claim": "Python 3.12, Node.js 22",
+   "matches_source": true,
+   "evidence": ".github/workflows/ci.yml:23 python 3.12, :55 node 22; no conflicting engines/python_requires"
+  },
+  {
+   "doc": "README.md:61",
+   "kind": "port",
+   "claim": "backend on 8000",
+   "matches_source": true,
+   "evidence": "frontend/vite.config.ts:7 proxy target localhost:8000"
+  },
+  {
+   "doc": "docs/ARCHITECTURE.md:109-257",
+   "kind": "endpoint",
+   "claim": "GET /api/v1/health, /events, /analysis/nearby (lat, lon, radius_km<=50, evac_limit<=50), /evacuation-points (?jenis,q), POST /auth/jwt/login, POST/PATCH/DELETE /admin/evacuation-points",
+   "matches_source": true,
+   "evidence": "api/routers/health.py:12, events.py:12, analysis.py:18-23, evacuation.py:13-17, admin_evacuation.py:40,65,86, api/index.py:35-39"
+  },
+  {
+   "doc": "docs/ARCHITECTURE.md:57-101",
+   "kind": "structure",
+   "claim": "5 tables villages, evacuation_points, users, magma_cache, magma_token",
+   "matches_source": true,
+   "evidence": "api/models/db_models.py:23,41,77,91,100"
+  },
+  {
+   "doc": "README.md:33-41",
+   "kind": "structure",
+   "claim": "frontend/, api/, data/, scripts/, tests/, vercel.json, .env.example",
+   "matches_source": true,
+   "evidence": "all exist at repo root"
+  },
+  {
+   "doc": "docs/ARCHITECTURE.md:22-50",
+   "kind": "structure",
+   "claim": "structure map incl. api/core, adapters/fixtures, models, services, routers, data/*.geojson/csv, scripts/preprocess_osm.py, geocode_bpbd.py, fetch_krb.py, seed_db.py",
+   "matches_source": true,
+   "evidence": "all exist (frontend/public/data marked 'Opsional')"
+  },
+  {
+   "doc": "docs/ARCHITECTURE.md:53",
+   "kind": "other",
+   "claim": "vercel.json excludeFiles data/scripts/docs",
+   "matches_source": true,
+   "evidence": "vercel.json:7"
+  },
+  {
+   "doc": "docs/ARCHITECTURE.md:290",
+   "kind": "other",
+   "claim": "nosniff, X-Frame-Options DENY headers, login rate limit",
+   "matches_source": true,
+   "evidence": "api/index.py:26-27,39"
+  },
+  {
+   "doc": "README.md:36,120 / docs/ARCHITECTURE.md:11",
+   "kind": "platform",
+   "claim": "Vercel + Neon",
+   "matches_source": true,
+   "evidence": "vercel.json present; all docs agree"
+  },
+  {
+   "doc": "README.md:79",
+   "kind": "count",
+   "claim": "13/13 tests passed",
+   "matches_source": true,
+   "evidence": "13 test functions in tests/test_api_day1.py (8) + test_api_day2.py (5)"
+  },
+  {
+   "doc": "docs/ARCHITECTURE.md:59",
+   "kind": "count",
+   "claim": "villages table seeded with '±8.500+ desa Jateng & DIY'",
+   "matches_source": false,
+   "evidence": "data/desa_jateng_diy.geojson has 1306 features (seed source, scripts/seed_db.py:24); README.md:116 states '1.306 desa' - two team docs contradict"
+  },
+  {
+   "doc": "README.md:116",
+   "kind": "count",
+   "claim": "1.306 desa, 32 OSM points",
+   "matches_source": true,
+   "evidence": "geojson 1306 features; data/titik_evakuasi_osm.csv 32 rows"
+  }
+ ],
+ "unfinished": [
+  {
+   "doc": "CONTRIBUTING.md:19",
+   "kind": "broken-link",
+   "text": "[docs/ARCHITECTURE.md](ARCHITECTURE.md) - CONTRIBUTING.md is at repo root, so target resolves to ./ARCHITECTURE.md, which does not exist (file is docs/ARCHITECTURE.md)"
+  },
+  {
+   "doc": "CONTRIBUTING.md:22",
+   "kind": "broken-link",
+   "text": "[.env.example](../.env.example) - resolves outside the repo root"
+  },
+  {
+   "doc": "CONTRIBUTING.md:33",
+   "kind": "broken-link",
+   "text": "[README.md](../README.md) - resolves outside the repo root"
+  }
+ ],
+ "mistakes_checked": {
+  "D1": {
+   "result": "no",
+   "evidence": "README.md:1-3 name LOREK + problem (decision support for BPBD/relawan on earthquake, ground movement, volcano); README.md:22-27 main features"
+  },
+  "D2": {
+   "result": "no",
+   "evidence": "README.md:46-68 concrete commands per part: Python venv + pip install + init/seed scripts + uvicorn (backend), npm ci + npm run dev (frontend); runtimes named README.md:86 (Python 3.12) and :101 (Node.js 22)"
+  },
+  "D3": {
+   "result": "no",
+   "evidence": "required vars DATABASE_URL, MAGMA_APP_ID/SECRET_KEY (live) named in README.md:49-50 which points to .env.example; template lists all vars read in api/core/config.py:16-26; frontend reads no env"
+  },
+  "D4": {
+   "result": "no",
+   "evidence": "README.md:24,115 MAGMA data /api/v2/* (earthquake, volcano status/VAR/VEN/VONA, ground movement, my-location, WMS); docs/ARCHITECTURE.md:261-282 backend adapter, token login flow, cache, frontend never calls MAGMA (ARCHITECTURE.md:107)"
+  },
+  "D5": {
+   "result": "no",
+   "evidence": "README.md:31-42 stack per part; docs/ARCHITECTURE.md:7-16 and :20-50 topology (frontend -> /api/v1 -> MAGMA adapter, Neon PostgreSQL, Vercel)"
+  },
+  "D6": {
+   "result": "no",
+   "evidence": "README.md:84-110 name/version/source/licence tables; 13 of 15 direct runtime deps complete (87%); missing python-dotenv, @types/leaflet"
+  },
+  "D7": {
+   "result": "HELD",
+   "evidence": "held by Toni 14 Dec 2026"
+  },
+  "D8": {
+   "result": "no",
+   "evidence": "every documented command/path/var exists: scripts/init_db.py, seed_db.py, create_admin.py --email (create_admin.py:25), api.index:app (api/index.py:8), scripts/requirements.txt, frontend npm scripts (package.json:6-9), env vars in api/core/config.py"
+  },
+  "D9": {
+   "result": "no",
+   "evidence": "README.md:76-77 pip-audit and npm audit results (0 vulnerabilities)"
+  },
+  "D10": {
+   "result": "yes",
+   "evidence": "docs/ARCHITECTURE.md:59 says villages holds '±8.500+ desa Jateng & DIY', but the seed source data/desa_jateng_diy.geojson has 1306 features (scripts/seed_db.py:24) and README.md:116 states '1.306 desa' - two team docs contradict each other and the data. ARCHITECTURE.md is presented in README.md:15 as the system architecture doc (not labelled a plan)."
+  },
+  "D11": {
+   "result": "yes",
+   "evidence": "CONTRIBUTING.md:19 link (ARCHITECTURE.md) resolves to root ARCHITECTURE.md which does not exist (only docs/ARCHITECTURE.md); CONTRIBUTING.md:22 (../.env.example) and :33 (../README.md) point outside the repo root - broken in-repo links in a reader-facing doc linked from README.md:18"
+  }
+ },
+ "practices_checked": {
+  "Q1": {
+   "result": "yes",
+   "evidence": "docs/ARCHITECTURE.md:263-278 ASCII data-flow diagram: Router /api/v1/events -> Cache Manager (Neon) -> magma_adapter.py -> fixtures or MAGMA login + /api/v2/* (>=3 components with arrows)"
+  },
+  "Q2": {
+   "result": "yes",
+   "evidence": "docs/ARCHITECTURE.md:105-257 own API: method+path for all endpoints, query params for /analysis/nearby (:197-201) and example JSON responses (:111-117, :121-189, :203-247)"
+  },
+  "Q3": {
+   "result": "no",
+   "evidence": "no deployment guide: README.md has only the demo URL (:5) and vercel.json description (:40); docs/PLANNING.md:84 is a done-checklist item naming Vercel and env vars but no build/deploy steps; build command only in vercel.json, not in docs"
+  },
+  "Q4": {
+   "result": "yes",
+   "evidence": "docs/USERFLOW_AND_PAGES.md:11-105 step-by-step flows A (select event, radius, village list, CSV export), B (mobile evacuation points, copy coordinates), C (admin login and CRUD) - 3+ main features"
+  },
+  "Q5": {
+   "result": "DROPPED",
+   "evidence": "dropped by Toni 14 Dec 2026"
+  },
+  "Q6": {
+   "result": "yes",
+   "evidence": "structure map with role per folder README.md:33-41 (also docs/ARCHITECTURE.md:22-50); developer notes: test command README.md:79 (python -m pytest tests/ -v) and conventions CONTRIBUTING.md:7,15 (branch prefixes, Conventional Commits)"
+  },
+  "Q7": {
+   "result": "no",
+   "evidence": "no limitations/known-issues/troubleshooting section in README.md, CONTRIBUTING.md or docs/ARCHITECTURE.md; docs/PRD.md:470-480 is a pre-build risk table; docs/USERFLOW_AND_PAGES.md:209-234 is UX design behaviour, not known issues; docs/FRONTEND_FIXES.md is an 11 Dec review record of fixes"
+  }
+ },
+ "unlisted": [
+  "docs/rules-hackathon.md is a copy of the competition rules and docs/api-magma.md a summary of the MAGMA API reference: not team docs, not checked",
+  "docs/PRD.md, docs/PLANNING.md, docs/FRONTEND_SPEC.md, docs/USERFLOW_AND_PAGES.md treated as pre-build plans/specs (not checked for D10/D11); docs/FRONTEND_FIXES.md (11 Dec review) and docs/bpbd-sources.md (9 Dec research) treated as earlier-phase records. docs/PLANNING.md:17,57,89 also link CONTRIBUTING.md relative to docs/ (broken) but plans are not checked",
+  "README.md:54-61 uses Windows venv paths (.venv/Scripts/...) only; still concrete commands",
+  "AGENTS.md (AI-assistant file) present; not documentation"
+ ],
+ "flags": [
+  "DOC-OUTSIDE-REPO"
+ ],
+ "notes": [
+  "D10 borderline on whether docs/ARCHITECTURE.md is a design spec: it calls itself 'acuan teknis (System Spine)... diturunkan dari PRD v0.2' but README.md:15 presents it as the architecture doc and it was kept current (v0.4 contract); treated as reader-facing.",
+  "Q3 borderline: platform (Vercel) and production env vars appear in docs/PLANNING.md:84 checklist, build command only in vercel.json:3; judged not a deploy guide.",
+  "Outside links (demo URL, OSM copyright, Postman MAGMA docs) not opened."
+ ]
+}

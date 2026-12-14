@@ -1,0 +1,95 @@
+{
+  "team": "tel-iseng",
+  "folder": "11_theepar__tel-iseng",
+  "row_original": 11,
+  "live_row": 11,
+  "commit": "e07b807 2026-12-13 16:52:40 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Go 1.27 net/http + SQLite (modernc), Docker Compose", "role": "backend", "runtime": true},
+    {"path": "mobile", "stack": "Flutter/Dart + Kotlin Android modules", "role": "mobile", "runtime": true},
+    {"path": "tools (tiles, dataset, assembly, ranking, national)", "stack": "Python offline data pipelines", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 56},
+    {"path": "backend/README.md", "kind": "readme", "lines_or_pages": 459},
+    {"path": "mobile/README.md", "kind": "readme", "lines_or_pages": 83},
+    {"path": "docs/HACKATHON.md", "kind": "md", "lines_or_pages": 46},
+    {"path": "tools/tiles/README.md", "kind": "readme", "lines_or_pages": 160},
+    {"path": "tools/dataset/README.md", "kind": "readme", "lines_or_pages": 185},
+    {"path": "tools/assembly/README.md", "kind": "readme", "lines_or_pages": 145},
+    {"path": "tools/ranking/README.md", "kind": "readme", "lines_or_pages": 548},
+    {"path": "tools/ranking/expert/README.md", "kind": "readme", "lines_or_pages": 61},
+    {"path": "tools/ranking/model/metrics.md", "kind": "md", "lines_or_pages": 295},
+    {"path": "mobile/assets/tiles/README.md", "kind": "readme", "lines_or_pages": 5},
+    {"path": "backend/internal/controllers/swagger/openapi.json", "kind": "openapi", "lines_or_pages": 0},
+    {"path": "backend/.env.example", "kind": "other", "lines_or_pages": 21}
+  ],
+  "outside_links": [
+    {"file": "docs/HACKATHON.md", "line": 25, "target_kind": "gdocs"},
+    {"file": "docs/HACKATHON.md", "line": 7, "target_kind": "web"},
+    {"file": "README.md", "line": 27, "target_kind": "web"},
+    {"file": "backend/README.md", "line": 254, "target_kind": "web"},
+    {"file": "backend/README.md", "line": 260, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["ADDR (default :8090)", "DB_PATH (default)", "DATA_DIR (default)", "SIGNING_KEY (required, no default; config.go decodeKey)", "MAGMA_BASE_URL (optional)", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_POLL_EVERY (default 3m)", "MAGMA_ALLOWED_DEVICE_IDS", "FCM_PROJECT_ID", "GOOGLE_APPLICATION_CREDENTIALS", "VALHALLA_URL", "RANKER", "TRUST_PROXY", "TRUSTED_PROXIES", "PORT/FCM_CREDENTIALS_FILE (compose)"], "template": "backend/.env.example (all listed); documented table backend/README.md:298-315"},
+    {"part": "mobile", "names": ["API_BASE_URL (dart-define, default https://tel-iseng.my.id, lib/core/config.dart:6-9)", "ALERT_PUBLIC_KEY (dart-define, optional; falls back to stored key / GET /api/alerts/public-key, sync_service.dart:97-101)", "android/app/google-services.json (optional, documented mobile/README.md:52-57)"], "template": "none needed; API_BASE_URL documented mobile/README.md:16-20"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/internal/config/config.go:54 MAGMA_BASE_URL", "backend/internal/magma/ package", "backend/.env.example:5"]},
+  "direct_runtime_deps": {"count": 22, "manifests": ["backend/go.mod direct require: golang.org/x/oauth2, modernc.org/sqlite (2)", "mobile/pubspec.yaml dependencies excluding flutter sdk: 20", "tools/ranking/requirements.txt (5) is an offline experiment tool, not a runtime part; excluded"]},
+  "component_list": {"path": "docs/HACKATHON.md:25 points to backend/go.mod, mobile/pubspec.lock, tools/ranking/requirements.txt and an outside Google Doc", "entries_complete": 0, "coverage_pct": 0, "fields_present": ["name and version only via manifests; no source/licence list in repo"]},
+  "documented_commands": [
+    {"doc": "README.md:36-38", "command_or_path": "cd mobile; flutter pub get; flutter run", "matches_source": true, "evidence": "mobile/pubspec.yaml exists"},
+    {"doc": "backend/README.md:269-274", "command_or_path": "Copy .env.example to .env; docker compose run --rm api keygen", "matches_source": true, "evidence": "backend/.env.example exists; compose.yaml service api; Dockerfile:24 ENTRYPOINT /app/server; cmd/server/main.go:47 keygen"},
+    {"doc": "backend/README.md:279-280", "command_or_path": "docker compose up -d --build; docker compose logs -f api", "matches_source": true, "evidence": "backend/compose.yaml"},
+    {"doc": "backend/README.md:285-287", "command_or_path": "check-data, purge-magma, docker compose --profile test run --rm test", "matches_source": true, "evidence": "main.go:49-52; compose.yaml test service profiles [test]"},
+    {"doc": "backend/README.md:248,252", "command_or_path": "go run ./cmd/server magma-import-token / docker compose run --rm -T api magma-import-token", "matches_source": true, "evidence": "main.go:53"},
+    {"doc": "backend/README.md:290", "command_or_path": "server healthcheck", "matches_source": true, "evidence": "main.go:55; Dockerfile:23"},
+    {"doc": "backend/README.md:294", "command_or_path": "go run ./cmd/server keygen / serve", "matches_source": true, "evidence": "main.go:45-48"},
+    {"doc": "backend/README.md:298-315", "command_or_path": "env var names table", "matches_source": true, "evidence": "config.go:50-104, main.go:217,283"},
+    {"doc": "backend/README.md:383,402", "command_or_path": "./scripts/deploy.ps1, ./scripts/build-release.ps1", "matches_source": true, "evidence": "ls backend/scripts: build-release.ps1 deploy.ps1"},
+    {"doc": "backend/README.md:90,224,436", "command_or_path": "data/regions/<slug>/, internal/testdata/regions, data/national/evac_points.json.gz, tools/national/build_points.py", "matches_source": true, "evidence": "ls backend/data/{regions,national,tiles}; ls tools/national/build_points.py; ls backend/internal/testdata/regions"},
+    {"doc": "backend/README.md:216,218,372,374", "command_or_path": "internal/routing/advisor.go constants, rank.go, TestRouteAdviceNeverLogsLocationOrProfile, internal/auth/device.go SignRequest, internal/alerts/alerts.go", "matches_source": true, "evidence": "advisor.go:46-57; route_test.go:239; device.go:63"},
+    {"doc": "backend/README.md:448-456", "command_or_path": "go test/vet/build ./...", "matches_source": true, "evidence": "generic Go tool, go.mod exists"},
+    {"doc": "mobile/README.md:16-20", "command_or_path": "flutter run --dart-define=API_BASE_URL=...", "matches_source": true, "evidence": "lib/core/config.dart:6-9"},
+    {"doc": "mobile/README.md:52-56", "command_or_path": "mobile/android/app/google-services.json (user-provided, git-ignored)", "matches_source": true, "evidence": "mobile/android/.gitignore lists app/google-services.json"},
+    {"doc": "mobile/README.md:68-71", "command_or_path": "adb ... MockLocationReceiver", "matches_source": true, "evidence": "android/app/src/debug/AndroidManifest.xml:5"},
+    {"doc": "mobile/README.md:126-129", "command_or_path": "flutter test, integration_test/, test/integration_local, BACKEND_URL, cd android && ./gradlew :app:testDebugUnitTest", "matches_source": true, "evidence": "integration_test/app_flow_test.dart, test/integration_local/backend_flow_test.dart:49 BACKEND_URL, android/app/src/test/kotlin; gradlew is not committed but is listed in Flutter's standard android/.gitignore and generated by the Flutter tool (treated as well-known tool output, noted UNLISTED)"},
+    {"doc": "docs/HACKATHON.md:41", "command_or_path": "osv-scanner scan source -L backend/go.mod -L mobile/pubspec.lock -L tools/ranking/requirements.txt", "matches_source": true, "evidence": "all three input files exist"},
+    {"doc": "tools/tiles/README.md:24-154", "command_or_path": "tile_math.py, render_tiles.py, build_mbtiles.py, quantize_tiles.py, split_vector_packs.py, tests/", "matches_source": true, "evidence": "ls tools/tiles"},
+    {"doc": "tools/dataset/README.md:12-20,172", "command_or_path": "python -m dataset check-terms/collect {all,sleman,usgs,bmkg,diy,osm}/stats/export-csv", "matches_source": true, "evidence": "dataset/cli.py:41-62; sources/__init__.py:5 NAMES"},
+    {"doc": "tools/assembly/README.md:31-37", "command_or_path": "py -3 -m assembly extract-dem/build/report/evaluate; unittest tests", "matches_source": true, "evidence": "assembly/cli.py:90-107; ls tools/assembly/tests"},
+    {"doc": "tools/ranking/README.md:73-81,431", "command_or_path": "py -3 -m ranking train/evaluate/export/backtest/all; requirements.txt; ranking.expert_labels expert/pairs_R01.csv (copy of pairs.csv per step 1 line 429)", "matches_source": true, "evidence": "ranking/cli.py:10-17; ranking/expert_labels.py; expert/pairs.csv"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-3 name SIAGA + problem (warga melihat bahaya geologi, evakuasi, koordinasi posko); README.md:7-12 main features (periksa bahaya, rute evakuasi, posko & chat sekitar, SOS)"},
+    "D2": {"result": "no", "evidence": "backend: backend/README.md:266-294 Docker Compose commands (copy .env.example, keygen, compose up) and Go alternative 'go run ./cmd/server keygen/serve'; mobile: README.md:33-39 and mobile/README.md:9-22 Flutter 3.50.1 + Android SDK, flutter pub get / flutter run / flutter build apk --release"},
+    "D3": {"result": "no", "evidence": "backend: only SIGNING_KEY is required without default (config.go:102-117); all vars documented in backend/README.md:298-315 and backend/.env.example:1-21, README points to .env.example at :269-271. mobile: API_BASE_URL has default (config.dart:6-9) and is documented mobile/README.md:16-20; ALERT_PUBLIC_KEY optional with fallback (sync_service.dart:97-101)"},
+    "D4": {"result": "no", "evidence": "backend/README.md:234-256 explains MAGMA data used (volcano status, eruptions, quakes, landslides, VONA/feeds), poll interval, backend proxy (README.md:86 'HP hanya memanggil backend ini'), token import/login flow (:244-252), MAGMA_BASE_URL"},
+    "D5": {"result": "no", "evidence": "README.md:14-21 mermaid Flutter Android -> Backend Go -> SQLite/MAGMA/Valhalla; backend/README.md:11-44 architecture + spec table (Go 1.27, SQLite, Cloudflare, VPS)"},
+    "D6": {"result": "yes", "evidence": "No in-repo component list with name, version, source and licence. docs/HACKATHON.md:25 only points to backend/go.mod, mobile/pubspec.lock, tools/ranking/requirements.txt (no source/licence fields) and an outside Google Doc (not counted). 0 of 22 direct runtime deps (go.mod 2 + pubspec.yaml 20) = 0%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All documented commands, scripts, paths, entry files and env var names checked exist (see documented_commands). Only gap: mobile/README.md:129 './gradlew' is not committed but is Flutter-template git-ignored and generated by the Flutter tool; recorded UNLISTED"},
+    "D9": {"result": "no", "evidence": "docs/HACKATHON.md:27 'hasil OSV-Scanner 2.7.1'; docs/HACKATHON.md:38 'Pemindaian pada 13 Desember 2026 menemukan 0 kerentanan' with command at :41"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:14-21 mermaid flowchart with 5 components and labelled arrows; backend/README.md:13-29 mermaid of VPS internals"},
+    "Q2": {"result": "yes", "evidence": "backend/README.md:113-121 and :138-147 endpoint tables with method/path and body fields; :64-73 example sync request/response; :319-335 API reference; :44 and :296 Swagger UI /swagger and openapi.json; backend/internal/controllers/swagger/openapi.json"},
+    "Q3": {"result": "yes", "evidence": "backend/README.md:376-432 Deployment VPS: deploy.ps1 steps, build-release.ps1, sha256 check + ./server serve, .env per config table, reverse proxy HTTPS, Docker on VPS"},
+    "Q4": {"result": "yes", "evidence": "docs/HACKATHON.md:29-34 step-by-step user flow over 4 features (Beranda/Info MAGMA, offline map in airplane mode, route with hazard/closure, create posko + forum message, SOS draft); also mobile/README.md:107 (Pengaturan > Peta offline), :122 (compass)"},
+    "Q5": {"result": "yes", "evidence": "backend/README.md:254 5 s spacing between GETs, one login attempt per hour, Retry-After on 429; :242 caching (poll 3 min, VAR cache 10 min, 365-day snapshots with stale flag); :252 token stored in SQLite until expiry; README.md:54 MAGMA credentials on server; README.md:56 attribution 'MAGMA Indonesia, PVMBG' + not an official PVMBG warning channel"},
+    "Q6": {"result": "yes", "evidence": "Structure map backend/README.md:46-58 (Struktur kode) and README.md:43-52; developer notes backend/README.md:445-457 (how to run tests/vet) and mobile/README.md:124-129 (flutter test, integration tests)"},
+    "Q7": {"result": "yes", "evidence": "backend/README.md:186-193 'Batasan yang perlu diketahui': no moderation, no encryption, self-registered devices allow spam, in-memory rate limits reset on restart and depend on TRUST_PROXY; also :107 closure spoofing limitation; mobile/README.md:75 GPS accuracy caveat"}
+  },
+  "unlisted": [
+    "mobile/README.md:129 './gradlew' not committed (Flutter standard .gitignore; generated by flutter tool)",
+    "docs/HACKATHON.md:27 refers to attachment SIAGA-OSV-2026-12-13.json which is not in the repo; the summary result is in the doc",
+    "docs/HACKATHON.md:26 says the demo video link is not yet listed",
+    "CLAUDE.md and AGENTS.md at repo root are AI-assistant files, not counted as documentation"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "tools/* are offline data-pipeline helpers (not runtime parts); their READMEs were still checked for D8.",
+    "Implementasi facts used only as a map of parts."
+  ]
+}

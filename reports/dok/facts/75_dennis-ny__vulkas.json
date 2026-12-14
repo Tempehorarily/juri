@@ -1,0 +1,109 @@
+{
+  "team": "Nomor Model: BS154",
+  "folder": "75_dennis-ny__vulkas",
+  "row_original": 75,
+  "live_row": 74,
+  "commit": "db974d7 2026-12-13 23:32:46 +0700",
+  "parts": [
+    {"path": "apps/api", "stack": "Bun + Hono + Prisma (PostgreSQL)", "role": "backend", "runtime": true},
+    {"path": "apps/web", "stack": "Astro 5 static + React + MapLibre", "role": "frontend", "runtime": true},
+    {"path": "packages/shared", "stack": "TypeScript library (workspace)", "role": "other", "runtime": false},
+    {"path": "mobile", "stack": "Capacitor 7 Android wrapper (hosted URL)", "role": "mobile", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 179},
+    {"path": "mobile/README.md", "kind": "readme", "lines_or_pages": 92},
+    {"path": "docs/deployment.md", "kind": "md", "lines_or_pages": 159},
+    {"path": "docs/dokumentasi-kode/README.md + 49 topic pages (01-fondasi .. 10-roadmap)", "kind": "md", "lines_or_pages": 2100},
+    {"path": "docs/media/01-risiko-saya.jpg, 02-lingkar-keluarga.jpg, 03-dashboard-operator.jpg, 04-peta-3d.jpg", "kind": "image", "lines_or_pages": 4},
+    {"path": "docs/brief_ekosistem_aplikasi.md (product brief, plan)", "kind": "md", "lines_or_pages": 159},
+    {"path": "docs/tech_stack_dan_container.md (spec v1.0 11 Dec, 'LOCKED STACK', plan)", "kind": "md", "lines_or_pages": 225},
+    {"path": "docs/unified_api_contract.md (pre-build contract, plan)", "kind": "md", "lines_or_pages": 127},
+    {"path": "docs/unified_database_schema.md (pre-build contract, plan)", "kind": "md", "lines_or_pages": 561},
+    {"path": "docs/design_system_magma_geohazard_google_stitch.md (design spec, plan)", "kind": "md", "lines_or_pages": 184},
+    {"path": "docs/fitur_tambahan.md (backlog, plan)", "kind": "md", "lines_or_pages": 53},
+    {"path": "docs/radar_evakuasi/*, docs/lingkar_keluarga/*, docs/rekomendasi/*, docs/simulasi_3d/* (alur aplikasi + technical spec v1.0/1.1 11 Dec, 'Pembaca: coding agent dan tim pengembang', plans)", "kind": "md", "lines_or_pages": 4172},
+    {"path": "docs/MAGMA - OPEN API v2 (Public).postman_collection.json (MAGMA reference copy, not team doc; used as snapshot data)", "kind": "other", "lines_or_pages": 0}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 35, "target_kind": "video"},
+    {"file": "mobile/README.md", "line": 22, "target_kind": "web"},
+    {"file": "docs/deployment.md", "line": 78, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "apps/api", "names": ["DATABASE_URL (required, prisma/schema.prisma:8)", "DIRECT_URL (required, prisma/schema.prisma:9)", "PORT (default 3000)", "NODE_ENV", "APP_ORIGIN (default)", "TRUST_PROXY", "MAGMA_BASE_URL (default)", "MAGMA_APP_ID/MAGMA_SECRET_KEY (optional, snapshot mode)", "MAGMA_HTTP_PROXY", "MAGMA_ALLOW_LOGIN", "MAGMA_SYNC_WORKER", "MAGMA_SNAPSHOT_PATH (optional)", "PROPOSAL_WORKER", "LLM_* (optional)", "VAPID_* (optional)", "FCM_* (optional)", "DEM_CACHE_DIR (default)", "INACTIVE_MEMBER_DAYS (default 30)"], "template": ".env.example (README.md:104-110 points to it)"},
+    {"part": "apps/web", "names": ["API_PROXY_TARGET (default http://api:3000, astro.config.mjs:5)"], "template": "compose.yaml:49"},
+    {"part": "mobile", "names": ["VULKAS_MOBILE_URL (default https://vulkas.web.id, capacitor.config.ts:3)"], "template": "none"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["apps/api/src/magma/client.ts:9-11 (login cooldown, timeouts), :183 MAGMA_BASE_URL", ".env.example:16 MAGMA_BASE_URL=https://vsi.esdm.go.id/data", "apps/api/src/worker/sync-worker.ts:28-35 sync jobs"]},
+  "direct_runtime_deps": {"count": 30, "manifests": ["apps/api/package.json dependencies: 5 external (+ workspace @vulkas/shared)", "apps/web/package.json dependencies: 20 external (+ workspace @vulkas/shared)", "packages/shared/package.json: zod (duplicate)", "mobile/package.json dependencies: 5"]},
+  "component_list": {"path": "docs/tech_stack_dan_container.md:14-24 (layer table) and README.md:150-153 (AI/DB table)", "entries_complete": 0, "coverage_pct": 0, "fields_present": ["name", "licence (layer-level, tech_stack only)"]},
+  "documented_commands": [
+    {"doc": "README.md:107", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": ".env.example exists"},
+    {"doc": "README.md:115", "command_or_path": "docker compose up -d --build", "matches_source": true, "evidence": "compose.yaml services api, web"},
+    {"doc": "README.md:122", "command_or_path": "docker compose exec api bunx prisma migrate deploy", "matches_source": true, "evidence": "apps/api/prisma/migrations/ has 2 migrations; container WORKDIR /app/apps/api (apps/api/Containerfile)"},
+    {"doc": "README.md:123-124", "command_or_path": "bun run seed / bun run create-admin", "matches_source": true, "evidence": "apps/api/package.json scripts seed, create-admin"},
+    {"doc": "README.md:137-138", "command_or_path": "bun test (api, web)", "matches_source": true, "evidence": "33 test files; bun test built in"},
+    {"doc": "README.md:142", "command_or_path": "compose.prod.yaml, GATEWAY_PORT", "matches_source": true, "evidence": "compose.prod.yaml:60"},
+    {"doc": "docs/dokumentasi-kode/01-fondasi/instalasi.md:24", "command_or_path": "bun run prisma:validate", "matches_source": true, "evidence": "apps/api/package.json script prisma:validate"},
+    {"doc": "docs/deployment.md:98,101", "command_or_path": "bun src/scripts/seed.ts, bun src/scripts/create-admin.ts", "matches_source": true, "evidence": "apps/api/src/scripts/seed.ts, create-admin.ts exist"},
+    {"doc": "docs/deployment.md:84,123", "command_or_path": "--profile vpn, compose.traefik.yaml", "matches_source": true, "evidence": "compose.prod.yaml:6 profiles [vpn]; compose.traefik.yaml exists"},
+    {"doc": "docs/deployment.md:52", "command_or_path": "bunx web-push generate-vapid-keys", "matches_source": true, "evidence": "web-push in apps/api dependencies"},
+    {"doc": "docs/dokumentasi-kode/09-maintenance/testing.md:20-26", "command_or_path": "bun test src/magma src/worker src/llm src/pic src/risk src/routes/... src/volcano3d; bun run typecheck; web bun test src/lib; bun run build", "matches_source": true, "evidence": "all dirs exist under apps/api/src and apps/web/src/lib; scripts typecheck/build exist"},
+    {"doc": "mobile/README.md:55-66", "command_or_path": "npm install; npm run cap:add:android; npm run build:debug", "matches_source": true, "evidence": "mobile/package.json scripts cap:add:android, build:debug"},
+    {"doc": "mobile/README.md:91", "command_or_path": "CAPACITOR_SERVER_URL=... npm run build:debug", "matches_source": false, "evidence": "mobile/capacitor.config.ts:3 reads process.env.VULKAS_MOBILE_URL; CAPACITOR_SERVER_URL appears nowhere in the source (grep: only mobile/README.md:91)"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:128-131", "kind": "port", "claim": "web 4321, api 3000", "matches_source": true, "evidence": "compose.yaml:23,51"},
+    {"doc": "README.md:142; docs/deployment.md:14", "kind": "port", "claim": "gateway 8080 (GATEWAY_PORT)", "matches_source": true, "evidence": "compose.prod.yaml:60, Caddyfile:6"},
+    {"doc": "docs/dokumentasi-kode/02-core/api-magma.md:27-99", "kind": "endpoint", "claim": "71 own endpoints with method/path", "matches_source": true, "evidence": "all method/paths found in route files with prefixes in apps/api/src/app.ts:63-109 (line anchors drifted a few lines; not a contradiction)"},
+    {"doc": "README.md:159", "kind": "count", "claim": "49 topik dalam 10 bagian", "matches_source": true, "evidence": "find docs/dokumentasi-kode -name '*.md' ! -name README.md = 49; 10 folders"},
+    {"doc": "docs/deployment.md:97", "kind": "count", "claim": "Seed 9 instansi PIC", "matches_source": true, "evidence": "apps/api/src/seed/agencies.ts has 9 entries"},
+    {"doc": "docs/deployment.md:100", "kind": "other", "claim": "password min 12, Argon2id", "matches_source": true, "evidence": "apps/api/src/scripts/create-admin.ts:3,13"},
+    {"doc": "docs/dokumentasi-kode/02-core/api-magma.md:11", "kind": "other", "claim": "login cooldown 1 h, request timeout 12 s, login timeout 15 s", "matches_source": true, "evidence": "apps/api/src/magma/client.ts:9-11"},
+    {"doc": "docs/dokumentasi-kode/02-core/background-worker.md:11", "kind": "other", "claim": "sync intervals 15/60/10/10/30/10 min, delay 3.5 s, PIC 1 min/1 h/24 h", "matches_source": true, "evidence": "apps/api/src/worker/sync-worker.ts:28-41"},
+    {"doc": "docs/dokumentasi-kode/02-core/integrasi-ai.md:11", "kind": "other", "claim": "LLM default 200/day, timeout 20 s", "matches_source": true, "evidence": "apps/api/src/llm/client.ts:11-12"},
+    {"doc": "docs/dokumentasi-kode/07-map-3d/optimasi-gpu.md:11", "kind": "other", "claim": "ASH_ANIM_INTERVAL_MS 180", "matches_source": true, "evidence": "apps/web/src/components/volcano3d/map3d-engine.ts:78"},
+    {"doc": "docs/dokumentasi-kode/06-rekomendasi-pic/persetujuan.md:11", "kind": "other", "claim": "bulk approve 1-50 items", "matches_source": true, "evidence": "apps/api/src/routes/operator/pic.ts:75"},
+    {"doc": "docs/dokumentasi-kode/08-administrasi/hak-akses.md:24-26", "kind": "other", "claim": "accounts and drills admin-only", "matches_source": true, "evidence": "apps/api/src/routes/operator/users.ts:96, drills.ts:104 requireAdmin"},
+    {"doc": "docs/dokumentasi-kode/06-rekomendasi-pic/portal-instansi.md:27", "kind": "structure", "claim": "AgencyAccount, AgencyTask models, role instansi", "matches_source": true, "evidence": "apps/api/prisma/schema.prisma:367,549,558"},
+    {"doc": "docs/dokumentasi-kode/01-fondasi/database.md:23-47", "kind": "structure", "claim": "model dictionary", "matches_source": true, "evidence": "all listed models exist in schema.prisma"},
+    {"doc": "docs/deployment.md:106-141; mobile/README.md:5", "kind": "platform", "claim": "own server + Traefik/Cloudflare Tunnel, vulkas.web.id", "matches_source": true, "evidence": "compose.traefik.yaml:93, consistent with .github/workflows/deploy-dev.yml (compose deploy)"},
+    {"doc": "README.md:31", "kind": "status", "claim": "APK downloadable from web", "matches_source": true, "evidence": "apps/web/public/vulkas.apk present"},
+    {"doc": "docs/dokumentasi-kode/10-roadmap/*.md:5", "kind": "status", "claim": "labelled 'Rancangan awal sebelum implementasi'", "matches_source": true, "evidence": "plan docs, not checked for D10"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:5-9 name VULKAS, :29 problem/users, :39-94 main features (4 sections)"},
+    "D2": {"result": "no", "evidence": "api+web: README.md:100-140 (Docker/Podman compose; concrete env, up, migrate, seed, create-admin commands). mobile: mobile/README.md:11-15 prerequisites (Node 20+, JDK 21, Android SDK), :53-67 npm install, cap:add:android, build:debug"},
+    "D3": {"result": "no", "evidence": "Required vars without default are DATABASE_URL and DIRECT_URL (apps/api/prisma/schema.prisma:8-9): named in README.md:110 and listed in .env.example:11-12, which README.md:107 points to. Other vars have defaults or are optional and are in .env.example. web API_PROXY_TARGET and mobile VULKAS_MOBILE_URL have defaults."},
+    "D4": {"result": "no", "evidence": "README.md:22 data used (status, VAR, VEN, VONA, gempa, gerakan tanah); docs/dokumentasi-kode/02-core/api-magma.md:5-11 backend client, MAGMA_APP_ID/SECRET login flow, 1x/hour cooldown, snapshot fallback; 01-fondasi/arsitektur.md:15,31 MAGMA only via backend; 02-core/background-worker.md:11 sync jobs"},
+    "D5": {"result": "no", "evidence": "docs/dokumentasi-kode/01-fondasi/arsitektur.md:7 Astro+React -> /api Hono -> Prisma, worker; mermaid :19-34; docs/deployment.md:11-15 containers api/gateway/vpn; README.md:150-153 Gemini + Neon PostgreSQL"},
+    "D6": {"result": "yes", "evidence": "No list gives name, version, source and licence. docs/tech_stack_dan_container.md:14-24 is a layer table with licences but no source column and no per-package versions; README.md:150-153 covers only AI and DB. 0 of 30 direct runtime deps complete (0%)."},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "yes", "evidence": "mobile/README.md:91 tells the reader to set CAPACITOR_SERVER_URL to build against another URL, but mobile/capacitor.config.ts:3 reads VULKAS_MOBILE_URL; CAPACITOR_SERVER_URL does not exist anywhere in the source."},
+    "D9": {"result": "yes", "evidence": "No dependency scan result (npm audit, osv-scanner, Snyk, Trivy, etc.) in README.md, mobile/README.md, docs/deployment.md or docs/dokumentasi-kode/**; grep for audit/osv/snyk/trivy/vulnerab found only audit-log and vulnerability-category text."},
+    "D10": {"result": "no", "evidence": "17 claims checked (ports, 71-endpoint table, counts 49 topics / 9 agencies, timeouts, intervals, limits, models, hosting, APK): all match (see claims_checked). Plans (brief, tech_stack, unified_*, specs, 10-roadmap) not checked."},
+    "D11": {"result": "no", "evidence": "No placeholders/TODO in README.md, mobile/README.md, docs/deployment.md, docs/dokumentasi-kode/**; every relative link in these docs resolves (link script). Broken file:///home/dns/... links exist only in plan/spec docs (e.g. docs/brief_ekosistem_aplikasi.md:143-159), which are not checked."}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "docs/dokumentasi-kode/01-fondasi/arsitektur.md:19-34 mermaid flowchart Browser -> Hono -> router/PostgreSQL, 3D service -> cache -> MAGMA client -> API MAGMA, worker -> SSE hub (also docs/tech_stack_dan_container.md:31-55)"},
+    "Q2": {"result": "yes", "evidence": "docs/dokumentasi-kode/02-core/api-magma.md:27-99 method+path table of own endpoints; parameters e.g. docs/dokumentasi-kode/06-rekomendasi-pic/portal-instansi.md:30 (POST /api/operator/agency-tasks/:id: version, status values, note max 500) and persetujuan.md:11 (approve-bulk items id+version, 1-50)"},
+    "Q3": {"result": "yes", "evidence": "docs/deployment.md:7-159 production compose services, .env production values (:45-52), up commands (:60,84,123), DB init (:95-101), Traefik/Cloudflare Tunnel (:106-141), post-deploy checks (:147-159)"},
+    "Q4": {"result": "yes", "evidence": "README.md:39-94 four feature sections each with a captioned screenshot (docs/media/01-risiko-saya.jpg, 02-lingkar-keluarga.jpg, 03-dashboard-operator.jpg opened: real UI screen, 04-peta-3d.jpg); plus step flow docs/dokumentasi-kode/06-rekomendasi-pic/portal-instansi.md:7-9"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map docs/dokumentasi-kode/01-fondasi/struktur-folder.md:7-11 (pages/components/lib, routes/store, worker, packages/shared, prisma, mobile, docs, scripts) + developer notes docs/dokumentasi-kode/09-maintenance/testing.md:19-27 (test commands) and 09-maintenance/modifikasi-manual.md:19-34 (where to change parameters)"},
+    "Q7": {"result": "yes", "evidence": "docs/dokumentasi-kode/09-maintenance/troubleshooting.md:19-34 symptom table (MAGMA timeout, token expired, empty map, push not arriving, Prisma fails, 409 on approve...) with next steps"}
+  },
+  "unlisted": [
+    "Plan/spec docs (docs/brief_ekosistem_aplikasi.md:143-159, radar/lingkar/rekomendasi/simulasi specs) link to the author's local paths file:///home/dns/Projects/magma/... and docs/rekomendasi/pic-dispatch-technical-spec.md:715-726 links to ../src/... files of an earlier prototype; plans are not checked for D11.",
+    "Line anchors (#Lnnn) in docs/dokumentasi-kode drift a few lines from the code (e.g. api-magma.md:32 users.ts#L97 vs users.ts:98); the docs state line numbers are from the doc revision (09-maintenance/modifikasi-manual.md:7).",
+    "Endpoint index omits GET/POST /api/operator/agency-tasks (documented separately in portal-instansi.md:29-30)."
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "Implementasi facts used only as a map of parts.",
+    "PROPRIETARY items (Gemini, Neon, FCM) noted by the team itself in README.md:150-153 and mobile/README.md; not a Dokumentasi item.",
+    "No text addressing graders found."
+  ]
+}

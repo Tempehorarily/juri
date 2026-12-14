@@ -1,0 +1,80 @@
+{
+  "team": "PlsJuara", "folder": "70_EkinIOT__VULKARA", "row_original": 70, "live_row": 69,
+  "commit": "7a31cf4 2026-12-10 20:08:50 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python FastAPI + SQLAlchemy/SQLite", "role": "backend", "runtime": true},
+    {"path": "web", "stack": "plain HTML/CSS/JS, served as static files by the backend (backend/app/main.py:92)", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 136},
+    {"path": "docs/KOMPONEN.md", "kind": "md", "lines_or_pages": 67},
+    {"path": "docs/PENJELASAN-KODE.md", "kind": "md", "lines_or_pages": 152},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 25}
+  ],
+  "outside_links": [],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["APP_ENV", "APP_SECRET_KEY", "MAGMA_MODE", "ALLOW_MOCK_DEMO", "DATABASE_URL", "MAGMA_BASE_URL", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_LOGIN_MIN_INTERVAL_SECONDS", "MAGMA_POLL_INTERVAL_SECONDS", "CACHE_MAX_AGE_SECONDS", "AUTO_INGEST", "COOKIE_SECURE", "SESSION_TTL_SECONDS", "PUBLIC_BASE_URL"], "template": ".env.example (all except COOKIE_SECURE, SESSION_TTL_SECONDS, which have defaults in backend/app/config.py:114-115). No variable is required in dev: APP_SECRET_KEY has a dev default (config.py:78-81); outside dev it is required and is documented README.md:87-88."},
+    {"part": "web", "names": [], "template": "none needed; reads no config"}
+  ]},
+  "magma_used_in_code": {"found": false, "evidence": ["grep 'magma.esdm|esdm.go.id' over repo: no hit", "backend/app/magma_client.py:219-236 LiveMagmaClient.fetch only raises MagmaNotConfigured; no HTTP call; MAGMA_BASE_URL empty in .env.example:5", "only MockMagmaClient (fixture) supplies data"]},
+  "direct_runtime_deps": {"count": 6, "manifests": ["backend/requirements.txt: fastapi, uvicorn[standard], sqlalchemy, argon2-cffi, segno, httpx (requirements-dev.txt adds pytest, dev only)"]},
+  "component_list": {"path": "docs/KOMPONEN.md:9-39", "entries_complete": 6, "coverage_pct": 100, "fields_present": ["name", "version", "licence", "source (stated for all Python packages at docs/KOMPONEN.md:5: 'Sumber semua paket Python adalah PyPI (https://pypi.org/project/NAMA/)', not a per-row column)"]},
+  "documented_commands": [
+    {"doc": "README.md:50,61", "command_or_path": "cd backend", "matches_source": true, "evidence": "backend/ exists"},
+    {"doc": "README.md:53,63", "command_or_path": "pip install -r requirements.txt", "matches_source": true, "evidence": "backend/requirements.txt exists"},
+    {"doc": "README.md:54,64", "command_or_path": "python -m app.cli seed-demo", "matches_source": true, "evidence": "backend/app/cli.py:115 add_parser('seed-demo')"},
+    {"doc": "README.md:55,65", "command_or_path": "python -m uvicorn app.main:app_factory --factory --port 8000", "matches_source": true, "evidence": "backend/app/main.py:96 def app_factory()"},
+    {"doc": "README.md:68", "command_or_path": "http://localhost:8000/masuk.html", "matches_source": true, "evidence": "web/masuk.html exists"},
+    {"doc": "README.md:70", "command_or_path": "button 'Terapkan perubahan berikutnya' on Antrean tinjau page", "matches_source": true, "evidence": "web/petugas/index.html contains the text"},
+    {"doc": "README.md:72", "command_or_path": "python -m app.cli buat-user --nama --hp --peran petugas", "matches_source": true, "evidence": "backend/app/cli.py:116-119"},
+    {"doc": "README.md:77-78", "command_or_path": "pip install -r requirements-dev.txt; python -m pytest", "matches_source": true, "evidence": "backend/requirements-dev.txt exists; backend/tests/ exists"},
+    {"doc": "README.md:81", "command_or_path": "pip-audit -r requirements.txt", "matches_source": true, "evidence": "backend/requirements.txt exists"},
+    {"doc": "README.md:85", "command_or_path": ".env.example", "matches_source": true, "evidence": "exists at repo root; config.py:73 loads REPO_DIR/.env"},
+    {"doc": "README.md:119", "command_or_path": "web/css/tokens.css", "matches_source": true, "evidence": "exists"},
+    {"doc": "README.md:134-136", "command_or_path": "docs/KOMPONEN.md, docs/PENJELASAN-KODE.md, backend/requirements.lock.txt", "matches_source": true, "evidence": "all exist"},
+    {"doc": "docs/KOMPONEN.md:65", "command_or_path": "pip-audit -r backend/requirements.lock.txt", "matches_source": true, "evidence": "file exists"}
+  ],
+  "claims_checked": [
+    {"doc": "docs/KOMPONEN.md:11-39", "kind": "version", "claim": "29 runtime component versions equal requirements.lock.txt", "matches_source": true, "evidence": "diff of table name==version vs backend/requirements.lock.txt: identical; all satisfy requirements.txt ranges"},
+    {"doc": "README.md:45 vs docs/KOMPONEN.md:47", "kind": "version", "claim": "README: 'Perlu Python 3.11 atau lebih baru'; KOMPONEN: 'Python 3.10 atau lebih baru'", "matches_source": false, "evidence": "two team docs contradict each other on the minimum runtime version; no python_requires/pyproject in source to settle it"},
+    {"doc": "README.md:55,65,68", "kind": "port", "claim": "port 8000", "matches_source": true, "evidence": "port passed explicitly on the uvicorn command line"},
+    {"doc": "README.md:23-41", "kind": "structure", "claim": "structure map of backend/app files, api/, fixtures/magma_mock.json, tests/, web/, .env.example", "matches_source": true, "evidence": "all listed paths exist (find)"},
+    {"doc": "docs/PENJELASAN-KODE.md:12-14,80-86", "kind": "endpoint", "claim": "/api/publik/meta, /gunung, /qr.svg; /api/auth login/logout, /me; /api antrean, keputusan, audit, /dev/maju", "matches_source": true, "evidence": "app/api/publik.py:15,28,45,86; auth.py:18,46,53; petugas.py:58-140 (/me is /api/me in auth.py, described as in auth.py: matches)"},
+    {"doc": "docs/PENJELASAN-KODE.md:100", "kind": "count", "claim": "25 pytest tests", "matches_source": true, "evidence": "test_api.py 15 + test_ingest_audit.py 10 test functions"},
+    {"doc": "docs/PENJELASAN-KODE.md:27,80", "kind": "other", "claim": "poll interval default 300 s, CACHE_MAX_AGE_SECONDS default 1800 s", "matches_source": true, "evidence": "config.py:111-112"},
+    {"doc": "README.md:105 / PENJELASAN-KODE.md:71", "kind": "other", "claim": "session 12 h; 5 failures per 15 min", "matches_source": true, "evidence": "config.py:115; security.py:93 maks=5, jendela_detik=900"},
+    {"doc": "README.md:89 / PENJELASAN-KODE.md:40", "kind": "other", "claim": "mock default only in dev; mock rejected outside dev unless ALLOW_MOCK_DEMO=true; APP_SECRET_KEY required outside dev", "matches_source": true, "evidence": "config.py:76-92"},
+    {"doc": "README.md:13,19 / PENJELASAN-KODE.md:52,118", "kind": "status", "claim": "live MAGMA client not written", "matches_source": true, "evidence": "magma_client.py:219-236 only raises"},
+    {"doc": "README.md:19 / PENJELASAN-KODE.md:120", "kind": "status", "claim": "Rantai kabar page is a labelled sample", "matches_source": true, "evidence": "web/petugas/rantai-kabar.html:19-20 'CONTOH TAMPILAN', uses data-contoh.js"},
+    {"doc": "README.md / docs", "kind": "platform", "claim": "no hosting platform named; 'HTTPS dipasang di hosting', 'Belum ada hosting HTTPS'", "matches_source": true, "evidence": "no deploy config in repo; consistent"}
+  ],
+  "unfinished": [
+    {"doc": "docs/KOMPONEN.md:67", "kind": "todo", "text": "'Jalankan ulang sebelum pengumpulan dan ganti baris ini dengan hasil terbaru' after a real pip-audit result; stands in the D9 content item (result present), so not counted as D11 per ruling"},
+    {"doc": ".env.example:3,11", "kind": "placeholder", "text": "'Diisi setelah dokumentasi API MAGMA tersedia' / 'Tetapkan setelah batas resmi diketahui': fill-in guidance for the reader's own values, not counted"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-19 name VULKARA, problem (follow-up of PVMBG recommendation changes for BPBD/desa/pendakian), 5 main features table"},
+    "D2": {"result": "no", "evidence": "README.md:45-66 Python 3.11+, venv, pip install -r requirements.txt, seed-demo, uvicorn run; web is served by the backend (README.md:39,68)"},
+    "D3": {"result": "no", "evidence": "config.py:72-119 read vars; all required-outside-dev vars in .env.example and README.md:83-92 points to it; COOKIE_SECURE/SESSION_TTL_SECONDS have defaults"},
+    "D4": {"result": "N/A", "evidence": "no MAGMA call in code: LiveMagmaClient (magma_client.py:219-236) only raises, no MAGMA URL anywhere. (Docs anyway explain backend-only access via PollGuard, README.md:96, PENJELASAN-KODE.md:20-23.)"},
+    "D5": {"result": "no", "evidence": "README.md:26-39 (FastAPI, SQLite, static web served by backend); PENJELASAN-KODE.md:7-23 browser -> FastAPI -> SQLAlchemy -> SQLite, scheduler MAGMA -> client -> ingest -> DB"},
+    "D6": {"result": "no", "evidence": "docs/KOMPONEN.md:9-39 name, version, licence per row for all 6 direct runtime deps (fastapi, uvicorn, SQLAlchemy, argon2-cffi, segno, httpx) = 6/6 = 100%; source given for every Python package at docs/KOMPONEN.md:5 (PyPI + URL pattern) rather than a per-row column. Borderline vs the 'source column' wording; judged present because the source is stated explicitly for all entries."},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "all 13 documented commands/paths exist (see documented_commands)"},
+    "D9": {"result": "no", "evidence": "docs/KOMPONEN.md:65-67 pip-audit -r backend/requirements.lock.txt: 'No known vulnerabilities found' (10 Dec 2026); also PENJELASAN-KODE.md:102"},
+    "D10": {"result": "yes", "evidence": "README.md:45 'Perlu Python 3.11 atau lebih baru' contradicts docs/KOMPONEN.md:47 'Python 3.10 atau lebih baru' (two team docs disagree on the minimum runtime version)"},
+    "D11": {"result": "no", "evidence": "no TODO/TBD/placeholder in README/docs; no relative links; KOMPONEN.md:67 note stands in the D9 item (result present) so not counted"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "docs/PENJELASAN-KODE.md:7-21 ASCII diagram: Peramban -> FastAPI -> SQLAlchemy -> SQLite; MAGMA -> PollGuard -> magma_client -> ingest -> DB"},
+    "Q2": {"result": "no", "evidence": "PENJELASAN-KODE.md:12-14,79-86 names route groups/paths in prose without methods, parameters or example responses; no OpenAPI file; FastAPI /docs not mentioned"},
+    "Q3": {"result": "no", "evidence": "no deployment guide; README.md:87-91 only notes env behaviour outside dev and 'HTTPS dipasang di hosting'"},
+    "Q4": {"result": "no", "evidence": "README.md:68-72 only opening pages and one demo step; no step-by-step flow for 3 features, no screenshots"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map README.md:23-41 with role per file; developer note README.md:74-79 (how to run tests) and PENJELASAN-KODE.md:37-96 file-by-file explanation"},
+    "Q7": {"result": "yes", "evidence": "docs/PENJELASAN-KODE.md:116-122 'Batasan yang perlu diakui': live client not implemented, login limiter per process, Rantai kabar sample, no HTTPS hosting; also README.md:111"}
+  },
+  "unlisted": ["README.md:19 / PENJELASAN-KODE.md:118: app runs on simulated data only; live MAGMA client not implemented (honestly disclosed; API usage is another aspect)", "D6 source given as a blanket statement (KOMPONEN.md:5) not a per-row column: juror may want to confirm D6=no"],
+  "flags": [],
+  "notes": ["AI disclosure present at docs/PENJELASAN-KODE.md:150-152 (D7 held)", "No demo login in docs: seed-demo prints random PIN to terminal (README.md:68)"]
+}

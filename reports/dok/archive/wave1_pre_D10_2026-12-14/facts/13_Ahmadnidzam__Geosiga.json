@@ -1,0 +1,96 @@
+{
+  "team": "Jos.js",
+  "folder": "13_Ahmadnidzam__Geosiga",
+  "row_original": 13,
+  "live_row": 13,
+  "source_url": "https://github.com/Ahmadnidzam/Geosiga",
+  "commit": "5bda8e5 2026-12-13 18:44:49 +0700",
+  "parts": [
+    {"path": "server", "stack": "Laravel 13 / PHP + Vite/Tailwind assets", "role": "backend", "runtime": true},
+    {"path": "mobile", "stack": "Flutter (Android)", "role": "mobile", "runtime": true},
+    {"path": "mobile/packages/geosiga_map", "stack": "Flutter library (path dependency of mobile)", "role": "other", "runtime": false},
+    {"path": "tools", "stack": "Python asset/tone generators", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 69},
+    {"path": "docs/deskripsi-aplikasi.md", "kind": "md", "lines_or_pages": 74},
+    {"path": "docs/cara-kerja.md", "kind": "md", "lines_or_pages": 87},
+    {"path": "docs/instalasi-dan-penggunaan.md", "kind": "md", "lines_or_pages": 99},
+    {"path": "docs/pemanfaatan-api-magma.md", "kind": "md", "lines_or_pages": 40},
+    {"path": "docs/komponen-dan-lisensi.md", "kind": "md", "lines_or_pages": 87},
+    {"path": "docs/keamanan.md", "kind": "md", "lines_or_pages": 35},
+    {"path": "docs/pengungkapan-ai.md", "kind": "md", "lines_or_pages": 29},
+    {"path": "server/README.md", "kind": "readme", "lines_or_pages": 6},
+    {"path": "mobile/README.md", "kind": "readme", "lines_or_pages": 6},
+    {"path": "mobile/packages/geosiga_map/README.md", "kind": "readme", "lines_or_pages": 4},
+    {"path": "mobile/assets/kebijakan-privasi.md", "kind": "md", "lines_or_pages": 69},
+    {"path": "server/.env.example", "kind": "other", "lines_or_pages": 89}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 14, "target_kind": "video"},
+    {"file": "README.md", "line": 15, "target_kind": "web"},
+    {"file": "README.md", "line": 48, "target_kind": "video"},
+    {"file": "docs/instalasi-dan-penggunaan.md", "line": 26, "target_kind": "web"},
+    {"file": "docs/keamanan.md", "line": 13, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "server", "names": ["MAGMA_APP_ID", "MAGMA_SECRET_KEY", "DB_* (Laravel)", "APP_KEY", "ZAI_API_KEY (optional)", "GEOSIGA_AI_ENABLED (default false)", "FCM_PROJECT_ID (optional)", "FCM_CREDENTIALS (optional)", "SMS_GATEWAY_URL/USERNAME/PASSWORD (optional)", "MAGMA_BASE_URL/MAGMA_TIMEOUT/ZAI_*/BMKG_*/MAGMA_WMS_URL/GEOSIGA_PYTHON (have defaults)"], "template": "server/.env.example (lists all required, pointed to by docs/instalasi-dan-penggunaan.md:38,55-61 and README.md:52)"},
+    {"part": "mobile", "names": ["GEOSIGA_API (dart-define, default http://10.0.2.2:8000, mobile/lib/core/geosiga_api.dart:29)", "GEOSIGA_MODEL_URL (default)", "GEOSIGA_AI_LURING (default)", "GEOSIGA_DEV_LOCATION (dev only)"], "template": "documented at docs/instalasi-dan-penggunaan.md:81,84"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["server/config/magma.php:6-9 (MAGMA_BASE_URL https://vsi.esdm.go.id/data, app id/secret)", "server/app/Services/Magma/MagmaClient.php"]},
+  "direct_runtime_deps": {"count": 20, "manifests": [
+    "server/composer.json require: php, laravel/framework, laravel/tinker (3)",
+    "server/package.json: devDependencies only (build tools) + optional @laravel/multiplex: 0 runtime",
+    "mobile/pubspec.yaml dependencies: flutter, cupertino_icons, flutter_tts, flutter_local_notifications, http, shared_preferences, geolocator, url_launcher, firebase_core, firebase_messaging, timezone, llama_flutter_android, crypto, path_provider, speech_to_text (15; own path package geosiga_map excluded)",
+    "mobile/packages/geosiga_map/pubspec.yaml dependencies: flutter_map, latlong2 (2; flutter already counted)"
+  ]},
+  "component_list": {"path": "docs/komponen-dan-lisensi.md", "entries_complete": 20, "coverage_pct": 100, "fields_present": ["name", "version", "source", "licence"], "note": "Lines 11-23 (server) and 31-48 (Android); pub.dev given as source per line 29. All 20 manifest runtime deps matched with all four fields."},
+  "documented_commands": [
+    {"doc": "docs/instalasi-dan-penggunaan.md:36-39", "command_or_path": "cd server; composer install; cp .env.example .env; php artisan key:generate", "matches_source": true, "evidence": "server/composer.json, server/.env.example exist"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:45", "command_or_path": "php artisan migrate --seed", "matches_source": true, "evidence": "server/database/seeders/DatabaseSeeder.php exists"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:46-47", "command_or_path": "php artisan geosiga:region kabupaten-magelang database/data/kabupaten-magelang.geojson --name --province --volcano", "matches_source": true, "evidence": "server/app/Console/Commands/ImportRegion.php:10-12 signature has slug, geojson, --name, --province, --volcano; server/database/data/kabupaten-magelang.geojson exists"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:48", "command_or_path": "php artisan geosiga:user <email> --name --role=pemda --region", "matches_source": true, "evidence": "server/app/Console/Commands/CreateUser.php:13"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:49-50", "command_or_path": "npm install; npm run build", "matches_source": true, "evidence": "server/package.json scripts.build = vite build"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:66-67", "command_or_path": "php artisan serve; php artisan schedule:work", "matches_source": true, "evidence": "Laravel built-ins; server/routes/console.php holds schedule"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:55-61", "command_or_path": "env names DB_*, MAGMA_APP_ID, MAGMA_SECRET_KEY, GEOSIGA_AI_ENABLED, ZAI_API_KEY, FCM_PROJECT_ID, FCM_CREDENTIALS, SMS_GATEWAY_*", "matches_source": true, "evidence": "server/config/magma.php:7-8, server/config/services.php:32,51-59, server/config/geosiga.php:26, server/.env.example:23-28,67-89"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:77-84", "command_or_path": "cd mobile; flutter pub get; flutter run/build apk --dart-define=GEOSIGA_API=...", "matches_source": true, "evidence": "mobile/pubspec.yaml; mobile/lib/core/geosiga_api.dart:29-30 reads GEOSIGA_API"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:89", "command_or_path": "mobile/android/app/google-services.json", "matches_source": true, "evidence": "file exists"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:94-96", "command_or_path": "php artisan test; flutter analyze && flutter test; cd mobile/packages/geosiga_map && flutter test", "matches_source": true, "evidence": "server/tests/, mobile/test/, mobile/packages/geosiga_map/test/ exist"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:9", "command_or_path": "pengumpulan/geosiga.apk", "matches_source": true, "evidence": "file exists"},
+    {"doc": "docs/cara-kerja.md:40", "command_or_path": "server/config/geosiga.php", "matches_source": true, "evidence": "file exists"},
+    {"doc": "docs/cara-kerja.md:77-87", "command_or_path": "code map paths (Services/Magma, routes/console.php, HazardFetcher, AlertRules, AlertTargeting, HazardMap, Services/Ai, routes/api.php, Controllers/Pemda, mobile/lib/features, mobile/lib/core, packages/geosiga_map, tests)", "matches_source": true, "evidence": "ls: all exist"},
+    {"doc": "docs/pemanfaatan-api-magma.md:32", "command_or_path": "MagmaClient.php, MagmaClientTest.php, PollingBudgetTest.php", "matches_source": true, "evidence": "files exist"},
+    {"doc": "docs/komponen-dan-lisensi.md:59", "command_or_path": "tools/sounds/make_alert_tones.py", "matches_source": true, "evidence": "file exists"},
+    {"doc": "docs/cara-kerja.md:59", "command_or_path": "server/resources/ai/aturan-ai.md", "matches_source": true, "evidence": "file exists"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "docs/deskripsi-aplikasi.md:7 name+summary, :9-17 problem, :27-44 main features; linked from README.md:43"},
+    "D2": {"result": "no", "evidence": "server: docs/instalasi-dan-penggunaan.md:33 tools (PHP 8.4, Composer, Node.js, MySQL/MariaDB), :35-50 install commands, :65-68 run commands; mobile: :74 Flutter/Android SDK/NDK, :76-85 flutter pub get / run / build apk"},
+    "D3": {"result": "no", "evidence": "server required vars (DB_*, APP_KEY via key:generate, MAGMA_APP_ID, MAGMA_SECRET_KEY) named in docs/instalasi-dan-penggunaan.md:55-61 and template server/.env.example:23-28,67-89 pointed to at :38; mobile GEOSIGA_API has default (mobile/lib/core/geosiga_api.dart:29-30) and is documented at :81,84"},
+    "D4": {"result": "no", "evidence": "code calls MAGMA (server/config/magma.php:6-9, MagmaClient.php); docs/pemanfaatan-api-magma.md:9-17 lists MAGMA data used and schedule, :25-30 server-side only via MagmaClient, token reuse; docs/cara-kerja.md:23 phones never call MAGMA"},
+    "D5": {"result": "no", "evidence": "docs/cara-kerja.md:61-69 technology table; :7-27 data flow (MAGMA -> scheduled fetcher -> MySQL -> JSON API -> Android app, FCM, BPBD panel)"},
+    "D6": {"result": "no", "evidence": "docs/komponen-dan-lisensi.md:11-48 lists name, version, licence, source (pub.dev per :29) for all 20/20 direct runtime deps (100%)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "every documented command, artisan signature, script, path and env var name checked against source (see documented_commands); all exist"},
+    "D9": {"result": "no", "evidence": "docs/keamanan.md:9-13 composer audit 'No security vulnerability advisories found.', npm audit 'found 0 vulnerabilities', OSV.dev check of pubspec.lock 0 vulnerabilities"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "docs/cara-kerja.md:7-21 Mermaid flowchart with 12 components (API MAGMA, BMKG, fetcher, MySQL, alert rules, FCM, JSON API, BPBD panel, Android app, offline pack) and arrows"},
+    "Q2": {"result": "no", "evidence": "No method/path list for own API in any doc; docs/cara-kerja.md:82 only points to server/routes/api.php; no OpenAPI file; no auto-docs mentioned"},
+    "Q3": {"result": "no", "evidence": "No server deployment guide: docs/komponen-dan-lisensi.md:74 only says demo host uses Cloudflare Tunnel on a VPS; docs/instalasi-dan-penggunaan.md:84 is a release APK build command, not a server/host deployment; no Dockerfile/compose"},
+    "Q4": {"result": "no", "evidence": "docs/instalasi-dan-penggunaan.md:9-11 install steps, :13-20 menu table (purpose per menu, no steps), :22 one flow (Beranda -> Simulasi -> skenario); fewer than 3 step-by-step feature flows and no captioned screenshots. Borderline."},
+    "Q5": {"result": "yes", "evidence": "docs/pemanfaatan-api-magma.md:25 credentials/calls server-side only, :26 token stored and reused, :27 one login slot per hour, :29 stop on Retry-After (rate limit), :30 cache (DB, zone tiles 24 h); README.md:67-69 attribution 'MAGMA Indonesia, PVMBG' and not-official-warning disclaimer"},
+    "Q6": {"result": "yes", "evidence": "structure map docs/cara-kerja.md:73-87 (what each folder/file does); developer note docs/instalasi-dan-penggunaan.md:91-97 how to run tests and flutter analyze"},
+    "Q7": {"result": "no", "evidence": "No limitations/known-issues/troubleshooting section. docs/deskripsi-aplikasi.md:66-74 'Cakupan dan pengembangan lanjutan' gives one concrete limit (demo region Magelang only, :68) followed by roadmap; scattered cautions (instalasi :7 RAM need, :63 fill MAGMA creds before scheduler, :70 one scheduler per credential) are not a section. Borderline."}
+  },
+  "unlisted": [
+    "Server dispatches queued jobs (server/app/Jobs/SendAlertPush.php:16, BuildArea.php:12; dispatched at server/app/Models/HazardAlert.php:67-68, AreaPack.php:62) with QUEUE_CONNECTION=database (server/.env.example:38), but the run steps (docs/instalasi-dan-penggunaan.md:65-68) do not mention a queue worker (php artisan queue:work); push and area builds would not run from the documented steps. Not D2 as written (install and run commands are given).",
+    "Docs example account admin@contoh.test (docs/instalasi-dan-penggunaan.md:48) is a placeholder with a generated password, not a demo login."
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "AI-assistant file mobile/assets/ai/aturan-ai.md and server/resources/ai/aturan-ai.md are in-app LLM prompt rules, not counted as documentation for any item.",
+    "docs/pengungkapan-ai.md discloses AI tools (D7 held, not scored).",
+    "Implementasi facts used only as a map of parts."
+  ]
+}

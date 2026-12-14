@@ -1,0 +1,83 @@
+{
+  "team": "Siap Siaga ICT",
+  "folder": "98_faridannas1196__siap-siaga",
+  "row_original": 98,
+  "live_row": 97,
+  "commit": "f5856e4 2026-12-13 20:21:40 +0700",
+  "parts": [
+    {"path": "Backend", "stack": "Node.js Express + MySQL", "role": "backend", "runtime": true},
+    {"path": "Frontend", "stack": "React + Vite + Tailwind", "role": "frontend", "runtime": true},
+    {"path": "Chatbot", "stack": "Next.js 16 (local TF-IDF chatbot)", "role": "other", "runtime": true},
+    {"path": "ChatbotLokal", "stack": "Python Streamlit + Ollama", "role": "other", "runtime": false},
+    {"path": "server.js (repo root)", "stack": "Node.js Express legacy prototype", "role": "backend", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "Chatbot/README.md", "kind": "readme", "lines_or_pages": 105},
+    {"path": "system-architecture.png", "kind": "image", "lines_or_pages": 1},
+    {"path": "Frontend/README.md", "kind": "readme", "lines_or_pages": 16, "note": "unmodified Vite template README: not team documentation"},
+    {"path": "Chatbot/CLAUDE.md, Chatbot/AGENTS.md", "kind": "other", "lines_or_pages": 0, "note": "AI-assistant files: not documentation"}
+  ],
+  "outside_links": [],
+  "env_vars_used": {"per_part": [
+    {"part": "Backend", "names": ["JWT_SECRET", "GNEWS_API_KEY", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "EMAIL_USER", "EMAIL_PASS", "DB_HOST/DB_USER/DB_PASSWORD/DB_NAME/DB_PORT (defaults)", "PORT (default 5000)", "EMAIL_FROM_NAME, FRONTEND_URL, NEWS_EMAIL_INTERVAL_MINUTES (defaults)"], "template": ".env.example (root; Backend/config/env.js:5-6 loads ../.env and ../../.env). SUPABASE_URL/KEY only in Backend/config/supabase.js which nothing imports."},
+    {"part": "Frontend", "names": ["VITE_API_URL (default)", "VITE_CHATBOT_URL (default)"], "template": ".env.example via vite.config.js:8 envDir '..'"},
+    {"part": "Chatbot", "names": ["BACKEND_URL (default)", "NEXT_PUBLIC_BACKEND_URL (default)", "ALLOWED_ORIGINS (default)"], "template": ".env.example via next.config.ts:8 loadEnvConfig(..)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["Backend/services/magmaService.js:4 API_ROOT https://vsi.esdm.go.id/data", "Backend/services/magmaService.js:72 /data/api/login/stakeholder", "Backend/services/magmaService.js:63-64 MAGMA_APP_ID/MAGMA_SECRET_KEY"]},
+  "direct_runtime_deps": {"count": 24, "manifests": ["Backend/package.json dependencies: 11", "Chatbot/package.json dependencies: 5", "Frontend/package.json dependencies: 8", "(not counted: root package.json 17 deps for the unwired legacy server.js; ChatbotLokal/requirements.txt 2, requirements.txt 4)"]},
+  "component_list": {"path": "", "entries_complete": 0, "coverage_pct": 0, "fields_present": []},
+  "documented_commands": [
+    {"doc": "Chatbot/README.md:43", "command_or_path": "cp .env.example .env (repo root)", "matches_source": true, "evidence": ".env.example exists at repo root; 'root folder siapsiaga' folder-name wording is UNLISTED"},
+    {"doc": "Chatbot/README.md:60-62", "command_or_path": "cd Backend; npm install; npm run dev", "matches_source": true, "evidence": "Backend/package.json scripts.dev = nodemon server.js; nodemon in devDependencies (line 29)"},
+    {"doc": "Chatbot/README.md:65-67", "command_or_path": "cd Chatbot; npm install; npm run dev", "matches_source": true, "evidence": "Chatbot/package.json scripts.dev = next dev -p 3000"},
+    {"doc": "Chatbot/README.md:70-72", "command_or_path": "cd Frontend; npm install; npm run dev", "matches_source": true, "evidence": "Frontend/package.json scripts.dev = vite"},
+    {"doc": "Chatbot/README.md:50-52", "command_or_path": "BACKEND_URL, NEXT_PUBLIC_BACKEND_URL, ALLOWED_ORIGINS", "matches_source": true, "evidence": "Chatbot/lib/auth.ts:12, Chatbot/app/page.tsx:8, Chatbot/app/api/chat/route.ts:13"},
+    {"doc": "Chatbot/README.md:54", "command_or_path": "VITE_CHATBOT_URL", "matches_source": true, "evidence": "Frontend/src/config.js:3"},
+    {"doc": "Chatbot/README.md:97", "command_or_path": "lib/siagaAI/knowledge.ts (edit to add intents)", "matches_source": true, "evidence": "Chatbot/lib/siagaAI/knowledge.ts exists"},
+    {"doc": "Chatbot/README.md:32", "command_or_path": "Frontend/src/components/ChatbotPopup.jsx", "matches_source": true, "evidence": "file exists; ChatbotPopup.jsx:67 fetch(`${CHATBOT_URL}/api/chat`)"}
+  ],
+  "claims_checked": [
+    {"doc": "Chatbot/README.md:9-30", "kind": "structure", "claim": "Chatbot file tree (app/api/chat/route.ts, layout, page, globals.css, components x3, lib/siagaAI x3, lib/auth.ts, lib/session.ts)", "matches_source": true, "evidence": "find Chatbot: all listed files exist"},
+    {"doc": "Chatbot/README.md:62", "kind": "port", "claim": "Backend 5000", "matches_source": true, "evidence": "Backend/server.js:21 PORT || 5000"},
+    {"doc": "Chatbot/README.md:67", "kind": "port", "claim": "Chatbot 3000", "matches_source": true, "evidence": "Chatbot/package.json dev: next dev -p 3000"},
+    {"doc": "Chatbot/README.md:72", "kind": "port", "claim": "Frontend 5173", "matches_source": true, "evidence": "Vite default; vite.config.js sets no port"},
+    {"doc": "Chatbot/README.md:50,52", "kind": "other", "claim": "defaults BACKEND_URL localhost:5000, ALLOWED_ORIGINS localhost:5173", "matches_source": true, "evidence": "Chatbot/lib/auth.ts:12; route.ts:13"},
+    {"doc": "Chatbot/README.md:6-7", "kind": "endpoint", "claim": "Backend /api/bmkg/earthquake and GET /api/auth/me", "matches_source": true, "evidence": "Backend/routes/bmkgRoutes.js:9; Backend/routes/authRoutes.js:19"},
+    {"doc": "Chatbot/README.md:104", "kind": "count", "claim": "max 20 messages, 4000 chars", "matches_source": true, "evidence": "Chatbot/app/api/chat/route.ts:9-10"},
+    {"doc": "Chatbot/README.md:36", "kind": "version", "claim": "Node.js 20+", "matches_source": true, "evidence": "no engines field; Next ^16.3.6 needs Node >=20"},
+    {"doc": "system-architecture.png (SiagaBot Chatbot box: 'Next.js · Anthropic SDK', external 'Anthropic Claude API')", "kind": "other", "claim": "Chatbot uses Anthropic SDK / Claude API", "matches_source": false, "evidence": "Chatbot/package.json dependencies are next, react, react-dom, react-markdown, remark-gfm only; grep -i anthropic in Chatbot code: none; Chatbot/README.md:5-6 says local NLP engine 'tanpa API AI eksternal', 'tidak butuh API key' (two team docs contradict, and the diagram contradicts the code)"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "yes", "evidence": "No README at repo root; the only team text doc, Chatbot/README.md:1-7, describes the chatbot sub-component only. The app Siap Siaga (disaster map, citizen reports, alerts, news, admin, MAGMA volcano data) has no written description of the problem it solves or its main features; Frontend/README.md is the unmodified Vite template. The architecture image lists modules but states no problem."},
+    "D2": {"result": "no", "evidence": "Chatbot/README.md:36 Node.js 20+; :58-73 npm install + npm run dev for Backend, Chatbot and Frontend (all scripts exist). ChatbotLokal (Streamlit) and root server.js are not wired into the app (not runtime parts). MySQL server/schema not mentioned: recorded UNLISTED."},
+    "D3": {"result": "no", "evidence": "Chatbot/README.md:40-44 points to root .env.example for Backend, Frontend and Chatbot; all required vars without default (JWT_SECRET, GNEWS_API_KEY, MAGMA_APP_ID, MAGMA_SECRET_KEY, EMAIL_USER, EMAIL_PASS) are listed in .env.example:6,14-15,19,21-22. SUPABASE_* only in unused Backend/config/supabase.js."},
+    "D4": {"result": "yes", "evidence": "Code calls MAGMA (Backend/services/magmaService.js:4,72). Docs never explain which MAGMA data/endpoints are used or the token flow; only Chatbot/README.md:95 says the bot redirects users to MAGMA Indonesia. Diagram has no MAGMA box."},
+    "D5": {"result": "no", "evidence": "Chatbot/README.md:5-7,32,59-72 names Next.js/React/Tailwind, Express backend, Vite frontend and how they connect (popup -> /api/chat -> verify token at backend, BMKG via backend); system-architecture.png shows Web Client -> Backend REST API -> MySQL and externals."},
+    "D6": {"result": "yes", "evidence": "No component list in any doc: 0 of 24 direct runtime deps (Backend 11, Chatbot 5, Frontend 8) listed with name/version/source/licence (0%)."},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All documented commands, paths and env var names exist (see documented_commands)."},
+    "D9": {"result": "yes", "evidence": "No dependency scan result in Chatbot/README.md (grep audit/osv/snyk/trivy/vulnerab: none) or anywhere else."},
+    "D10": {"result": "yes", "evidence": "system-architecture.png SiagaBot Chatbot box 'Next.js · Anthropic SDK' and external 'Anthropic Claude API' contradict Chatbot/package.json dependencies (no Anthropic SDK; no anthropic reference in Chatbot code) and Chatbot/README.md:5-6 ('mesin NLP lokal, tanpa API AI eksternal', 'tidak butuh API key'). README claims themselves all matched."},
+    "D11": {"result": "no", "evidence": "No placeholders/TODOs in Chatbot/README.md; relative links ../Frontend/src/components/ChatbotPopup.jsx and lib/siagaAI/knowledge.ts exist."}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "system-architecture.png (opened): Users -> Web Client (React/Vite) -> Backend REST API (Express) -> MySQL, BMKG, GNews, Gmail; Chatbot verify token -> Backend; arrows labelled REST+JWT, /api/chat, SQL. Note: the image is a standalone doc at repo root, not referenced from a text doc (no root README)."},
+    "Q2": {"result": "no", "evidence": "Own endpoints only mentioned in passing (Chatbot/README.md:6-7 /api/bmkg/earthquake, GET /api/auth/me) with no parameters or example response; no OpenAPI."},
+    "Q3": {"result": "no", "evidence": "Only Chatbot/README.md:105 'for production replace localhost URLs and add domain to ALLOWED_ORIGINS'; no platform or build/deploy steps."},
+    "Q4": {"result": "no", "evidence": "Chatbot/README.md:75-84 covers one feature (chat) with example prompts; no flow for 3 features, no screenshots."},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "Structure map with roles Chatbot/README.md:9-30; developer note how to add knowledge intents Chatbot/README.md:97."},
+    "Q7": {"result": "yes", "evidence": "Chatbot/README.md:100 Keterbatasan: answers only what is in the knowledge base, and does not rephrase sentences; :104 history max 20 messages/4000 chars, not stored in DB."}
+  },
+  "unlisted": [
+    "MySQL server requirement and database schema not documented; no .sql schema in repo (Backend/config/db.js:4-9 needs DB siap_siaga).",
+    "ChatbotLokal (Streamlit/Ollama) and root server.js/createUser.js/split.js/patch_app.js undocumented; diagram 'AI Flood Detection Express · Python · ONNX' refers to the legacy root parts.",
+    "Docs speak of 'root folder siapsiaga' while repo is siap-siaga (folder-name wording).",
+    "Frontend/README.md is the unmodified Vite template."
+  ],
+  "flags": [],
+  "notes": [
+    "Borderline for hand-check: D1 (only chatbot sub-component described), Q1 and D10 both rest on the unreferenced system-architecture.png. Without the image (Q1 no, D10 no) the score is unchanged: 5+2-4 = 3."
+  ]
+}

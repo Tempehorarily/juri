@@ -1,0 +1,48 @@
+{
+  "team": "Trio Unyu",
+  "folder": "43_phineasoy__Siaga-Geologi-MAGMA-API",
+  "row_original": 43,
+  "live_row": 42,
+  "commit": "ec4bd3b 2026-12-13 21:57:03 +0700",
+  "parts": [
+    {"path": "index.html + script.js + style.css; index1.html + index1.js + index1.css", "stack": "static HTML/JS", "role": "frontend", "runtime": true},
+    {"path": "server.js", "stack": "Node.js + Express 5", "role": "backend", "runtime": true}
+  ],
+  "doc_files": [],
+  "outside_links": [],
+  "env_vars_used": {"per_part": [
+    {"part": "server.js", "names": [], "template": "none; server.js reads no process.env (port 3000 hard-coded at server.js:58)"},
+    {"part": "frontend", "names": [], "template": "none; static JS, config in script.js:4 and apaaja.json"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["script.js:4 API_BASES includes https://vsi.esdm.go.id/data/api/v2 (MAGMA VSI data API) used by fetch at script.js:51", "apaaja.json:17 base https://vsi.esdm.go.id/data/api/v2 with paths /volcano/var, /ground-movement, /volcano/vona, /earthquake-tsunami", "*_node.js files are JSON snapshots of MAGMA responses served by server.js:8-20"]},
+  "direct_runtime_deps": {"count": 1, "manifests": ["package.json:13-15 dependencies: express ^5.3.0 (server.js also requires cors at server.js:7, optional, not in manifest)"]},
+  "component_list": {"path": "", "entries_complete": 0, "coverage_pct": 0, "fields_present": []},
+  "documented_commands": [],
+  "claims_checked": [],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "yes", "evidence": "No documentation file in the repo: find for *.md/*.txt/*.pdf/*.yaml/*.yml returns nothing; only package.json (description empty, package.json:4), package-lock.json, apaaja.json (app config). App name, problem and features are not written anywhere in docs."},
+    "D2": {"result": "yes", "evidence": "No README or guide. Only a code comment at server.js:1-3 ('npm install express cors lalu node server.js'); code comments are not documentation. No install/run steps for server.js or the static frontend."},
+    "D3": {"result": "N/A", "evidence": "No part reads environment variables: server.js has no process.env (port fixed at server.js:58); frontend is static JS with config in script.js:4 and apaaja.json."},
+    "D4": {"result": "yes", "evidence": "Code uses MAGMA data (script.js:4 and :51 fetch from https://vsi.esdm.go.id/data/api/v2; apaaja.json:17-23), but no documentation explains which MAGMA data/endpoints are used or how they reach the app."},
+    "D5": {"result": "yes", "evidence": "No documentation describing stack or how frontend, server.js (/api/* routes serving *_node.js snapshots) and MAGMA connect."},
+    "D6": {"result": "yes", "evidence": "No component list in any doc; 0 of 1 direct runtime dependency (express, package.json:14) listed with name, version, source, licence (0%)."},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "No documentation, so no documented command/path to check (server.js:1-3 is a code comment, not docs)."},
+    "D9": {"result": "yes", "evidence": "No dependency scan result in any doc (no docs at all)."},
+    "D10": {"result": "no", "evidence": "No reader-facing documentation, so no factual claims to check."},
+    "D11": {"result": "no", "evidence": "No reader-facing documentation, so no placeholders or broken in-repo links."}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "No diagram image or Mermaid/ASCII diagram; no docs."},
+    "Q2": {"result": "no", "evidence": "Own routes exist (server.js:35-47 /api/gunung etc.) but no API reference doc or OpenAPI file."},
+    "Q3": {"result": "no", "evidence": "No deployment guide; no Dockerfile or deploy config."},
+    "Q4": {"result": "no", "evidence": "No usage guide in docs. index.html:92 has in-app help text, which is UI content, not repo documentation."},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "No structure map or developer notes."},
+    "Q7": {"result": "no", "evidence": "No limitations/troubleshooting section."}
+  },
+  "unlisted": ["server.js:1-3 code comment gives run hint 'npm install express cors' then 'node server.js'; cors is not in package.json dependencies (code comment, not docs, so not D8)", "package.json:5 main points to daftarkabkota_node.js (a data file), name 'coba2'"],
+  "flags": [],
+  "notes": ["Repo has no README or any documentation file; scored with every missing required content item (D1, D2, D4, D5, D6, D9). D3 N/A because no config is read.", "Implementasi facts used only as a map of parts."]
+}

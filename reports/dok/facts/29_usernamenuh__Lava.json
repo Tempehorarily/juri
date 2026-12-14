@@ -1,0 +1,94 @@
+{
+  "team": "Do'a Ibu Luar Biasa", "folder": "29_usernamenuh__Lava", "row_original": 29, "live_row": 28,
+  "commit": "8ba55cd 2026-12-13 22:28:10 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python 3.11 FastAPI + PostgreSQL", "role": "backend", "runtime": true},
+    {"path": "frontend", "stack": "React 19 + Vite + TS, served by Nginx", "role": "frontend", "runtime": true},
+    {"path": "docker-compose.yml", "stack": "compose: postgres x2, redis, evolution-api v2.3.7, backend, frontend", "role": "other", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 357},
+    {"path": "backend/README.md", "kind": "readme", "lines_or_pages": 184},
+    {"path": "frontend/README.md", "kind": "readme", "lines_or_pages": 132},
+    {"path": "docs/CARA_MENJALANKAN.md", "kind": "md", "lines_or_pages": 139},
+    {"path": "docs/DEPLOY_RAILWAY.md", "kind": "md", "lines_or_pages": 106},
+    {"path": "docs/SECURITY.md", "kind": "md", "lines_or_pages": 236},
+    {"path": "docs/USER_GUIDE.md", "kind": "md", "lines_or_pages": 177},
+    {"path": "docs/PANDUAN_GROQ.md", "kind": "md", "lines_or_pages": 69},
+    {"path": "docs/BAHASA_DAERAH.md", "kind": "md", "lines_or_pages": 59},
+    {"path": "docs/Hak-Ekonomi/Inventaris_Komponen_Pihak_Ketiga_LAVA.csv", "kind": "other", "lines_or_pages": 619},
+    {"path": "docs/Alur Sistem Keseluruhan.png", "kind": "image", "lines_or_pages": 1},
+    {"path": "docs/flowcharts/*.png (4)", "kind": "image", "lines_or_pages": 4},
+    {"path": "docs/Img/* (24 screenshots + 1 mp4)", "kind": "image", "lines_or_pages": 25},
+    {"path": "docs/LAVA_Pitch_Deck_Hackathon_2026.pdf", "kind": "pdf", "lines_or_pages": 0}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 16, "target_kind": "video"},
+    {"file": "README.md", "line": 17, "target_kind": "video"},
+    {"file": "README.md", "line": 24, "target_kind": "gdocs"},
+    {"file": "README.md", "line": 36, "target_kind": "gdocs"},
+    {"file": "README.md", "line": 113, "target_kind": "gdocs"},
+    {"file": "README.md", "line": 251, "target_kind": "gdocs"},
+    {"file": "README.md", "line": 346, "target_kind": "gdocs"},
+    {"file": "docs/CARA_MENJALANKAN.md", "line": 92, "target_kind": "gdocs"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["BASE_URL","APP_ID","SECRET_KEY","DATABASE_URL","SYNC_DATABASE_URL","GROQ_API_KEY","GEMINI_API_KEY","OPENROUTER_API_KEY","EVOLUTION_API_KEY","EVOLUTION_INSTANCE","WEBHOOK_SECRET","MS_KEY","JWT_SECRET_KEY","DEFAULT_ADMIN_EMAIL","DEFAULT_ADMIN_PASSWORD","PUBLIC_DASHBOARD_URL","CORS_ALLOW_ORIGINS","+ ~40 with defaults"], "template": "backend/.env.example (lists all keys of backend/core/config.py:22-118)"},
+    {"part": "compose root", "names": ["LAVA_FRONTEND_PORT","POSTGRES_USER","POSTGRES_PASSWORD","POSTGRES_DB","EVOLUTION_API_KEY","EVOLUTION_INSTANCE","EVOLUTION_DB_PASSWORD"], "template": ".env.example"},
+    {"part": "frontend", "names": ["LAVA_BACKEND_URL (dev proxy, default)","LAVA_BACKEND_HOST/PORT (Dockerfile defaults)","LAVA_E2E_* (tests)"], "template": "frontend/.env.example"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/core/config.py:30 BASE_URL default https://vsi.esdm.go.id/data", "backend/services/magma_client.py", "backend/services/magma_auth.py"]},
+  "direct_runtime_deps": {"count": 45, "manifests": ["frontend/package.json dependencies: 24", "backend/requirements.txt: 21 runtime (pytest, pytest-asyncio excluded as test tools; pydantic[email] same package as pydantic)"]},
+  "component_list": {"path": "docs/Hak-Ekonomi/Inventaris_Komponen_Pihak_Ketiga_LAVA.csv (+ README.md:261-296)", "entries_complete": 45, "coverage_pct": 100, "fields_present": ["name","version","source (npmjs/pypi URL)","licence"]},
+  "documented_commands": [
+    {"doc": "docs/CARA_MENJALANKAN.md:17-18", "command_or_path": "cp .env.example .env; cp backend/.env.example backend/.env", "matches_source": true, "evidence": "both templates tracked"},
+    {"doc": "docs/CARA_MENJALANKAN.md:31-35", "command_or_path": "docker compose config/build/up/ps; curl localhost:8005/health", "matches_source": true, "evidence": "docker-compose.yml:47 port 8005:8000; backend/main.py:109 /health"},
+    {"doc": "docs/CARA_MENJALANKAN.md:79", "command_or_path": "docker compose run --rm --no-deps lava-backend python -m pytest -q", "matches_source": true, "evidence": "service lava-backend; pytest in requirements.txt:23; tests not in backend/.dockerignore"},
+    {"doc": "docs/CARA_MENJALANKAN.md:85-89; frontend/README.md:209-211,292-304", "command_or_path": "npm ci; npm run lint/typecheck/test/build/dev/test:e2e; npx playwright install", "matches_source": true, "evidence": "frontend/package.json scripts dev,lint,typecheck,test,test:e2e,build"},
+    {"doc": "docs/CARA_MENJALANKAN.md:50; docs/DEPLOY_RAILWAY.md:238", "command_or_path": "POST /api/v1/admin/whatsapp/configure-webhook", "matches_source": true, "evidence": "backend/routes/v1/admin.py:426"},
+    {"doc": "docs/CARA_MENJALANKAN.md:134-135", "command_or_path": "docker compose logs lava-backend lava-frontend; GET /api/v1/admin/whatsapp/status", "matches_source": true, "evidence": "compose services; admin.py:421"},
+    {"doc": "docs/BAHASA_DAERAH.md:58", "command_or_path": "backend/scripts/benchmark_regional_languages.py", "matches_source": true, "evidence": "file tracked"},
+    {"doc": "docs/DEPLOY_RAILWAY.md:90", "command_or_path": "uvicorn main:app --host :: --port 8000", "matches_source": true, "evidence": "backend/main.py exists"},
+    {"doc": "docs/PANDUAN_GROQ.md:38-44", "command_or_path": "LLM_PROVIDER, GROQ_* env vars", "matches_source": true, "evidence": "backend/core/config.py:41-52"},
+    {"doc": "frontend/README.md:214,307-309", "command_or_path": "LAVA_BACKEND_URL, LAVA_E2E_EMAIL/PASSWORD/BASE_URL, LAVA_FRONTEND_PORT", "matches_source": true, "evidence": "vite.config.ts:8; tests/fixtures/sign-in.ts:6; playwright.config.ts:3; docker-compose.yml:65"},
+    {"doc": "docs/DEPLOY_RAILWAY.md:123-124", "command_or_path": "LAVA_BACKEND_HOST, LAVA_BACKEND_PORT", "matches_source": true, "evidence": "frontend/Dockerfile:11-12; nginx.conf:10"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:264-295; frontend/README.md:247-274; backend/README.md:55-84", "kind": "version", "claim": "component versions (react 19.3.1, vite 7.3.8, fastapi 0.167.0, etc.)", "matches_source": true, "evidence": "all satisfy package.json ranges / requirements.txt lower bounds"},
+    {"doc": "README.md:273,285", "kind": "version", "claim": "Python 3.11; Node 24 docker, min 22.12", "matches_source": true, "evidence": "backend/Dockerfile:1; frontend/Dockerfile:1; package.json engines >=22.12.0"},
+    {"doc": "docs/CARA_MENJALANKAN.md:35-43; frontend/README.md:204,214", "kind": "port", "claim": "8005 backend, 5175 dashboard, 8085 Evolution, 5435 Postgres", "matches_source": true, "evidence": "docker-compose.yml:11,45,65,106; vite.config.ts:14,10"},
+    {"doc": "docs/DEPLOY_RAILWAY.md:17-22", "kind": "port", "claim": "backend 8000, frontend 8080, evolution 8080", "matches_source": true, "evidence": "backend/Dockerfile:14; frontend/Dockerfile:20"},
+    {"doc": "backend/README.md:137-153", "kind": "endpoint", "claim": "own endpoint table", "matches_source": false, "evidence": "backend/README.md:152 'PUT .../status' (documents/{doc_id}/status) — no such route; actual PUT /documents/{doc_id}/toggle at backend/routes/v1/admin.py:692 (frontend client.ts:319 uses /toggle). Line 149 'GET /api/v1/auth/whatsapp-verify' omits {token} (auth.py:147) — abbreviation, not counted separately"},
+    {"doc": "backend/README.md:90-96; frontend/README.md:278-283", "kind": "structure", "claim": "folder maps", "matches_source": true, "evidence": "all listed paths exist (git ls-files)"},
+    {"doc": "README.md:343; docs/DEPLOY_RAILWAY.md", "kind": "platform", "claim": "Railway", "matches_source": true, "evidence": ".railwayignore; consistent across docs"},
+    {"doc": "README.md:309 vs docs/SECURITY.md:235-236", "kind": "count", "claim": "README: 159/159 backend, 13/13 frontend tests; SECURITY: 157 backend, 12/12 frontend", "matches_source": false, "evidence": "two team docs contradict; frontend/tests/integration/api.test.tsx has 13 test cases, so SECURITY.md:236 '12/12' contradicts source"},
+    {"doc": "docs/BAHASA_DAERAH.md:5", "kind": "count", "claim": "13 regional languages", "matches_source": true, "evidence": "consistent across README/USER_GUIDE; not contradicted"},
+    {"doc": "README.md:302; docs/SECURITY.md:13", "kind": "count", "claim": "110 tracked files (scan dated 12 Dec)", "matches_source": true, "evidence": "now 185 tracked files, but statement is a dated scan result; not counted"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-3 name+description; :20-42 problem; :44-55 feature table"},
+    "D2": {"result": "no", "evidence": "docs/CARA_MENJALANKAN.md:7 Docker Compose v2.24, :17-18 config, :31-35 build/up for all services; frontend/README.md:204-212 Node 22.12 + npm ci/npm run dev; README.md:246-248 points to it"},
+    "D3": {"result": "no", "evidence": "backend/.env.example lists every key read in backend/core/config.py:22-118; .env.example root and frontend/.env.example; docs point to them: docs/CARA_MENJALANKAN.md:17-24, backend/README.md:116-129"},
+    "D4": {"result": "no", "evidence": "README.md:218-234 MAGMA data used (status, VAR, VEN, VONA, gempa, gerakan tanah, hazard by location) via backend with cache; docs/SECURITY.md:31 server-side token login"},
+    "D5": {"result": "no", "evidence": "README.md:257-296 stack table; backend/README.md:20-24 flow Evolution API -> FastAPI -> AgentRouter -> MAGMA client -> Evolution; frontend/README.md:222-225 frontend->backend; DEPLOY_RAILWAY.md hosting"},
+    "D6": {"result": "no", "evidence": "docs/Hak-Ekonomi/Inventaris_Komponen_Pihak_Ketiga_LAVA.csv has name, version, licence, source URL for all 45 direct runtime deps (24 npm + 21 Python) = 100%; also README.md:261-296"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "all documented commands, scripts, files and env vars exist (see documented_commands)"},
+    "D9": {"result": "no", "evidence": "README.md:306-308 and docs/SECURITY.md:178-223 pip-audit and npm audit results (0 vulnerabilities) with commands"},
+    "D10": {"result": "yes", "evidence": "backend/README.md:152 documents 'PUT .../status' for documents, but the route is PUT /api/v1/admin/documents/{doc_id}/toggle (backend/routes/v1/admin.py:692); also README.md:309 (159 backend / 13 frontend tests) contradicts docs/SECURITY.md:235-236 (157 / 12), and frontend/tests/integration/api.test.tsx has 13 cases"},
+    "D11": {"result": "no", "evidence": "all relative links/images in 9 md docs resolve (scripted check); no TODO/TBD/placeholder in reader text; <ISI_...> values are fill-ins"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:75 -> docs/Alur Sistem Keseluruhan.png opened: data-flow diagram WhatsApp Gateway/Backend -> MAGMA API data fetch -> WhatsApp reply, location registration, scheduled alert monitor, admin dashboard; plus 4 per-feature flowcharts docs/flowcharts/"},
+    "Q2": {"result": "yes", "evidence": "backend/README.md:131-153 own endpoint table (method+path) with example request body :159-167; Swagger UI /docs mentioned :133; docs/SECURITY.md:163-172 auth matrix"},
+    "Q3": {"result": "yes", "evidence": "docs/DEPLOY_RAILWAY.md:1-106 Railway services, root dirs, start command :86-90, production env vars :94-113, verification steps"},
+    "Q4": {"result": "yes", "evidence": "docs/USER_GUIDE.md:11-177 captioned screenshots of 10 web screens and 9 WhatsApp flows; README.md:111-216"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map backend/README.md:86-96 (and frontend/README.md:276-283); developer note: running tests backend/README.md:171-175, frontend/README.md:287-309"},
+    "Q7": {"result": "yes", "evidence": "docs/CARA_MENJALANKAN.md:131-137 troubleshooting (dashboard port clash, WhatsApp not replying, MAGMA data missing, model override); frontend/README.md:311-316; BAHASA_DAERAH.md:14-19 known limits per language"}
+  },
+  "unlisted": ["README.md:244 recommends installing via an AI coding agent following AGENTS.md (AI-assistant file, not counted as docs); manual route also documented", "README.md:302 / SECURITY.md:13 '110 tracked files' vs 185 now (dated scan statement, not counted)"],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": ["Implementasi facts used only as a map of parts.", "D10 counts once although two separate inaccuracies were found."]
+}

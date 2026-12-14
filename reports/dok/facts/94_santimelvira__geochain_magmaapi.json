@@ -1,0 +1,93 @@
+{
+  "team": "Berikan Nama Tim",
+  "folder": "94_santimelvira__geochain_magmaapi",
+  "row_original": 94,
+  "live_row": 93,
+  "commit": "c7897e7 2026-12-13 20:11:18 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Node/TypeScript, Express 5, pg (Supabase PostgreSQL), Vercel serverless", "role": "backend", "runtime": true},
+    {"path": "frontend", "stack": "Next.js 16, React 19, Leaflet", "role": "frontend", "runtime": true},
+    {"path": "scripts", "stack": "Node helper scripts (dev-all, verify-all, audit, sync-contracts)", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 54},
+    {"path": "docs/panduan-deploy-supabase-vercel.md", "kind": "md", "lines_or_pages": 108},
+    {"path": "backend/.env.example", "kind": "other", "lines_or_pages": 48},
+    {"path": "frontend/.env.example", "kind": "other", "lines_or_pages": 7}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 30, "target_kind": "web"},
+    {"file": "docs/panduan-deploy-supabase-vercel.md", "line": 32, "target_kind": "web"},
+    {"file": "docs/panduan-deploy-supabase-vercel.md", "line": 51, "target_kind": "web"},
+    {"file": "docs/panduan-deploy-supabase-vercel.md", "line": 83, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["PORT", "DATABASE_URL", "TRUST_PROXY", "RATE_LIMIT_MAX_PER_MINUTE", "FRONTEND_ORIGIN", "MAGMA_API_BASE_URL", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_CACHE_TTL_SECONDS", "ORS_API_KEY", "ORS_BASE_URL", "OVERPASS_API_URL", "OPEN_METEO_API_URL", "AUTH_SESSION_SECRET", "REVIEWER_TOKEN", "OFFICER_DEMO_EMAIL", "OFFICER_DEMO_PASSWORD", "VERIFIER_DEMO_EMAIL", "VERIFIER_DEMO_PASSWORD", "AGENCY_DISPATCH_WEBHOOK_URL", "REPORT_STORE_FILE (has default)", "NODE_ENV"], "template": "backend/.env.example (all except REPORT_STORE_FILE, which defaults to .cache/road_reports_v6.json at reportStore.ts:27)"},
+    {"part": "frontend", "names": ["BACKEND_INTERNAL_URL (default http://localhost:4000, next.config.ts:4, proxy.ts:14)"], "template": "frontend/.env.example"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/src/services/magmaService.ts:115 login/stakeholder", "backend/src/services/magmaService.ts:397-401 /api/v2/volcano, earthquake-tsunami, ground-movement", "backend/src/config/env.ts:38 base URL vsi.esdm.go.id/data"]},
+  "direct_runtime_deps": {"count": 10, "manifests": ["backend/package.json dependencies: @turf/turf, dotenv, express, pg, zod (5)", "frontend/package.json dependencies: leaflet, lucide-react, next, react, react-dom (5)"]},
+  "component_list": {"path": "none (only docs/panduan-deploy-supabase-vercel.md:25 names pg with MIT licence, no version/source)", "entries_complete": 0, "coverage_pct": 0, "fields_present": []},
+  "documented_commands": [
+    {"doc": "README.md:34", "command_or_path": "npm run install:all", "matches_source": true, "evidence": "package.json:16"},
+    {"doc": "README.md:37", "command_or_path": "cp backend/.env.example backend/.env", "matches_source": true, "evidence": "backend/.env.example exists"},
+    {"doc": "README.md:38", "command_or_path": "cp frontend/.env.example frontend/.env.local", "matches_source": true, "evidence": "frontend/.env.example exists"},
+    {"doc": "README.md:39", "command_or_path": "MAGMA_APP_ID, MAGMA_SECRET_KEY, AUTH_SESSION_SECRET", "matches_source": true, "evidence": "backend/src/config/env.ts:25,42,43"},
+    {"doc": "README.md:42", "command_or_path": "npm run dev", "matches_source": true, "evidence": "package.json:15 -> scripts/dev-all.mjs exists"},
+    {"doc": "README.md:47", "command_or_path": "cd backend && npm run dev; cd frontend && npm run dev", "matches_source": true, "evidence": "backend/package.json dev, frontend/package.json dev"},
+    {"doc": "README.md:48", "command_or_path": "npm run verify", "matches_source": true, "evidence": "package.json:22 -> scripts/verify-all.mjs"},
+    {"doc": "docs/panduan-deploy-supabase-vercel.md:34", "command_or_path": "backend/supabase/schema.sql", "matches_source": true, "evidence": "file exists"},
+    {"doc": "docs/panduan-deploy-supabase-vercel.md:55", "command_or_path": "backend/api/index.ts, backend/vercel.json", "matches_source": true, "evidence": "both exist"},
+    {"doc": "docs/panduan-deploy-supabase-vercel.md:58-71", "command_or_path": "backend env vars table", "matches_source": true, "evidence": "all names read in backend/src/config/env.ts / postgres.ts"},
+    {"doc": "docs/panduan-deploy-supabase-vercel.md:92", "command_or_path": "BACKEND_INTERNAL_URL", "matches_source": true, "evidence": "frontend/next.config.ts:4"},
+    {"doc": "docs/panduan-deploy-supabase-vercel.md:104-107", "command_or_path": "/api/health, /api/magma, /login, /geotrust/report, /verification, /georoute", "matches_source": true, "evidence": "apiRouter.ts:56,103; frontend/src/app/{login,geotrust/report,verification,georoute} exist"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:41,45", "kind": "port", "claim": "backend :4000, frontend :3000", "matches_source": true, "evidence": "env.ts:6 default 4000; frontend/package.json dev --port 3000"},
+    {"doc": "README.md:26", "kind": "version", "claim": "Node.js >= 20", "matches_source": true, "evidence": "no engines field; nothing contradicts"},
+    {"doc": "docs/panduan-deploy-supabase-vercel.md:13,16", "kind": "version", "claim": "Next.js 16, Express 5", "matches_source": true, "evidence": "frontend next ^16.5.1, backend express ^5.1.0"},
+    {"doc": "docs/panduan-deploy-supabase-vercel.md:7-21", "kind": "platform", "claim": "Vercel frontend + backend, Supabase PostgreSQL", "matches_source": true, "evidence": "backend/vercel.json, next.config.ts rewrite, pg in postgres.ts"},
+    {"doc": "docs/panduan-deploy-supabase-vercel.md:18-19,105", "kind": "other", "claim": "tables geochain_kv_cache/geochain_road_reports; keys magma_bearer_token, magma_hazard_feed_v3", "matches_source": true, "evidence": "schema.sql:8,19; magmaService.ts:32-33"},
+    {"doc": "docs/panduan-deploy-supabase-vercel.md:35", "kind": "count", "claim": "schema.sql 'akan membuat dua tabel'", "matches_source": false, "evidence": "backend/supabase/schema.sql:8,19,44 creates three tables (incl. geochain_aid_dispatches)"},
+    {"doc": "docs/panduan-deploy-supabase-vercel.md:77", "kind": "endpoint", "claim": "/api/health returns status ok and storage postgresql", "matches_source": true, "evidence": "apiRouter.ts:56-62"},
+    {"doc": "docs/panduan-deploy-supabase-vercel.md:45", "kind": "status", "claim": "without DATABASE_URL backend falls back to .cache/ files", "matches_source": true, "evidence": "reportStore.ts:27, postgres.ts:18"},
+    {"doc": "docs/panduan-deploy-supabase-vercel.md:66", "kind": "other", "claim": "MAGMA_CACHE_TTL_SECONDS min 30", "matches_source": true, "evidence": "env.ts:11"},
+    {"doc": "README.md:48", "kind": "other", "claim": "verify runs contract sync, secret scan, npm audit, typecheck, build", "matches_source": true, "evidence": "scripts/verify-all.mjs:17-23"}
+  ],
+  "unfinished": [
+    {"doc": "README.md:9", "kind": "broken-link", "text": "docs/status-proyek.md and docs/kontrak-api-dan-domain.md do not exist"},
+    {"doc": "README.md:15-22", "kind": "broken-link", "text": "8 linked docs (arsitektur.md, logika-gis-dan-verifikasi.md, pengembangan.md, kontrak-api-dan-domain.md, tim-dan-linimasa.md, status-proyek.md, laporan-keamanan-dan-lisensi.md, laporan-audit-dan-persetujuan-tim.md) missing; docs/ holds only panduan-deploy-supabase-vercel.md; not gitignored (.gitignore read)"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-7 name GEOCHAIN, problem (emergency teams assessing access to disaster sites, alternative routes); README.md:9,52 features (MAGMA hazard feed, OSM roads/facilities, authenticated road-obstruction reports with verification, emergency route planning)"},
+    "D2": {"result": "no", "evidence": "README.md:26-47 Node >=20 + npm, npm run install:all, npm run dev (both parts), per-part alternative"},
+    "D3": {"result": "no", "evidence": "README.md:37-39 points to backend/.env.example and frontend/.env.example which list every required var; deploy guide :58-71,92 table"},
+    "D4": {"result": "no", "evidence": "docs/panduan-deploy-supabase-vercel.md:16-26 MAGMA Open API v2 called only by backend, bearer token cached in geochain_kv_cache, 1 login/hour; README.md:9,52 server-side proxy of official MAGMA geological event data; deploy guide:105 /api/magma serves 4 hazard types"},
+    "D5": {"result": "no", "evidence": "docs/panduan-deploy-supabase-vercel.md:7-26 Next.js 16 frontend -> rewrite -> Express 5 backend on Vercel -> Supabase PostgreSQL + MAGMA/Overpass/ORS"},
+    "D6": {"result": "yes", "evidence": "No component list with name/version/source/licence. Only deploy guide:25 names pg (MIT) without version/source. 0 of 10 direct runtime deps covered; the README:21 link to docs/laporan-keamanan-dan-lisensi.md points to a missing file"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All commands/paths/env vars checked exist (see documented_commands)"},
+    "D9": {"result": "yes", "evidence": "No scan result in any doc; README.md:48 only says npm run verify runs npm audit; the linked docs/laporan-keamanan-dan-lisensi.md (README.md:21) is missing"},
+    "D10": {"result": "yes", "evidence": "docs/panduan-deploy-supabase-vercel.md:35 says schema.sql creates two tables; backend/supabase/schema.sql:8,19,44 creates three (geochain_kv_cache, geochain_road_reports, geochain_aid_dispatches)"},
+    "D11": {"result": "yes", "evidence": "README.md:9 and README.md:15-22 link to 8 docs/*.md files that are not in the source (docs/ contains only panduan-deploy-supabase-vercel.md); even excluding laporan-keamanan-dan-lisensi.md (stand-in for D6/D9), 7 broken links remain"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "docs/panduan-deploy-supabase-vercel.md:9-21 ASCII diagram Browser -> Vercel frontend -> Vercel backend -> Supabase PostgreSQL / MAGMA, Overpass, ORS with arrows"},
+    "Q2": {"result": "no", "evidence": "No own API reference: only /api/health and /api/magma mentioned in deploy checklist (deploy guide:76,104-105) out of 17 routes; linked kontrak-api doc missing; no OpenAPI"},
+    "Q3": {"result": "yes", "evidence": "docs/panduan-deploy-supabase-vercel.md:30-98 Supabase schema setup, Vercel backend/frontend projects, root dirs, production env var tables"},
+    "Q4": {"result": "no", "evidence": "No usage guide; deploy guide:104-108 is a post-deploy verification checklist, README has no user flow or screenshots"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "No folder/file map with roles (README only mentions frontend/ and backend/ at :9); linked pengembangan.md missing"},
+    "Q7": {"result": "no", "evidence": "No limitations/troubleshooting section; README.md:54 is a disclaimer paragraph and deploy guide:43 a single tip"}
+  },
+  "unlisted": [
+    "backend/.env.example:45-48 demo login in docs (template with demo account values)",
+    "hboard-conflict-backup at repo root: stray git diff/merge-conflict dump",
+    "frontend/AGENTS.md is an AI-assistant/generator file, not counted"
+  ],
+  "flags": ["UNLISTED"],
+  "notes": [
+    "Most documentation referenced by the README (8 files) was not committed; only README and the deploy guide exist.",
+    "D4 judged no: data kinds (official geological events, 4 hazard types) and flow (backend proxy, token cache) are stated, endpoints not named. Borderline."
+  ]
+}

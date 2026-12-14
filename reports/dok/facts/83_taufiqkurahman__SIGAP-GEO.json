@@ -1,0 +1,47 @@
+{
+  "team": "Josjis Horizon University",
+  "folder": "83_taufiqkurahman__SIGAP-GEO",
+  "row_original": 83,
+  "live_row": 82,
+  "commit": "0b2951f 2026-12-13 21:57:51 +0700",
+  "parts": [
+    {"path": "server.js", "stack": "node/express", "role": "backend", "runtime": true},
+    {"path": "public/index.html (+ identical root index.html), public/style.css", "stack": "static html/css/js served by express", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [],
+  "outside_links": [],
+  "env_vars_used": {"per_part": [
+    {"part": "server.js", "names": ["KV_REST_API_URL", "KV_REST_API_TOKEN", "APP_ID", "SECRET_KEY", "PORT (default 3000, not required)"], "template": "none (no .env.example; .env gitignored)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["server.js:125 vsi.esdm.go.id/data/api/login/stakeholder", "server.js:165 /data/api/v2/volcano/var", "server.js:200 /data/api/v2/earthquake-tsunami/latest", "server.js:236 /data/api/v2/ground-movement/latest"]},
+  "direct_runtime_deps": {"count": 4, "manifests": ["package.json: @upstash/redis, dotenv, express, multer"]},
+  "component_list": {"path": "", "entries_complete": 0, "coverage_pct": 0, "fields_present": []},
+  "documented_commands": [],
+  "claims_checked": [],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "yes", "evidence": "No documentation file in the repo: git ls-files lists 20 files, none README/.md/.txt/.pdf/docs; only package.json description line (a tagline in a manifest, not docs)."},
+    "D2": {"result": "yes", "evidence": "No docs at all; no install/run steps for server.js (package.json scripts start/dev exist but are not documented)."},
+    "D3": {"result": "yes", "evidence": "server.js:11-12 KV_REST_API_URL, KV_REST_API_TOKEN; server.js:97-98 APP_ID, SECRET_KEY read with no default; no docs and no env template (.gitignore excludes .env)."},
+    "D4": {"result": "yes", "evidence": "Code calls MAGMA (server.js:125,165,200,236) but no doc explains MAGMA usage."},
+    "D5": {"result": "yes", "evidence": "No docs describing stack or architecture."},
+    "D6": {"result": "yes", "evidence": "No component list; 0 of 4 direct runtime deps (package.json dependencies) documented, 0%."},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "No docs, so no instruction to check."},
+    "D9": {"result": "yes", "evidence": "No dependency scan result anywhere (no docs)."},
+    "D10": {"result": "no", "evidence": "No reader-facing docs with factual claims to check."},
+    "D11": {"result": "no", "evidence": "No reader-facing docs, so no placeholders or broken links."}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "No diagram; public/*.png are UI backgrounds/illustrations, not referenced by any doc."},
+    "Q2": {"result": "no", "evidence": "No docs for own API routes."},
+    "Q3": {"result": "no", "evidence": "No deployment guide; no deploy config or Dockerfile."},
+    "Q4": {"result": "no", "evidence": "No usage guide."},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "No structure map or developer notes."},
+    "Q7": {"result": "no", "evidence": "No limitations/troubleshooting section."}
+  },
+  "unlisted": ["index.html at repo root is byte-identical to public/index.html (duplicate)."],
+  "flags": [],
+  "notes": ["Repo contains no documentation file of any kind (checked with find for md/txt/pdf/yaml/yml/json and git ls-files). Implementasi facts used only as a map of parts."]
+}

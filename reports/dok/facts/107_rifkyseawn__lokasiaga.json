@@ -1,0 +1,459 @@
+{
+  "team": "Asli Ini Ijazahnya",
+  "folder": "107_rifkyseawn__lokasiaga",
+  "row_original": 107,
+  "live_row": 106,
+  "commit": "fc2a5c4 2026-12-13 23:54:17 +0700",
+  "parts": [
+    {
+      "path": ".",
+      "stack": "Next.js 16 (App Router, TypeScript) + PostgreSQL/Drizzle; Python pre-build script",
+      "role": "fullstack",
+      "runtime": true
+    }
+  ],
+  "doc_files": [
+    {
+      "path": "README.md",
+      "kind": "readme",
+      "lines_or_pages": 178
+    },
+    {
+      "path": "LICENSES.md",
+      "kind": "md",
+      "lines_or_pages": 118
+    },
+    {
+      "path": "AI_USAGE_LOG.md",
+      "kind": "md",
+      "lines_or_pages": 44
+    },
+    {
+      "path": "DESIGN.md",
+      "kind": "md",
+      "lines_or_pages": 60
+    },
+    {
+      "path": "HANDOFF.md",
+      "kind": "md",
+      "lines_or_pages": 171
+    },
+    {
+      "path": "docs/deploy-sprint7.md",
+      "kind": "md",
+      "lines_or_pages": 18
+    },
+    {
+      "path": "docs/security-audit-sprint7.md",
+      "kind": "md",
+      "lines_or_pages": 6
+    },
+    {
+      "path": "docs/npm_audit_report.json",
+      "kind": "other",
+      "lines_or_pages": 116
+    },
+    {
+      "path": "docs/supabase-cron.sql",
+      "kind": "other",
+      "lines_or_pages": 0
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-12-sprint-5-workflows.md",
+      "kind": "md",
+      "lines_or_pages": 33
+    },
+    {
+      "path": "docs/superpowers/specs/2026-12-12-sprint-5-workflows-design.md",
+      "kind": "md",
+      "lines_or_pages": 9
+    },
+    {
+      "path": ".env.example",
+      "kind": "other",
+      "lines_or_pages": 26
+    }
+  ],
+  "outside_links": [
+    {
+      "file": "README.md",
+      "line": 3,
+      "target_kind": "web"
+    },
+    {
+      "file": "README.md",
+      "line": 8,
+      "target_kind": "web"
+    }
+  ],
+  "env_vars_used": {
+    "per_part": [
+      {
+        "part": ".",
+        "names": [
+          "DATABASE_URL",
+          "MAGMA_APP_ID",
+          "MAGMA_SECRET_KEY",
+          "SESSION_SECRET",
+          "CRON_SECRET",
+          "ADMIN_USERNAME",
+          "ADMIN_INIT_PASSWORD",
+          "COOKIE_SECURE",
+          "STORAGE_MODE",
+          "UPLOADS_DIR",
+          "SUPABASE_URL",
+          "SUPABASE_SERVICE_ROLE_KEY",
+          "USE_FIXTURES_FALLBACK",
+          "ALLOWED_ORIGIN",
+          "DEMO_RESET_ENABLED",
+          "BMKG_OFFLINE_FALLBACK (optional flag, === 'true')",
+          "OSRM_OFFLINE_FALLBACK (optional flag)",
+          "OPEN_METEO_OFFLINE_FALLBACK (optional flag)",
+          "DISABLE_LIVE_MY_LOCATION (optional flag)",
+          "NEXT_PUBLIC_PVMBG_WMS_LAYER (default 'stakeholder_pvmbg:Jabar_Zonasi')",
+          "VERCEL (platform-set)",
+          "NODE_ENV"
+        ],
+        "template": ".env.example"
+      }
+    ]
+  },
+  "magma_used_in_code": {
+    "found": true,
+    "evidence": [
+      "src/lib/magma-client.ts:33 MAGMA paths",
+      "src/lib/magma-extended.ts:17 MAGMA_BASE_URL https://vsi.esdm.go.id/data",
+      "src/lib/national-location.ts:12 my-location URL",
+      "src/app/api/media/wms/route.ts:5 WMS endpoint"
+    ]
+  },
+  "direct_runtime_deps": {
+    "count": 13,
+    "manifests": [
+      "package.json dependencies: bcryptjs, dexie, drizzle-orm, fast-xml-parser, jose, lucide-react, maplibre-gl, next, postgres, react, react-dom, sharp, zod"
+    ]
+  },
+  "component_list": {
+    "path": "LICENSES.md:101-118",
+    "entries_complete": 0,
+    "coverage_pct": 0,
+    "fields_present": [
+      "name",
+      "version",
+      "licence"
+    ],
+    "note": "Table columns: Paket / Versi (package.json) / Lisensi / Fungsi. No source column (no registry name or URL) for any entry; all 13 runtime deps are listed with name+version+licence only."
+  },
+  "documented_commands": [
+    {
+      "doc": "README.md:92",
+      "command_or_path": "npm install",
+      "matches_source": true,
+      "evidence": "package.json + package-lock.json exist"
+    },
+    {
+      "doc": "README.md:96",
+      "command_or_path": "cp .env.example .env.local",
+      "matches_source": true,
+      "evidence": ".env.example exists"
+    },
+    {
+      "doc": "README.md:99-103",
+      "command_or_path": "env vars DATABASE_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY, USE_FIXTURES_FALLBACK, SESSION_SECRET, CRON_SECRET, ADMIN_USERNAME, ADMIN_INIT_PASSWORD, ALLOWED_ORIGIN",
+      "matches_source": true,
+      "evidence": "all read via process.env in src/scripts (grep), all in .env.example"
+    },
+    {
+      "doc": "README.md:106",
+      "command_or_path": "npx drizzle-kit push",
+      "matches_source": true,
+      "evidence": "drizzle.config.ts exists; drizzle-kit in devDependencies"
+    },
+    {
+      "doc": "README.md:107",
+      "command_or_path": "npx tsx scripts/seed_db.ts",
+      "matches_source": true,
+      "evidence": "scripts/seed_db.ts exists; tsx devDependency"
+    },
+    {
+      "doc": "README.md:111",
+      "command_or_path": "npm run dev",
+      "matches_source": true,
+      "evidence": "package.json scripts.dev"
+    },
+    {
+      "doc": "README.md:116-117",
+      "command_or_path": "npx vitest run; npm run build",
+      "matches_source": true,
+      "evidence": "vitest.config.mts, scripts.build"
+    },
+    {
+      "doc": "README.md:125",
+      "command_or_path": "docker compose up --build",
+      "matches_source": true,
+      "evidence": "docker-compose.yml, Dockerfile exist"
+    },
+    {
+      "doc": "README.md:132",
+      "command_or_path": "docker compose exec web cat /run/lokasiaga-demo/password",
+      "matches_source": true,
+      "evidence": "scripts/docker-demo.sh:3,10 writes /run/lokasiaga-demo/password; compose web mounts demo-secrets volume"
+    },
+    {
+      "doc": "README.md:134",
+      "command_or_path": "docs/deploy-sprint7.md, docs/supabase-cron.sql",
+      "matches_source": true,
+      "evidence": "both files exist"
+    },
+    {
+      "doc": "docs/deploy-sprint7.md:6-7",
+      "command_or_path": "LOKASIAGA_PORT, LOCAL_DEMO_PASSWORD",
+      "matches_source": true,
+      "evidence": "docker-compose.yml:24,32,42"
+    },
+    {
+      "doc": "docs/deploy-sprint7.md:15",
+      "command_or_path": "SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, STORAGE_MODE, COOKIE_SECURE, DEMO_RESET_ENABLED",
+      "matches_source": true,
+      "evidence": "read in src/lib/upload-security.ts:23, src/lib/auth.ts:61 etc."
+    },
+    {
+      "doc": "docs/deploy-sprint7.md:16",
+      "command_or_path": "supabase-cron.sql with vault secrets lokasiaga_vercel_origin / lokasiaga_cron_secret",
+      "matches_source": true,
+      "evidence": "docs/supabase-cron.sql:25-39"
+    },
+    {
+      "doc": "docs/deploy-sprint7.md:17",
+      "command_or_path": "/api/health, /api/magma/overview, POST /api/cron/sync-magma",
+      "matches_source": true,
+      "evidence": "src/app/api/health/route.ts, src/app/api/magma/overview/, src/app/api/cron/sync-magma/route.ts (POST)"
+    },
+    {
+      "doc": "docs/deploy-sprint7.md:18",
+      "command_or_path": "select cron.unschedule('lokasiaga-sync-magma-5m')",
+      "matches_source": true,
+      "evidence": "docs/supabase-cron.sql:31 job name"
+    },
+    {
+      "doc": "docs/deploy-sprint7.md:14",
+      "command_or_path": "npx vercel link / npx vercel deploy --prod",
+      "matches_source": true,
+      "evidence": "standard Vercel CLI; .vercel generated by link"
+    }
+  ],
+  "claims_checked": [
+    {
+      "doc": "LICENSES.md:103-116",
+      "kind": "version",
+      "claim": "component versions ^16.5.1, ^19.3.1, ^6.22.0, ^0.45.4, ^4.3.0, ^4.6.7, ^5.12.1, ^0.35.6, ^6.3.1, ^3.0.3, ^4.4.7, ^1.90.0, ^4.3.5 and dev ^5.9/^4.23/^5.1/^0.31",
+      "matches_source": true,
+      "evidence": "package.json dependencies/devDependencies identical"
+    },
+    {
+      "doc": "README.md:81",
+      "kind": "version",
+      "claim": "Next.js 16.5, React 19, MapLibre GL 6.22, Dexie 4, Zod 4, Vitest 5",
+      "matches_source": true,
+      "evidence": "package.json"
+    },
+    {
+      "doc": "README.md:88",
+      "kind": "version",
+      "claim": "Node.js 22+",
+      "matches_source": true,
+      "evidence": "package.json engines node 22.x; Dockerfile node:22-alpine"
+    },
+    {
+      "doc": "README.md:113,128",
+      "kind": "port",
+      "claim": "localhost:3000",
+      "matches_source": true,
+      "evidence": "Next default 3000; docker-compose.yml:32 LOKASIAGA_PORT:-3000; Dockerfile EXPOSE 3000"
+    },
+    {
+      "doc": "README.md:72; docs/deploy-sprint7.md:15",
+      "kind": "port",
+      "claim": "Supabase Transaction Pooler 6543 / Postgres 5432",
+      "matches_source": true,
+      "evidence": ".env.example:2 :5432; 6543 is Supabase-side"
+    },
+    {
+      "doc": "README.md:73",
+      "kind": "count",
+      "claim": "10 tabel inti + shelter_states",
+      "matches_source": true,
+      "evidence": "src/db/schema.ts 10 pgTable; src/lib/shelter-store.ts:88 CREATE TABLE shelter_states"
+    },
+    {
+      "doc": "README.md:33-48",
+      "kind": "endpoint",
+      "claim": "30 MAGMA endpoints listed",
+      "matches_source": true,
+      "evidence": "paths found in src/lib/magma-client.ts, magma-extended.ts, national-location.ts:12, media/wms/route.ts:5"
+    },
+    {
+      "doc": "README.md:144",
+      "kind": "endpoint",
+      "claim": "PATCH /api/assets/[id]/status, PATCH /api/shelters/[id], POST /api/admin/reset-demo",
+      "matches_source": true,
+      "evidence": "grep export async function PATCH/POST in those route files"
+    },
+    {
+      "doc": "README.md:42,48,45,46,52-54",
+      "kind": "endpoint",
+      "claim": "own routes /api/cron/sync-magma, /api/magma/filter, /api/magma/detail, /api/media/wms, /api/media/visual/[id], /api/geohazard/check-location, /api/public/zone-check, /api/weather/bmkg-nowcast, /api/weather/context, /api/route/national, GET /api/brief",
+      "matches_source": true,
+      "evidence": "ls src/app/api/*"
+    },
+    {
+      "doc": "README.md:142",
+      "kind": "other",
+      "claim": "external-allowlist uses redirect:error and AbortSignal.timeout(4500)",
+      "matches_source": true,
+      "evidence": "src/lib/external-allowlist.ts:23 DEFAULT_EXTERNAL_TIMEOUT_MS = 4_500, :73 redirect error, :74 AbortSignal.timeout"
+    },
+    {
+      "doc": "README.md:146",
+      "kind": "status",
+      "claim": "next.config.ts menerapkan CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, dan Strict-Transport-Security (produksi)",
+      "matches_source": false,
+      "evidence": "next.config.ts:5-21 (32 lines total) sets X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, CSP only; no Strict-Transport-Security anywhere in the repo (grep -rn Strict-Transport returns nothing)"
+    },
+    {
+      "doc": "README.md:146",
+      "kind": "other",
+      "claim": "npm audit --omit=dev 0 vulnerabilities; report in docs/npm_audit_report.json",
+      "matches_source": true,
+      "evidence": "docs/npm_audit_report.json lists 4 moderate, all in dev chain drizzle-kit/esbuild (consistent with security-audit-sprint7.md:3)"
+    },
+    {
+      "doc": "AI_USAGE_LOG.md:90,104",
+      "kind": "count",
+      "claim": "11 test files, 134 test cases",
+      "matches_source": true,
+      "evidence": "tests/ has 11 files; 111 it/test declarations plus several it.each tables (expansions not counted statically); not provably contradicted"
+    },
+    {
+      "doc": "DESIGN.md:26,44-51",
+      "kind": "structure",
+      "claim": "src/app/fonts/, src/components/ui/{button,badge,card,alert,checkbox,select,collapsible,tabs}.tsx",
+      "matches_source": true,
+      "evidence": "ls src/components/ui, src/app/fonts"
+    },
+    {
+      "doc": "DESIGN.md:35",
+      "kind": "other",
+      "claim": "formatWibTimestamp()",
+      "matches_source": true,
+      "evidence": "src/lib/format.ts:15"
+    },
+    {
+      "doc": "README.md:3, docs/deploy-sprint7.md:10",
+      "kind": "platform",
+      "claim": "Vercel + Supabase; Docker self-host",
+      "matches_source": true,
+      "evidence": ".vercelignore, docs/supabase-cron.sql, Dockerfile, docker-compose.yml"
+    },
+    {
+      "doc": "LICENSES.md:64",
+      "kind": "structure",
+      "claim": "scripts/fetch-hotspot-facilities.mjs, scripts/fetch-national-road-geometries.ts, data/national-*.json",
+      "matches_source": true,
+      "evidence": "ls scripts, data"
+    }
+  ],
+  "unfinished": [
+    {
+      "doc": "AI_USAGE_LOG.md:79",
+      "kind": "broken-link",
+      "text": "reference to `src/lib/national-hotspot-facilities.ts`; file does not exist (ls src/lib: only national-facilities.ts; grep finds only data/national-hotspot-facilities.json)"
+    }
+  ],
+  "mistakes_checked": {
+    "D1": {
+      "result": "no",
+      "evidence": "README.md:1 name LokaSiaga; :12-16 problem; :20-29 main features (Posko tabs, Mode Warga)"
+    },
+    "D2": {
+      "result": "no",
+      "evidence": "README.md:88-118 Node.js 22+ & PostgreSQL, npm install, cp .env.example, drizzle-kit push, seed, npm run dev, npm run build; :120-126 docker compose up --build"
+    },
+    "D3": {
+      "result": "no",
+      "evidence": "README.md:94-103 points to .env.example and names key vars; .env.example:1-26 lists all required vars. Unlisted vars (BMKG/OSRM/OPEN_METEO_OFFLINE_FALLBACK, DISABLE_LIVE_MY_LOCATION, NEXT_PUBLIC_PVMBG_WMS_LAYER) are optional flags/defaults in code (bmkg-client.ts:379, osrm-client.ts:127, weather-client.ts:109, national-location.ts:264, media/wms/route.ts:6)"
+    },
+    "D4": {
+      "result": "no",
+      "evidence": "README.md:33-48 lists MAGMA endpoints, server-side only with cache, login stakeholder token in api_tokens, cron sync via /api/cron/sync-magma"
+    },
+    "D5": {
+      "result": "no",
+      "evidence": "README.md:60-82 stack + architecture (browser -> Next.js API routes -> PostgreSQL/Drizzle, outbound proxy to MAGMA/BMKG/Open-Meteo/OSRM; Vercel+Supabase or Docker)"
+    },
+    "D6": {
+      "result": "yes",
+      "evidence": "LICENSES.md:101-118 table has name, version, licence and function but no source column (no registry name or URL) for any entry; 0 of 13 direct runtime deps have all four fields (0%)"
+    },
+    "D7": {
+      "result": "HELD",
+      "evidence": "held by Toni 14 Dec 2026"
+    },
+    "D8": {
+      "result": "no",
+      "evidence": "all documented commands, scripts, files and env vars exist (see documented_commands)"
+    },
+    "D9": {
+      "result": "no",
+      "evidence": "README.md:146 npm audit result (0 vulnerabilities on --omit=dev) with attached docs/npm_audit_report.json; docs/security-audit-sprint7.md:3 npm audit summary 0 critical/0 high/4 moderate dev"
+    },
+    "D10": {
+      "result": "yes",
+      "evidence": "README.md:146 says next.config.ts applies Strict-Transport-Security (produksi); next.config.ts:5-21 defines no HSTS header and no file in the repo sets Strict-Transport-Security"
+    },
+    "D11": {
+      "result": "no",
+      "evidence": "Only hit was AI_USAGE_LOG.md:79 (AI-usage log, not checked under the 14 Dec ruling); HANDOFF.md:13 'Lengkapi ... di .env.local' is a setup instruction, not a placeholder. Ruling 14 Dec 2026 (AI-disclosure docs not checked for D10/D11)."
+    }
+  },
+  "practices_checked": {
+    "Q1": {
+      "result": "yes",
+      "evidence": "README.md:62-79 ASCII architecture diagram: Browser -> Next.js API routes -> scoring/graph engine, PostgreSQL+Drizzle, outbound proxy -> MAGMA/BMKG/Open-Meteo/OSRM (tree connectors and -> arrows, >3 components)"
+    },
+    "Q2": {
+      "result": "no",
+      "evidence": "own endpoints only mentioned in passing (README.md:26,42,45-48,144); no method+path reference with parameters or example response; no OpenAPI file"
+    },
+    "Q3": {
+      "result": "yes",
+      "evidence": "docs/deploy-sprint7.md:10-18 Vercel + Supabase deploy: vercel CLI commands, production env vars to set (line 15), Node 22.x, supabase-cron.sql, post-deploy checks; also Docker self-host :3-8"
+    },
+    "Q4": {
+      "result": "yes",
+      "evidence": "README.md:29 step-by-step citizen flow over 3 features: (1) Aktifkan GPS Saya / pick village -> hazard status, (2) safe route + Simpan Rute Offline, (3) 'Jalur Ini Terputus? Cari Rute Lain' reroute; plus README.md:20-26 per-tab Posko usage"
+    },
+    "Q5": {
+      "result": "DROPPED",
+      "evidence": "dropped by Toni 14 Dec 2026"
+    },
+    "Q6": {
+      "result": "no",
+      "evidence": "no folder/file structure map of the project in README or docs (DESIGN.md:40-51 lists only UI primitive files); developer notes exist (README.md:114-118 vitest) but structure map missing"
+    },
+    "Q7": {
+      "result": "yes",
+      "evidence": "README.md:167-173 'Keterbatasan Saat Ini' with 4 concrete limits (graph depth only Semeru corridor, structural vulnerability field unfilled, offline basemap needs internet, SIGI-PU access timeout)"
+    }
+  },
+  "unlisted": [
+    "README.md:3 live demo URL lokasiaga-tau.vercel.app differs from HANDOFF.md:189 lokasiaga.vercel.app (HANDOFF is a phase record, not checked)",
+    "HANDOFF.md is a shift-by-shift phase record; docs/security-audit-sprint7.md is an audit snapshot; docs/superpowers/* are labelled plan/spec: not checked for D10/D11",
+    "AGENTS.md is an AI-assistant file: not documentation"
+  ],
+  "flags": [],
+  "notes": [
+    "Outside links are only the live demo URL and magma.esdm.go.id references, not documentation; nothing followed.",
+    "README.md:129-132 names the demo username and a command to read a locally generated password; no password value is published."
+  ]
+}

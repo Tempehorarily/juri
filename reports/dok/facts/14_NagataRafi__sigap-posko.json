@@ -1,0 +1,106 @@
+{
+  "team": "Sigap-Posko",
+  "folder": "14_NagataRafi__sigap-posko",
+  "row_original": 14,
+  "live_row": 14,
+  "commit": "7baeb95 2026-12-13 14:12:30 +0700",
+  "parts": [
+    {"path": "server", "stack": "Python 3.12 FastAPI + SQLAlchemy async + PostGIS (Docker Compose)", "role": "backend", "runtime": true},
+    {"path": "app", "stack": "Flutter/Dart (Android, iOS, Web)", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 136},
+    {"path": "app/README.md", "kind": "readme", "lines_or_pages": 26},
+    {"path": "docs/ARCHITECTURE.md", "kind": "md", "lines_or_pages": 82},
+    {"path": "docs/COMPONENTS.md", "kind": "md", "lines_or_pages": 103},
+    {"path": "docs/SUBMISSION.md", "kind": "md", "lines_or_pages": 124},
+    {"path": "docs/RELEASE.md", "kind": "md", "lines_or_pages": 109},
+    {"path": "docs/TEST_PLAN.md", "kind": "md", "lines_or_pages": 44},
+    {"path": "docs/CHECKLIST_SOURCES.md", "kind": "md", "lines_or_pages": 36},
+    {"path": "docs/AI_LOG.md", "kind": "md", "lines_or_pages": 256},
+    {"path": "docs/api/openapi.yaml", "kind": "openapi", "lines_or_pages": 1745},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 57}
+  ],
+  "outside_links": [
+    {"file": "docs/SUBMISSION.md", "line": 91, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "server", "names": ["APP_*", "CORS_ORIGINS", "DATABASE_URL", "JWT_*", "MAGMA_MODE", "MAGMA_BASE_URL", "MAGMA_AUTH_PATH", "MAGMA_STATUS_PATH", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_* cache/rate", "ROUTING_*", "UPLOAD_*", "SEED_ADMIN_EMAIL", "SEED_ADMIN_PASSWORD"], "template": ".env.example (README.md:48-51 points to it); all settings in server/app/core/config.py:20-66 have defaults; real-mode MAGMA vars listed in .env.example:83-91"},
+    {"part": "app", "names": ["USE_MOCK", "API_BASE_URL", "WMS_BASE_URL"], "template": "dart-define; all have defaults (app/lib/core/config/app_config.dart:18-33); USE_MOCK/API_BASE_URL documented app/README.md:22-25, WMS_BASE_URL docs/COMPONENTS.md:191"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["server/app/services/magma_client.py:353 RealMagmaClient", "server/app/services/magma_client.py:452 login_url", "server/app/services/magma_client.py:592 status url", "server/app/core/config.py:40-42"]},
+  "direct_runtime_deps": {"count": 28, "manifests": ["server/requirements.txt (17)", "app/pubspec.yaml dependencies (11, excluding flutter sdk)"]},
+  "component_list": {"path": "docs/COMPONENTS.md", "entries_complete": 28, "coverage_pct": 100, "fields_present": ["name", "version", "source", "licence"]},
+  "documented_commands": [
+    {"doc": "README.md:50", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": ".env.example exists at root"},
+    {"doc": "README.md:54", "command_or_path": "docker compose up --build", "matches_source": true, "evidence": "docker-compose.yml with db + server"},
+    {"doc": "README.md:58", "command_or_path": "docker compose exec server alembic upgrade head", "matches_source": true, "evidence": "service 'server' in docker-compose.yml:21; server/alembic.ini copied in Dockerfile; migrations/versions/0001,0002"},
+    {"doc": "README.md:59", "command_or_path": "python -m scripts.seed", "matches_source": true, "evidence": "server/scripts/seed.py + __init__.py; copied in Dockerfile"},
+    {"doc": "README.md:74", "command_or_path": "pip install -r requirements-dev.txt", "matches_source": true, "evidence": "server/requirements-dev.txt exists"},
+    {"doc": "README.md:76-79", "command_or_path": "ruff / pytest / pip-audit -r requirements.txt", "matches_source": true, "evidence": "tools pinned in server/requirements-dev.txt; server/tests/ exists"},
+    {"doc": "README.md:84", "command_or_path": "uvicorn app.main:app --reload --port 8000", "matches_source": true, "evidence": "server/app/main.py exists"},
+    {"doc": "README.md:97-101", "command_or_path": "cd app; flutter pub get/analyze/test/run --dart-define=USE_MOCK", "matches_source": true, "evidence": "app/pubspec.yaml; USE_MOCK in app_config.dart:18"},
+    {"doc": "app/README.md:25", "command_or_path": "--dart-define=API_BASE_URL", "matches_source": true, "evidence": "app_config.dart:24"},
+    {"doc": "SUBMISSION.md:78-84", "command_or_path": "flutter build apk/web --dart-define=...", "matches_source": true, "evidence": "app/ Flutter project"},
+    {"doc": "RELEASE.md:133,195,213,231", "command_or_path": ".github/workflows/release-android.yml, deploy-web.yml, build-ios-unsigned.yml, app-ci.yml", "matches_source": true, "evidence": "all four files exist in .github/workflows/"},
+    {"doc": "RELEASE.md:205", "command_or_path": "app/web/_redirects", "matches_source": true, "evidence": "ls app/web shows _redirects"},
+    {"doc": "RELEASE.md:205-206", "command_or_path": "vars ENABLE_CLOUDFLARE_PAGES, CLOUDFLARE_PAGES_PROJECT, WEB_DEPLOY_TARGET", "matches_source": true, "evidence": "deploy-web.yml:39,84,98"},
+    {"doc": "COMPONENTS.md:191", "command_or_path": "--dart-define=WMS_BASE_URL", "matches_source": true, "evidence": "app_config.dart:30"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:5", "kind": "status", "claim": "Skeleton v0.1.0; no core feature logic and no real calls to the MAGMA API yet; RealMagmaClient waits for the 10 Dec briefing", "matches_source": false, "evidence": "server/app/services/magma_client.py:353-642 RealMagmaClient implemented with httpx login (452) and status fetch (592, 620); endpoints use DB sessions (server/app/api/v1/points.py:201-230)"},
+    {"doc": "docs/SUBMISSION.md:124", "kind": "status", "claim": "Live MAGMA Open API V2 integration on backend still pending", "matches_source": false, "evidence": "same RealMagmaClient code, magma_client.py:353-642; admin snapshot uses it admin.py:240-241"},
+    {"doc": "README.md:33", "kind": "structure", "claim": "docs/design/ folder with UI/UX design assets", "matches_source": false, "evidence": "ls docs: AI_LOG.md api ARCHITECTURE.md CHECKLIST_SOURCES.md COMPONENTS.md RELEASE.md SUBMISSION.md TEST_PLAN.md (no design/)"},
+    {"doc": "README.md:12-41", "kind": "structure", "claim": "other structure-map entries (server/app/core, db, models, schemas, api/v1, services files, data/checklists.json, migrations, scripts/seed.py, tests, Dockerfile, pyproject, requirements*)", "matches_source": true, "evidence": "ls server, server/app/services (cache.py, rate_limiter.py, magma_client.py, image_upload.py, checklist_loader.py present)"},
+    {"doc": "README.md:110-128", "kind": "endpoint", "claim": "endpoint table (health, auth register/login/me, magma/status, points CRUD/photos, route, checklists, validator queue/approve/reject/audit, posko logistics/shifts GET/PUT)", "matches_source": true, "evidence": "server/app/api/v1/*.py route decorators: health.py:13, auth.py:73,139,206, magma.py:20, points.py:201,292,349,429, route.py:52, checklists.py:11, validator.py:70,102,176,247, posko.py:51,130,176,242"},
+    {"doc": "README.md:62 / SUBMISSION.md:60", "kind": "port", "claim": "server on localhost:8000", "matches_source": true, "evidence": "docker-compose.yml:36, server/Dockerfile CMD --port 8000"},
+    {"doc": "README.md:14 / ARCHITECTURE.md:31", "kind": "version", "claim": "Python 3.12", "matches_source": true, "evidence": "server/pyproject.toml requires-python >=3.12,<3.13; Dockerfile python:3.12-slim"},
+    {"doc": "README.md:92-93 / app/README.md:7-8", "kind": "version", "claim": "Flutter 3.47.9, Dart 3.13.7", "matches_source": true, "evidence": "app-ci.yml:27 flutter-version 3.47.9; pubspec sdk ^3.13.7"},
+    {"doc": "COMPONENTS.md:121-138", "kind": "version", "claim": "Python package versions", "matches_source": true, "evidence": "server/requirements.txt:3-19 identical pins"},
+    {"doc": "COMPONENTS.md:184-196", "kind": "version", "claim": "Flutter package versions", "matches_source": true, "evidence": "all satisfy pubspec.yaml caret ranges (e.g. cupertino_icons 1.0.9 vs ^1.0.8)"},
+    {"doc": "COMPONENTS.md:208", "kind": "version", "claim": "osv-scanner-action v2.7.1", "matches_source": true, "evidence": "app-ci.yml:49"},
+    {"doc": "ARCHITECTURE.md:86", "kind": "count", "claim": "11 tables + 1 view", "matches_source": true, "evidence": "8 create_table in 0001_initial_schema.py + 3 in 0002_contract_v2.py; CREATE VIEW 0001:146"},
+    {"doc": "ARCHITECTURE.md:57", "kind": "structure", "claim": "server/app/services/endpoint_rate_limiter.py", "matches_source": true, "evidence": "ls server/app/services"},
+    {"doc": "SUBMISSION.md:81 / RELEASE.md:201-207", "kind": "platform", "claim": "web deploy to Cloudflare Pages (default) or GitHub Pages", "matches_source": true, "evidence": "deploy-web.yml:14,82-98,100-115"},
+    {"doc": "app/README.md:21", "kind": "other", "claim": "mock data is the default", "matches_source": true, "evidence": "app_config.dart:18-21 defaultValue true"}
+  ],
+  "unfinished": [
+    {"doc": "docs/SUBMISSION.md:3", "kind": "todo", "text": "Bagian bertanda TODO wajib dilengkapi setelah integrasi..."},
+    {"doc": "docs/SUBMISSION.md:39-42", "kind": "todo", "text": "TODO (Lengkapi setelah integrasi backend server selesai) with unchecked items"},
+    {"doc": "docs/SUBMISSION.md:113", "kind": "todo", "text": "TODO: Cantumkan ringkasan tanggal & hasil audit final"},
+    {"doc": "docs/COMPONENTS.md:163-164", "kind": "placeholder", "text": "[PERLU KONFIRMASI MANUSIA] markers"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "docs/SUBMISSION.md:9 name, :15-19 problems, :23-31 main features"},
+    "D2": {"result": "no", "evidence": "server: README.md:46-60 (Docker Compose) and :68-85 (Python 3.12 venv, pip install, uvicorn); app: README.md:89-102 and app/README.md:13-26 (flutter pub get, flutter run)"},
+    "D3": {"result": "no", "evidence": "server settings all have defaults (server/app/core/config.py:20-66); .env.example lists all incl. MAGMA_APP_ID/SECRET_KEY and README.md:48-51 points to it; app dart-defines have defaults (app_config.dart:18-33) and are documented app/README.md:22-25"},
+    "D4": {"result": "no", "evidence": "docs/ARCHITECTURE.md:38-40 (RealMagmaClient /api/login/stakeholder + /api/v2/volcano/var via server cache), :50-56 (server-only credentials, login 1x/hour token cache, 3 s poll); docs/SUBMISSION.md:37-38 server-only access; README.md:116 /api/v1/magma/status"},
+    "D5": {"result": "no", "evidence": "docs/SUBMISSION.md:46-50 stack; docs/ARCHITECTURE.md:31-44 Flutter client -> FastAPI -> MAGMA/PostGIS/OSRM over HTTPS tunnel"},
+    "D6": {"result": "no", "evidence": "docs/COMPONENTS.md:119-138 and :182-196 give name/version/source/licence for all 17 server/requirements.txt and all 11 app/pubspec.yaml runtime deps: 28/28 = 100%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "all documented commands, scripts, files and env names exist (see documented_commands)"},
+    "D9": {"result": "no", "evidence": "docs/SUBMISSION.md:111 OSV-Scanner (google/osv-scanner-action v2.7.1) on app/pubspec.lock: 'Status pada PR terakhir: pass'"},
+    "D10": {"result": "yes", "evidence": "README.md:5 says no real MAGMA API calls yet (skeleton, RealMagmaClient waiting) and SUBMISSION.md:124 says live MAGMA integration pending, but server/app/services/magma_client.py:353-642 implements RealMagmaClient with login (452) and status fetch (592/620); also README.md:33 lists docs/design/ which does not exist (ls docs)"},
+    "D11": {"result": "yes", "evidence": "docs/SUBMISSION.md:3, :39-42 and :113 leave TODO sections in the submission document"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "docs/ARCHITECTURE.md:33-44 Mermaid flowchart: Flutter client, FastAPI, rate limiters, cache, Mock/Real/Snapshot MAGMA clients, PostGIS, OSRM, checklists.json with arrows"},
+    "Q2": {"result": "yes", "evidence": "README.md:106-128 method/path table with parameters (e.g. :117 lat,lng,radius_km,status); docs/api/openapi.yaml; Swagger UI at /docs README.md:63"},
+    "Q3": {"result": "yes", "evidence": "docs/RELEASE.md:193-207 web deploy to Cloudflare Pages/GitHub Pages with secrets/vars and base-href; docs/SUBMISSION.md:75-85 production build commands with API_BASE_URL; RELEASE.md:131-189 signed APK release"},
+    "Q4": {"result": "yes", "evidence": "docs/TEST_PLAN.md:249-261 step-by-step user flows (e.g. AND-02 location, AND-04 detail & route, AND-06 5-step add point, AND-09 validator panel); docs/SUBMISSION.md:23-31 features with how they work per screen"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map README.md:9-42 with role per folder; developer note README.md:68-80 (ruff check, pytest -v, pip-audit) and README.md:132-136 (feature branches + PR)"},
+    "Q7": {"result": "yes", "evidence": "docs/SUBMISSION.md:117-124 known limitations: iOS not tested on device (:119), no Android physical test (:120), tsunami checklist and hazard lookup missing (:121-123); RELEASE.md:219-225 sideload limits"}
+  },
+  "unlisted": [
+    "docs/COMPONENTS.md:113 says the project LICENSE file is pending a team decision (no licence needed per ruling)",
+    ".env.example:63 APP_VERSION=0.1.0-skeleton vs config.py:22 default 0.2.0-skeleton (not a reader instruction)",
+    "docs/ARCHITECTURE.md:105-108 'Rencana Pasca Technical Briefing' plan section (labelled plan, not checked)"
+  ],
+  "flags": [],
+  "notes": [
+    "docs/AI_LOG.md is a team-written AI usage log (D7 held), not an AI-assistant instruction file; not used for any item.",
+    "Only outside link is the team's own GitHub repo URL (SUBMISSION.md:91), not documentation content; component source URLs in COMPONENTS.md are sources, not docs.",
+    "Implementasi facts used only as a map of parts."
+  ]
+}

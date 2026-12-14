@@ -1,0 +1,87 @@
+{
+  "team": "Pasuka Rongawi", "folder": "57_naufalraihans__gladi", "row_original": 57, "live_row": 56,
+  "commit": "a4f4552 2026-12-13 22:41:56 +0700",
+  "parts": [
+    {"path": "gladiMagma/backend", "stack": "Go 1.26 (Echo, lib/pq, PostgreSQL)", "role": "backend", "runtime": true},
+    {"path": "gladiMagma/apps", "stack": "SvelteKit + Bun + Tailwind, adapter-node (server-side /v1 proxy)", "role": "frontend", "runtime": true},
+    {"path": "gladiMagma/deploy", "stack": "Docker Compose (db+api+web), Dockerfile two targets, Caddyfile placeholder", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "gladiMagma/README.md", "kind": "readme", "lines_or_pages": 64},
+    {"path": "_docs/plan/README.md", "kind": "md", "lines_or_pages": 72, "note": "labelled planning index (plan v1.0) - plan doc, not checked for D10/D11"},
+    {"path": "_docs/plan/01-requirements.md", "kind": "md", "lines_or_pages": 62, "note": "plan"},
+    {"path": "_docs/plan/02-data-model.md", "kind": "md", "lines_or_pages": 136, "note": "plan"},
+    {"path": "_docs/plan/03-data-ai-pipeline.md", "kind": "md", "lines_or_pages": 93, "note": "plan"},
+    {"path": "_docs/plan/04-api-design.md", "kind": "md", "lines_or_pages": 92, "note": "plan"},
+    {"path": "_docs/plan/05-frontend.md", "kind": "md", "lines_or_pages": 85, "note": "plan"},
+    {"path": "_docs/plan/06-open-questions.md", "kind": "md", "lines_or_pages": 59, "note": "plan"},
+    {"path": "_docs/plan/07-phases.md", "kind": "md", "lines_or_pages": 91, "note": "plan"},
+    {"path": "gladiMagma/.env.example", "kind": "other", "lines_or_pages": 50, "note": "commented env template"}
+  ],
+  "outside_links": [],
+  "env_vars_used": {"per_part": [
+    {"part": "gladiMagma/backend", "names": ["HOST","PORT","DATABASE_URL","MAGMA_APP_ID","MAGMA_SECRET_KEY","MAGMA_API_BASE_URL","MAGMA_LOGIN_PATH","BMKG_ATTRIBUTION_REQUIRED","BMKG_ADM4_CODES","AI_BASE_URL","AI_API_KEY","AI_MODEL","COOKIE_SECURE","SETTINGS_ENCRYPTION_KEY","SUPERADMIN_EMAIL","SUPERADMIN_PASSWORD","SUPERADMIN_DISPLAY_NAME"], "template": "gladiMagma/.env.example (all names listed, lines 6-50); README.md:20 points to it; config.go:59-80 gives defaults for most"},
+    {"part": "gladiMagma/apps", "names": ["BE_URL"], "template": "gladiMagma/.env.example:16; default http://127.0.0.1:8080 in +server.ts:8 and vite.config.ts:7"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["gladiMagma/backend/internal/source/magma.go:6,51 (login POST {base}{login_path}, default /api/login/stakeholder)", "gladiMagma/backend/internal/config/config.go:66-67 (MAGMA base URL https://vsi.esdm.go.id/data)", "gladiMagma/backend/internal/usecase/magma.go"]},
+  "direct_runtime_deps": {"count": 7, "manifests": ["gladiMagma/backend/go.mod direct: godotenv, echo/v4, lib/pq, x/crypto, x/time (5)", "gladiMagma/apps/package.json dependencies: @tanstack/svelte-query, leaflet (2)"]},
+  "component_list": {"path": "", "entries_complete": 0, "coverage_pct": 0, "fields_present": [], "note": "No component list with versions/sources/licences anywhere; only stack names in README and plans."},
+  "documented_commands": [
+    {"doc": "gladiMagma/README.md:20", "command_or_path": ".env.example (copy to .env)", "matches_source": true, "evidence": "gladiMagma/.env.example exists"},
+    {"doc": "gladiMagma/README.md:27", "command_or_path": "cd backend; go run ./cmd/migrate", "matches_source": true, "evidence": "backend/cmd/migrate/main.go exists"},
+    {"doc": "gladiMagma/README.md:28", "command_or_path": "go run ./cmd/server", "matches_source": true, "evidence": "backend/cmd/server/main.go exists"},
+    {"doc": "gladiMagma/README.md:29", "command_or_path": "curl /healthz", "matches_source": true, "evidence": "delivery/http/healthz.go:8"},
+    {"doc": "gladiMagma/README.md:33", "command_or_path": "go build ./cmd/server ./cmd/migrate", "matches_source": true, "evidence": "both cmd dirs exist"},
+    {"doc": "gladiMagma/README.md:38-41", "command_or_path": "cd apps; bun install; bun run dev; bun run build", "matches_source": true, "evidence": "apps/package.json scripts dev, build; bun.lock present"},
+    {"doc": "gladiMagma/README.md:45", "command_or_path": "src/routes/v1/[...path]/+server.ts", "matches_source": true, "evidence": "apps/src/routes/v1/[...path]/+server.ts exists"},
+    {"doc": "gladiMagma/README.md:51-53", "command_or_path": "cd ../deploy; docker compose --env-file ../.env -f compose.yml up -d --build; --profile tools run --rm migrate", "matches_source": true, "evidence": "deploy/compose.yml exists; service migrate with profiles [tools] at compose.yml:63-67"},
+    {"doc": "gladiMagma/README.md:57", "command_or_path": "deploy/Caddyfile", "matches_source": true, "evidence": "deploy/Caddyfile exists"},
+    {"doc": "gladiMagma/README.md:9", "command_or_path": "_docs/plan/07-phases.md", "matches_source": true, "evidence": "_docs/plan/07-phases.md exists at repo root"}
+  ],
+  "claims_checked": [
+    {"doc": "gladiMagma/README.md:15", "kind": "port", "claim": "PostgreSQL 127.0.0.1:5433 -> db:5432", "matches_source": true, "evidence": "deploy/compose.yml:34; .env.example:8"},
+    {"doc": "gladiMagma/README.md:16", "kind": "port", "claim": "backend 8080, compose publish 127.0.0.1:18089", "matches_source": true, "evidence": "config.go:61 default 8080; compose.yml:49"},
+    {"doc": "gladiMagma/README.md:17", "kind": "port", "claim": "Vite dev 5173", "matches_source": true, "evidence": "vite.config.ts sets no port, Vite default 5173"},
+    {"doc": "gladiMagma/README.md:18", "kind": "port", "claim": "web prod 3000, publish 127.0.0.1:13173", "matches_source": true, "evidence": "compose.yml:59,62"},
+    {"doc": "gladiMagma/README.md:44-46", "kind": "other", "claim": "/v1/* proxied server-side to BE_URL default http://127.0.0.1:8080, Vite proxy incl /v1/ws", "matches_source": true, "evidence": "apps/src/routes/v1/[...path]/+server.ts:8; vite.config.ts:11-13"},
+    {"doc": "gladiMagma/README.md:56", "kind": "structure", "claim": "db+api+web services, migrate one-shot on profile tools", "matches_source": true, "evidence": "compose.yml:26-67"},
+    {"doc": "gladiMagma/README.md:57", "kind": "platform", "claim": "Caddyfile still placeholder example.com/api.example.com/assets.example.com", "matches_source": true, "evidence": "deploy/Caddyfile:5,17,22"},
+    {"doc": "gladiMagma/README.md:6-9", "kind": "status", "claim": "Status Fase 1 skeleton: only healthz, initial migration and placeholder page; BMKG/MAGMA ingestion, scenario AI, scoring, game UI and WebSocket NOT yet built", "matches_source": false, "evidence": "backend/cmd/server/main.go:3-5,45,75 run BMKG ingestion tickers and ScenarioGenerator; internal/source/magma.go (804 lines, MAGMA login+fetch); delivery/http/game.go:36-39 scenario, players, answers, score routes; delivery/http/incidents.go:54-56; migrations 000002-000005; apps/src/routes/insiden/[slug]/+page.svelte (965 lines game UI), dashboard, login, tutorial routes"},
+    {"doc": "gladiMagma/README.md:64", "kind": "status", "claim": "Login/endpoint MAGMA tidak dipanggil pada Fase 1", "matches_source": false, "evidence": "internal/source/magma.go:6,51 implements MAGMA login; cmd/magmasnapshot, cmd/magmaimport exist (same root cause as README:6-9 stale status)"},
+    {"doc": "gladiMagma/README.md:61-63", "kind": "other", "claim": "MAGMA_APP_ID/MAGMA_SECRET_KEY read only by backend; token stored in api_tokens", "matches_source": true, "evidence": "config.go:64-65; repository/magma_token.go"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "Name GLADI and problem in gladiMagma/README.md:1-4 (train village volunteers to read official disaster reports and decide); main features in _docs/plan/01-requirements.md:15-22,34-39 (dashboard pixel map, visual-novel incident, quiz, server scoring) - plan counts for D1"},
+    "D2": {"result": "no", "evidence": "Backend: Go named README.md:23, commands go run ./cmd/migrate, go run ./cmd/server, go build (README.md:25-33) with Postgres requirement (27). Frontend: Bun+SvelteKit README.md:35, bun install / bun run dev / bun run build (38-41). Docker alternative README.md:50-54."},
+    "D3": {"result": "no", "evidence": "README.md:20 says copy .env.example; .env.example:6-50 lists every variable read in config.go:59-80 and BE_URL (.env.example:16)."},
+    "D4": {"result": "no", "evidence": "MAGMA called in code (internal/source/magma.go:6,51). README.md:59-64 credentials backend-only, token in api_tokens; _docs/plan/03-data-ai-pipeline.md:10-11,48-53,59-63 say which data (official PVMBG volcano reports -> volcano incidents) and the backend login/token flow with 55-60 min guard."},
+    "D5": {"result": "no", "evidence": "Stack named: Go backend, Bun+SvelteKit frontend, PostgreSQL, Docker Compose/Caddy (README.md:6,23,35,48-57); connections: browser -> web server-side /v1 proxy -> BE_URL backend (README.md:44-46), backend -> MAGMA with token in DB (README.md:59-63); _docs/plan/README.md:27-58, 03-data-ai-pipeline.md:5-12."},
+    "D6": {"result": "yes", "evidence": "No component list with name, version, source and licence in any doc (README.md and _docs/plan/* read in full). 0 of 7 direct runtime deps (go.mod 5 direct, apps/package.json dependencies 2) = 0%."},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All documented commands/paths exist: backend/cmd/migrate, backend/cmd/server, apps package.json scripts dev/build, apps/src/routes/v1/[...path]/+server.ts, deploy/compose.yml incl. migrate service on profile tools (compose.yml:63-67), deploy/Caddyfile, .env.example."},
+    "D9": {"result": "yes", "evidence": "No dependency-scan result (npm/bun audit, govulncheck, osv-scanner, Snyk, Trivy) in README.md or _docs/plan/*; grep for audit/osv/snyk/trivy/govulncheck found none."},
+    "D10": {"result": "yes", "evidence": "gladiMagma/README.md:6-9 states 'Status: Fase 1 - skeleton' and that BMKG/MAGMA ingestion, scenario AI, scoring and game UI are not yet built; the code has them: backend/cmd/server/main.go:3-5,45,75 (ingestion tickers + ScenarioGenerator), backend/internal/delivery/http/game.go:36-39 (scenario, players, answers, score), backend/internal/source/magma.go:6,51 (MAGMA login), apps/src/routes/insiden/[slug]/+page.svelte (965-line game screen). Same stale status at README.md:64 ('Login/endpoint MAGMA tidak dipanggil'). One point."},
+    "D11": {"result": "no", "evidence": "No placeholder/TODO in reader-facing README.md; its only in-repo reference (_docs/plan/07-phases.md) exists. 'Caddyfile masih placeholder' (README.md:57) is an accurate statement, not a placeholder in the docs. _docs/plan/* are plans, not checked."}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "No diagram image or Mermaid/ASCII component diagram; _docs/plan/README.md:27-58 is a folder tree, README.md:44-46 is prose."},
+    "Q2": {"result": "yes", "evidence": "_docs/plan/04-api-design.md:11-20 method+path table of own endpoints; 26-29 query params and example response for GET /v1/incidents; 46-57 request/response for POST /v1/scenarios/{id}/answers."},
+    "Q3": {"result": "yes", "evidence": "gladiMagma/README.md:48-57 production Docker Compose deploy (build, up, migrate) with deploy/compose.yml + deploy/Dockerfile; _docs/plan/04-api-design.md:82-92 Caddy host -> loopback port mapping."},
+    "Q4": {"result": "yes", "evidence": "_docs/plan/01-requirements.md:15-22 step-by-step user loop (6 steps) across dashboard/map hotspot, visual-novel incident screen, answer quiz with server feedback/points, return to map; screens described in _docs/plan/05-frontend.md:11-14. Borderline (plan doc)."},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "Structure map with roles: _docs/plan/README.md:27-58 (apps/, backend/cmd, internal/{app,config,database,delivery,repository,usecase}, deploy/). Developer notes/conventions: _docs/plan/README.md:25 (single root .env, no backend/.env, no empty folders, no separate scheduler) and _docs/plan/04-api-design.md:5-7 (base path /v1, uniform error format and codes)."},
+    "Q7": {"result": "yes", "evidence": "_docs/plan/06-open-questions.md:51 player identity is a UUID without auth, score resets on another device/browser; :46 no review UI, pending scenarios reviewed manually; :29 volcano lat/lon may be null; also README.md:57 Caddyfile still placeholder domains."}
+  },
+  "unlisted": [
+    "Code comment backend/internal/source/magma.go:3 cites _docs/magma-login-spec.md and _docs/magma-endpoints-catalog.md which are not in the submitted source (code comment, not reader doc; not D11).",
+    "Plan docs reference main.md and _docs/_assets/ (Farm pack, character zips) not in the submitted source (plans are not checked for D11).",
+    "Plan docs (05-frontend.md:5, 01-requirements.md:45) say no Leaflet / no auth admin, while package.json has leaflet and code has auth/superadmin routes - plans not checked for D10.",
+    "deploy/start-local.ps1 mentions port 55433 vs README 5433 (script comment, not reader doc)."
+  ],
+  "flags": [],
+  "notes": [
+    "_docs/plan/* labelled 'Planning Index ... final untuk eksekusi v1.0' (plan README.md:1-3): plan docs, used for D1-D6 and practices only.",
+    "Implementasi facts used only as part map (backend Go, frontend node)."
+  ]
+}

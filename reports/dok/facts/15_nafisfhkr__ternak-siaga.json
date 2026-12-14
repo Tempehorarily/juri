@@ -1,0 +1,455 @@
+{
+  "team": "yang penting makan",
+  "folder": "15_nafisfhkr__ternak-siaga",
+  "row_original": 15,
+  "live_row": 15,
+  "commit": "9a7c887 2026-12-13 19:14:59 +0700",
+  "parts": [
+    {
+      "path": "backend",
+      "stack": "Python 3.11 FastAPI + SQLAlchemy/Alembic + OR-Tools, PostgreSQL",
+      "role": "backend",
+      "runtime": true
+    },
+    {
+      "path": "frontend",
+      "stack": "Next.js 15 / React 19 / TypeScript / Leaflet",
+      "role": "frontend",
+      "runtime": true
+    }
+  ],
+  "doc_files": [
+    {
+      "path": "README.md",
+      "kind": "readme",
+      "lines_or_pages": 124
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "kind": "md",
+      "lines_or_pages": 89
+    },
+    {
+      "path": "docs/API_CONTRACT.md",
+      "kind": "md",
+      "lines_or_pages": 562,
+      "note": "status 'Proposed for team review' (API_CONTRACT.md:4) = design spec; counts for practices, not checked for D10/D11"
+    },
+    {
+      "path": "docs/PRD.md",
+      "kind": "md",
+      "lines_or_pages": 515,
+      "note": "Technical Design Document, status 'Proposed' (PRD.md:1,7) = plan; counts for D1-D6/practices only"
+    },
+    {
+      "path": "docs/COMPLIANCE_AND_LICENSES.md",
+      "kind": "md",
+      "lines_or_pages": 137,
+      "note": "audit record Phase 0.1/0.2 + component list; not a plan"
+    },
+    {
+      "path": "docs/MAGMA_INTEGRATION_SPEC.md",
+      "kind": "md",
+      "lines_or_pages": 108
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-12-role-specific-login-routes.md",
+      "kind": "md",
+      "lines_or_pages": 56,
+      "note": "implementation plan (AI-tool plan folder); not checked"
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "kind": "md",
+      "lines_or_pages": 51
+    },
+    {
+      "path": ".env.example",
+      "kind": "other",
+      "lines_or_pages": 36
+    },
+    {
+      "path": "frontend/.env.example",
+      "kind": "other",
+      "lines_or_pages": 1
+    }
+  ],
+  "not_team_docs": [
+    "docs/Peraturan_MAGMA_API_Hack_2026.md (copy of competition rules)",
+    "AGENTS.md (AI-assistant file)"
+  ],
+  "outside_links": [
+    {
+      "file": "README.md",
+      "line": 10,
+      "target_kind": "web"
+    },
+    {
+      "file": "docs/MAGMA_INTEGRATION_SPEC.md",
+      "line": 5,
+      "target_kind": "web"
+    }
+  ],
+  "env_vars_used": {
+    "per_part": [
+      {
+        "part": "backend",
+        "names": [
+          "DATABASE_URL (default)",
+          "MAGMA_APP_ID",
+          "MAGMA_SECRET_KEY",
+          "TOKEN_ENCRYPTION_KEY",
+          "JWT_SECRET (empty default, auth fails closed)",
+          "DEFAULT_VOLCANO_CODE",
+          "USE_MAGMA_MOCK",
+          "MAGMA_SOURCE_MODE",
+          "INVENTORY_SOURCE_MODE",
+          "ENABLE_PETERNAK_PORTAL",
+          "ENABLE_LOCATION_AWARENESS",
+          "CORS_ORIGINS",
+          "SEED_OPERATOR_PASSWORD",
+          "SEED_COORDINATOR_PASSWORD",
+          "TEST_DATABASE_URL"
+        ],
+        "template": ".env.example (backend/app/config.py:10-41 reads root .env; seed.py:191-192; tests/conftest.py:16)"
+      },
+      {
+        "part": "frontend",
+        "names": [
+          "NEXT_PUBLIC_API_BASE_URL (default http://localhost:8000)",
+          "NEXT_PUBLIC_USE_MOCK_API"
+        ],
+        "template": "frontend/.env.example + README.md:89 (frontend/src/lib/api.ts:44,48)"
+      }
+    ]
+  },
+  "magma_used_in_code": {
+    "found": true,
+    "evidence": [
+      "backend/app/services/magma_transport.py:19 ALLOWED_HOST = \"vsi.esdm.go.id\"",
+      "backend/app/services/token_manager.py",
+      "backend/app/routers/magma.py:15-57"
+    ]
+  },
+  "direct_runtime_deps": {
+    "count": 19,
+    "manifests": [
+      "backend/requirements.txt (15 entries incl. pytest, ruff)",
+      "frontend/package.json dependencies (4: next, react, react-dom, leaflet)"
+    ]
+  },
+  "component_list": {
+    "path": "docs/COMPLIANCE_AND_LICENSES.md:5-51",
+    "entries_complete": 18,
+    "coverage_pct": 95,
+    "fields_present": [
+      "name",
+      "version",
+      "source (section headers: 'Sumber: PyPI' :7, 'Sumber: npm registry' :35)",
+      "licence"
+    ],
+    "note": "pwdlib[argon2] licence not declared (:23); excluding pytest/ruff gives 16/17 = 94%"
+  },
+  "documented_commands": [
+    {
+      "doc": "README.md:36",
+      "command_or_path": "Copy-Item .env.example .env",
+      "matches_source": true,
+      "evidence": ".env.example exists at root"
+    },
+    {
+      "doc": "README.md:37",
+      "command_or_path": "docker compose up -d db",
+      "matches_source": true,
+      "evidence": "docker-compose.yml:2 service db"
+    },
+    {
+      "doc": "README.md:39",
+      "command_or_path": "pip install -r backend\\requirements.txt",
+      "matches_source": true,
+      "evidence": "backend/requirements.txt exists"
+    },
+    {
+      "doc": "README.md:41",
+      "command_or_path": "alembic upgrade head (from backend/)",
+      "matches_source": true,
+      "evidence": "backend/alembic.ini, backend/alembic/versions/"
+    },
+    {
+      "doc": "README.md:42",
+      "command_or_path": "python -m uvicorn app.main:app --reload (from backend/)",
+      "matches_source": true,
+      "evidence": "backend/app/main.py:95 app"
+    },
+    {
+      "doc": "README.md:48-50",
+      "command_or_path": "cd frontend; npm ci; npm run dev",
+      "matches_source": true,
+      "evidence": "frontend/package-lock.json; package.json:6 dev"
+    },
+    {
+      "doc": "README.md:62-63",
+      "command_or_path": "docker compose up --build -d; docker compose exec backend alembic upgrade head",
+      "matches_source": true,
+      "evidence": "docker-compose.yml:17 backend; Dockerfile copies alembic + alembic.ini"
+    },
+    {
+      "doc": "README.md:66",
+      "command_or_path": "backend/app/seed.py, SEED_OPERATOR_PASSWORD, SEED_COORDINATOR_PASSWORD",
+      "matches_source": true,
+      "evidence": "backend/app/seed.py:191-192"
+    },
+    {
+      "doc": "README.md:72",
+      "command_or_path": "backend/Dockerfile",
+      "matches_source": true,
+      "evidence": "file exists"
+    },
+    {
+      "doc": "README.md:76-83",
+      "command_or_path": "env vars DATABASE_URL, JWT_SECRET, MAGMA_APP_ID, MAGMA_SECRET_KEY, TOKEN_ENCRYPTION_KEY, MAGMA_SOURCE_MODE, USE_MAGMA_MOCK, INVENTORY_SOURCE_MODE, DEFAULT_VOLCANO_CODE, CORS_ORIGINS, ENABLE_PETERNAK_PORTAL, ENABLE_LOCATION_AWARENESS",
+      "matches_source": true,
+      "evidence": "backend/app/config.py:17-28 (pydantic-settings field names)"
+    },
+    {
+      "doc": "README.md:89",
+      "command_or_path": "NEXT_PUBLIC_API_BASE_URL, NEXT_PUBLIC_USE_MOCK_API",
+      "matches_source": true,
+      "evidence": "frontend/src/lib/api.ts:44,48"
+    },
+    {
+      "doc": "README.md:95-100",
+      "command_or_path": "TEST_DATABASE_URL; python -m ruff check .; python -m pytest -v",
+      "matches_source": true,
+      "evidence": "backend/tests/conftest.py:16; ruff/pytest in requirements.txt:14-15"
+    },
+    {
+      "doc": "README.md:105-107",
+      "command_or_path": "npm ci; npm run typecheck; npm run build",
+      "matches_source": true,
+      "evidence": "frontend/package.json:7,9"
+    },
+    {
+      "doc": "README.md:110",
+      "command_or_path": ".github/workflows/ci.yml",
+      "matches_source": true,
+      "evidence": "file exists"
+    }
+  ],
+  "claims_checked": [
+    {
+      "doc": "README.md:22,33",
+      "kind": "version",
+      "claim": "Python 3.11+",
+      "matches_source": true,
+      "evidence": "backend/Dockerfile:1 python:3.11-slim; ci.yml:48"
+    },
+    {
+      "doc": "README.md:33",
+      "kind": "version",
+      "claim": "Node.js 20+",
+      "matches_source": true,
+      "evidence": "no engines field; CI node 22"
+    },
+    {
+      "doc": "README.md:24",
+      "kind": "version",
+      "claim": "PostgreSQL 16 on Compose/CI",
+      "matches_source": true,
+      "evidence": "docker-compose.yml:3, ci.yml:17 postgres:16"
+    },
+    {
+      "doc": "README.md:27",
+      "kind": "other",
+      "claim": "Alembic history ends at 0003_raw_magma_responses",
+      "matches_source": true,
+      "evidence": "backend/alembic/versions/0003_raw_magma_responses.py:12"
+    },
+    {
+      "doc": "README.md:53",
+      "kind": "port",
+      "claim": "frontend defaults to http://localhost:8000",
+      "matches_source": true,
+      "evidence": "frontend/src/lib/api.ts:44; Dockerfile CMD port 8000"
+    },
+    {
+      "doc": "README.md:12",
+      "kind": "other",
+      "claim": "STALE after 300 s default",
+      "matches_source": true,
+      "evidence": "backend/app/config.py:39 magma_activity_ttl_sec=300"
+    },
+    {
+      "doc": "README.md:9",
+      "kind": "status",
+      "claim": "frontend has dashboard, inventaris, verifikasi, rencana, portal peternak",
+      "matches_source": true,
+      "evidence": "frontend/src/app/{dashboard,inventaris,verifikasi,rencana,peternak}"
+    },
+    {
+      "doc": "README.md:66",
+      "kind": "status",
+      "claim": "seeder accepts only MOCK + SIMULATION",
+      "matches_source": true,
+      "evidence": "backend/app/seed.py:127-131"
+    },
+    {
+      "doc": "README.md:110",
+      "kind": "other",
+      "claim": "CI runs lint, migration, backend tests on PG16, typecheck and build",
+      "matches_source": true,
+      "evidence": ".github/workflows/ci.yml:51-79"
+    },
+    {
+      "doc": "README.md:25,70",
+      "kind": "platform",
+      "claim": "hosting Vercel + Railway + Supabase",
+      "matches_source": true,
+      "evidence": "no deploy config; consistent with README:10"
+    },
+    {
+      "doc": "docs/COMPLIANCE_AND_LICENSES.md:62",
+      "kind": "platform",
+      "claim": "Vercel/Render only deployment targets, 'belum dipakai'",
+      "matches_source": false,
+      "evidence": "README.md:10,25,70 say deployed on Vercel + Railway (doc is dated Phase 0.1)"
+    },
+    {
+      "doc": "docs/COMPLIANCE_AND_LICENSES.md:59",
+      "kind": "status",
+      "claim": "OpenStreetMap tiles 'belum dipakai'",
+      "matches_source": false,
+      "evidence": "frontend/src/components/EvacuationMapClient.tsx:56 and LocationPickerClient.tsx:58 load tile.openstreetmap.org"
+    },
+    {
+      "doc": "docs/COMPLIANCE_AND_LICENSES.md:51",
+      "kind": "status",
+      "claim": "shadcn/ui not installed; frontend/.env.example only NEXT_PUBLIC_API_BASE_URL",
+      "matches_source": true,
+      "evidence": "frontend/package.json has no shadcn; frontend/.env.example 1 line"
+    },
+    {
+      "doc": "docs/COMPLIANCE_AND_LICENSES.md:11-49",
+      "kind": "version",
+      "claim": "installed versions of all listed components",
+      "matches_source": true,
+      "evidence": "all satisfy backend/requirements.txt ranges and frontend/package.json caret ranges (e.g. cryptography 46.0.7 within >=44,<47; next 15.5.29 within ^15.5.0)"
+    },
+    {
+      "doc": "docs/API_CONTRACT.md:114-482",
+      "kind": "endpoint",
+      "claim": "own endpoint list",
+      "matches_source": true,
+      "evidence": "all present in backend/app/routers/*.py and main.py:95 (doc is a 'Proposed' design spec, not counted for D10 anyway)"
+    },
+    {
+      "doc": "docs/MAGMA_INTEGRATION_SPEC.md:17",
+      "kind": "other",
+      "claim": "MAGMA base host vsi.esdm.go.id",
+      "matches_source": true,
+      "evidence": "backend/app/services/magma_transport.py:19"
+    }
+  ],
+  "unfinished": [
+    {
+      "doc": "CONTRIBUTING.md:21",
+      "kind": "broken-link",
+      "text": "link to docs/implementasi%20plan/phase0.2.md; folder absent and gitignored (.gitignore 'docs/implementasi plan/')"
+    },
+    {
+      "doc": "docs/MAGMA_INTEGRATION_SPEC.md:5; docs/COMPLIANCE_AND_LICENSES.md:131",
+      "kind": "broken-link",
+      "text": "reference to docs/MAGMA OPEN API V2.pdf as source of truth; file absent and gitignored"
+    }
+  ],
+  "mistakes_checked": {
+    "D1": {
+      "result": "no",
+      "evidence": "README.md:1-3 name TernakSiaga, problem (cattle evacuation logistics allocation), features (activity view, inventory, verification, plan calculation, approval, peternak portal)"
+    },
+    "D2": {
+      "result": "no",
+      "evidence": "backend: README.md:33-43 (Python, pip install, alembic, uvicorn) + Compose :61-63; frontend: README.md:47-51 (npm ci, npm run dev)"
+    },
+    "D3": {
+      "result": "no",
+      "evidence": ".env.example lists all backend vars, README.md:33 points to it and README.md:74-83 table; SEED_* README.md:66; TEST_DATABASE_URL README.md:95; frontend vars README.md:89 + frontend/.env.example"
+    },
+    "D4": {
+      "result": "no",
+      "evidence": "README.md:12-13 (latest snapshot / protected refresh), README.md:78 server-side credentials; docs/MAGMA_INTEGRATION_SPEC.md:19-52 endpoints, token flow, rate limits"
+    },
+    "D5": {
+      "result": "no",
+      "evidence": "README.md:19-27 stack table with roles, FastAPI the only app API, PostgreSQL via DATABASE_URL, hosting Vercel/Railway/Supabase"
+    },
+    "D6": {
+      "result": "no",
+      "evidence": "docs/COMPLIANCE_AND_LICENSES.md:5-49: 18/19 direct runtime deps with name, version, source (PyPI/npm), licence = 95% (pwdlib licence missing)"
+    },
+    "D7": {
+      "result": "HELD",
+      "evidence": "held by Toni 14 Dec 2026"
+    },
+    "D8": {
+      "result": "no",
+      "evidence": "all 14 documented command/path/env groups exist (documented_commands)"
+    },
+    "D9": {
+      "result": "no",
+      "evidence": "docs/COMPLIANCE_AND_LICENSES.md:68-69 pip-audit and npm audit --omit=dev results"
+    },
+    "D10": {
+      "result": "no",
+      "evidence": "Both mismatches (docs/COMPLIANCE_AND_LICENSES.md:59,62) are in a doc that README.md:117 labels as a record of an earlier audit phase: not checked under the ruling of 14 Dec 2026. Other claims match."
+    },
+    "D11": {
+      "result": "yes",
+      "evidence": "CONTRIBUTING.md:21 links docs/implementasi%20plan/phase0.2.md (absent, gitignored); docs/MAGMA_INTEGRATION_SPEC.md:5 and COMPLIANCE_AND_LICENSES.md:131 cite docs/MAGMA OPEN API V2.pdf (absent, gitignored)"
+    }
+  },
+  "practices_checked": {
+    "Q1": {
+      "result": "yes",
+      "evidence": "docs/PRD.md:199-219 Mermaid flowchart: Next.js -> FastAPI -> MAGMA adapter/extractor/solver -> PostgreSQL, MAGMA PVMBG (plan doc, counts for practices); also API_CONTRACT.md:35-53 sequence diagram"
+    },
+    "Q2": {
+      "result": "yes",
+      "evidence": "docs/API_CONTRACT.md:114-482 method+path for own endpoints with request/response examples (e.g. :131-139 POST /api/auth/login)"
+    },
+    "Q3": {
+      "result": "yes",
+      "evidence": "README.md:68-91 Railway backend from backend/Dockerfile with production variables table, Vercel frontend env vars and redeploy note, CORS"
+    },
+    "Q4": {
+      "result": "yes",
+      "evidence": "docs/PRD.md:150-180 five Given/When/Then user journeys (peternak confirm, operator verify & calculate, coordinator approve, re-optimization, MAGMA unavailable)"
+    },
+    "Q5": {
+      "result": "DROPPED",
+      "evidence": "dropped by Toni 14 Dec 2026"
+    },
+    "Q6": {
+      "result": "yes",
+      "evidence": "structure map: docs/PRD.md:416-430 table of target files and responsibilities per area (borderline: ownership-oriented); developer notes: README.md:93-108 test/lint commands, CONTRIBUTING.md:79-83 code conventions"
+    },
+    "Q7": {
+      "result": "yes",
+      "evidence": "README.md:112-117 limits: LIVE+SIMULATION still SIMULATION plan; recommendation field/geometry pending verification (also README.md:13 recommendation_text null); STALE data rules"
+    }
+  },
+  "unlisted": [
+    "docs/API_CONTRACT.md:7 and docs/PRD.md:193 name Render as prod backend, README.md:70 Railway (both labelled Proposed design docs, not checked for D10)",
+    ".env.example:16 comment mentions Render",
+    "docs/Peraturan_MAGMA_API_Hack_2026.md is a copy of competition rules (not team docs)",
+    "Docs refer readers to AGENTS.md (AI-assistant file, README.md:121, CONTRIBUTING.md:3)"
+  ],
+  "flags": [
+    "DOC-OUTSIDE-REPO"
+  ],
+  "notes": [
+    "D10 rests on the compliance audit record, which dates itself (Phase 0.1); if Toni rules dated audit records exempt, D10 becomes no and score 9.",
+    "P = 6 practices (Q1,Q2,Q3,Q4,Q6,Q7), capped at 5; Q6 borderline but does not change score.",
+    "Main session 14 Dec 2026: D10 set to no by the targeted re-check after Toni's rulings."
+  ]
+}

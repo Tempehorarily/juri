@@ -1,0 +1,381 @@
+{
+ "team": "Velography",
+ "folder": "81_RyzzUnavailable__loka",
+ "row_original": 81,
+ "live_row": 80,
+ "commit": "fd80961 2026-12-14 02:35:53 +0800",
+ "parts": [
+  {
+   "path": ".",
+   "stack": "Node.js 26 + Express 5 server, vanilla JS/Leaflet PWA frontend served from public/",
+   "role": "fullstack",
+   "runtime": true
+  }
+ ],
+ "doc_files": [
+  {
+   "path": "README.md",
+   "kind": "readme",
+   "lines_or_pages": 320
+  },
+  {
+   "path": "docs/DOKUMENTASI.md",
+   "kind": "md",
+   "lines_or_pages": 381
+  },
+  {
+   "path": "docs/CARA-KERJA-DATA.md",
+   "kind": "md",
+   "lines_or_pages": 245
+  },
+  {
+   "path": "docs/PETA.md",
+   "kind": "md",
+   "lines_or_pages": 198
+  },
+  {
+   "path": "docs/KOMPONEN.md",
+   "kind": "md",
+   "lines_or_pages": 138
+  },
+  {
+   "path": "docs/PEMAKAIAN-AI.md",
+   "kind": "md",
+   "lines_or_pages": 47
+  },
+  {
+   "path": "docs/desain/DESAIN.md",
+   "kind": "md",
+   "lines_or_pages": 116
+  },
+  {
+   "path": "docs/desain/DESIGN-v1.1.md",
+   "kind": "md",
+   "lines_or_pages": 3569
+  }
+ ],
+ "outside_links": [
+  {
+   "file": "README.md",
+   "line": 42,
+   "target_kind": "video"
+  },
+  {
+   "file": "docs/PETA.md",
+   "line": 3,
+   "target_kind": "web"
+  }
+ ],
+ "env_vars_used": {
+  "per_part": [
+   {
+    "part": ".",
+    "names": [
+     "MAGMA_APP_ID",
+     "MAGMA_SECRET_KEY",
+     "MAGMA_BASE_URL (default)",
+     "DATA_DIR (default)",
+     "PORT (default 3000)",
+     "LOKA_MODE (optional)",
+     "KRB_WMS_URL (optional)",
+     "KRB_LAYER_NAMA (optional)",
+     "TRUST_PROXY (optional)",
+     "CANONICAL_HOST (optional)"
+    ],
+    "template": ".env.example (all except LOKA_MODE; LOKA_MODE documented README.md:247, CARA-KERJA-DATA.md:124)"
+   }
+  ]
+ },
+ "magma_used_in_code": {
+  "found": true,
+  "evidence": [
+   "server.js:14 default base https://vsi.esdm.go.id/data (MAGMA)",
+   "src/magma.js:114 fetch dasar + /api/login/stakeholder"
+  ]
+ },
+ "direct_runtime_deps": {
+  "count": 3,
+  "manifests": [
+   "package.json:16-20 (dotenv, express, leaflet)"
+  ]
+ },
+ "component_list": {
+  "path": "docs/DOKUMENTASI.md:207-211 (also docs/KOMPONEN.md:8-12 with source stated in KOMPONEN.md:4)",
+  "entries_complete": 3,
+  "coverage_pct": 100,
+  "fields_present": [
+   "name",
+   "version",
+   "source",
+   "licence"
+  ]
+ },
+ "documented_commands": [
+  {
+   "doc": "README.md:228",
+   "command_or_path": "npm install",
+   "matches_source": true,
+   "evidence": "package.json exists"
+  },
+  {
+   "doc": "README.md:229",
+   "command_or_path": "cp .env.example .env",
+   "matches_source": true,
+   "evidence": ".env.example exists"
+  },
+  {
+   "doc": "README.md:254",
+   "command_or_path": "npm start",
+   "matches_source": true,
+   "evidence": "package.json:8 start script"
+  },
+  {
+   "doc": "README.md:260",
+   "command_or_path": "npm test",
+   "matches_source": true,
+   "evidence": "package.json:10 test script"
+  },
+  {
+   "doc": "README.md:268",
+   "command_or_path": "npm run arsip",
+   "matches_source": true,
+   "evidence": "package.json:9 arsip script"
+  },
+  {
+   "doc": "README.md:275",
+   "command_or_path": "Dockerfile, fly.toml",
+   "matches_source": true,
+   "evidence": "both files at repo root"
+  },
+  {
+   "doc": "docs/CARA-KERJA-DATA.md:210",
+   "command_or_path": "docker build -t loka .",
+   "matches_source": true,
+   "evidence": "Dockerfile exists"
+  },
+  {
+   "doc": "docs/CARA-KERJA-DATA.md:216",
+   "command_or_path": "docker-entrypoint.sh, .gitattributes, .dockerignore",
+   "matches_source": true,
+   "evidence": "ls at repo root"
+  },
+  {
+   "doc": "docs/CARA-KERJA-DATA.md:225",
+   "command_or_path": "fly volumes create loka_data ...",
+   "matches_source": true,
+   "evidence": "generic fly CLI; fly.toml:19 source loka_data"
+  },
+  {
+   "doc": "docs/CARA-KERJA-DATA.md:237-245",
+   "command_or_path": "test/*.test.js files listed",
+   "matches_source": true,
+   "evidence": "ls test/ shows login, data, gunung-server, api, laporan-server, log, docker, server, gunung, tampilan, halaman tests"
+  },
+  {
+   "doc": "docs/DOKUMENTASI.md:93-98",
+   "command_or_path": "public/pijak.js, peta-kabar.js, jarak.js, fitur.js, fasilitas.js",
+   "matches_source": true,
+   "evidence": "ls public/; public/fitur.js:11 FASILITAS_AKTIF false"
+  },
+  {
+   "doc": "README.md:240-247",
+   "command_or_path": "env var names",
+   "matches_source": true,
+   "evidence": "server.js:13-24, src/app.js:31-32,66, src/keamanan.js:16,48, src/mode.js LOKA_MODE"
+  }
+ ],
+ "claims_checked": [
+  {
+   "doc": "docs/DOKUMENTASI.md:209-211",
+   "kind": "version",
+   "claim": "express 5.3.0, dotenv 18.0.10, leaflet 1.9.4",
+   "matches_source": true,
+   "evidence": "package.json:17-19 ^18.0.10, ^5.3.0, ^1.9.4"
+  },
+  {
+   "doc": "README.md:211,223",
+   "kind": "version",
+   "claim": "Node.js 26 or newer",
+   "matches_source": true,
+   "evidence": "package.json:13 engines >=26; Dockerfile:3 node:26"
+  },
+  {
+   "doc": "README.md:244,257",
+   "kind": "port",
+   "claim": "default port 3000",
+   "matches_source": true,
+   "evidence": "server.js:13 PORT || 3000"
+  },
+  {
+   "doc": "docs/CARA-KERJA-DATA.md:215",
+   "kind": "port",
+   "claim": "container port 8080",
+   "matches_source": true,
+   "evidence": "Dockerfile:18,27; fly.toml:14,23"
+  },
+  {
+   "doc": "docs/CARA-KERJA-DATA.md:97-99",
+   "kind": "endpoint",
+   "claim": "GET /api/gunung, /api/status-gunung, /api/laporan-gunung",
+   "matches_source": true,
+   "evidence": "src/app.js:166-168"
+  },
+  {
+   "doc": "README.md:127",
+   "kind": "endpoint",
+   "claim": "/mdpl, /kata-siapa, /pijak routes",
+   "matches_source": true,
+   "evidence": "src/app.js RUTE_DIKENAL"
+  },
+  {
+   "doc": "README.md:217; docs/DOKUMENTASI.md:152",
+   "kind": "platform",
+   "claim": "Docker on Fly.io",
+   "matches_source": true,
+   "evidence": "fly.toml, Dockerfile"
+  },
+  {
+   "doc": "docs/DOKUMENTASI.md:196",
+   "kind": "other",
+   "claim": "rate limit 120/min per IP",
+   "matches_source": true,
+   "evidence": "src/keamanan.js:75 maks=120, 60s"
+  },
+  {
+   "doc": "docs/PETA.md:387-395",
+   "kind": "structure",
+   "claim": "public/index.html, style.css, gunung.js, tampilan.js, menu.js, app.js, fonts/",
+   "matches_source": true,
+   "evidence": "ls public/"
+  },
+  {
+   "doc": "README.md:216",
+   "kind": "count",
+   "claim": "929 automated tests in v3.0.0",
+   "matches_source": true,
+   "evidence": "883 test()/it() call lines found by grep; tests are also generated in loops, exact count not verifiable statically, not counted as a mismatch"
+  },
+  {
+   "doc": "docs/PETA.md:273-275",
+   "kind": "status",
+   "claim": "MDPL page 'dibangun di tahap berikutnya'; Kata Siapa and Pijak labelled 'Segera, tidak bisa dibuka'",
+   "matches_source": false,
+   "evidence": "public/menu.js:18-19 kata-siapa and pijak aktif: true; README.md:72-74 says both available (v2.0.0, v3.0.0); public/kata-siapa.js and public/pijak.js exist. PETA.md is a current doc linked from README.md:175, not labelled as a phase record"
+  },
+  {
+   "doc": "docs/PETA.md:422",
+   "kind": "status",
+   "claim": "checklist: Kata Siapa and Pijak labelled Segera, no effect",
+   "matches_source": false,
+   "evidence": "same as above (same root, counted once)"
+  },
+  {
+   "doc": "docs/CARA-KERJA-DATA.md:221",
+   "kind": "other",
+   "claim": "fly.toml holds only TRUST_PROXY, PORT, DATA_DIR",
+   "matches_source": false,
+   "evidence": "fly.toml:16 also CANONICAL_HOST (minor; D10 already yes)"
+  }
+ ],
+ "unfinished": [
+  {
+   "doc": "docs/DOKUMENTASI.md:16",
+   "kind": "placeholder",
+   "text": "Video demonstrasi: [TAUTAN DIISI SEBELUM KIRIM]"
+  },
+  {
+   "doc": "docs/DOKUMENTASI.md:381",
+   "kind": "broken-link",
+   "text": "link to ../README.md#rencana-pengembangan: README.md exists but has no such heading (section is 'Riwayat versi dan rencana', README.md:129); anchor only, noted"
+  }
+ ],
+ "mistakes_checked": {
+  "D1": {
+   "result": "no",
+   "evidence": "README.md:3-7 name LOKA; README.md:60-64 problem; README.md:66-120 main features"
+  },
+  "D2": {
+   "result": "no",
+   "evidence": "README.md:223-261 Node.js 26, npm install, cp .env.example .env, npm start, npm test; single runtime part"
+  },
+  "D3": {
+   "result": "no",
+   "evidence": "README.md:239-247 and docs/DOKUMENTASI.md:170-180 name every env var read in server.js:13-24, src/app.js:31-32,66, src/keamanan.js, src/mode.js; .env.example:1-9"
+  },
+  "D4": {
+   "result": "no",
+   "evidence": "README.md:177-195 which MAGMA data (volcano list, status summary, reports), server-only calls, token reuse, cache; docs/CARA-KERJA-DATA.md:15-62 login/token flow"
+  },
+  "D5": {
+   "result": "no",
+   "evidence": "README.md:207-217 stack; docs/DOKUMENTASI.md:136-154 architecture MAGMA -> server -> cache -> browser, Fly.io"
+  },
+  "D6": {
+   "result": "no",
+   "evidence": "docs/DOKUMENTASI.md:207-211 express/dotenv/leaflet with version, npm URL source and licence: 3/3 direct runtime deps (100%)"
+  },
+  "D7": {
+   "result": "HELD",
+   "evidence": "held by Toni 14 Dec 2026"
+  },
+  "D8": {
+   "result": "no",
+   "evidence": "all documented commands/files/env names exist: package.json:8-10 scripts, .env.example, Dockerfile, docker-entrypoint.sh, test files, public/*.js (see documented_commands)"
+  },
+  "D9": {
+   "result": "no",
+   "evidence": "docs/DOKUMENTASI.md:190 npm audit (13 Desember 2026): found 0 vulnerabilities; README.md:302"
+  },
+  "D10": {
+   "result": "yes",
+   "evidence": "docs/PETA.md:273-275 says Kata Siapa and Pijak are 'Segera, tidak bisa dibuka' and MDPL page built later, contradicted by public/menu.js:18-19 (aktif: true) and README.md:72-74 (both available). Also docs/CARA-KERJA-DATA.md:221 omits CANONICAL_HOST from fly.toml:16 (same item, counted once)"
+  },
+  "D11": {
+   "result": "yes",
+   "evidence": "docs/DOKUMENTASI.md:16 'Video demonstrasi: [TAUTAN DIISI SEBELUM KIRIM]' placeholder left in reader-facing doc (video link is not a D item, so not a stand-in)"
+  }
+ },
+ "practices_checked": {
+  "Q1": {
+   "result": "yes",
+   "evidence": "docs/DOKUMENTASI.md:138-145 Mermaid flowchart: MAGMA, Server LOKA, Cache, Browser, OpenStreetMap with arrows; also docs/CARA-KERJA-DATA.md:17-33"
+  },
+  "Q2": {
+   "result": "yes",
+   "evidence": "docs/CARA-KERJA-DATA.md:95-112 GET /api/gunung, /api/status-gunung, /api/laporan-gunung with example JSON response and status codes"
+  },
+  "Q3": {
+   "result": "yes",
+   "evidence": "docs/CARA-KERJA-DATA.md:205-225 docker build -t loka ., volume, fly secrets set, fly volumes create, TRUST_PROXY=1; README.md:273-278"
+  },
+  "Q4": {
+   "result": "yes",
+   "evidence": "README.md:280-289 8-step user flow covering map/legend, search, detail and distance, KRB layer, menu, Kata Siapa; docs/DOKUMENTASI.md:100 Pijak usage"
+  },
+  "Q5": {
+   "result": "DROPPED",
+   "evidence": "dropped by Toni 14 Dec 2026"
+  },
+  "Q6": {
+   "result": "yes",
+   "evidence": "structure map docs/PETA.md:385-395 (files and roles); developer notes docs/CARA-KERJA-DATA.md:227-245 (npm test, what each test file covers) and README.md:154-162 release rules"
+  },
+  "Q7": {
+   "result": "yes",
+   "evidence": "README.md:122-125 known limitations (360x640 Kata Siapa panel covers layer button; 320x568 menu needs scroll); docs/DOKUMENTASI.md:371-379"
+  }
+ },
+ "unlisted": [
+  "docs/DOKUMENTASI.md:381 anchor #rencana-pengembangan does not exist in README.md (file exists)",
+  "PRODUCT.md is a context file for the Impeccable AI design skill (docs/PEMAKAIAN-AI.md:12) and also says Kata Siapa/Pijak not built (PRODUCT.md:12,17); treated as AI-assistant file, not documentation",
+  "CLAUDE.md is an AI-assistant file, not documentation",
+  "docs/desain/DESAIN.md and DESIGN-v1.1.md are labelled design drafts (plans), not checked for D10/D11"
+ ],
+ "flags": [
+  "DOC-OUTSIDE-REPO"
+ ],
+ "notes": [
+  "Implementasi facts used only as a map (single fullstack Node part, Fly.io deploy).",
+  "Score = 5 + min(6,5) - 2 = 8"
+ ]
+}

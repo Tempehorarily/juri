@@ -1,0 +1,93 @@
+{
+  "team": "Be Prepared",
+  "folder": "67_AnakBaru1__MagmaTalk",
+  "row_original": 67,
+  "live_row": 66,
+  "commit": "8eba664 2026-12-13 22:47:42 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python FastAPI + PostgreSQL/PostGIS (Supabase)", "role": "backend", "runtime": true},
+    {"path": "frontend", "stack": "React 18 + Vite + TypeScript PWA (Vercel, frontend/vercel.json)", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "backend/README.md", "kind": "readme", "lines_or_pages": 79},
+    {"path": "frontend/README.md", "kind": "readme", "lines_or_pages": 29},
+    {"path": "docs/SRS_dan_Alur_Sistem.md", "kind": "md", "lines_or_pages": 179, "note": "requirements spec v1.0 dated 11 Dec (pre-build plan): counts for D1-D6/practices, not checked for D10/D11"},
+    {"path": "docs/Plan_Arsitektur_MAGMA.md", "kind": "md", "lines_or_pages": 141, "note": "labelled plan ('Rencana dan arsitektur', 'Rancangan implementasi'): not checked for D10/D11"},
+    {"path": "docs/ERD.md", "kind": "md", "lines_or_pages": 151},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 121, "note": "commented env template"},
+    {"path": "docs/MAGMA - OPEN API v2 (Public).postman_collection.json", "kind": "other", "lines_or_pages": 0, "note": "copy of MAGMA API reference: not team documentation"},
+    {"path": "AGENTS.md", "kind": "other", "lines_or_pages": 30, "note": "AI-assistant file: not documentation"}
+  ],
+  "outside_links": [
+    {"file": "docs/Plan_Arsitektur_MAGMA.md", "line": 89, "target_kind": "gdocs"},
+    {"file": "docs/Plan_Arsitektur_MAGMA.md", "line": 89, "target_kind": "web"},
+    {"file": "docs/Plan_Arsitektur_MAGMA.md", "line": 135, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["DATABASE_URL (required, no default, config.py:46)", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "JWT_SECRET", "VAPID_*", "GEMINI_API_KEY", "others with defaults (config.py:32-113)"], "template": ".env.example"},
+    {"part": "frontend", "names": ["VITE_API_BASE_URL (default /api/v1, api.ts:60-63)", "VITE_MAP_STYLE_URL (default, api.ts:79-84)"], "template": ".env.example (vite envDir = repo root, vite.config.ts:19)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/app/core/config.py:49 MAGMA_API_BASE_URL https://vsi.esdm.go.id/data", "backend/app/services/magma_client.py (MAGMA client, token login)"]},
+  "direct_runtime_deps": {"count": 33, "manifests": ["frontend/package.json dependencies: 14", "backend/requirements.txt: 19"]},
+  "component_list": {"path": "", "entries_complete": 0, "coverage_pct": 0, "fields_present": [], "note": "only prose stack names (frontend/README.md:3, backend/README.md:3, requirements.txt comments); no list with version, source and licence"},
+  "documented_commands": [
+    {"doc": "backend/README.md:19", "command_or_path": "python -m venv backend\\.venv", "matches_source": true, "evidence": "standard tool; backend/ exists"},
+    {"doc": "backend/README.md:21", "command_or_path": "pip install -r backend\\requirements.txt", "matches_source": true, "evidence": "backend/requirements.txt exists"},
+    {"doc": "backend/README.md:28", "command_or_path": "backend\\scripts\\seed_demo.py", "matches_source": true, "evidence": "ls backend/scripts: seed_demo.py"},
+    {"doc": "backend/README.md:33-34", "command_or_path": "backend\\scripts\\test_magma.py, test_stage3.py", "matches_source": true, "evidence": "ls backend/scripts"},
+    {"doc": "backend/README.md:42", "command_or_path": "uvicorn app.main:app --app-dir backend", "matches_source": true, "evidence": "backend/app/main.py:62 app = FastAPI(...)"},
+    {"doc": "backend/README.md:75", "command_or_path": "python backend/scripts/generate_vapid.py", "matches_source": true, "evidence": "ls backend/scripts: generate_vapid.py"},
+    {"doc": "backend/README.md:8", "command_or_path": ".env copied from .env.example at repo root", "matches_source": true, "evidence": ".env.example at root; config.py:10-14 reads REPO_ROOT/.env (folder name 'MAGMA/' vs repo name is a folder-name typo, UNLISTED)"},
+    {"doc": "backend/README.md:9-12", "command_or_path": "DATABASE_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY, JWT_SECRET", "matches_source": true, "evidence": "config.py:46,50,51,68"},
+    {"doc": "backend/README.md:76", "command_or_path": "VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT", "matches_source": true, "evidence": "config.py:61-63"},
+    {"doc": "frontend/README.md:85", "command_or_path": "VITE_API_BASE_URL", "matches_source": true, "evidence": "frontend/src/lib/api.ts:60"},
+    {"doc": "frontend/README.md:98-99", "command_or_path": "npm run dev", "matches_source": true, "evidence": "frontend/package.json:7"},
+    {"doc": "frontend/README.md:106-107", "command_or_path": "npm run build", "matches_source": true, "evidence": "frontend/package.json:8"}
+  ],
+  "claims_checked": [
+    {"doc": "backend/README.md:42", "kind": "port", "claim": "backend port 8001", "matches_source": true, "evidence": "config.py:38 BACKEND_PORT 8001; vite.config.ts:10 proxy 127.0.0.1:8001"},
+    {"doc": "frontend/README.md:96", "kind": "port", "claim": "Vite dev 5173", "matches_source": true, "evidence": "package.json:7 vite --port 5173; vite.config.ts:29"},
+    {"doc": "frontend/README.md:85", "kind": "other", "claim": "proxy /api/v1 to http://127.0.0.1:8001", "matches_source": true, "evidence": "vite.config.ts:8-12"},
+    {"doc": "frontend/README.md:3", "kind": "version", "claim": "React 18", "matches_source": true, "evidence": "package.json:23 react ^18.3.1"},
+    {"doc": "frontend/README.md:3", "kind": "other", "claim": "stack includes vite-plugin-pwa", "matches_source": false, "evidence": "package.json:38 devDependency only; vite.config.ts:20 plugins: [react()] (not wired; manual public/sw.js). Secondary, not relied on."},
+    {"doc": "backend/README.md:7", "kind": "version", "claim": "Python 3.11+", "matches_source": true, "evidence": "no python_requires/Dockerfile constraint in repo"},
+    {"doc": "backend/README.md:47-71", "kind": "endpoint", "claim": "own endpoint list under /api/v1", "matches_source": true, "evidence": "every listed method/path found: health.py:16, auth.py:81/111/128, geohazard.py:74/104/153/286/332/677, reports.py:129/201/386/417/447/505/575, closures.py:80/142/240, routing.py:37, aid.py:202/236/267/321/386/454/534/624, simulation.py:219, forecasts.py:22, petugas.py:22/69/93, push.py:30/38/61/72/88; prefixes router.py:20"},
+    {"doc": "backend/README.md:59", "kind": "other", "claim": "evidence upload max 5 MB", "matches_source": true, "evidence": "config.py:77"},
+    {"doc": "backend/README.md:78", "kind": "status", "claim": "Scheduler sends MAGMA alerts and checks BMKG TEWS every 5 minutes", "matches_source": false, "evidence": "main.py:25-27 scheduled job only runs MAGMA sync ('BMKG checks and Web Push are manual from /petugas'); main.py:40-50 single job magma_periodic_geohazard_sync; run_push_detection (push_notifications.py:346, the BMKG/push routine) is never called anywhere (grep)"},
+    {"doc": "backend/README.md:76", "kind": "platform", "claim": "backend on Render", "matches_source": true, "evidence": "no deploy config for backend; no other doc names a different backend host"},
+    {"doc": "docs/ERD.md:26-150", "kind": "structure", "claim": "14 tables", "matches_source": true, "evidence": "backend/db/schema.sql CREATE TABLE lines 12-316 include all ERD tables"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "backend/README.md:1-3 name 'Aplikasi Ketangguhan Bencana Geologi' + main features; frontend/README.md:1 'SiagaGeo'; problem/scope docs/SRS_dan_Alur_Sistem.md:9-15, docs/Plan_Arsitektur_MAGMA.md:6; features Plan:52-60"},
+    "D2": {"result": "yes", "evidence": "frontend part: frontend/README.md:90-108 gives only 'npm run dev' and 'npm run build'; no install command (npm install/npm ci) and Node not named anywhere in the docs (grep 'npm install|npm ci' over all .md: no hit). Backend part is fine (backend/README.md:5-43)."},
+    "D3": {"result": "no", "evidence": "backend required DATABASE_URL (config.py:46) named in backend/README.md:9 with pointer to .env.example; MAGMA/JWT vars README:10-12; frontend VITE_* have defaults (api.ts:60-84) and are in .env.example:19-20"},
+    "D4": {"result": "no", "evidence": "backend/README.md:3 backend proxy to MAGMA Open API v2 with token reuse; docs/SRS_dan_Alur_Sistem.md:43 FR-01 login /api/login/stakeholder + Bearer token reuse, 131-161 sequence diagram; README:49-54 which MAGMA data (volcanoes, earthquakes, ground movements, press releases, WMS)"},
+    "D5": {"result": "no", "evidence": "frontend/README.md:3,85 stack + FE -> backend /api/v1 (never MAGMA directly); backend/README.md:3 FastAPI + PostGIS Supabase + MAGMA; SRS:78-128 component flow"},
+    "D6": {"result": "yes", "evidence": "no component list with version, source and licence in any doc; 0 of 33 direct runtime deps (package.json dependencies 14, requirements.txt 19) covered"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "all documented commands, scripts, paths and env var names exist (see documented_commands)"},
+    "D9": {"result": "yes", "evidence": "no scan result in any doc; docs/SRS_dan_Alur_Sistem.md:70 only states the intent to include npm audit/pip-audit results"},
+    "D10": {"result": "yes", "evidence": "backend/README.md:78 'Scheduler mengirim peringatan MAGMA dan mengecek BMKG TEWS setiap 5 menit' contradicts backend/app/main.py:25-27 (scheduled job is MAGMA sync only; 'BMKG checks and Web Push are manual from /petugas') and main.py:40-50 (only job); run_push_detection (push_notifications.py:346) is never called"},
+    "D11": {"result": "no", "evidence": "no TODO/TBD/placeholder in backend/README.md, frontend/README.md, docs/ERD.md (grep + read); no relative in-repo links in these docs"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "docs/SRS_dan_Alur_Sistem.md:78-128 Mermaid flowchart (MAGMA, OSM, Sync, AI, Route, DB, UI screens with arrows); also docs/Plan_Arsitektur_MAGMA.md:12-39"},
+    "Q2": {"result": "yes", "evidence": "backend/README.md:45-71 method + path for own /api/v1 endpoints, with parameters for at least one (line 54 GET /api/v1/geohazard/around-me?lat=&lon=; line 59 upload constraints)"},
+    "Q3": {"result": "no", "evidence": "only backend/README.md:76 (set VAPID vars on Render) and frontend/README.md:103-108 (npm run build); no deploy platform steps, no production env list; docker-compose.yml is a DB-only option with no documented commands"},
+    "Q4": {"result": "no", "evidence": "no step-by-step user flow or captioned screenshots; SRS functional requirements and route map (SRS:40-62,165-175) are specs, not a usage guide"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "no folder/file structure map in any doc"},
+    "Q7": {"result": "no", "evidence": "no limitations/troubleshooting section; backend/README.md:79 is a Web Push note inside the push section; SRS:15 single demo limit in a plan doc"}
+  },
+  "unlisted": [
+    ".env.example:76-77 demo login in docs (initial admin email/password fallback)",
+    "backend/README.md:8,16,39 refer to project root as 'MAGMA/' (folder-name typo)",
+    "frontend/README.md:3 lists vite-plugin-pwa although vite.config.ts does not use it (secondary)"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO", "UNLISTED"],
+  "notes": [
+    "No root README; docs are per-part READMEs plus docs/ (SRS and Plan are pre-build specs).",
+    "Postman collection in docs/ is a copy of the MAGMA API reference; AGENTS.md is an AI-assistant file; neither counted."
+  ]
+}

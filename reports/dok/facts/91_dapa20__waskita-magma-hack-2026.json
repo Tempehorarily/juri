@@ -1,0 +1,116 @@
+{
+  "team": "WASKITA",
+  "folder": "91_dapa20__waskita-magma-hack-2026",
+  "row_original": 91,
+  "live_row": 90,
+  "commit": "eb5624f 2026-12-13 19:53:29 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python FastAPI + PostgreSQL/PostGIS", "role": "backend", "runtime": true},
+    {"path": "api", "stack": "Python (Vercel serverless entry importing backend app.main)", "role": "backend", "runtime": true},
+    {"path": "frontend", "stack": "React 18 + Vite", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 247},
+    {"path": "docs/architecture.md", "kind": "md", "lines_or_pages": 93},
+    {"path": "docs/api-usage.md", "kind": "md", "lines_or_pages": 71},
+    {"path": "docs/components.md", "kind": "md", "lines_or_pages": 108},
+    {"path": "docs/testing.md", "kind": "md", "lines_or_pages": 79},
+    {"path": "docs/methods-dtw.md", "kind": "md", "lines_or_pages": 58},
+    {"path": "docs/methods-spatial.md", "kind": "md", "lines_or_pages": 70},
+    {"path": "docs/backtest-result.md", "kind": "md", "lines_or_pages": 48},
+    {"path": "docs/sustainability.md", "kind": "md", "lines_or_pages": 50},
+    {"path": "docs/ai-usage.md", "kind": "md", "lines_or_pages": 57},
+    {"path": "docs/security/SUMMARY.md", "kind": "md", "lines_or_pages": 72},
+    {"path": "docs/security/pip-audit.json", "kind": "other", "lines_or_pages": 1},
+    {"path": "docs/security/npm-audit.json", "kind": "other", "lines_or_pages": 1},
+    {"path": "progres.md", "kind": "md", "lines_or_pages": 500},
+    {"path": "anti-slop/audit-001-2026-12-13.md", "kind": "md", "lines_or_pages": 126},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 25}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 19, "target_kind": "web"},
+    {"file": "docs/architecture.md", "line": 48, "target_kind": "web"},
+    {"file": "docs/methods-spatial.md", "line": 9, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend (+api)", "names": ["MAGMA_APP_ID (required for ingest, empty default; require_credentials config.py:63-75)", "MAGMA_SECRET_KEY (same)", "DATABASE_URL (default localhost:5432 config.py:31)", "MAGMA_BASE_URL, VOLCANO_CODE, REFRESH_MINUTES, REQUEST_INTERVAL_SECONDS, LOGIN_COOLDOWN_MINUTES, BACKFILL_START, OFFLINE_MODE (all with defaults, config.py:27-55)"], "template": ".env.example (lists MAGMA_APP_ID, MAGMA_SECRET_KEY, DATABASE_URL and the behaviour vars); README.md:36-37 points to .env/.env.example; api-usage.md:57-58 names the credential vars"},
+    {"part": "frontend", "names": ["VITE_API_BASE (default \"\" frontend/src/api.js:3, not required)"], "template": "none needed"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/app/config.py:27 magma_base_url", "backend/app/magma/client.py (MAGMA client: login, var/filter etc.)", "backend/app/ingest/seed.py"]},
+  "direct_runtime_deps": {"count": 15, "manifests": [
+    "backend/requirements.txt: fastapi, uvicorn, sqlalchemy, psycopg, httpx, apscheduler, pydantic-settings, python-dotenv, pandas, dtaidistance, jinja2 (pytest excluded as dev) = 11",
+    "requirements.txt (root, Vercel): adds numpy<2 = 1 new",
+    "frontend/package.json dependencies: react, react-dom, react-router-dom = 3"
+  ]},
+  "component_list": {"path": "docs/components.md", "entries_complete": 15, "coverage_pct": 100, "fields_present": ["name", "version", "source (GitHub URL)", "licence"]},
+  "documented_commands": [
+    {"doc": "README.md:83", "command_or_path": ".\\run.ps1", "matches_source": true, "evidence": "run.ps1 exists at repo root"},
+    {"doc": "README.md:95", "command_or_path": "docker compose up -d db", "matches_source": true, "evidence": "docker-compose.yml:2 service db"},
+    {"doc": "README.md:98-100", "command_or_path": "cd backend; pip install -r requirements.txt", "matches_source": true, "evidence": "backend/requirements.txt exists"},
+    {"doc": "README.md:103", "command_or_path": "python -m app.ingest.seed --only var ven press", "matches_source": true, "evidence": "backend/app/ingest/seed.py:269-273 --only nargs+ choices meta/var/ven/press"},
+    {"doc": "README.md:106", "command_or_path": "python -m app.ingest.geo", "matches_source": true, "evidence": "backend/app/ingest/geo.py exists"},
+    {"doc": "README.md:109", "command_or_path": "python -m app.ingest.load --code MER", "matches_source": true, "evidence": "backend/app/ingest/load.py:189 --code"},
+    {"doc": "README.md:113-114", "command_or_path": "npm install; npm run build", "matches_source": true, "evidence": "frontend/package.json scripts.build"},
+    {"doc": "README.md:118", "command_or_path": "uvicorn app.main:app --app-dir backend --port 8000", "matches_source": true, "evidence": "backend/app/main.py defines app"},
+    {"doc": "README.md:125", "command_or_path": "npm run dev", "matches_source": true, "evidence": "frontend/package.json scripts.dev"},
+    {"doc": "README.md:132", "command_or_path": "OFFLINE_MODE in .env", "matches_source": true, "evidence": "config.py:55 offline_mode; .env.example:25"},
+    {"doc": "docs/testing.md:10-11", "command_or_path": "cd backend; python -m pytest -q", "matches_source": true, "evidence": "backend/tests/*.py exist"},
+    {"doc": "docs/backtest-result.md:22-23", "command_or_path": "python -m scripts.backtest_analog --code MER", "matches_source": true, "evidence": "backend/scripts/backtest_analog.py:117 --code"},
+    {"doc": "docs/sustainability.md:29", "command_or_path": "python -m app.ingest.seed --code SMR; load --code SMR", "matches_source": true, "evidence": "seed.py:266, load.py:189 --code"},
+    {"doc": "docs/methods-spatial.md:53-54", "command_or_path": "edit data/gee_snapshot.json", "matches_source": true, "evidence": "data/gee_snapshot.json exists"},
+    {"doc": "docs/security/SUMMARY.md:21,25,65-71", "command_or_path": "pip_audit -r backend/requirements.txt; npm audit", "matches_source": true, "evidence": "backend/requirements.txt and frontend/package-lock.json exist"},
+    {"doc": "README.md:82", "command_or_path": "cd \"C:\\Users\\dapa\\kuliah\\Magma api\\waskita\"", "matches_source": true, "evidence": "personal absolute folder path; folder-name issue -> UNLISTED, not D8"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:139", "kind": "structure", "claim": "Route `/` shows the Ringkasan module", "matches_source": false, "evidence": "frontend/src/App.jsx:173 `/` -> Landing, App.jsx:174 `/ringkasan` -> Ringkasan; docs/testing.md:65-66 also says Landing `/`, Ringkasan `/ringkasan`"},
+    {"doc": "docs/components.md:28", "kind": "version", "claim": "NumPy 2.2.6", "matches_source": false, "evidence": "requirements.txt:7 `numpy<2` (root runtime manifest, README.md:33 'dependensi runtime Python (root)'); 2.2.6 does not satisfy <2"},
+    {"doc": "docs/testing.md:14", "kind": "count", "claim": "50 tests pass (table lines 16-24, no test_analog.py)", "matches_source": false, "evidence": "backend/tests/: parser 16 (13 defs + 3 parametrized), security 8, client 7, series 4, timemachine 5, reports 7, exposure 3, analog 1 (test_analog.py:8) = 51"},
+    {"doc": "README.md:17 vs README.md:244-247", "kind": "status", "claim": "M3b 'Video demo + deploy (Vercel + Neon)' Selesai vs 'Langkah berikutnya (M3b): Video demo 3 menit; Deploy VPS + Docker + Caddy'", "matches_source": false, "evidence": "two statements in the same team doc contradict on status and hosting platform; vercel.json is the deploy config"},
+    {"doc": "docs/components.md:16-31,53-57", "kind": "version", "claim": "other backend/frontend versions", "matches_source": true, "evidence": "match backend/requirements.txt pins and frontend/package.json pins exactly"},
+    {"doc": "README.md:73-74", "kind": "version", "claim": "Python 3.10+, Node 18+", "matches_source": true, "evidence": "Dockerfile python:3.11-slim, backend/Dockerfile python:3.12-slim, Dockerfile node:20-alpine; no engines field"},
+    {"doc": "README.md:30,75", "kind": "port", "claim": "PostGIS host port 5433", "matches_source": true, "evidence": "docker-compose.yml:10 5433:5432; .env.example:9"},
+    {"doc": "README.md:86,118", "kind": "port", "claim": "API on 8000", "matches_source": true, "evidence": "run.ps1:37; command sets --port 8000"},
+    {"doc": "README.md:121,128", "kind": "port", "claim": "Vite dev 5173 proxies /api to 127.0.0.1:8000", "matches_source": true, "evidence": "frontend/vite.config.js:7,10"},
+    {"doc": "README.md:150-161", "kind": "endpoint", "claim": "12 GET /api endpoints", "matches_source": true, "evidence": "backend/app/main.py:162,172,198,231,276,341,394,413,439,507,603,619"},
+    {"doc": "README.md:27-67", "kind": "structure", "claim": "structure map files", "matches_source": true, "evidence": "all listed files exist (find); .env and data/seed/raw marked gitignored; 12 geo layers in frontend/public/geo; models.py has 5 tables (models.py:37,58,73,97,119)"},
+    {"doc": "README.md:45-46", "kind": "count", "claim": "test_parser 16, test_security 8", "matches_source": true, "evidence": "test_parser.py 13 defs + 3 parametrize cases = 16; test_security 8 defs"},
+    {"doc": "docs/components.md:47", "kind": "status", "claim": "spatial (PostGIS) features not used in this release", "matches_source": true, "evidence": "backend/app/models.py has no Geometry columns"},
+    {"doc": "docs/methods-dtw.md:55, docs/backtest-result.md:12", "kind": "structure", "claim": "backend/scripts/backtest_analog.py", "matches_source": true, "evidence": "file exists"},
+    {"doc": "progres.md, anti-slop/audit-001-2026-12-13.md", "kind": "other", "claim": "not checked", "matches_source": true, "evidence": "progres.md is a labelled working plan/backlog; anti-slop audit is a dated audit snapshot (phase record): not checked for D10/D11"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-4 name WASKITA, volcano decision-support dashboard on MAGMA data; features README.md:135-144 and methods 165-187"},
+    "D2": {"result": "no", "evidence": "README.md:70-128 prerequisites (Docker, Python 3.10+, Node 18+), concrete install/run commands for DB, backend (pip install, ingest, uvicorn) and frontend (npm install/build/dev); api part is the same backend app"},
+    "D3": {"result": "no", "evidence": "required MAGMA_APP_ID/MAGMA_SECRET_KEY and DATABASE_URL listed in .env.example:5-9; README.md:36-37 points to .env/.env.example, api-usage.md:57-58 names the credential vars; other vars have defaults (config.py:27-55)"},
+    "D4": {"result": "no", "evidence": "docs/api-usage.md:3-32 lists MAGMA endpoints used, bearer token flow, backend-only calls, caching; architecture.md:7-24"},
+    "D5": {"result": "no", "evidence": "docs/architecture.md:5-72 stack (FastAPI, PostgreSQL/PostGIS, React) and data flow MAGMA -> backend -> DB -> UI, GEE iframe"},
+    "D6": {"result": "no", "evidence": "docs/components.md:13-57 name/version/source URL/licence for all 15 direct runtime deps (100%)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "every documented command, script, module and file exists (see documented_commands); README.md:82 personal folder path is UNLISTED"},
+    "D9": {"result": "no", "evidence": "docs/security/SUMMARY.md:10-15 pip-audit 0 and npm audit 0 vulnerabilities, raw output docs/security/pip-audit.json, npm-audit.json"},
+    "D10": {"result": "yes", "evidence": "README.md:139 says route `/` is Ringkasan, but frontend/src/App.jsx:173-174 maps `/` to Landing and Ringkasan to `/ringkasan` (docs/testing.md:65-66 agrees with code). Also: docs/components.md:28 NumPy 2.2.6 vs requirements.txt:7 numpy<2; docs/testing.md:14 '50 test' vs 51 test cases in backend/tests (test_analog.py:8 unlisted); README.md:17 M3b deploy Vercel+Neon 'Selesai' vs README.md:244-247 M3b next step 'Deploy VPS + Docker + Caddy'. Counted once."},
+    "D11": {"result": "no", "evidence": "no TODO/TBD/placeholder in README.md, docs/*.md, docs/security/SUMMARY.md (grep + read); all in-repo references (docs list README.md:234-242, tests/test_timemachine.py, backend/scripts/backtest_analog.py, data/gee_snapshot.json, data/seed/*.json.gz) exist"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "docs/architecture.md:7-39 ASCII diagram: MAGMA API -> Backend FastAPI -> PostgreSQL+PostGIS and frontend/dist -> WebGIS Earth Engine, with arrows"},
+    "Q2": {"result": "yes", "evidence": "README.md:146-161 own endpoint table with method, path and query parameters (e.g. GET /api/series?code=MER&days=14); api-usage.md:38-40"},
+    "Q3": {"result": "no", "evidence": "README.md:17,19 only says deployed on Vercel + Neon with a URL; no steps, build command or production env vars; Caddy/compose deploy profile only in a docker-compose.yml comment, not in docs"},
+    "Q4": {"result": "no", "evidence": "README.md:135-144 pages table describes page contents (feature list), no step-by-step user flow and no screenshots"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map with roles README.md:25-68; developer note: how to run tests docs/testing.md:7-12 (python -m pytest -q), maintenance docs/sustainability.md:40-44"},
+    "Q7": {"result": "yes", "evidence": "docs/methods-dtw.md:34-39 Keterbatasan (short history unreliable, DTW shape only, not prediction); docs/methods-spatial.md:56-62; README.md:213-215 broken deep pagination and workaround"}
+  },
+  "unlisted": [
+    "README.md:82 personal absolute Windows path in run instructions (folder-name issue)",
+    "README.md:225 and 229-230, docs/api-usage.md:53: garbled text from escape characters ('\\top_k' tab, '\\npm' newline, 'rame-src' from '\\f')",
+    "README.md:202 and docs/components.md:5 claim no proprietary service, while the app embeds Google Earth Engine (docs/components.md:81) and Google Fonts (components.md:72): judgement claim, not counted as D10",
+    "Root Dockerfile:28-30 serves on port 7860 (not mentioned in docs; docs only describe 8000 local run)"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "Implementasi facts used only as a map of parts and deploy config (vercel.json).",
+    "progres.md treated as plan/backlog document and anti-slop audit as a phase record: count for practices only, not checked for D10/D11.",
+    "Instructions are PowerShell/Windows only; still concrete, so D2 no."
+  ]
+}

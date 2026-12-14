@@ -1,0 +1,81 @@
+{
+  "team": "Beduaan Maha", "folder": "45_Hainurrr__swarabumi", "row_original": 45, "live_row": 44,
+  "commit": "2082cc0 2026-12-13 21:28:28 +0700",
+  "parts": [
+    {"path": ".", "stack": "PHP Laravel 12 + Blade/Alpine/Tailwind/Vite", "role": "fullstack", "runtime": true},
+    {"path": "hf-tts-space", "stack": "Python FastAPI + transformers (Docker, HF Space frontmatter)", "role": "backend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 288},
+    {"path": "hf-tts-space/README.md", "kind": "readme", "lines_or_pages": 17},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 84}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 191, "target_kind": "web"},
+    {"file": "README.md", "line": 192, "target_kind": "gdocs"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": ".", "names": ["MAGMA_APP_ID", "MAGMA_SECRET_KEY", "GROQ_API_KEY", "HF_API_TOKEN", "HF_TTS_SPACE_URL", "HF_TTS_SPACE_TOKEN", "APP_KEY", "DB_* (Laravel standard)"], "template": ".env.example (README.md:91 cp .env.example .env); custom vars config/services.php:38-65; all no-default vars at .env.example:70-84; MAGMA_HTTP_TIMEOUT/AI_HTTP_TIMEOUT/HF_HTTP_TIMEOUT/HF_INFERENCE_BASE_URL have defaults"},
+    {"part": "hf-tts-space", "names": ["TTS_SHARED_SECRET (optional, default '' at app.py:177)"], "template": "documented hf-tts-space/README.md:17"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["app/Services/MagmaApiService.php (base_url config/services.php:39 https://vsi.esdm.go.id/data)"]},
+  "direct_runtime_deps": {"count": 9, "manifests": ["composer.json require: laravel/framework, laravel/tinker (php platform excluded)", "package.json dependencies: alpinejs", "hf-tts-space/requirements.txt: fastapi, uvicorn, transformers, torch, scipy, numpy"]},
+  "component_list": {"path": "README.md:211-242", "entries_complete": 3, "coverage_pct": 33, "fields_present": ["name", "version", "source", "licence"], "note": "laravel/framework, laravel/tinker, alpinejs complete; none of the 6 hf-tts-space Python deps listed (only the MMS-TTS model at README.md:242)"},
+  "documented_commands": [
+    {"doc": "README.md:91", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": ".env.example exists"},
+    {"doc": "README.md:93-94", "command_or_path": "composer install; php artisan key:generate", "matches_source": true, "evidence": "composer.json, artisan exist"},
+    {"doc": "README.md:96-97", "command_or_path": "npm install; npm run build", "matches_source": true, "evidence": "package.json scripts.build = vite build"},
+    {"doc": "README.md:99-102", "command_or_path": "DB_CONNECTION=sqlite, database/database.sqlite, php artisan migrate", "matches_source": true, "evidence": ".env.example:25; database/migrations has cache, jobs, audio_caches tables"},
+    {"doc": "README.md:105", "command_or_path": "php artisan test", "matches_source": true, "evidence": "phpunit.xml + tests/"},
+    {"doc": "README.md:113-116", "command_or_path": "Procfile, bootstrap/app.php trustProxies, AppServiceProvider forceScheme, config/database.php DB_URL/DATABASE_URL/DB_SSLMODE", "matches_source": true, "evidence": "Procfile:1; bootstrap/app.php:14; AppServiceProvider.php:25; config/database.php:88,98"},
+    {"doc": "README.md:145-165", "command_or_path": "heroku config:set env names", "matches_source": true, "evidence": "all names read in config/services.php:38-65 or standard Laravel config; NPM_CONFIG_PRODUCTION is a buildpack var"},
+    {"doc": "README.md:170-172", "command_or_path": "git push heroku main; php artisan migrate --force; php artisan optimize", "matches_source": true, "evidence": "standard artisan commands"},
+    {"doc": "README.md:177", "command_or_path": "/up health route", "matches_source": true, "evidence": "bootstrap/app.php:11 health: '/up'"},
+    {"doc": "README.md:33,44,61", "command_or_path": "config/swarabumi_fallback.php, tests/Fixtures/magma/, resources/data/magma_snapshots/", "matches_source": true, "evidence": "all exist (git ls-files)"},
+    {"doc": "README.md:251", "command_or_path": "hf-tts-space/app.py", "matches_source": true, "evidence": "exists"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:218-219,232", "kind": "version", "claim": "laravel/framework v12.77.0, tinker v2.11.1, alpinejs 3.17.6", "matches_source": true, "evidence": "composer.lock and package-lock.json same versions; within composer.json ^12.0/^2.10.1 and package.json ^3.17.6"},
+    {"doc": "README.md:220-238", "kind": "version", "claim": "dev deps phpunit 11.5.58, mockery 1.6.15, collision v8.9.6, faker v1.24.1, pint v1.30.4, pail v1.3.0, sail v1.72.0, tailwindcss 4.3.5, @tailwindcss/vite 4.3.5, vite 6.4.6, laravel-vite-plugin 1.3.0, axios 1.22.0, concurrently 9.2.5", "matches_source": true, "evidence": "all equal to lock files"},
+    {"doc": "README.md:239", "kind": "version", "claim": "Leaflet 1.9.4", "matches_source": true, "evidence": "resources/views/layouts/app.blade.php:43-44 unpkg leaflet@1.9.4"},
+    {"doc": "README.md:83", "kind": "version", "claim": "PHP ^8.2", "matches_source": true, "evidence": "composer.json require php ^8.2"},
+    {"doc": "README.md:84", "kind": "version", "claim": "Node.js ^20+", "matches_source": true, "evidence": "no engines field; nothing contradicts"},
+    {"doc": "hf-tts-space/README.md:7", "kind": "port", "claim": "app_port 7860", "matches_source": true, "evidence": "hf-tts-space/Dockerfile EXPOSE 7860, CMD --port 7860"},
+    {"doc": "README.md:67-76", "kind": "endpoint", "claim": "8 routes with names and controllers", "matches_source": true, "evidence": "routes/web.php:11-36 same methods/paths/names; controller methods exist"},
+    {"doc": "hf-tts-space/README.md:15-16", "kind": "endpoint", "claim": "GET /health, POST /tts", "matches_source": true, "evidence": "hf-tts-space/app.py:185 /health and /tts handler"},
+    {"doc": "README.md:207", "kind": "count", "claim": "50 passed (576 assertions)", "matches_source": true, "evidence": "50 test methods across tests/Feature and tests/Unit (grep); assertion count not statically exact"},
+    {"doc": "README.md:110-116,252", "kind": "platform", "claim": "Heroku", "matches_source": true, "evidence": "Procfile:1 heroku-php-apache2"},
+    {"doc": "README.md:48-57", "kind": "other", "claim": "cache TTLs, login lock 30s, cooldown 3600s", "matches_source": true, "evidence": "MagmaApiService.php:25-57 TTL_VAR 300, VEN 180, PRESS 600, LOGIN_COOLDOWN 3600"},
+    {"doc": "README.md:33,75", "kind": "other", "claim": "Groq timeout max 5 s; TTS timeout 25 s", "matches_source": true, "evidence": "config/services.php:50,59"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name SWARABUMI, :17 problem, :19-38 main features"},
+    "D2": {"result": "yes", "evidence": "Runtime part hf-tts-space (FastAPI TTS service, Dockerfile, called via HF_TTS_SPACE_URL; README.md:251,270 calls it the self-hosted option): hf-tts-space/README.md:1-17 lists only endpoints and an optional secret, no install or run command (no pip install/uvicorn/docker build/run); main README.md has no commands for it. Also the root README.md:87-106 gives install, npm run build, migrate and test but no local run/serve command (only the Heroku deploy path README.md:118-173)."},
+    "D3": {"result": "no", "evidence": "README.md:91 cp .env.example .env; .env.example:70-84 lists MAGMA_APP_ID, MAGMA_SECRET_KEY, GROQ_API_KEY, HF_API_TOKEN, HF_TTS_SPACE_URL/TOKEN (all no-default vars in config/services.php:38-65); hf-tts-space TTS_SHARED_SECRET optional (app.py:177 default '') and documented hf-tts-space/README.md:17"},
+    "D4": {"result": "no", "evidence": "README.md:42-61 endpoint table, stakeholder login/token caching, backend MagmaApiService, fallbacks"},
+    "D5": {"result": "no", "evidence": "README.md:42-44 central MagmaApiService, :59 PostgreSQL cache, :23 browser WMS, :33 Groq, :251 TTS via HF_TTS_SPACE_URL, :110-116 Heroku, :266-272 stack table"},
+    "D6": {"result": "yes", "evidence": "SBOM README.md:211-242 has all four fields, but complete matching entries cover 3 of 9 direct runtime deps (33%): laravel/framework, laravel/tinker, alpinejs listed; hf-tts-space/requirements.txt:2-7 fastapi, uvicorn, transformers, torch, scipy, numpy not listed"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "every command/path/env name in documented_commands exists (package.json build script, artisan, Procfile, bootstrap/app.php:11,14, config/database.php:88,98, fallback/fixture/snapshot paths)"},
+    "D9": {"result": "no", "evidence": "README.md:202-204 composer audit and npm audit results"},
+    "D10": {"result": "no", "evidence": "SBOM versions = lock files, routes table = routes/web.php:11-36, port 7860 = Dockerfile, Heroku = Procfile:1, 50 tests = 50 test methods, TTL/timeouts = MagmaApiService.php:25-57 and config/services.php:50,59"},
+    "D11": {"result": "no", "evidence": "no TODO/TBD/placeholder in README.md or hf-tts-space/README.md; <ISI_...> values at README.md:149-164 are reader fill-ins; no relative links in either README"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "no diagram image, Mermaid or ASCII diagram in README.md or hf-tts-space/README.md"},
+    "Q2": {"result": "yes", "evidence": "README.md:67-76 own route table (method, path, controller); parameters README.md:27 (lat/lng bounds), :30 (max 1500 chars), :73 (?download=1); example request/response README.md:182-183; hf-tts-space/README.md:15-16 POST /tts JSON body -> audio/wav"},
+    "Q3": {"result": "yes", "evidence": "README.md:110-184 Heroku guide: buildpacks, Postgres addon, config vars to set, git push, migrate --force, post-deploy checks"},
+    "Q4": {"result": "no", "evidence": "README.md:19-38 is a detailed feature description, not a step-by-step user flow; no screenshots"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "dev note exists (README.md:104-105 php artisan test) but no folder/file map: README.md:5-6 only assigns folders to team members (backend/frontend), not what each part does"},
+    "Q7": {"result": "no", "evidence": "no limitations/known-issues/troubleshooting section; README.md:58-61 describes fallback behaviour, README.md:203 a dev-only advisory note, not a limitations section"}
+  },
+  "unlisted": [],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "PRODUCT.md carries '<!-- impeccable:product-schema 1 -->' (PRODUCT.md:3), the context file of the 'impeccable' AI design skill; treated as a file written for an AI assistant, not documentation (like AGENTS.md). If it were counted: PRODUCT.md:71 '32 test ... (278 assertions)' contradicts README.md:207 '50 passed (576 assertions)' (would be D10), and PRODUCT.md:33 gives the local 'php artisan serve' command.",
+    "AGENTS.md is an AI-assistant file, not documentation.",
+    "hf-tts-space treated as a runtime part (Implementasi map: auxiliary TTS backend with Dockerfile). README.md:251,270 says production TTS runs on Modal.com and hf-tts-space is the self-hosted reference code; if hf-tts-space were ruled non-runtime, D6 would be 3/3 (no) and D2 would rest only on the missing local serve command for the root app."
+  ]
+}

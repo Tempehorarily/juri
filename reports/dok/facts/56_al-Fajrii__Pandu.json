@@ -1,0 +1,83 @@
+{
+  "team": "Cikini",
+  "folder": "56_al-Fajrii__Pandu",
+  "row_original": 56,
+  "live_row": 55,
+  "commit": "a80e769 2026-12-13 22:03:48 +0700",
+  "parts": [
+    {"path": "src/ (Vite React PWA)", "stack": "React 18 + TypeScript + Vite 6", "role": "frontend", "runtime": true},
+    {"path": "api/ (Vercel serverless functions)", "stack": "Node/TypeScript on Vercel, Neon PostgreSQL", "role": "backend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 106, "note": "UTF-16 LE encoded; read after iconv"},
+    {"path": "docs/TDD-pandu.md", "kind": "md", "lines_or_pages": 505, "note": "Technical Design Document v1.2 with a '48 hour plan' (section 9, 'Jam 0 adalah saat dokumen disetujui') and open decisions: treated as a labelled pre-build design spec; counts for D1-D6 and practices, not checked for D10/D11"},
+    {"path": "docs/AGENTS-pandu.md", "kind": "other", "lines_or_pages": 173, "note": "AGENTS file, rules for AI agents (line 1 'Aturan Wajib untuk AI Agent dan Developer'): AI-assistant file, not documentation"}
+  ],
+  "outside_links": [],
+  "env_vars_used": {"per_part": [
+    {"part": "frontend", "names": ["VITE_API_BASE_URL (default '')", "VITE_ORS_API_KEY (optional)", "VITE_SAR_INVITE_CODE (default)", "VITE_ADMIN_INVITE_CODE (default)", "VITE_MAGMA_MOCK (default off)"], "template": ".env.example"},
+    {"part": "api", "names": ["DATABASE_URL (api/_lib/db.ts:9)", "AUTH_SECRET (api/_lib/auth.mjs:10, required in production)", "SAR_INVITE_CODE (auth.mjs:23)", "ADMIN_INVITE_CODE (auth.mjs:27, default)", "MAGMA_BASE_URL/MAGMA_APP_ID/MAGMA_APP_SECRET/MAGMA_TOKEN (api/magma/_auth.ts:20-23)", "CRON_SECRET (api/cron/sync-magma.ts:30, no default)", "PANDU_SAR_API_TOKEN (optional, auth.ts:170)", "PANDU_DEMO_AUTH (optional, auth.ts:173)", "MAGMA_MOCK (optional, _volcanoes.ts:27)"], "template": ".env.example (lacks SAR_INVITE_CODE, ADMIN_INVITE_CODE, CRON_SECRET)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["api/magma/_auth.ts:55 POST /api/login/stakeholder", "api/magma/_volcanoes.ts:80 /api/v2/volcano/var", "api/magma/_status.ts:107 /api/v2/volcano/var/{code}", "api/magma/_my-location.ts:73 /api/public/geohazard/my-location", "api/cron/sync-magma.ts:66 /api/v2/volcano/list/status", ".env.example MAGMA_BASE_URL=https://vsi.esdm.go.id/data"]},
+  "direct_runtime_deps": {"count": 8, "manifests": ["package.json dependencies: @neondatabase/serverless, @turf/turf, dexie, lucide-react, maplibre-gl, pg, react, react-dom"]},
+  "component_list": {"path": "README.md:38-43 (technology list only)", "entries_complete": 0, "coverage_pct": 0, "fields_present": ["name", "version (React 18, Vite 6 only)"]},
+  "documented_commands": [
+    {"doc": "README.md:68", "command_or_path": "npm install", "matches_source": true, "evidence": "package.json exists"},
+    {"doc": "README.md:72", "command_or_path": ".env.example -> .env", "matches_source": true, "evidence": ".env.example exists at repo root"},
+    {"doc": "README.md:74-79", "command_or_path": "DATABASE_URL, AUTH_SECRET, SAR_INVITE_CODE, ADMIN_INVITE_CODE, VITE_ADMIN_INVITE_CODE, MAGMA_BASE_URL/APP_ID/APP_SECRET/TOKEN, VITE_MAGMA_MOCK", "matches_source": true, "evidence": "all read in code: api/_lib/db.ts:9, api/_lib/auth.mjs:10,23,27, src/shared/lib/env.ts:18-19, api/magma/_auth.ts:20-23"},
+    {"doc": "README.md:82", "command_or_path": "db/schema.sql", "matches_source": true, "evidence": "db/schema.sql exists"},
+    {"doc": "README.md:86", "command_or_path": "npm run dev", "matches_source": true, "evidence": "package.json scripts.dev = vite"},
+    {"doc": "README.md:93", "command_or_path": "npm run typecheck", "matches_source": true, "evidence": "package.json scripts.typecheck"},
+    {"doc": "README.md:96", "command_or_path": "npm test", "matches_source": true, "evidence": "scripts.test; tests/unit, tests/integration, tests/support/register-ts-resolver.mjs exist"},
+    {"doc": "README.md:99", "command_or_path": "npm run build", "matches_source": true, "evidence": "scripts.build = tsc -b && vite build"},
+    {"doc": "README.md:104-105", "command_or_path": "vercel.json rewrite /api/locations -> /api/me?scope=locations", "matches_source": true, "evidence": "vercel.json rewrites[0]; api/me.ts:17 handles scope=locations"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:40", "kind": "version", "claim": "React 18, Vite 6", "matches_source": true, "evidence": "package.json react ^18.3.1, vite ^6.4.6"},
+    {"doc": "README.md:11", "kind": "endpoint", "claim": "/api/magma/volcanoes, /api/magma/status, /api/magma/my-location", "matches_source": true, "evidence": "api/magma/[action].ts:12-33 dispatches status, volcanoes, my-location"},
+    {"doc": "README.md:48", "kind": "structure", "claim": "api/ holds auth, magma, field-reports, hazard-zones, routes, me, health, cron", "matches_source": true, "evidence": "ls api: auth/, magma/, field-reports.ts, hazard-zones.ts, routes/, me.ts, health.ts, cron/"},
+    {"doc": "README.md:49", "kind": "structure", "claim": "db/schema.sql tables users, user_locations, hazard_zones, evacuation_points, safe_routes, field_reports", "matches_source": true, "evidence": "db/schema.sql:38,47,67,78,96,119"},
+    {"doc": "README.md:52-60", "kind": "structure", "claim": "src/components (TacticalMap, LeftControlPanel, OneTapReportModal, Modal), src/db/offlineDb.ts, features auth/evacuation/field-reports/hazard-map/safe-routing, services magmaService/routingService/volcanoAtlas/laharCorridorService", "matches_source": true, "evidence": "ls src/components (+ui/Modal.tsx), src/db, src/features, src/services"},
+    {"doc": "README.md:61", "kind": "structure", "claim": "tests/ unit and integration", "matches_source": true, "evidence": "tests/unit, tests/integration"},
+    {"doc": "README.md:43,102-106", "kind": "platform", "claim": "Vercel serverless + Neon", "matches_source": true, "evidence": "vercel.json; api/_lib/db.ts uses @neondatabase/serverless"},
+    {"doc": "README.md:105", "kind": "count", "claim": "serverless functions kept within 12 (Vercel Hobby)", "matches_source": true, "evidence": "12 non-underscore function files under api/ (evacuation-points, field-reports, hazard-zones, health, me, auth/login, auth/logout, auth/register, cron/sync-magma, magma/[action], routes/index, routes/search)"},
+    {"doc": "README.md:13", "kind": "count", "claim": "3 roles PUBLIC/SAR/ADMIN", "matches_source": true, "evidence": "db/schema.sql:7 user_role ENUM ('PUBLIC','SAR','ADMIN')"},
+    {"doc": "README.md:32", "kind": "status", "claim": "field reports polled every 15 s", "matches_source": true, "evidence": "src/features/field-reports/hooks/useFieldReports.ts:6 POLL_INTERVAL_MS = 15_000"},
+    {"doc": "README.md:19", "kind": "count", "claim": "6 layer toggles incl. 'Jaringan Jalan OSM', 'Laporan Tim Lapangan'", "matches_source": true, "evidence": "labels found in src/components/LeftControlPanel.tsx"},
+    {"doc": "docs/TDD-pandu.md:36-46", "kind": "other", "claim": "architecture Leaflet/TanStack/Prisma", "matches_source": false, "evidence": "not checked for D10: TDD is a labelled pre-build design spec (section 9 '48 hour plan', section 10 open decisions); actual stack is MapLibre + neon client (package.json). Recorded as UNLISTED only"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-3 name PANDU and problem (volcano hazard mapping and evacuation navigation, offline-first); README.md:5-36 main features"},
+    "D2": {"result": "yes", "evidence": "Backend part api/ (Vercel serverless functions) has no run command: README.md:84-87 gives only 'npm run dev', which is scripts.dev = 'vite' (package.json) and vite.config.ts has no proxy or middleware serving api/; README.md:102-106 deployment notes give no deploy/run command (no 'vercel dev', no 'vercel deploy' or import steps). Frontend part is fine (README.md:68, 86, 99). Borderline: hand-check"},
+    "D3": {"result": "no", "evidence": "README.md:72-79 names DATABASE_URL, AUTH_SECRET, SAR_INVITE_CODE, ADMIN_INVITE_CODE, VITE_ADMIN_INVITE_CODE, MAGMA_*, VITE_MAGMA_MOCK and points to .env.example (which also lists PANDU_SAR_API_TOKEN, PANDU_DEMO_AUTH, VITE_API_BASE_URL, VITE_ORS_API_KEY); CRON_SECRET (api/cron/sync-magma.ts:30, no default) named in docs/TDD-pandu.md:120; other vars have defaults (src/shared/lib/env.ts:15-19, auth.mjs:27)"},
+    "D4": {"result": "no", "evidence": "README.md:11 MAGMA data via own /api/magma/* endpoints; README.md:78 MAGMA credentials server-only; docs/TDD-pandu.md:130-151 lists MAGMA endpoints, stakeholder login Bearer token flow, client never calls MAGMA directly (TDD:20)"},
+    "D5": {"result": "no", "evidence": "README.md:3 and 38-43 stack (React/Vite PWA, MapLibre/OpenFreeMap, Dexie IndexedDB, Vercel serverless api/, Neon PostgreSQL); README.md:48-49 and 78 server-only MAGMA access; docs/TDD-pandu.md:34-46 architecture"},
+    "D6": {"result": "yes", "evidence": "No component list with version, source and licence: README.md:38-43 is a technology list (names, React 18/Vite 6 only), no source or licence column; 0 of 8 direct runtime deps covered (0%)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All documented commands, files and env var names exist (see documented_commands): npm scripts dev/build/test/typecheck in package.json, .env.example, db/schema.sql, vercel.json rewrite, env names read in code"},
+    "D9": {"result": "yes", "evidence": "No dependency scan result in README.md or docs/TDD-pandu.md (grep audit/snyk/osv/trivy/vulnerab: only 'Catatan audit jam ke-0' TDD:7, a code audit note, and TDD:486 plan row)"},
+    "D10": {"result": "no", "evidence": "README claims checked (versions, endpoints, structure map, platform, function count, roles, polling interval, layer count) all match the source (claims_checked). TDD is a labelled design spec, not checked"},
+    "D11": {"result": "no", "evidence": "README.md has no placeholders, TODOs or relative links; TDD (plan) and AGENTS-pandu.md (AI file) not checked"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "docs/TDD-pandu.md:36-46 ASCII architecture diagram: Browser/PWA -> Route Handlers -> feature server -> PostgreSQL, and -> MAGMA Open API (4+ components with arrows). Note: diagram is in the design spec and names planned libraries (Leaflet, Prisma)"},
+    "Q2": {"result": "yes", "evidence": "docs/TDD-pandu.md:283-336 own API contract: method + path + body/query table (TDD:295-309) and example request/response for POST /api/routes/search (TDD:313-335); routes exist (api/routes/search.ts, api/hazard-zones.ts, api/field-reports.ts)"},
+    "Q3": {"result": "yes", "evidence": "README.md:102-106 Vercel deployment notes: platform, vercel.json config, which server env vars to set in the Vercel project (DATABASE_URL, AUTH_SECRET, SAR_INVITE_CODE, ADMIN_INVITE_CODE, MAGMA_*); production build command README.md:98-99 'npm run build'"},
+    "Q4": {"result": "no", "evidence": "README.md:5-36 is a feature description per role, not a step-by-step user flow; no screenshots in the docs"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "Structure map with descriptions README.md:45-62; developer notes README.md:89-100 (npm run typecheck, npm test)"},
+    "Q7": {"result": "no", "evidence": "No limitations/troubleshooting section in README; README.md:105 (Vercel Hobby 12-function limit) is one item only; TDD:26-30 are mandated UI disclaimers and TDD:498-505 open plan decisions, not known issues"}
+  },
+  "unlisted": [
+    "README.md is UTF-16 LE encoded (file reports 'Unicode text, UTF-16, little-endian'); may not render in some tools",
+    "docs/TDD-pandu.md section 1 architecture (TDD:36-46) and section 7.3 (TDD:433) name Leaflet, TanStack Query, Prisma, Zod while package.json uses MapLibre and the neon client; not scored because TDD is a labelled design spec",
+    ".env.example omits SAR_INVITE_CODE, ADMIN_INVITE_CODE and CRON_SECRET although README.md:76-77 and TDD:119-120 name them"
+  ],
+  "flags": [],
+  "notes": [
+    "docs/AGENTS-pandu.md excluded as an AI-assistant file",
+    "TDD-pandu.md treated as a pre-build plan/design spec (versioned TDD with '48 hour plan' where Jam 0 = document approval); it says it is the 'source of truth' (TDD:9), which makes the plan reading borderline",
+    "D2 is borderline: frontend fully documented; the Vercel serverless backend has no local run command and no deploy command, only deploy notes"
+  ]
+}

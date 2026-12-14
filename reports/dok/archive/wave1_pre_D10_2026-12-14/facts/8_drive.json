@@ -1,0 +1,76 @@
+{
+  "team": "Let Lumpoe",
+  "folder": "8_drive",
+  "row_original": 8,
+  "live_row": 8,
+  "commit": "drive/zip",
+  "source_url": "https://drive.google.com/drive/folders/16DK23bWhCN_s1BLBbB0dlPyB5Sq45i0_",
+  "parts": [
+    {"path": "Tim-Let Lumpoe/magma-backend_extracted/magma-backend", "stack": "Node.js Express (Vercel serverless via api/index.js)", "role": "backend", "runtime": true},
+    {"path": "Tim-Let Lumpoe/magma-app_extracted/magma-app", "stack": "React 19 + Vite (Vercel static, rewrites /api to backend)", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "Tim-Let Lumpoe/Dokumentasi_SIGAP_Let_Lumpoe.pdf", "kind": "pdf", "lines_or_pages": 27},
+    {"path": "Tim-Let Lumpoe/magma-app_extracted/magma-app/README.md", "kind": "readme", "lines_or_pages": 45},
+    {"path": "Tim-Let Lumpoe/magma-backend_extracted/magma-backend/README.md", "kind": "readme", "lines_or_pages": 35},
+    {"path": "Tim-Let Lumpoe/magma-backend_extracted/magma-backend/.env.example", "kind": "other", "lines_or_pages": 16},
+    {"path": "Tim-Let Lumpoe/magma-app_extracted/magma-app/.env.example", "kind": "other", "lines_or_pages": 4},
+    {"path": "Tim-Let Lumpoe/link repo github dan link web tim Let Lumpoe.docx", "kind": "other", "lines_or_pages": 1},
+    {"path": "Tim-Let Lumpoe/link youtube.docx", "kind": "other", "lines_or_pages": 1}
+  ],
+  "outside_links": [
+    {"file": "Dokumentasi_SIGAP_Let_Lumpoe.pdf", "line": 0, "target_kind": "web", "note": "p.6 (hal. 2) Tabel 1: GitHub repos, Vercel app URL"},
+    {"file": "Dokumentasi_SIGAP_Let_Lumpoe.pdf", "line": 0, "target_kind": "video", "note": "p.6 Tabel 1 and p.15 (hal. 11) 5.2: YouTube demo"},
+    {"file": "link repo github dan link web tim Let Lumpoe.docx", "line": 0, "target_kind": "web"},
+    {"file": "link youtube.docx", "line": 0, "target_kind": "video"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "magma-backend", "names": ["PORT (default 4000)", "MAGMA_UPSTREAM_BASE (default)", "MAGMA_APP_ID (required, or APP_ID)", "MAGMA_SECRET_KEY (required, or SECRET_KEY)", "MAGMA_BEARER_TOKEN (optional alternative)", "CACHE_TTL_SHORT/MEDIUM/LONG (defaults)", "POLL_INTERVAL_SECONDS (default)", "VAPID_PUBLIC_KEY/VAPID_PRIVATE_KEY (auto-generated if empty, notifications.js:26-43)", "VAPID_SUBJECT (default)", "ALLOWED_ORIGIN (default allow all, server.js:16)", "VERCEL/NODE_ENV (platform)"], "template": "magma-backend/.env.example (lists MAGMA_APP_ID, MAGMA_SECRET_KEY, MAGMA_BEARER_TOKEN, TTLs, POLL_INTERVAL_SECONDS)"},
+    {"part": "magma-app", "names": ["VITE_API_BASE (default '/api', client.js:3)", "VITE_USE_DUMMY (optional, client.js:7)"], "template": "magma-app/.env.example"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["magma-backend/src/config.js:10 upstreamBase https://vsi.esdm.go.id/data", "magma-backend/src/routes/magmaRoutes.js:28-259 proxy routes to MAGMA v2"]},
+  "direct_runtime_deps": {"count": 12, "manifests": ["magma-backend/package.json dependencies: cors, dotenv, express, web-push (4)", "magma-app/package.json dependencies: @tailwindcss/vite, leaflet, lucide-react, react, react-dom, react-leaflet, react-router-dom, tailwindcss (8)"]},
+  "component_list": {"path": "Dokumentasi_SIGAP_Let_Lumpoe.pdf p.17-18 (hal. 13-14) Tabel 5 and Tabel 7 (+ Tabel 6 devDeps, Tabel 8 services)", "entries_complete": 12, "coverage_pct": 100, "fields_present": ["name", "version", "source (GitHub URL)", "licence"]},
+  "documented_commands": [
+    {"doc": "magma-app/README.md:26-29", "command_or_path": "cd magma-app; cp .env.example .env; npm install; npm run dev", "matches_source": true, "evidence": "magma-app/.env.example exists; package.json scripts.dev = vite"},
+    {"doc": "magma-app/README.md:35-37", "command_or_path": "npm run build; npm run lint; npm audit", "matches_source": true, "evidence": "package.json scripts build, lint present"},
+    {"doc": "magma-app/README.md:6", "command_or_path": "./DOKUMENTASI_LOMBA.md (linked as the full official submission document)", "matches_source": false, "evidence": "find for *DOKUMENTASI* in whole Drive folder returns only Dokumentasi_SIGAP_Let_Lumpoe.pdf; unzip -l magma-app.zip lists only magma-app/README.md as .md"},
+    {"doc": "magma-app/README.md:23", "command_or_path": "../magma-backend/README.md", "matches_source": true, "evidence": "exists in the original two-repo layout; Drive extraction folder names differ (folder-name difference, UNLISTED)"},
+    {"doc": "magma-backend/README.md:8-19", "command_or_path": ".env.example and vars PORT, MAGMA_UPSTREAM_BASE, MAGMA_APP_ID, MAGMA_SECRET_KEY, CACHE_TTL_*, POLL_INTERVAL_SECONDS", "matches_source": true, "evidence": "magma-backend/.env.example:1-16; src/config.js:9-19"},
+    {"doc": "magma-backend/README.md:24-28", "command_or_path": "npm install; npm start (node src/server.js); node server.js", "matches_source": true, "evidence": "package.json scripts.start = node src/server.js; src/server.js and root server.js exist"},
+    {"doc": "magma-backend/README.md:33-34", "command_or_path": "data/store.json, data/last-known.json", "matches_source": true, "evidence": "src/services/store.js:10, lastKnown.js:10 (created at runtime), .gitignore data/"},
+    {"doc": "Dokumentasi_SIGAP_Let_Lumpoe.pdf p.15 (hal. 11) 5.1", "command_or_path": "cd magma-backend; cp .env.example .env; npm install; npm start; cd magma-app; ...; npm run build && npm run preview", "matches_source": true, "evidence": "both package.json files; magma-app scripts.preview present"},
+    {"doc": "Dokumentasi_SIGAP_Let_Lumpoe.pdf p.12 (hal. 8) 3.4", "command_or_path": "vercel.json rewrites, api/index.js entry, MAGMA_BEARER_TOKEN", "matches_source": true, "evidence": "magma-app/vercel.json, magma-backend/vercel.json, magma-backend/api/index.js, config.js:13"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "PDF p.5-6 (hal. 1-2): name SIGAP (Tabel 1), problem 1.1/1.2, features BAB II p.8-9; also magma-app/README.md:1-17"},
+    "D2": {"result": "no", "evidence": "Backend: PDF p.15 (hal. 11) 5.1 Node.js 18+ and npm, cd magma-backend, cp .env.example .env, npm install, npm start; magma-backend/README.md:23-26. Frontend: PDF 5.1 npm install, npm run dev, npm run build && npm run preview; magma-app/README.md:25-30 (React + Vite named at :3)"},
+    "D3": {"result": "no", "evidence": "Required vars (no working default): MAGMA_APP_ID, MAGMA_SECRET_KEY (config.js:11-12) named in magma-backend/README.md:13-14 and .env.example:5-6, README:8 points to template; MAGMA_BEARER_TOKEN in template and PDF 3.4. VAPID keys auto-generated (notifications.js:26-43), ALLOWED_ORIGIN defaults to allow all. Frontend VITE_API_BASE defaults to /api, template magma-app/.env.example referenced in README:27"},
+    "D4": {"result": "no", "evidence": "PDF p.11-12 (hal. 7-8) 3.2 Tabel 3 lists all MAGMA v2 endpoints per category, backend proxy route and frontend page; PDF p.8 (hal. 4) 2.1 flow frontend -> backend -> MAGMA with .env credentials; magma-backend/README.md:4 token/secret server-side"},
+    "D5": {"result": "no", "evidence": "PDF p.11 (hal. 7) 3.1 browser (React/Vite/Leaflet) -> Express proxy -> MAGMA/BMKG, cache, polling; 3.3 Tabel 4 stack; 3.4 Vercel two projects with rewrite"},
+    "D6": {"result": "no", "evidence": "PDF p.17-18 (hal. 13-14) Tabel 5 (8 frontend deps) and Tabel 7 (4 backend deps) each with name, version, GitHub source, licence; 12/12 direct runtime deps = 100%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "yes", "evidence": "magma-app/README.md:6 tells the reader to see ./DOKUMENTASI_LOMBA.md for the full official documentation; no such file in the submitted source (find *DOKUMENTASI* finds only the PDF; magma-app.zip contains no such file). All commands/scripts otherwise match."},
+    "D9": {"result": "no", "evidence": "PDF p.14 (hal. 10) 4.4: npm audit output for frontend and backend, 'found 0 vulnerabilities'"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "No diagram: architecture is text only (PDF 3.1). Only images are the cover logo (p.1, opened) and UI screenshots (p.19-27, opened p.19). READMEs have no Mermaid/ASCII diagram"},
+    "Q2": {"result": "yes", "evidence": "PDF p.11-12 (hal. 7-8) Tabel 3: method + path of own backend proxy endpoints (e.g. GET /api/v2/volcano/var, /:code, /:code/:noticenumber, /filter; POST /api/login/stakeholder) with path parameters; matches magmaRoutes.js:28-259. Also PDF 2.3 GET /api/system/sigap/safety, 2.9 /api/system/status"},
+    "Q3": {"result": "yes", "evidence": "PDF p.12-13 (hal. 8-9) 3.4: Vercel, two projects, frontend /api/* rewrite in vercel.json, backend serverless entry api/index.js, production env var MAGMA_BEARER_TOKEN, login disabled in production; build command npm run build in 5.1"},
+    "Q4": {"result": "yes", "evidence": "Dokumentasi_SIGAP_Let_Lumpoe.pdf Lampiran p.19-27 (hal. 15-23): 26 captioned screenshots (Gambar 1-26: splash, Beranda, Peta, Gunung Api tabs, Gempa, Gerakan Tanah, Belajar, Riwayat, notifications); opened p.19 image (Beranda 'Apakah Saya Aman?' UI)"},
+    "Q5": {"result": "yes", "evidence": "PDF p.14 (hal. 10) 4.1: login max 1/hour per credential, token reused, cache TTL 60/300/3600 s, credentials only server-side; 4.3: attribution 'MAGMA Indonesia, PVMBG' and not-an-official-warning disclaimer; also magma-backend/README.md:32-35, magma-app/README.md:44-45"},
+    "Q6": {"result": "no", "evidence": "No folder/file map of the project in PDF or READMEs (only page files mentioned per feature in BAB II); developer note exists (npm run lint, magma-app/README.md:36) but structure map missing"},
+    "Q7": {"result": "yes", "evidence": "Dokumentasi_SIGAP_Let_Lumpoe.pdf p.12-13 (hal. 8-9) 3.4 items 2-4: login endpoint disabled in production, serverless /tmp storage so cache/store reset on restart, background polling and full Web Push only in local mode (concrete known limits)"}
+  },
+  "unlisted": [
+    "magma-app/README.md:23 links ../magma-backend/README.md: in the Drive extraction folder names differ (magma-backend_extracted/magma-backend); folder-name difference only",
+    "PDF 4.4 dependency scan run on a Windows path (d:\\projek magma\\...) - informational"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "Drive folder: two source zips (extracted), one 27-page PDF documentation, two link .docx files, one rights statement .docx (not documentation of the app).",
+    "PDF page numbers: physical page = printed page + 4 (cover and three front-matter pages). Text extracted with pdftotext via nix-shell poppler-utils; images listed with pdfimages.",
+    "Q2, Q3 and Q7 are borderline: Q2 Tabel 3 gives method+path with path parameters but no example response; Q3 has platform, rewrite/entry config and production env var but no step-by-step Vercel setup; Q7 limits are inside the deployment subsection, not a dedicated limitations section.",
+    "Implementasi facts used only as a map of parts (backend/frontend)."
+  ]
+}

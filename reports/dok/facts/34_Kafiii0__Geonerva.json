@@ -1,0 +1,93 @@
+{
+  "team": "IsoTuruSangar",
+  "folder": "34_Kafiii0__Geonerva",
+  "row_original": 34,
+  "live_row": 33,
+  "commit": "04a0c04 2026-12-13 23:41:02 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python FastAPI (requirements.txt)", "role": "backend", "runtime": true},
+    {"path": "frontend", "stack": "React + TypeScript + Vite (package.json)", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 124},
+    {"path": "FEATURES.md", "kind": "md", "lines_or_pages": 60},
+    {"path": "backend/.env.example", "kind": "other", "lines_or_pages": 33},
+    {"path": "frontend/.env.example", "kind": "other", "lines_or_pages": 1}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 7, "target_kind": "web"},
+    {"file": "FEATURES.md", "line": 3, "target_kind": "other"},
+    {"file": "backend/.env.example", "line": 31, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["APP_ENV","APP_HOST","APP_PORT","CORS_ORIGINS","MAGMA_API_BASE_URL","MAGMA_API_LOGIN_PATH","MAGMA_API_LATEST_PATH","MAGMA_PUBLIC_WEB_ENABLED","OSRM_ENABLED","MAGMA_VOLCANO_CODE","NASA_FIRMS_MAP_KEY","MAGMA_USERNAME","MAGMA_PASSWORD","MAGMA_BEARER_TOKEN","MAGMA_POLL_INTERVAL_SECONDS","MAGMA_TOKEN_REFRESH_MIN_SECONDS","MAGMA_CACHE_TTL_SECONDS","MAGMA_REQUEST_TIMEOUT_SECONDS","DATABASE_PATH","STUDY_GRAPH_PATH","SHELTERS_PATH","VULNERABILITY_PATH","VERCEL","VERCEL_ENV"], "template": "backend/.env.example (README.md:50 cp .env.example .env; README.md:56-60 names MAGMA_API_BASE_URL/USERNAME/PASSWORD). All settings in backend/app/config.py:15-45 have defaults; MAGMA creds default '' (fallback mode)."},
+    {"part": "frontend", "names": ["VITE_API_BASE_URL"], "template": "frontend/.env.example; default '' in frontend/src/App.tsx:19 (works via Vite proxy vite.config.ts:10)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/app/services/magma_client.py:22", "backend/app/services/magma_client.py:542", "backend/app/services/magma_hub.py:109-113", "backend/app/services/magma_hub.py:203", "backend/app/services/magma_hub.py:246"]},
+  "direct_runtime_deps": {"count": 11, "manifests": ["backend/requirements.txt: fastapi, uvicorn[standard], pydantic, pydantic-settings, httpx, networkx, pytest, pytest-asyncio (8)", "frontend/package.json dependencies: maplibre-gl, react, react-dom (3)"]},
+  "component_list": {"path": "README.md:100-117", "entries_complete": 11, "coverage_pct": 100, "fields_present": ["name","version","licence","source"]},
+  "documented_commands": [
+    {"doc": "README.md:46", "command_or_path": "cd backend", "matches_source": true, "evidence": "backend/ exists"},
+    {"doc": "README.md:49", "command_or_path": "pip install -r requirements.txt", "matches_source": true, "evidence": "backend/requirements.txt exists"},
+    {"doc": "README.md:50", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": "backend/.env.example exists"},
+    {"doc": "README.md:51", "command_or_path": "uvicorn app.main:app --port 8000", "matches_source": true, "evidence": "backend/app/main.py:73 app = create_app()"},
+    {"doc": "README.md:57-59", "command_or_path": "MAGMA_API_BASE_URL, MAGMA_USERNAME, MAGMA_PASSWORD", "matches_source": true, "evidence": "backend/app/config.py:20,27,28"},
+    {"doc": "README.md:67-69", "command_or_path": "cd frontend; npm ci; npm run dev", "matches_source": true, "evidence": "frontend/package-lock.json exists; package.json scripts.dev = vite"},
+    {"doc": "README.md:94", "command_or_path": "python -m pytest; pip-audit -r requirements.txt", "matches_source": true, "evidence": "backend/tests/ has 3 test files; requirements.txt exists"},
+    {"doc": "README.md:95", "command_or_path": "npm run build; npm audit", "matches_source": true, "evidence": "package.json scripts.build exists"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:104", "kind": "version", "claim": "FastAPI 0.168.0", "matches_source": false, "evidence": "backend/requirements.txt:1 fastapi==0.115.6"},
+    {"doc": "README.md:111", "kind": "version", "claim": "pytest 9.2.0", "matches_source": false, "evidence": "backend/requirements.txt:7 pytest==8.3.4"},
+    {"doc": "README.md:112", "kind": "version", "claim": "pytest-asyncio 1.5.0", "matches_source": false, "evidence": "backend/requirements.txt:8 pytest-asyncio==0.24.0"},
+    {"doc": "README.md:106-110", "kind": "version", "claim": "Uvicorn 0.32.1, Pydantic 2.10.3, pydantic-settings 2.6.1, HTTPX 0.28.1, NetworkX 3.4.2", "matches_source": true, "evidence": "backend/requirements.txt:2-6"},
+    {"doc": "README.md:105", "kind": "version", "claim": "Starlette 1.10.0", "matches_source": false, "evidence": "transitive, not in manifest; fastapi 0.115.6 pins starlette <0.42 (not used as a separate point)"},
+    {"doc": "README.md:113-117", "kind": "version", "claim": "React 19.3.1, MapLibre 5.24.1, Vite 6.4.6, plugin-react 4.7.0, TypeScript 5.9.3", "matches_source": true, "evidence": "frontend/package.json ranges ^19.0.0, ^5.1.0, ^6.0.7, ^4.3.4, ^5.7.2; package-lock versions identical"},
+    {"doc": "README.md:41", "kind": "version", "claim": "Python 3.12, Node.js 20+", "matches_source": true, "evidence": "no engines/python_requires/Dockerfile constraint to contradict"},
+    {"doc": "README.md:51", "kind": "port", "claim": "backend port 8000", "matches_source": true, "evidence": "backend/app/config.py:17 app_port 8000; frontend/vite.config.ts:10 proxy 127.0.0.1:8000"},
+    {"doc": "README.md:72", "kind": "port", "claim": "frontend http://localhost:5173", "matches_source": true, "evidence": "Vite default; config.py:18 cors_origins localhost:5173"},
+    {"doc": "README.md:78-89", "kind": "endpoint", "claim": "MAGMA endpoints used from backend", "matches_source": true, "evidence": "config.py:21-22, magma_client.py:542, magma_hub.py:109-113,203,246"},
+    {"doc": "README.md:98", "kind": "count", "claim": "11 tes lulus", "matches_source": true, "evidence": "11 def test_ in backend/tests/*.py"},
+    {"doc": "README.md:7", "kind": "platform", "claim": "demo on vercel.app", "matches_source": true, "evidence": "vercel.json services frontend+backend"},
+    {"doc": "README.md:36", "kind": "other", "claim": "SQLite, NetworkX", "matches_source": true, "evidence": "backend/app/storage/database.py:1 sqlite3; nerva_route.py:150 nx.astar_path"},
+    {"doc": "FEATURES.md:8,13,18,23,31,42,47", "kind": "endpoint", "claim": "GET /api/magma/latest, POST /api/route, POST/GET /api/scenarios, GET /api/scenarios/{id}/isolation, GET /api/risk/summary, POST /api/shelters/allocate, GET /api/external/bmkg, GET /api/external/weather", "matches_source": true, "evidence": "backend/app/api/routes.py:44 prefix /api; :109,197,229,247,254,269,325,344,352"},
+    {"doc": "FEATURES.md:59", "kind": "status", "claim": "FR-07 NervaOffline service worker not implemented", "matches_source": true, "evidence": "no serviceWorker in frontend/src"},
+    {"doc": "FEATURES.md:53", "kind": "other", "claim": "4 tabs (Status, Rute & Skenario, Alokasi Barak, Kerentanan)", "matches_source": true, "evidence": "App.tsx:617-645 has 4 tabs (labels Gunung Api, Rute Evakuasi, Barak, Kerentanan); wording difference only, not counted"}
+  ],
+  "unfinished": [
+    {"doc": "FEATURES.md:3", "kind": "broken-link", "text": "link to GEONERVA_PRD_v1.docx (file:///d:/...) — no .docx in the submitted source; *.docx is gitignored (.gitignore:28)"},
+    {"doc": "FEATURES.md:9,14,19,24,28,32,43,48,52", "kind": "broken-link", "text": "links to in-repo files use absolute local paths file:///d:/coding/lomba%20api%20magma/... (targets exist in repo but the links do not resolve); same root, counted once"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-5 name and purpose, :11-13 problem, :15-24 main features table"},
+    "D2": {"result": "no", "evidence": "README.md:41 Python 3.12/Node 20; backend install+run :45-52; frontend :66-72"},
+    "D3": {"result": "no", "evidence": "all backend settings have defaults (config.py:15-45); README.md:50 points to backend/.env.example listing all vars, :56-60 names MAGMA vars; frontend VITE_API_BASE_URL defaults '' (App.tsx:19) and is in frontend/.env.example"},
+    "D4": {"result": "no", "evidence": "README.md:74-89 says all MAGMA requests go via backend with cache, lists login (POST /api/login/stakeholder) and the data endpoints used"},
+    "D5": {"result": "no", "evidence": "README.md:34-37 stack (FastAPI, NetworkX, SQLite / React, Vite, MapLibre); README.md:76 MAGMA -> backend -> cache; FEATURES.md:10 SQLite cache in backend; README.md:7 Vercel demo"},
+    "D6": {"result": "no", "evidence": "README.md:102-117 table Komponen/Versi/Lisensi/Sumber; 11 of 11 direct runtime deps (8 requirements.txt + 3 package.json dependencies) listed with all four fields = 100%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "every documented command/path/var exists (see documented_commands): requirements.txt, .env.example, app/main.py:73 app, package.json scripts dev/build, tests dir"},
+    "D9": {"result": "no", "evidence": "README.md:98 'pip-audit dan npm audit tanpa temuan' (named tools, result stated)"},
+    "D10": {"result": "yes", "evidence": "README.md:104 FastAPI 0.168.0 vs backend/requirements.txt:1 fastapi==0.115.6; also README.md:111 pytest 9.2.0 vs requirements.txt:7 ==8.3.4 and README.md:112 pytest-asyncio 1.5.0 vs requirements.txt:8 ==0.24.0"},
+    "D11": {"result": "yes", "evidence": "FEATURES.md:3 links GEONERVA_PRD_v1.docx, which is not in the submitted source (*.docx gitignored, .gitignore:28; find shows no .docx); FEATURES.md:9 etc. link in-repo files via local absolute file:///d:/ paths"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "no diagram image or Mermaid/ASCII diagram in README.md or FEATURES.md; frontend/public/preview/*.png are UI screenshots used by LandingPage.tsx, not referenced in docs"},
+    "Q2": {"result": "yes", "evidence": "FEATURES.md:8,13,18,23,31,42,47 method+path of own endpoints (all exist in routes.py); parameters at FEATURES.md:15 (mobility profiles umum/lansia_disabilitas/kendaraan_evakuasi) and response fields at FEATURES.md:28 (components_before/after, reachable_nodes_before/after). Borderline: about half of the 18 own routes listed, no /docs mention"},
+    "Q3": {"result": "no", "evidence": "vercel.json exists but no doc describes how to deploy; README.md:7 only gives the demo URL"},
+    "Q4": {"result": "yes", "evidence": "README.md:26-32 Cara Penggunaan: 5 steps covering volcano status, evacuation route, road-closure simulation, shelters and vulnerability (>=3 features)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "no folder/file map in README.md or FEATURES.md (only test/audit commands README.md:93-96)"},
+    "Q7": {"result": "yes", "evidence": "README.md:121-124 Batasan: (1) study road graph, shelters and Merapi vulnerability indicators are simulated data; (2) route and shelter recommendations need field verification"}
+  },
+  "unlisted": [
+    "README.md:105 lists Starlette 1.10.0, a transitive dependency incompatible with fastapi==0.115.6 (covered by D10 root)",
+    "FEATURES.md:53 tab names differ slightly from UI labels (App.tsx:617-645); wording only",
+    "README.md:119 names Esri World Imagery as proprietary (record only, Implementasi aspect)"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "FEATURES.md sections 1-2 describe the current app ('fitur yang ada pada aplikasi GEONERVA saat ini'), so it is checked for D10/D11; section 3 is a roadmap.",
+    "Implementasi facts used only as a map of parts."
+  ]
+}

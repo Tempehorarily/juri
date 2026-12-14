@@ -1,0 +1,68 @@
+{
+  "team": "HADASAN",
+  "folder": "108_IkhsanDimas__magma",
+  "row_original": 108,
+  "live_row": 107,
+  "commit": "cfd6c2d 2026-12-13 23:28:10 +0700",
+  "parts": [
+    {"path": "app/, routes/, config/, database/, api/index.php (Laravel 13, PHP)", "stack": "php/laravel", "role": "backend", "runtime": true},
+    {"path": "resources/views/siaga.blade.php, public/js/*.js, public/css/styles.css (served by Laravel)", "stack": "blade + vanilla js", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 118},
+    {"path": "security-audit-report.json", "kind": "other", "lines_or_pages": 6}
+  ],
+  "outside_links": [],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["MAGMA_APP_ID (config/magma.php:29, no default)", "MAGMA_APP_SECRET (config/magma.php:30, no default)", "APP_KEY (Laravel, required)", "DB_* (config/database.php; .env.example:26-31 sets pgsql)"], "template": ".env.example (lists them; not referenced by README)"},
+    {"part": "frontend", "names": [], "template": "none needed"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["app/Services/MagmaAuthService.php:20-22 (base_url, app_id, secret_key from config)", "app/Services/MagmaApiService.php:25", "config/magma.php:28 default https://vsi.esdm.go.id/data"]},
+  "direct_runtime_deps": {"count": 3, "manifests": ["composer.json require: laravel/framework, laravel/sanctum, laravel/tinker (php ^8.3 is runtime, not a package)", "package.json: devDependencies only (+ optional @laravel/multiplex), 0 runtime deps"]},
+  "component_list": {"path": "none", "entries_complete": 0, "coverage_pct": 0, "fields_present": []},
+  "documented_commands": [],
+  "claims_checked": [
+    {"doc": "README.md:14,93", "kind": "count", "claim": "29 guidance icons (5 kit + 24 level-specific)", "matches_source": true, "evidence": "find public/assets/guidance/icons -type f: 5 kit + 6x4 level files = 29"},
+    {"doc": "README.md:15-91", "kind": "structure", "claim": "icon file names per level", "matches_source": true, "evidence": "every listed file exists under public/assets/guidance/icons/level-1..4 and kit-1..5"},
+    {"doc": "README.md:24-32", "kind": "structure", "claim": "public/css/styles.css, public/js/app.js, data.js, api-integration.js, resources/views/siaga.blade.php", "matches_source": true, "evidence": "ls public/css public/js resources/views"},
+    {"doc": "README.md:36-43,105", "kind": "structure", "claim": "_archived_source_images with 7 subfolders, 42 image files", "matches_source": true, "evidence": "ls shows the 7 folders; find -type f | wc -l = 42"},
+    {"doc": "README.md:44", "kind": "structure", "claim": ".env in root", "matches_source": true, "evidence": ".env is gitignored (.gitignore) and absent; it is created by composer's post-root-package-install / setup script from .env.example (composer.json scripts), treated like a generated file, not a mismatch (hand-check)"},
+    {"doc": "README.md:45-48", "kind": "structure", "claim": ".gitignore, composer.json, artisan, README.md", "matches_source": true, "evidence": "ls -a root"},
+    {"doc": "README.md:99,112", "kind": "count", "claim": "all .md files except README.md removed", "matches_source": true, "evidence": "find -name '*.md' outside .git returns only ./README.md"},
+    {"doc": "README.md:109", "kind": "status", "claim": "Tab Panduan integrated with drawer (460px, right side)", "matches_source": true, "evidence": "resources/views/siaga.blade.php:47 data-open-drawer=panduan; public/css/styles.css:965 width min(460px, ...)"},
+    {"doc": "README.md:110", "kind": "status", "claim": "Emergency kit as info cards with images", "matches_source": true, "evidence": "resources/views/siaga.blade.php:333 kit-info-grid; public/js/app.js:1063-1082 renders article cards"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "yes", "evidence": "README.md:1 gives only the name 'SIAGA MAGMA - Project Structure'; the whole README (1-118) is a folder map and cleanup log; no problem statement and no list of main features. No other team doc."},
+    "D2": {"result": "yes", "evidence": "README.md:1-118 has no install or run command for the Laravel backend/frontend (no composer install, php artisan serve, npm build). No other doc."},
+    "D3": {"result": "yes", "evidence": "config/magma.php:29-30 reads MAGMA_APP_ID and MAGMA_APP_SECRET with no default; README.md does not name them nor point to .env.example (README.md:44 only lists '.env  # Environment configuration')."},
+    "D4": {"result": "yes", "evidence": "Code calls MAGMA (app/Services/MagmaAuthService.php:20-22, MagmaApiService.php:25, config/magma.php:28); README.md has no word on which MAGMA data/endpoints are used or the token flow."},
+    "D5": {"result": "yes", "evidence": "README.md:3 says 'Laravel Standard' only; no description of how the parts connect (blade/JS frontend -> own /api/volcanoes -> MAGMA, database, Vercel hosting)."},
+    "D6": {"result": "yes", "evidence": "No component list in any doc; 0 of 3 direct runtime deps (composer.json require) listed with name/version/source/licence = 0%."},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "README.md tells the reader to run or edit nothing (no commands, scripts or env names); documented_commands is empty."},
+    "D9": {"result": "yes", "evidence": "README.md has no scan result. security-audit-report.json (root, 6 lines) looks like raw 'composer audit --format=json' output with empty advisories, but it names no tool and no doc refers to it, so it is not a scan result in the docs (score is 1 either way)."},
+    "D10": {"result": "no", "evidence": "All structure-map entries, icon/image counts and the two feature-status lines checked against the tree and code match (see claims_checked). No ports, versions, endpoints or hosting claims in docs."},
+    "D11": {"result": "no", "evidence": "README.md:1-118 read: no TODO/TBD/placeholder, no relative links."}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "No diagram image, Mermaid or ASCII component diagram; README tree is a folder map, not an architecture diagram."},
+    "Q2": {"result": "no", "evidence": "Own API exists (routes/api.php:12-18 /api/volcanoes...) but no doc lists it; no OpenAPI file."},
+    "Q3": {"result": "no", "evidence": "No deployment guide in README; vercel.json/Procfile/nixpacks.toml exist but no doc describes them."},
+    "Q4": {"result": "no", "evidence": "No usage guide or captioned screenshots in README.md."},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "README.md:5-94 gives a structure map with comments, but there is no developer note (tests, lint, conventions, how to add a feature)."},
+    "Q7": {"result": "no", "evidence": "No limitations/known issues/troubleshooting section."}
+  },
+  "unlisted": [
+    "README.md:5,49,53,94 uses '\\\\\\' instead of code fences (rendering glitch), cosmetic.",
+    "README.md:96-112 is a cleanup changelog rather than reader documentation; README says 24 .md doc files were deleted (README.md:99), so only the structure map remains."
+  ],
+  "flags": [],
+  "notes": [
+    "Only one team doc: README.md (a structure map). All required content items except the structure are missing.",
+    "Hand-check: README.md:44 lists .env (gitignored, created by composer setup from .env.example) - treated as not a D10/D11 mismatch; even as a yes the score stays 1.",
+    "D9 borderline (unreferenced composer-audit-style JSON); score is clamped to 1 regardless."
+  ]
+}

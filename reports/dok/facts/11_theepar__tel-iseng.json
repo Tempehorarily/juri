@@ -1,0 +1,498 @@
+{
+  "team": "tel-iseng",
+  "folder": "11_theepar__tel-iseng",
+  "row_original": 11,
+  "live_row": 11,
+  "commit": "e07b807 2026-12-13 16:52:40 +0700",
+  "parts": [
+    {
+      "path": "backend",
+      "stack": "Go 1.27 net/http + SQLite (modernc), Docker Compose",
+      "role": "backend",
+      "runtime": true
+    },
+    {
+      "path": "mobile",
+      "stack": "Flutter/Dart + Kotlin (Android)",
+      "role": "mobile",
+      "runtime": true
+    },
+    {
+      "path": "tools",
+      "stack": "Python (offline data/tiles/ranking tools)",
+      "role": "other",
+      "runtime": false
+    }
+  ],
+  "doc_files": [
+    {
+      "path": "README.md",
+      "kind": "readme",
+      "lines_or_pages": 56
+    },
+    {
+      "path": "docs/HACKATHON.md",
+      "kind": "md",
+      "lines_or_pages": 46
+    },
+    {
+      "path": "backend/README.md",
+      "kind": "readme",
+      "lines_or_pages": 459
+    },
+    {
+      "path": "mobile/README.md",
+      "kind": "readme",
+      "lines_or_pages": 83
+    },
+    {
+      "path": "tools/tiles/README.md",
+      "kind": "readme",
+      "lines_or_pages": 160
+    },
+    {
+      "path": "tools/dataset/README.md",
+      "kind": "readme",
+      "lines_or_pages": 185
+    },
+    {
+      "path": "tools/assembly/README.md",
+      "kind": "readme",
+      "lines_or_pages": 145
+    },
+    {
+      "path": "tools/ranking/README.md",
+      "kind": "readme",
+      "lines_or_pages": 548
+    },
+    {
+      "path": "tools/ranking/expert/README.md",
+      "kind": "readme",
+      "lines_or_pages": 61
+    },
+    {
+      "path": "tools/ranking/model/metrics.md",
+      "kind": "md",
+      "lines_or_pages": 295
+    },
+    {
+      "path": "mobile/assets/tiles/README.md",
+      "kind": "readme",
+      "lines_or_pages": 5
+    },
+    {
+      "path": "backend/internal/controllers/swagger/openapi.json",
+      "kind": "openapi",
+      "lines_or_pages": 0
+    },
+    {
+      "path": "backend/.env.example",
+      "kind": "other",
+      "lines_or_pages": 21
+    }
+  ],
+  "outside_links": [
+    {
+      "file": "README.md",
+      "line": 5,
+      "target_kind": "web"
+    },
+    {
+      "file": "README.md",
+      "line": 27,
+      "target_kind": "web"
+    },
+    {
+      "file": "docs/HACKATHON.md",
+      "line": 7,
+      "target_kind": "web"
+    },
+    {
+      "file": "docs/HACKATHON.md",
+      "line": 25,
+      "target_kind": "gdocs"
+    },
+    {
+      "file": "backend/README.md",
+      "line": 5,
+      "target_kind": "web"
+    },
+    {
+      "file": "backend/README.md",
+      "line": 254,
+      "target_kind": "web"
+    },
+    {
+      "file": "backend/README.md",
+      "line": 260,
+      "target_kind": "web"
+    },
+    {
+      "file": "backend/README.md",
+      "line": 262,
+      "target_kind": "web"
+    }
+  ],
+  "env_vars_used": {
+    "per_part": [
+      {
+        "part": "backend",
+        "names": [
+          "ADDR (default :8090)",
+          "DB_PATH (default)",
+          "DATA_DIR (default)",
+          "SIGNING_KEY (required)",
+          "MAGMA_BASE_URL (optional, empty disables)",
+          "MAGMA_APP_ID",
+          "MAGMA_SECRET_KEY",
+          "MAGMA_POLL_EVERY (default 3m)",
+          "MAGMA_ALLOWED_DEVICE_IDS",
+          "FCM_PROJECT_ID",
+          "VALHALLA_URL",
+          "RANKER",
+          "TRUST_PROXY",
+          "TRUSTED_PROXIES",
+          "GOOGLE_APPLICATION_CREDENTIALS/FCM_CREDENTIALS_FILE (compose)"
+        ],
+        "template": "backend/.env.example (all listed) + backend/README.md:298-315 config table; source backend/internal/config/config.go:50-107"
+      },
+      {
+        "part": "mobile",
+        "names": [
+          "API_BASE_URL (dart-define, default https://tel-iseng.my.id, mobile/lib/core/config.dart:6-9)",
+          "ALERT_PUBLIC_KEY (dart-define, optional; falls back to server key, sync_service.dart:97-101)"
+        ],
+        "template": "mobile/README.md:17 documents API_BASE_URL"
+      }
+    ]
+  },
+  "magma_used_in_code": {
+    "found": true,
+    "evidence": [
+      "backend/internal/config/config.go:54 MAGMA_BASE_URL",
+      "backend/internal/magma/ (proxy/poller package)",
+      "backend/README.md:244 MAGMA_BASE_URL=https://vsi.esdm.go.id/data"
+    ]
+  },
+  "direct_runtime_deps": {
+    "count": 23,
+    "manifests": [
+      "backend/go.mod (2 direct: golang.org/x/oauth2, modernc.org/sqlite)",
+      "mobile/pubspec.yaml (20 dependencies excl. flutter sdk)",
+      "mobile/android/app/build.gradle.kts (1 implementation)"
+    ]
+  },
+  "component_list": {
+    "path": "none (docs/HACKATHON.md:25 points to go.mod, pubspec.lock and a Google Doc)",
+    "entries_complete": 0,
+    "coverage_pct": 0,
+    "fields_present": []
+  },
+  "documented_commands": [
+    {
+      "doc": "README.md:36-38",
+      "command_or_path": "cd mobile; flutter pub get; flutter run",
+      "matches_source": true,
+      "evidence": "mobile/pubspec.yaml exists"
+    },
+    {
+      "doc": "mobile/README.md:17",
+      "command_or_path": "flutter run --dart-define=API_BASE_URL=...",
+      "matches_source": true,
+      "evidence": "mobile/lib/core/config.dart:6-7"
+    },
+    {
+      "doc": "mobile/README.md:81",
+      "command_or_path": "flutter test integration_test",
+      "matches_source": true,
+      "evidence": "mobile/integration_test/app_flow_test.dart"
+    },
+    {
+      "doc": "mobile/README.md:82",
+      "command_or_path": "test/integration_local, DATA_DIR=internal/testdata, BACKEND_URL",
+      "matches_source": true,
+      "evidence": "mobile/test/integration_local/backend_flow_test.dart:49; backend/internal/testdata exists"
+    },
+    {
+      "doc": "mobile/README.md:83",
+      "command_or_path": "cd android && ./gradlew :app:testDebugUnitTest",
+      "matches_source": false,
+      "evidence": "ls -a mobile/android: no gradlew; mobile/android/.gitignore lists /gradlew (git ls-files has no gradlew)"
+    },
+    {
+      "doc": "mobile/README.md:68-69",
+      "command_or_path": "adb ... .MockLocationReceiver",
+      "matches_source": true,
+      "evidence": "mobile/android/app/src/debug/kotlin/id/teliseng/tel_iseng/MockLocationReceiver.kt"
+    },
+    {
+      "doc": "backend/README.md:269-280",
+      "command_or_path": ".env.example, docker compose run --rm api keygen, docker compose up -d --build, logs -f api",
+      "matches_source": true,
+      "evidence": "backend/.env.example; compose.yaml service api; cmd/server/main.go:45-55 serve/keygen/check-data/purge-magma/magma-import-token/healthcheck"
+    },
+    {
+      "doc": "backend/README.md:285-288",
+      "command_or_path": "check-data, purge-magma, --profile test run --rm test",
+      "matches_source": true,
+      "evidence": "main.go:49,51; compose.yaml test service profile test"
+    },
+    {
+      "doc": "backend/README.md:248,252",
+      "command_or_path": "go run ./cmd/server magma-import-token / docker compose run --rm -T api magma-import-token",
+      "matches_source": true,
+      "evidence": "main.go:53"
+    },
+    {
+      "doc": "backend/README.md:294",
+      "command_or_path": "go run ./cmd/server keygen / serve",
+      "matches_source": true,
+      "evidence": "main.go:45-47"
+    },
+    {
+      "doc": "backend/README.md:383,402",
+      "command_or_path": "./scripts/deploy.ps1, ./scripts/build-release.ps1 -Architecture amd64 (+ options -NoPull -SkipTests -Server -AppDir -Service -KeepReleases -KeepBackups)",
+      "matches_source": true,
+      "evidence": "backend/scripts/deploy.ps1:2-11; build-release.ps1:3"
+    },
+    {
+      "doc": "backend/README.md:224",
+      "command_or_path": "tools/national/build_points.py, data/national/evac_points.json.gz",
+      "matches_source": true,
+      "evidence": "both exist"
+    },
+    {
+      "doc": "backend/README.md:216",
+      "command_or_path": "internal/routing/advisor.go, internal/routing/rank.go",
+      "matches_source": true,
+      "evidence": "exist"
+    },
+    {
+      "doc": "backend/README.md:454-456",
+      "command_or_path": "go test/vet/build ./...",
+      "matches_source": true,
+      "evidence": "backend/go.mod"
+    },
+    {
+      "doc": "tools/tiles/README.md:24,31,83,95,142,154",
+      "command_or_path": "tools/tiles tests, tile_math.py, render_tiles.py, build_mbtiles.py, quantize_tiles.py, split_vector_packs.py",
+      "matches_source": true,
+      "evidence": "ls tools/tiles; tile_math.py:150-155 --region/--bbox/--avg-kb"
+    },
+    {
+      "doc": "tools/assembly/README.md:192-196",
+      "command_or_path": "py -3 -m assembly extract-dem|build|report|evaluate; tests",
+      "matches_source": true,
+      "evidence": "tools/assembly/assembly/cli.py:90-107; tests/ exists; config.py, tests/test_schema.py exist"
+    },
+    {
+      "doc": "tools/dataset/README.md:12-20,27,32",
+      "command_or_path": "python -m dataset check-terms|collect|stats|export-csv; DATASET_OSM_PBF, DATASET_DB, DATASET_USER_AGENT",
+      "matches_source": true,
+      "evidence": "tools/dataset/dataset/cli.py:41-62,47; store.py:170; http.py:33"
+    },
+    {
+      "doc": "tools/ranking/README.md:73-81",
+      "command_or_path": "py -3 -m ranking train|evaluate|export|backtest|all; pip install -r requirements.txt",
+      "matches_source": true,
+      "evidence": "tools/ranking/ranking/cli.py:10-17; requirements.txt exists"
+    },
+    {
+      "doc": "tools/ranking/expert/README.md:231",
+      "command_or_path": "py -3 -m ranking.expert_labels expert/pairs_R01.csv --template expert/pairs.csv",
+      "matches_source": true,
+      "evidence": "ranking/expert_labels.py:176-190; expert/pairs.csv exists"
+    },
+    {
+      "doc": "docs/HACKATHON.md:41",
+      "command_or_path": "osv-scanner ... -L backend/go.mod -L mobile/pubspec.lock -L tools/ranking/requirements.txt",
+      "matches_source": true,
+      "evidence": "all three files exist"
+    }
+  ],
+  "claims_checked": [
+    {
+      "doc": "backend/README.md:321",
+      "kind": "count",
+      "claim": "Swagger documents 25 operations",
+      "matches_source": false,
+      "evidence": "backend/internal/controllers/swagger/openapi.json has 35 operations (parsed paths); routes in backend/internal/routes/api.go:133-186 also define >25"
+    },
+    {
+      "doc": "backend/README.md:39,302",
+      "kind": "port",
+      "claim": "default port 8090",
+      "matches_source": true,
+      "evidence": "config.go:51 ADDR default :8090; compose.yaml ports 8090; Dockerfile EXPOSE 8090"
+    },
+    {
+      "doc": "README.md:31, backend/README.md:37",
+      "kind": "version",
+      "claim": "Go 1.27",
+      "matches_source": true,
+      "evidence": "backend/go.mod:3 go 1.27.0; Dockerfile golang:1.27-alpine"
+    },
+    {
+      "doc": "mobile/README.md:7",
+      "kind": "version",
+      "claim": "Flutter 3.50.1, Dart 3.14",
+      "matches_source": true,
+      "evidence": "pubspec.yaml:8 sdk ^3.13.7 (3.14 satisfies)"
+    },
+    {
+      "doc": "backend/README.md:113-120,138-146,323-335",
+      "kind": "endpoint",
+      "claim": "endpoint tables (posko, forum, closures, magma, devices, sos, route-advice, evac-points)",
+      "matches_source": true,
+      "evidence": "all present in backend/internal/routes/api.go:133-186"
+    },
+    {
+      "doc": "backend/README.md:46-58",
+      "kind": "structure",
+      "claim": "code structure map",
+      "matches_source": true,
+      "evidence": "all linked dirs exist"
+    },
+    {
+      "doc": "README.md:25 vs docs/HACKATHON.md:32",
+      "kind": "other",
+      "claim": "README says the VPS serves the vector catalog /tiles/vector.json; HACKATHON says on VPS 0af2aed the catalog and vector tiles still return 404",
+      "matches_source": false,
+      "evidence": "two team docs contradict each other (deploy state itself not verifiable statically)"
+    },
+    {
+      "doc": "tools/ranking/README.md:28,440",
+      "kind": "status",
+      "claim": "backend/data/regions/magelang-sleman/shelters.json is empty",
+      "matches_source": false,
+      "evidence": "shelters.json is 262 KB with 504 entries; README:7 itself says model now trained on OSM points in the backend pack (README:11 labels the tables as old data)"
+    },
+    {
+      "doc": "tools/ranking/README.md:548",
+      "kind": "count",
+      "claim": "163 tests",
+      "matches_source": true,
+      "evidence": "grep 'def test_' tools/ranking/tests = 163"
+    },
+    {
+      "doc": "backend/README.md:5,417; README.md:25",
+      "kind": "platform",
+      "claim": "VPS behind Cloudflare at tel-iseng.my.id",
+      "matches_source": true,
+      "evidence": "consistent across docs; deploy.ps1 ssh to VPS"
+    },
+    {
+      "doc": "mobile/README.md:20",
+      "kind": "other",
+      "claim": "release APK uses debug key per repo config",
+      "matches_source": true,
+      "evidence": "mobile/android/app/build.gradle.kts:32 signingConfigs debug"
+    }
+  ],
+  "unfinished": [
+    {
+      "doc": "docs/HACKATHON.md:26",
+      "kind": "placeholder",
+      "text": "Video demo singkat: Tautan video final belum tercantum di dokumen sumber."
+    },
+    {
+      "doc": "docs/HACKATHON.md:24",
+      "kind": "placeholder",
+      "text": "APK final perlu dilampirkan atau dibagikan melalui tautan yang bisa dibuka juri."
+    },
+    {
+      "doc": "docs/HACKATHON.md:27",
+      "kind": "broken-link",
+      "text": "Lampiran SIAGA-OSV-2026-12-13.json (not in the submitted source; find returns nothing)"
+    }
+  ],
+  "mistakes_checked": {
+    "D1": {
+      "result": "no",
+      "evidence": "README.md:1-12 name SIAGA, problem (warga melihat bahaya geologi, evakuasi, koordinasi posko) and main features (Skenario penggunaan)"
+    },
+    "D2": {
+      "result": "no",
+      "evidence": "backend: backend/README.md:264-296 Docker Compose (.env copy, keygen, up -d --build) or Go 1.27 go run; mobile: README.md:33-39 and mobile/README.md:7-20 Flutter + Android SDK, flutter pub get, flutter run, flutter build apk"
+    },
+    "D3": {
+      "result": "no",
+      "evidence": "backend required SIGNING_KEY and all other vars named in backend/README.md:298-315 and backend/.env.example:1-21 (config.go:50-107); mobile API_BASE_URL has default and is documented mobile/README.md:17; ALERT_PUBLIC_KEY optional with fallback"
+    },
+    "D4": {
+      "result": "no",
+      "evidence": "backend/README.md:234-256 MAGMA data used (status, map, history, feeds, VAR), via backend proxy with poll/cache, token import and MAGMA_APP_ID/SECRET login; backend/README.md:86 phone only calls backend"
+    },
+    "D5": {
+      "result": "no",
+      "evidence": "README.md:14-21 mermaid Flutter -> Go backend -> SQLite/MAGMA/Valhalla; backend/README.md:11-44 architecture and spec table"
+    },
+    "D6": {
+      "result": "yes",
+      "evidence": "No component list with name/version/source/licence; docs/HACKATHON.md:25 only points to go.mod, pubspec.lock and an outside Google Doc. 0 of 23 direct runtime deps covered (0%)."
+    },
+    "D7": {
+      "result": "HELD",
+      "evidence": "held by Toni 14 Dec 2026"
+    },
+    "D8": {
+      "result": "no",
+      "evidence": "Only mismatch was mobile/README.md:83 ./gradlew, which Flutter generates on first build (gitignored by the Flutter template): not missing under the ruling of 14 Dec 2026. All other commands/paths match."
+    },
+    "D9": {
+      "result": "no",
+      "evidence": "docs/HACKATHON.md:38 'Pemindaian pada 13 Desember 2026 menemukan 0 kerentanan' with osv-scanner command :41 and OSV-Scanner 2.7.1 named :27"
+    },
+    "D10": {
+      "result": "yes",
+      "evidence": "backend/README.md:321 states Swagger has 25 operations; backend/internal/controllers/swagger/openapi.json defines 35 operations. Also README.md:25 (VPS serves vector catalog) vs docs/HACKATHON.md:32 (catalog returns 404 on VPS); tools/ranking/README.md:28 'shelters.json kosong' vs 504 entries in backend/data/regions/magelang-sleman/shelters.json."
+    },
+    "D11": {
+      "result": "yes",
+      "evidence": "docs/HACKATHON.md:26 'Tautan video final belum tercantum'; :24 'APK final perlu dilampirkan'; :27 attachment SIAGA-OSV-2026-12-13.json not in source"
+    }
+  },
+  "practices_checked": {
+    "Q1": {
+      "result": "yes",
+      "evidence": "README.md:14-21 mermaid flowchart with 5 components and arrows; backend/README.md:13-29 mermaid"
+    },
+    "Q2": {
+      "result": "yes",
+      "evidence": "backend/README.md:113-120, 138-146, 319-349 method+path tables with params/responses; openapi.json in repo (backend/README.md:296) and Swagger at /swagger (backend/README.md:44)"
+    },
+    "Q3": {
+      "result": "yes",
+      "evidence": "backend/README.md:376-432 Deployment VPS: deploy.ps1 steps, build-release, run on VPS, .env per config table, Docker on VPS"
+    },
+    "Q4": {
+      "result": "yes",
+      "evidence": "docs/HACKATHON.md:29-34 step-by-step demo flow over 4 features (hazard info, offline map, route, posko forum/SOS); mobile/README.md:61 (Pengaturan > Peta offline), :76 compass"
+    },
+    "Q5": {
+      "result": "DROPPED",
+      "evidence": "dropped by Toni 14 Dec 2026"
+    },
+    "Q6": {
+      "result": "yes",
+      "evidence": "structure map backend/README.md:46-58 (and tools/ranking/README.md:40-66) plus developer notes on tests backend/README.md:445-459, mobile/README.md:78-83"
+    },
+    "Q7": {
+      "result": "yes",
+      "evidence": "backend/README.md:186-193 'Batasan yang perlu diketahui' (no moderation, no encryption, in-memory rate limits reset, TRUST_PROXY pitfall); also tools/dataset/README.md:179-185"
+    }
+  },
+  "unlisted": [
+    "tools/ranking/README.md:11 says tables below are from old data and not recomputed (self-labelled stale results)",
+    "AI-assistant files CLAUDE.md/AGENTS.md at repo root ignored",
+    "docs/HACKATHON.md:7-13 restates competition rubric weights (not counted)"
+  ],
+  "flags": [
+    "DOC-OUTSIDE-REPO"
+  ],
+  "notes": [
+    "tools/ are offline Python tools, not runtime parts; their docs were still checked for D8/D10/D11.",
+    "D8 rests only on the gitignored gradlew wrapper (borderline); without it the score would be 7.",
+    "Main session 14 Dec 2026: D8 set to no by the targeted re-check after Toni's rulings."
+  ]
+}

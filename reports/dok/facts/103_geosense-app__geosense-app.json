@@ -1,0 +1,83 @@
+{
+  "team": "E-BANK",
+  "folder": "103_geosense-app__geosense-app;103_geosense-app__geosense-backend",
+  "row_original": 103,
+  "live_row": 102,
+  "commit": "app 1fa6456 2026-12-14 01:21:51 +0900; backend b9dbe50 2026-12-14 00:45:42 +0900",
+  "parts": [
+    {"path": "103_geosense-app__geosense-app", "stack": "Flutter (Dart)", "role": "mobile", "runtime": true},
+    {"path": "103_geosense-app__geosense-backend", "stack": "NestJS (TypeScript, pnpm)", "role": "backend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "103_geosense-app__geosense-app/README.md", "kind": "readme", "lines_or_pages": 45},
+    {"path": "103_geosense-app__geosense-app/.env.example", "kind": "other", "lines_or_pages": 1},
+    {"path": "103_geosense-app__geosense-backend/.env.example", "kind": "other", "lines_or_pages": 26},
+    {"path": "103_geosense-app__geosense-backend/README.md", "kind": "readme", "lines_or_pages": 132, "note": "unmodified NestJS starter template README (Nest logo, 'Nest framework TypeScript starter repository', Mau/Observe ads, Kamil Mysliwiec author): not team documentation"},
+    {"path": "103_geosense-app__geosense-backend/AGENTS.md", "kind": "other", "lines_or_pages": 0, "note": "AI-assistant file: not documentation"},
+    {"path": "103_geosense-app__geosense-app/ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md", "kind": "readme", "lines_or_pages": 0, "note": "Flutter template file: not team documentation"}
+  ],
+  "outside_links": [
+    {"file": "103_geosense-app__geosense-app/README.md", "line": 35, "target_kind": "web"},
+    {"file": "103_geosense-app__geosense-app/README.md", "line": 36, "target_kind": "web"},
+    {"file": "103_geosense-app__geosense-app/README.md", "line": 37, "target_kind": "web"},
+    {"file": "103_geosense-app__geosense-app/README.md", "line": 44, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "app", "names": ["API_BASE_URL (default localhost/10.0.2.2)", "API_BASE_URL_ANDROID (optional)"], "template": "103_geosense-app__geosense-app/.env.example (API_BASE_URL= only); read from .env asset via flutter_dotenv (lib/config/api_config.dart:15,25,41-44); .env declared as asset in pubspec.yaml:70 and gitignored (.gitignore:2)"},
+    {"part": "backend", "names": ["MAGMA_BASE_URL (required, configuration.ts:7)", "MAGMA_APP_ID (required, UUID)", "MAGMA_SECRET_KEY (required)", "PORT (default 3000)", "CORS_ORIGIN (default *)", "MAGMA_TOKEN_FILE", "MAGMA_CACHE_TTL_MS", "MAGMA_HTTP_TIMEOUT_MS", "CACHE_TTL_SECONDS", "RAIN_CACHE_TTL_SECONDS", "KELUARGA_DATA_FILE", "PUBLIC_BASE_URL"], "template": "103_geosense-app__geosense-backend/.env.example lists all; no team doc points to it"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend src/magma/magma.module.ts:16 baseURL from magma.baseUrl", "backend src/magma/auth/magma-auth.service.ts:113-114 app_id/secret_key login", "backend src/domains/geohazard/earthquake/earthquake.service.ts"]},
+  "direct_runtime_deps": {"count": 25, "manifests": ["app pubspec.yaml:30-49 dependencies: 11 (geolocator, http, flutter_dotenv, cupertino_icons, url_launcher, material_ui, shared_preferences, flutter_map, latlong2, flutter_local_notifications, flutter_background_service; flutter SDK excluded)", "backend package.json:24-39 dependencies: 14"]},
+  "component_list": {"path": "103_geosense-app__geosense-app/README.md:31-37", "entries_complete": 3, "coverage_pct": 12, "fields_present": ["name", "version", "source", "licence"]},
+  "documented_commands": [
+    {"doc": "app README.md:13", "command_or_path": "flutter pub get", "matches_source": true, "evidence": "pubspec.yaml exists"},
+    {"doc": "app README.md:15,18,21", "command_or_path": "flutter run --dart-define=API_BASE_URL=...", "matches_source": false, "evidence": "no String.fromEnvironment/dart-define read anywhere in lib/ or test/ (grep empty); API_BASE_URL is read only from the .env asset via flutter_dotenv (lib/config/api_config.dart:15,25,33,43). The documented way to set the backend URL has no effect; the .env file the code (and pubspec.yaml:70 asset list) needs is gitignored and never mentioned in the README"},
+    {"doc": "app README.md:27", "command_or_path": "flutter analyze", "matches_source": true, "evidence": "analysis_options.yaml exists"},
+    {"doc": "app README.md:28", "command_or_path": "flutter test", "matches_source": true, "evidence": "test/ has 4 *_test.dart files"},
+    {"doc": "app README.md:39", "command_or_path": "assets/fonts", "matches_source": true, "evidence": "assets/fonts/OFL.txt and Inter-Variable.ttf exist"},
+    {"doc": "app README.md:4", "command_or_path": "assets/panduan.json", "matches_source": true, "evidence": "file exists (117 lines)"}
+  ],
+  "claims_checked": [
+    {"doc": "app README.md:35", "kind": "version", "claim": "http 1.6.0 (constraint ^1.2.2)", "matches_source": true, "evidence": "pubspec.yaml:34 http: ^1.2.2"},
+    {"doc": "app README.md:36", "kind": "version", "claim": "geolocator ^14.2.0", "matches_source": true, "evidence": "pubspec.yaml:33"},
+    {"doc": "app README.md:37", "kind": "version", "claim": "url_launcher 6.3.3 (^6.3.3)", "matches_source": true, "evidence": "pubspec.yaml:42"},
+    {"doc": "app README.md:15", "kind": "port", "claim": "backend on :3000", "matches_source": true, "evidence": "backend src/config/configuration.ts:21 and main.ts PORT default 3000"},
+    {"doc": "app README.md:4-5", "kind": "status", "claim": "Panduan steps and attribution are still TODO because the official source text has not been given", "matches_source": false, "evidence": "assets/panduan.json:8-30 has full langkah texts per scenario and a sumber block (BNPB Buku Saku, URL, tanggalAkses) per scenario (lines 25, 53, 81, 109); grep -i todo in panduan.json is empty"},
+    {"doc": "app README.md:40-41", "kind": "status", "claim": "location is requested only when the Korelasi or Panduan screen is used, and only while the app is in the foreground", "matches_source": false, "evidence": "lib/services/background_monitor.dart:112 LocationProvider.instance.current(interactive:false) in the background service tick, with foregroundServiceTypes location (:40), started from main.dart:35,79; used to notify while !uiForeground (:116)"},
+    {"doc": "app README.md:6-7", "kind": "other", "claim": "titik kumpul uses OpenStreetMap data via backend endpoint", "matches_source": true, "evidence": "app lib/services/titik_kumpul_api.dart:28 /api/v1/panduan/titik-kumpul; backend panduan.controller.ts:22, panduan.service.ts Overpass"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "yes", "evidence": "Only team doc app README.md:1-8: name (GeoSense) and some features (gempa data, Panduan tab, titik kumpul) are given, but the problem the app solves is never stated; backend README is the NestJS template"},
+    "D2": {"result": "yes", "evidence": "Backend part: no team install/run steps. backend README.md is the unmodified NestJS starter (README.md:24-26 'Nest framework TypeScript starter repository'), not team docs; app README.md:44-45 only points to the backend repo by an external URL. App part has steps (README.md:12-29)."},
+    "D3": {"result": "yes", "evidence": "Backend requires MAGMA_BASE_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY (src/config/configuration.ts:7-16 throws if missing); backend/.env.example lists them but no team doc names them or points to the template (app README.md never mentions .env/.env.example; backend README is the template)."},
+    "D4": {"result": "no", "evidence": "app README.md:3 says the Flutter app shows MAGMA earthquake data obtained from the NestJS backend endpoint (data named, path via own backend). Minimal: token flow not described."},
+    "D5": {"result": "no", "evidence": "app README.md:3,6-7 names Flutter and NestJS and the flow Flutter -> NestJS endpoint -> MAGMA, and OpenStreetMap via the backend endpoint. Minimal."},
+    "D6": {"result": "yes", "evidence": "app README.md:33-37 lists 3 packages with name/version/source/licence; direct runtime deps = 25 (app 11, backend 14); 3/25 = 12% < 50%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "yes", "evidence": "app README.md:15,18,21 tell the reader to set the backend URL with --dart-define=API_BASE_URL; the app never reads a dart-define (no String.fromEnvironment in lib/ or test/), it reads API_BASE_URL only from the .env asset via flutter_dotenv (lib/config/api_config.dart:15,25,43)."},
+    "D9": {"result": "yes", "evidence": "No dependency scan result in any team doc (app README.md read in full; backend README is template)."},
+    "D10": {"result": "yes", "evidence": "app README.md:4-5 says Panduan steps and attribution are still TODO, but assets/panduan.json:8-30 has the steps and :25-29 a BNPB source block per scenario; app README.md:40-41 says location only in foreground on Korelasi/Panduan screens, but lib/services/background_monitor.dart:112 reads location in the background service (started main.dart:79)."},
+    "D11": {"result": "no", "evidence": "No placeholders/TODO markers in reader-facing text (README.md:4-5 is a status statement, checked under D10); no relative in-repo links (README links at :35-37,44 are external)."}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "No diagram image or Mermaid/ASCII diagram in any team doc."},
+    "Q2": {"result": "no", "evidence": "Backend has many own endpoints (geohazard/*, panduan/*) but no endpoint reference or OpenAPI file in team docs."},
+    "Q3": {"result": "no", "evidence": "No deployment guide; backend README deploy section is template (Mau ad)."},
+    "Q4": {"result": "no", "evidence": "No step-by-step user flow or captioned screenshots; README.md:3-8 is a short description."},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "Developer note exists (README.md:24-29 flutter analyze/test) but no folder/file structure map."},
+    "Q7": {"result": "no", "evidence": "No limitations/troubleshooting section; README.md:41-42 has one behaviour note (no permission -> no coordinates), not a section with 2 items."}
+  },
+  "unlisted": [
+    "App build: pubspec.yaml:70 declares .env as an asset, .env is gitignored (.gitignore:2-4) and the README never says to create it from .env.example; flutter build likely fails without it (static reading, not run).",
+    "Backend README is the unmodified NestJS template (not team docs); backend/AGENTS.md is an AI-assistant file (not docs).",
+    "app pubspec.yaml:2 description 'A new Flutter project.' (template)."
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "Implementasi facts used only as a map of parts.",
+    "Only one real team doc: app README.md (45 lines). Backend docs = env template only.",
+    "D1 is borderline: name and features present, problem not stated."
+  ]
+}

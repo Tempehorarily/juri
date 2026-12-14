@@ -1,0 +1,647 @@
+{
+  "team": "DOA IBU",
+  "folder": "21_dhimpi__geoforcecare",
+  "row_original": 21,
+  "live_row": 20,
+  "commit": "b8b7f37 2026-12-13 20:37:19 +0700",
+  "parts": [
+    {
+      "path": "crates/",
+      "stack": "Rust workspace (gfc-protocol, gfc-trust, gfc-ledger, gfc-exposure, gfc-magma, gfc-rpc, gfc-ffi, gfc-sim)",
+      "role": "backend",
+      "runtime": true
+    },
+    {
+      "path": "apps/web",
+      "stack": "Laravel Rust (Axum) + Inertia React",
+      "role": "fullstack",
+      "runtime": true
+    },
+    {
+      "path": "ml/",
+      "stack": "Python 3.12 + uv, gRPC (Chronos-2)",
+      "role": "backend",
+      "runtime": true
+    },
+    {
+      "path": "android/",
+      "stack": "Kotlin + Jetpack Compose, UniFFI",
+      "role": "mobile",
+      "runtime": true
+    },
+    {
+      "path": "apps/site",
+      "stack": "static HTML/CSS/JS + node serve.mjs",
+      "role": "frontend",
+      "runtime": true
+    },
+    {
+      "path": "deploy/",
+      "stack": "Docker compose (db, ml, migrate, web, caddy)",
+      "role": "other",
+      "runtime": false
+    }
+  ],
+  "doc_files": [
+    {
+      "path": "README.md",
+      "kind": "readme",
+      "lines_or_pages": 201
+    },
+    {
+      "path": "docs/LAPORAN.md",
+      "kind": "md",
+      "lines_or_pages": 360
+    },
+    {
+      "path": "docs/LAPORAN.docx",
+      "kind": "other",
+      "lines_or_pages": 0
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "kind": "md",
+      "lines_or_pages": 123
+    },
+    {
+      "path": "docs/THIRD_PARTY.md",
+      "kind": "md",
+      "lines_or_pages": 214
+    },
+    {
+      "path": "docs/contracts/api.md",
+      "kind": "md",
+      "lines_or_pages": 275
+    },
+    {
+      "path": "apps/web/openapi.yaml",
+      "kind": "openapi",
+      "lines_or_pages": 0
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "kind": "md",
+      "lines_or_pages": 128
+    },
+    {
+      "path": "docs/COMPLIANCE.md",
+      "kind": "md",
+      "lines_or_pages": 68
+    },
+    {
+      "path": "docs/BENCHMARKS.md",
+      "kind": "md",
+      "lines_or_pages": 37
+    },
+    {
+      "path": "docs/PROTOCOL.md",
+      "kind": "md",
+      "lines_or_pages": 188
+    },
+    {
+      "path": "docs/AI_ASSISTANTS.md",
+      "kind": "md",
+      "lines_or_pages": 282
+    },
+    {
+      "path": "docs/adr/README.md + 0001..0009",
+      "kind": "md",
+      "lines_or_pages": 647
+    },
+    {
+      "path": "docs/audits/README.md + *.txt + trust-ledger-web-audit.md",
+      "kind": "md",
+      "lines_or_pages": 537
+    },
+    {
+      "path": "docs/brand/README.md",
+      "kind": "md",
+      "lines_or_pages": 104
+    },
+    {
+      "path": "docs/issues/ffi-cross-lang-fixture-nondeterminism.md",
+      "kind": "md",
+      "lines_or_pages": 41
+    },
+    {
+      "path": "docs/pr/dhimpi-trust-ledger-web.md",
+      "kind": "md",
+      "lines_or_pages": 106
+    },
+    {
+      "path": "apps/README.md",
+      "kind": "readme",
+      "lines_or_pages": 15
+    },
+    {
+      "path": "apps/web/README.md",
+      "kind": "readme",
+      "lines_or_pages": 111
+    },
+    {
+      "path": "apps/site/README.md",
+      "kind": "readme",
+      "lines_or_pages": 36
+    },
+    {
+      "path": "android/README.md",
+      "kind": "readme",
+      "lines_or_pages": 82
+    },
+    {
+      "path": "ml/README.md",
+      "kind": "readme",
+      "lines_or_pages": 63
+    },
+    {
+      "path": "ml/notebooks/README.md",
+      "kind": "readme",
+      "lines_or_pages": 9
+    },
+    {
+      "path": "deploy/README.md",
+      "kind": "readme",
+      "lines_or_pages": 79
+    },
+    {
+      "path": "deploy/cloudflare-tunnel.md",
+      "kind": "md",
+      "lines_or_pages": 44
+    },
+    {
+      "path": "data/README.md",
+      "kind": "readme",
+      "lines_or_pages": 19
+    },
+    {
+      "path": "data/LICENSES.md",
+      "kind": "md",
+      "lines_or_pages": 0
+    },
+    {
+      "path": "scenarios/marapi-2023/README.md",
+      "kind": "readme",
+      "lines_or_pages": 58
+    },
+    {
+      "path": "DESIGN.md",
+      "kind": "md",
+      "lines_or_pages": 518
+    },
+    {
+      "path": "demo-video/naskah-narasi*.md",
+      "kind": "md",
+      "lines_or_pages": 0
+    }
+  ],
+  "not_team_docs": [
+    "CLAUDE.md, apps/web/AGENTS.md, apps/web/.agents/skills/* (AI-assistant files)",
+    "docs/rules/ (copy of competition rules + PDF)",
+    "apps/web/README.md:76-111 (unmodified Laravel for Rust template appendix)"
+  ],
+  "outside_links": [
+    {
+      "file": "README.md",
+      "line": 62,
+      "target_kind": "web"
+    },
+    {
+      "file": "docs/THIRD_PARTY.md",
+      "line": 201,
+      "target_kind": "web"
+    },
+    {
+      "file": "deploy/cloudflare-tunnel.md",
+      "line": 7,
+      "target_kind": "web"
+    },
+    {
+      "file": "docs/LAPORAN.md",
+      "line": 19,
+      "target_kind": "web"
+    }
+  ],
+  "env_vars_used": {
+    "per_part": [
+      {
+        "part": "apps/web + crates/gfc-magma",
+        "names": [
+          "APP_ENV",
+          "DATABASE_URL",
+          "GFC_ADMIN_TOKEN",
+          "GFC_ROOT_SEED",
+          "GFC_REGION_SEED",
+          "GFC_RECEIPT_SEED",
+          "GFC_REGION_ID",
+          "GFC_OPERATING_MODE",
+          "GFC_MAGMA_LIVE",
+          "GFC_MAGMA_FIXTURES",
+          "GFC_ML_ENABLED",
+          "GFC_ML_SOCKET",
+          "GFC_ML_TIMEOUT_MS",
+          "GFC_TRUSTED_PROXIES (optional)",
+          "MAGMA_BASE_URL",
+          "MAGMA_APP_ID",
+          "MAGMA_SECRET_KEY",
+          "MAGMA_CACHE_TTL_SECS",
+          "MAGMA_STALE_AFTER_SECS",
+          "MAGMA_TOKEN_STATE_PATH",
+          "MAGMA_CACHE_DIR",
+          "SENTRY_DSN (optional)",
+          "PGSSLMODE (optional)",
+          "VITE_APK_HIKER_URL",
+          "VITE_APK_KRB_URL",
+          "VITE_MAP_PMTILES_URL (default /tiles/osm.pmtiles)"
+        ],
+        "template": "apps/web/.env.example, deploy/.env.example, .env.example"
+      },
+      {
+        "part": "ml",
+        "names": [
+          "GFC_BATTERY_MODEL_ID (default MODEL_ID, ml/src/gfc_ml/server.py:129)",
+          "GFC_ML_SOCKET (CLI --socket)"
+        ],
+        "template": ".env.example"
+      },
+      {
+        "part": "android",
+        "names": [],
+        "template": "none needed (server URL from QR / settings)"
+      },
+      {
+        "part": "apps/site",
+        "names": [],
+        "template": "none"
+      }
+    ]
+  },
+  "magma_used_in_code": {
+    "found": true,
+    "evidence": [
+      "crates/gfc-magma/src/client.rs",
+      "crates/gfc-magma/src/config.rs (MAGMA_BASE_URL)",
+      "apps/web/.env.example:66"
+    ]
+  },
+  "direct_runtime_deps": {
+    "count": 66,
+    "manifests": [
+      "crates/*/Cargo.toml [dependencies] third-party unique: aes, cmac, hkdf, sha2, subtle, zeroize, aws-lc-rs, thiserror, reqwest, serde, serde_json, roxmltree, tokio, uniffi, tonic, tonic-prost, prost (17)",
+      "apps/web/Cargo.toml new beyond crates: laravel-rust, mimalloc, tracing (3)",
+      "apps/web/package.json dependencies (19)",
+      "ml/pyproject.toml dependencies (12)",
+      "android/app/build.gradle.kts implementation lines (15)"
+    ]
+  },
+  "component_list": {
+    "path": "docs/THIRD_PARTY.md (also summary docs/LAPORAN.md:304-329)",
+    "entries_complete": 65,
+    "coverage_pct": 98,
+    "fields_present": [
+      "name",
+      "version",
+      "source (per-section 'Sumber:' crates.io / PyPI / registry.npmjs.org / Google Maven, Maven Central)",
+      "licence"
+    ],
+    "notes": "All Rust, Python, npm runtime deps listed with locked versions matching manifests; Android listed via grouped rows incl. Compose BOM; ui-tooling-preview only covered by BOM row."
+  },
+  "documented_commands": [
+    {
+      "doc": "README.md:118",
+      "command_or_path": "cp .env.example .env",
+      "matches_source": true,
+      "evidence": ".env.example exists at root"
+    },
+    {
+      "doc": "README.md:119-122",
+      "command_or_path": "just setup / just check / just test / just demo",
+      "matches_source": true,
+      "evidence": "justfile:12,33,68,135 (demo recipe exists and docs say it is not yet available)"
+    },
+    {
+      "doc": "README.md:84",
+      "command_or_path": "cargo run -q -p gfc-magma --example poll -- 70",
+      "matches_source": true,
+      "evidence": "crates/gfc-magma/examples/poll.rs"
+    },
+    {
+      "doc": "README.md:127",
+      "command_or_path": "GFC_DB_PORT=5442 docker compose up -d db",
+      "matches_source": true,
+      "evidence": "docker-compose.yml:14"
+    },
+    {
+      "doc": "android/README.md:29",
+      "command_or_path": "just android-lib",
+      "matches_source": true,
+      "evidence": "justfile:114"
+    },
+    {
+      "doc": "android/README.md:33,36",
+      "command_or_path": "./gradlew :app:assembleHikerDebug :app:assembleKrbDebug / :app:testHikerDebugUnitTest",
+      "matches_source": true,
+      "evidence": "android/gradlew exists; flavors hiker/krb at android/app/build.gradle.kts:31,38"
+    },
+    {
+      "doc": "android/README.md:67",
+      "command_or_path": "just android-vectors",
+      "matches_source": false,
+      "evidence": "no android-vectors recipe in justfile (grep empty; recipes: default, setup, dev, test, test-rust, test-db, test-web, test-ml, test-android, check*, audit, proto, android-lib, sim, fuzz, bench, demo, protocol-xcheck, gen-vectors, ffi-vectors)"
+    },
+    {
+      "doc": "ml/README.md:30-33",
+      "command_or_path": "uv sync; uv run python -m gfc_ml.codegen; uv run gfc-ml-server --socket ...; uv run pytest",
+      "matches_source": true,
+      "evidence": "ml/src/gfc_ml/codegen.py; ml/pyproject.toml:22-23 gfc-ml-server script"
+    },
+    {
+      "doc": "apps/site/README.md:10",
+      "command_or_path": "node apps/site/serve.mjs 8002",
+      "matches_source": true,
+      "evidence": "apps/site/serve.mjs exists"
+    },
+    {
+      "doc": "deploy/README.md:31-35",
+      "command_or_path": "cp deploy/.env.example deploy/.env; docker compose -f deploy/compose.yml ...; bash deploy/smoke.sh",
+      "matches_source": true,
+      "evidence": "deploy/.env.example, deploy/compose.yml, deploy/smoke.sh, deploy/docker/{web,ml}.Dockerfile, deploy/Caddyfile exist"
+    },
+    {
+      "doc": "deploy/README.md:77",
+      "command_or_path": "/app/gfc-web --help",
+      "matches_source": true,
+      "evidence": "deploy/docker/web.Dockerfile:39,56 installs backend-rust as /app/gfc-web"
+    },
+    {
+      "doc": "deploy/cloudflare-tunnel.md:12,31-32",
+      "command_or_path": "cargo build --release; npm ci && npm run build; ./target/release/backend-rust migrate/serve",
+      "matches_source": true,
+      "evidence": "apps/web/Cargo.toml:2 name=backend-rust; apps/web/package.json build script"
+    },
+    {
+      "doc": "apps/web/README.md:42-45",
+      "command_or_path": "docker compose up -d db; just test-db; cargo run -q -- migrate --force && cargo test",
+      "matches_source": true,
+      "evidence": "justfile:42 test-db"
+    },
+    {
+      "doc": "scenarios/marapi-2023/README.md:10,28-31",
+      "command_or_path": "just sim scenario=marapi-2023; --inject-forged/--inject-replay/--inject-relay-far",
+      "matches_source": true,
+      "evidence": "justfile:119; scenarios/marapi-2023/scenario.toml; crates/gfc-sim/src/main.rs:157-158"
+    },
+    {
+      "doc": "docs/adr/0003-api-magma.md:88",
+      "command_or_path": "cargo run -p gfc-magma --example fetch",
+      "matches_source": true,
+      "evidence": "crates/gfc-magma/examples/fetch.rs"
+    },
+    {
+      "doc": "docs/LAPORAN.md:253",
+      "command_or_path": "adb install -r geoforcecare-hiker-0.3.1-debug.apk",
+      "matches_source": true,
+      "evidence": "APK stated to come from GitHub Releases (LAPORAN.md:235-236), not an in-repo file; not counted"
+    }
+  ],
+  "claims_checked": [
+    {
+      "doc": "docs/THIRD_PARTY.md:18-33",
+      "kind": "version",
+      "claim": "crate versions aes 0.9.4 ... prost 0.14.6",
+      "matches_source": true,
+      "evidence": "crates/*/Cargo.toml same versions"
+    },
+    {
+      "doc": "docs/THIRD_PARTY.md:74-85",
+      "kind": "version",
+      "claim": "Python deps chronos-forecasting 3.0.0 ... torch 2.15.0",
+      "matches_source": true,
+      "evidence": "ml/pyproject.toml dependencies >= same versions"
+    },
+    {
+      "doc": "docs/THIRD_PARTY.md:103-123",
+      "kind": "version",
+      "claim": "npm versions react 19.3.0, maplibre-gl 6.22.0 ...",
+      "matches_source": true,
+      "evidence": "apps/web/package.json caret ranges satisfied"
+    },
+    {
+      "doc": "docs/THIRD_PARTY.md:128,135-150",
+      "kind": "version",
+      "claim": "compileSdk/targetSdk 34, minSdk 26, AGP 8.7.3, Kotlin 2.0.21, Gradle 8.12",
+      "matches_source": true,
+      "evidence": "android/app/build.gradle.kts:10,14,15; android/build.gradle.kts:3-6; gradle-wrapper.properties"
+    },
+    {
+      "doc": "README.md:105,113",
+      "kind": "version",
+      "claim": "Rust >= 1.99, edition 2024",
+      "matches_source": true,
+      "evidence": "Cargo.toml:10-11"
+    },
+    {
+      "doc": "ml/README.md:37",
+      "kind": "version",
+      "claim": "Python 3.12 (.python-version)",
+      "matches_source": true,
+      "evidence": "ml/.python-version = 3.12"
+    },
+    {
+      "doc": "README.md:127",
+      "kind": "port",
+      "claim": "DB port 5432",
+      "matches_source": true,
+      "evidence": "docker-compose.yml:14"
+    },
+    {
+      "doc": "apps/site/README.md:5",
+      "kind": "port",
+      "claim": "operator console apps/web runs on port 8001",
+      "matches_source": false,
+      "evidence": "apps/web/.env.example:5 APP_URL=http://localhost:8000; deploy/.env.example:34 GFC_WEB_PORT=8000; deploy/cloudflare-tunnel.md:30 serve --port 8000; docs/LAPORAN.md:20 local http://localhost:8000"
+    },
+    {
+      "doc": "docs/ARCHITECTURE.md:46,48,55,60",
+      "kind": "endpoint",
+      "claim": "POST /api/v1/booking/check, POST /api/v1/devices/activate, POST /api/v1/bundles, GET /api/v1/sync",
+      "matches_source": false,
+      "evidence": "apps/web/src/routes/api.rs:25,37,59,63 define these only under /v1/gfc/... (e.g. /api/v1/gfc/booking/check); no /api/v1/booking/check route"
+    },
+    {
+      "doc": "docs/contracts/api.md:28,228,254",
+      "kind": "endpoint",
+      "claim": "/api/v1/gfc/devices/activate, /live/status, /ml/health, /battery/forecast",
+      "matches_source": true,
+      "evidence": "apps/web/src/routes/api.rs:59,66,78,84"
+    },
+    {
+      "doc": "docs/ARCHITECTURE.md:105",
+      "kind": "status",
+      "claim": "android/: Belum dibuat (Hari 2)",
+      "matches_source": false,
+      "evidence": "android/ contains full Kotlin app (android/app/src/main/java/id/geoforcecare/..., README android/README.md:56 says both APKs built)"
+    },
+    {
+      "doc": "docs/ARCHITECTURE.md:103",
+      "kind": "status",
+      "claim": "gfc-sim: Kerangka yang terkompilasi + rencana per modul",
+      "matches_source": false,
+      "evidence": "crates/gfc-sim/src/main.rs (873 lines) implements replay and --inject-* (main.rs:157-158); README.md:57 and scenarios/marapi-2023/README.md:27-31 report results"
+    },
+    {
+      "doc": "apps/README.md:3-4",
+      "kind": "status",
+      "claim": "apps/web sengaja belum dibuat (generated on Day 1 spike)",
+      "matches_source": false,
+      "evidence": "apps/web exists with Cargo.toml, src/, resources/"
+    },
+    {
+      "doc": "apps/web/README.md:14",
+      "kind": "status",
+      "claim": "/posko, /booking, /evaluasi, /simulasi: Kerangka halaman; belum disambungkan ke endpoint",
+      "matches_source": false,
+      "evidence": "apps/web/src/http/handlers/pages.rs:227-290 posko reads presence_current and active alerts; docs/LAPORAN.md:157 also says posko shows headcount + SAR list"
+    },
+    {
+      "doc": "docs/LAPORAN.md:77 vs README.md:55,187",
+      "kind": "other",
+      "claim": "beacon 'diuji dua ponsel fisik' vs 'BLE/GATT antar-ponsel fisik belum diuji'",
+      "matches_source": false,
+      "evidence": "two team docs contradict each other"
+    },
+    {
+      "doc": "docs/ARCHITECTURE.md:70",
+      "kind": "other",
+      "claim": "gfc-exposure <- (geo, rstar)",
+      "matches_source": false,
+      "evidence": "crates/gfc-exposure/Cargo.toml [dependencies] only serde, thiserror"
+    },
+    {
+      "doc": "ml/README.md:58",
+      "kind": "count",
+      "claim": "pytest 14 lulus",
+      "matches_source": true,
+      "evidence": "ml/tests: test_battery.py 8 + test_package.py 2 + test_server.py 4 = 14"
+    },
+    {
+      "doc": "docs/LAPORAN.md:19, deploy/cloudflare-tunnel.md, docs/THIRD_PARTY.md:207",
+      "kind": "platform",
+      "claim": "online demo via Cloudflare Tunnel; server via deploy/compose.yml",
+      "matches_source": true,
+      "evidence": "consistent across docs; deploy/compose.yml exists"
+    }
+  ],
+  "unfinished": [
+    {
+      "doc": "docs/SECURITY.md:125",
+      "kind": "placeholder",
+      "text": "Kontak: [ISI KONTAK TIM]"
+    },
+    {
+      "doc": "docs/AI_ASSISTANTS.md:179-220",
+      "kind": "placeholder",
+      "text": "'Ditinjau oleh' cells left as [ISI] (many rows)"
+    },
+    {
+      "doc": "docs/adr/0001-web-shell.md:22,27",
+      "kind": "placeholder",
+      "text": "*Diisi setelah spike.*"
+    },
+    {
+      "doc": "deploy/cloudflare-tunnel.md:37",
+      "kind": "todo",
+      "text": "Dengan domain sendiri (menyusul) - optional step, borderline, not relied on"
+    }
+  ],
+  "mistakes_checked": {
+    "D1": {
+      "result": "no",
+      "evidence": "README.md:1-4 name + tagline, 19-25 problem (Marapi 2023), 43-58 feature table; docs/LAPORAN.md:38-88"
+    },
+    "D2": {
+      "result": "no",
+      "evidence": "Per part: crates/ml dev: README.md:113-123 (Rust, just, uv, Docker, Node; just setup/check/test) and ml/README.md:27-34; apps/web: deploy/README.md:19-36 (docker compose up --build) and deploy/cloudflare-tunnel.md:12,29-33 (cargo build --release, npm ci && npm run build, backend-rust serve); android: android/README.md:19-37 (JDK/SDK/NDK, just android-lib, gradlew assemble); apps/site: apps/site/README.md:9-12 (node serve.mjs)"
+    },
+    "D3": {
+      "result": "no",
+      "evidence": "Required vars without default (GFC_ADMIN_TOKEN, GFC_*_SEED, DATABASE_URL, MAGMA_*) are in apps/web/.env.example:14,61-89 and deploy/.env.example:11-40; docs point to templates: README.md:118, deploy/README.md:31, apps/web/README.md:20-23, deploy/cloudflare-tunnel.md:14-20. Other env reads have defaults or are optional (VITE_MAP_PMTILES_URL VolcanoMap.tsx:20, GFC_BATTERY_MODEL_ID server.py:129, SENTRY_DSN, PGSSLMODE)."
+    },
+    "D4": {
+      "result": "no",
+      "evidence": "README.md:60-90 'Cara memakai API MAGMA': backend-only via crates/gfc-magma, POST /api/login/stakeholder token flow, quota, cache, polling schedule; docs/LAPORAN.md:90-122 endpoint groups; docs/adr/0003, 0004"
+    },
+    "D5": {
+      "result": "no",
+      "evidence": "README.md:92-109 architecture + technology; docs/ARCHITECTURE.md:9-31; docs/LAPORAN.md:124-138 (Android -> apps/web -> PostgreSQL, gfc-ml gRPC, gfc-magma -> MAGMA)"
+    },
+    "D6": {
+      "result": "no",
+      "evidence": "docs/THIRD_PARTY.md:12-150: name, version, licence per row and source per section (crates.io:14,55; PyPI:69; registry.npmjs.org:99; Google Maven/Maven Central:129). ~65 of 66 direct runtime deps covered (~98%)."
+    },
+    "D7": {
+      "result": "HELD",
+      "evidence": "held by Toni 14 Dec 2026"
+    },
+    "D8": {
+      "result": "yes",
+      "evidence": "android/README.md:67 tells the reader to run `just android-vectors`; justfile has no such recipe (recipes listed at justfile:8-163; grep 'android-vectors' only hits the README)"
+    },
+    "D9": {
+      "result": "no",
+      "evidence": "docs/audits/README.md:25-30 results of cargo audit (0 vulns), cargo deny, pip-audit, npm audit (0 vulns); raw output docs/audits/2026-12-12-npm-audit.txt:1 'found 0 vulnerabilities'"
+    },
+    "D10": {
+      "result": "yes",
+      "evidence": "docs/ARCHITECTURE.md:46 'POST /api/v1/booking/check' (also :48,:55,:60) vs apps/web/src/routes/api.rs:25 '/v1/gfc/booking/check'; docs/ARCHITECTURE.md:105 'android/: Belum dibuat' vs android/app/src/main/java/id/geoforcecare/*; apps/README.md:3-4 'apps/web sengaja belum dibuat' vs apps/web/; apps/site/README.md:5 port 8001 vs apps/web/.env.example:5 and deploy/.env.example:34 port 8000; apps/web/README.md:14 posko 'belum disambungkan' vs apps/web/src/http/handlers/pages.rs:227-290; docs/LAPORAN.md:77 'diuji dua ponsel fisik' vs README.md:55 'antar-ponsel fisik belum diuji'"
+    },
+    "D11": {
+      "result": "yes",
+      "evidence": "docs/SECURITY.md:125 'Kontak: [ISI KONTAK TIM]'; docs/adr/0001-web-shell.md:22,27 '*Diisi setelah spike.*'. No broken relative markdown links found (scripted check of all reader-facing .md). (AI_ASSISTANTS.md hit dropped: AI-disclosure doc, 14 Dec ruling)"
+    }
+  },
+  "practices_checked": {
+    "Q1": {
+      "result": "yes",
+      "evidence": "docs/LAPORAN.md:126-133 ASCII diagram: Android -> relay -> apps/web -> PostgreSQL / gfc-ml / gfc-magma -> API MAGMA with arrows; also docs/ARCHITECTURE.md:9-31 layered diagram"
+    },
+    "Q2": {
+      "result": "yes",
+      "evidence": "docs/contracts/api.md:28 'POST /api/v1/gfc/devices/activate' with request/response body, :84-147 response shape of GET /api/v1/gfc/sync, :228-262 live/status, ml/health, battery/forecast; machine schema apps/web/openapi.yaml referenced at docs/contracts/api.md:5"
+    },
+    "Q3": {
+      "result": "yes",
+      "evidence": "deploy/README.md:19-59 server requirements, env template, docker compose -f deploy/compose.yml up -d --build, Caddy HTTPS profile with GFC_DOMAIN/APP_URL; deploy/cloudflare-tunnel.md:9-35 production env vars (APP_ENV=production, seeds, GFC_TRUSTED_PROXIES) and run commands"
+    },
+    "Q4": {
+      "result": "yes",
+      "evidence": "docs/LAPORAN.md:152-210 step-by-step flows per interface: BPBD dashboard (5 steps), Basecamp (5), public (4), KRB app (6), Pendaki app (8); docs/LAPORAN.md:238-261 5-minute demo walkthrough"
+    },
+    "Q5": {
+      "result": "DROPPED",
+      "evidence": "dropped by Toni 14 Dec 2026"
+    },
+    "Q6": {
+      "result": "yes",
+      "evidence": "Structure map: android/README.md:41-50 (folder -> contents) and deploy/README.md:6-14; docs/ARCHITECTURE.md:15-23,64-76 crate map. Developer notes: README.md:120-121 'just check' (fmt, clippy, ruff, gitleaks) / 'just test'; apps/web/README.md:27-56 how to set up the test DB and run tests"
+    },
+    "Q7": {
+      "result": "yes",
+      "evidence": "README.md:154-161 'Batasan yang diketahui' (iOS out of scope because Manufacturer Data not allowed, satellite/LoRa not built, synthetic replay data); README.md:127-128 port 5432 conflict fix; docs/LAPORAN.md:295-302 (GATT client missing, DetectResponses inactive, headcount needs GPS in zone)"
+    }
+  },
+  "unlisted": [
+    "apps/web/README.md:76-111 unmodified Laravel for Rust template text appended (not team docs)",
+    "docs/rules/ holds a copy of the competition rules PDF (not team docs)",
+    "README.md:152 points juries to CLAUDE.md §10.4 for test scenarios T1-T6 (AI-assistant file, not documentation)",
+    "'[BELUM DIUKUR]' markers (README.md:58, BENCHMARKS.md, scenarios/marapi-2023/README.md:49-57, ml/README.md:63) treated as honest 'not yet measured' status statements, not D11 placeholders",
+    "docs/LAPORAN.docx not read (Word copy of LAPORAN.md)"
+  ],
+  "flags": [
+    "DOC-OUTSIDE-REPO"
+  ],
+  "notes": [
+    "Implementasi facts used only as a map of parts.",
+    "Extensive documentation set; deductions come from stale status statements left from earlier sprint days and placeholders in secondary docs.",
+    "No demo login published: README.md:130-134 states operator uses GFC_ADMIN_TOKEN from env, no shared accounts."
+  ]
+}

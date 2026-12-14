@@ -1,0 +1,6 @@
+row,live_row,team,folder,Nilai dokumentasi,mistakes,practices,flags,confidence
+2,2,"GEO-SIGAP AI",2_Inkayns__geo-sigap-hackathon-2026,7,"D6,D9","Q1,Q4,Q5,Q7",DOC-OUTSIDE-REPO,high
+3,3,"Rintis Kode",3_akhdansh1__siagamagma,10,"","Q1,Q2,Q3,Q5,Q6",DOC-OUTSIDE-REPO,high
+4,4,"Jos Gandos",4_MHAFIDR__magma-hackaton-jos-gandos,6,"D2","Q5,Q6",,medium
+5,5,"Mesosfer",5_Mesosfer-AI__SIGAP,9,"D8","Q1,Q2,Q3,Q4,Q5,Q6,Q7",DOC-OUTSIDE-REPO,high
+6,6,"Magma Mia!",6_wise78__rantai-siaga,10,,"Q1,Q2,Q3,Q4,Q5,Q6,Q7",DOC-OUTSIDE-REPO,high

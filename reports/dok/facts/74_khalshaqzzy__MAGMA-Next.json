@@ -1,0 +1,117 @@
+{
+  "team": "Fuad Tampoboussono",
+  "folder": "74_khalshaqzzy__MAGMA-Next",
+  "row_original": 74,
+  "live_row": 73,
+  "commit": "7736eca 2026-12-13 16:40:15 +0000",
+  "parts": [
+    {"path": "apps/api", "stack": "Node 22 / NestJS 12 / PostGIS (pg, kysely, pg-boss worker)", "role": "backend", "runtime": true},
+    {"path": "apps/web", "stack": "Vite + React 19 PWA (MapLibre, deck.gl)", "role": "frontend", "runtime": true},
+    {"path": "packages/shared", "stack": "TypeScript library (Zod schemas)", "role": "other", "runtime": false},
+    {"path": "deploy", "stack": "Dockerfiles, Caddy 2, Compose, shell deploy scripts (GCP VM)", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 103},
+    {"path": "docs/operations/local-backend.md", "kind": "md", "lines_or_pages": 414},
+    {"path": "docs/operations/deployment.md", "kind": "md", "lines_or_pages": 75},
+    {"path": "docs/integrations/magma-open-api-v2.md", "kind": "md", "lines_or_pages": 209},
+    {"path": "docs/adr/0001..0019 (19 ADR files)", "kind": "md", "lines_or_pages": 1289},
+    {"path": "docs/design/DESIGN.md", "kind": "md", "lines_or_pages": 576},
+    {"path": "docs/design/phase-1-2-plan.md (plan)", "kind": "md", "lines_or_pages": 177},
+    {"path": "docs/design/copilot-v3-plan.md (plan)", "kind": "md", "lines_or_pages": 289},
+    {"path": "docs/design/multi-hazard-intelligence-implementation.md (implementation plan)", "kind": "md", "lines_or_pages": 213},
+    {"path": "docs/design/references/README.md + images/*.png (UI reference images)", "kind": "md", "lines_or_pages": 76},
+    {"path": "docs/operations/copilot-*.md, provider-parity.md (audit/validation records)", "kind": "md", "lines_or_pages": 891},
+    {"path": "apps/api/test/fixtures/magma/README.md", "kind": "md", "lines_or_pages": 0},
+    {"path": ".env.example (commented template)", "kind": "other", "lines_or_pages": 120}
+  ],
+  "outside_links": [
+    {"file": "docs/operations/local-backend.md", "line": 54, "target_kind": "web"},
+    {"file": "docs/integrations/magma-open-api-v2.md", "line": 3, "target_kind": "web"},
+    {"file": "docs/operations/local-backend.md", "line": 365, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "apps/api", "names": ["DATABASE_URL (only required var, no default)", "NODE_ENV,PORT,HOST,TRUST_PROXY,RELEASE_SHA,DATABASE_POOL_MAX (defaults)", "MAGMA_* (optional/defaults)", "GCP_*, GOOGLE_*, VERTEX_* (optional/defaults)", "OPERATOR_*, CITIZEN_* (optional)", "PUBLIC_BASE_URL, DISPATCH_*, VOICE_PREVIEW_ENGINE, VERTEX_LIVE_*, BPBD_* (defaults)"], "template": ".env.example (all names of apps/api/src/config/env.ts:16-166 present)"},
+    {"part": "apps/web", "names": ["VITE_DATA_MODE (optional, default live)"], "template": "README.md:68 documents it"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["apps/api/src/modules/magma/magma-endpoints.ts (allowlist)", "apps/api/src/config/env.ts:68 MAGMA_API_BASE_URL default https://vsi.esdm.go.id/data"]},
+  "direct_runtime_deps": {"count": 44, "manifests": ["apps/api/package.json dependencies: 19 (18 external + workspace @magma-next/shared)", "apps/web/package.json dependencies: 26 (25 external + workspace @magma-next/shared)", "packages/shared/package.json dependencies: 1 (zod)", "external total 44"]},
+  "component_list": {"path": "none in docs (ADR 0007:37 says an in-app compliance page shows a software inventory from package.json; that is app output, not a doc list)", "entries_complete": 0, "coverage_pct": 0, "fields_present": []},
+  "documented_commands": [
+    {"doc": "README.md:52", "command_or_path": "pnpm install --frozen-lockfile", "matches_source": true, "evidence": "pnpm-lock.yaml exists"},
+    {"doc": "README.md:53", "command_or_path": "pnpm db:up / db:wait", "matches_source": true, "evidence": "package.json scripts db:up, db:wait -> scripts/db.sh up|wait (db.sh:43,46)"},
+    {"doc": "README.md:54", "command_or_path": "pnpm db:migrate", "matches_source": true, "evidence": "package.json script db:migrate -> apps/api db:migrate"},
+    {"doc": "README.md:55", "command_or_path": "pnpm --filter @magma-next/api dev", "matches_source": true, "evidence": "apps/api/package.json scripts.dev"},
+    {"doc": "README.md:61", "command_or_path": "pnpm --filter @magma-next/web dev", "matches_source": true, "evidence": "apps/web/package.json scripts.dev = vite"},
+    {"doc": "README.md:49", "command_or_path": ".env.example -> .env.local", "matches_source": true, "evidence": ".env.example exists; apps/api scripts read ../../.env.local"},
+    {"doc": "README.md:64", "command_or_path": "pnpm db:down", "matches_source": true, "evidence": "package.json db:down"},
+    {"doc": "README.md:68", "command_or_path": "VITE_DATA_MODE=mock", "matches_source": true, "evidence": "apps/web/src/lib/data/mode.ts:2"},
+    {"doc": "README.md:84-90", "command_or_path": "pnpm format:check, lint, typecheck, test:unit, build, secrets:scan", "matches_source": true, "evidence": "root package.json scripts all present; scripts/secret-scan.sh exists"},
+    {"doc": "README.md:95-102", "command_or_path": "pnpm --filter @magma-next/web exec playwright ...", "matches_source": true, "evidence": "@playwright/test in apps/web devDeps; apps/web/playwright.config.ts"},
+    {"doc": "docs/operations/local-backend.md:28-30", "command_or_path": "pnpm db:test:reset, db:test:migrate, test:integration", "matches_source": true, "evidence": "root package.json scripts present; db.sh test-reset:62"},
+    {"doc": "docs/operations/local-backend.md:39", "command_or_path": "pnpm build && pnpm --filter @magma-next/api start", "matches_source": true, "evidence": "apps/api scripts.start"},
+    {"doc": "docs/operations/local-backend.md:54", "command_or_path": "apps/api/src/modules/magma/magma-endpoints.ts", "matches_source": true, "evidence": "file exists"},
+    {"doc": "docs/operations/local-backend.md:60", "command_or_path": "sh scripts/db.sh psql", "matches_source": true, "evidence": "scripts/db.sh:70 psql)"},
+    {"doc": "docs/operations/local-backend.md:65", "command_or_path": "pnpm --filter @magma-next/api magma:capture-fixtures", "matches_source": true, "evidence": "apps/api scripts.magma:capture-fixtures"},
+    {"doc": "docs/operations/local-backend.md:132,178", "command_or_path": "test/integration/analyst-browser.ts, analyst-benchmark.ts", "matches_source": true, "evidence": "both exist under apps/api/test/integration"},
+    {"doc": "docs/operations/local-backend.md:203", "command_or_path": "vitest.integration.config.ts flash-copilot", "matches_source": true, "evidence": "apps/api/vitest.integration.config.ts and test/integration/flash-copilot.int.test.ts exist; node_modules path is install-generated"},
+    {"doc": "docs/operations/local-backend.md:392", "command_or_path": "location-reports.int.test.ts, test:e2e location-reports.spec.ts", "matches_source": true, "evidence": "apps/api/test/integration/location-reports.int.test.ts, apps/web/e2e/location-reports.spec.ts exist; web scripts.test:e2e"},
+    {"doc": "docs/operations/local-backend.md:400", "command_or_path": "sh deploy/tests/verify-local-stack.sh", "matches_source": true, "evidence": "file exists"},
+    {"doc": "docs/operations/local-backend.md:343", "command_or_path": "docker compose ps worker", "matches_source": true, "evidence": "deploy/compose/docker-compose.remote.yml:128 worker service"},
+    {"doc": "docs/operations/deployment.md:41-44", "command_or_path": "deploy/scripts/render-runtime-env.sh, validate-runtime-env.sh, ship-release.sh, smoke-check.sh", "matches_source": true, "evidence": "all exist in deploy/scripts"},
+    {"doc": "docs/operations/deployment.md:53,71", "command_or_path": "remote-rollback.sh, bootstrap-vm.sh", "matches_source": true, "evidence": "deploy/scripts/remote-rollback.sh, bootstrap-vm.sh exist; installed on VM by ship-release.sh:66"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:45", "kind": "version", "claim": "Node.js 22.23.2 (.nvmrc)", "matches_source": true, "evidence": ".nvmrc = 22.23.2; package.json engines node >=22.13.0 <23"},
+    {"doc": "README.md:46", "kind": "version", "claim": "pnpm 11.8.0", "matches_source": true, "evidence": "package.json packageManager pnpm@11.8.0"},
+    {"doc": "README.md:53", "kind": "port", "claim": "PostGIS 127.0.0.1:55432", "matches_source": true, "evidence": "compose.yaml ports 127.0.0.1:${MAGMA_DB_PORT:-55432}; .env.example:15"},
+    {"doc": "README.md:58", "kind": "port", "claim": "frontend http://localhost:5173", "matches_source": true, "evidence": "Vite default port; no server.port override in apps/web/vite.config.ts; .env.example:100"},
+    {"doc": "README.md:64", "kind": "port", "claim": "Vite proxies /api and /ws to 127.0.0.1:3000", "matches_source": true, "evidence": "apps/web/vite.config.ts:13-14"},
+    {"doc": "README.md:95", "kind": "port", "claim": "Playwright uses port 4173", "matches_source": true, "evidence": "apps/web/playwright.config.ts:3"},
+    {"doc": "README.md:66", "kind": "status", "claim": "live mode by default; mock only via VITE_DATA_MODE=mock", "matches_source": true, "evidence": "apps/web/src/lib/data/mode.ts:2"},
+    {"doc": "README.md:29", "kind": "status", "claim": "dispatch runs in simulator, Twilio not active", "matches_source": true, "evidence": "apps/api/src/config/env.ts:155 DISPATCH_PROVIDER enum ['simulator']"},
+    {"doc": "README.md:72-79", "kind": "structure", "claim": "apps/web, apps/api, packages/shared, deploy/, docs/adr/, .agent/", "matches_source": true, "evidence": "all exist (ls)"},
+    {"doc": "docs/operations/local-backend.md:15", "kind": "version", "claim": "postgis/postgis:17-3.5", "matches_source": true, "evidence": "compose.yaml image"},
+    {"doc": "docs/operations/local-backend.md:42", "kind": "port", "claim": "API default 127.0.0.1:3000 under /api", "matches_source": true, "evidence": "apps/api/src/config/env.ts:18,20"},
+    {"doc": "docs/operations/local-backend.md:69-113,254-277", "kind": "endpoint", "claim": "own route tables (~60 routes)", "matches_source": true, "evidence": "every listed method/path found in @Controller/@Get/@Post decorators of apps/api/src/modules/*/*.controller.ts (spot-checked all prefixes: volcanoes, events, cap, dashboard, wms, spatial, geohazard, exposure, satellite, places, routes, weather, tsunami, copilot, recommendation-geometries, operations, auth, contacts, dispatch, citizen, gladi, compliance)"},
+    {"doc": "docs/operations/local-backend.md:241,246,279", "kind": "other", "claim": "login 5/min, session TTL 12h, password 12-256, secret >=32, token TTL 72h", "matches_source": true, "evidence": "apps/api/src/config/env.ts:143-153"},
+    {"doc": "docs/operations/local-backend.md:285,295", "kind": "count", "claim": "/ws/operations max 200 clients; voice max 10 sessions, 10 min idle; ping 30 s", "matches_source": true, "evidence": "apps/api/src/modules/realtime/realtime.gateway.ts:19-21; voice-preview.service.ts:43"},
+    {"doc": "docs/operations/local-backend.md:377", "kind": "other", "claim": "impact reports 30 req/min per IP", "matches_source": true, "evidence": "apps/api/src/modules/impact-reports/impact-report.controller.ts:33"},
+    {"doc": "docs/operations/deployment.md:3", "kind": "platform", "claim": "one GCP VM, Compose, Caddy", "matches_source": true, "evidence": "deploy/compose/docker-compose.remote.yml; .github/workflows/deploy.yml; consistent with ADR 0008, 0014"},
+    {"doc": "docs/adr/0008-containerization-and-caddy-edge-topology.md:16-17", "kind": "port", "claim": "api 3000, edge 8080/8443", "matches_source": true, "evidence": "deploy/caddy/Caddyfile:7-8,33"},
+    {"doc": "docs/integrations/magma-open-api-v2.md:5", "kind": "other", "claim": "base URL https://vsi.esdm.go.id/data", "matches_source": true, "evidence": "apps/api/src/config/env.ts:68"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-15 name (MAGMA Next), problem (geospatial control center + citizen dissemination for 4 geological hazards, official vs analytic separation) and main features (3D map, report archive, exposure estimate, Kopilot, dispatch, citizen portal)."},
+    "D2": {"result": "no", "evidence": "README.md:43-62 Node 22.23.2, pnpm 11.8.0, Docker; pnpm install, db:up/db:wait/db:migrate, api dev, web dev. local-backend.md:37-40 build/start. Both runtime parts covered."},
+    "D3": {"result": "no", "evidence": "apps/api/src/config/env.ts:16-166: only DATABASE_URL has no default; .env.example lists all names and README.md:49 points to it. Web reads only optional VITE_DATA_MODE (README.md:68)."},
+    "D4": {"result": "no", "evidence": "docs/integrations/magma-open-api-v2.md:1-60 (auth/token flow, rate limits, endpoints used, how backend handles them); local-backend.md:49-61 MAGMA traffic via backend only."},
+    "D5": {"result": "no", "evidence": "README.md:74-76 stack (Vite+React, NestJS, PostGIS); README.md:64 web proxies /api,/ws to API; docs/adr/0008:13-24 Caddy edge -> api -> postgres; docs/adr/0019:21-32 component diagram incl. MAGMA, worker, GEE."},
+    "D6": {"result": "yes", "evidence": "No component list with name/version/source/licence in any doc (grep licen/lisensi over README.md and docs/: only ADR 0007:37 describing an in-app inventory page). 0 of 44 direct runtime deps covered = 0%."},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All 22 documented commands/paths checked exist (see documented_commands): root and app package.json scripts, scripts/db.sh subcommands, deploy/scripts/*.sh, test files, compose worker service."},
+    "D9": {"result": "yes", "evidence": "No dependency-scan result in team docs. docs/adr/0014-single-vm-ci-cd-and-release-promotion.md:15 only names the CI job (pnpm audit --audit-level=high), no result. A result exists only in .agent/sessionHandoff.md:140,229, which is an AI coding-agent memory folder (.agent/rules.md:1 'Aturan Coding Agent', :14 folder = agent memory) and not documentation."},
+    "D10": {"result": "no", "evidence": "18 claim groups checked (versions, ports 55432/5173/3000/4173/8080/8443, ~60 own endpoints vs controllers, structure map, platform, counts, feature status): all match. Plans (docs/design/*plan*, multi-hazard-intelligence-implementation.md, DESIGN.md) and audit/validation records not checked."},
+    "D11": {"result": "no", "evidence": "No TODO/TBD/placeholder in README.md or docs/ (grep). All 148 relative links in README.md and docs/**/*.md resolve to existing files."}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "docs/adr/0019-multi-hazard-intelligence-and-citizen-services.md:21-32 Mermaid flowchart: MAGMA API/CAP -> MAGMA client -> PostgreSQL/PostGIS <-> NestJS API/Caddy, worker pg-boss, notifications, GEE, operator WebSocket -> Command Center/Portal (10 nodes with arrows)."},
+    "Q2": {"result": "yes", "evidence": "docs/operations/local-backend.md:69-113 and 254-277 tables of own routes with method, path, query parameters and bodies (e.g. :265 POST /api/dispatch/batches body fields); :285-293 WebSocket message types."},
+    "Q3": {"result": "yes", "evidence": "docs/operations/deployment.md:3-73 GCP VM platform, GitHub Actions deploy, production secrets/variables list (:27-29), manual deploy commands (:37-46), rollback, VM provisioning."},
+    "Q4": {"result": "yes", "evidence": "README.md:17-39 usage per screen for 10 routes (/, /laporan, /pantauan, /contacts, /dispatch, /gladi, /compliance, /warga, /laporan-lokasi, /e/:eventId) with the actions to take; docs/operations/local-backend.md:192-194 step-by-step Kopilot worksheet flow."},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "README.md:72-79 structure table with role of each folder; README.md:81-91 developer commands (format:check, lint, typecheck, test:unit, build, secrets:scan) and :93-103 visual test workflow."},
+    "Q7": {"result": "yes", "evidence": "docs/operations/local-backend.md:304-319 Troubleshooting table, e.g. :308 /api/ready 503 -> db:up/db:wait/db:migrate; :309 MigrationChecksumError -> add new migration; :315 integration tests refuse -> name must end in _test."}
+  },
+  "unlisted": [
+    "README.md:79 points readers to .agent/ (AI coding-agent memory: rules.md, sessionHandoff.md, PRD.md, implementationPhases.md); treated as AI-assistant files per ruling, so its pnpm audit result does not satisfy D9.",
+    "Many operations docs are dense internal runbooks mixing English and Indonesian; neutral."
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "Borderline: whether .agent/ counts as an AI-assistant folder. It self-describes as coding-agent rules and cross-session memory (.agent/rules.md:1-20). If it were counted as documentation, D9 would be no (sessionHandoff.md:140 pnpm audit 0 high/critical, 4 moderate) and the score would be 9.",
+    "ADRs treated as reader-facing docs and spot-checked (ADR 0008 ports); no mismatch found.",
+    "Outside links (Postman MAGMA docs, web-push, Resend, Telegram) not followed."
+  ]
+}

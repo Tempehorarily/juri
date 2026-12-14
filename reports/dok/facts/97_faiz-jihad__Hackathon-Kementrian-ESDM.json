@@ -1,0 +1,50 @@
+{
+  "team": "TIM YANG PRODINYA GREEN FLAG ABISSS",
+  "folder": "97_faiz-jihad__Hackathon-Kementrian-ESDM",
+  "row_original": 97,
+  "live_row": 96,
+  "commit": "80929af 2026-12-13 23:43:37 +0700",
+  "parts": [{"path": ".", "stack": "Nuxt 4 (Vue 3 + Nitro server routes), Node, deployed on Vercel", "role": "fullstack", "runtime": true}],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 75, "note": "unmodified Nuxt Minimal Starter template README (title 'Nuxt Minimal Starter', standard npm/pnpm/yarn/bun blocks): not team documentation"},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 22, "note": "commented env template; no team doc points to it"},
+    {"path": "AGENTS.md", "kind": "other", "lines_or_pages": 0, "note": "AI-assistant file (contains a project overview) - excluded by ruling, not documentation"}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 3, "target_kind": "web"},
+    {"file": "README.md", "line": 75, "target_kind": "web"},
+    {"file": ".env.example", "line": 2, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [{"part": ".", "names": ["MAGMA_API_BASE_URL (default in code)", "MAGMA_APP_ID (required, empty default)", "MAGMA_SECRET_KEY (required, empty default)", "MAGMA_API_TOKEN (fallback)", "MAGMA_API_TOKEN_EXPIRES_AT (fallback)", "CRON_SECRET", "AI_BASE_URL", "AI_API_KEY", "AI_MODEL"], "template": ".env.example (lists all; not referenced by any team doc)"}]},
+  "magma_used_in_code": {"found": true, "evidence": ["nuxt.config.ts:41 magmaApiBaseUrl 'https://vsi.esdm.go.id/data/api'", "server/api/merapi/report.get.ts:24-40 resolveActiveMagmaToken + fetchLatestMerapiFromMagma", "server/utils/magma.ts"]},
+  "direct_runtime_deps": {"count": 9, "manifests": ["package.json dependencies: @fontsource-variable/atkinson-hyperlegible-next, @vercel/blob, bootstrap, bootstrap-icons, node-edge-tts, nuxt, openai, vue, vue-router"]},
+  "component_list": {"path": "", "entries_complete": 0, "coverage_pct": 0, "fields_present": []},
+  "documented_commands": [],
+  "claims_checked": [],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "yes", "evidence": "Only README.md is the unmodified Nuxt starter template (README.md:1 'Nuxt Minimal Starter'); no team doc states app name, problem, features. AGENTS.md has an overview but is an AI-assistant file (excluded)."},
+    "D2": {"result": "yes", "evidence": "No team-written install/run steps; README.md:1-75 is the unmodified Nuxt template (not team docs per ruling). No other doc file."},
+    "D3": {"result": "yes", "evidence": "Code requires MAGMA_APP_ID/MAGMA_SECRET_KEY (server/api/merapi/report.get.ts:32-33, empty defaults nuxt.config.ts:42-43), AI_* (report.get.ts:87-89). .env.example lists them but no team doc names them or points to the template."},
+    "D4": {"result": "yes", "evidence": "Code calls MAGMA (server/api/merapi/report.get.ts:24-40, server/utils/magma.ts); no team doc explains which MAGMA data/endpoints are used or the token flow (only AI-assistant file AGENTS.md, excluded)."},
+    "D5": {"result": "yes", "evidence": "No team doc names the stack or how parts connect; README is the Nuxt template."},
+    "D6": {"result": "yes", "evidence": "No component list in any doc; 0 of 9 direct runtime deps (package.json dependencies) listed."},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "No team-written instructions to check (template README not team docs); .env.example:7 `npm run magma:gettoken` exists in package.json scripts (magma:gettoken -> scripts/fetch-magma-token.mjs, present)."},
+    "D9": {"result": "yes", "evidence": "No dependency scan result in any doc."},
+    "D10": {"result": "no", "evidence": "No team-written factual claims (versions, ports, endpoints, structure, platform, counts) in reader-facing docs to contradict."},
+    "D11": {"result": "no", "evidence": "No placeholders/TODOs or in-repo relative links in team docs; .env.example empty values are fill-in values for the reader."}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "No diagram; only images are PWA icons public/icons/*.png."},
+    "Q2": {"result": "no", "evidence": "Own API routes exist (server/api/merapi/*, telemetry) but no team doc documents them; no OpenAPI file."},
+    "Q3": {"result": "no", "evidence": "No deployment guide; vercel.json exists but no doc; README.md:75 links outside to Nuxt docs (template)."},
+    "Q4": {"result": "no", "evidence": "No usage guide."},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "No structure map or developer notes in team docs."},
+    "Q7": {"result": "no", "evidence": "No limitations/troubleshooting section."}
+  },
+  "unlisted": ["README.md is an unmodified Nuxt Minimal Starter template (not team docs).", "AGENTS.md holds a project overview but is an AI-assistant file and is excluded by ruling."],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": ["Effectively no team documentation in the repo; the only team-relevant descriptive text is in AGENTS.md, excluded by the AI-assistant-file ruling. D3 called yes because no doc points to .env.example (strict reading)."]
+}

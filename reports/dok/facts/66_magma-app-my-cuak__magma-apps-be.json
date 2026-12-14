@@ -1,0 +1,565 @@
+{
+ "team": "Fourthree ngerjain pas demis",
+ "folder": "66_magma-app-my-cuak__magma-apps-be;66_magma-app-my-cuak__magma-apps-fe;66_magma-app-my-cuak__magma-apps-mobile",
+ "row_original": 66,
+ "live_row": 65,
+ "commit": "be 1fc1e3f 2026-12-13 01:57:46 +0700; fe d2197a8 2026-12-13 23:28:19 +0700; mobile c7f6ac1 2026-12-13 23:12:06 +0700",
+ "parts": [
+  {
+   "path": "66_magma-app-my-cuak__magma-apps-be",
+   "stack": "Go 1.27.4, Fiber v3, PostGIS, Redis/Asynq (API + worker + migrate)",
+   "role": "backend",
+   "runtime": true
+  },
+  {
+   "path": "66_magma-app-my-cuak__magma-apps-fe",
+   "stack": "Next.js 16 / React 19 BFF (Node)",
+   "role": "frontend",
+   "runtime": true
+  },
+  {
+   "path": "66_magma-app-my-cuak__magma-apps-mobile",
+   "stack": "Flutter (Dart ^3.7)",
+   "role": "mobile",
+   "runtime": true
+  }
+ ],
+ "doc_files": [
+  {
+   "path": "66_magma-app-my-cuak__magma-apps-be/README.md",
+   "kind": "readme",
+   "lines_or_pages": 139
+  },
+  {
+   "path": "66_magma-app-my-cuak__magma-apps-be/docs/deployment.md",
+   "kind": "md",
+   "lines_or_pages": 93
+  },
+  {
+   "path": "66_magma-app-my-cuak__magma-apps-be/docs/rehearsal.md",
+   "kind": "md",
+   "lines_or_pages": 50
+  },
+  {
+   "path": "66_magma-app-my-cuak__magma-apps-be/docs/implementation-plan.md",
+   "kind": "md",
+   "lines_or_pages": 202
+  },
+  {
+   "path": "66_magma-app-my-cuak__magma-apps-be/docs/openapi.yaml",
+   "kind": "openapi",
+   "lines_or_pages": 2751
+  },
+  {
+   "path": "66_magma-app-my-cuak__magma-apps-fe/README.md",
+   "kind": "readme",
+   "lines_or_pages": 38
+  },
+  {
+   "path": "66_magma-app-my-cuak__magma-apps-fe/docs/cross-repo-integration.md",
+   "kind": "md",
+   "lines_or_pages": 100
+  },
+  {
+   "path": "66_magma-app-my-cuak__magma-apps-fe/prd.md",
+   "kind": "md",
+   "lines_or_pages": 373
+  },
+  {
+   "path": "66_magma-app-my-cuak__magma-apps-fe/design.md",
+   "kind": "md",
+   "lines_or_pages": 98
+  },
+  {
+   "path": "66_magma-app-my-cuak__magma-apps-mobile/README.md",
+   "kind": "readme",
+   "lines_or_pages": 34
+  },
+  {
+   "path": "66_magma-app-my-cuak__magma-apps-mobile/.env.example",
+   "kind": "other",
+   "lines_or_pages": 6
+  },
+  {
+   "path": "66_magma-app-my-cuak__magma-apps-be/config/.env.example",
+   "kind": "other",
+   "lines_or_pages": 52
+  },
+  {
+   "path": "66_magma-app-my-cuak__magma-apps-fe/.env.example",
+   "kind": "other",
+   "lines_or_pages": 38
+  }
+ ],
+ "outside_links": [
+  {
+   "file": "66_magma-app-my-cuak__magma-apps-be/docs/implementation-plan.md",
+   "line": 201,
+   "target_kind": "web"
+  },
+  {
+   "file": "66_magma-app-my-cuak__magma-apps-be/docs/implementation-plan.md",
+   "line": 202,
+   "target_kind": "web"
+  },
+  {
+   "file": "66_magma-app-my-cuak__magma-apps-mobile/.env.example",
+   "line": 2,
+   "target_kind": "web"
+  }
+ ],
+ "env_vars_used": {
+  "per_part": [
+   {
+    "part": "66_magma-app-my-cuak__magma-apps-be",
+    "names": [
+     "APP_ENV",
+     "DB_HOST",
+     "DB_PORT",
+     "DB_USER",
+     "DB_PASS",
+     "DB_NAME",
+     "DB_SSL_MODE",
+     "DB_MAX_*",
+     "WORKER_DB_MAX_*",
+     "REDIS_ADDR",
+     "REDIS_PASSWORD",
+     "REDIS_DB",
+     "QUEUE_DB",
+     "HTTP_ADDR",
+     "WORKER_METRICS_ADDR",
+     "WORKER_CONCURRENCY",
+     "DEMO_MODE",
+     "FIREBASE_PROJECT_ID",
+     "FCM_SERVICE_ACCOUNT_PATH",
+     "FCM_SERVICE_ACCOUNT_JSON",
+     "MOBILE_JWT_SECRET",
+     "DEMO_MOBILE_TOKEN",
+     "OPERATOR_WEB_ORIGIN",
+     "OPERATOR_USERNAME",
+     "OPERATOR_PASSWORD",
+     "OPERATOR_REGION_ID",
+     "MAGMA_APP_ID",
+     "MAGMA_SECRET_KEY",
+     "BROADCAST_MOCK_OUTCOME"
+    ],
+    "template": "config/.env.example (README.md:24-28 points to it); loader internal/infra/env/env.go:15-130 (required without default: DB_USER, DB_NAME per env.go:143; all in template; REDIS_PASSWORD optional, not in template)"
+   },
+   {
+    "part": "66_magma-app-my-cuak__magma-apps-fe",
+    "names": [
+     "BACKEND_API_URL",
+     "OPERATOR_WEB_ORIGIN",
+     "MAGMA_API_BASE_URL",
+     "MAGMA_API_TOKEN",
+     "CARTO_API_KEY",
+     "AI_ENABLED",
+     "AI_DATA_MODE",
+     "GEMINI_API_KEY",
+     "GEMINI_MODEL",
+     "HTTPSMS_API_KEY",
+     "SENDER_NUMBER",
+     "NODE_ENV"
+    ],
+    "template": ".env.example (README.md:14-17 points to it); all read names present in template"
+   },
+   {
+    "part": "66_magma-app-my-cuak__magma-apps-mobile",
+    "names": [
+     "BACKEND_API_URL",
+     "MAGMA_PUBLIC_BASE_URL",
+     "MAGMA_PROXY_BASE_URL",
+     "DEMO_MOBILE_TOKEN",
+     "FIREBASE_PROJECT_ID",
+     "FIREBASE_API_KEY",
+     "FIREBASE_APP_ID",
+     "FIREBASE_MESSAGING_SENDER_ID",
+     "CARTO_API_KEY"
+    ],
+    "template": ".env.example (not pointed to by README); lib/core/config/app_config.dart:60-150: all have defaults or are optional (Firebase falls back to native config/demo mode, firebase_bootstrap.dart:14-41); README.md:23-28 names BACKEND_API_URL, MAGMA_PROXY_BASE_URL, DEMO_MOBILE_TOKEN"
+   }
+  ]
+ },
+ "magma_used_in_code": {
+  "found": true,
+  "evidence": [
+   "be pkg/magma + internal/scheduler/hazard_jobs.go:20-22 (sync volcanoes/earthquakes/ground movements)",
+   "fe app/api/magma/* route handlers",
+   "mobile app_config.dart magmaPublicBaseUrl https://vsi.esdm.go.id/data/api"
+  ]
+ },
+ "direct_runtime_deps": {
+  "count": 51,
+  "manifests": [
+   "66_magma-app-my-cuak__magma-apps-be/go.mod require block lines 5-24: 18",
+   "66_magma-app-my-cuak__magma-apps-fe/package.json dependencies: 7",
+   "66_magma-app-my-cuak__magma-apps-mobile/pubspec.yaml dependencies (excluding sdk entries): 26"
+  ]
+ },
+ "component_list": {
+  "path": "none",
+  "entries_complete": 0,
+  "coverage_pct": 0,
+  "fields_present": []
+ },
+ "documented_commands": [
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:27",
+   "command_or_path": "Copy-Item config/.env.example config/.env",
+   "matches_source": true,
+   "evidence": "config/.env.example exists"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:31-35",
+   "command_or_path": "docker compose --env-file config/.env up/ps/run --rm seed",
+   "matches_source": true,
+   "evidence": "compose.yaml services db, redis, migrate, app, worker, seed (profile demo, compose.yaml:85-96)"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:33-34",
+   "command_or_path": "/healthz, /readyz",
+   "matches_source": true,
+   "evidence": "openapi.yaml:12,26; compose healthcheck compose.yaml:59"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:43",
+   "command_or_path": "docker compose exec worker wget http://127.0.0.1:9091/metrics",
+   "matches_source": true,
+   "evidence": "compose.yaml:71 expose 9091; env.go:128 default :9091; alpine image has wget (healthcheck compose.yaml:78)"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:61-64,67",
+   "command_or_path": "go test/vet, go run ./cmd/migrate up|seed-demo|down-one|provision-operator, go run ./cmd/app, go run ./cmd/worker",
+   "matches_source": true,
+   "evidence": "cmd/app, cmd/worker, cmd/migrate exist; cmd/migrate/main.go:34 accepts up, down-one, seed-demo, provision-operator"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:77",
+   "command_or_path": "docker compose run --rm migrate /app/migrate provision-operator",
+   "matches_source": true,
+   "evidence": "Dockerfile:11-12 WORKDIR /app, copies migrate"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:73",
+   "command_or_path": "internal/middlewares/cors.go, MountMiddlewares()",
+   "matches_source": true,
+   "evidence": "file exists; internal/infra/server/http_server.go:38"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:75-77,94,125",
+   "command_or_path": "env names FIREBASE_PROJECT_ID, MOBILE_JWT_SECRET, APP_ENV, DEMO_MODE, DEMO_MOBILE_TOKEN, OPERATOR_*, MAGMA_APP_ID, MAGMA_SECRET_KEY, BROADCAST_MOCK_OUTCOME",
+   "matches_source": true,
+   "evidence": "internal/infra/env/env.go:16-49"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:96",
+   "command_or_path": "http://localhost:8080/demo/command-center",
+   "matches_source": true,
+   "evidence": "internal/infra/server/demo.go:15"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:7-9",
+   "command_or_path": "/docs, /openapi.yaml",
+   "matches_source": true,
+   "evidence": "internal/infra/server/swagger.go:19,23"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:136; docs/rehearsal.md:103,106",
+   "command_or_path": "pwsh -NoProfile -File tests/integration/rehearsal.ps1 [-Port] [-KeepStack]",
+   "matches_source": true,
+   "evidence": "tests/integration/rehearsal.ps1:5-6 params Port, KeepStack"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/docs/deployment.md:21-22,40-47",
+   "command_or_path": "DEPLOY_PATH, SSH_HOST/USER/PORT/KEY/PASSPHRASE/FINGERPRINT, config/deploy-release.*",
+   "matches_source": true,
+   "evidence": ".github/workflows/deploy.yml:122,146,151-156; scripts/deploy.sh:11,20"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-fe/README.md:16,20-21,34-37",
+   "command_or_path": "cp .env.example .env.local; npm ci; npm run dev; npm run test:all; npm run lint; npx next typegen; npx tsc --noEmit; npm run build",
+   "matches_source": true,
+   "evidence": ".env.example exists; package.json scripts dev, build, lint, test, test:magma, test:all"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-fe/docs/cross-repo-integration.md:28-36",
+   "command_or_path": "FE .env.local names BACKEND_API_URL, OPERATOR_WEB_ORIGIN, AI_DATA_MODE, AI_PROVIDER, AI_ENABLED, GEMINI_API_KEY",
+   "matches_source": true,
+   "evidence": "all in .env.example; AI_PROVIDER is in .env.example:27 but no code reads it (grep: only .env.example and this doc) - recorded UNLISTED, not a missing file/var"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-mobile/README.md:16-17,24-27,32-33",
+   "command_or_path": "flutter pub get/run/analyze/test; --dart-define BACKEND_API_URL, MAGMA_PROXY_BASE_URL, DEMO_MOBILE_TOKEN",
+   "matches_source": true,
+   "evidence": "pubspec.yaml, test/ exist; lib/core/config/app_config.dart:72-83"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-mobile/README.md:26",
+   "command_or_path": "MAGMA_PROXY_BASE_URL=http://10.0.2.2:3000/api/magma",
+   "matches_source": true,
+   "evidence": "FE app/api/magma/* route handlers exist"
+  }
+ ],
+ "claims_checked": [
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-fe/README.md:3",
+   "kind": "version",
+   "claim": "Next.js 16, React 19, Tailwind CSS v4, Leaflet, Zod",
+   "matches_source": true,
+   "evidence": "package.json next 16.5.1, react 19.3.1, tailwindcss 4.3.3 (dev), leaflet ^1.9.4, zod ^4.6.7"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-fe/docs/cross-repo-integration.md:6",
+   "kind": "version",
+   "claim": "Go Fiber v3",
+   "matches_source": true,
+   "evidence": "go.mod:8 gofiber/fiber/v3 v3.4.0"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:50",
+   "kind": "version",
+   "claim": "Go sesuai go.mod",
+   "matches_source": true,
+   "evidence": "go.mod:3; Dockerfile:1 golang:1.27.4"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:33,96; docs/cross-repo-integration.md:20",
+   "kind": "port",
+   "claim": "API 8080",
+   "matches_source": true,
+   "evidence": "env.go:125 default :8080; compose.yaml:54"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:43",
+   "kind": "port",
+   "claim": "worker metrics 9091",
+   "matches_source": true,
+   "evidence": "env.go:128; compose.yaml:71"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/docs/rehearsal.md:106",
+   "kind": "port",
+   "claim": "rehearsal API loopback default 18080, -Port",
+   "matches_source": true,
+   "evidence": "tests/integration/rehearsal.ps1:5"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-fe/README.md:23",
+   "kind": "port",
+   "claim": "FE localhost:3000",
+   "matches_source": true,
+   "evidence": "next dev default port; package.json dev = next dev"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:46",
+   "kind": "other",
+   "claim": "API port only loopback in local compose",
+   "matches_source": true,
+   "evidence": "compose.yaml:54 127.0.0.1 binding"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:50",
+   "kind": "other",
+   "claim": "REDIS_ADDR default localhost:6379, REDIS_DB 0, QUEUE_DB 1",
+   "matches_source": true,
+   "evidence": "env.go:100,121-123"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:94",
+   "kind": "other",
+   "claim": "poll 2 min quake/ground movement, 10 min volcano",
+   "matches_source": true,
+   "evidence": "internal/scheduler/hazard_jobs.go:20-22"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:111",
+   "kind": "other",
+   "claim": "preview valid 5 minutes, limit 25 unique numbers",
+   "matches_source": true,
+   "evidence": "internal/app/broadcast/service/broadcast_service.go:22-23"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:124-126",
+   "kind": "other",
+   "claim": "outbox relay every 5 s; default mock success; outcomes failure/timeout/partial",
+   "matches_source": true,
+   "evidence": "scheduler.go:40 @every 5s; pkg/sms/simulator.go:13"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:93; docs/cross-repo-integration.md:100",
+   "kind": "status",
+   "claim": "WMS status unavailable (BE)",
+   "matches_source": true,
+   "evidence": "internal/app/hazard/controller/hazard_controller.go:26"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:104",
+   "kind": "structure",
+   "claim": "migration 000005",
+   "matches_source": true,
+   "evidence": "database/migrations/000005_broadcast.up.sql"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/README.md:87",
+   "kind": "count",
+   "claim": "fixture: 3 unique users, 2 families, 1 SOS, 1 stale GPS in demo-a",
+   "matches_source": true,
+   "evidence": "consistent with plan scenario (implementation-plan.md:165-166); seed not fully traced - not contradicted"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-fe/docs/cross-repo-integration.md:70",
+   "kind": "count",
+   "claim": "Origin guard on 4 POST routes",
+   "matches_source": true,
+   "evidence": "identity/controller/controller.go:20-21; broadcast/controller/controller.go:17-18"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-fe/docs/cross-repo-integration.md:72",
+   "kind": "other",
+   "claim": "cuak_operator 8h TTL",
+   "matches_source": true,
+   "evidence": "identity/service/service.go:18"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-fe/docs/cross-repo-integration.md:52",
+   "kind": "other",
+   "claim": "demoMode = cfg.DemoMode && cfg.AppEnv == development",
+   "matches_source": true,
+   "evidence": "internal/infra/server/routes.go:46"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-fe/docs/cross-repo-integration.md:84",
+   "kind": "other",
+   "claim": "Join family rate-limited 12/min",
+   "matches_source": true,
+   "evidence": "family/controller/controller.go:22 RateLimitJoin; ratelimit_test.go:14 allows twelve"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-fe/docs/cross-repo-integration.md:64-100",
+   "kind": "structure",
+   "claim": "files lib/api/server.ts, operatorMappers.ts, HazardMapCanvas.tsx, useOperatorConsoleData.ts, broadcastBackendUtils.ts, backendDataMappers.ts, regionCenterHelpers.ts, operatorSchemas.ts and functions resolveBackendOrigin, getDataContextAdapter, BackendDataAdapter, assertSameOrigin, mapLocationFreshness",
+   "matches_source": true,
+   "evidence": "all found by find/grep in fe lib/ and features/"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-be/docs/deployment.md:3-9",
+   "kind": "platform",
+   "claim": "GitHub Actions go test -v -cover on PR/push main; images ghcr.io/<owner>/<repo>-app and -worker; VPS Ubuntu",
+   "matches_source": true,
+   "evidence": ".github/workflows/deploy.yml:5-7,30,57-61"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-fe/docs/cross-repo-integration.md:43; 66_magma-app-my-cuak__magma-apps-mobile/README.md",
+   "kind": "platform",
+   "claim": "BE hosted at dolpin-fourthree.bccdev.id",
+   "matches_source": true,
+   "evidence": "mobile app_config.dart default backendApiUrl; FE .env.example comment; consistent across docs"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-mobile/README.md:8",
+   "kind": "version",
+   "claim": "Idempotency-Key sesuai OpenAPI v0.2.0",
+   "matches_source": true,
+   "evidence": "docs/openapi.yaml:4 is version 0.5.0; Idempotency-Key still required (openapi /checkins, /sos). Older-version reference, not a contradiction of behaviour; noted UNLISTED"
+  },
+  {
+   "doc": "66_magma-app-my-cuak__magma-apps-mobile/README.md:7",
+   "kind": "other",
+   "claim": "my-location cache 6 hours",
+   "matches_source": true,
+   "evidence": "app_config.dart geohazardCacheTtl = 6 h"
+  }
+ ],
+ "unfinished": [],
+ "mistakes_checked": {
+  "D1": {
+   "result": "no",
+   "evidence": "Name Find My CUAK + features: mobile README.md:1-11, BE README.md:1-3; problem: fe prd.md:33-41 (Latar belakang dan masalah) and prd.md:21-31"
+  },
+  "D2": {
+   "result": "no",
+   "evidence": "BE: Docker Compose/Go named, commands README.md:26-36,60-67; FE: npm ci / npm run dev README.md:18-22; mobile: flutter pub get / flutter run README.md:15-18"
+  },
+  "D3": {
+   "result": "no",
+   "evidence": "BE template config/.env.example pointed to at README.md:24-27, holds every var without default (env.go:143 DB_USER/DB_NAME); FE .env.example pointed to at README.md:14-17; mobile: no required var (all have defaults/optional, app_config.dart:100-150), README.md:23-28 names the main ones"
+  },
+  "D4": {
+   "result": "no",
+   "evidence": "BE README.md:94 (MAGMA_APP_ID/SECRET on worker, polling intervals, stale handling); implementation-plan.md:117-131 (login token flow, endpoints used, backend-only credentials); mobile README.md:7,9 (my-location endpoint, MAGMA feed)"
+  },
+  "D5": {
+   "result": "no",
+   "evidence": "FE README.md:3-10 (stack + BFF -> Go BE); cross-repo-integration.md:3-13; implementation-plan.md:16-31 (mermaid Mobile/Web -> API Go -> PostGIS/Redis, Worker -> MAGMA)"
+  },
+  "D6": {
+   "result": "yes",
+   "evidence": "No component list with name/version/source/licence in any doc (grep licen/lisensi/MIT/Apache over all docs: none). 0 of 51 direct runtime deps (go.mod 18, package.json 7, pubspec 26)"
+  },
+  "D7": {
+   "result": "HELD",
+   "evidence": "held by Toni 14 Dec 2026"
+  },
+  "D8": {
+   "result": "no",
+   "evidence": "Every documented command, script, path and env name found (see documented_commands). AI_PROVIDER (cross-repo-integration.md:33) is in .env.example but unread by code: UNLISTED"
+  },
+  "D9": {
+   "result": "yes",
+   "evidence": "No dependency scan result in any doc (grep audit/osv/snyk/trivy/govulncheck/vulnerab over READMEs and docs: only unrelated 'audit' events)"
+  },
+  "D10": {
+   "result": "no",
+   "evidence": "All claims checked match (versions, ports 8080/9091/18080/3000, scheduler intervals, preview limits, origin-guard count, file references, hosting/CI). See claims_checked"
+  },
+  "D11": {
+   "result": "no",
+   "evidence": "No TODO/TBD/placeholder in reader-facing docs; all relative links resolve (BE README.md:19,81,138 -> docs/*; FE README.md:29 -> docs/cross-repo-integration.md)"
+  }
+ },
+ "practices_checked": {
+  "Q1": {
+   "result": "yes",
+   "evidence": "66_magma-app-my-cuak__magma-apps-be/docs/implementation-plan.md:20-31 mermaid flowchart: Mobile, Web, API Go, PostGIS, Worker, MAGMA API, CARTO, Redis cache/queue with arrows (plan doc, counts for practices)"
+  },
+  "Q2": {
+   "result": "yes",
+   "evidence": "66_magma-app-my-cuak__magma-apps-be/docs/openapi.yaml (OpenAPI 0.5.0, all /api/v1 routes); README.md:5-15 Swagger UI at /docs (internal/infra/server/swagger.go:19)"
+  },
+  "Q3": {
+   "result": "yes",
+   "evidence": "66_magma-app-my-cuak__magma-apps-be/docs/deployment.md:1-93: GitHub Actions -> GHCR images -> Ubuntu VPS via SSH, config/.env on VPS, secrets table, verification of /readyz"
+  },
+  "Q4": {
+   "result": "yes",
+   "evidence": "66_magma-app-my-cuak__magma-apps-fe/prd.md:224-251 step flows for monitoring (login -> dashboard -> region filter -> map -> family list -> member detail) and broadcast; BE README.md:108-117 numbered broadcast steps; README.md:85-92 operator dashboard/map/family list usage"
+  },
+  "Q5": {
+   "result": "DROPPED",
+   "evidence": "dropped by Toni 14 Dec 2026"
+  },
+  "Q6": {
+   "result": "yes",
+   "evidence": "Structure map: implementation-plan.md:33-45 (Lokasi | Isi table of folders); developer notes: implementation-plan.md:47 (Pola tiap fitur: how to add a feature), BE README.md:60-62 go test/go vet, FE README.md:31-38 verification commands"
+  },
+  "Q7": {
+   "result": "yes",
+   "evidence": "66_magma-app-my-cuak__magma-apps-be/docs/rehearsal.md:138-143 Diagnostik section: request_id log matching, cuak_worker_queue_stats_up=0 meaning stats read failed, live MAGMA/CARTO/VPS not verified; also BE README.md:93 WMS unavailable, README.md:116-117 409 on changed recipients/expired preview and the fix; implementation-plan.md:185-194 open dependencies"
+  }
+ },
+ "unlisted": [
+  "AI_PROVIDER told to set (fe docs/cross-repo-integration.md:33, .env.example:27) but no code reads it",
+  "mobile pubspec.yaml:62 declares asset .env (gitignored, absent); README.md:15-18 does not tell the reader to copy .env.example to .env before flutter run",
+  "mobile README.md:8 cites OpenAPI v0.2.0 while be docs/openapi.yaml:4 is 0.5.0 (stale reference)",
+  "mobile README.md:6 'branch fahmiy' reference not verifiable",
+  "Files for AI assistants ignored: fe AGENTS.md, fe .agents/**, be references/SKILL.md (+ coding-conventions.md, worker-architecture.md, which are SKILL.md reference files describing other projects RescueByte/SIMABA)",
+  "fe design.md is a design-system spec (no D10/D11 claims of note)"
+ ],
+ "flags": [
+  "DOC-OUTSIDE-REPO"
+ ],
+ "notes": [
+  "Implementation plan (be docs/implementation-plan.md) and PRD (fe prd.md) are labelled plans: used for D1-D6 and practices, not checked for D10/D11.",
+  "Implementasi facts used only as a map of parts and deploy config."
+ ]
+}

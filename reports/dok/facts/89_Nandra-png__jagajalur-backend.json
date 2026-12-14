@@ -1,0 +1,97 @@
+{
+  "team": "sunib sprint",
+  "folder": "89_Nandra-png__jagajalur-backend;89_Nandra-png__jagajalur-frontend",
+  "row_original": 89,
+  "live_row": 88,
+  "commit": "backend afeadc6 2026-12-12 06:15:43 +0700; frontend 92d1d79 2026-12-14 00:30:58 +0700",
+  "parts": [
+    {"path": "89_Nandra-png__jagajalur-backend", "stack": "none (README.md only, 1 line)", "role": "backend", "runtime": false},
+    {"path": "89_Nandra-png__jagajalur-frontend", "stack": "Next.js 16 / React 19 / TypeScript (PWA + BFF Route Handlers)", "role": "fullstack", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "89_Nandra-png__jagajalur-backend/README.md", "kind": "readme", "lines_or_pages": 1},
+    {"path": "89_Nandra-png__jagajalur-frontend/README.md", "kind": "readme", "lines_or_pages": 122},
+    {"path": "89_Nandra-png__jagajalur-frontend/docs/setup-and-running.md", "kind": "md", "lines_or_pages": 299},
+    {"path": "89_Nandra-png__jagajalur-frontend/docs/komponen.md", "kind": "md", "lines_or_pages": 37},
+    {"path": "89_Nandra-png__jagajalur-frontend/docs/ai.md", "kind": "md", "lines_or_pages": 9},
+    {"path": "89_Nandra-png__jagajalur-frontend/docs/DESIGN.md", "kind": "md", "lines_or_pages": 74},
+    {"path": "89_Nandra-png__jagajalur-frontend/docs/CHANGELOG-desain.md", "kind": "md", "lines_or_pages": 64},
+    {"path": "89_Nandra-png__jagajalur-frontend/docs/AUDIT-STATUS.md", "kind": "md", "lines_or_pages": 79},
+    {"path": "89_Nandra-png__jagajalur-frontend/docs/AUDIT-MERGE.md", "kind": "md", "lines_or_pages": 211},
+    {"path": "89_Nandra-png__jagajalur-frontend/docs/audit/npm-audit.txt", "kind": "txt", "lines_or_pages": 22},
+    {"path": "89_Nandra-png__jagajalur-frontend/docs/audit/npm-audit.json", "kind": "other", "lines_or_pages": 22}
+  ],
+  "outside_links": [
+    {"file": "89_Nandra-png__jagajalur-frontend/docs/setup-and-running.md", "line": 42, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "frontend", "names": ["SESSION_SECRET (required, src/lib/session.ts:21)", "PHONE_ENC_KEY / PHONE_HMAC_KEY (required, src/lib/crypto.ts:8)", "BACKEND_URL (optional, src/lib/backend/client.ts:15)", "DEMO_MODE (optional, src/app/api/dev/sim/route.ts:38)", "TRUSTED_PROXY (optional, src/lib/http.ts:44)", "NODE_ENV (framework)", "JAGAJALUR_BASE_URL (scripts/sim.mjs:11, default localhost:3000)"], "template": "89_Nandra-png__jagajalur-frontend/.env.example"}
+  ]},
+  "magma_used_in_code": {"found": false, "evidence": ["grep for magma host in frontend src finds no MAGMA call; README.md:8 'Aplikasi tidak memanggil MAGMA sendiri'; backend repo has no code"]},
+  "direct_runtime_deps": {"count": 9, "manifests": ["89_Nandra-png__jagajalur-frontend/package.json (idb, lucide-react, maplibre-contour, maplibre-gl, next, qrcode, react, react-dom, zod)"]},
+  "component_list": {"path": "89_Nandra-png__jagajalur-frontend/docs/komponen.md:9-19", "entries_complete": 9, "coverage_pct": 100, "fields_present": ["name", "version", "source (GitHub URL)", "licence"]},
+  "documented_commands": [
+    {"doc": "frontend/README.md:16", "command_or_path": "npm ci", "matches_source": true, "evidence": "package-lock.json exists"},
+    {"doc": "frontend/README.md:17", "command_or_path": "cp .env.example .env.local", "matches_source": true, "evidence": ".env.example exists"},
+    {"doc": "frontend/README.md:70-74", "command_or_path": "npm run dev/build/start/lint, npm test", "matches_source": true, "evidence": "package.json scripts dev, build, start, lint, test"},
+    {"doc": "frontend/README.md:46 (also docs/setup-and-running.md:124)", "command_or_path": "cd ../jagajalur-backend && bash scripts/dev-backend.sh", "matches_source": false, "evidence": "submitted backend repo 89_Nandra-png__jagajalur-backend contains only README.md (ls -la); no scripts/ folder, no dev-backend.sh"},
+    {"doc": "frontend/README.md:112-115", "command_or_path": "node scripts/sim.mjs ...", "matches_source": true, "evidence": "scripts/sim.mjs exists"},
+    {"doc": "frontend/docs/komponen.md:3", "command_or_path": "node scripts/gen-komponen.mjs", "matches_source": true, "evidence": "scripts/gen-komponen.mjs exists"},
+    {"doc": "frontend/docs/setup-and-running.md:116", "command_or_path": "src/lib/auth/users.server.ts", "matches_source": true, "evidence": "file exists"},
+    {"doc": "frontend/docs/setup-and-running.md:147", "command_or_path": "npx tsc -p tsconfig.json --noEmit", "matches_source": true, "evidence": "tsconfig.json exists"},
+    {"doc": "frontend/docs/setup-and-running.md:281", "command_or_path": "vitest.config.ts alias to tests/stubs/server-only.ts", "matches_source": true, "evidence": "both files exist"},
+    {"doc": "frontend/README.md:60-65", "command_or_path": "env var names SESSION_SECRET, PHONE_ENC_KEY, PHONE_HMAC_KEY, BACKEND_URL, DEMO_MODE, TRUSTED_PROXY", "matches_source": true, "evidence": "all read in code (session.ts:21, crypto.ts:8, backend/client.ts:15, dev/sim/route.ts:38, http.ts:44)"}
+  ],
+  "claims_checked": [
+    {"doc": "frontend/docs/komponen.md:11-19", "kind": "version", "claim": "installed versions of 9 runtime deps", "matches_source": true, "evidence": "all satisfy package.json ranges (next 16.5.1, react 19.3.1 exact; others ^)"},
+    {"doc": "frontend/docs/setup-and-running.md:36", "kind": "version", "claim": "Node.js 24.x", "matches_source": true, "evidence": "no engines field, no Dockerfile; nothing contradicts"},
+    {"doc": "frontend/README.md:18", "kind": "port", "claim": "http://localhost:3000", "matches_source": true, "evidence": "next dev default, package.json dev = 'next dev'"},
+    {"doc": "frontend/README.md:38", "kind": "port", "claim": "backend at 127.0.0.1:4000", "matches_source": true, "evidence": "matches .env.example:26; backend code not submitted (unverifiable beyond that)"},
+    {"doc": "frontend/README.md:79-90", "kind": "structure", "claim": "src/app pages, api handlers, components groups, lib files, middleware.ts, public/sw.js, public/data", "matches_source": true, "evidence": "find src public: all listed dirs/files exist"},
+    {"doc": "frontend/docs/setup-and-running.md:166-268", "kind": "structure", "claim": "file-by-file map (root, pages, api routes, lib, components, public, tests)", "matches_source": true, "evidence": "all listed files exist (ls src/lib, src/components/ui, public, tests)"},
+    {"doc": "frontend/docs/setup-and-running.md:148", "kind": "count", "claim": "npm test # vitest, 86 tests", "matches_source": false, "evidence": "grep of it(/test( in tests/*.test.ts = 93 test cases"},
+    {"doc": "frontend/README.md:106", "kind": "status", "claim": "Belum ada: Unggah GPX dari UI", "matches_source": false, "evidence": "src/app/papan/[gateId]/GateBoardClient.tsx:24,412-414,510-515,842 renders UnggahGpxDialog with 'Unggah garis jalur'/'Unggah GPX' buttons; src/app/api/gates/[id]/trails/route.ts POST handler exists"},
+    {"doc": "frontend/README.md:104-105", "kind": "status", "claim": "dampak and ops/health use counts from the gate list; API has no endpoint of the same shape", "matches_source": false, "evidence": "src/lib/backend/source.ts:425-431 'The API exposes GET /api/impact ... so that is the source', source.ts:510 calls /api/ops/health; also contradicts docs/setup-and-running.md:210-211 (impact -> GET /api/impact, ops/health -> GET /api/ops/health)"},
+    {"doc": "frontend/docs/setup-and-running.md:173", "kind": "other", "claim": ".env.example: every variable with an empty value", "matches_source": false, "evidence": ".env.example:18,22,26 set DEMO_MODE=0, TRUSTED_PROXY=0, BACKEND_URL=http://127.0.0.1:4000 (minor)"},
+    {"doc": "frontend/docs/setup-and-running.md:199-212", "kind": "endpoint", "claim": "own Route Handlers list", "matches_source": true, "evidence": "all listed route dirs exist under src/app/api"},
+    {"doc": "-", "kind": "platform", "claim": "no hosting platform named", "matches_source": true, "evidence": "none named"},
+    {"doc": "frontend/docs/AUDIT-STATUS.md, AUDIT-MERGE.md", "kind": "other", "claim": "audit snapshots (dated, phase records)", "matches_source": true, "evidence": "labelled as records of the pre-release audit / merge audit; not checked for D10/D11"}
+  ],
+  "unfinished": [
+    {"doc": "frontend/docs/setup-and-running.md:294-295", "kind": "broken-link", "text": "see `jagajalur-backend/docs/setup-and-running.md` - backend repo contains only README.md"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "frontend/README.md:1-5 name JagaJalur, problem (translate PVMBG/MAGMA recommendation text into trail km cuts for gate managers), features README.md:94-100"},
+    "D2": {"result": "no", "evidence": "only runtime part is the frontend (backend repo has no code): setup-and-running.md:32-58 Node 24 + npm, :67-69 npm ci, :112-113 npm run dev, :136-138 build/start; README.md:15-19"},
+    "D3": {"result": "no", "evidence": "required SESSION_SECRET, PHONE_ENC_KEY, PHONE_HMAC_KEY and optional BACKEND_URL, DEMO_MODE, TRUSTED_PROXY all named in README.md:58-65 and .env.example (README.md:17 points to it); JAGAJALUR_BASE_URL has a default"},
+    "D4": {"result": "N/A", "evidence": "no MAGMA call in submitted code (frontend grep; README.md:8 says the app does not call MAGMA itself; backend repo has no code)"},
+    "D5": {"result": "no", "evidence": "setup-and-running.md:18-28 Next.js 16 PWA, Route Handlers forward to backend server-side; :12 Fastify + PostgreSQL API; README.md:35-42 browser -> own origin -> API, cookie forwarded"},
+    "D6": {"result": "no", "evidence": "docs/komponen.md:9-19: 9/9 direct runtime deps with name, version, source URL, licence (100%)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "yes", "evidence": "frontend/README.md:46 (and docs/setup-and-running.md:124) tells the reader to run `bash scripts/dev-backend.sh` in ../jagajalur-backend; the submitted backend repo holds only README.md (no scripts/)"},
+    "D9": {"result": "no", "evidence": "docs/audit/npm-audit.txt:4-14 npm audit result, 0 vulnerabilities, raw output in npm-audit.json"},
+    "D10": {"result": "yes", "evidence": "README.md:106 says GPX upload from the UI does not exist yet, but GateBoardClient.tsx:412-414,510-515,842 renders the UnggahGpxDialog and api/gates/[id]/trails/route.ts handles it; README.md:104-105 says API has no impact/ops endpoint vs source.ts:425-431,510 and setup-and-running.md:210-211; setup-and-running.md:148 '86 tests' vs 93 test cases in tests/"},
+    "D11": {"result": "yes", "evidence": "docs/setup-and-running.md:294-295 references `jagajalur-backend/docs/setup-and-running.md`, which is not in the submitted backend repo (only README.md)"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "no image, Mermaid or ASCII architecture diagram in README or docs (AUDIT-MERGE.md has a git-history ASCII graph only)"},
+    "Q2": {"result": "yes", "evidence": "docs/setup-and-running.md:199-212 own Route Handlers with the method and path each maps to, path parameters (:id, :code), and the demo-only condition; borderline (no body or response example)"},
+    "Q3": {"result": "no", "evidence": "setup-and-running.md:134-138 only local `npm run build && npm start`; no platform, host or production env guide"},
+    "Q4": {"result": "no", "evidence": "screens table setup-and-running.md:183-192 and feature list README.md:94-100 are lists, not a step-by-step user flow or captioned screenshots"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map docs/setup-and-running.md:166-268 (files with responsibilities) + developer notes :143-150 (lint, tsc, test, build) and :296-297 (run npm test after changing src/lib/backend/)"},
+    "Q7": {"result": "yes", "evidence": "docs/setup-and-running.md:272-283 troubleshooting table, e.g. 'SESSION_SECRET wajib diisi' -> fill .env.local; 'Cannot find package server-only' -> vitest alias"}
+  },
+  "unlisted": [
+    "docs/setup-and-running.md:116-118 names the demo account email and points to the file holding its password (demo login in docs; value not copied)",
+    "docs/CHANGELOG-desain.md:123 and docs/ai.md:40 reference PRD.md / docs/prototipe/* not in the repo (design-change note / plan references, not checked)",
+    "docs/AUDIT-STATUS.md:3 references local paths ~/kuliah/AUDIT-PRA-RILIS.md (audit record, not checked)",
+    "AGENTS.md is an AI-assistant file; not documentation"
+  ],
+  "flags": ["PARTIAL-SOURCE"],
+  "notes": [
+    "Backend repo (jagajalur-backend) contains only a 1-line README; the docs describe a Fastify + PostgreSQL backend that is not in the submitted source.",
+    "AUDIT-STATUS.md and AUDIT-MERGE.md are dated audit records (phase records), excluded from D10/D11.",
+    "Q2 is borderline: own routes are listed with the forwarded method/path and path params but no request/response example."
+  ]
+}

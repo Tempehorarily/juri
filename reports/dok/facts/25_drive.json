@@ -1,0 +1,79 @@
+{
+  "team": "SRAWUNG BUMI", "folder": "25_drive", "row_original": 25, "live_row": 24, "commit": "drive/zip",
+  "source_note": "Scored from SCAN_DIRS 25_drive/_extracted/SRAWUNG_CODE-main (full zip from the team's Drive folder). Paths below are relative to that folder.",
+  "parts": [{"path": "source_code/25_drive/_extracted/SRAWUNG_CODE-main/", "stack": "Next.js 16 / TypeScript / node (pg, MapLibre); optional Supabase PostGIS; Vercel", "role": "fullstack", "runtime": true}],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 206},
+    {"path": "docs/panduan-eo.md", "kind": "md", "lines_or_pages": 42},
+    {"path": "docs/panduan-admin.md", "kind": "md", "lines_or_pages": 38},
+    {"path": "docs/metodologi.md", "kind": "md", "lines_or_pages": 117},
+    {"path": "docs/img/*.png (11 screenshots; 9 referenced)", "kind": "image", "lines_or_pages": 11},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 58}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 5, "target_kind": "web"},
+    {"file": "README.md", "line": 7, "target_kind": "web"},
+    {"file": "docs/panduan-eo.md", "line": 40, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [{"part": "SRAWUNG_CODE-main", "names": ["MAGMA_OFFLINE","MAGMA_API_MODE","MAGMA_ALLOW_MOCK","MAGMA_CACHE_TTL_SECONDS","MAGMA_CREDENTIAL_EXPIRES_AT","MAGMA_API_BASE_URL","MAGMA_APP_ID","MAGMA_SECRET_KEY","MAGMA_BEARER_TOKEN","MAGMA_TOKEN_CACHE_FILE","MAGMA_TOKEN_KEY","MAGMA_LOGIN_PATH","MAGMA_VOLCANO_PATH","MAGMA_EARTHQUAKE_PATH","MAGMA_LANDSLIDE_PATH","MAGMA_LOCATION_PATH","DATABASE_URL","NEXT_PUBLIC_APP_URL","AUTH_SESSION_SECRET","USER_EMAIL","USER_PASSWORD","ADMIN_EMAIL","ADMIN_PASSWORD","MARSHAL_EMAIL","MARSHAL_PASSWORD","OTORITAS_EMAIL","OTORITAS_PASSWORD","ZONING_SERVERLESS","ZONING_MAX_NEW_CALLS","OVERPASS_TIMEOUT_MS","SRAWUNG_DATA_DIR","SRAWUNG_HASIL_DIR","CORRIDOR_KM","CLOUD_DATABASE_URL (optional cloud sync; documented README:61, panduan-admin.md:69)","optional flags not in template: SYNC_TARGET_DATABASE_URL, SRAWUNG_ANALYSIS_GATE, SYNC_SKIP_PDF, SRAWUNG_WORKER, SRAWUNG_TEST_SYNC, SRAWUNG_SKIP_REF, SRAWUNG_SCHEMA_ON_REQUEST, SRAWUNG_LOCAL_DIR, PUBLIC_SITE_URL, NEXT_PUBLIC_IS_WEB, MCA_DEBUG, MAGMA_WMS_ENABLED (all optional: checked with !== / || default / ?.trim() guards, e.g. src/lib/local-dir.ts:13, src/app/api/wms/route.ts:26, src/lib/pg-config.ts:66, scripts/sync_app.ts:29)"], "template": ".env.example (README.md:148 cp .env.example .env.local)"}]},
+  "magma_used_in_code": {"found": true, "evidence": ["src/lib/magma-client.ts:32 MIN_LOGIN_INTERVAL_MS (MAGMA login guard)", "src/lib/route-zoning.ts:571 my-location polling delay 3000 ms", ".env.example:16-30 MAGMA_* vars"]},
+  "direct_runtime_deps": {"count": 20, "manifests": ["package.json:28-49 dependencies (11 @turf/*, lucide-react, maplibre-gl, next, pdf-lib, pg, qrcode, react, react-dom, zod)"]},
+  "component_list": {"path": "README.md:176-191", "entries_complete": 0, "coverage_pct": 0, "fields_present": ["name", "version", "licence"], "note": "Table columns are Komponen | Versi | Lisensi only; no source (registry/URL) for any entry."},
+  "documented_commands": [
+    {"doc": "README.md:143", "command_or_path": "MULAI_SRAWUNG.cmd / BERHENTI_SRAWUNG.cmd", "matches_source": true, "evidence": "both files at repo root (ls)"},
+    {"doc": "README.md:147", "command_or_path": "npm install", "matches_source": true, "evidence": "package.json exists"},
+    {"doc": "README.md:148", "command_or_path": "cp .env.example .env.local", "matches_source": true, "evidence": ".env.example exists"},
+    {"doc": "README.md:149", "command_or_path": "npm run build / npm start / npm run dev", "matches_source": true, "evidence": "package.json:8-10"},
+    {"doc": "README.md:151", "command_or_path": "npm run sync:data, db:schema, sync:app, test:audit, test:mode, test:qr", "matches_source": true, "evidence": "package.json:15-23; scripts/sync_data.ts, db_schema.ts, sync_app.ts, tests/audit.test.ts, api-mode.test.ts, qr.test.ts exist"},
+    {"doc": "docs/metodologi.md:115", "command_or_path": "npm run test:mca", "matches_source": true, "evidence": "package.json:25; tests/mca.test.ts exists"},
+    {"doc": "README.md:118, docs/metodologi.md:47", "command_or_path": "src/config/audit-sim.json", "matches_source": true, "evidence": "file exists"},
+    {"doc": "README.md:44", "command_or_path": "src/config/sop-eo.json", "matches_source": true, "evidence": "file exists"},
+    {"doc": "docs/metodologi.md:71", "command_or_path": "src/config/mca.json, src/lib/mca-core.ts, src/lib/mca.ts", "matches_source": true, "evidence": "files exist"},
+    {"doc": "README.md:156", "command_or_path": "env DATABASE_URL, AUTH_SESSION_SECRET, NEXT_PUBLIC_APP_URL", "matches_source": true, "evidence": "src/lib/storage.ts:37, src/lib/auth.ts:30, .env.example NEXT_PUBLIC_APP_URL"},
+    {"doc": "docs/panduan-admin.md:69", "command_or_path": "CLOUD_DATABASE_URL", "matches_source": true, "evidence": "src/lib/two-way-sync.ts:153"},
+    {"doc": "README.md:126", "command_or_path": "GET /api/routes/<id>/export?format=audit_csv|audit_geojson", "matches_source": true, "evidence": "src/app/api/routes/[id]/export/route.ts:40,129-130 (401 at :43)"},
+    {"doc": "docs/panduan-eo.md:8,27; README.md:48", "command_or_path": "/login, /simulasi, /e/<slug>, /admin", "matches_source": true, "evidence": "src/app/login/page.tsx, src/app/simulasi/page.tsx, src/app/e/[slug]/page.tsx, src/app/admin/page.tsx"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:179-188", "kind": "version", "claim": "Next.js 16.5, React 19.1, MapLibre 5.6, Turf 7.x, pdf-lib 1.17, pg 8.16, Zod 4.6, qrcode 1.5, lucide 0.511, Tailwind 4.1", "matches_source": true, "evidence": "package.json:29-48, 51,60 all ranges satisfied"},
+    {"doc": "README.md:143, docs/panduan-admin.md:3", "kind": "port", "claim": "localhost:3000", "matches_source": true, "evidence": "next start default; BERHENTI_SRAWUNG.cmd:5 port 3000"},
+    {"doc": "README.md:71-72, docs/panduan-admin.md:68", "kind": "port", "claim": "Supabase 5432 sync / 6543 Vercel", "matches_source": true, "evidence": "src/lib/vercel-cli.ts:12,49"},
+    {"doc": "README.md:100-107", "kind": "count", "claim": "SANTAI/SIAGA intervals, ~8 req/h (192/day) and ~72 req/h", "matches_source": true, "evidence": "src/lib/api-mode-core.ts:36-37 (3600/3600x2/1800/3600/1800 -> 8/h; 300/300x2/300/900/180 -> 72/h)"},
+    {"doc": "README.md:109,111", "kind": "other", "claim": "window 24h before/after; interval 60 s..24 h", "matches_source": true, "evidence": "src/lib/api-mode-core.ts:19-20,39"},
+    {"doc": "README.md:133", "kind": "other", "claim": "login 1x/hour, my-location delay 3 s, cooldown 30 min", "matches_source": true, "evidence": "src/lib/magma-client.ts:32, src/lib/route-zoning.ts:571, src/lib/magma-offline.ts:30"},
+    {"doc": "README.md:131", "kind": "other", "claim": "token encrypted AES-256-GCM", "matches_source": true, "evidence": "src/lib/token-crypto.ts:20"},
+    {"doc": "README.md:163", "kind": "other", "claim": "admin API returns 404 for non-admin", "matches_source": true, "evidence": "src/app/api/admin/api-mode/route.ts:18, admin/magma/route.ts:16"},
+    {"doc": "README.md:205", "kind": "status", "claim": "PVMBG WMS not used", "matches_source": true, "evidence": "src/app/api/wms/route.ts:26 disabled unless MAGMA_WMS_ENABLED=true"},
+    {"doc": "docs/metodologi.md:38-41", "kind": "count", "claim": "volcanoes <=30 km, max 3; radius L2 3, L3 7, L4 15 km", "matches_source": true, "evidence": "src/config/audit-sim.json radiusGunungRelevanKm 30, radiusAsumsiKm; src/lib/audit-points.ts:228 .slice(0,3)"},
+    {"doc": "docs/metodologi.md:34", "kind": "other", "claim": "factor 1.4, walk 4 km/h, vehicle 25 km/h", "matches_source": true, "evidence": "src/config/audit-sim.json"},
+    {"doc": "docs/metodologi.md:93,95-107", "kind": "other", "claim": "Monte Carlo 500, +-20%, pairwise matrix", "matches_source": true, "evidence": "src/config/mca.json sensitivity, pairwise identical"},
+    {"doc": "README.md:9-20 / 153-157", "kind": "platform", "claim": "Vercel + Supabase", "matches_source": true, "evidence": "vercel.json; all docs agree"},
+    {"doc": "docs/panduan-admin.md:54", "kind": "structure", "claim": ".local-data/api_usage.json", "matches_source": true, "evidence": "src/lib/api-usage.ts:2,10 (runtime file, gitignored by design)"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name, :31 problem, :37-49 feature table"},
+    "D2": {"result": "no", "evidence": "Single runtime part. README.md:142-151 npm install / cp .env.example / npm run build && npm start (Next.js stack named :55-79; Node.js named in MULAI_SRAWUNG.cmd launcher described :143)"},
+    "D3": {"result": "no", "evidence": "README.md:148 points to .env.example, which lists every required var read in code (MAGMA_*, DATABASE_URL, AUTH_SESSION_SECRET, role accounts...). Vars not in template are optional flags with defaults; CLOUD_DATABASE_URL is optional and documented in docs/panduan-admin.md:69"},
+    "D4": {"result": "no", "evidence": "README.md:65-69 diagram (server-side MAGMA v2 + my-location), :99-112 endpoints and polling, :133 login guard, :162 server-only calls; docs/metodologi.md:5 my-location endpoint"},
+    "D5": {"result": "no", "evidence": "README.md:55-79 stack (Next.js, Supabase PostGIS, Vercel, OSM) with mermaid connections"},
+    "D6": {"result": "yes", "evidence": "README.md:176-191 component table has only Komponen | Versi | Lisensi; the source field is missing for the whole list (0 of 20 direct runtime deps in package.json:28-49 have all four fields, 0%)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All documented commands, scripts, files and env vars exist (see documented_commands)"},
+    "D9": {"result": "no", "evidence": "README.md:136 'npm audit: found 0 vulnerabilities (13 Des 2026)'; :167"},
+    "D10": {"result": "no", "evidence": "All claims_checked match (versions, ports, intervals/counts, platform, status)"},
+    "D11": {"result": "no", "evidence": "All 36 relative links in README.md and docs/*.md resolve (scripted check + read); no TODO/TBD/placeholder in reader-facing text ('[YOUR-DATABASE-PASSWORD]' at README.md:155 is Supabase's own text that the app ignores, not a team placeholder)"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:56-76 mermaid flowchart: Laptop app, DATA, .env.local, MAGMA, OSM, Supabase, Vercel, users, with labelled arrows; plus sequence diagram :82-96"},
+    "Q2": {"result": "no", "evidence": "Only one own endpoint documented (README.md:126 GET /api/routes/<id>/export?format=...) out of 42 route.ts files under src/app/api; no API reference/OpenAPI"},
+    "Q3": {"result": "yes", "evidence": "README.md:153-157 Vercel + Supabase deploy steps: create Supabase project, schema/sync from /admin, Vercel env DATABASE_URL (6543), AUTH_SESSION_SECRET, role accounts, NEXT_PUBLIC_APP_URL, push to main auto-deploy; vercel.json buildCommand"},
+    "Q4": {"result": "yes", "evidence": "docs/panduan-eo.md:7-37 step-by-step: login, create event + upload GPX, 5 workspace steps (Rute, Fasilitas, Analisis, Rilis, Monitor), Simulasi, with screenshots; docs/panduan-admin.md:47-80"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "No folder/file structure map; README.md:79 lists only 5 core files ('Kode inti'). Developer note exists (README.md:151 test scripts) but the structure map half is missing"},
+    "Q7": {"result": "yes", "evidence": "README.md:199-206 Keterbatasan: e.g. :204 A4 map on Vercel takes 10-24 s when tiles uncached; :206 credentials expire 14 Dec, app falls back to cache/snapshot; docs/metodologi.md:117"}
+  },
+  "unlisted": ["README.md:189-191 lists offline tools (RustGIS, GDAL) not in any manifest; harmless", "docs/img/02_cara_kerja.png and 04_login.png exist but are not referenced"],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": ["DOC-OUTSIDE-REPO: only the demo URL (README.md:5) and magma.esdm.go.id links (README.md:7, docs/panduan-eo.md:40); not followed, no docs depend on them.", "AI-assistant files: AGENTS.md is gitignored (.gitignore:30), not present; none read."]
+}

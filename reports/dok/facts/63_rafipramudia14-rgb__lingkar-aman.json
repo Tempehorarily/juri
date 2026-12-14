@@ -1,0 +1,81 @@
+{
+  "team": "Kiyotaka",
+  "folder": "63_rafipramudia14-rgb__lingkar-aman",
+  "row_original": 63,
+  "live_row": 62,
+  "commit": "4440f58 2026-12-13 21:54:18 +0700",
+  "parts": [
+    {"path": "backend/ + frontend/ (Flask serves the static frontend; one Docker image)", "stack": "Python 3.12 Flask/gunicorn + vanilla JS Leaflet (CDN)", "role": "fullstack", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 94},
+    {"path": "docs/DEMO.md", "kind": "md", "lines_or_pages": 27},
+    {"path": "docs/img/1-banner.jpg", "kind": "image", "lines_or_pages": 1},
+    {"path": "docs/img/2-cek-tempat.jpg", "kind": "image", "lines_or_pages": 1},
+    {"path": "docs/img/3-alarm-simulasi.jpg", "kind": "image", "lines_or_pages": 1},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 10}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 5, "target_kind": "web"},
+    {"file": "docs/DEMO.md", "line": 3, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [{"part": "backend", "names": ["MAGMA_MODE (default mock)", "MAGMA_BASE_URL (default vsi.esdm.go.id/data)", "MAGMA_APP_ID (required for live, no default; magma_client.py:108)", "MAGMA_SECRET_KEY (required for live, no default; magma_client.py:109)", "CACHE_TTL_SECONDS (default)", "STALE_AFTER_SECONDS (default)", "TRUST_PROXY (optional)", "HOST (default)", "PORT (default 8080)"], "template": ".env.example (README.md:49 points to it)"}]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/magma_client.py:56 base URL vsi.esdm.go.id/data", "backend/magma_client.py:114 /api/login/stakeholder", "backend/magma_client.py:180 /api/v2/volcano/list", "backend/magma_client.py:201 /api/v2/volcano/var/{code}", "backend/magma_client.py:228 /api/public/geohazard/my-location", "frontend/app.js:5 WMS"]},
+  "direct_runtime_deps": {"count": 2, "manifests": ["requirements.txt: flask==3.1.3, gunicorn==23.0.0 (Leaflet 1.9.4 loaded from unpkg CDN in frontend/index.html:138, no manifest)"]},
+  "component_list": {"path": "README.md:71-79", "entries_complete": 0, "coverage_pct": 0, "fields_present": ["name", "version", "licence"]},
+  "documented_commands": [
+    {"doc": "README.md:48", "command_or_path": "pip install -r requirements.txt", "matches_source": true, "evidence": "requirements.txt exists at root"},
+    {"doc": "README.md:49", "command_or_path": "cp .env.example .env; vars MAGMA_BASE_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY, MAGMA_MODE", "matches_source": true, "evidence": ".env.example exists; vars read at magma_client.py:55,56,108,109"},
+    {"doc": "README.md:50", "command_or_path": "python backend/app.py", "matches_source": true, "evidence": "backend/app.py exists with __main__ block at :195"},
+    {"doc": "README.md:56-57", "command_or_path": "docker build -t lingkar-aman . ; docker run -p 8080:8080 --env-file .env lingkar-aman", "matches_source": true, "evidence": "Dockerfile at root, EXPOSE 8080"},
+    {"doc": "README.md:7", "command_or_path": "docs/DEMO.md", "matches_source": true, "evidence": "file exists"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:74", "kind": "version", "claim": "Python 3.12", "matches_source": true, "evidence": "Dockerfile:1 python:3.12-slim"},
+    {"doc": "README.md:75", "kind": "version", "claim": "Flask 3.1.3", "matches_source": true, "evidence": "requirements.txt:1 flask==3.1.3"},
+    {"doc": "README.md:76", "kind": "version", "claim": "Gunicorn 23.0.0", "matches_source": true, "evidence": "requirements.txt:2 gunicorn==23.0.0"},
+    {"doc": "README.md:77", "kind": "version", "claim": "Leaflet 1.9.4", "matches_source": true, "evidence": "frontend/index.html:8,138 leaflet@1.9.4"},
+    {"doc": "README.md:50,57", "kind": "port", "claim": "8080", "matches_source": true, "evidence": "backend/app.py:197 PORT default 8080; Dockerfile:24 -b 0.0.0.0:8080"},
+    {"doc": "README.md:29-32", "kind": "endpoint", "claim": "MAGMA endpoints used (login 1x/hour, list cache 5 min, var cache 30 min, my-location cache 1h)", "matches_source": true, "evidence": "magma_client.py:106 3600s login limit, :57 ttl 300, :197 max(ttl,1800), :221 3600"},
+    {"doc": "README.md:33", "kind": "other", "claim": "WMS KRB layer from zoom 9", "matches_source": true, "evidence": "frontend/app.js:16-17 layers pmbgi:KRB_GA_2023_KSP, minZoom 9"},
+    {"doc": "README.md:38-43", "kind": "structure", "claim": "backend/app.py, backend/magma_client.py, frontend/{index.html,style.css,app.js,alarm.js,hero.js,content.js}, Dockerfile", "matches_source": true, "evidence": "all present in file tree"},
+    {"doc": "README.md:42", "kind": "count", "claim": "gunicorn 1 worker", "matches_source": true, "evidence": "Dockerfile:24 -w 1"},
+    {"doc": "README.md:68", "kind": "count", "claim": "60 requests/minute per IP, CSP, nosniff, only listed static files", "matches_source": true, "evidence": "backend/app.py:42,61-68,190"},
+    {"doc": "README.md:61", "kind": "platform", "claim": "Azure Container Apps", "matches_source": true, "evidence": "no deploy config in repo; app.py:35 comment on Azure ingress; DEMO.md:3 URL on azurecontainerapps.io; no doc contradicts"},
+    {"doc": "README.md:35", "kind": "status", "claim": "data older than 6 hours flagged", "matches_source": true, "evidence": "magma_client.py:58 STALE_AFTER default 6*3600; frontend/app.js:60 stale-banner"},
+    {"doc": "README.md:19-21", "kind": "status", "claim": "alarm at Siaga/Awas in KRB with SIMULASI test, 112/115, WhatsApp/SMS, route away via OSM, tas siaga stored on device", "matches_source": true, "evidence": "app.py:152 level>=3; index.html:52,84-88,119; app.js:304,308,374-390"},
+    {"doc": "README.md:52", "kind": "status", "claim": "mock mode without credentials, label 'Mode contoh'", "matches_source": true, "evidence": "magma_client.py:55 default mock; index.html:22 demo-banner"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name, :12-13 problem, :15-22 features"},
+    "D2": {"result": "no", "evidence": "Single runtime part: README.md:46-58 pip install, python backend/app.py, docker build/run; Python 3.12 named README.md:74, Docker"},
+    "D3": {"result": "no", "evidence": "Required live vars MAGMA_APP_ID/MAGMA_SECRET_KEY (magma_client.py:108-109) and MAGMA_MODE/MAGMA_BASE_URL named at README.md:49 and listed in .env.example; others have defaults"},
+    "D4": {"result": "no", "evidence": "README.md:24-35 endpoint table and purpose; README.md:29,67 server-side login/token flow, browser never calls token APIs"},
+    "D5": {"result": "no", "evidence": "README.md:38-42 Flask backend + MAGMA client + static frontend + Docker/gunicorn; :61 Azure Container Apps; :67 browser -> own server -> MAGMA"},
+    "D6": {"result": "yes", "evidence": "README.md:71-79 component table has Komponen/Versi/Lisensi but no source column (registry or URL); 0 of 2 direct runtime deps (requirements.txt flask, gunicorn) complete = 0%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All documented commands/files/vars exist (see documented_commands)"},
+    "D9": {"result": "no", "evidence": "README.md:69 pip-audit (13 Des 2026): no known vulnerabilities"},
+    "D10": {"result": "no", "evidence": "All 14 checked claims (versions, port, structure, caches, platform, statuses) match source; see claims_checked"},
+    "D11": {"result": "no", "evidence": "No placeholders/TODO in README.md or docs/DEMO.md; relative refs docs/DEMO.md and img/1..3 jpg all exist"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "No diagram; docs/img/*.jpg are UI screenshots (opened 2-cek-tempat.jpg); README.md:38-43 is a file map, not a component diagram"},
+    "Q2": {"result": "no", "evidence": "Own routes /api/volcanoes, /api/location, /api/report/<code> (app.py:94,118,166) not documented; README.md:27-33 table covers MAGMA endpoints only"},
+    "Q3": {"result": "yes", "evidence": "README.md:42 Dockerfile is production image (gunicorn); README.md:54-58 docker build/run commands; README.md:60-63 Azure Container Apps with secrets, alternative VPS with Docker/Podman behind Caddy/Nginx"},
+    "Q4": {"result": "yes", "evidence": "docs/DEMO.md:5-27 step-by-step flow for banner, cek tempat, alarm, darurat/bersiap with captioned screenshots docs/img/1-banner.jpg, 2-cek-tempat.jpg, 3-alarm-simulasi.jpg"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "README.md:37-43 structure map present, but no developer note (no tests/lint, how to add a feature, or conventions)"},
+    "Q7": {"result": "no", "evidence": "No limitations/known-issues/troubleshooting section; README.md:91-94 is a roadmap only"}
+  },
+  "unlisted": [
+    ".env.example:4-5 lists MAGMA_LOGIN_PATH and MAGMA_VOLCANO_PATH, which no code reads (grep of backend/ frontend/)"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "README.md:88-89 AI-assistant disclosure present (D7 held, not scored).",
+    "No CLAUDE.md or AI-assistant files in repo (.claude gitignored).",
+    "Implementasi facts used only as a map of parts."
+  ]
+}

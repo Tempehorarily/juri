@@ -1,0 +1,130 @@
+{
+  "team": "polines ijin tampil",
+  "folder": "58_gazfath12__tim-polines-ijin-tampil",
+  "row_original": 58,
+  "live_row": 57,
+  "commit": "45a3560 2026-12-13 22:47:39 +0700",
+  "parts": [
+    {"path": "apps/api", "stack": "Express 5 + TypeScript (Node)", "role": "backend", "runtime": true},
+    {"path": "apps/worker", "stack": "Cloudflare Worker (wrangler) + TypeScript", "role": "other", "runtime": true},
+    {"path": "apps/web", "stack": "Next.js 16 + React 19 + Tailwind + Leaflet", "role": "frontend", "runtime": true},
+    {"path": "apps/android-widget", "stack": "Kotlin AppWidgetProvider (no Gradle files)", "role": "mobile", "runtime": true},
+    {"path": "supabase/migrations", "stack": "PostgreSQL/PostGIS SQL migrations", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 106},
+    {"path": "apps/android-widget/README.md", "kind": "readme", "lines_or_pages": 14},
+    {"path": "apps/web/README.md", "kind": "readme", "lines_or_pages": 36, "note": "unmodified create-next-app template README: not team docs"},
+    {"path": "docs/ARCHITECTURE.md", "kind": "md", "lines_or_pages": 57},
+    {"path": "docs/API_CONTRACT.md", "kind": "md", "lines_or_pages": 697},
+    {"path": "docs/BACKEND_PATTERNS.md", "kind": "md", "lines_or_pages": 76},
+    {"path": "docs/DECISIONS.md", "kind": "md", "lines_or_pages": 99, "note": "ADR log; superseded ADRs labelled as historical"},
+    {"path": "docs/DEPENDENCIES.md", "kind": "md", "lines_or_pages": 73},
+    {"path": "docs/FEATURES.md", "kind": "md", "lines_or_pages": 114, "note": "feature registry with acceptance criteria (spec)"},
+    {"path": "docs/MAGMA_API.md", "kind": "md", "lines_or_pages": 187},
+    {"path": "docs/SECURITY_AUDIT.md", "kind": "md", "lines_or_pages": 49, "note": "audit template, all results TODO"},
+    {"path": "docs/TEAM_PLAYBOOK.md", "kind": "md", "lines_or_pages": 63},
+    {"path": "docs/UI_UX.md", "kind": "md", "lines_or_pages": 100},
+    {"path": "docs/GLOSSARY.md", "kind": "md", "lines_or_pages": 32},
+    {"path": "docs/AI_USAGE.md", "kind": "md", "lines_or_pages": 25},
+    {"path": "docs/ASSETS.md", "kind": "md", "lines_or_pages": 25},
+    {"path": "docs/PANITIA_QA.md", "kind": "md", "lines_or_pages": 18},
+    {"path": "docs/WEB_PUSH_VAPID.md", "kind": "md", "lines_or_pages": 71, "note": "labelled specification (design spec) -> plan, not checked for D10/D11"},
+    {"path": "docs/fitur-tambahan.md", "kind": "md", "lines_or_pages": 74, "note": "change request (design spec) -> plan, not checked for D10/D11"},
+    {"path": "PRD.md", "kind": "md", "lines_or_pages": 351, "note": "PRD v2.0 -> plan, not checked for D10/D11"},
+    {"path": "references/PHANDU_PRD_v1_0.md", "kind": "md", "lines_or_pages": 1396, "note": "old PRD -> plan"},
+    {"path": "references/MAGMA_API_Summary.md", "kind": "md", "lines_or_pages": 367, "note": "copy/summary of MAGMA API reference: not team docs"},
+    {"path": "SETUP_AGENT.md", "kind": "md", "lines_or_pages": 83, "note": "'Setup Vibe Coding': AI-agent rules integration + agent prompt order; treated as AI-assistant file, not documentation (it also describes the abandoned Laravel/Redis stack)"},
+    {"path": "docs/AGENT_WORKFLOW.md", "kind": "md", "lines_or_pages": 129, "note": "AI agent prompt workflow P0-P9: AI-assistant file, not documentation"},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 24},
+    {"path": "apps/api/.env.example", "kind": "other", "lines_or_pages": 16},
+    {"path": "apps/worker/.dev.vars.example", "kind": "other", "lines_or_pages": 11}
+  ],
+  "outside_links": [
+    {"file": "docs/TEAM_PLAYBOOK.md", "line": 5, "target_kind": "web", "note": "Trello board"},
+    {"file": "README.md", "line": 89, "target_kind": "web", "note": "live app URL / API health (app links, not docs)"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "apps/api", "names": ["JWT_SECRET (required)", "NIK_ENCRYPTION_KEY (required)", "NIK_HASH_PEPPER (required)", "SUPABASE_URL (required)", "SUPABASE_SERVICE_ROLE_KEY (required)", "NODE_ENV/PORT/FRONTEND_URL/JWT_EXPIRES_IN (defaults)"], "template": ".env.example:1-10 and apps/api/.env.example; README.md:41 cp .env.example apps/api/.env; source apps/api/src/config/env.ts:4-20"},
+    {"part": "apps/worker", "names": ["MAGMA_MODE", "MAGMA_API_BASE_URL", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_TOKEN", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "MAGMA_CACHE (KV binding in wrangler.toml)"], "template": "apps/worker/.dev.vars.example:3-11; README.md:42 cp; apps/worker/wrangler.toml:14-21; source apps/worker/src/types.ts"},
+    {"part": "apps/web", "names": ["NEXT_PUBLIC_API_URL (default https://phandu.talularp.my.id, api.ts:25-27)", "NEXT_PUBLIC_VAPID_PUBLIC_KEY (default empty, push.ts:8)"], "template": ".env.example:22-24 lists NEXT_PUBLIC_API_BASE_URL (not read by code) and NEXT_PUBLIC_VAPID_PUBLIC_KEY; README.md:43 cp .env.example apps/web/.env.local"},
+    {"part": "apps/android-widget", "names": [], "template": ""}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["apps/worker/src/magmaClient.ts (MAGMA client)", "apps/worker/wrangler.toml:16 MAGMA_API_BASE_URL https://vsi.esdm.go.id/data", "scripts/magma-login.sh:13"]},
+  "direct_runtime_deps": {"count": 17, "manifests": [
+    "apps/web/package.json dependencies: leaflet, next, react, react-dom, zod (5)",
+    "apps/api/package.json dependencies: @supabase/supabase-js, bcryptjs, cors, dotenv, express, express-rate-limit, helmet, jsonwebtoken, pino, pino-http, zod (11)",
+    "apps/worker/package.json dependencies: @supabase/supabase-js (1)"
+  ]},
+  "component_list": {"path": "docs/DEPENDENCIES.md", "entries_complete": 16, "coverage_pct": 94, "fields_present": ["name", "version", "source (GitHub URL)", "licence"], "note": "all runtime deps complete except leaflet (version 'TODO (belum ditambahkan)', DEPENDENCIES.md:14). Versions checked vs manifest ranges: next 16.5.1, react 19.3.1, zod 4.6.7, express 5.3.0, bcryptjs 3.0.3, jsonwebtoken 9.0.3, supabase-js 2.120.0, helmet 9.0.0, express-rate-limit 8.7.6, cors 2.8.6, dotenv 18.0.10, pino 10.4.0, pino-http 11.0.0 all satisfy."},
+  "documented_commands": [
+    {"doc": "README.md:41", "command_or_path": "cp .env.example apps/api/.env", "matches_source": true, "evidence": ".env.example exists"},
+    {"doc": "README.md:42", "command_or_path": "cp apps/worker/.dev.vars.example apps/worker/.dev.vars", "matches_source": true, "evidence": "apps/worker/.dev.vars.example exists"},
+    {"doc": "README.md:43", "command_or_path": "cp .env.example apps/web/.env.local (sets NEXT_PUBLIC_API_BASE_URL, .env.example:23)", "matches_source": false, "evidence": "file exists, but the web env var it sets, NEXT_PUBLIC_API_BASE_URL, is read nowhere; web code reads NEXT_PUBLIC_API_URL (apps/web/src/lib/api.ts:26, push.ts:6), so the documented local setup silently points the frontend at the production API"},
+    {"doc": "README.md:46", "command_or_path": "pnpm install", "matches_source": true, "evidence": "pnpm-workspace.yaml (apps/api, apps/worker)"},
+    {"doc": "README.md:49", "command_or_path": "pnpm api:dev", "matches_source": true, "evidence": "package.json scripts api:dev"},
+    {"doc": "README.md:52", "command_or_path": "pnpm worker:dev", "matches_source": true, "evidence": "package.json scripts worker:dev -> apps/worker dev (wrangler dev)"},
+    {"doc": "README.md:55", "command_or_path": "cd apps/web && npm install && npm run dev", "matches_source": true, "evidence": "apps/web/package.json scripts dev"},
+    {"doc": "README.md:59", "command_or_path": "scripts/magma-login.sh", "matches_source": true, "evidence": "scripts/magma-login.sh exists, writes apps/worker/.dev.vars as MAGMA_API.md:48 says"},
+    {"doc": "docs/MAGMA_API.md:91", "command_or_path": "scripts/inject-volcanoes.sh", "matches_source": true, "evidence": "scripts/inject-volcanoes.sh exists"},
+    {"doc": "apps/android-widget/README.md:7", "command_or_path": "open apps/android-widget in Android Studio, or new project + copy app/src/main/", "matches_source": true, "evidence": "folder and app/src/main exist; no Gradle files (see unlisted), alternative path given"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:27", "kind": "status", "claim": "apps/web role includes Rive/Lottie (animated mascot)", "matches_source": false, "evidence": "no lottie/rive dependency in apps/web/package.json and no Rive/Lottie use in apps/web/src (grep empty); DEPENDENCIES.md:15 itself says 'belum ditambahkan'"},
+    {"doc": "docs/DEPENDENCIES.md:14", "kind": "status", "claim": "leaflet version 'TODO (belum ditambahkan)' = not yet added", "matches_source": false, "evidence": "apps/web/package.json dependencies leaflet ^1.9.4; used in apps/web/src/components/SatelliteMapClient.tsx:3"},
+    {"doc": "docs/TEAM_PLAYBOOK.md:61", "kind": "other", "claim": "Only apps/api calls vsi.esdm.go.id", "matches_source": false, "evidence": "contradicts docs/ARCHITECTURE.md:20 (only apps/worker) and code: MAGMA calls are in apps/worker/src/magmaClient.ts; apps/api has none"},
+    {"doc": "docs/MAGMA_API.md:31-32", "kind": "other", "claim": "MAGMA_APP_ID + MAGMA_SECRET_KEY stored only in apps/api/.env", "matches_source": false, "evidence": "worker reads them (apps/worker/src/types.ts:5-6; apps/worker/.dev.vars.example:5-6); apps/api/src/config/env.ts has no MAGMA vars"},
+    {"doc": "docs/MAGMA_API.md:7", "kind": "other", "claim": "env var MAGMA_BASE_URL (see .env.example)", "matches_source": false, "evidence": ".env.example:15 and code use MAGMA_API_BASE_URL (apps/worker/src/types.ts:4)"},
+    {"doc": "docs/MAGMA_API.md:78-130", "kind": "structure", "claim": "fixture files volcanoes-active.json, volcano-levels.json, highlights.json, reports.json, earthquakes.json, recommendation.json ...", "matches_source": false, "evidence": "apps/worker/fixtures has only earthquake-latest, var-latest, ven-latest, volcano-status-date, zone-lookup .json"},
+    {"doc": "docs/ARCHITECTURE.md:25-46", "kind": "structure", "claim": "folder map (apps/api/src config, middlewares, modules, utils; worker src + wrangler.toml; scripts; references)", "matches_source": true, "evidence": "all listed files/folders exist (env.ts, supabase.ts, auth/rateLimit/errorHandler, crypto.ts, evacuationMath.ts, magmaClient, stageMapper, ttsScript, deadManSweep, wrangler.toml)"},
+    {"doc": "docs/API_CONTRACT.md:669-686", "kind": "endpoint", "claim": "14 endpoints table", "matches_source": true, "evidence": "apps/api/src/app.ts:39 /health; modules/index.ts mounts; each *.routes.ts defines the listed method/path"},
+    {"doc": "docs/API_CONTRACT.md:6", "kind": "port", "claim": "local base http://localhost:4000", "matches_source": true, "evidence": "apps/api/src/config/env.ts:8 default 4000"},
+    {"doc": "docs/API_CONTRACT.md:90-93", "kind": "other", "claim": "rate limits 120/min API, 10/min auth", "matches_source": true, "evidence": "apps/api/src/middlewares/rateLimit.ts:5-6,14-15"},
+    {"doc": "docs/API_CONTRACT.md:99-100", "kind": "other", "claim": "CORS methods GET, POST, PATCH, OPTIONS", "matches_source": true, "evidence": "apps/api/src/app.ts:23"},
+    {"doc": "README.md:29 / wrangler.toml", "kind": "other", "claim": "worker cron * * * * * with KV MAGMA_CACHE", "matches_source": true, "evidence": "apps/worker/wrangler.toml:7,11"},
+    {"doc": "docs/DEPENDENCIES.md:10-31", "kind": "version", "claim": "component versions", "matches_source": true, "evidence": "all satisfy manifest ranges (see component_list note)"},
+    {"doc": "README.md / docs", "kind": "platform", "claim": "hosting: Cloudflare Worker for worker; Supabase DB; no hosting named for api/web beyond live URLs", "matches_source": true, "evidence": "wrangler.toml; apps/api has Dockerfile+docker-compose and vercel.json but no doc names the api host, so no contradiction"}
+  ],
+  "unfinished": [
+    {"doc": "docs/DEPENDENCIES.md:62", "kind": "placeholder", "text": "gitleaks | TODO (version)"},
+    {"doc": "docs/DEPENDENCIES.md:14-15", "kind": "placeholder", "text": "leaflet / lottie-rive version 'TODO (belum ditambahkan)'"},
+    {"doc": "docs/SECURITY_AUDIT.md:12-13,49", "kind": "placeholder", "text": "review rows and findings table all TODO (rows 9-11 are the scan results, counted under D9 only)"},
+    {"doc": "docs/AI_USAGE.md:19", "kind": "placeholder", "text": "Claude/Codex/Cursor/Copilot | TODO | ... | TODO (D7 content, held)"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-6 name PHANDU + problem (disaster preparedness/evacuation companion for volcano/earthquake/tsunami using MAGMA data); README.md:13-19 five main features"},
+    "D2": {"result": "no", "evidence": "README.md:36-56: tools named (node, pnpm, git) with install and run commands for apps/api (pnpm install, pnpm api:dev), apps/worker (pnpm worker:dev), apps/web (npm install && npm run dev); apps/android-widget/README.md:7-9 Android Studio open + Run (or copy into a new project)"},
+    "D3": {"result": "no", "evidence": "api required vars (env.ts:10-19) all in .env.example:5-10, README.md:41 says copy it; worker vars in apps/worker/.dev.vars.example:3-11, README.md:42; web vars have defaults (api.ts:26-27, push.ts:8)"},
+    "D4": {"result": "no", "evidence": "docs/MAGMA_API.md:24-48 (only apps/worker calls MAGMA, login/token in KV), :71-162 endpoints used and polling plan; docs/ARCHITECTURE.md:9-21; README.md:29"},
+    "D5": {"result": "no", "evidence": "README.md:23-30 stack table per part; docs/ARCHITECTURE.md:9-21 topology web -> api -> Supabase, worker -> MAGMA/Supabase"},
+    "D6": {"result": "no", "evidence": "docs/DEPENDENCIES.md:8-31 name/version/source URL/licence; 16 of 17 direct runtime deps complete (94%); only leaflet lacks a version"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "yes", "evidence": "README.md:43 tells the reader to copy .env.example to apps/web/.env.local, which sets NEXT_PUBLIC_API_BASE_URL (.env.example:23); no code reads that name (grep empty) - the web reads NEXT_PUBLIC_API_URL (apps/web/src/lib/api.ts:26, apps/web/src/lib/push.ts:6). Borderline: template env name mismatch"},
+    "D9": {"result": "yes", "evidence": "docs/SECURITY_AUDIT.md:9-11 pnpm audit / gitleaks results are TODO; no scan result anywhere in team docs (grep audit/osv/snyk/vulnerab)"},
+    "D10": {"result": "yes", "evidence": "README.md:27 says the frontend uses Rive/Lottie, but apps/web/package.json has no lottie/rive dependency and apps/web/src never uses it; docs/DEPENDENCIES.md:14 says leaflet 'belum ditambahkan' while apps/web/package.json has leaflet ^1.9.4 (used in SatelliteMapClient.tsx:3); docs/TEAM_PLAYBOOK.md:61 'only apps/api calls vsi.esdm.go.id' contradicts docs/ARCHITECTURE.md:20 and the code (apps/worker/src/magmaClient.ts)"},
+    "D11": {"result": "yes", "evidence": "docs/DEPENDENCIES.md:62 'gitleaks | TODO'; docs/DEPENDENCIES.md:14-15 version 'TODO'; docs/SECURITY_AUDIT.md:12-13,49 TODO rows (non-scan). All relative links in README/docs resolve (checked by script)"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "docs/ARCHITECTURE.md:9-18 ASCII diagram: PWA -> Express API -> Supabase, Worker -> Supabase, Worker -> MAGMA, AI simplifier (5 components, arrows)"},
+    "Q2": {"result": "yes", "evidence": "docs/API_CONTRACT.md:106-652 method/path per own endpoint with request/response examples; summary table :669-686; matches route files"},
+    "Q3": {"result": "no", "evidence": "no deploy guide: Dockerfile/docker-compose.yml/vercel.json/wrangler deploy exist but no doc gives deploy steps; .env.example:13 one-line comment on wrangler secret put is not a guide; apps/web/README.md 'Deploy on Vercel' is the unmodified template"},
+    "Q4": {"result": "yes", "evidence": "README.md:93-97 step-by-step demo flow: register/login -> /home TTS status -> /map -> emergency simulation -> /safe (4+ features)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map docs/ARCHITECTURE.md:25-46 with role of each folder; developer note docs/TEAM_PLAYBOOK.md:52,54 (branch naming feat/<id>, Conventional Commits) and docs/BACKEND_PATTERNS.md patterns"},
+    "Q7": {"result": "yes", "evidence": "docs/API_CONTRACT.md:654-665 known differences/limits: :661 rescue-feed needs volunteer role but no token-issuing endpoint exists; :664 Web Push not implemented (no subscription/push endpoint); :663 real tsunami only advisory"}
+  },
+  "unlisted": [
+    "apps/android-widget has no Gradle build files (no build.gradle/settings.gradle), so 'open folder in Android Studio' alone will not build; README offers copying into a new project",
+    "README quick start does not mention applying supabase/migrations or running scripts/inject-volcanoes.sh before live sync (BACKEND_PATTERNS.md:24 and MAGMA_API.md:91 mention the script)",
+    "Many AI-assistant rule files (AGENTS.md, CLAUDE.md, GEMINI.md, .cursor, .windsurf, .roo, .clinerules, .trae, .opencode, .github/copilot-instructions.md); README.md:8 points readers to AGENTS.md as source of truth",
+    "SETUP_AGENT.md (treated as AI-assistant setup) still describes Laravel 12/PHP/Redis and apps/api/fixtures, which do not exist",
+    "apps/web/README.md is the unmodified create-next-app template"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "Plans/specs not checked for D10/D11: PRD.md, references/PHANDU_PRD_v1_0.md, docs/WEB_PUSH_VAPID.md (specification), docs/fitur-tambahan.md (change request), docs/FEATURES.md treated as feature spec. docs/DECISIONS.md labels superseded ADRs as historical.",
+    "D10 would hold even if TEAM_PLAYBOOK were excluded (README.md:27 and DEPENDENCIES.md:14 are current reader docs).",
+    "D11 placeholders in DEPENDENCIES are not stand-ins for a missing D6 item (D6 is satisfied at 94%); SECURITY_AUDIT scan rows counted under D9 only.",
+    "D8 is the borderline call (template env name, not a command)."
+  ]
+}

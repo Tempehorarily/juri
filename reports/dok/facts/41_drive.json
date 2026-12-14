@@ -1,0 +1,74 @@
+{
+  "team": "KRAKATAU", "folder": "41_drive", "row_original": 41, "live_row": 40, "commit": "drive/zip",
+  "source_url": "https://bit.ly/SourceCodeGeo-Guard",
+  "parts": [
+    {"path": "geo-guard-source/web-app", "stack": "static HTML + vendored Leaflet 1.9.4; build.py (Python stdlib) generates index.html", "role": "frontend", "runtime": true},
+    {"path": "geo-guard-source/ml", "stack": "Python offline ML/data pipeline (pandas, numpy, scipy, scikit-learn, xgboost, matplotlib)", "role": "other", "runtime": true}
+  ],
+  "doc_files": [{"path": "geo-guard-source/README.md", "kind": "readme", "lines_or_pages": 26}],
+  "outside_links": [{"file": "geo-guard-source/README.md", "line": 6, "target_kind": "web"}],
+  "env_vars_used": {"per_part": [
+    {"part": "web-app", "names": [], "template": ""},
+    {"part": "ml", "names": [], "template": ""}
+  ], "note": "no env/config read anywhere; scripts use hard-coded paths (seismo_ml.py:16-17 script dir + ~/Downloads)"},
+  "magma_used_in_code": {"found": false, "evidence": ["no magma.esdm.go.id call in own code; volrep.py:3 reads a local MAGMA CSV export; template.html:209 only links to report URL v.url; template.html fetches only data/*.json"]},
+  "direct_runtime_deps": {"count": 0, "manifests": [], "note": "no manifest at all; README.md:19 names pandas numpy scipy scikit-learn xgboost matplotlib (6, unpinned) and Leaflet 1.9.4 is vendored (web-app/leaflet.js)"},
+  "component_list": {"path": "", "entries_complete": 0, "coverage_pct": 0, "fields_present": ["name (README.md:19 pip list only)"], "note": "no component list with version/source/licence"},
+  "documented_commands": [
+    {"doc": "README.md:12", "command_or_path": "python build.py", "matches_source": true, "evidence": "web-app/build.py exists; reads template.html, id.json, leaflet.css (all exist)"},
+    {"doc": "README.md:12", "command_or_path": "python -m http.server", "matches_source": true, "evidence": "generic stdlib command"},
+    {"doc": "README.md:11", "command_or_path": "template.html, id.json", "matches_source": true, "evidence": "web-app/template.html, web-app/id.json exist"},
+    {"doc": "README.md:13", "command_or_path": "data/eq.json, data/provinces.json", "matches_source": true, "evidence": "web-app/data/ has both"},
+    {"doc": "README.md:14", "command_or_path": "prep.py, volrep.py", "matches_source": true, "evidence": "web-app/prep.py, web-app/volrep.py exist"},
+    {"doc": "README.md:16", "command_or_path": "seismo_ml.py, master_grid_01.csv, catalog_clean_Mc.csv", "matches_source": true, "evidence": "all in ml/"},
+    {"doc": "README.md:17", "command_or_path": "add_infra.py, add_points.py, build_kab.py, kabmatch.py", "matches_source": true, "evidence": "all in ml/"},
+    {"doc": "README.md:18", "command_or_path": "ml_cv_results*.csv", "matches_source": true, "evidence": "ml/ml_cv_results.csv, _25yr, _34yr exist"},
+    {"doc": "README.md:19", "command_or_path": "pip install pandas numpy scipy scikit-learn xgboost matplotlib; python seismo_ml.py", "matches_source": true, "evidence": "generic pip; seismo_ml.py imports exactly these (seismo_ml.py:7-13,173)"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:13", "kind": "count", "claim": "13,240 USGS quakes 1966-2025", "matches_source": true, "evidence": "eq.json lon/lat arrays have 13240 entries; yr min 1966 max 2025"},
+    {"doc": "README.md:13", "kind": "count", "claim": "4,933 onshore cells", "matches_source": true, "evidence": "eq.json cells.* arrays length 4933"},
+    {"doc": "README.md:13", "kind": "count", "claim": "69 volcanoes", "matches_source": true, "evidence": "eq.json volc length 69"},
+    {"doc": "README.md:13", "kind": "count", "claim": "161 faults", "matches_source": false, "evidence": "eq.json flt has 177 distinct fault polylines (prep.py:53 writes one entry per fault of faults.json; template.html:285 draws each) with 37 distinct names; neither is 161"},
+    {"doc": "README.md:16", "kind": "other", "claim": "RF + XGBoost, 10/25/34-yr horizons, spatial-block 2 deg GroupKFold 5, Poisson baseline, features 1966-2015 labels 2016-2025", "matches_source": true, "evidence": "seismo_ml.py:10,13,61-62,81,89-91,108"},
+    {"doc": "README.md:18", "kind": "other", "claim": "ml_cv_results*.csv hold AUC and Brier per horizon", "matches_source": true, "evidence": "CSV headers cv,model,AUC,Brier"},
+    {"doc": "README.md:19", "kind": "other", "claim": "Outputs go to your Downloads folder", "matches_source": true, "evidence": "seismo_ml.py:17"},
+    {"doc": "README.md:24", "kind": "other", "claim": "MAGMA snapshot dated 8 Dec 2026", "matches_source": true, "evidence": "eq.json date 2026-12-08; prep.py:54"},
+    {"doc": "README.md:26", "kind": "other", "claim": "four priority levels", "matches_source": true, "evidence": "eq.json cells.cls values {1,2,3,4}"},
+    {"doc": "README.md:6", "kind": "platform", "claim": "GitHub Pages (github.io)", "matches_source": true, "evidence": "no deploy config and no other doc naming a platform; nothing contradicts"},
+    {"doc": "README.md:10", "kind": "status", "claim": "no server needed", "matches_source": true, "evidence": "no server code; template.html fetches static files"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name GEO-GUARD; README.md:3-4 problem (seismic screening for infrastructure resilience in Sumatra/Java); README.md:11,13 main features (map, filters, popups, search, EN/ID, quakes, mitigation-priority cells, volcano reports, faults)"},
+    "D2": {"result": "no", "evidence": "web-app: README.md:12 python build.py then serve with python -m http.server (static site, stdlib only); ml: README.md:19 pip install ... then python seismo_ml.py"},
+    "D3": {"result": "N/A", "evidence": "no environment variables or properties read in any part (grep os.environ/getenv: none; seismo_ml.py:16-17 fixed paths)"},
+    "D4": {"result": "N/A", "evidence": "code makes no MAGMA call: volrep.py:3 reads a local CSV export; template.html only fetches data/*.json and links to report pages. (README.md:14,24 still explain the MAGMA snapshot.)"},
+    "D5": {"result": "no", "evidence": "README.md:10 static HTML + Leaflet, no server; README.md:12-14 template -> build.py -> index.html loads data/eq.json produced by prep.py/volrep.py from WebGIS grid + MAGMA export; README.md:15-17 Python ML pipeline (RF+XGBoost); README.md:6 hosted on github.io"},
+    "D6": {"result": "yes", "evidence": "no component list: README.md:19 names 6 pip packages without version, source or licence; vendored Leaflet 1.9.4 not listed; 0 complete entries (no manifest, so 0 direct deps from manifests; whole list lacks version/source/licence fields)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "every documented command/file exists (see documented_commands): build.py, template.html, id.json, data/*.json, prep.py, volrep.py, seismo_ml.py + both input CSVs, add_infra/add_points/build_kab/kabmatch, ml_cv_results*.csv"},
+    "D9": {"result": "yes", "evidence": "README.md (only doc, 26 lines, read in full) has no dependency scan result"},
+    "D10": {"result": "yes", "evidence": "README.md:13 '161 faults' vs web-app/data/eq.json flt = 177 distinct fault polylines (written by prep.py:53, drawn by template.html:285), 37 distinct names; all other counts (13,240 quakes, 4,933 cells, 69 volcanoes) match"},
+    "D11": {"result": "no", "evidence": "README.md read in full: no placeholder/TODO; no relative links; README.md:14 openly says upstream files are not included (statement, not a broken reference)"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "no diagram image, Mermaid or ASCII diagram in README.md"},
+    "Q2": {"result": "no", "evidence": "no own API (static site)"},
+    "Q3": {"result": "no", "evidence": "README.md:6 only gives the live URL; no deploy steps"},
+    "Q4": {"result": "no", "evidence": "README.md:11 lists features in one line; no step-by-step user flow or captioned screenshots"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map README.md:8-18 (web-app/, ml/, each file's role); developer note README.md:11-12 template.html is the main source and id.json holds Indonesian strings, run python build.py to regenerate index.html, serve via static server not file://"},
+    "Q7": {"result": "yes", "evidence": "README.md:21-26 'Data and limits': quakes historical not live (:23), volcano status a dated snapshot (:24), exposure is a rough province/regency proxy not per-building (:25); also README.md:14 upstream files not included"}
+  },
+  "unlisted": [
+    "README.md:14: data pipeline not reproducible from the source (upstream WebGIS/MAGMA files not included); stated openly.",
+    "No requirements.txt; README.md:19 pip install is unpinned (Implementasi item, not a Dokumentasi item)."
+  ],
+  "flags": ["DOC-OUTSIDE-REPO", "NO-HISTORY"],
+  "notes": [
+    "Only one doc file (README.md, 26 lines). No PDFs, no docs/ folder.",
+    "Implementasi facts used only as a map of parts.",
+    "D10 rests on one data count (161 vs 177 fault polylines); hand-check suggested. Q6 developer note is the edit-template/rebuild note, borderline."
+  ]
+}

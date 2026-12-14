@@ -1,0 +1,83 @@
+{
+  "team": "Langsung Anya Ga Se",
+  "folder": "32_drive",
+  "row_original": 32,
+  "live_row": 31,
+  "commit": "drive/zip",
+  "source_url": "https://drive.google.com/drive/folders/1qJtU3QisiJPD9lHms8BzR5LhAAKEX4mP",
+  "parts": [
+    {"path": "SiagaBumi-main/duel_server.py + magma.py", "stack": "Python 3 stdlib (http.server)", "role": "backend", "runtime": true},
+    {"path": "SiagaBumi-main/index.html, js/, css/, img/", "stack": "vanilla HTML/CSS/JS, served by duel_server.py", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "SiagaBumi-main/README.md", "kind": "readme", "lines_or_pages": 108},
+    {"path": "SiagaBumi-main/.env.example", "kind": "other", "lines_or_pages": 9}
+  ],
+  "outside_links": [],
+  "env_vars_used": {"per_part": [
+    {"part": "backend (magma.py)", "names": ["MAGMA_TOKEN", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_BASE (default https://vsi.esdm.go.id/data/api, magma.py:24)"], "template": "SiagaBumi-main/.env.example (MAGMA_TOKEN, MAGMA_APP_ID, MAGMA_SECRET_KEY); all optional in code (magma.py:122-125 falls back to cache)"},
+    {"part": "backend (duel_server.py)", "names": ["port via argv[1], default 8000 (duel_server.py:21)"], "template": "n/a"},
+    {"part": "frontend", "names": [], "template": "n/a (static files)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["magma.py:24 BASE https://vsi.esdm.go.id/data/api", "magma.py:88 POST /login/stakeholder", "magma.py:110 GET /v2/volcano/list"]},
+  "direct_runtime_deps": {"count": 0, "manifests": ["SiagaBumi-main/requirements.txt (comments only, no packages, lines 1-2)", "no package.json/pubspec; frontend has no libraries"]},
+  "component_list": {"path": "SiagaBumi-main/README.md:103-108", "entries_complete": 0, "coverage_pct": 100, "fields_present": ["name", "version (Python 3.12)", "licence (PSF)"], "note": "0 direct runtime dependencies to cover; README:104 states stdlib only and no third-party library, consistent with requirements.txt. Coverage vacuously met."},
+  "documented_commands": [
+    {"doc": "README.md:8", "command_or_path": "python duel_server.py", "matches_source": true, "evidence": "duel_server.py exists, __main__ at :273"},
+    {"doc": "README.md:33", "command_or_path": "Jalankan SiagaBumi.bat", "matches_source": true, "evidence": "file exists, runs python duel_server.py"},
+    {"doc": "README.md:37", "command_or_path": "python duel_server.py 8080", "matches_source": true, "evidence": "duel_server.py:21 reads sys.argv[1]"},
+    {"doc": "README.md:16", "command_or_path": "js/video.js", "matches_source": true, "evidence": "exists"},
+    {"doc": "README.md:17", "command_or_path": "js/kuis-soal.js", "matches_source": true, "evidence": "exists"},
+    {"doc": "README.md:21", "command_or_path": "js/agais.js", "matches_source": true, "evidence": "exists"},
+    {"doc": "README.md:82", "command_or_path": ".env.example -> magma.env; MAGMA_TOKEN / MAGMA_APP_ID / MAGMA_SECRET_KEY", "matches_source": true, "evidence": ".env.example exists; magma.py:26 ENV_FILE magma.env; magma.py:62-68 reads these names"},
+    {"doc": "README.md:85", "command_or_path": "http://localhost:8000/api/magma/status", "matches_source": true, "evidence": "duel_server.py:257 route"},
+    {"doc": "README.md:95", "command_or_path": "pip install -r requirements.txt", "matches_source": true, "evidence": "requirements.txt exists"},
+    {"doc": "README.md:96", "command_or_path": "python duel_server.py $PORT", "matches_source": true, "evidence": "duel_server.py:21"},
+    {"doc": "README.md:99", "command_or_path": "MAGMA_TOKEN, MAGMA_APP_ID, MAGMA_SECRET_KEY, PYTHONUNBUFFERED", "matches_source": true, "evidence": "magma.py:66-68; PYTHONUNBUFFERED is a standard Python env var"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:9,35", "kind": "port", "claim": "default port 8000", "matches_source": true, "evidence": "duel_server.py:21 default 8000"},
+    {"doc": "README.md:104", "kind": "version", "claim": "Python 3.12", "matches_source": true, "evidence": "no runtime constraint in any manifest/Dockerfile; nothing contradicts"},
+    {"doc": "README.md:89-96", "kind": "platform", "claim": "Render Web Service", "matches_source": true, "evidence": "no deploy config file; no other doc names another platform"},
+    {"doc": "README.md:24", "kind": "count", "claim": "7 soal acak dari 26 soal, 10 detik per soal, soal terakhir poin ganda", "matches_source": true, "evidence": "duel_server.py:22 N=7 QT=10; js/duel-soal.js parsed: 26 questions; duel_server.py:204 x2 on last"},
+    {"doc": "README.md:26-27", "kind": "count", "claim": "45 detik lalu Bot; kode 4 huruf", "matches_source": true, "evidence": "js/duel.js:74,115 45000 ms; duel_server.py:64 4 letters"},
+    {"doc": "README.md:17", "kind": "count", "claim": "6 kuis video, 60 soal", "matches_source": true, "evidence": "js/kuis-soal.js: 60 q entries, 10 per video"},
+    {"doc": "README.md:42-46 (and README.md:5, :71)", "kind": "status", "claim": "72 Jam Siaga: status naik Siaga->Awas dalam 72 jam, 4 babak, pilih 2 dari 6 aksi dalam 25 detik, dampak pada Keselamatan/Kesiapan/Info", "matches_source": false, "evidence": "js/siaga72.js:1-6 the feature is now 'Pos Pengamatan': DAYS=5, TURN=45 s, player reads instruments and sets level 1-4 and evacuation radius (js/siaga72.js:71); comment at :4 says the file name was kept after the change; UI labels it 'Pos Pengamatan' (index.html:24, js/app.js:11)"},
+    {"doc": "README.md:59", "kind": "other", "claim": "Tas Siaga Kilat, Lari dari Lahar, Fakta atau Hoaks + tiga simulasi keputusan", "matches_source": true, "evidence": "js/content.js:18 GM has 3 simulations; js/content.js:27-29 the three games"},
+    {"doc": "README.md:61-71", "kind": "structure", "claim": "structure map entries", "matches_source": true, "evidence": "all listed files exist (find listing)"},
+    {"doc": "README.md:74-75", "kind": "other", "claim": "refresh every 10 min, stale after 3 h, login max 1x/hour", "matches_source": true, "evidence": "magma.py:29-31"},
+    {"doc": "README.md:86", "kind": "other", "claim": ".env/.json/.txt/.py not served", "matches_source": true, "evidence": "duel_server.py:26 TYPES whitelist, :266-268"},
+    {"doc": "README.md:77", "kind": "status", "claim": "hazard data and evacuation points not yet available", "matches_source": true, "evidence": "js/app.js:21,29 say 'belum tersedia di prototipe'"},
+    {"doc": "README.md:16", "kind": "status", "claim": "empty link shows 'Video belum tersedia'", "matches_source": true, "evidence": "js/app.js:46"},
+    {"doc": "README.md:100", "kind": "endpoint", "claim": "/api/magma/status returns ok", "matches_source": true, "evidence": "duel_server.py:258 returns magma.STATE with key ok (magma.py:33)"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name SiagaBumi; :3 problem (disaster preparedness education for geological hazards using MAGMA data); :5 main features"},
+    "D2": {"result": "no", "evidence": "README.md:8,11 Python 3 only, no install needed (stdlib; requirements.txt empty), run python duel_server.py which also serves the frontend; README.md:80-81"},
+    "D3": {"result": "no", "evidence": "magma.py:62-68 reads MAGMA_TOKEN/MAGMA_APP_ID/MAGMA_SECRET_KEY (all optional); named in README.md:82,99 and .env.example:6-9; MAGMA_BASE has a working default magma.py:24"},
+    "D4": {"result": "no", "evidence": "README.md:48-55 GET /v2/volcano/list fields, server-side fetch, delivered as js/data.js; README.md:82-86 token/login flow, key server-side only"},
+    "D5": {"result": "no", "evidence": "README.md:40,48-55,63,104-105 Python stdlib server serves web + duel + MAGMA fetch, vanilla JS frontend, cache file; README.md:89-90 Render hosting"},
+    "D6": {"result": "no", "evidence": "0 direct runtime deps (requirements.txt:1-2 comments only, no JS packages); README.md:103-107 states this and lists Python 3.12 PSF licence and external services"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "every command/file/env var in documented_commands exists (duel_server.py, .bat, .env.example, requirements.txt, js files, env names in magma.py:62-68, route duel_server.py:257)"},
+    "D9": {"result": "yes", "evidence": "README.md:108 says only that there are no third-party dependencies to scan; no result from a named scan tool anywhere in the docs. Borderline: project has 0 dependencies"},
+    "D10": {"result": "yes", "evidence": "README.md:42-46 describes '72 Jam Siaga' (4 babak, 2 dari 6 aksi, 25 detik, Keselamatan/Kesiapan/Info) but js/siaga72.js:1-6 implements 'Pos Pengamatan' with DAYS=5, TURN=45 and level/radius decisions (js/siaga72.js:71); UI names it Pos Pengamatan (index.html:24)"},
+    "D11": {"result": "no", "evidence": "README.md read in full: no TODO/TBD/placeholder in reader-facing text; only internal reference README.md:12 to section 'Menjalankan di laptop' exists at :80; <nama-service> at :100 is a fill-in value"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "no image or Mermaid/ASCII diagram; README.md:52-53 is a data format sample, not a diagram"},
+    "Q2": {"result": "no", "evidence": "own API /api/duel/* (duel_server.py:168-221) not documented; only /api/magma/status mentioned (README.md:85,100) without method/response reference"},
+    "Q3": {"result": "yes", "evidence": "README.md:89-101 Render Web Service, build command pip install -r requirements.txt, start command python duel_server.py $PORT, production env vars, health check"},
+    "Q4": {"result": "no", "evidence": "README.md:14-46 describes feature mechanics; only Duel (README.md:23-37) is a concrete user flow; Academy (:14-17) is a tab description; the 72 Jam flow (:42-46) does not match the code; Kenali Risikomu has no flow. Borderline"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map README.md:61-71 with role of each file; developer note README.md:16 how to add/change videos (fill YouTube link in js/video.js, empty link shows placeholder card) and README.md:17 quiz bank in js/kuis-soal.js"},
+    "Q7": {"result": "yes", "evidence": "README.md:36 Windows firewall Allow + campus WiFi blocks device-to-device, use hotspot; README.md:101 Render free tier sleeps after 15 min, first visit ~1 min; README.md:11-12 opening index.html directly disables MAGMA data and online duel; README.md:77 hazard data not available"}
+  },
+  "unlisted": ["Video Tutorial/*.mp4 in the Drive folder (outside scan dir) not reviewed as documentation"],
+  "flags": [],
+  "notes": [
+    "D9 borderline: the team has zero third-party dependencies and says so (README.md:108); strict rule needs a named-tool result, so recorded yes. Toni may rule N/A for zero-dependency projects.",
+    "Q4 borderline: feature descriptions are more than a bare list but only one feature has a step-by-step flow."
+  ]
+}

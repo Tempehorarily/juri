@@ -1,0 +1,95 @@
+{
+  "team": "AMBATRON",
+  "folder": "39_SatriaRidhoRamadana__GeoTron",
+  "row_original": 39,
+  "live_row": 38,
+  "commit": "2f23bce 2026-12-13 22:32:56 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Node.js >=22.5, Express 5, node:sqlite", "role": "backend", "runtime": true},
+    {"path": "frontend", "stack": "React 19 + Vite 8, CesiumJS, react-query", "role": "frontend", "runtime": true},
+    {"path": "3d-visualization", "stack": "React + TypeScript + Vite, CesiumJS (separate prototype 'geotwin-3d')", "role": "other", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "backend/README.md", "kind": "readme", "lines_or_pages": 73},
+    {"path": "backend/docs/MAGMA-AUDIT.md", "kind": "md", "lines_or_pages": 107},
+    {"path": "INTEGRATION_CONTRACT.md", "kind": "md", "lines_or_pages": 131},
+    {"path": "frontend/README.md", "kind": "readme", "lines_or_pages": 16},
+    {"path": "3d-visualization/README.md", "kind": "readme", "lines_or_pages": 75},
+    {"path": "GeoTron 3D Disaster Explorer Dashboard.png", "kind": "image", "lines_or_pages": 1},
+    {"path": "MAGMA - OPEN API v2 (Public).postman_collection.json", "kind": "other", "lines_or_pages": 0}
+  ],
+  "outside_links": [],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["PORT", "MAGMA_BASE_URL", "MAGMA_APP_ID", "MAGMA_APP_SECRET", "MAGMA_ACCESS_TOKEN", "MAGMA_MODE", "CACHE_TTL_SECONDS", "WRAPPED_CACHE_TTL_SECONDS", "WRAPPED_MAX_PAGES", "REQUEST_TIMEOUT_MS", "DATABASE_PATH", "TOKEN_PATH", "ADMIN_TOKEN", "CORS_ORIGIN"], "template": "backend/.env.example (lists all except WRAPPED_* which have defaults in backend/src/config/settings.js:13-14); README points to it at backend/README.md:15"},
+    {"part": "frontend", "names": ["VITE_API_BASE_URL", "VITE_CESIUM_ION_TOKEN"], "template": "frontend/.env.example lists only VITE_API_BASE_URL; VITE_CESIUM_ION_TOKEN (frontend/src/components/map/CesiumMap.jsx:65, default '' with Terrain.fromWorldTerrain() at :70 needing an Ion token) is in no template and no doc"},
+    {"part": "3d-visualization", "names": ["VITE_CESIUM_ION_TOKEN"], "template": "none (3d-visualization/src/components/Map/CesiumViewer.tsx:34)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/src/config/settings.js:3 default https://vsi.esdm.go.id/data", "backend/src/services/magmaService.js", "backend/src/services/eventService.js:255 fetchPublicMagma('/api/public/geohazard/my-location')"]},
+  "direct_runtime_deps": {"count": 12, "manifests": ["backend/package.json: cors, dotenv, express (3)", "frontend/package.json: @tanstack/react-query, cesium, react, react-dom, react-router-dom, vite-plugin-cesium (6)", "3d-visualization/package.json: cesium, react, react-dom (3)"]},
+  "component_list": {"path": "", "entries_complete": 0, "coverage_pct": 0, "fields_present": []},
+  "documented_commands": [
+    {"doc": "backend/README.md:13", "command_or_path": "cd backend", "matches_source": true, "evidence": "backend/ exists"},
+    {"doc": "backend/README.md:14", "command_or_path": "npm install", "matches_source": true, "evidence": "backend/package.json exists"},
+    {"doc": "backend/README.md:15", "command_or_path": "Copy-Item .env.example .env", "matches_source": true, "evidence": "backend/.env.example exists"},
+    {"doc": "backend/README.md:16", "command_or_path": "MAGMA_APP_ID, MAGMA_APP_SECRET, MAGMA_ACCESS_TOKEN", "matches_source": true, "evidence": "backend/src/config/settings.js:8-10"},
+    {"doc": "backend/README.md:17", "command_or_path": "npm run dev", "matches_source": true, "evidence": "backend/package.json scripts.dev = node --watch src/server.js; backend/src/server.js exists"},
+    {"doc": "backend/README.md:24", "command_or_path": "MAGMA_MODE=mock, ADMIN_TOKEN", "matches_source": true, "evidence": "settings.js:11,18; app.js:26"},
+    {"doc": "backend/README.md:52", "command_or_path": "CORS_ORIGIN", "matches_source": true, "evidence": "backend/src/app.js:14"},
+    {"doc": "backend/README.md:67", "command_or_path": "npm test", "matches_source": true, "evidence": "backend/package.json scripts.test; backend/tests/testEnv.js exists"},
+    {"doc": "backend/README.md:74", "command_or_path": "docs/MAGMA-AUDIT.md", "matches_source": true, "evidence": "backend/docs/MAGMA-AUDIT.md exists"},
+    {"doc": "backend/README.md:22", "command_or_path": "backend/data/magma-token.json", "matches_source": true, "evidence": "runtime-generated (magmaService.js:62 writeFile), gitignored backend/data/ as stated"},
+    {"doc": "INTEGRATION_CONTRACT.md:54,66,96,131", "command_or_path": "frontend/src/services/events.js, spatial.js, offline.js", "matches_source": true, "evidence": "files exist under frontend/src/services/"},
+    {"doc": "INTEGRATION_CONTRACT.md:70", "command_or_path": "frontend/src/components/map/MapPanel.jsx", "matches_source": true, "evidence": "file exists"},
+    {"doc": "INTEGRATION_CONTRACT.md:4", "command_or_path": "MAGMA - OPEN API v2 (Public).postman_collection.json", "matches_source": true, "evidence": "file at repo root"}
+  ],
+  "claims_checked": [
+    {"doc": "backend/README.md:7", "kind": "version", "claim": "Node.js 22.5 or newer", "matches_source": true, "evidence": "backend/package.json engines.node >=22.5"},
+    {"doc": "backend/README.md:20", "kind": "port", "claim": "API on http://localhost:8080/api, matching frontend/.env.example", "matches_source": true, "evidence": "settings.js:6 default 8080; backend/.env.example:1 PORT=8080; frontend/.env.example:14"},
+    {"doc": "backend/README.md:32-38", "kind": "endpoint", "claim": "GET /health, /meta, /events, /events/:id, /events/locations, /events/:id/spatial-report, POST /admin/sync", "matches_source": true, "evidence": "backend/src/app.js:17,21,25,33; backend/src/routes/events.js:8,12,17,21"},
+    {"doc": "backend/README.md:40", "kind": "other", "claim": "GET /events query params event_type, search, code, start_date, end_date, province_id, city_id, page", "matches_source": true, "evidence": "backend/src/services/eventService.js:160-166"},
+    {"doc": "backend/README.md:50", "kind": "other", "claim": "list meta {source, fetched_at, cache, upstream_pages, has_more}", "matches_source": true, "evidence": "eventService.js:204-211"},
+    {"doc": "backend/README.md:24", "kind": "status", "claim": "MAGMA_MODE=mock returns empty list; /admin/sync disabled unless ADMIN_TOKEN", "matches_source": true, "evidence": "eventService.js:180-181; app.js:26-28"},
+    {"doc": "backend/README.md:52", "kind": "other", "claim": "CORS default permissive", "matches_source": true, "evidence": "app.js:14 '?? true'"},
+    {"doc": "backend/README.md:56,58", "kind": "other", "claim": "cache TTL 5 min; geospatial 60 s", "matches_source": true, "evidence": "settings.js:12 '300'; eventService.js:255 ttlSeconds:60"},
+    {"doc": "backend/docs/MAGMA-AUDIT.md:82-88", "kind": "endpoint", "claim": "backend mapping table of own paths", "matches_source": true, "evidence": "same routes as above"},
+    {"doc": "backend/docs/MAGMA-AUDIT.md:7", "kind": "other", "claim": "default base URL https://vsi.esdm.go.id/data", "matches_source": true, "evidence": "settings.js:3"},
+    {"doc": "INTEGRATION_CONTRACT.md:60-64", "kind": "endpoint", "claim": "/spatial/my-location, /spatial/provinces, /spatial/provinces/{id}/cities, /spatial/cities/{id}/districts, /events/{id}/spatial-report", "matches_source": true, "evidence": "backend/src/routes/spatial.js:40,44,48,53 mounted at /api/spatial (app.js:34)"},
+    {"doc": "INTEGRATION_CONTRACT.md:112-124", "kind": "other", "claim": "confirmed /events params and response fields, backend at localhost:8080/api", "matches_source": true, "evidence": "eventService.js:160-166,204-211; settings.js:6"},
+    {"doc": "INTEGRATION_CONTRACT.md:36-38,70-71", "kind": "status", "claim": "frontend filters client-side 'saat ini'; Orang 2 'cukup mengganti isi render slot dengan instance CesiumJS'", "matches_source": false, "evidence": "Stale vs code (frontend/src/services/events.js:59 sends params; MapPanel.jsx:9 already renders CesiumMap) BUT these are the pre-build inter-module contract (design spec) sections, superseded in-doc by the 'Update: kontrak /events TERKONFIRMASI' section at :108; treated as plan text, not checked for D10 (see notes)"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "yes", "evidence": "No root README. Team docs read in full: backend/README.md:3 describes only the backend service ('Internal REST API for the GeoTron frontend'); INTEGRATION_CONTRACT.md describes module interfaces between team members; backend/docs/MAGMA-AUDIT.md is a MAGMA collection audit. No doc states the problem GeoTron solves or lists the app's main features (dashboard, events, 3D map, offline areas, spatial report, GeoFact/wrapped pages in frontend/src/App.jsx:21-27). frontend/README.md and 3d-visualization/README.md are unmodified Vite templates."},
+    "D2": {"result": "yes", "evidence": "Backend has concrete steps (backend/README.md:12-18). Frontend part (frontend/, runtime React+Vite app) has no install/run commands in any team doc: frontend/README.md:1-16 is the unmodified Vite template; INTEGRATION_CONTRACT.md has no commands. 3d-visualization likewise only has the template README."},
+    "D3": {"result": "yes", "evidence": "Frontend reads VITE_CESIUM_ION_TOKEN (frontend/src/components/map/CesiumMap.jsx:65, default '' with Terrain.fromWorldTerrain() at :70 which needs an Ion token); it is not in frontend/.env.example (only VITE_API_BASE_URL at line 2) and named in no doc (grep of all .md/.example files). Same var in 3d-visualization/src/components/Map/CesiumViewer.tsx:34, no template. Backend is fine (backend/README.md:15 -> backend/.env.example)."},
+    "D4": {"result": "no", "evidence": "backend/README.md:3,8,22 (MAGMA source, app_id/secret_key login, token persisted and reused), :34-37 (which MAGMA feeds per endpoint); backend/docs/MAGMA-AUDIT.md:78-88 backend mapping internal path -> MAGMA endpoint; INTEGRATION_CONTRACT.md:10-21 frontend only calls backend, credentials stay in backend."},
+    "D5": {"result": "no", "evidence": "Stack named: Node.js built-in node:sqlite (backend/README.md:7), SQLite cache (:56), CesiumJS (:36,62; INTEGRATION_CONTRACT.md:71), Vite env VITE_API_BASE_URL (:62). Connections: INTEGRATION_CONTRACT.md:10-21 frontend -> own backend -> MAGMA, credentials only in backend; backend/README.md:60-62 frontend integration. Borderline: frontend framework (React) is not named in a team doc; hosting not described."},
+    "D6": {"result": "yes", "evidence": "No component list in any team doc. 0 of 12 direct runtime deps (backend 3, frontend 6, 3d-visualization 3) listed with name/version/source/licence: 0%."},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All documented commands/paths/env names exist: backend/package.json scripts dev/test (README:17,67), backend/.env.example (README:15), env names in settings.js:6-18 and app.js:14,26, docs/MAGMA-AUDIT.md, frontend/src/services/{events,spatial,offline}.js and components/map/MapPanel.jsx (INTEGRATION_CONTRACT.md:54,66,70,96)."},
+    "D9": {"result": "yes", "evidence": "No result of any dependency scan tool (npm audit, osv-scanner, Snyk...) in backend/README.md, INTEGRATION_CONTRACT.md or backend/docs/MAGMA-AUDIT.md (all read in full)."},
+    "D10": {"result": "no", "evidence": "Checked runtime version (backend/README.md:7 vs package.json engines >=22.5), port 8080 (README:20 vs settings.js:6, .env.example:1), own endpoint tables (README:32-38, MAGMA-AUDIT.md:82-88, INTEGRATION_CONTRACT.md:60-64 vs app.js:17-36, routes/events.js, routes/spatial.js), response meta shape (README:50 vs eventService.js:204-211), cache TTLs, mock mode, CORS default: all match. No component list, structure map, hosting platform or counts stated. Stale status lines in the integration contract's pre-build sections (INTEGRATION_CONTRACT.md:36-38, :70-71) treated as design-spec text superseded by the in-doc update at :108 (see notes)."},
+    "D11": {"result": "no", "evidence": "No placeholders/TODO/TBD in backend/README.md, INTEGRATION_CONTRACT.md, backend/docs/MAGMA-AUDIT.md (grep + read). Only relative link backend/README.md:74 -> docs/MAGMA-AUDIT.md exists; file references in INTEGRATION_CONTRACT.md all exist. MAGMA-AUDIT.md:102-108 'Not verified / needs confirmation' are open questions, not placeholders."}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "No diagram. Root image 'GeoTron 3D Disaster Explorer Dashboard.png' (opened) is a UI dashboard mockup, not referenced from any doc; no Mermaid/ASCII diagram."},
+    "Q2": {"result": "yes", "evidence": "backend/README.md:30-38 method+path table of own endpoints, :40 query parameters, :46-47 example request, :50 response shape, :52 error shape."},
+    "Q3": {"result": "no", "evidence": "No deployment guide, Dockerfile or deploy config; docs only cover local run (backend/README.md:10-18)."},
+    "Q4": {"result": "no", "evidence": "No user flow or captioned screenshots for app features in any team doc."},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "No folder/file map with roles. backend/README.md:64-70 has a test note (npm test) but there is no structure map; INTEGRATION_CONTRACT.md names a few files only."},
+    "Q7": {"result": "yes", "evidence": "backend/docs/MAGMA-AUDIT.md:102-108 'Not verified / needs confirmation' section with concrete limits (:104 no private live integration claimed, :107 no usable WMS layer list) and :99 common error (WMS 404 = bad layer or unaligned tile bbox); backend/README.md:20 runs without credentials -> 503 MAGMA_NOT_CONFIGURED, :22 revoked token not re-requested, :70 private integration unverified."}
+  },
+  "unlisted": [
+    "frontend/README.md and 3d-visualization/README.md are unmodified Vite template READMEs (not team docs).",
+    "3d-visualization/ part (package 'geotwin-3d') is not mentioned in any team doc.",
+    "INTEGRATION_CONTRACT.md:36-38 and :70-71 contain stale status statements (client-side filtering; MapPanel render slot still to be replaced by CesiumJS) contradicted by frontend/src/services/events.js:59 and MapPanel.jsx:9; not counted as D10 because they are in the pre-build inter-module contract sections, superseded by the update at :108.",
+    "frontend/.env is committed (contains VITE_ keys; value not copied) - Implementasi matter."
+  ],
+  "flags": [],
+  "notes": [
+    "Integration contract treated as a design spec (interface contract written for team members 'Orang 1..5'). If Toni rules it a current reader-facing doc, D10 would become yes (INTEGRATION_CONTRACT.md:70-71 vs frontend/src/components/map/MapPanel.jsx:9), score 2 -> 1.",
+    "D5 borderline: frontend framework not named in team docs; architecture flow is described.",
+    "Implementasi facts used only as a parts map."
+  ]
+}

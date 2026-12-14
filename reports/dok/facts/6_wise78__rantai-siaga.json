@@ -1,0 +1,97 @@
+{
+  "team": "Magma Mia!", "folder": "6_wise78__rantai-siaga", "row_original": 6, "live_row": 6,
+  "commit": "af75786 2026-12-13 12:27:01 +0700",
+  "parts": [
+    {"path": "backend/app (pyproject.toml at root)", "stack": "Python 3.12, FastAPI, SQLModel/SQLite, uv; two processes rantai-api and rantai-worker", "role": "backend", "runtime": true},
+    {"path": "frontend", "stack": "React 19 + Vite + TypeScript PWA (built to static frontend/dist, served by Caddy)", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 239},
+    {"path": "docs/Panduan_Lengkap_Rantai_Siaga.pdf", "kind": "pdf", "lines_or_pages": 69},
+    {"path": "docs/COMPONENTS.md", "kind": "md", "lines_or_pages": 90},
+    {"path": "docs/SECURITY.md", "kind": "md", "lines_or_pages": 39},
+    {"path": "docs/DEMO.md", "kind": "md", "lines_or_pages": 57},
+    {"path": "docs/AI_DISCLOSURE.md", "kind": "md", "lines_or_pages": 19},
+    {"path": "data/README.md", "kind": "md", "lines_or_pages": 7},
+    {"path": "data/cards/SUMBER.md", "kind": "md", "lines_or_pages": 17},
+    {"path": "docs/superpowers/specs/2026-12-11-rantai-siaga-design.md", "kind": "md", "lines_or_pages": 598},
+    {"path": "docs/superpowers/plans/2026-12-11-rantai-siaga.md", "kind": "md", "lines_or_pages": 799},
+    {"path": "docs/img/*.jpg (7 screenshots referenced by README)", "kind": "image", "lines_or_pages": 7},
+    {"path": "frontend/README.md", "kind": "readme", "lines_or_pages": 32}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 30, "target_kind": "video"},
+    {"file": "README.md", "line": 34, "target_kind": "video"},
+    {"file": "README.md", "line": 55, "target_kind": "web"},
+    {"file": "README.md", "line": 188, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["MAGMA_MODE", "MAGMA_BASE_URL", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_TOKEN", "DB_PATH", "JWT_SECRET", "SMS_GATEWAY_TOKEN", "DELIVERY_MODE", "WATCHED_VOLCANOES", "NTFY_URL", "NTFY_PUBLISH_TOKEN", "PUBLIC_BASE_URL", "ADMIN_PASSWORD", "JURI_PASSWORD"], "template": ".env.example (all 15 listed; README.md:201 points to it). Read in backend/app/config.py:13-34 (pydantic-settings); all have defaults/None except JWT_SECRET which the API requires at startup (config.py:23)"},
+    {"part": "frontend", "names": [], "template": "no import.meta.env use in frontend/src (grep empty)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/app/config.py:17 magma_base_url https://vsi.esdm.go.id/data", "backend/app/magma/client.py (MAGMA client)"]},
+  "direct_runtime_deps": {"count": 17, "manifests": ["pyproject.toml:7-18 (10 deps)", "frontend/package.json:15-23 (7 deps)"]},
+  "component_list": {"path": "docs/COMPONENTS.md", "entries_complete": 17, "coverage_pct": 100, "fields_present": ["name", "version", "source", "licence"]},
+  "documented_commands": [
+    {"doc": "README.md:192", "command_or_path": "scripts/run_local.ps1", "matches_source": true, "evidence": "ls scripts/ shows run_local.ps1"},
+    {"doc": "README.md:194", "command_or_path": "scripts/run_local.sh", "matches_source": true, "evidence": "ls scripts/ shows run_local.sh"},
+    {"doc": "README.md:205", "command_or_path": "uv sync && uv run rantai-init && uv run rantai-seed", "matches_source": true, "evidence": "pyproject.toml:20-24 project.scripts rantai-init, rantai-seed"},
+    {"doc": "README.md:206-207", "command_or_path": "uv run rantai-api / uv run rantai-worker", "matches_source": true, "evidence": "pyproject.toml:21,23"},
+    {"doc": "README.md:208", "command_or_path": "cd frontend && npm ci && npm run build", "matches_source": true, "evidence": "frontend/package.json:8 build script; package-lock.json present"},
+    {"doc": "README.md:201", "command_or_path": ".env.example", "matches_source": true, "evidence": "file at repo root"},
+    {"doc": "README.md:202", "command_or_path": "deploy/setup_vps.sh", "matches_source": true, "evidence": "ls deploy/"},
+    {"doc": "README.md:176", "command_or_path": "scripts/prepare_desa.py --kab; scripts/profile_desa.py", "matches_source": true, "evidence": "scripts/prepare_desa.py:49 --kab argument; profile_desa.py exists"},
+    {"doc": "README.md:178", "command_or_path": "WATCHED_VOLCANOES", "matches_source": true, "evidence": "backend/app/config.py:27, .env.example:22"},
+    {"doc": "README.md:181", "command_or_path": "/bpbd/petugas page", "matches_source": true, "evidence": "frontend/src/App.tsx:20"},
+    {"doc": "README.md:215-217", "command_or_path": "uv run pytest; cd frontend && npx vitest run; npx playwright test", "matches_source": true, "evidence": "pytest dev dep pyproject.toml:27; vitest, @playwright/test in frontend devDependencies; playwright.config.ts testDir ./tests-e2e"},
+    {"doc": "PDF p.65 (ch.17)", "command_or_path": "npm run typecheck; npm run lint", "matches_source": true, "evidence": "frontend/package.json:9,12"},
+    {"doc": "PDF p.66 (18.2)", "command_or_path": "DOMAIN=<nama-domain> bash deploy/setup_vps.sh; uv run rantai-seed [--reset]", "matches_source": true, "evidence": "deploy/setup_vps.sh:5 requires DOMAIN; backend/app/cli.py:40 --reset"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:162", "kind": "version", "claim": "Python 3.12", "matches_source": true, "evidence": "pyproject.toml:6 requires-python ==3.12.*"},
+    {"doc": "README.md:188", "kind": "version", "claim": "Node.js 20+", "matches_source": true, "evidence": "no engines field; nothing contradicts"},
+    {"doc": "docs/COMPONENTS.md:10-60", "kind": "version", "claim": "component versions (e.g. lucide-react 1.90.0, react 19.3.1, defusedxml 0.7.1)", "matches_source": true, "evidence": "package.json:15-22 ^ranges satisfied; pyproject deps unconstrained except defusedxml>=0.7.1"},
+    {"doc": "PDF p.58-59 (13.2/13.3)", "kind": "version", "claim": "TypeScript ~5.9, Vite ^8.4, Tailwind ^4.3, FastAPI 0.167.0 ...", "matches_source": true, "evidence": "frontend/package.json:36-38 match"},
+    {"doc": "README.md:206", "kind": "port", "claim": "API at 127.0.0.1:8000", "matches_source": true, "evidence": "backend/app/api/main.py:90"},
+    {"doc": "README.md:197", "kind": "port", "claim": "http://localhost:5173", "matches_source": true, "evidence": "vite default port; playwright.config.ts uses 5173; no override in vite.config.ts"},
+    {"doc": "PDF p.57 (12.4)", "kind": "endpoint", "claim": "own route table (/api/public/*, /api/auth/*, /api/bpbd/*, /api/gladi/*, /api/petugas/*, /api/sim/sms*, /api/sms-gateway/*, /healthz)", "matches_source": true, "evidence": "all routes found in backend/app/api/routes_*.py (routes_public.py:17-70, routes_auth.py:29-67, routes_bpbd.py:19-57, routes_gladi.py:27-94, routes_petugas.py:20-52, routes_sms.py:38-78)"},
+    {"doc": "docs/DEMO.md:174-186 and PDF p.56 (12.3)", "kind": "structure", "claim": "module map files", "matches_source": true, "evidence": "ls backend/app/{magma,channels,worker,domain,api}: all listed files exist"},
+    {"doc": "README.md:28, docs/COMPONENTS.md:88, PDF p.59", "kind": "platform", "claim": "Azure VM, Ubuntu 24.04, Caddy + systemd", "matches_source": true, "evidence": "deploy/setup_vps.sh:2-3, deploy/Caddyfile, deploy/systemd/"},
+    {"doc": "README.md:215-217, docs/AI_DISCLOSURE.md:259", "kind": "count", "claim": "216 backend tests, 47 vitest in 12 files, 6 e2e files", "matches_source": true, "evidence": "216 def test_ in backend/tests; 47 it/test in frontend/src, 12 *.test.* files; 6 *.spec.ts in frontend/tests-e2e"},
+    {"doc": "PDF p.59 (13.5) and p.65 (ch.17)", "kind": "count", "claim": "pytest 149 tes backend; Playwright 10 tes end-to-end", "matches_source": false, "evidence": "backend/tests has 216 test functions (no parametrize) and README.md:215 says 216; frontend/tests-e2e has 27 test() calls in 6 files (README.md:217 says 6 files). Neither 149 nor 10 matches"},
+    {"doc": "README.md:94, 96, 105", "kind": "count", "claim": "684 desa, 56 kartu, 37 pasangan desa bersaudara", "matches_source": true, "evidence": "data/profiles/profiles.json 684 keys; data/cards/*.yaml 36+16+4=56 role entries; data/desa/bersaudara.json 37 entries"},
+    {"doc": "README.md:183-184, 226", "kind": "status", "claim": "/api/sms-gateway/* exists, Android script not yet made", "matches_source": true, "evidence": "backend/app/api/routes_sms.py:38,49; no Android script in repo"},
+    {"doc": "docs/SECURITY.md:102,106", "kind": "other", "claim": "lockout 5 failures/15 min, JWT 8 h, login 10/min, ack 30/min, gateway 60/min, public 120/min", "matches_source": true, "evidence": "backend/app/api/security.py:20-22; routes_auth.py:29; routes_petugas.py:36; routes_sms.py:35; routes_public.py:17"},
+    {"doc": "README.md:30-31", "kind": "count", "claim": "PDF 69 pages", "matches_source": true, "evidence": "pdfinfo Pages: 69"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:5-22 name and summary, README.md:62-68 problem, README.md:90-115 ten main features"},
+    "D2": {"result": "no", "evidence": "README.md:186-209: prerequisites uv, Node.js 20+; scripts run_local.sh/.ps1; uv sync, rantai-init/seed/api/worker; cd frontend && npm ci && npm run build. Both runtime parts covered; PDF p.65-66 repeats"},
+    "D3": {"result": "no", "evidence": "backend/app/config.py:13-34 reads 15 vars, only JWT_SECRET required; all in .env.example:1-32 which README.md:201 points to; PDF p.66 table of key vars. Frontend reads no env"},
+    "D4": {"result": "no", "evidence": "README.md:129-147 table of MAGMA endpoints, interval and use; calls from server, token reuse, login once per 61 min"},
+    "D5": {"result": "no", "evidence": "README.md:160-170 stack and architecture (two Python processes sharing SQLite behind Caddy); README.md:72-88 flow; PDF p.56 ch.12"},
+    "D6": {"result": "no", "evidence": "docs/COMPONENTS.md:6-60 name/version/source/licence; covers 17 of 17 direct runtime deps (pyproject.toml:7-18, frontend/package.json:15-23) = 100%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "all 13 documented commands/paths/vars exist (see documented_commands)"},
+    "D9": {"result": "no", "evidence": "docs/SECURITY.md:113-122 pip-audit 2.10.1 'No known vulnerabilities found', npm audit --omit=dev 'found 0 vulnerabilities', gitleaks results"},
+    "D10": {"result": "yes", "evidence": "Panduan_Lengkap_Rantai_Siaga.pdf p.59 (13.5) and p.65 (ch.17) state 'pytest 149 tes backend' and 'Playwright 10 tes end-to-end'; source has 216 backend test functions (backend/tests, matches README.md:215 '216 lulus') and 27 test() calls in 6 frontend/tests-e2e spec files. Stated counts contradict the source and README.md:215"},
+    "D11": {"result": "no", "evidence": "no placeholder/TODO in README, docs/*.md or PDF text; all relative links in README.md (assets/banner.png, docs/img/*.jpg, docs/*.md, docs/demo/*.mp4, NOTICE, backend/ frontend/ data/ deploy/ scripts/, .env.example) exist"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:72-88 Mermaid flowchart with 12+ components and arrows (MAGMA API -> Worker -> Penargetan -> Kartu -> PWA/ntfy/SMS -> Konfirmasi -> Dashboard); PDF p.56 architecture diagram (ch.12)"},
+    "Q2": {"result": "yes", "evidence": "docs/Panduan_Lengkap_Rantai_Siaga.pdf p.57 (12.4 Rute API ringkas): method + path + access for own endpoints, with path parameters (/api/bpbd/desa/<kode>, /api/bpbd/alerts/<id>/call, /api/petugas/deliveries/<id>/action); routes verified in backend/app/api/routes_*.py"},
+    "Q3": {"result": "yes", "evidence": "docs/Panduan_Lengkap_Rantai_Siaga.pdf p.66 (18.2): copy .env.example and set JWT_SECRET/passwords/MAGMA creds, DOMAIN=<domain> bash deploy/setup_vps.sh on Ubuntu 24.04 (Caddy, ntfy, systemd), cd frontend && npm ci && npm run build, healthz check; README.md:201-202"},
+    "Q4": {"result": "yes", "evidence": "README.md:36-46 five-step user flow (Cek desa, Gladi, petugas Diterima, SMS simulator, eskalasi/laporan); README.md:122-127 four captioned screenshots (docs/img/pub-home.jpg etc.); PDF ch.5-10 per-role guide"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map docs/DEMO.md:172-186 (Peta kode) and PDF p.56 (12.3); developer note README.md:211-217 test commands (uv run pytest, npx vitest run, npx playwright test) and README.md:176-178 how to add a region/volcano"},
+    "Q7": {"result": "yes", "evidence": "README.md:220-228 Keterbatasan: simulated contacts, 5-point sampling per village, SMS gateway Android script not built, local guidance needs BPBD review; PDF p.53-54 troubleshooting items ('Kartu saya kosong', 'desa belum hijau')"}
+  },
+  "unlisted": [
+    "frontend/README.md is the unmodified Vite template (not team documentation)",
+    "docs/COMPONENTS.md:50 lists @types/react under frontend runtime, but it is a devDependency (frontend/package.json:31); transitive deps also listed (harmless)",
+    "docs/superpowers/specs and plans are labelled pre-build design/plan docs: counted for D1-D6/practices only, not checked for D10/D11"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": ["README.md:29 names the judge username but says the password is only in the submission form (not published).", "PDF read via pdftotext (poppler, nix-shell); page numbers from the printed footer.", "Q2 relies on path parameters in the PDF route table; no example response or OpenAPI file."]
+}

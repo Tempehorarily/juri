@@ -1,0 +1,104 @@
+{
+  "team": "Cyb0x1 - Terbaik",
+  "folder": "104_midasautos__selamat-api;104_najwayogi__PANDU",
+  "row_original": 104,
+  "live_row": 103,
+  "commit": "selamat-api 368fc10 2026-12-13 23:51:47 +0700; PANDU af93e13 2026-12-13 23:28:27 +0700",
+  "parts": [
+    {"path": "104_midasautos__selamat-api", "stack": "NestJS 10 / TypeScript, MySQL or sql.js", "role": "backend", "runtime": true},
+    {"path": "104_najwayogi__PANDU", "stack": "SvelteKit 3 / Svelte 5 SPA PWA (adapter-static), MapLibre", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "104_midasautos__selamat-api/README.md", "kind": "readme", "lines_or_pages": 202},
+    {"path": "104_midasautos__selamat-api/docs/KONTRAK-API.md", "kind": "md", "lines_or_pages": 79},
+    {"path": "104_midasautos__selamat-api/docs/DAFTAR-DEPENDENSI.md", "kind": "md", "lines_or_pages": 105},
+    {"path": "104_midasautos__selamat-api/docs/SUBMISI-DOKUMENTASI.md", "kind": "md", "lines_or_pages": 142},
+    {"path": "104_midasautos__selamat-api/.env.example", "kind": "other", "lines_or_pages": 17},
+    {"path": "104_najwayogi__PANDU/README.md", "kind": "readme", "lines_or_pages": 373},
+    {"path": "104_najwayogi__PANDU/.env.example", "kind": "other", "lines_or_pages": 13}
+  ],
+  "outside_links": [
+    {"file": "104_midasautos__selamat-api/README.md", "line": 180, "target_kind": "web"},
+    {"file": "104_midasautos__selamat-api/README.md", "line": 199, "target_kind": "web"},
+    {"file": "104_najwayogi__PANDU/README.md", "line": 358, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "selamat-api", "names": ["PORT (default 3000, main.ts:10)", "MAGMA_BASE_URL (default, magma.service.ts:23)", "MAGMA_APP_ID", "MAGMA_SECRET_KEY (magma.service.ts:24-25)", "OPERATOR_/PETUGAS_USERNAME,_PASSWORD (+legacy RESCUER_ fallback) (auth.service.ts:33-34)", "JWT_SECRET (auth.module.ts:17)", "MYSQL_HOST, MYSQL_PORT, MYSQL_USER, MYSQL_PASSWORD, MYSQL_DATABASE (database.module.ts:12-23)"], "template": ".env.example; all documented in README.md:100-109"},
+    {"part": "PANDU", "names": ["PUBLIC_USE_MOCK", "PUBLIC_API_BASE", "PUBLIC_TILE_URL", "PUBLIC_AREA_BBOX", "PUBLIC_DUP_RADIUS_M", "PUBLIC_CONFLICT_MINUTES", "PUBLIC_SMS_REPORT_NUMBER", "PUBLIC_STALE_MINUTES (all with defaults, src/env.ts:7-59)", "API_TARGET (vite.config.ts proxy, default localhost:3000)"], "template": ".env.example (all PUBLIC_ vars); README.md:118 cp .env.example .env"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["selamat-api/src/magma/magma.service.ts:23 base https://vsi.esdm.go.id/data", "selamat-api/src/magma/magma.controller.ts routes status-date, volcano/:code/var, ven/latest, vona/latest, geohazard, magma/*"]},
+  "direct_runtime_deps": {"count": 15, "manifests": ["selamat-api/package.json dependencies: 13", "PANDU/package.json dependencies: 2 (@fontsource/plus-jakarta-sans, maplibre-gl)"]},
+  "component_list": {"path": "selamat-api/README.md:178-191 + PANDU/README.md:356-369", "entries_complete": 15, "coverage_pct": 100, "fields_present": ["name", "version", "source (link URL / URL column)", "licence"]},
+  "documented_commands": [
+    {"doc": "selamat-api/README.md:94-95", "command_or_path": "npm install; cp .env.example .env", "matches_source": true, "evidence": ".env.example present"},
+    {"doc": "selamat-api/README.md:114-115", "command_or_path": "npm run start:dev; npm run build && npm run start:prod", "matches_source": true, "evidence": "package.json scripts build, start:dev, start:prod"},
+    {"doc": "selamat-api/README.md:140", "command_or_path": "npm run check", "matches_source": true, "evidence": "package.json script check -> test/magma.check.ts, test/api.check.ts (both exist)"},
+    {"doc": "selamat-api/README.md:166-167", "command_or_path": "node scripts/fetch-roads.mjs; node scripts/sample-krb.mjs", "matches_source": true, "evidence": "scripts/fetch-roads.mjs, scripts/sample-krb.mjs exist"},
+    {"doc": "selamat-api/README.md:153-155", "command_or_path": "src/lib/api/types.ts (frontend), src/common/sync.ts, AuditService.log()", "matches_source": true, "evidence": "PANDU/src/lib/api/types.ts, selamat-api/src/common/sync.ts, src/audit/audit.ts:17,20"},
+    {"doc": "selamat-api/README.md:100-109", "command_or_path": "env var names", "matches_source": true, "evidence": "all read in code (see env_vars_used)"},
+    {"doc": "selamat-api/README.md:129-130", "command_or_path": "PUBLIC_USE_MOCK, PUBLIC_API_BASE in PANDU .env", "matches_source": true, "evidence": "PANDU/src/env.ts:8,14"},
+    {"doc": "selamat-api/docs/SUBMISI-DOKUMENTASI.md:99 and DAFTAR-DEPENDENSI.md:85", "command_or_path": "cd magma-backend-nest", "matches_source": false, "evidence": "repo folder is selamat-api; folder-name typo -> UNLISTED, not D8"},
+    {"doc": "PANDU/README.md:117-122", "command_or_path": "npm install; cp .env.example .env; npm run dev/check/build/preview", "matches_source": true, "evidence": "package.json scripts dev, build, preview, check; .env.example present"},
+    {"doc": "PANDU/README.md:339", "command_or_path": "npm test", "matches_source": true, "evidence": "package.json script test: vitest run"},
+    {"doc": "PANDU/README.md:268", "command_or_path": "src/lib/api/http.ts, src/lib/api/client.ts", "matches_source": true, "evidence": "files exist"},
+    {"doc": "PANDU/README.md:59,94,101,166,175,206", "command_or_path": "lib/utils/verify-human.ts, lib/utils/evakuasi.ts, lib/api/live.ts, src/lib/data/peta-contoh.ts, src/lib/data/kontak.ts, src/service-worker/index.ts", "matches_source": true, "evidence": "all exist in file listing"}
+  ],
+  "claims_checked": [
+    {"doc": "selamat-api/README.md:114,120", "kind": "port", "claim": "backend on 3000", "matches_source": true, "evidence": "src/main.ts:10 PORT || 3000"},
+    {"doc": "selamat-api/README.md:56-79", "kind": "structure", "claim": "structure map src/* modules, data/roads.json, data/krb.json, scripts/, test/, docs/", "matches_source": true, "evidence": "all listed dirs/files exist"},
+    {"doc": "selamat-api/README.md:178-191", "kind": "version", "claim": "component versions 10.4, 3.3, 10.2, 10.0, 0.3, 3, 1.17, 0.15, 0.5, 7, 0.2", "matches_source": true, "evidence": "package.json:31-43 ranges satisfied"},
+    {"doc": "selamat-api/docs/KONTRAK-API.md:11-51,57-73", "kind": "endpoint", "claim": "endpoint tables", "matches_source": true, "evidence": "all routes found in controllers (points, auth, status, evacuation, facilities, eruption, field, stream, magma, route)"},
+    {"doc": "selamat-api/docs/KONTRAK-API.md:53-55", "kind": "status", "claim": "'Belum dibuat': /evacuation/events, /locations/*, /presence, /assignments, /instructions, /audit", "matches_source": false, "evidence": "src/field/field.controller.ts:16 @Post('evacuation/events') ... :105 @Get('audit'); also contradicts KONTRAK-API.md:57-73 in the same file"},
+    {"doc": "selamat-api/docs/DAFTAR-DEPENDENSI.md:47,49", "kind": "version", "claim": "SvelteKit 2.x, Vite 5.x (frontend)", "matches_source": false, "evidence": "PANDU/package.json:38 @sveltejs/kit ^3.5.2, :44 vite ^8.4.2; PANDU/README.md:359,362 say 3.5.2 / 8.4.2"},
+    {"doc": "selamat-api/docs/DAFTAR-DEPENDENSI.md:51-54 and SUBMISI-DOKUMENTASI.md:86-88", "kind": "other", "claim": "frontend uses Leaflet, Tailwind, Turf, Dexie, vite-plugin-pwa", "matches_source": false, "evidence": "none in PANDU/package.json; PANDU/README.md:164 says MapLibre GL JS"},
+    {"doc": "selamat-api/docs/DAFTAR-DEPENDENSI.md:12", "kind": "version", "claim": "Node.js 18+", "matches_source": false, "evidence": "contradicts selamat-api/README.md:85 (Node.js 20+) and PANDU/package.json:21 engines >=22.17"},
+    {"doc": "selamat-api/docs/SUBMISI-DOKUMENTASI.md:90", "kind": "other", "claim": "MySQL stores token", "matches_source": false, "evidence": "token in .token file: src/magma/magma.service.ts:41; selamat-api/README.md:159"},
+    {"doc": "selamat-api/docs/SUBMISI-DOKUMENTASI.md:115", "kind": "endpoint", "claim": "GET /api/health", "matches_source": true, "evidence": "src/app.controller.ts @Get('api/health')"},
+    {"doc": "selamat-api/docs/SUBMISI-DOKUMENTASI.md:91", "kind": "platform", "claim": "Deploy Vercel / Railway", "matches_source": true, "evidence": "no deploy config in either repo; nothing contradicts"},
+    {"doc": "PANDU/README.md:114", "kind": "version", "claim": "Node.js 22.17+", "matches_source": true, "evidence": "package.json:21 engines >=22.17"},
+    {"doc": "PANDU/README.md:356-369", "kind": "version", "claim": "component versions", "matches_source": true, "evidence": "PANDU/package.json:36-49 identical"},
+    {"doc": "PANDU/README.md:139-160", "kind": "structure", "claim": "structure map", "matches_source": true, "evidence": "src/app.css, app.html, env.ts, service-worker/, lib/{api,components,data,stores,utils}, routes/{intro,(warga),masuk,petugas/(app),operator/(app)}, static/manifest.webmanifest all exist"},
+    {"doc": "PANDU/README.md:213", "kind": "status", "claim": "Web Push and tile cache not done (TODO in code)", "matches_source": true, "evidence": "src/service-worker/index.ts:70,73 TODO"},
+    {"doc": "PANDU/README.md:326-330", "kind": "status", "claim": "backend TODO: SSE GET /stream and ETag/304", "matches_source": false, "evidence": "selamat-api/src/field/stream.ts:22 @Sse('stream'); src/common/sync.ts:7-8 ETag"}
+  ],
+  "unfinished": [
+    {"doc": "selamat-api/docs/SUBMISI-DOKUMENTASI.md:4", "kind": "placeholder", "text": "Ganti bagian dalam [...] sesuai data final tim (left unreplaced)"},
+    {"doc": "selamat-api/docs/SUBMISI-DOKUMENTASI.md:130-132", "kind": "placeholder", "text": "[URL repository], [URL demo], [URL video]"},
+    {"doc": "selamat-api/docs/SUBMISI-DOKUMENTASI.md:108,114", "kind": "placeholder", "text": "cd [folder-frontend]; http://localhost:[port]"},
+    {"doc": "selamat-api/docs/DAFTAR-DEPENDENSI.md:92", "kind": "placeholder", "text": "cd [folder-frontend]"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "name PANDU, problem and features: selamat-api/README.md:5-9,27-31,39-50; PANDU/README.md:1-4; SUBMISI-DOKUMENTASI.md:10-42"},
+    "D2": {"result": "no", "evidence": "backend: Node 20+, npm install, npm run start:dev / build+start:prod (README.md:85,91-116); frontend: Node 22.17, npm install, npm run dev/build/preview (PANDU/README.md:114-123)"},
+    "D3": {"result": "no", "evidence": "backend vars all in README.md:100-109 table + .env.example; frontend PUBLIC_ vars all have defaults (src/env.ts) and listed in .env.example referenced by README.md:118"},
+    "D4": {"result": "no", "evidence": "SUBMISI-DOKUMENTASI.md:60-76 MAGMA endpoints and server-side login/token/cache; README.md:41,71,157-161; KONTRAK-API.md:55-56 proxied MAGMA routes; PANDU/README.md:270-271 frontend never calls MAGMA directly"},
+    "D5": {"result": "no", "evidence": "stack: SUBMISI-DOKUMENTASI.md:83-91, README.md:33,71-72; connection: README.md:124-133 frontend /api proxied to backend port 3000, backend MAGMA client and MySQL/sql.js; PANDU/README.md:264-271"},
+    "D6": {"result": "no", "evidence": "selamat-api/README.md:178-191 (name, version, source link, licence) covers 13/13 backend deps; PANDU/README.md:356-369 covers 2/2 frontend deps; 15/15 = 100%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "all commands, scripts, paths and env names checked exist (documented_commands); 'cd magma-backend-nest' is a folder-name typo -> UNLISTED"},
+    "D9": {"result": "yes", "evidence": "no named dependency-scan result in any doc (grep npm audit/osv/snyk/trivy/vulnerab in both READMEs and docs/: none); DAFTAR-DEPENDENSI.md:86-94 only license-checker/npm ls commands"},
+    "D10": {"result": "yes", "evidence": "KONTRAK-API.md:53-55 says /evacuation/events, /locations/*, /presence, /assignments, /instructions, /audit 'Belum dibuat' but src/field/field.controller.ts:16-105 defines them (and KONTRAK-API.md:57-73 documents them); DAFTAR-DEPENDENSI.md:47,49 SvelteKit 2.x / Vite 5.x vs PANDU/package.json:38,44 ^3.5.2 / ^8.4.2; DAFTAR-DEPENDENSI.md:51 + SUBMISI-DOKUMENTASI.md:86 Leaflet vs PANDU/README.md:164 MapLibre; DAFTAR-DEPENDENSI.md:12 Node 18+ vs README.md:85 Node 20+; PANDU/README.md:330 SSE /stream TODO vs selamat-api/src/field/stream.ts:22"},
+    "D11": {"result": "yes", "evidence": "SUBMISI-DOKUMENTASI.md:4 'Ganti bagian dalam [...]' with placeholders left at :108, :114, :130-132 ([URL repository], [URL demo], [URL video], [folder-frontend], [port]); DAFTAR-DEPENDENSI.md:92 [folder-frontend]. Not stand-ins for a D content item."}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "no images in docs; SUBMISI-DOKUMENTASI.md:45-54 is a user process flow (steps), not components and connections"},
+    "Q2": {"result": "yes", "evidence": "selamat-api/docs/KONTRAK-API.md:11-73 method+path tables with request/response shapes, e.g. :16 GET /impact-estimate -> {minMinutes,maxMinutes,scope,computedAt}; :22 POST /auth/login body and response"},
+    "Q3": {"result": "no", "evidence": "borderline: README.md:115 build+start:prod and env table, PANDU/README.md:127-129,211-212,266-267 static build needs 200.html fallback and PUBLIC_API_BASE at build; but no host/platform or deploy procedure (SUBMISI-DOKUMENTASI.md:91 'Vercel / Railway' is only a table cell)"},
+    "Q4": {"result": "yes", "evidence": "PANDU/README.md:33-46 add point (long-press / button) and verify (approve/reject/merge), :50-57 citizen obstacle report flow incl. SMS, :67-76 operator pages, :84-89 petugas tabs; SUBMISI-DOKUMENTASI.md:118-124 7-step usage"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure maps selamat-api/README.md:56-79 and PANDU/README.md:139-160; developer notes selamat-api/README.md:137-155 (npm run check tests, code conventions, how to add a feature folder)"},
+    "Q7": {"result": "yes", "evidence": "selamat-api/README.md:170-174 known limitations (open /api/magma/* without global 3 s limit; synchronize:true; in-memory limits); PANDU/README.md:215-216 stale service-worker fix, :218-224 untested items and chunk-size warning"}
+  },
+  "unlisted": [
+    "selamat-api/docs/SUBMISI-DOKUMENTASI.md:99 and DAFTAR-DEPENDENSI.md:85 'cd magma-backend-nest' folder-name typo (repo is selamat-api)",
+    "selamat-api/docs/DAFTAR-DEPENDENSI.md and SUBMISI-DOKUMENTASI.md use the old name SIAGA RESPON while READMEs say PANDU",
+    "selamat-api/.gitignore:8 ignores docs/ yet docs/ files are tracked and present",
+    "SUBMISI-DOKUMENTASI.md:34-42 lists features (priority list, early warning, terrain) that README.md:47-50 marks 'Belum ada' (also covered by D10 contradiction set)"
+  ],
+  "flags": [],
+  "notes": [
+    "Two repos judged together as one team. Implementasi facts not needed as a map.",
+    "Outside links are only component sources and data-attribution URLs, no docs held outside the repo, so DOC-OUTSIDE-REPO not raised.",
+    "SUBMISI-DOKUMENTASI.md is a submission doc template, not labelled as a plan, so checked for D10/D11."
+  ]
+}

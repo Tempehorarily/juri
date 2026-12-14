@@ -1,0 +1,120 @@
+{
+  "team": "Jos.js",
+  "folder": "13_Ahmadnidzam__Geosiga",
+  "row_original": 13,
+  "live_row": 13,
+  "source_url": "https://github.com/Ahmadnidzam/Geosiga",
+  "commit": "5bda8e5 2026-12-13 18:44:49 +0700",
+  "parts": [
+    {"path": "server", "stack": "Laravel 13 (PHP) + Vite/Tailwind assets", "role": "backend", "runtime": true},
+    {"path": "mobile", "stack": "Flutter (Android)", "role": "mobile", "runtime": true},
+    {"path": "mobile/packages/geosiga_map", "stack": "Flutter local library", "role": "other", "runtime": false},
+    {"path": "tools", "stack": "Python 3 stdlib asset builders (map-assets called by server AreaPack.php:77; sounds)", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 69},
+    {"path": "docs/cara-kerja.md", "kind": "md", "lines_or_pages": 87},
+    {"path": "docs/deskripsi-aplikasi.md", "kind": "md", "lines_or_pages": 74},
+    {"path": "docs/instalasi-dan-penggunaan.md", "kind": "md", "lines_or_pages": 99},
+    {"path": "docs/keamanan.md", "kind": "md", "lines_or_pages": 35},
+    {"path": "docs/komponen-dan-lisensi.md", "kind": "md", "lines_or_pages": 87},
+    {"path": "docs/pemanfaatan-api-magma.md", "kind": "md", "lines_or_pages": 40},
+    {"path": "docs/pengungkapan-ai.md", "kind": "md", "lines_or_pages": 29},
+    {"path": "server/README.md", "kind": "readme", "lines_or_pages": 6},
+    {"path": "mobile/README.md", "kind": "readme", "lines_or_pages": 6},
+    {"path": "mobile/packages/geosiga_map/README.md", "kind": "readme", "lines_or_pages": 4},
+    {"path": "mobile/assets/kebijakan-privasi.md", "kind": "md", "lines_or_pages": 69},
+    {"path": "server/.env.example", "kind": "other", "lines_or_pages": 90}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 14, "target_kind": "video"},
+    {"file": "README.md", "line": 15, "target_kind": "web"},
+    {"file": "README.md", "line": 47, "target_kind": "web"},
+    {"file": "docs/instalasi-dan-penggunaan.md", "line": 9, "target_kind": "web"},
+    {"file": "docs/keamanan.md", "line": 13, "target_kind": "web"},
+    {"file": "docs/komponen-dan-lisensi.md", "line": 58, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "server", "names": ["APP_KEY (key:generate)", "DB_CONNECTION/DB_HOST/DB_DATABASE/DB_USERNAME/DB_PASSWORD", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_BASE_URL (default)", "MAGMA_TIMEOUT (default)", "ZAI_API_KEY (optional)", "GEOSIGA_AI_ENABLED (default false)", "FCM_PROJECT_ID (optional)", "FCM_CREDENTIALS (optional)", "SMS_GATEWAY_URL/USERNAME/PASSWORD (optional)", "GEOSIGA_PYTHON (default python3)"], "template": "server/.env.example (lists all required ones; pointed to by docs/instalasi-dan-penggunaan.md:38 and table :55-61)"},
+    {"part": "mobile", "names": ["GEOSIGA_API (dart-define, default http://10.0.2.2:8000 at mobile/lib/core/geosiga_api.dart:30-31)"], "template": "documented at docs/instalasi-dan-penggunaan.md:81,84"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["server/config/magma.php:6-8 (MAGMA_BASE_URL vsi.esdm.go.id, app id, secret)", "server/app/Services/Magma/MagmaClient.php", "server/app/Services/Hazard/HazardFetcher.php:26-32 magma.* tasks"]},
+  "direct_runtime_deps": {"count": 18, "manifests": [
+    "server/composer.json require: laravel/framework, laravel/tinker (php platform excluded) = 2",
+    "server/package.json: no dependencies (all devDependencies; optionalDependencies @laravel/multiplex excluded) = 0",
+    "mobile/pubspec.yaml dependencies: cupertino_icons, flutter_tts, flutter_local_notifications, http, shared_preferences, geolocator, url_launcher, firebase_core, firebase_messaging, timezone, llama_flutter_android, crypto, path_provider, speech_to_text = 14 (flutter sdk and own path package geosiga_map excluded)",
+    "mobile/packages/geosiga_map/pubspec.yaml dependencies: flutter_map, latlong2 = 2"
+  ]},
+  "component_list": {"path": "docs/komponen-dan-lisensi.md", "entries_complete": 18, "coverage_pct": 100, "fields_present": ["name", "version", "source", "licence"]},
+  "documented_commands": [
+    {"doc": "docs/instalasi-dan-penggunaan.md:37", "command_or_path": "composer install", "matches_source": true, "evidence": "server/composer.json exists"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:38", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": "server/.env.example exists"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:39", "command_or_path": "php artisan key:generate", "matches_source": true, "evidence": "Laravel built-in; server/artisan project"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:45", "command_or_path": "php artisan migrate --seed", "matches_source": true, "evidence": "server/database/seeders/DatabaseSeeder.php exists"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:46-47", "command_or_path": "php artisan geosiga:region kabupaten-magelang database/data/kabupaten-magelang.geojson --name --province --volcano", "matches_source": true, "evidence": "server/app/Console/Commands/ImportRegion.php:10-12 signature with these options; server/database/data/kabupaten-magelang.geojson exists"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:48", "command_or_path": "php artisan geosiga:user <email> --name --role --region", "matches_source": true, "evidence": "server/app/Console/Commands/CreateUser.php:13"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:49-50", "command_or_path": "npm install; npm run build", "matches_source": true, "evidence": "server/package.json scripts.build = vite build"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:57-61", "command_or_path": "env names DB_*, MAGMA_APP_ID, MAGMA_SECRET_KEY, GEOSIGA_AI_ENABLED, ZAI_API_KEY, FCM_PROJECT_ID, FCM_CREDENTIALS, SMS_GATEWAY_*", "matches_source": true, "evidence": "server/config/magma.php:7-8, config/geosiga.php:26, config/services.php:32,51-53,58-59; all in server/.env.example:23-89"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:66-67", "command_or_path": "php artisan serve; php artisan schedule:work", "matches_source": true, "evidence": "Laravel built-ins; schedule defined in server/routes/console.php:16-31"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:78,81,84", "command_or_path": "flutter pub get; flutter run/build apk --dart-define=GEOSIGA_API=...", "matches_source": true, "evidence": "mobile/pubspec.yaml exists; GEOSIGA_API read at mobile/lib/core/geosiga_api.dart:30"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:89", "command_or_path": "mobile/android/app/google-services.json", "matches_source": true, "evidence": "file exists"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:94-96", "command_or_path": "php artisan test; flutter analyze && flutter test; cd mobile/packages/geosiga_map && flutter test", "matches_source": true, "evidence": "server/tests, mobile/test, mobile/packages/geosiga_map/test exist"},
+    {"doc": "docs/cara-kerja.md:40", "command_or_path": "server/config/geosiga.php", "matches_source": true, "evidence": "exists, alert_radius_km at :15-21"},
+    {"doc": "docs/komponen-dan-lisensi.md:59", "command_or_path": "tools/sounds/make_alert_tones.py", "matches_source": true, "evidence": "exists"}
+  ],
+  "claims_checked": [
+    {"doc": "docs/komponen-dan-lisensi.md:14-15", "kind": "version", "claim": "Laravel Framework 13.46.0, Tinker 3.2.0", "matches_source": true, "evidence": "composer.json ^13.17, ^3.0; composer.lock v13.46.0, v3.2.0"},
+    {"doc": "docs/komponen-dan-lisensi.md:16", "kind": "version", "claim": "Guzzle 8.7", "matches_source": true, "evidence": "composer.lock guzzlehttp/guzzle 8.7.0"},
+    {"doc": "docs/komponen-dan-lisensi.md:18-23", "kind": "version", "claim": "MapLibre 6.22.0, Kumbh Sans 5.3.1, Tailwind 4.3.5, Vite 8.4.2, laravel-vite-plugin 3.2.1, concurrently 10.1.0", "matches_source": true, "evidence": "package.json ranges satisfied; package-lock.json versions identical"},
+    {"doc": "docs/komponen-dan-lisensi.md:25", "kind": "version", "claim": "PHPUnit 12.5.48, Mockery 1.6.15, Faker 1.24.1, Pint 1.32.3, Pail 1.3.0, Pao 1.1.6, Collision 8.9.6", "matches_source": true, "evidence": "composer.lock packages-dev identical"},
+    {"doc": "docs/komponen-dan-lisensi.md:33-47", "kind": "version", "claim": "Flutter 3.35.7 and 16 Dart package versions", "matches_source": true, "evidence": "pubspec.lock versions identical (flutter_map 8.3.2 ... timezone 0.10.1); sdks flutter >=3.35.6"},
+    {"doc": "README.md:20-23; docs/instalasi-dan-penggunaan.md:33,74", "kind": "version", "claim": "Flutter 3.35, Dart 3.9, Laravel 13, PHP 8.4+", "matches_source": true, "evidence": "pubspec sdk ^3.9.2; composer php ^8.3 (8.4+ satisfies); framework ^13.17"},
+    {"doc": "docs/komponen-dan-lisensi.md:13", "kind": "version", "claim": "PHP 8.5 runtime", "matches_source": true, "evidence": "composer php ^8.3 allows 8.5"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:70,81", "kind": "port", "claim": "localhost:8000", "matches_source": true, "evidence": "php artisan serve default; server/.env.example:5 APP_URL :8000; mobile/lib/core/geosiga_api.dart:31 default :8000"},
+    {"doc": "docs/cara-kerja.md:73-87", "kind": "structure", "claim": "source map (Magma client, console.php, HazardFetcher, AlertRules, AlertTargeting, HazardMap, Ai, api.php, Pemda, features, core, geosiga_map, tests)", "matches_source": true, "evidence": "all paths exist (ls server/app/Services/{Magma,Hazard,Ai}, server/routes, Controllers/Pemda, mobile/lib/{core,features})"},
+    {"doc": "docs/cara-kerja.md:40", "kind": "other", "claim": "radius volcano 30, quake 100, tsunami 300, ground movement 20 km", "matches_source": true, "evidence": "server/config/geosiga.php:15-21"},
+    {"doc": "docs/pemanfaatan-api-magma.md:11-16", "kind": "other", "claim": "poll intervals 1/1/3/5/5/5 min", "matches_source": true, "evidence": "server/app/Services/Hazard/HazardFetcher.php:27-32"},
+    {"doc": "docs/deskripsi-aplikasi.md:33", "kind": "count", "claim": "eight drill scenarios", "matches_source": true, "evidence": "mobile/lib/features/drill/drill_page.dart:26-35 has 8 entries"},
+    {"doc": "docs/keamanan.md:13", "kind": "count", "claim": "107 packages in mobile/pubspec.lock", "matches_source": true, "evidence": "pubspec.lock 112 entries minus 4 sdk minus 1 path = 107"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:99", "kind": "count", "claim": "96 server tests", "matches_source": true, "evidence": "96 public function test_* in server/tests"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:99", "kind": "count", "claim": "11 map library tests", "matches_source": true, "evidence": "11 test()/testWidgets() in mobile/packages/geosiga_map/test"},
+    {"doc": "docs/instalasi-dan-penggunaan.md:99", "kind": "count", "claim": "47 app tests (uji aplikasi)", "matches_source": false, "evidence": "mobile/test has 50 top-level test()/testWidgets() calls inside main(), none skipped, no generated tests: a11y 2, action_page 6, assistant_panel 1, assistant 5, evac_route 9, intro_page 3, live_flow 11, location 2, offline_on_push 1, phone_page 1, widget_test 9"},
+    {"doc": "docs/deskripsi-aplikasi.md:73", "kind": "status", "claim": "step templates currently labelled CONTOH", "matches_source": true, "evidence": "server/database/seeders/GuidanceTemplateSeeder.php:8; Api/HazardController.php:106"},
+    {"doc": "docs/komponen-dan-lisensi.md:70", "kind": "other", "claim": "PushChannel interface", "matches_source": true, "evidence": "server/app/Services/Push/PushChannel.php:6"},
+    {"doc": "docs/cara-kerja.md:65; README.md:24", "kind": "platform", "claim": "MySQL/MariaDB database; Cloudflare Tunnel hosting (komponen:74)", "matches_source": true, "evidence": "server/.env.example:23 DB_CONNECTION=mysql; no deploy config in repo contradicts the hosting note"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "docs/deskripsi-aplikasi.md:7 name+summary, :9-17 problem, :27-44 main features"},
+    "D2": {"result": "no", "evidence": "server: docs/instalasi-dan-penggunaan.md:33 tools, :35-51 install, :65-68 run; mobile: :74 tools, :76-85 pub get/run/build"},
+    "D3": {"result": "no", "evidence": "server required vars (DB_*, MAGMA_APP_ID, MAGMA_SECRET_KEY, APP_KEY) in server/.env.example:3,23-28,69-70, pointed to at docs/instalasi-dan-penggunaan.md:38,42 and table :55-61; mobile GEOSIGA_API has default and is documented at :81,84"},
+    "D4": {"result": "no", "evidence": "docs/pemanfaatan-api-magma.md:9-16 data used, :25-30 server-only flow, env credentials, token reuse, login slot; docs/cara-kerja.md:23"},
+    "D5": {"result": "no", "evidence": "docs/cara-kerja.md:61-69 technology table and :7-27 data flow (MAGMA -> server fetcher -> DB -> API -> Android, FCM)"},
+    "D6": {"result": "no", "evidence": "docs/komponen-dan-lisensi.md:11-47: 18 of 18 direct runtime deps (composer 2, pubspec 14, geosiga_map 2) listed with name, version, licence, source (pub.dev stated at :29) = 100%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "all 14 documented commands/paths/env names exist (see documented_commands)"},
+    "D9": {"result": "no", "evidence": "docs/keamanan.md:11-13 composer audit and npm audit output lines, OSV.dev check of pubspec.lock"},
+    "D10": {"result": "yes", "evidence": "docs/instalasi-dan-penggunaan.md:99 states 47 app tests; mobile/test contains 50 test()/testWidgets() cases (e.g. live_flow_test.dart:89-208 has 11, evac_route_test.dart:31-121 has 9, widget_test.dart:79-365 has 9). Other counts (96 server, 11 map, 107 packages, 8 scenarios) match."},
+    "D11": {"result": "no", "evidence": "no TODO/TBD/placeholder in README.md, docs/*.md, part READMEs; all 40 relative links/src targets exist (checked each)"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "docs/cara-kerja.md:7-21 Mermaid flowchart with 13 components and arrows (MAGMA, BMKG, WMS, fetcher, MySQL, rules, FCM, API, panel, Android, offline pack)"},
+    "Q2": {"result": "no", "evidence": "no own endpoint table/OpenAPI; docs only point to server/routes/api.php (docs/cara-kerja.md:82)"},
+    "Q3": {"result": "no", "evidence": "no server deployment guide: only demo URL and a hosting note (docs/komponen-dan-lisensi.md:74 Cloudflare Tunnel) and release APK build (instalasi:84); no production platform steps/env, no Dockerfile"},
+    "Q4": {"result": "no", "evidence": "docs/instalasi-dan-penggunaan.md:9-11 install steps, :13-20 menu purpose table (feature list), :22 one flow (simulation); not step-by-step flows for 3 features, no captioned screenshots"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map docs/cara-kerja.md:73-87 (what lives where) + developer note how to run tests/lint docs/instalasi-dan-penggunaan.md:91-97"},
+    "Q7": {"result": "no", "evidence": "no limitations/troubleshooting section; scattered notes (instalasi:7 RAM for offline AI, :63 and :70 scheduler cautions) and docs/deskripsi-aplikasi.md:66-74 is coverage + future work; borderline, counted no"}
+  },
+  "unlisted": [
+    "docs/instalasi-dan-penggunaan.md:33 says PHP 8.4+ while server/composer.json requires ^8.3 (doc stricter, not a contradiction)",
+    "server/composer.json still carries Laravel skeleton name/description (laravel/laravel) - not a doc item"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "Implementasi facts used only as a map of parts.",
+    "Documentation is a README index linking to 7 docs/ files covering every required item.",
+    "D10 rests on a single exact count (47 vs 50 app tests); the doc dates the result 13 Dec, commit is 13 Dec 18:44, so tests may have been added after the run, but the stated count still contradicts the submitted source.",
+    "No AI-assistant files (CLAUDE.md etc.) found in the repo; server/resources/ai/aturan-ai.md is the in-app AI rule file, not an AI-assistant file, and was not used for any item."
+  ]
+}

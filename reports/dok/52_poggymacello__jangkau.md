@@ -1,0 +1,12 @@
+### Tangkuban Tech (folder 52_poggymacello__jangkau)
+Type: git   Parts: backend (Python FastAPI + SQLite), web/dashboard (React/Vite PWA); non-runtime: deploy/ (Caddy, systemd), data/ precompute, web/prototype design mockup   Stack: Python 3.12 + FastAPI, React + Vite + TS, Caddy on Azure VM   Commit: 669c939 2026-12-13 23:28:42 +0700
+Aspect: Dokumentasi
+
+| Kolom | Mistakes (ids) | Practices (ids) | Skor (5 + min(P,5) - M) | Evidence |
+|---|---|---|---|---|
+| Dokumentasi | D10,D11 | Q1,Q2,Q3,Q4,Q6,Q7 | 8 (5 + 5 - 2) | D10: web/dashboard/README.md:42 says route `/` is the map and operations panel, but src/routes/index.tsx:4-5 maps `/` to the landing page (BerandaPage) and the dashboard is at /dasbor (README.md:52). docs/KEAMANAN.md:87 says the live accuracy check has not been done against the live API, but docs/AKURASI_2026-12-12.md:5-9 records it (69 volcanoes, 0 differences), and README.md:32 cites that record. D11: docs/KEAMANAN.md:3 and :22 cite `00_INFO.md` §2, which is not in the source (PRD.md:2 shows it sits at ../00_INFO.md, outside the repo); web/design-system/README.md:10 also points to two missing files. Q1: DEPLOY.md:9-12 ASCII diagram. Q2: backend/openapi.yaml (26 paths), README.md:23,235. Q3: DEPLOY.md:33-158. Q4: README.md:83-88 flow plus 6 captioned screenshots (README.md:94-130). Q6: README.md:276-289 structure map plus README.md:254-262 test/lint notes. Q7: KEAMANAN.md:83-88 remaining risks, README.md:211 |
+
+Flags: DOC-OUTSIDE-REPO (web evidence links README.md:71,73,75; demo URLs README.md:11-12)
+Strength: Very complete docs. MAGMA usage section with endpoint, TTL and quota tables (README.md:164-193). Full SBOM in docs/KOMPONEN.md: 59 of 59 direct runtime deps have version, licence and source, and every version matches the manifests. OpenAPI spec, a detailed VPS deploy and rollback guide, and scan results (pip-audit, pnpm audit, osv-scanner).
+Weakness: Some docs are stale. The dashboard README route table predates the move to /dasbor. KEAMANAN.md still says a check that was later done is "not yet done", and it cites a rules file kept outside the repo. Further stale notes are recorded as UNLISTED: DEPLOY.md:87 mentions a Google Maps key and DEPLOY.md:91 says the repo is private.
+Confidence: high   Not verified: the deployed server state; whether the AKURASI record reflects a real live run (taken as written). Dated audit cells in KEAMANAN.md:10,16 (118 tests, 156 npm packages) were not counted as D10 because they are dated 11 Dec snapshot results.

@@ -1,0 +1,79 @@
+{
+  "team": "Kenapa Bandung?", "folder": "85_utsrale__SwaraBumi", "row_original": 85, "live_row": 84, "commit": "f676c24 2026-12-13 23:53:27 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python 3.12 FastAPI (Dockerfile, render.yaml)", "role": "backend", "runtime": true},
+    {"path": "frontend", "stack": "React 18 + Vite 5 + Tailwind 4 (vercel.json)", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 82},
+    {"path": "docs/API_CONTRACT.md", "kind": "md", "lines_or_pages": 85},
+    {"path": "docs/DEMO_SCRIPT.md", "kind": "md", "lines_or_pages": 51},
+    {"path": "docs/DEPENDENCIES_AND_LICENSES.md", "kind": "md", "lines_or_pages": 42},
+    {"path": "docs/SECURITY_AUDIT.md", "kind": "md", "lines_or_pages": 35},
+    {"path": "docs/AI_USAGE.md", "kind": "md", "lines_or_pages": 9},
+    {"path": "DESIGN.md", "kind": "md", "lines_or_pages": 107},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 21},
+    {"path": "frontend/.env.example", "kind": "other", "lines_or_pages": 2}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 14, "target_kind": "web"},
+    {"file": "README.md", "line": 15, "target_kind": "video"},
+    {"file": "DESIGN.md", "line": 11, "target_kind": "other"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["MAGMA_API_BASE_URL (default)", "MAGMA_APP_ID (required, default empty)", "MAGMA_SECRET_KEY (required, default empty)", "MAGMA_CACHE_TTL_SECONDS (default)", "MAGMA_STALE_MAX_SECONDS (default)", "WMS_TILE_CACHE_TTL_SECONDS (default)", "USE_MOCK_DATA (default true)", "DATABASE_URL (default, unused)", "FRONTEND_ORIGIN (default)", "VERCEL (platform)"], "template": ".env.example (backend/app/config.py:15-23, magma_client.py:29)"},
+    {"part": "frontend", "names": ["VITE_API_BASE_URL (optional, default '' uses Vite proxy)"], "template": "frontend/.env.example (frontend/src/services/api.js:1)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/app/magma_client.py:482 /api/v2/volcano/list", "backend/app/magma_client.py:543 /api/v2/earthquake-tsunami/filter", "backend/app/magma_client.py:568 /api/public/geohazard/my-location"]},
+  "direct_runtime_deps": {"count": 16, "manifests": ["backend/requirements.txt (12 entries incl. pytest, pip-audit; used by Dockerfile and render.yaml)", "frontend/package.json dependencies (6: echarts, leaflet, leaflet.heat, lucide-react, react, react-dom)"]},
+  "component_list": {"path": "docs/DEPENDENCIES_AND_LICENSES.md", "entries_complete": 16, "coverage_pct": 100, "fields_present": ["name", "version", "source (GitHub URL)", "licence"]},
+  "documented_commands": [
+    {"doc": "README.md:48-58", "command_or_path": "cd backend; python -m venv .venv; pip install -r requirements.txt", "matches_source": true, "evidence": "backend/requirements.txt exists"},
+    {"doc": "README.md:56", "command_or_path": "copy ..\\.env.example .env", "matches_source": true, "evidence": "root .env.example exists"},
+    {"doc": "README.md:58", "command_or_path": "uvicorn app.main:app", "matches_source": true, "evidence": "backend/app/main.py defines app"},
+    {"doc": "README.md:57", "command_or_path": "MAGMA_APP_ID, MAGMA_SECRET_KEY, USE_MOCK_DATA", "matches_source": true, "evidence": "backend/app/config.py:16-21"},
+    {"doc": "README.md:64-67", "command_or_path": "cd frontend; npm install; copy .env.example .env; npm run dev", "matches_source": true, "evidence": "frontend/.env.example exists; package.json scripts.dev"},
+    {"doc": "docs/SECURITY_AUDIT.md:9-17", "command_or_path": "pip-audit -r requirements.txt; npm audit", "matches_source": true, "evidence": "backend/requirements.txt, frontend/package-lock.json exist"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:58,60", "kind": "port", "claim": "backend 8000", "matches_source": true, "evidence": "backend/Dockerfile EXPOSE 8000; frontend/vite.config.js:11"},
+    {"doc": "README.md:69", "kind": "port", "claim": "frontend 5173", "matches_source": true, "evidence": "frontend/vite.config.js:8"},
+    {"doc": "docs/API_CONTRACT.md:17,41,45,64,67", "kind": "endpoint", "claim": "/api/volcanoes, /api/volcanoes/{id}/analytics, /api/hazards/density, /api/geohazard/my-location, /api/geohazard/wms-layers, /api/geohazard/wms", "matches_source": true, "evidence": "backend/app/main.py:97,103,150,171,180,194"},
+    {"doc": "README.md:30", "kind": "count", "claim": "5 WMS pmbgi layers", "matches_source": true, "evidence": "backend/app/magma_client.py:44-68"},
+    {"doc": "README.md:76", "kind": "other", "claim": "MIN_LOGIN_INTERVAL_SECONDS = 3600", "matches_source": true, "evidence": "backend/app/magma_client.py:25"},
+    {"doc": "docs/DEPENDENCIES_AND_LICENSES.md:37", "kind": "version", "claim": "Vitest ^2.1.8", "matches_source": false, "evidence": "frontend/package.json devDependencies vitest ^3.2.4 (incompatible major)"},
+    {"doc": "docs/DEPENDENCIES_AND_LICENSES.md:39", "kind": "version", "claim": "jsdom ^25.0.1", "matches_source": false, "evidence": "frontend/package.json jsdom ^26.1.0 (incompatible major)"},
+    {"doc": "docs/DEPENDENCIES_AND_LICENSES.md:11-35 (others)", "kind": "version", "claim": "other versions", "matches_source": true, "evidence": "ranges compatible with requirements.txt / package.json"},
+    {"doc": "README.md:39", "kind": "other", "claim": "Backend uses pandas/numpy/scipy/statsmodels, lifelines; data stored in JSON/SQLite", "matches_source": false, "evidence": "no import of pandas/numpy/scipy/statsmodels/lifelines in backend (grep only hits docstring TODOs, e.g. backend/app/stats_timeseries.py:106 'TODO (Orang 2): Implementasikan KaplanMeierFitter dari library lifelines'); database_url config.py:22 is never read; caches are JSON only (magma_client.py:31-32)"},
+    {"doc": "README.md:29, README.md:6", "kind": "status", "claim": "Kaplan-Meier estimate is a feature", "matches_source": false, "evidence": "backend/app/stats_timeseries.py:103-121 compute_kaplan_meier returns only the median of durations with TODO for KaplanMeierFitter"},
+    {"doc": "docs/DEMO_SCRIPT.md:8 vs README.md:14", "kind": "platform", "claim": "production on Vercel + Render vs API docs URL on railway.app", "matches_source": false, "evidence": "render.yaml present; README.md:14 points to *.up.railway.app; two docs name different backend hosts"}
+  ],
+  "unfinished": [
+    {"doc": "docs/SECURITY_AUDIT.md:34", "kind": "placeholder", "text": "[ ] Aplikasi demo berjalan menggunakan HTTPS (isi/centang setelah deploy online selesai)"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-6 name and purpose (monitoring 4 geological hazards, descriptive stats without reinterpreting official status); README.md:26-31 main features"},
+    "D2": {"result": "no", "evidence": "README.md:46-69 backend (Python venv, pip install, uvicorn) and frontend (npm install, npm run dev) concrete commands"},
+    "D3": {"result": "no", "evidence": "required MAGMA_APP_ID/MAGMA_SECRET_KEY named at README.md:57 and in .env.example:5-6; frontend VITE_API_BASE_URL in frontend/.env.example, README.md:66; others have defaults (config.py:15-23)"},
+    "D4": {"result": "no", "evidence": "docs/API_CONTRACT.md:5-11 lists MAGMA endpoints used and token cached on server, login max 1x/hour; README.md:39,75-76 credentials only in backend"},
+    "D5": {"result": "no", "evidence": "README.md:35-40 stack per part; README.md:30 WMS through backend proxy; README.md:39 token and cache on server; docs/API_CONTRACT.md:3 backend/frontend contract mapped to MAGMA"},
+    "D6": {"result": "no", "evidence": "docs/DEPENDENCIES_AND_LICENSES.md:9-42 name/version/source URL/licence for all 12 requirements.txt entries and all 6 frontend runtime deps (100%)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "all documented commands, files and env vars exist (see documented_commands)"},
+    "D9": {"result": "no", "evidence": "docs/SECURITY_AUDIT.md:20-31 pip-audit and npm audit results dated 2026-12-13"},
+    "D10": {"result": "yes", "evidence": "README.md:39 says backend uses pandas/numpy/scipy/statsmodels/lifelines and SQLite storage, but no backend file imports them (backend/app/stats_timeseries.py:106 TODO to implement lifelines KaplanMeierFitter; config.py:22 database_url never read, caches are JSON magma_client.py:31-32); also docs/DEPENDENCIES_AND_LICENSES.md:37 Vitest ^2.1.8 vs frontend/package.json vitest ^3.2.4 and :39 jsdom ^25.0.1 vs ^26.1.0; docs/DEMO_SCRIPT.md:8 'Vercel + Render' vs README.md:14 railway.app API URL"},
+    "D11": {"result": "yes", "evidence": "docs/SECURITY_AUDIT.md:34 placeholder '(isi/centang setelah deploy online selesai)'"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "no diagram image, Mermaid or ASCII diagram in any doc"},
+    "Q2": {"result": "yes", "evidence": "docs/API_CONTRACT.md:17-40 GET /api/volcanoes with example JSON response; :41-85 other own endpoints with params; README.md:60 FastAPI /docs"},
+    "Q3": {"result": "no", "evidence": "render.yaml, Dockerfile and vercel.json exist but no doc explains how to deploy; README.md:14 only gives the URLs"},
+    "Q4": {"result": "yes", "evidence": "docs/DEMO_SCRIPT.md:22-40 step-by-step flow for Beranda filter/GPS (:24-28), volcano statistics detail (:29-34), WMS hazard map with Lokasi saya (:35-40)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "README.md:17-18 only points to backend/ and frontend/; no file map with roles, no developer note (no test/lint command documented)"},
+    "Q7": {"result": "no", "evidence": "no limitations/troubleshooting section; docs/SECURITY_AUDIT.md:27-28 one known echarts vulnerability with mitigation only"}
+  },
+  "unlisted": ["Docs reference team roles 'Orang 1-4' (docs/API_CONTRACT.md:3); DESIGN.md:11 references ../Konsep Pola Gunung.pdf and ../Pola Gunung — UI lengkap.html outside the repo (design spec, not checked)", ".env.example:1 calls the project 'Pola Gunung' and MAGMA_API_BASE_URL magma.esdm.go.id differs from code default vsi.esdm.go.id (config.py:15) and render.yaml"],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": ["DESIGN.md treated as a design spec (plan): counts for D1-D6/practices, not checked for D10/D11", "AI_USAGE.md recorded; D7 held"]
+}

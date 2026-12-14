@@ -1,0 +1,73 @@
+{
+  "team": "kijangbuana",
+  "folder": "26_irfanferdynansyah__volcanex-kijangbuana",
+  "row_original": 26,
+  "live_row": 25,
+  "commit": "5aaee6f 2026-12-13 17:51:21 +0700",
+  "parts": [
+    {"path": "server.js", "stack": "Node.js/Express (ESM)", "role": "backend", "runtime": true},
+    {"path": "index.html", "stack": "static HTML/JS served by server.js express.static", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 34}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 9, "target_kind": "web"},
+    {"file": "README.md", "line": 10, "target_kind": "video"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "server.js", "names": ["PORT (default 3001)", "VERCEL (optional)", "MAGMA_BASE_URL (default only in getMagmaToken server.js:62; default '' in /api/volcanoes server.js:113, so effectively required)", "MAGMA_LOGIN_ENDPOINT (default)", "MAGMA_APP_ID (required, server.js:64,67)", "MAGMA_SECRET_KEY (required, server.js:65,67)", "MAGMA_VOLCANO_ENDPOINT (default)", "MAGMA_WMS_URL (default)"], "template": "none in tree (README.md:28 names .env.example, git ls-files shows no such file)"},
+    {"part": "index.html", "names": [], "template": ""}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["server.js:62 base https://vsi.esdm.go.id/data/api", "server.js:63 /login/stakeholder", "server.js:114 /gunung-api", "server.js:196 public geohazard WMS"]},
+  "direct_runtime_deps": {"count": 3, "manifests": ["package.json:11-15 (cors, dotenv, express)"]},
+  "component_list": {"path": "", "entries_complete": 0, "coverage_pct": 0, "fields_present": [], "note": "README.md:27 only names 'Express, CORS, Dotenv' inside a tree comment, no version/source/licence"},
+  "documented_commands": [
+    {"doc": "README.md:10", "command_or_path": "docs/Demo_VOLCANEX_KijangBuana.mp4 (reader told to watch)", "matches_source": false, "evidence": "git ls-files: no docs/ folder; reference only, counted under D11 not D8 (not needed to run/configure)"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:28", "kind": "structure", "claim": ".env.example template in repo root", "matches_source": false, "evidence": "git ls-files lists only .gitignore, README.md, index.html, package-lock.json, package.json, server.js"},
+    {"doc": "README.md:31-34", "kind": "structure", "claim": "docs/ with PitchDeck_VOLCANEX_KijangBuana.pdf, Demo_VOLCANEX_KijangBuana.mp4, Konsep_Proyek_VOLCANEX.pdf", "matches_source": false, "evidence": "no docs/ folder in tree (ls -la, git ls-files)"},
+    {"doc": "README.md:25-27,29", "kind": "structure", "claim": "index.html, server.js, package.json, .gitignore", "matches_source": true, "evidence": "present in root"},
+    {"doc": "README.md:30", "kind": "status", "claim": "README.md contains 'Panduan instalasi, arsitektur, dan peta lokasi berkas'", "matches_source": false, "evidence": "README.md (33 lines, ends mid code block at line 34) has no installation or architecture section"},
+    {"doc": "README.md:27", "kind": "other", "claim": "package.json deps Express, CORS, Dotenv", "matches_source": true, "evidence": "package.json:11-15"},
+    {"doc": "README.md:15", "kind": "other", "claim": "WMS layers pmbgi:KRB_GA_2023_KSP and pmbgi:ga_rek", "matches_source": true, "evidence": "server.js:43 ALLOWED_WMS_LAYERS"},
+    {"doc": "README.md:26", "kind": "other", "claim": "Token cache 55 menit & WMS cache 24 jam", "matches_source": true, "evidence": "server.js:39,41"},
+    {"doc": "README.md:9", "kind": "platform", "claim": "deployed on onrender.com", "matches_source": true, "evidence": "no deploy config in repo and no other doc names a platform; server.js:45,228 VERCEL branches are code, not a doc claim; not a contradiction"}
+  ],
+  "unfinished": [
+    {"doc": "README.md:9", "kind": "placeholder", "text": "(Ganti dengan URL hasil deploy Anda)"},
+    {"doc": "README.md:10", "kind": "broken-link", "text": "docs/Demo_VOLCANEX_KijangBuana.mp4 not in source"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "yes", "evidence": "README.md:1,5 give name + subtitle 'Volcanic Monitoring & Disaster Mitigation Platform' + tagline only; no problem statement anywhere in README.md (read in full, 33 lines). Features appear only as test steps (README.md:14-17)."},
+    "D2": {"result": "yes", "evidence": "README.md has no install or run commands (no npm install / npm start / node server.js); README.md:12 'Tanpa Instalasi' juror path only. package.json:7-10 has start/dev scripts but docs never mention them."},
+    "D3": {"result": "yes", "evidence": "server.js:64-67 requires MAGMA_APP_ID, MAGMA_SECRET_KEY (no default) and server.js:113 MAGMA_BASE_URL default ''; no variable is named in README.md; README.md:28 points to .env.example which is not in the source."},
+    "D4": {"result": "yes", "evidence": "Code calls MAGMA login and /gunung-api (server.js:63,114). README.md only mentions WMS layer names (README.md:15) and 'Backend Proxy aman (Token Cache 55 menit & WMS Cache 24 jam)' (README.md:26); it never says the app uses MAGMA volcano data, which endpoints, or the login/token flow. Borderline."},
+    "D5": {"result": "yes", "evidence": "No architecture section; only tree comments README.md:25-27 ('Antarmuka utama', 'Backend Proxy aman', 'Node.js (Express, CORS, Dotenv)'). How the parts connect (browser -> own proxy -> MAGMA API/WMS) is not described. Borderline."},
+    "D6": {"result": "yes", "evidence": "No component list with version/source/licence; 0 of 3 direct runtime deps (package.json:11-15) covered."},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "Docs tell the reader to run/edit nothing in the source (no commands). The only in-repo file reference (README.md:10 video) is not needed to run/configure: counted under D11."},
+    "D9": {"result": "yes", "evidence": "No dependency scan result in README.md (only doc)."},
+    "D10": {"result": "yes", "evidence": "Structure map README.md:28 lists .env.example and README.md:31-34 lists docs/ with 3 files; none exist (git ls-files: .gitignore, README.md, index.html, package-lock.json, package.json, server.js). README.md:30 claims the README holds installation and architecture guides; it does not."},
+    "D11": {"result": "yes", "evidence": "README.md:9 placeholder '(Ganti dengan URL hasil deploy Anda)'; README.md:10 refers to docs/Demo_VOLCANEX_KijangBuana.mp4, not in source."}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "No diagram image, Mermaid or ASCII architecture diagram; the README.md:23-34 tree is a file tree, not a component diagram."},
+    "Q2": {"result": "no", "evidence": "Own endpoints /api/volcanoes, /api/wms (server.js:101,171) are not documented in README.md."},
+    "Q3": {"result": "no", "evidence": "README.md:9 gives only a deploy URL; no deploy guide."},
+    "Q4": {"result": "yes", "evidence": "README.md:13-17 step-by-step flow for 3+ features: Satellite Map WMS layers (step 3), Simulasi Awas escalation (step 4), Evacuation GPS safe route (step 5)."},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "Structure map at README.md:23-34 but no developer note (tests, lint, how to extend)."},
+    "Q7": {"result": "no", "evidence": "No limitations/known issues/troubleshooting section in README.md."}
+  },
+  "unlisted": [
+    "README.md ends inside an unclosed ```text code block (line 34, no trailing newline): README appears cut off",
+    "README.md:10 points the jury to the video on the submission form (outside repo)"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO", "PARTIAL-SOURCE"],
+  "notes": [
+    "Only doc file is README.md (33 lines). No docs/ folder, no PDFs, no .env.example in the pulled source although README.md:28-34 lists them: flagged PARTIAL-SOURCE.",
+    "Implementasi facts used only as a map of parts (server.js backend, index.html frontend)."
+  ]
+}

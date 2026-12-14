@@ -1,0 +1,450 @@
+{
+ "team": "Langganan Kantin Nyai",
+ "folder": "69_gitraya1400__KAMASI",
+ "row_original": 69,
+ "live_row": 68,
+ "commit": "4d06252 2026-12-13 23:12:37 +0700",
+ "parts": [
+  {
+   "path": "kamasi/",
+   "stack": "Next.js 16 (Node 22) + PostgreSQL/PostGIS via Docker Compose",
+   "role": "fullstack",
+   "runtime": true
+  },
+  {
+   "path": "kamasi/scripts/*.py",
+   "stack": "Python 3.13 offline data scripts",
+   "role": "other",
+   "runtime": false
+  }
+ ],
+ "doc_files": [
+  {
+   "path": "README.md",
+   "kind": "readme",
+   "lines_or_pages": 137
+  },
+  {
+   "path": "kamasi/README.md",
+   "kind": "readme",
+   "lines_or_pages": 134
+  },
+  {
+   "path": "kamasi/docs/METODOLOGI.md",
+   "kind": "md",
+   "lines_or_pages": 194
+  },
+  {
+   "path": "kamasi/docs/API_USAGE_MAGMA.md",
+   "kind": "md",
+   "lines_or_pages": 56
+  },
+  {
+   "path": "kamasi/docs/SECURITY_AUDIT.md",
+   "kind": "md",
+   "lines_or_pages": 102
+  },
+  {
+   "path": "kamasi/docs/DEPENDENCIES.md",
+   "kind": "md",
+   "lines_or_pages": 75
+  },
+  {
+   "path": "kamasi/docs/AI_USAGE.md",
+   "kind": "md",
+   "lines_or_pages": 15
+  },
+  {
+   "path": "kamasi/docs/audit/*.txt|*.json (npm-audit, pip-audit raw output)",
+   "kind": "other",
+   "lines_or_pages": 7
+  },
+  {
+   "path": "kamasi/data/gazetteer/README.md",
+   "kind": "md",
+   "lines_or_pages": 44
+  },
+  {
+   "path": "kamasi/data/worldpop/README.md",
+   "kind": "md",
+   "lines_or_pages": 47
+  },
+  {
+   "path": "kamasi/data/ujiemas/PANDUAN_PELABELAN.md",
+   "kind": "md",
+   "lines_or_pages": 40
+  },
+  {
+   "path": "kamasi/public/lambang/README.md",
+   "kind": "md",
+   "lines_or_pages": 18
+  }
+ ],
+ "outside_links": [
+  {
+   "file": "README.md",
+   "line": 13,
+   "target_kind": "other"
+  },
+  {
+   "file": "kamasi/data/worldpop/README.md",
+   "line": 52,
+   "target_kind": "web"
+  },
+  {
+   "file": "kamasi/data/gazetteer/README.md",
+   "line": 18,
+   "target_kind": "web"
+  }
+ ],
+ "env_vars_used": {
+  "per_part": [
+   {
+    "part": "kamasi/",
+    "names": [
+     "DATA_MODE",
+     "MAGMA_BASE_URL",
+     "MAGMA_APP_ID",
+     "MAGMA_SECRET_KEY",
+     "MAGMA_WMS_LAYERS",
+     "AUTH_SECRET",
+     "PHONE_PEPPER",
+     "DEMO_STAFF_PASSWORD",
+     "DEMO_QUICK_LOGIN",
+     "DATABASE_URL",
+     "COOKIE_SECURE",
+     "PUBLIC_BASE_URL",
+     "NEXT_PUBLIC_MAPBOX_TOKEN",
+     "NEXT_PUBLIC_MAPBOX_STYLE",
+     "TEST_BASE_URL"
+    ],
+    "template": "kamasi/.env.example (lists all app vars; all have defaults in src/lib/env.ts:26-45 except Mapbox token, which is in the template and README)"
+   },
+   {
+    "part": "kamasi/scripts/*.py",
+    "names": [],
+    "template": "none needed (no os.environ/getenv)"
+   }
+  ]
+ },
+ "magma_used_in_code": {
+  "found": true,
+  "evidence": [
+   "kamasi/src/lib/magma/client.ts (MAGMA v2 client, limits at :5-6)",
+   "kamasi/src/lib/env.ts:31 default https://vsi.esdm.go.id/data"
+  ]
+ },
+ "direct_runtime_deps": {
+  "count": 15,
+  "manifests": [
+   "kamasi/package.json dependencies: 10",
+   "kamasi/scripts/requirements.txt direct (offline scripts): 5 (geopandas, numpy, pyogrio, rasterio, shapely)"
+  ]
+ },
+ "component_list": {
+  "path": "kamasi/docs/DEPENDENCIES.md:7-16 (+:53-58 Python)",
+  "entries_complete": 0,
+  "coverage_pct": 0,
+  "fields_present": [
+   "name",
+   "version",
+   "licence"
+  ]
+ },
+ "documented_commands": [
+  {
+   "doc": "README.md:104",
+   "command_or_path": "cd KAMASI/kamasi; cp .env.example .env.local",
+   "matches_source": true,
+   "evidence": "kamasi/.env.example exists"
+  },
+  {
+   "doc": "README.md:107",
+   "command_or_path": "docker compose up --build",
+   "matches_source": true,
+   "evidence": "kamasi/docker-compose.yml + Dockerfile exist"
+  },
+  {
+   "doc": "kamasi/README.md:60-62",
+   "command_or_path": "docker compose up -d postgres; npm install; npm run dev",
+   "matches_source": true,
+   "evidence": "service postgres in docker-compose.yml; script dev in package.json"
+  },
+  {
+   "doc": "kamasi/README.md:94-96",
+   "command_or_path": "npm test; npm run test:e2e; npm run lint",
+   "matches_source": true,
+   "evidence": "package.json scripts test, test:e2e, lint"
+  },
+  {
+   "doc": "kamasi/README.md:89",
+   "command_or_path": "POST /api/admin/snapshot",
+   "matches_source": true,
+   "evidence": "src/app/api/admin/snapshot/route.ts"
+  },
+  {
+   "doc": "kamasi/README.md:99",
+   "command_or_path": "TEST_BASE_URL",
+   "matches_source": true,
+   "evidence": "tests/verify_e2e.mjs:12"
+  },
+  {
+   "doc": "kamasi/docs/SECURITY_AUDIT.md:111-115",
+   "command_or_path": "npm audit; pip-audit -r scripts/requirements.txt",
+   "matches_source": true,
+   "evidence": "scripts/requirements.txt exists"
+  },
+  {
+   "doc": "kamasi/data/gazetteer/README.md:40-43",
+   "command_or_path": "python scripts/bangun_gazetir_nasional.py ...; scripts/sampel_zona_krb.py rencana|ambil|rangkum",
+   "matches_source": true,
+   "evidence": "both scripts exist; subcommands at sampel_zona_krb.py:51,114,170,232; data/raw/ is a download the reader makes"
+  },
+  {
+   "doc": "kamasi/data/worldpop/README.md:72,90",
+   "command_or_path": "gdalbuildvrt ... bagian*.tif; python scripts/potong_worldpop.py",
+   "matches_source": true,
+   "evidence": "6 bagian tifs and scripts/potong_worldpop.py exist"
+  },
+  {
+   "doc": "kamasi/data/ujiemas/PANDUAN_PELABELAN.md:19",
+   "command_or_path": "node --env-file=.env.local --import ./tests/register.mjs scripts/impor-uji-emas.ts data/ujiemas/label_final.csv",
+   "matches_source": true,
+   "evidence": "tests/register.mjs and scripts/impor-uji-emas.ts exist; label_final.csv is produced by the reader (step 3)"
+  }
+ ],
+ "claims_checked": [
+  {
+   "doc": "kamasi/docs/DEPENDENCIES.md:9-16",
+   "kind": "version",
+   "claim": "next 16.5.1, react 19.3.1, pg 8.23.1, mapbox-gl 3.37.0, zod 4.6.7, framer-motion 15.0.2, lucide-react 0.511.0, clsx 2.1.1, tailwind-merge 3.7.3",
+   "matches_source": true,
+   "evidence": "kamasi/package.json dependencies satisfy all"
+  },
+  {
+   "doc": "kamasi/docs/DEPENDENCIES.md:56-58",
+   "kind": "version",
+   "claim": "rasterio 1.5.2, geopandas 1.1.4, pyogrio 0.13.0",
+   "matches_source": true,
+   "evidence": "scripts/requirements.txt pins"
+  },
+  {
+   "doc": "kamasi/docs/SECURITY_AUDIT.md:94",
+   "kind": "version",
+   "claim": "certifi raised to 2026.11.20",
+   "matches_source": true,
+   "evidence": "scripts/requirements.txt certifi==2026.11.20"
+  },
+  {
+   "doc": "README.md:21 / kamasi/README.md:55",
+   "kind": "version",
+   "claim": "Node.js 22 / 20 or 22",
+   "matches_source": true,
+   "evidence": "Dockerfile node:22-alpine; no engines field"
+  },
+  {
+   "doc": "README.md:19-20 / DEPENDENCIES.md:32-33",
+   "kind": "version",
+   "claim": "PostgreSQL 16, PostGIS 3.4",
+   "matches_source": true,
+   "evidence": "docker-compose.yml image postgis/postgis:16-3.4-alpine"
+  },
+  {
+   "doc": "README.md:110, kamasi/README.md:46,48",
+   "kind": "port",
+   "claim": "app :3000, db host port 5433",
+   "matches_source": true,
+   "evidence": "docker-compose.yml ports 3000:3000, 5433:5432; env.ts:42 default 5433"
+  },
+  {
+   "doc": "kamasi/README.md:113-127",
+   "kind": "structure",
+   "claim": "structure map entries",
+   "matches_source": true,
+   "evidence": "all dirs exist (src/app, src/components, src/lib/{magma,pipeline,siagaops,ops,eval,copilot}, data, db, scripts, tests)"
+  },
+  {
+   "doc": "kamasi/README.md:24-31",
+   "kind": "endpoint",
+   "claim": "pages /masuk /peta /penugasan /dasbor /relawan /admin",
+   "matches_source": true,
+   "evidence": "src/app/{masuk,peta,penugasan,dasbor,relawan,admin}"
+  },
+  {
+   "doc": "kamasi/docs/API_USAGE_MAGMA.md:48-49, SECURITY_AUDIT.md:137",
+   "kind": "other",
+   "claim": "40 req/min, 4500/day MAGMA limit",
+   "matches_source": true,
+   "evidence": "src/lib/magma/client.ts:5-6"
+  },
+  {
+   "doc": "kamasi/docs/METODOLOGI.md:15,20",
+   "kind": "other",
+   "claim": "polling 15 min status, 5 min latest, 60 min VAR, 60 s CAP; escalation every 60 s",
+   "matches_source": true,
+   "evidence": "src/lib/pipeline/jobs.ts:1049,1065-1068"
+  },
+  {
+   "doc": "kamasi/docs/SECURITY_AUDIT.md:159",
+   "kind": "other",
+   "claim": "HTTP headers nosniff, SAMEORIGIN, Referrer-Policy, Permissions-Policy",
+   "matches_source": true,
+   "evidence": "next.config.ts:18-23"
+  },
+  {
+   "doc": "kamasi/docs/SECURITY_AUDIT.md:175",
+   "kind": "status",
+   "claim": "no Content-Security-Policy yet",
+   "matches_source": true,
+   "evidence": "no CSP in next.config.ts or src"
+  },
+  {
+   "doc": "kamasi/docs/SECURITY_AUDIT.md:142",
+   "kind": "other",
+   "claim": "login lockout 429 after 15 min window",
+   "matches_source": true,
+   "evidence": "src/app/api/auth/login/route.ts:21"
+  },
+  {
+   "doc": "kamasi/docs/SECURITY_AUDIT.md:168",
+   "kind": "count",
+   "claim": "test:e2e has 41 steps",
+   "matches_source": true,
+   "evidence": "tests/verify_e2e.mjs: 19 static step() calls + loops 5+4+8+5 = 41"
+  },
+  {
+   "doc": "README.md:61",
+   "kind": "count",
+   "claim": "Auto-Demo in 10 steps",
+   "matches_source": true,
+   "evidence": "src/lib/copilot/tourSteps.ts:5-152 step-1..step-10"
+  },
+  {
+   "doc": "kamasi/docs/DEPENDENCIES.md:49 / worldpop/README.md:59",
+   "kind": "count",
+   "claim": "raster cut into 6 files",
+   "matches_source": true,
+   "evidence": "data/worldpop/idn_pop_2026_100m_bagian1..6.tif"
+  },
+  {
+   "doc": "kamasi/public/lambang/README.md:140",
+   "kind": "count",
+   "claim": "34 + 262 = 296 emblems",
+   "matches_source": true,
+   "evidence": "public/lambang has 298 entries incl. README.md and sumber.json"
+  },
+  {
+   "doc": "kamasi/docs/METODOLOGI.md:163",
+   "kind": "status",
+   "claim": "gold set not yet labelled",
+   "matches_source": true,
+   "evidence": "data/ujiemas has no label_final.csv"
+  },
+  {
+   "doc": "kamasi/docs/SECURITY_AUDIT.md:133",
+   "kind": "other",
+   "claim": "`.env*` ignored by git and .dockerignore; Docker image contains no env file",
+   "matches_source": false,
+   "evidence": "kamasi/.dockerignore:6-7 lists only .env and .env.local, and kamasi/README.md:51 relies on .env.production entering the build (token read at build)"
+  },
+  {
+   "doc": "README.md / kamasi/README.md",
+   "kind": "platform",
+   "claim": "no hosting platform named; Docker Compose only",
+   "matches_source": true,
+   "evidence": "only docker-compose.yml/Dockerfile"
+  }
+ ],
+ "unfinished": [],
+ "mistakes_checked": {
+  "D1": {
+   "result": "no",
+   "evidence": "README.md:5-8 name KOMPAK + tagline; problem table README.md:44-50; features/roles README.md:52-61"
+  },
+  "D2": {
+   "result": "no",
+   "evidence": "README.md:100-108 Docker+Compose v2 named, cp/echo/docker compose up --build; kamasi/README.md:55-63 Node 20/22, npm install, npm run dev. Python offline scripts (non-runtime): gazetteer/README.md:37-43 pip install + commands"
+  },
+  "D3": {
+   "result": "no",
+   "evidence": "all vars read in src/lib/env.ts:26-45 are in kamasi/.env.example, pointed to by README.md:105; Mapbox token documented README.md:100,106, kamasi/README.md:51"
+  },
+  "D4": {
+   "result": "no",
+   "evidence": "kamasi/docs/API_USAGE_MAGMA.md:18-39 endpoints, server-side calls, token login flow :24, :53; snapshot vs live kamasi/README.md:84-87"
+  },
+  "D5": {
+   "result": "no",
+   "evidence": "README.md:79-90 stack table per layer (Next.js route handlers on Node, PostgreSQL/PostGIS, MAGMA source, Docker); API_USAGE_MAGMA.md:18 all MAGMA calls on server, stored in DB tables :22-39"
+  },
+  "D6": {
+   "result": "yes",
+   "evidence": "kamasi/docs/DEPENDENCIES.md:7-16 table has Nama, Versi, Lisensi, Kegunaan but no source column (registry or URL); Python table :53-58 likewise. 0 of 15 direct runtime deps have all four fields (0%)"
+  },
+  "D7": {
+   "result": "HELD",
+   "evidence": "held by Toni 14 Dec 2026"
+  },
+  "D8": {
+   "result": "no",
+   "evidence": "every documented command, script, path and env var exists (see documented_commands: package.json scripts, .env.example, docker-compose services, scripts/*.py subcommands, tests/register.mjs, scripts/impor-uji-emas.ts)"
+  },
+  "D9": {
+   "result": "no",
+   "evidence": "kamasi/docs/SECURITY_AUDIT.md:84-88 npm audit 0 vulnerabilities (466 / 38 pkgs), pip-audit result; raw output in docs/audit/"
+  },
+  "D10": {
+   "result": "yes",
+   "evidence": "kamasi/docs/SECURITY_AUDIT.md:133 says `.env*` is ignored by .dockerignore and the image holds no env file, but kamasi/.dockerignore:6-7 excludes only .env and .env.local, and kamasi/README.md:51 says the token goes in .env.production precisely because it is read at build (i.e. enters the build context). All other checked claims (versions, ports, structure, counts, limits, schedules) match"
+  },
+  "D11": {
+   "result": "no",
+   "evidence": "no TODO/TBD/placeholder in reader-facing docs (grep + reading); all relative links/images in all 11 docs resolve (scripted check). Licence note README.md:135 is a status statement on a non-required item (UNLISTED)"
+  }
+ },
+ "practices_checked": {
+  "Q1": {
+   "result": "no",
+   "evidence": "README.md:65-75 Mermaid is a business workflow (MAGMA -> lembar T0 -> T1..T3 -> relawan -> verifikasi), stages not system components; no app/server/DB diagram elsewhere"
+  },
+  "Q2": {
+   "result": "no",
+   "evidence": "own API routes (src/app/api/**, ~40 routes) are not documented as a reference; only scattered mentions (kamasi/README.md:89 POST /api/admin/snapshot, METODOLOGI.md:140 GET /api/evaluasi)"
+  },
+  "Q3": {
+   "result": "yes",
+   "evidence": "production Dockerfile (multi-stage, NODE_ENV=production, standalone) + docker-compose.yml with documented commands README.md:102-107 and kamasi/README.md:39-51 (build-time token in .env.production); production env notes kamasi/docs/SECURITY_AUDIT.md:172-174 (AUTH_SECRET, PHONE_PEPPER, DEMO_QUICK_LOGIN=false, COOKIE_SECURE=true behind HTTPS)"
+  },
+  "Q4": {
+   "result": "no",
+   "evidence": "README.md:54-61 and kamasi/README.md:24-31 are role/page tables (feature list); no step-by-step flow or captioned screenshots"
+  },
+  "Q5": {
+   "result": "DROPPED",
+   "evidence": "dropped by Toni 14 Dec 2026"
+  },
+  "Q6": {
+   "result": "yes",
+   "evidence": "structure map kamasi/README.md:113-127 with purpose per folder; developer note on tests/lint kamasi/README.md:91-99"
+  },
+  "Q7": {
+   "result": "yes",
+   "evidence": "kamasi/docs/METODOLOGI.md:182-190 known limitations (7 concrete items, e.g. population is ESTIMASI, sectoral distance not read as radius); kamasi/docs/SECURITY_AUDIT.md:170-176"
+  }
+ },
+ "unlisted": [
+  "kamasi/README.md:67 and :69-78: demo login in docs (default demo password + demo account emails); belongs to Implementasi I1",
+  "App name inconsistent: README.md:5 KOMPAK vs kamasi/docs/METODOLOGI.md:1, API_USAGE_MAGMA.md:1, SECURITY_AUDIT.md:76 (line 1), AI_USAGE.md:3 'SIAGA OPS' (older name); code uses KOMPAK mostly",
+  "README.md:135 / kamasi/README.md:134 code licence 'belum ditetapkan' (licence not required)",
+  "kamasi/AGENTS.md is an AI-assistant file, not counted"
+ ],
+ "flags": [
+  "UNLISTED",
+  "PROPRIETARY"
+ ],
+ "notes": [
+  "PROPRIETARY: mapbox-gl declared proprietary in kamasi/docs/DEPENDENCIES.md:12,62-75 (record only).",
+  "Outside links are badges and data-source URLs only; no external documentation, so no DOC-OUTSIDE-REPO.",
+  "Implementasi facts used only as a map of parts."
+ ]
+}

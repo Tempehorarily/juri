@@ -1,0 +1,111 @@
+{
+  "team": "Boboboy magma mahu tampil",
+  "folder": "101_salfyea__caldera",
+  "row_original": 101,
+  "live_row": 100,
+  "commit": "993e413 2026-12-13 23:58:08 +0700",
+  "parts": [
+    {"path": ".", "stack": "Next.js 15 / React 19 / TypeScript / Prisma (SQLite local, Postgres on Vercel)", "role": "fullstack", "runtime": true},
+    {"path": "worker/", "stack": "Node/tsx worker (npm run worker)", "role": "backend", "runtime": true},
+    {"path": "android/", "stack": "Kotlin Android app (CALDERA Cari, Gradle 8.9, AGP 8.5.2)", "role": "mobile", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 177},
+    {"path": "docs/KOMPONEN.md", "kind": "md", "lines_or_pages": 70},
+    {"path": "docs/KEAMANAN.md", "kind": "md", "lines_or_pages": 41},
+    {"path": "docs/PILOT.md", "kind": "md", "lines_or_pages": 25},
+    {"path": "docs/BLUETOOTH.md", "kind": "md", "lines_or_pages": 62},
+    {"path": "docs/DESAIN.md", "kind": "md", "lines_or_pages": 105},
+    {"path": "docs/AI.md", "kind": "md", "lines_or_pages": 31},
+    {"path": "docs/MAGMA_ARSIP.md", "kind": "md", "lines_or_pages": 13},
+    {"path": "docs/SMS.md", "kind": "md", "lines_or_pages": 10},
+    {"path": "docs/notifikasi-dan-operasi.md", "kind": "md", "lines_or_pages": 34},
+    {"path": "docs/KEPUTUSAN.md", "kind": "md", "lines_or_pages": 6},
+    {"path": "docs/STATUS.md", "kind": "md", "lines_or_pages": 5},
+    {"path": "docs/VIDEO.md", "kind": "md", "lines_or_pages": 26},
+    {"path": "docs/audit/npm-audit.txt", "kind": "txt", "lines_or_pages": 43},
+    {"path": "docs/audit/gitleaks.txt", "kind": "txt", "lines_or_pages": 11},
+    {"path": "docs/gambar/warga.jpg, docs/gambar/bpbd.jpg, docs/gambar/desa-kadus.jpg", "kind": "image", "lines_or_pages": 3},
+    {"path": "CALDERA_PRD_Lengkap_Tugas_Agents (3).md", "kind": "md", "lines_or_pages": 2610},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 65}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 8, "target_kind": "web"},
+    {"file": "README.md", "line": 44, "target_kind": "web"},
+    {"file": "docs/PILOT.md", "line": 21, "target_kind": "web"},
+    {"file": "docs/KOMPONEN.md", "line": 33, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": ".", "names": ["DATABASE_URL", "SESSION_SECRET", "TOKEN_ENC_KEY", "PUBLIC_BASE_URL", "MAGMA_BASE_URL", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_GUNUNG_DEMO", "MAGMA_KODE_GUNUNG", "MAGMA_OFFLINE_SNAPSHOT", "MAGMA_PATH_*", "QUOTA_*", "SMS_MODE", "SMS_GATEWAY_URL/USER/PASS", "SMS_WEBHOOK_SECRET", "ESKALASI_MENIT_*", "VAPID_*", "EMAIL_DRIVER", "EMAIL_FROM", "SMTP_*", "RESEND_API_KEY", "WA_DRIVER", "WPP_*", "META_WA_*", "NEXT_PUBLIC_PAKAI_MOCK", "LOGIN_DEMO", "SEED_SANDI", "BMKG_ADM4", "NEXT_PUBLIC_GOOGLE_MAPS_KEY", "NEON_DATABASE_URL / DATABASE_URL_POOLED / *_UNPOOLED (optional fallbacks, src/lib/db.ts:5, scripts/vercel-build.mjs:16)", "APP_ID/APP_SECRET/SECRET_KEY (optional aliases, src/lib/magma/client.ts:27-28)"], "template": ".env.example (all required names present; README.md:131 points to it)"},
+    {"part": "worker/", "names": ["same .env (package.json worker script --env-file=.env)"], "template": ".env.example"},
+    {"part": "android/", "names": [], "template": "none needed (no config read)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["src/lib/magma/client.ts", ".env.example:10 MAGMA_BASE_URL"]},
+  "direct_runtime_deps": {"count": 15, "manifests": ["package.json dependencies (15)", "android/app/build.gradle.kts: only testImplementation junit (0 runtime)"]},
+  "component_list": {"path": "docs/KOMPONEN.md:5-21, :30", "entries_complete": 15, "coverage_pct": 100, "fields_present": ["name", "version", "source", "licence"]},
+  "documented_commands": [
+    {"doc": "README.md:122", "command_or_path": "npm install", "matches_source": true, "evidence": "package.json + package-lock.json"},
+    {"doc": "README.md:123", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": ".env.example exists"},
+    {"doc": "README.md:124-128", "command_or_path": "npm run db:generate / db:push / seed / krb / dev", "matches_source": true, "evidence": "package.json scripts db:generate, db:push, seed, krb, dev"},
+    {"doc": "README.md:126", "command_or_path": "data/privat/akun-seed.txt", "matches_source": true, "evidence": "written by prisma/seed.ts:41 (generated, gitignored)"},
+    {"doc": "README.md:135-137", "command_or_path": "npm run worker / npm test / npm run lint", "matches_source": true, "evidence": "package.json scripts worker, test, lint"},
+    {"doc": "README.md:131", "command_or_path": "SESSION_SECRET, TOKEN_ENC_KEY, DATABASE_URL, NEXT_PUBLIC_PAKAI_MOCK", "matches_source": true, "evidence": ".env.example:4-6,53; read in src"},
+    {"doc": "README.md:141", "command_or_path": "LOGIN_DEMO, /login, /pratinjau", "matches_source": true, "evidence": ".env.example:60; src/app/login, src/app/pratinjau"},
+    {"doc": "docs/notifikasi-dan-operasi.md:18", "command_or_path": "npm ci, npm run build, npm run start, npm run worker, npx web-push generate-vapid-keys, VAPID_*, PUBLIC_BASE_URL", "matches_source": true, "evidence": "package.json scripts build/start/worker; web-push dep; .env.example:3,29-31"},
+    {"doc": "docs/notifikasi-dan-operasi.md:20-24", "command_or_path": "SMS_*, EMAIL_DRIVER, RESEND_API_KEY, SMTP_*, WA_DRIVER, WPP_*, META_WA_*", "matches_source": true, "evidence": "src/lib/notifikasi/kirim.ts:38,45; .env.example"},
+    {"doc": "docs/MAGMA_ARSIP.md:3-6", "command_or_path": "MAGMA_OFFLINE_SNAPSHOT=data/privat/var-smr-2025-11-18_20.json", "matches_source": true, "evidence": "env var read in code; the doc tells the reader to save a team-supplied file there (MAGMA data under NDA, gitignored by design), not that it exists"},
+    {"doc": "docs/SMS.md:3", "command_or_path": "src/lib/sms/, SMS_MODE, /api/sms/webhook", "matches_source": true, "evidence": "ls src/lib/sms; src/app/api/sms/webhook/route.ts"},
+    {"doc": "docs/BLUETOOTH.md:62", "command_or_path": "BERKAS_APK in src/lib/cari.ts", "matches_source": true, "evidence": "src/lib/cari.ts:4"},
+    {"doc": "docs/audit/gitleaks.txt:11", "command_or_path": "git config core.hooksPath .githooks", "matches_source": true, "evidence": ".githooks/pre-commit exists"},
+    {"doc": "docs/KEPUTUSAN.md:5", "command_or_path": "prisma/schema.prisma provider", "matches_source": true, "evidence": "prisma/schema.prisma:8"},
+    {"doc": "docs/PILOT.md:13-15", "command_or_path": "data/simulasi/semeru-2025-11-19.json, data/sintetis/, data/gis/ruas.geojson", "matches_source": true, "evidence": "all exist"}
+  ],
+  "claims_checked": [
+    {"doc": "docs/KOMPONEN.md:7-20,30", "kind": "version", "claim": "next 15.x, react 19.x, zod 4.x, fast-xml-parser 5.12.1, @prisma/client 6.x, leaflet 1.9.x, argon2 2.x, server-only 0.0.1, nodemailer 10.x, web-push 4.x, motion 12.x, sileo 0.1.6, matter-js 0.20.x, three 0.187", "matches_source": true, "evidence": "package.json dependencies all satisfy"},
+    {"doc": "docs/KOMPONEN.md:40-45", "kind": "version", "claim": "Kotlin 2.0.21, AGP 8.5.2, Gradle 8.9, JUnit 4.13.2, API 34, JDK 17", "matches_source": true, "evidence": "android/build.gradle.kts:2-3; android/app/build.gradle.kts:8,12,24; .github/workflows/apk.yml"},
+    {"doc": "README.md:119", "kind": "version", "claim": "Node.js 22+", "matches_source": true, "evidence": "no engines field; nothing contradicts"},
+    {"doc": "README.md:128", "kind": "port", "claim": "localhost:3000", "matches_source": true, "evidence": "next dev default, no port override in package.json"},
+    {"doc": "docs/KEAMANAN.md:7-33", "kind": "endpoint", "claim": "own route table (methods + paths)", "matches_source": true, "evidence": "every listed method/path exported in src/app/api/**/route.ts (checked all 34)"},
+    {"doc": "README.md:70-74; docs/KOMPONEN.md:56-57", "kind": "platform", "claim": "Vercel + PostgreSQL (Neon) demo, SQLite on laptop", "matches_source": true, "evidence": "vercel.json, scripts/vercel-build.mjs, src/lib/db.ts:5"},
+    {"doc": "docs/PILOT.md:14; README.md:46", "kind": "count", "claim": "12 dusun, 600 synthetic houses", "matches_source": true, "evidence": "data/sintetis/dusun.csv 12 rows, jumlah_rumah sum 600"},
+    {"doc": "docs/BLUETOOTH.md:40", "kind": "version", "claim": "Android 8 or newer", "matches_source": true, "evidence": "android/app/build.gradle.kts:11 minSdk 26"},
+    {"doc": "docs/BLUETOOTH.md:7 vs README.md:157", "kind": "status", "claim": "BLUETOOTH.md: 'Belum pernah diuji di HP sungguhan'; README: APK 'sudah dicoba di ponsel tim (13 Desember 2026)'", "matches_source": false, "evidence": "two team docs contradict each other on the test status of the APK"},
+    {"doc": "docs/DESAIN.md:22", "kind": "other", "claim": "status colours belum #9ca3af, diterima #60a5fa, diumumkan #1e3a8a, diam #7c3aed (blues/violet)", "matches_source": false, "evidence": "src/app/globals.css:13 --st-belum #a8a096, --st-terima #c8955f, --st-umum #3d2b1f, --st-diam #8e2a5e; also contradicts DESAIN.md:34 'Antarmuka tidak memakai biru'"},
+    {"doc": "docs/notifikasi-dan-operasi.md:5,31", "kind": "other", "claim": "'bukan aplikasi native Android'; 'Basis data saat ini SQLite'", "matches_source": true, "evidence": "minor tension with README (Android APK; Postgres on demo) but describes the PWA pages and the local single-machine setup; not counted"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:3-12 name; :20-22 problem; :34-52 features"},
+    "D2": {"result": "yes", "evidence": "Android part (android/, runtime APK) has no build/run commands in any doc: docs/BLUETOOTH.md:36-40 only says to download a CI artifact from the GitHub Actions tab of a private repo and install it; the only gradle command is in .github/workflows/apk.yml (not docs). Web and worker parts are fine (README.md:119-137). Borderline - hand-check."},
+    "D3": {"result": "no", "evidence": ".env.example lists every required variable; README.md:131 names the required ones and points to it; Neon/APP_ID names are optional fallbacks (src/lib/db.ts:5, src/lib/magma/client.ts:27-28). Android reads no config."},
+    "D4": {"result": "no", "evidence": "README.md:54-64 endpoint table + server-side token/cache; docs/MAGMA_ARSIP.md:11 login flow"},
+    "D5": {"result": "no", "evidence": "README.md:66-76 stack table; README.md:88-99 mermaid architecture"},
+    "D6": {"result": "no", "evidence": "docs/KOMPONEN.md:5-21 and :30 give name, version, source, licence for 15/15 direct runtime deps (100%); Android has no runtime deps"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "every command/script/path/env var checked exists (see documented_commands); data/privat/akun-seed.txt generated by prisma/seed.ts:41"},
+    "D9": {"result": "no", "evidence": "docs/audit/npm-audit.txt:1-43 npm audit --omit=dev output; linked README.md:177"},
+    "D10": {"result": "yes", "evidence": "README.md:157 says the APK 'sudah dicoba di ponsel tim (13 Desember 2026)' vs docs/BLUETOOTH.md:7 'Belum pernah diuji di HP sungguhan'; also docs/DESAIN.md:22 status colours (#60a5fa etc.) contradict src/app/globals.css:13 and DESAIN.md:34"},
+    "D11": {"result": "no", "evidence": "all relative links in README.md/docs exist (docs/*.md, .env.example, docs/gambar/*.jpg, docs/audit/npm-audit.txt, public/fonts/LISENSI.txt); no TODO/TBD/placeholder strings. Internal task notes ('verifikasi ulang di T-36' KOMPONEN.md:3, 'Cek ulang di T-28' KEAMANAN.md:3) are not placeholders standing for content"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:90-99 mermaid flowchart: MAGMA, BMKG/KRB -> Server Next.js -> PostgreSQL, BPBD, Kepala dusun, Warga, with arrows"},
+    "Q2": {"result": "yes", "evidence": "docs/KEAMANAN.md:5-33 method+path for own endpoints with parameters (e.g. :11 GET /api/var: kode gunung, tanggal, rentang maks 31 hari, halaman)"},
+    "Q3": {"result": "yes", "evidence": "docs/notifikasi-dan-operasi.md:18-24 server deploy: npm ci, db:generate, db:push, build, two processes start + worker, HTTPS, PUBLIC_BASE_URL, VAPID and channel env vars for production"},
+    "Q4": {"result": "yes", "evidence": "README.md:139-146 step-by-step demo flow (simulasi/kirim kabar, kepala dusun konfirmasi, Peta Diam eskalasi); README.md:105-115 captioned screenshots docs/gambar/bpbd.jpg (opened: 12+ captioned screens), warga.jpg, desa-kadus.jpg"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "only folder map is in CALDERA_PRD_Lengkap_Tugas_Agents (3).md:622-672 (Bagian B, the AGENTS.md text for coding agents, 'usulan'); AI-assistant content is not docs. Developer notes exist (README.md:136-137) but no reader-facing structure map"},
+    "Q7": {"result": "yes", "evidence": "README.md:148-165 'Batasan saat ini' with many concrete limits (SMS/WA simulated :151, worker not on Vercel :154, Bluetooth range unmeasured :157, no OTP :164)"}
+  },
+  "unlisted": [
+    "README.md:14 says repo is private and under NDA",
+    "docs/KOMPONEN.md:31 React Bits components under MIT + Commons Clause (non-OSI), noted by team",
+    "CALDERA_PRD (plan) P8.4 recipe uses 'npx prisma migrate deploy' but no migrations are committed (docs/KEPUTUSAN.md:5); plan, not checked",
+    "docs/PROMPT-VIDEO.md is a prompt for an AI video tool (not docs); AGENTS.md/CLAUDE.md AI files ignored"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "PRD file treated as a labelled plan (and its Part V as a phase record): counted for D1-D6/practices only, not D10/D11.",
+    "D2 borderline: decided on the Android source part having no documented build command; if a prebuilt-APK install path is accepted as 'run', D2 would be no (score 9).",
+    "Q6 would not change the score (P already capped at 5)."
+  ]
+}

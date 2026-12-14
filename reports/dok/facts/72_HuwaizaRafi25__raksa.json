@@ -1,0 +1,104 @@
+{
+  "team": "RAKSA रक्षा",
+  "folder": "72_HuwaizaRafi25__raksa",
+  "row_original": 72,
+  "live_row": 71,
+  "commit": "9bfa8b6 2026-12-13 23:32:22 +0700",
+  "parts": [
+    {"path": ".", "stack": "PHP 8.5 / Laravel 13 + Blade/Vite/Tailwind/Alpine/MapLibre web, Reverb WebSocket", "role": "fullstack", "runtime": true},
+    {"path": "(not in repo) raksa-sentinel Android app", "stack": "Kotlin/Compose (per README:431)", "role": "mobile", "runtime": false},
+    {"path": "(not in repo) mock-magma-provider-main", "stack": "Node.js/Express (per README:432)", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 769},
+    {"path": "THIRD_PARTY_NOTICES.md", "kind": "md", "lines_or_pages": 49},
+    {"path": "docs/screenshots/*.png (20 images)", "kind": "image", "lines_or_pages": 20},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 99},
+    {"path": "CLAUDE.md, AGENTS.md, .ai/rules/*.md, boost.json", "kind": "other", "lines_or_pages": 0}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 12, "target_kind": "web"},
+    {"file": "README.md", "line": 12, "target_kind": "gdocs"},
+    {"file": "README.md", "line": 12, "target_kind": "other"}
+  ],
+  "env_vars_used": {"per_part": [{"part": ".", "names": ["MAGMA_BASE_URL (default)", "MAGMA_PUBLIC_BASE_URL (default)", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_TOKEN", "RAKSA_DEMO (default)", "RAKSA_DRILL_URL (default '')", "LLM_API_URL", "LLM_API_KEY", "LLM_MODEL", "LLM_TIMEOUT", "REVERB_APP_ID", "REVERB_APP_KEY", "REVERB_APP_SECRET", "REVERB_HOST", "REVERB_PORT", "REVERB_SCHEME", "DB_*", "REDIS_*", "APP_KEY"], "template": ".env.example (all custom vars listed; README:471 tells reader to cp .env.example .env; README:477-486 table)"}]},
+  "magma_used_in_code": {"found": true, "evidence": ["app/Services/Magma/MagmaClient.php", "app/Services/Magma/MagmaSyncService.php", "routes/console.php:6-12 magma:sync schedule"]},
+  "direct_runtime_deps": {"count": 9, "manifests": ["composer.json require: laravel/framework, laravel/reverb, laravel/tinker, predis/predis, symfony/html-sanitizer (php excluded) = 5", "package.json dependencies: alpinejs, driver.js, maplibre-gl, qrcode = 4"]},
+  "component_list": {"path": "README.md:557-604", "entries_complete": 8, "coverage_pct": 89, "fields_present": ["name", "version", "source", "licence"], "note": "laravel/framework 13.46.0, reverb 1.15.0, predis 3.8.0, html-sanitizer 8.2.1, alpinejs, maplibre-gl, driver.js, qrcode all with 4 fields; laravel/tinker missing. Several non-manifest entries (MySQL, Redis, Caddy, Supervisor, Express) have '<isi versi>' placeholders."},
+  "documented_commands": [
+    {"doc": "README.md:469-472", "command_or_path": "composer install; npm install; cp .env.example .env; php artisan key:generate", "matches_source": true, "evidence": "composer.json, package.json, .env.example, artisan present"},
+    {"doc": "README.md:494-495", "command_or_path": "php artisan migrate; php artisan db:seed", "matches_source": true, "evidence": "database/migrations, database/seeders/DatabaseSeeder.php"},
+    {"doc": "README.md:498", "command_or_path": "php artisan magma:sync --only=cap,bmkg", "matches_source": true, "evidence": "app/Console/Commands/MagmaSyncCommand.php:14-25 (comma-separated targets cap,bmkg)"},
+    {"doc": "README.md:501-502", "command_or_path": "php artisan magma:login; php artisan magma:sync", "matches_source": true, "evidence": "MagmaLoginCommand.php:11, MagmaSyncCommand.php:14"},
+    {"doc": "README.md:504", "command_or_path": "composer run dev", "matches_source": true, "evidence": "composer.json scripts.dev"},
+    {"doc": "README.md:505", "command_or_path": "php artisan reverb:start", "matches_source": true, "evidence": "laravel/reverb in composer.json require"},
+    {"doc": "README.md:515", "command_or_path": "Buka folder `raksa-sentinel` di Android Studio; isi local.properties", "matches_source": false, "evidence": "no raksa-sentinel project in repo: only docs/raksa-sentinel/app-release.apk; find for build.gradle*/settings.gradle*/gradlew returns nothing"},
+    {"doc": "README.md:524-525", "command_or_path": "./gradlew testDebugUnitTest; ./gradlew assembleDebug", "matches_source": false, "evidence": "no Android Gradle project in submitted source"},
+    {"doc": "README.md:533-536", "command_or_path": "cd mock-magma-provider-main; npm install; npm start", "matches_source": false, "evidence": "find -iname '*mock-magma*' returns nothing"},
+    {"doc": "README.md:544-546", "command_or_path": "php artisan test; npm test; npm run build", "matches_source": true, "evidence": "package.json scripts test/build; phpunit.xml"},
+    {"doc": "README.md:12", "command_or_path": "docs/raksa-sentinel/app-release.apk", "matches_source": true, "evidence": "file exists"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:562-565", "kind": "version", "claim": "laravel/framework 13.46.0, reverb 1.15.0, predis 3.8.0, html-sanitizer 8.2.1", "matches_source": true, "evidence": "composer.lock same versions"},
+    {"doc": "README.md:575-583", "kind": "version", "claim": "vite 7.3.8, tailwind 4.3.5, alpine 3.17.6, maplibre 5.24.1, driver.js 1.14.0, qrcode 1.5.4, laravel-echo 2.6.3, pusher-js 8.6.0, axios 1.22.0", "matches_source": true, "evidence": "package-lock.json same versions"},
+    {"doc": "README.md:610", "kind": "version", "claim": "PHPUnit 12.5.48", "matches_source": true, "evidence": "composer.lock phpunit 12.5.48"},
+    {"doc": "README.md:429,464", "kind": "version", "claim": "PHP 8.5, Laravel 13, Node.js 22", "matches_source": true, "evidence": "composer.json php ^8.5, laravel/framework ^13.0; .github/workflows/tests.yml node-version 22"},
+    {"doc": "README.md:508", "kind": "port", "claim": "http://localhost:8000", "matches_source": true, "evidence": "php artisan serve default port 8000 (composer.json scripts.dev)"},
+    {"doc": "README.md:536", "kind": "port", "claim": "mock server 127.0.0.1:3001", "matches_source": true, "evidence": "UNVERIFIABLE: mock server not in source"},
+    {"doc": "README.md:495", "kind": "count", "claim": "69 gunung acuan", "matches_source": true, "evidence": "database/data/volcano_reference.json has 69 name entries"},
+    {"doc": "README.md:398", "kind": "count", "claim": "sekitar 1.718 dari 5.000 permintaan per hari", "matches_source": true, "evidence": "routes/console.php:5 same figure, approximate wording"},
+    {"doc": "README.md:544", "kind": "count", "claim": "159 kasus tes PHP", "matches_source": false, "evidence": "tests/**: 113 test methods; with #[TestWith] expansion about 163 cases (not 159)"},
+    {"doc": "README.md:545", "kind": "count", "claim": "32 tes JavaScript", "matches_source": false, "evidence": "tests/js/*.test.js: 38 top-level test() calls (reports 6, ask 2, simulation 10, detail 2, terrain 3, report 8, rain 2, map 5), none skipped"},
+    {"doc": "README.md:549", "kind": "other", "claim": "tests run automatically in GitHub Actions on every push", "matches_source": true, "evidence": ".github/workflows/tests.yml on: [push, pull_request]"},
+    {"doc": "README.md:313", "kind": "status", "claim": "phone requests alarms of the last two hours on reconnect", "matches_source": true, "evidence": "app/Http/Controllers/Api/V1/DeviceSubscriptionController.php:120 subHours(2)"},
+    {"doc": "README.md:414", "kind": "other", "claim": "upstream call at most 15 seconds", "matches_source": true, "evidence": "app/Services/Upstream/ResilientUpstreamProxy.php:97 timeout default 15"},
+    {"doc": "README.md:679", "kind": "status", "claim": "rate limit on every API route", "matches_source": true, "evidence": "routes/api.php:19 group throttle:120,1"},
+    {"doc": "README.md:60,515", "kind": "structure", "claim": "Android app in folder raksa-sentinel", "matches_source": false, "evidence": "counted under D8 (reader told to open it), not again here"},
+    {"doc": "README.md:713", "kind": "status", "claim": "LLM optional and not enabled", "matches_source": true, "evidence": ".env.example:67-69 LLM_* empty"}
+  ],
+  "unfinished": [
+    {"doc": "README.md:566-569", "kind": "placeholder", "text": "`<isi versi>` for MySQL, Redis, Caddy, Supervisor; `<lihat catatan>` licence"},
+    {"doc": "README.md:604", "kind": "placeholder", "text": "Express 4.x `<isi versi pasti>`"},
+    {"doc": "README.md:611-614", "kind": "placeholder", "text": "`<isi>` versions for dev tools"},
+    {"doc": "README.md:636", "kind": "placeholder", "text": "`<isi lisensi>`"},
+    {"doc": "README.md:640", "kind": "todo", "text": "Catatan lisensi yang perlu diperiksa sebelum dikumpulkan"},
+    {"doc": "README.md:711", "kind": "placeholder", "text": "`<isi nama alat>`"},
+    {"doc": "README.md:743-755", "kind": "placeholder", "text": "`<isi URL>` repo/APK/video links, `<nama tim>`, `<nama perguruan tinggi>`, `<nama>`/`<peran>`"},
+    {"doc": "README.md:555,646; THIRD_PARTY_NOTICES.md:15", "kind": "broken-link", "text": "docs/DEPENDENSI.md does not exist (docs/ has only raksa-sentinel/ and screenshots/)"},
+    {"doc": "README.md:713", "kind": "broken-link", "text": "docs/PENGGUNAAN_AI.md does not exist"},
+    {"doc": "README.md:650-653", "kind": "placeholder", "text": "scan results `<isi hasil>` - counted under D9 only"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:41-45 name+description, 72-118 problem, 125-248 features"},
+    "D2": {"result": "no", "evidence": "Only runtime part in source is the Laravel web app: README.md:464 tools (PHP 8.5, Composer, Node 22, MySQL, Redis), 466-506 install, migrate/seed, composer run dev, reverb:start"},
+    "D3": {"result": "no", "evidence": "README.md:471 cp .env.example .env + 477-486 key table; .env.example:50-99 lists MAGMA_*, RAKSA_*, LLM_*, REVERB_* read in config (config env() scan)"},
+    "D4": {"result": "no", "evidence": "README.md:350-421: MAGMA v2 endpoints with intervals and purpose, public PVMBG endpoints, server-side calls, token/login lock, caching"},
+    "D5": {"result": "no", "evidence": "README.md:425-432 stack per part; README.md:256-283 Mermaid showing sources -> server (scheduler, cache, DB, Reverb) -> web/Android"},
+    "D6": {"result": "no", "evidence": "README.md:557-583: 8 of 9 direct runtime deps (composer require 5 excl. php, package.json dependencies 4) have name, version, source, licence (89%); only laravel/tinker missing"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "yes", "evidence": "README.md:515 'Buka folder raksa-sentinel di Android Studio' + 524-525 ./gradlew: no Android project in source (only docs/raksa-sentinel/app-release.apk; no build.gradle/gradlew anywhere); README.md:533 'cd mock-magma-provider-main' + npm start: folder absent"},
+    "D9": {"result": "yes", "evidence": "README.md:648-653 scan table has only placeholders `<isi hasil>` for composer audit / npm audit / Gradle; referenced docs/DEPENDENSI.md (README.md:646) does not exist"},
+    "D10": {"result": "yes", "evidence": "README.md:545 '32 tes JavaScript' vs 38 test() cases in tests/js/*.test.js (e.g. simulation.test.js 10, report.test.js 8, reports.test.js 6); README.md:544 '159 kasus tes PHP' vs 113 test methods / ~163 cases with #[TestWith]"},
+    "D11": {"result": "yes", "evidence": "README.md:566-569 `<isi versi>`, 636 `<isi lisensi>`, 711 `<isi nama alat>`, 743-755 `<isi URL>`/`<nama tim>`; broken in-repo links README.md:555 and THIRD_PARTY_NOTICES.md:15 -> docs/DEPENDENSI.md, README.md:713 -> docs/PENGGUNAAN_AI.md (both absent)"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:256-283 Mermaid flowchart (MAGMA, BMKG, Open-Meteo -> scheduler/guard/DB/alarm matcher/Reverb -> web, Sentinel) with arrows; also sequence diagram README.md:294-311"},
+    "Q2": {"result": "no", "evidence": "No reference for own API (routes/api.php v1/raksa/*); README.md:354-376 lists MAGMA endpoints only; no OpenAPI file"},
+    "Q3": {"result": "no", "evidence": "README.md:510-511 only says to keep schedule:work, reverb:start, queue:work running in production; no platform, build/deploy steps or production env guide"},
+    "Q4": {"result": "yes", "evidence": "README.md:447-452 web step-by-step (search village -> rapor lokasi, Simulasi, Cek kabar, Panduan) and 454-460 Android steps; plus screenshots of many screens README.md:137-243"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "No folder/file structure map in README.md or other team doc (developer note on tests at README.md:541-549 exists, but no structure map)"},
+    "Q7": {"result": "yes", "evidence": "README.md:684-698 limitations table, e.g. 690 simulations not expert-validated, 692 radius parsing may misread, 696 some phone brands kill background apps, 698 single server"}
+  },
+  "unlisted": [
+    "README.md:12 and 60 present Android app as folder raksa-sentinel while its source is an external repo (link README.md:12)",
+    "README.md:719 'Peta cepat untuk dewan juri' is a requirement map, not a scoring request (not PROMPT-INJECTION)",
+    "CLAUDE.md, AGENTS.md, .ai/rules/*.md are AI-assistant files, not counted"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO", "PARTIAL-SOURCE"],
+  "notes": [
+    "Implementasi facts used only as map: single php fullstack part.",
+    "D10 rests on stated test counts; PHP count with #[TestWith] expansion was counted by script (approx 163), JS count (38) is exact.",
+    "Score = 5 + min(3,5) - 4 = 4"
+  ]
+}

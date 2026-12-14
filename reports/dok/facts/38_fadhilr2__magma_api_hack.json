@@ -1,0 +1,101 @@
+{
+  "team": "Scott Pilgrim vs. My GPA",
+  "folder": "38_fadhilr2__magma_api_hack",
+  "row_original": 38,
+  "live_row": 37,
+  "commit": "c1e0605 2026-12-13 20:58:26 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python 3.12, FastAPI, uv", "role": "backend", "runtime": true},
+    {"path": "frontend", "stack": "React 19 + TypeScript + Vite (built into backend image)", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 274},
+    {"path": "docs/DEPENDENCIES.md", "kind": "md", "lines_or_pages": 261},
+    {"path": "docs/SECURITY-SCAN.md", "kind": "md", "lines_or_pages": 65},
+    {"path": "docs/img/draf.png, docs/img/pengeras-suara.png, docs/img/sop-bnpb.png", "kind": "image", "lines_or_pages": 3},
+    {"path": "frontend/README.md", "kind": "readme", "lines_or_pages": 15},
+    {"path": "backend/plans/how-to-run.md", "kind": "md", "lines_or_pages": 189},
+    {"path": "backend/docs/feature-map.md", "kind": "md", "lines_or_pages": 80},
+    {"path": "backend/docs/backend_architecture.md (design spec, 'Drafted 2026-12-11', build order/open points: plan, not checked for D10/D11)", "kind": "md", "lines_or_pages": 331},
+    {"path": "backend/docs/description.md (working concept: plan)", "kind": "md", "lines_or_pages": 192},
+    {"path": "backend/docs/backend-phases.md (plan, 'written 2026-12-11 with no code yet')", "kind": "md", "lines_or_pages": 220},
+    {"path": "frontend/docs/frontend-phases.md (plan, 'Drafted 2026-12-12')", "kind": "md", "lines_or_pages": 76},
+    {"path": "backend/plans/README.md, backend/plans/phase-*.md, frontend/plans/*.md (plans)", "kind": "md", "lines_or_pages": 1300},
+    {"path": "backend/docs/backend-architecture.drawio, backend/docs/relay-assistant.drawio", "kind": "other", "lines_or_pages": 2},
+    {"path": "backend/docs/api/magma-api.md + postman collection (copy of MAGMA API reference: not team docs)", "kind": "other", "lines_or_pages": 3775}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 7, "target_kind": "gdocs"},
+    {"file": "README.md", "line": 6, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["APP_SECRET (required, min 32)", "MAGMA_BASE_URL", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "PUBLIC_BASE_URL", "DATABASE_PATH", "FRONTEND_DIST", "SEED_OPERATOR_USERNAME", "SEED_OPERATOR_PASSWORD", "SEED_COORDINATOR_USERNAME", "SEED_COORDINATOR_PASSWORD", "SESSION_TTL_HOURS", "SESSION_COOKIE_SECURE", "WATCHER_ENABLED", "WATCH_VOLCANO_CODES", "TZ_DISPLAY"], "template": "backend/.env.example (all except FRONTEND_DIST, which has a default); README.md:142-157 points to it and lists the key vars"},
+    {"part": "frontend", "names": ["BACKEND_URL (dev proxy, default http://localhost:8000)"], "template": "frontend/README.md:7 documents it"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/app/magma/token_store.py:32 /api/login/stakeholder", "backend/app/config.py:22 magma_base_url https://vsi.esdm.go.id/data", "backend/app/hazards/volcano.py:50,66,89,108"]},
+  "direct_runtime_deps": {"count": 17, "manifests": ["backend/pyproject.toml dependencies (13)", "frontend/package.json dependencies (4)"]},
+  "component_list": {"path": "docs/DEPENDENCIES.md (linked from README.md:242)", "entries_complete": 17, "coverage_pct": 100, "fields_present": ["name", "version", "licence", "source (PyPI/npm URL per package)"]},
+  "documented_commands": [
+    {"doc": "README.md:143-144", "command_or_path": "cd backend; cp .env.example .env", "matches_source": true, "evidence": "backend/.env.example exists"},
+    {"doc": "README.md:164-165", "command_or_path": "uv sync; uv run uvicorn app.main:app --reload", "matches_source": true, "evidence": "backend/pyproject.toml, backend/uv.lock; backend/app/main.py:119 app = create_app()"},
+    {"doc": "README.md:169-170", "command_or_path": "npm ci; npm run dev", "matches_source": true, "evidence": "frontend/package-lock.json; package.json scripts dev/build/typecheck/lint/preview"},
+    {"doc": "README.md:173", "command_or_path": "npm run build", "matches_source": true, "evidence": "package.json scripts.build"},
+    {"doc": "README.md:178-179", "command_or_path": "docker build / docker run --env-file backend/.env", "matches_source": true, "evidence": "Dockerfile at root; .env created by reader from template"},
+    {"doc": "README.md:187-188", "command_or_path": "uv run pytest; npm run typecheck; npm run lint", "matches_source": true, "evidence": "backend/tests/ (15 test files), package.json scripts typecheck, lint"},
+    {"doc": "docs/SECURITY-SCAN.md:63-64", "command_or_path": "uv run pip-audit; npm audit", "matches_source": true, "evidence": "pip-audit in pyproject dev group"},
+    {"doc": "frontend/README.md:7,15", "command_or_path": "BACKEND_URL; src/api/client.ts; src/api/types.ts", "matches_source": true, "evidence": "frontend/vite.config.ts:9; frontend/src/api/{client,types}.ts exist"},
+    {"doc": "backend/plans/how-to-run.md:103-131", "command_or_path": "scripts/magma.py status|login|volcanoes|get; scripts/watcher.py run-once|state|events|set-baseline|clear-events; scripts/users.py list|reseed", "matches_source": true, "evidence": "backend/scripts/magma.py:97-101, watcher.py:98-105, users.py:30-31"},
+    {"doc": "backend/plans/how-to-run.md:17-18", "command_or_path": "/api/health, /docs", "matches_source": true, "evidence": "routes_health.py; FastAPI() at main.py:92 does not disable docs_url"},
+    {"doc": "backend/plans/how-to-run.md:6", "command_or_path": "cd C:\\Users\\lenovo\\...\\magma_api_hackathon\\backend", "matches_source": false, "evidence": "developer's local Windows path; folder-name/clone path issue -> UNLISTED, not D8"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:229-240", "kind": "version", "claim": "FastAPI 0.167.0, Uvicorn 0.56.0, HTTPX 0.29.0, APScheduler 3.11.3, SQLModel 0.0.50, cryptography 51.0.1, React 19.3.1, Vite 8.4.2, Tailwind 4.3.5, TypeScript 7.0.2", "matches_source": true, "evidence": "all satisfy pyproject.toml / package.json ranges (e.g. apscheduler >=3.10,<4; typescript ~7.0.2; vite ^8.4.0)"},
+    {"doc": "docs/DEPENDENCIES.md (direct entries)", "kind": "version", "claim": "direct deps versions", "matches_source": true, "evidence": "@types/node 26.6.12 vs ^26.6.6, @vitejs/plugin-react 6.3.1 vs ^6.3.0, oxlint 1.97.0 vs ^1.94.0: compatible"},
+    {"doc": "README.md:125,136-137", "kind": "version", "claim": "Python 3.12, Node.js 24+", "matches_source": true, "evidence": "pyproject requires-python >=3.12,<3.13; backend/.python-version 3.12; Dockerfile node:24-slim, python:3.12-slim"},
+    {"doc": "README.md:162,167,173", "kind": "port", "claim": "server 8000, console 5173", "matches_source": true, "evidence": "uvicorn default 8000, Dockerfile PORT default 8000; vite.config.ts no port override (Vite default 5173)"},
+    {"doc": "README.md:76-98", "kind": "count", "claim": "19 MAGMA endpoints with modules", "matches_source": true, "evidence": "19 table rows; each grep-found in the named module (token_store.py:32, hazards/volcano.py:50,61,66,80,89,108, watcher/jobs.py:237, ground_movement.py:94, earthquake.py:87,96, localise/service.py:25, drafting/verification.py:92-96, localise/area.py:86-95, simulation/service.py:52)"},
+    {"doc": "README.md:128", "kind": "count", "claim": "254 tests", "matches_source": true, "evidence": "206 test functions + parametrize expansions (skeleton 19 fixtures, localise, wilayah, receipts, drafting, frontend_static, followups) ~ 250+; consistent"},
+    {"doc": "README.md:102", "kind": "other", "claim": "50/min, soft 4000, hard 4800", "matches_source": true, "evidence": "backend/app/magma/ratelimit.py:24-26"},
+    {"doc": "README.md:203", "kind": "other", "claim": "HSTS, X-Frame-Options DENY, nosniff, Referrer-Policy", "matches_source": true, "evidence": "backend/app/security_headers.py:10-14"},
+    {"doc": "README.md:204", "kind": "other", "claim": "5 wrong passwords lock 15 minutes", "matches_source": true, "evidence": "backend/app/auth/service.py:31-32"},
+    {"doc": "README.md:129,182; backend/plans/how-to-run.md:162-187", "kind": "platform", "claim": "Docker on Railway", "matches_source": true, "evidence": "railway.toml builder DOCKERFILE; Dockerfile"},
+    {"doc": "backend/plans/how-to-run.md:39-70", "kind": "endpoint", "claim": "own API calls (drafts, config/area, ref, villages)", "matches_source": true, "evidence": "routes_drafts.py, routes_config.py, routes_villages.py define all listed method+paths"},
+    {"doc": "backend/docs/feature-map.md:59", "kind": "status", "claim": "C6 'Stale cache flagged; no PVMBG... logos' Status: Not started", "matches_source": false, "evidence": "backend/app/magma/client.py:130-135 serves stale cache flagged stale=True; README.md:103 says stale data is shown with a stale marker"},
+    {"doc": "backend/docs/feature-map.md:60", "kind": "status", "claim": "C7 'licence list in the submission' Status: Not started", "matches_source": false, "evidence": "docs/DEPENDENCIES.md exists with full licence list; README.md:225-242"},
+    {"doc": "backend/docs/feature-map.md:61", "kind": "status", "claim": "C8 input validation, HTML sanitising, HTTPS Status: Not started", "matches_source": false, "evidence": "backend/app/security_headers.py:10-14 (HSTS etc.); README.md:203-205 says done"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-3 name 'Relay Peringatan', README.md:32-41 problem, README.md:60-72 main features"},
+    "D2": {"result": "no", "evidence": "README.md:134-138 prerequisites (Python 3.12 + uv, Node 24 + npm); backend: README.md:163-165 uv sync / uv run uvicorn; frontend: README.md:168-170 npm ci / npm run dev, :173 npm run build; Docker README.md:177-179"},
+    "D3": {"result": "no", "evidence": "backend/app/config.py:22-50 settings; all in backend/.env.example:5-36 which README.md:142-157 points to (FRONTEND_DIST has a default); frontend BACKEND_URL has default and is in frontend/README.md:7"},
+    "D4": {"result": "no", "evidence": "README.md:74-107: 19 endpoints table with use and module, server-side token login/stakeholder flow, rate limit and cache"},
+    "D5": {"result": "no", "evidence": "README.md:121-130 stack table; README.md:51-56 flow MAGMA -> server -> draft -> approval -> channels; README.md:129 Docker single image on Railway"},
+    "D6": {"result": "no", "evidence": "docs/DEPENDENCIES.md:36-74 and 122-134 give name, version, licence, PyPI/npm source for all 13 backend + 4 frontend direct runtime deps: 17/17 = 100%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "every documented command/script/path checked (see documented_commands): .env.example, app.main:app, npm scripts dev/build/typecheck/lint, scripts/magma.py|watcher.py|users.py subcommands, src/api/client.ts, BACKEND_URL all exist; only a local Windows path in backend/plans/how-to-run.md:6 (UNLISTED)"},
+    "D9": {"result": "no", "evidence": "README.md:209-216 and docs/SECURITY-SCAN.md:5-58: pip-audit 2.10.1 'No known vulnerabilities found', npm audit 'found 0 vulnerabilities'"},
+    "D10": {"result": "yes", "evidence": "backend/docs/feature-map.md:59-61 (a progress tracker meant to be kept current, not a labelled plan) states C6 stale-cache flagging, C7 licence list and C8 validation/HTTPS are 'Not started', contradicted by backend/app/magma/client.py:130-135 (stale flag), docs/DEPENDENCIES.md (licence list), backend/app/security_headers.py:10-14 and README.md:103,203-205. All README claims checked match."},
+    "D11": {"result": "no", "evidence": "No TODO/TBD/placeholder in README.md, frontend/README.md, docs/*.md, how-to-run.md, feature-map.md (grep + read); all relative links in README.md:12,107,119,202,216,242,274 and frontend/README.md:13-14 resolve to existing files"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:51-56 ASCII flow diagram: API MAGMA -> Server -> Draf -> Persetujuan -> Kanal & desa (5 components, arrows); also backend/docs/backend_architecture.md:52-66 module diagram"},
+    "Q2": {"result": "yes", "evidence": "backend/plans/how-to-run.md:39-46 and 63-70 method+path tables for own API with example JSON bodies; how-to-run.md:18 mentions FastAPI /docs; backend/docs/backend_architecture.md:255-270 endpoint table"},
+    "Q3": {"result": "yes", "evidence": "backend/plans/how-to-run.md:162-187 Railway deploy steps (volume /data, domain, production variables list); README.md:177-182 Docker build/run commands with railway.toml"},
+    "Q4": {"result": "yes", "evidence": "README.md:191-198 six-step usage flow (login, Wilayah, Desa, Kotak masuk/Simulasi, Draf submit/approve, Keluaran/Penerimaan)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map: backend/docs/backend_architecture.md:52-95 (each module with its role); developer notes: README.md:184-189 test/typecheck/lint commands, backend/plans/how-to-run.md:92-98 tests, :160 script --help"},
+    "Q7": {"result": "yes", "evidence": "README.md:260 'Batasan saat ini': sending is copied manually per channel; one instance serves one BPBD; village confirmation depends on mobile network (3 concrete limits); also how-to-run.md:48,109 (409 stale version, MAGMA 1 login/hour)"}
+  },
+  "unlisted": [
+    "backend/plans/how-to-run.md:6 tells the reader to cd into the developer's local Windows path (C:\\Users\\lenovo\\...)",
+    "README.md:193 and backend/plans/how-to-run.md:31: passwordless demo login always on in the deployed app, by design for judging (no credential value published; Implementasi matter)"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "backend_architecture.md, description.md, backend-phases.md, frontend-phases.md and backend/plans/phase-*.md are pre-build plans/design specs (dated 11-12 Dec, 'no code yet', build order, open points); counted for practices, not checked for D10/D11. backend_architecture.md's Caddy/compose deployment (§13, §17) would otherwise contradict the Railway deploy.",
+    "D10 rests only on backend/docs/feature-map.md, a stale progress tracker; borderline whether it is a planning artefact. If Toni treats it as a plan, D10 -> no and score 10.",
+    "backend/plans/how-to-run.md is a current dev/run guide (not a plan) despite its folder, so it was checked for D8/D10/D11.",
+    "Implementasi facts used only as a map of parts."
+  ]
+}

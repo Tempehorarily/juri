@@ -1,0 +1,109 @@
+{
+  "team": "Kang Rongsok",
+  "folder": "19_Bagusseptian__Magnovac",
+  "row_original": 19,
+  "live_row": 18,
+  "commit": "752dd55 2026-12-13 22:29:38 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python FastAPI + SQLite", "role": "backend", "runtime": true},
+    {"path": "frontend", "stack": "React + Vite (TypeScript); android/ = Capacitor-generated wrapper", "role": "frontend", "runtime": true},
+    {"path": "firmware", "stack": "ESP32 Arduino (PlatformIO / Wokwi)", "role": "other", "runtime": true},
+    {"path": "mosquitto", "stack": "MQTT broker config (docker-compose)", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 303},
+    {"path": "docs/OPEN_SOURCE_LICENSES.md", "kind": "md", "lines_or_pages": 95},
+    {"path": "firmware/wokwi/README.md", "kind": "readme", "lines_or_pages": 75},
+    {"path": "docs/diagram.png", "kind": "image", "lines_or_pages": 1},
+    {"path": "docs/screenshots/ (galeri + others, 40+ PNG)", "kind": "image", "lines_or_pages": 0},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 37}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 4, "target_kind": "web"},
+    {"file": "README.md", "line": 6, "target_kind": "web"},
+    {"file": "README.md", "line": 18, "target_kind": "video"},
+    {"file": "README.md", "line": 154, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["APP_ENV","DATABASE_URL","DEFAULT_VOLCANO_ID","LIVE_POLL_SECONDS","EVENT_EXPIRES_MINUTES","MAGMA_BASE_URL","MAGMA_API_BASE_URL","MAGMA_APP_ID","MAGMA_SECRET_KEY","MAGMA_TIMEOUT_SECONDS","MAGMA_CACHE_TTL_SECONDS","ADMIN_USERNAME","ADMIN_PASSWORD","OFFICER_ACCOUNTS","SESSION_SECRET","MQTT_HOST","MQTT_PORT","MQTT_SERVER_USER","MQTT_SERVER_PASS","MQTT_TOPIC_PREFIX","CORS_ORIGINS","RENDER_EXTERNAL_URL","FRONTEND_DIST"], "template": ".env.example (all config.py vars listed; all have defaults in backend/app/config.py:20-49; RENDER_EXTERNAL_URL/FRONTEND_DIST optional os.getenv main.py:742,2267)"},
+    {"part": "frontend", "names": ["CAP_SERVER_URL (capacitor build only)","E2E_ADMIN_PASSWORD (tests only)"], "template": "documented README.md:195, README.md:274; no import.meta.env use in frontend/src"},
+    {"part": "firmware", "names": [], "template": "constants in firmware/src/main.cpp:51-59, documented firmware/wokwi/README.md:72"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/app/sources/magma_v2.py (MAGMA Open API v2 client)", "backend/app/config.py:27-28 magma base URLs"]},
+  "direct_runtime_deps": {"count": 21, "manifests": [
+    "backend/requirements.txt: 11 (fastapi, uvicorn[standard], httpx, pydantic, pydantic-settings, apscheduler, sqlalchemy, paho-mqtt, beautifulsoup4, python-dotenv, pytest)",
+    "frontend/package.json dependencies: 7 (@capacitor-community/text-to-speech, @capacitor/android, @capacitor/core, @types/leaflet, leaflet, react, react-dom)",
+    "firmware/platformio.ini lib_deps: 3 (PubSubClient, ArduinoJson, LiquidCrystal_I2C)",
+    "frontend/android/app/build.gradle: Capacitor-generated template, excluded"
+  ]},
+  "component_list": {"path": "docs/OPEN_SOURCE_LICENSES.md:38-86", "entries_complete": 0, "coverage_pct": 0, "fields_present": ["name", "version", "licence"], "note": "Tables give name, installed version, licence and purpose; no source/registry column or URL anywhere (headers name the manifest file only). Source field missing for the whole list. Ignoring source, 17/21 = 81% would be covered (backend 11/11, frontend 4/7 - capacitor packages missing, firmware 2/3 - LiquidCrystal_I2C missing)."},
+  "documented_commands": [
+    {"doc": "README.md:206", "command_or_path": "copy .env.example to backend/.env", "matches_source": true, "evidence": ".env.example exists; config.py:10 reads backend/.env"},
+    {"doc": "README.md:207", "command_or_path": "jalankan-dev.bat", "matches_source": true, "evidence": "file exists at repo root"},
+    {"doc": "README.md:211-215", "command_or_path": "cd backend; python -m venv; pip install -r requirements.txt; uvicorn app.main:app --port 8000 --reload", "matches_source": true, "evidence": "backend/requirements.txt and backend/app/main.py exist"},
+    {"doc": "README.md:218-220", "command_or_path": "cd frontend; npm install; npm run dev", "matches_source": true, "evidence": "frontend/package.json scripts.dev = vite"},
+    {"doc": "README.md:224", "command_or_path": "docker compose up --build", "matches_source": true, "evidence": "docker-compose.yml, backend/Dockerfile, frontend/Dockerfile, mosquitto/ exist"},
+    {"doc": "README.md:193-197", "command_or_path": "npm run build; CAP_SERVER_URL=... npx cap sync android; cd android; ./gradlew assembleDebug", "matches_source": true, "evidence": "scripts.build exists; @capacitor/cli devDep; frontend/capacitor.config.ts reads CAP_SERVER_URL; frontend/android/gradlew exists"},
+    {"doc": "README.md:233-237", "command_or_path": "render.yaml; ADMIN_PASSWORD, MAGMA_APP_ID, MAGMA_SECRET_KEY, SESSION_SECRET", "matches_source": true, "evidence": "render.yaml envVars list these; SESSION_SECRET generateValue: true"},
+    {"doc": "README.md:238", "command_or_path": "/api/health status ok, mqtt_connected", "matches_source": true, "evidence": "backend/app/main.py:809-811"},
+    {"doc": "README.md:269-272", "command_or_path": "python -m pytest; npm run build; npm run test:logic; npx playwright test", "matches_source": true, "evidence": "backend/tests/ exists; package.json scripts build, test:logic; frontend/playwright.config.ts exists"},
+    {"doc": "README.md:274", "command_or_path": "E2E_ADMIN_PASSWORD", "matches_source": true, "evidence": "used in frontend/src/tests/e2e.spec.ts and admin-audit.spec.ts"},
+    {"doc": "README.md:158-160, firmware/wokwi/README.md:26-28", "command_or_path": "firmware/src/main.cpp, firmware/wokwi/diagram.json, firmware/wokwi/libraries.txt", "matches_source": true, "evidence": "all exist"},
+    {"doc": "README.md:63,68,69", "command_or_path": "backend/tests/test_magma_login_gate.py, test_magma_rate_limit.py, test_targeting_and_incidents.py, test_security_fixes.py", "matches_source": true, "evidence": "ls backend/tests"},
+    {"doc": "firmware/wokwi/README.md:12-16", "command_or_path": "MQTT_HOST, MQTT_PORT, MQTT_SERVER_USER, MQTT_SERVER_PASS, MQTT_TOPIC_PREFIX in backend/.env", "matches_source": true, "evidence": "backend/app/config.py:40-47"},
+    {"doc": "firmware/wokwi/README.md:72", "command_or_path": "MQTT_USER/MQTT_PASS/TOPIC_PREFIX in firmware", "matches_source": true, "evidence": "firmware/src/main.cpp:55-57"},
+    {"doc": "firmware/wokwi/README.md:74-75", "command_or_path": "firmware/wokwi/wokwi.toml, pio run -e esp32dev", "matches_source": true, "evidence": "wokwi.toml exists; platformio.ini [env:esp32dev]"}
+  ],
+  "claims_checked": [
+    {"doc": "docs/OPEN_SOURCE_LICENSES.md:42-53", "kind": "version", "claim": "backend versions fastapi 0.165.2, uvicorn 0.56.0, httpx 0.29.0, pydantic 2.14.4, pydantic-settings 2.16.4, SQLAlchemy 2.1.10, APScheduler 3.11.3, paho-mqtt 2.2.0, bs4 4.15.0, python-dotenv 1.2.4, pytest 9.2.0", "matches_source": true, "evidence": "all satisfy >= constraints in backend/requirements.txt"},
+    {"doc": "docs/OPEN_SOURCE_LICENSES.md:63-70", "kind": "version", "claim": "react 18.3.1, leaflet 1.9.4, @types/leaflet 1.9.23, vite 6.4.6, plugin-react 4.7.0, typescript 5.9.3, playwright 1.65.2, axe 4.14.1", "matches_source": true, "evidence": "all satisfy ^ ranges in frontend/package.json"},
+    {"doc": "docs/OPEN_SOURCE_LICENSES.md:82-83", "kind": "version", "claim": "PubSubClient ^2.8, ArduinoJson ^7.2.0", "matches_source": true, "evidence": "firmware/platformio.ini lib_deps"},
+    {"doc": "README.md:204", "kind": "version", "claim": "Python 3.11+, Node.js 20+", "matches_source": true, "evidence": "Dockerfile python:3.11-slim, node:22-alpine; no engines field. (test:logic uses --experimental-strip-types which needs Node 22.6+; noted UNLISTED, not a manifest contradiction)"},
+    {"doc": "README.md:186,191", "kind": "version", "claim": "Android 6+, SDK platform 35", "matches_source": true, "evidence": "frontend/android/variables.gradle minSdkVersion 23, compileSdkVersion 35"},
+    {"doc": "README.md:215,222", "kind": "port", "claim": "backend 8000, frontend localhost:5173", "matches_source": true, "evidence": "frontend/vite.config.ts:7 port 5173; uvicorn --port 8000"},
+    {"doc": "README.md:238", "kind": "endpoint", "claim": "/api/health", "matches_source": true, "evidence": "backend/app/main.py:809; render.yaml healthCheckPath"},
+    {"doc": "README.md:280-286", "kind": "structure", "claim": "backend/, frontend/ (android/), firmware/, mosquitto/, docs/, Dockerfile, render.yaml", "matches_source": true, "evidence": "top-level listing"},
+    {"doc": "README.md:228-241, README.md:114", "kind": "platform", "claim": "Render, single Docker web service", "matches_source": true, "evidence": "render.yaml runtime docker, Dockerfile"},
+    {"doc": "README.md:69", "kind": "count", "claim": "20 of 23 write routes require login; open: login, logout, citizen confirm", "matches_source": true, "evidence": "23 @app.post/patch/delete in backend/app/main.py; open ones main.py:848, 903, 1749"},
+    {"doc": "README.md:35", "kind": "count", "claim": "10 dashboard menus", "matches_source": true, "evidence": "frontend/src/components/ObservatoryPages.tsx:1739-1753 adminNavItems = 10 for national officer"},
+    {"doc": "README.md:63", "kind": "status", "claim": "MAGMA login max 1x/hour; server logs in only 1 h after start", "matches_source": true, "evidence": "backend/app/sources/magma_v2.py:45, 366-367"},
+    {"doc": "README.md:274, docs/OPEN_SOURCE_LICENSES.md:74", "kind": "other", "claim": "CI runs pytest, build, logic check, npm audit", "matches_source": true, "evidence": ".github/workflows/ci.yml"},
+    {"doc": "README.md:70", "kind": "other", "claim": "pip-audit 0 / npm audit 0, evidence 'CI GitHub Actions'", "matches_source": true, "evidence": "CI runs npm audit only; no pip-audit in CI. Evidence column is shared by both tools and half true; treated as ambiguous attribution, not counted (UNLISTED)"},
+    {"doc": "README.md:64", "kind": "other", "claim": "cache 120-300 s, poll every 60 s", "matches_source": true, "evidence": "config.py:23 live_poll_seconds 60, config.py:32 cache 120"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name, :10 problem/purpose, :93-101 users and needs, :32-38 and :119-142 features"},
+    "D2": {"result": "no", "evidence": "README.md:204-224 Python/Node with concrete backend and frontend install/run commands and docker compose; README.md:191-198 APK build; firmware: README.md:154-163 and firmware/wokwi/README.md:21-29,74-75 (Wokwi steps, pio run)"},
+    "D3": {"result": "no", "evidence": "All backend settings have defaults (backend/app/config.py:20-49); .env.example lists them and README.md:206 points to it; render vars README.md:234-237; firmware constants firmware/wokwi/README.md:72"},
+    "D4": {"result": "no", "evidence": "README.md:249 MAGMA data via Open API v2 through backend, credentials server-only, fallback to public report pages; README.md:63 login/token cache; docs/OPEN_SOURCE_LICENSES.md:12-21 endpoint list"},
+    "D5": {"result": "no", "evidence": "README.md:281-286 FastAPI+SQLite, React+Vite, Capacitor, ESP32/MQTT, Render; README.md:24,150 data flow; docs/diagram.png"},
+    "D6": {"result": "yes", "evidence": "docs/OPEN_SOURCE_LICENSES.md:40-53, 61-70, 80-86: tables give name, version, licence but no source (no registry name or URL) for any entry; a field missing for the whole list. 0 of 21 direct runtime deps complete."},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "every command/path/env var checked exists (documented_commands)"},
+    "D9": {"result": "no", "evidence": "README.md:70 pip-audit 0 vulnerabilities and npm audit --omit=dev 0 vulnerabilities"},
+    "D10": {"result": "no", "evidence": "versions, runtime, ports, endpoints, structure map, platform, counts, feature statements all checked and consistent (claims_checked)"},
+    "D11": {"result": "no", "evidence": "no placeholders/TODOs in README.md, docs/OPEN_SOURCE_LICENSES.md, firmware/wokwi/README.md; every relative link in README.md resolves (diagram, screenshots, video mp4, firmware files, LICENSE); docs/OPEN_SOURCE_LICENSES.md:3 ../LICENSE exists"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:26 -> docs/diagram.png (opened): components grouped Citizen Frontend / Backend Core API / Volcano Data Sources / MQTT Broker / ESP32 / MAGMA PVMBG with labelled arrows"},
+    "Q2": {"result": "no", "evidence": "no own endpoint table or OpenAPI file in docs; only /api/health mentioned (README.md:238); FastAPI /docs not mentioned"},
+    "Q3": {"result": "yes", "evidence": "README.md:228-241 Render Blueprint deploy: platform, render.yaml/Dockerfile, production env vars, health check"},
+    "Q4": {"result": "yes", "evidence": "README.md:119-128 step-by-step citizen flow (8 steps), README.md:132-142 officer dashboard (7 steps), README.md:46-56 captioned screenshots"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map README.md:280-287; developer note on tests README.md:265-274"},
+    "Q7": {"result": "yes", "evidence": "README.md:291-297 known limitations: sample data must be replaced, seismogram availability (Merapi has no helicorder), APK not tested on all phones; also README.md:114, 176"}
+  },
+  "unlisted": [
+    "README.md:222 publishes the local default officer account (demo login in docs; code rejects it when APP_ENV=production) - for committee/Implementasi, value not copied",
+    "README.md:204 says Node.js 20+, but npm run test:logic (README.md:271) uses node --experimental-strip-types (package.json), which needs Node 22.6+",
+    "README.md:70 cites 'CI GitHub Actions' as evidence for pip-audit too, but .github/workflows/ci.yml runs only npm audit",
+    "Component list omits @capacitor-community/text-to-speech, @capacitor/android, @capacitor/core and LiquidCrystal_I2C"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO", "UNLISTED"],
+  "notes": [
+    "D6 is the only mistake and hinges on the source field: the list has name/version/licence but no registry or URL; headers name only the manifest file. If a manifest file name were accepted as source, coverage would be 17/21 = 81% and D6 would be no.",
+    "Implementasi facts used only as a map of parts.",
+    "docs/OPEN_SOURCE_LICENSES.md:92-95 contains AI disclosure (D7 held)."
+  ]
+}

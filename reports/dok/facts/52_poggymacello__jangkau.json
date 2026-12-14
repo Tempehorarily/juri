@@ -1,0 +1,140 @@
+{
+  "team": "Tangkuban Tech",
+  "folder": "52_poggymacello__jangkau",
+  "row_original": 52,
+  "live_row": 51,
+  "commit": "669c939 2026-12-13 23:28:42 +0700",
+  "source_url": "https://github.com/poggymacello/jangkau",
+  "parts": [
+    {"path": "backend/", "stack": "Python FastAPI + uvicorn, SQLite", "role": "backend", "runtime": true},
+    {"path": "web/dashboard/", "stack": "React + Vite + TypeScript (pnpm), PWA", "role": "frontend", "runtime": true},
+    {"path": "deploy/", "stack": "Caddy + systemd + setup.sh (Ubuntu VPS)", "role": "other", "runtime": false},
+    {"path": "data/", "stack": "Python precompute script (build.py), outputs committed", "role": "other", "runtime": false},
+    {"path": "web/prototype/ + web/design-system/", "stack": "static HTML/CSS design mockup (Gunung Contoh, rekaan)", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 322},
+    {"path": "docs/DEPLOY.md", "kind": "md", "lines_or_pages": 326},
+    {"path": "docs/KEAMANAN.md", "kind": "md", "lines_or_pages": 108},
+    {"path": "docs/KOMPONEN.md", "kind": "md", "lines_or_pages": 244},
+    {"path": "docs/AI.md", "kind": "md", "lines_or_pages": 28},
+    {"path": "docs/CATATAN_TIM.md", "kind": "md", "lines_or_pages": 82},
+    {"path": "docs/AKURASI_2026-12-12.md", "kind": "md", "lines_or_pages": 87},
+    {"path": "docs/UJI_ASAP_2026-12-13.md", "kind": "md", "lines_or_pages": 24},
+    {"path": "docs/LORA_DAN_PENDAKI.md", "kind": "md", "lines_or_pages": 136},
+    {"path": "docs/USULAN_PVMBG.md", "kind": "md", "lines_or_pages": 334},
+    {"path": "PRD.md", "kind": "md", "lines_or_pages": 145},
+    {"path": "backend/openapi.yaml", "kind": "openapi", "lines_or_pages": 901},
+    {"path": "backend/app/parser/LAPORAN.md", "kind": "md", "lines_or_pages": 100},
+    {"path": "data/SUMBER.md", "kind": "md", "lines_or_pages": 105},
+    {"path": "web/dashboard/README.md", "kind": "readme", "lines_or_pages": 88},
+    {"path": "web/design-system/README.md", "kind": "readme", "lines_or_pages": 193},
+    {"path": "web/dashboard/public/models/CREDITS.md", "kind": "md", "lines_or_pages": 21},
+    {"path": "web/dashboard/public/tiles/CREDITS.md", "kind": "md", "lines_or_pages": 38},
+    {"path": "docs/img/*.jpg, docs/img/jangkau-banner.png", "kind": "image", "lines_or_pages": 7},
+    {"path": "docs/MEGA_PROMPT.md", "kind": "other", "lines_or_pages": 107}
+  ],
+  "doc_notes": [
+    "docs/MEGA_PROMPT.md is a prompt for AI build agents ('Dipakai oleh semua agen pembangun Jangkau', line 2): AI-assistant file, not documentation.",
+    "PRD.md is a pre-build plan (Versi 1, 8 Des 2026): counts for D1-D6/practices, not checked for D10/D11.",
+    "docs/USULAN_PVMBG.md (proposal) and docs/LORA_DAN_PENDAKI.md (rancangan) treated as plan/design docs; web/design-system/README.md is a design spec v0.1.",
+    "docs/AKURASI_2026-12-12.md and docs/UJI_ASAP_2026-12-13.md are dated result records (generated report / smoke-test record).",
+    "docs/CATATAN_TIM.md is an internal team working note dated 10 Des 2026 (record of an earlier phase)."
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 11, "target_kind": "web"},
+    {"file": "README.md", "line": 12, "target_kind": "web"},
+    {"file": "README.md", "line": 71, "target_kind": "web"},
+    {"file": "README.md", "line": 73, "target_kind": "web"},
+    {"file": "README.md", "line": 75, "target_kind": "web"},
+    {"file": "web/dashboard/README.md", "line": 9, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["MAGMA_BASE_URL (default)", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "JANGKAU_MODE (default replay)", "POLL_INTERVAL_SECONDS (default)", "MAGMA_KUOTA_HARIAN/BATAS_LUNAK/BATAS_KERAS (defaults)", "JANGKAU_SKENARIO (default)", "JANGKAU_PANTAU (default)", "OPERATOR_AKUN", "VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT", "NTFY_URL", "NTFY_TOKEN", "NTFY_TOPIK_AWALAN", "PUBLIC_BASE_URL", "CORS_ORIGINS", "LLM_BASE_URL", "LLM_MODEL", "LLM_API_KEY", "LLM_REASONING_EFFORT", "LLM_BATAS_HARIAN", "LLM_TIMEOUT (default)", "JANGKAU_SCHEDULER (default)", "JANGKAU_REPLAY_OTOMATIS"], "template": ".env.example (all non-default names listed; README.md:217 cp .env.example .env); deploy/jangkau.env.example for server (DEPLOY.md:142-151 table)"},
+    {"part": "web/dashboard", "names": ["VITE_JANGKAU_SUMBER (default api)", "JANGKAU_API_TARGET (vite.config.ts:58, default localhost:8000)"], "template": "web/dashboard/.env.example; README.md:245 documents both"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/app/gateway/client.py:33 ALLOWED_PREFIXES /api/v2/volcano/...", "backend/app/config.py:10 MAGMA_BASE_URL https://vsi.esdm.go.id/data", "backend/app/gateway/sumber.py:72-109 calls list, status-date, VEN, VONA, VAR"]},
+  "direct_runtime_deps": {"count": 59, "manifests": ["backend/requirements.txt (8: fastapi, uvicorn, httpx, python-dotenv, shapely, pyproj, apscheduler, pywebpush)", "web/dashboard/package.json dependencies (51)", "data/requirements.txt (precompute only, not runtime: numpy, shapely, pyproj, rasterio, pyogrio; even if counted 60/64 covered)"]},
+  "component_list": {"path": "docs/KOMPONEN.md", "entries_complete": 59, "coverage_pct": 100, "fields_present": ["name", "version", "licence", "source (URL column)"], "notes": "Script-checked: all 51 package.json deps and all 8 backend requirements are rows in KOMPONEN.md with version, licence, URL; every npm version satisfies the package.json range, every backend version equals the pin."},
+  "documented_commands": [
+    {"doc": "README.md:217", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": ".env.example exists at root"},
+    {"doc": "README.md:226", "command_or_path": "pip install -r requirements.txt -r requirements-dev.txt (in backend)", "matches_source": true, "evidence": "backend/requirements.txt, backend/requirements-dev.txt exist"},
+    {"doc": "README.md:228", "command_or_path": "python -m scripts.buat_operator bpbd.demo", "matches_source": true, "evidence": "backend/scripts/buat_operator.py:13 reads argv[1], getpass"},
+    {"doc": "README.md:231", "command_or_path": "python -m scripts.buat_vapid", "matches_source": true, "evidence": "backend/scripts/buat_vapid.py exists"},
+    {"doc": "README.md:233", "command_or_path": "uvicorn app.main:app --reload", "matches_source": true, "evidence": "backend/app/main.py:27 app = FastAPI(...)"},
+    {"doc": "README.md:235", "command_or_path": "GET /api/health, /api/gunung, /docs", "matches_source": true, "evidence": "main.py:58, api/gunung.py:11; FastAPI default docs not disabled (main.py:27)"},
+    {"doc": "README.md:241-243", "command_or_path": "cd web/dashboard; pnpm install; pnpm dev", "matches_source": true, "evidence": "package.json:8 dev script"},
+    {"doc": "README.md:245", "command_or_path": "JANGKAU_API_TARGET, web/dashboard/.env.example, VITE_JANGKAU_SUMBER", "matches_source": true, "evidence": "vite.config.ts:58; web/dashboard/.env.example; src/features/jangkau/api/sumber.ts:14"},
+    {"doc": "README.md:248-249", "command_or_path": "JANGKAU_SKENARIO, POST /api/replay/langkah, POST /api/operator/masuk, JANGKAU_REPLAY_OTOMATIS", "matches_source": true, "evidence": "sumber.py:29; api/replay.py:41; api/operator.py:19; scheduler.py:105"},
+    {"doc": "README.md:252", "command_or_path": "python -m scripts.ambil_fixtures", "matches_source": true, "evidence": "backend/scripts/ambil_fixtures.py exists"},
+    {"doc": "README.md:256-260", "command_or_path": "ruff check backend; pytest -q; pip-audit; pnpm build/lint/audit; gitleaks detect", "matches_source": true, "evidence": "backend/ruff.toml, backend/pytest.ini, package.json:9-10 build/lint scripts"},
+    {"doc": "README.md:48", "command_or_path": "python -m scripts.buat_operator juri", "matches_source": true, "evidence": "same script"},
+    {"doc": "DEPLOY.md:82-84", "command_or_path": "pnpm install --frozen-lockfile; pnpm build; scp dist", "matches_source": true, "evidence": "pnpm-lock.yaml exists; build script"},
+    {"doc": "DEPLOY.md:112-115", "command_or_path": "JANGKAU_DOMAIN/JANGKAU_REPO/JANGKAU_DIST bash deploy/setup.sh", "matches_source": true, "evidence": "deploy/setup.sh:17-20 reads these vars"},
+    {"doc": "DEPLOY.md:142-151", "command_or_path": "env keys in /etc/jangkau/jangkau.env", "matches_source": true, "evidence": "deploy/jangkau.env.example lists all keys"},
+    {"doc": "DEPLOY.md:202-206", "command_or_path": "python -m scripts.cek_akurasi --tulis --folder /tmp, --url, --dari-berkas ../fixtures/status_date.json", "matches_source": true, "evidence": "scripts/cek_akurasi.py:189-193 argparse; fixtures/status_date.json exists"},
+    {"doc": "DEPLOY.md:267", "command_or_path": "systemctl start jangkau-cadangan", "matches_source": true, "evidence": "deploy/jangkau-cadangan.service, .timer exist"},
+    {"doc": "DEPLOY.md:87", "command_or_path": "VITE_GOOGLE_MAPS_KEY (conditional: 'Bila ... dipakai')", "matches_source": false, "evidence": "grep finds no use in code (Google removed per KOMPONEN.md:7). Conditional stale note, reader not told to set it: UNLISTED, not D8"},
+    {"doc": "KEAMANAN.md:103-104", "command_or_path": "pnpm licenses list ...; python -m scripts.sbom --pnpm-json", "matches_source": true, "evidence": "scripts/sbom.py:105"},
+    {"doc": "web/dashboard/README.md:71", "command_or_path": "node scripts/merapi/views.mjs", "matches_source": true, "evidence": "web/dashboard/scripts/merapi/views.mjs exists"},
+    {"doc": "web/dashboard/README.md:59-64", "command_or_path": "scripts/merapi/{streams.ql,pois.ql,prep.mjs,rev.mjs,emit.mjs}, merapi-geo.ts, site-views.ts", "matches_source": true, "evidence": "ls web/dashboard/scripts/merapi; src/features/jangkau/merapi-geo.ts, site-views.ts exist"},
+    {"doc": "web/dashboard/README.md:86", "command_or_path": "copy vercel.json to dist", "matches_source": true, "evidence": "web/dashboard/vercel.json exists"},
+    {"doc": "data/SUMBER.md:99-100", "command_or_path": "pip install -r data/requirements.txt; python data/build.py", "matches_source": true, "evidence": "data/requirements.txt, data/build.py exist"},
+    {"doc": "public/tiles/CREDITS.md:3", "command_or_path": "scripts/offline/build-pmtiles.mjs", "matches_source": true, "evidence": "web/dashboard/scripts/offline/build-pmtiles.mjs exists"},
+    {"doc": "LAPORAN.md:3", "command_or_path": "python -m scripts.laporan_parser", "matches_source": true, "evidence": "backend/scripts/laporan_parser.py exists"}
+  ],
+  "claims_checked": [
+    {"doc": "docs/KOMPONEN.md:21-237", "kind": "version", "claim": "component versions", "matches_source": true, "evidence": "script check: all 51 npm versions satisfy package.json ranges; 8 backend versions equal requirements.txt pins"},
+    {"doc": "README.md:209", "kind": "version", "claim": "Python 3.12, Node.js 22, pnpm from packageManager; CI uses 3.11 (README.md:211)", "matches_source": true, "evidence": ".github/workflows/ci.yml:19 python 3.11, :48 node 22, package.json:6 pnpm@12.23.0"},
+    {"doc": "README.md:233,243", "kind": "port", "claim": "backend 8000, dashboard 5173", "matches_source": true, "evidence": "uvicorn default 8000, deploy/jangkau.service --port 8000; vite.config.ts sets no port (Vite default 5173)"},
+    {"doc": "README.md:136-153, 172-180; backend/openapi.yaml", "kind": "endpoint", "claim": "own API routes", "matches_source": true, "evidence": "every path in openapi.yaml (26) and README matches @router decorators in backend/app/api/*.py and main.py:58,70"},
+    {"doc": "README.md:183-191", "kind": "other", "claim": "TTLs 3600/600/170/1800, MIN_GAP 3 s, poll 180 (min 60), soft/hard 3500/4500", "matches_source": true, "evidence": "sumber.py:45-48, client.py:39, config.py:14,18-19"},
+    {"doc": "README.md:276-289", "kind": "structure", "claim": "structure map", "matches_source": true, "evidence": "all listed folders exist (backend/app/gateway, parser, engine, api, notify, scripts, data, fixtures, web/dashboard, deploy, docs)"},
+    {"doc": "README.md:162, DEPLOY.md:10", "kind": "platform", "claim": "Azure VM + Caddy + systemd", "matches_source": true, "evidence": "deploy/Caddyfile, deploy/jangkau.service; web/dashboard/vercel.json rewrite to the azure host"},
+    {"doc": "DEPLOY.md:232-235", "kind": "other", "claim": "security headers static/API", "matches_source": true, "evidence": "deploy/Caddyfile header block; backend/app/main.py:39-51"},
+    {"doc": "README.md:141; data/SUMBER.md:3", "kind": "count", "claim": "five demo volcanoes with location data", "matches_source": true, "evidence": "data/lokasi/{AWU,DUK,KRA,LWK,SMR}.geojson"},
+    {"doc": "LAPORAN.md:14,25; AI.md:10", "kind": "count", "claim": "50 korpus texts + 28 test texts", "matches_source": true, "evidence": "ls korpus = 50, korpus_uji = 28"},
+    {"doc": "web/dashboard/README.md:42", "kind": "structure", "claim": "route `/` = 'Peta zona + panel operasi' (dashboard)", "matches_source": false, "evidence": "web/dashboard/src/routes/index.tsx:4-5 maps '/' to BerandaPage (landing page); dashboard is src/routes/_app/dasbor.tsx (README.md:52 /dasbor; AI.md:22 'dasbor pindah ke /dasbor')"},
+    {"doc": "docs/KEAMANAN.md:87", "kind": "status", "claim": "live accuracy check 'baru dicek terhadap fixture ..., belum terhadap API langsung'", "matches_source": false, "evidence": "contradicted by docs/AKURASI_2026-12-12.md:5-9 (69 volcanoes vs live MAGMA status-date, 0 differences) and README.md:32 citing it"},
+    {"doc": "docs/KEAMANAN.md:10,16", "kind": "count", "claim": "118 tests passed; 156 npm production packages (column 'Hasil 11 Des 2026')", "matches_source": false, "evidence": "now 164 def test_ in backend/tests and KOMPONEN.md:70 says 162; but these are dated audit-result cells (11 Des snapshot), not counted"},
+    {"doc": "LORA_DAN_PENDAKI.md:3", "kind": "status", "claim": "simulated, code in lapangan/ and offline/", "matches_source": true, "evidence": "both folders exist (design doc anyway)"}
+  ],
+  "unfinished": [
+    {"doc": "docs/KEAMANAN.md:3", "kind": "broken-link", "text": "reference to `00_INFO.md` §2 as the source of the rules mapped in the doc; also KEAMANAN.md:22 header 'Aturan (00_INFO §2)'. find: no 00_INFO.md anywhere in the source (PRD.md:2 shows it lives at ../00_INFO.md outside the repo)"},
+    {"doc": "web/design-system/README.md:10,147", "kind": "broken-link", "text": "`04_UI_AND_APP_FLOW.md` and `referensi-ui-jangkau.md` not in source (design spec, supporting evidence only)"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name Jangkau; problem README.md:64-76; features/flow README.md:80-88 and feature table README.md:134-153"},
+    "D2": {"result": "no", "evidence": "backend: README.md:209 Python 3.12, README.md:222-234 venv, pip install, uvicorn; dashboard: README.md:240-244 pnpm install/dev; quick path README.md:44-50. data/ precompute and web/prototype mockup are not runtime parts (data/SUMBER.md:97-101 gives commands anyway)"},
+    "D3": {"result": "no", "evidence": "all non-default backend env vars listed in .env.example (README.md:217 cp .env.example .env; README.md:237,245,248-252 explain); dashboard VITE_JANGKAU_SUMBER in web/dashboard/.env.example and README.md:245; server keys DEPLOY.md:142-151"},
+    "D4": {"result": "no", "evidence": "README.md:164-193 section 'Pemanfaatan API MAGMA': endpoints table, login/token flow through backend MagmaClient, cache, quotas"},
+    "D5": {"result": "no", "evidence": "stack README.md:195-205; connection README.md:166 (browser -> own /api -> MagmaClient -> MAGMA), DEPLOY.md:9-12 (Caddy -> uvicorn/FastAPI/SQLite, static dist)"},
+    "D6": {"result": "no", "evidence": "docs/KOMPONEN.md:21-237 tables Komponen/Versi/Lisensi/Sumber; 59 of 59 direct runtime deps (8 backend + 51 dashboard) present with all four fields = 100%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "every documented command/script/path/env var checked exists (documented_commands). DEPLOY.md:87 VITE_GOOGLE_MAPS_KEY is a conditional stale note, not an instruction to set it (UNLISTED)"},
+    "D9": {"result": "no", "evidence": "docs/KEAMANAN.md:11-13 pip-audit 'Tidak ada kerentanan diketahui', pnpm audit --prod no vulnerabilities, osv-scanner findings; web/dashboard/README.md:36 pnpm audit result"},
+    "D10": {"result": "yes", "evidence": "web/dashboard/README.md:42 says route `/` is the map + operations panel, but web/dashboard/src/routes/index.tsx:4-5 maps `/` to BerandaPage (landing); dashboard is at src/routes/_app/dasbor.tsx (/dasbor, README.md:52). Also docs/KEAMANAN.md:87 says the live accuracy check was not yet done against the live API, contradicted by docs/AKURASI_2026-12-12.md:5-9 (69 volcanoes vs live status-date, 0 differences) and README.md:32"},
+    "D11": {"result": "yes", "evidence": "docs/KEAMANAN.md:3 (and :22) cites `00_INFO.md` §2 as the summary of the rules it maps; no 00_INFO.md exists in the submitted source (find: none; PRD.md:2 shows it is ../00_INFO.md outside the repo). Also web/design-system/README.md:10 refers to missing `04_UI_AND_APP_FLOW.md` and `referensi-ui-jangkau.md`"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "docs/DEPLOY.md:9-12 ASCII diagram: HP/laptop -HTTPS-> Caddy (443) -> /api/* -> uvicorn (FastAPI, SQLite, scheduler) and -> web/dashboard/dist (4 components, arrows)"},
+    "Q2": {"result": "yes", "evidence": "backend/openapi.yaml (26 own paths, e.g. openapi.yaml:6 /api/gunung) referenced in README.md:23 and README.md:235 (also /docs); endpoint table README.md:136-153"},
+    "Q3": {"result": "yes", "evidence": "docs/DEPLOY.md:33-158 VPS choice, DNS, build command (DEPLOY.md:81-84), setup.sh (DEPLOY.md:111-116), production env keys table (DEPLOY.md:142-151), rollback (DEPLOY.md:292-301)"},
+    "Q4": {"result": "yes", "evidence": "README.md:83-88 six-step user flow (ambil, urai, iris, setujui dan kirim, Diterima, pantau) and captioned screenshots of 6 screens README.md:94-130 (docs/img/dasbor-bpbd.jpg, lembar-hp.jpg, semeru-live.jpg, dasbor-3d.jpg, laporan-docx.jpg, merapi-3d-simulasi.jpg); juri walkthrough README.md:19-52"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map README.md:276-289 with what each folder does; developer note README.md:254-262 (ruff, pytest, pip-audit, pnpm build/lint, gitleaks) and web/dashboard/README.md:59-72 (regenerating merapi-geo.ts)"},
+    "Q7": {"result": "yes", "evidence": "docs/KEAMANAN.md:83-88 'Risiko yang tersisa': in-memory rate limit/sessions lost on restart, no CSP on Vercel dashboard, Chrome push via Google; also README.md:211 Python 3.11.0-3.11.14 pip-licenses install failure and fix (use 3.12); backend/app/parser/LAPORAN.md limitations"}
+  },
+  "unlisted": [
+    "docs/DEPLOY.md:87 stale note about VITE_GOOGLE_MAPS_KEY (no such variable in code; Google removed per KOMPONEN.md:7)",
+    "docs/DEPLOY.md:91 says repo poggymacello/jangkau is private and :107 'Sebelum PR deploy ini di-merge' (stale wording from the build)",
+    "docs/KEAMANAN.md:10,16 dated audit results (118 tests, 156 npm packages) differ from current source (164 test functions) and KOMPONEN.md:70 (162 packages)",
+    "docs/CATATAN_TIM.md:71 lists WeasyPrint which is not a dependency (team working note of 10 Des)",
+    "No demo login published in the docs (README.md:26 points to account-gated flow without credentials)"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "Implementasi facts used only as a map of parts.",
+    "Very complete documentation set; deductions are accuracy/finish only."
+  ]
+}

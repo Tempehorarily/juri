@@ -1,0 +1,104 @@
+{
+  "team": "Info Proyek Kanda?",
+  "folder": "20_westindolie__sigap",
+  "row_original": 20,
+  "live_row": 19,
+  "commit": "a4e38ba 2026-12-13 19:05:18 +0700",
+  "parts": [
+    {"path": "sigap-api", "stack": "Node.js 22 (no npm deps), Vercel function + self-host server", "role": "backend", "runtime": true},
+    {"path": "sigap_app", "stack": "Flutter/Dart (Android)", "role": "mobile", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 59},
+    {"path": "THIRD_PARTY.md", "kind": "md", "lines_or_pages": 54},
+    {"path": "sigap-api/README.md", "kind": "readme", "lines_or_pages": 115},
+    {"path": "sigap-api/THIRD_PARTY.md", "kind": "md", "lines_or_pages": 22},
+    {"path": "sigap-api/SECURITY.md", "kind": "md", "lines_or_pages": 21},
+    {"path": "sigap_app/README.md", "kind": "readme", "lines_or_pages": 57},
+    {"path": "sigap_app/assets/foto/KREDIT.md", "kind": "md", "lines_or_pages": 14}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 33, "target_kind": "web"},
+    {"file": "sigap-api/README.md", "line": 29, "target_kind": "web"},
+    {"file": "sigap-api/THIRD_PARTY.md", "line": 7, "target_kind": "web"},
+    {"file": "THIRD_PARTY.md", "line": 45, "target_kind": "web"},
+    {"file": "README.md", "line": 14, "target_kind": "other"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "sigap-api", "names": ["MAGMA_BASE_URL (required, magma.js:28 throws if empty)", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_TOKEN", "MAGMA_TOKEN_EXPIRES_AT", "GEMINI_API_KEY (optional)", "GEMINI_MODEL (default)", "RATE_LIMIT_PER_MIN (default 60)", "AI_RATE_LIMIT_PER_MIN (default 10)", "PORT (default 8797)"], "template": "none in source (.env.example referenced but gitignored by sigap-api/.gitignore '.env*')"},
+    {"part": "sigap_app", "names": ["SIGAP_API_URL (dart-define, default https://sigap-api-six.vercel.app, lib/core/config.dart:5)"], "template": "none needed"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["sigap-api/lib/magma.js:19-29 MAGMA client using MAGMA_BASE_URL", "sigap-api/lib/app.js:87-91 MAGMA env config"]},
+  "direct_runtime_deps": {"count": 11, "manifests": ["sigap_app/pubspec.yaml dependencies: dio, flutter_local_notifications, flutter_map, flutter_riverpod, geolocator, intl, latlong2, path, sqflite, timezone, url_launcher (flutter sdk excluded) = 11", "sigap-api/package.json: no dependencies = 0"]},
+  "component_list": {"path": "THIRD_PARTY.md:7-25 (app), sigap-api/THIRD_PARTY.md:5-14 (api)", "entries_complete": 0, "coverage_pct": 0, "fields_present": ["name", "version", "licence (app table has no source column: Komponen | Versi | Lisensi | Peran)", "sigap-api table has all four fields but lists no manifest dependency (0 npm deps)"]},
+  "documented_commands": [
+    {"doc": "README.md:41", "command_or_path": "cd sigap-api; npm test; node scripts/server.mjs", "matches_source": true, "evidence": "package.json scripts.test; sigap-api/scripts/server.mjs exists"},
+    {"doc": "README.md:42", "command_or_path": "cd sigap_app; flutter pub get; flutter test; flutter build apk --release --split-per-abi", "matches_source": true, "evidence": "sigap_app/pubspec.yaml, sigap_app/test/ exist"},
+    {"doc": "README.md:43", "command_or_path": "adb install -r SIGAP-1.6.0-arm64-v8a-release.apk", "matches_source": true, "evidence": "release asset from GitHub Releases (README.md:14), external; not checked"},
+    {"doc": "README.md:21,52", "command_or_path": "sigap-api/lib/risk.js, sigap_app/lib/domain/risk_engine.dart", "matches_source": true, "evidence": "both files exist"},
+    {"doc": "sigap-api/README.md:17", "command_or_path": "cp .env.example .env", "matches_source": false, "evidence": "find -name '.env*' in repo: none; sigap-api/.gitignore ignores '.env*' with no !.env.example exception, so the template was never committed. Also referenced at sigap-api/SECURITY.md:5 and scripts/login-once.mjs:15"},
+    {"doc": "sigap-api/README.md:18", "command_or_path": "npm run login", "matches_source": true, "evidence": "package.json scripts.login -> scripts/login-once.mjs exists"},
+    {"doc": "sigap-api/README.md:19", "command_or_path": "npm run dev", "matches_source": true, "evidence": "package.json scripts.dev"},
+    {"doc": "sigap-api/README.md:20", "command_or_path": "npm test", "matches_source": true, "evidence": "package.json scripts.test; test/*.test.js"},
+    {"doc": "sigap-api/README.md:26-28", "command_or_path": "MAGMA_BASE_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY, MAGMA_TOKEN, MAGMA_TOKEN_EXPIRES_AT, GEMINI_API_KEY, GEMINI_MODEL", "matches_source": true, "evidence": "lib/app.js:87-99,127,351"},
+    {"doc": "sigap-api/README.md:26,30", "command_or_path": "api/index.js, vercel.json, node scripts/server.mjs", "matches_source": true, "evidence": "files exist"},
+    {"doc": "sigap-api/README.md:67", "command_or_path": "RATE_LIMIT_PER_MIN", "matches_source": true, "evidence": "lib/app.js:97"},
+    {"doc": "sigap-api/SECURITY.md:17", "command_or_path": "npm run login -- --force", "matches_source": true, "evidence": "scripts/login-once.mjs:45-46 handles --force"},
+    {"doc": "sigap_app/README.md:41-44", "command_or_path": "flutter pub get / test / run / build apk", "matches_source": true, "evidence": "pubspec.yaml, test/ exist"},
+    {"doc": "sigap_app/README.md:47", "command_or_path": "--dart-define=SIGAP_API_URL", "matches_source": true, "evidence": "lib/core/config.dart:5-6"},
+    {"doc": "sigap_app/README.md:49", "command_or_path": "python tool/build_fallback.py", "matches_source": true, "evidence": "sigap_app/tool/build_fallback.py exists"}
+  ],
+  "claims_checked": [
+    {"doc": "THIRD_PARTY.md:9-20", "kind": "version", "claim": "Dart ^3.14.3, flutter_riverpod 3.5.0, dio 5.11.1, sqflite 2.4.6, path 1.9.1, flutter_map 8.4.0, latlong2 0.10.1, geolocator 14.2.0, flutter_local_notifications 23.0.4, timezone 0.11.2, url_launcher 6.3.3, intl 0.20.3", "matches_source": true, "evidence": "sigap_app/pubspec.yaml:8-23 caret constraints with the same lower bounds"},
+    {"doc": "README.md:13, sigap-api/README.md:14, sigap-api/THIRD_PARTY.md:7", "kind": "version", "claim": "Node 22 / 22+, no npm dependencies", "matches_source": true, "evidence": "sigap-api/package.json engines node >=22, no dependencies"},
+    {"doc": "README.md:17", "kind": "version", "claim": "versi 1.6.0", "matches_source": true, "evidence": "sigap_app/pubspec.yaml:5 version 1.6.0+16"},
+    {"doc": "sigap-api/README.md:19", "kind": "port", "claim": "localhost:8797", "matches_source": true, "evidence": "scripts/server.mjs:8 default 8797"},
+    {"doc": "sigap-api/README.md:52-64", "kind": "endpoint", "claim": "12 own endpoints incl. POST /api/tanya", "matches_source": true, "evidence": "lib/app.js:119-319 route regexes, app.js:346 POST /api/tanya"},
+    {"doc": "sigap-api/README.md:52-64", "kind": "other", "claim": "server cache times 15 min/1 h/30 days/5 min", "matches_source": true, "evidence": "lib/service.js:9-16 TTL, lib/bmkg.js:10"},
+    {"doc": "sigap-api/README.md:59,61,66,67; README.md:33", "kind": "other", "claim": "validation ranges, max_km/limit defaults, rate limits 60 and 10/min", "matches_source": true, "evidence": "lib/validate.js:11-14,34; app.js:97-98, nearest limit default 3, recent max_km default 150"},
+    {"doc": "sigap-api/README.md:100-113", "kind": "structure", "claim": "api/index.js, scripts/server.mjs, lib/app.js, magma.js, service.js, cache.js, geo.js, risk.js, validate.js, scripts/login-once.mjs, test/", "matches_source": true, "evidence": "ls sigap-api/api lib scripts test"},
+    {"doc": "sigap_app/README.md:23-33", "kind": "structure", "claim": "feature code locations", "matches_source": true, "evidence": "all listed paths exist under sigap_app/lib and assets"},
+    {"doc": "README.md:33; sigap-api/README.md:26-29; THIRD_PARTY.md:36", "kind": "platform", "claim": "Vercel", "matches_source": true, "evidence": "sigap-api/vercel.json; all docs agree"},
+    {"doc": "sigap-api/SECURITY.md:12", "kind": "other", "claim": "HSTS active", "matches_source": true, "evidence": "vercel.json Strict-Transport-Security header"},
+    {"doc": "sigap_app/README.md:56-57", "kind": "status", "claim": "background check (workmanager) not yet, planned", "matches_source": true, "evidence": "no workmanager in pubspec.yaml or lib"},
+    {"doc": "THIRD_PARTY.md:27-28", "kind": "status", "claim": "license list in app (Pengaturan, Komponen open source)", "matches_source": true, "evidence": "lib/features/settings/settings_screen.dart:167 showLicensePage"},
+    {"doc": "README.md:25", "kind": "status", "claim": "Gemini through server", "matches_source": true, "evidence": "sigap_app/lib/core/api_client.dart:79 POST /api/tanya; sigap-api/lib/app.js:351"}
+  ],
+  "unfinished": [
+    {"doc": "sigap-api/THIRD_PARTY.md:11", "kind": "broken-link", "text": "Leaflet 'peta interaktif di `sigap-preview/vendor/`' : sigap-preview/ is gitignored (.gitignore) and not in the source"},
+    {"doc": "sigap-api/README.md:71; sigap_app/README.md:21,57", "kind": "broken-link", "text": "refers to the 'PRD' decision table; 'PRD SIGAP.pdf' is gitignored (.gitignore), not in the source (mention, no path)"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-4 name + problem (when livestock must move, from kandang location and PVMBG status); README.md:17-28 feature table"},
+    "D2": {"result": "no", "evidence": "API: sigap-api/README.md:14-20 Node 22+, no npm deps, npm run login/dev/test. App: sigap_app/README.md:40-45 flutter pub get/run/build apk; README.md:41-43"},
+    "D3": {"result": "no", "evidence": "API vars read in lib/app.js:87-99 all named in sigap-api/README.md:26-28,67; PORT has default. App SIGAP_API_URL has default and is named in sigap_app/README.md:47"},
+    "D4": {"result": "no", "evidence": "sigap-api/README.md:4-11 server holds credentials, login once/token; README.md:23 base URL; :94-98 login/rate rules; endpoint table maps to MAGMA VAR/VONA/KRB data; README.md:33-37"},
+    "D5": {"result": "no", "evidence": "README.md:30-37 HP (Flutter) -> SIGAP API (Vercel) -> MAGMA; sigap_app/README.md:9-19 with sqflite, fallback.json"},
+    "D6": {"result": "yes", "evidence": "THIRD_PARTY.md:7 app component table columns Komponen|Versi|Lisensi|Peran: no source field for the whole list, so 0 of 11 direct runtime deps (sigap_app/pubspec.yaml:10-23) have all four fields = 0%. sigap-api/THIRD_PARTY.md has a source column but the API has 0 npm deps"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "yes", "evidence": "sigap-api/README.md:17 'cp .env.example .env' (also sigap-api/SECURITY.md:5): no .env.example anywhere in the source (find); sigap-api/.gitignore ignores '.env*' with no !.env.example exception"},
+    "D9": {"result": "no", "evidence": "sigap-api/THIRD_PARTY.md:16-22 'npm audit --omit=dev' -> 'found 0 vulnerabilities' (11 Dec 2026)"},
+    "D10": {"result": "no", "evidence": "all 14 claims in claims_checked match: versions vs pubspec.yaml/package.json, port 8797 (scripts/server.mjs:8), endpoint table vs lib/app.js:119-346, structure maps, Vercel platform, cache TTLs (lib/service.js:9-16), workmanager status"},
+    "D11": {"result": "yes", "evidence": "sigap-api/THIRD_PARTY.md:11 references `sigap-preview/vendor/` which is gitignored (.gitignore 'sigap-preview/') and not in the source; also PRD referenced at sigap-api/README.md:71 while 'PRD SIGAP.pdf' is gitignored"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "sigap_app/README.md:11-16 ASCII diagram: HP (Flutter) -> SIGAP API -> MAGMA API, plus sqflite, fallback.json, risk engine; README.md:32-34"},
+    "Q2": {"result": "yes", "evidence": "sigap-api/README.md:32-90 endpoint table with paths, query params, response envelope example (:35-47) and /api/status example (:87-89); POST /api/tanya body"},
+    "Q3": {"result": "yes", "evidence": "sigap-api/README.md:25-30 Vercel via api/index.js + vercel.json, env vars to set in dashboard/CLI, self-host alternative node scripts/server.mjs behind HTTPS reverse proxy; THIRD_PARTY.md:39"},
+    "Q4": {"result": "yes", "evidence": "README.md:45-50 step-by-step demo flow: simulation mode (1-2), kandang detail checklist/shelter map/Jangan Naik (3), Tanya AI chat and Darurat screen (4)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map sigap-api/README.md:100-113 (and sigap_app/README.md:23-33 code locations); developer note sigap-api/README.md:20 'npm test # unit test (node:test)', sigap_app/README.md:42 flutter test, sigap_app/README.md:49 update fallback data before build"},
+    "Q7": {"result": "yes", "evidence": "README.md:55-59 'Keterbatasan yang jujur': shelter data is sample, release signed with debug key, public OSRM may be slow/unavailable; sigap-api/README.md:98 vona/filter end_date 422 note"}
+  },
+  "unlisted": [
+    "README.md:43 adb install uses a GitHub Releases file name (external, not checked)",
+    "Docs mention PRD several times (sigap-api/README.md:71, sigap_app/README.md:21) but the PRD is gitignored; recorded under D11"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "Implementasi facts used only as a map of parts.",
+    "DOC-OUTSIDE-REPO recorded for outside web links (production URL, GitHub Releases, attribution URLs); none were opened and none hold required docs.",
+    "AI disclosure at sigap-api/SECURITY.md:19-21 (D7 held).",
+    "No demo login in docs."
+  ]
+}

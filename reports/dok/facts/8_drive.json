@@ -1,0 +1,381 @@
+{
+ "team": "Let Lumpoe",
+ "folder": "8_drive",
+ "row_original": 8,
+ "live_row": 8,
+ "commit": "drive/zip",
+ "source_url": "https://drive.google.com/drive/folders/16DK23bWhCN_s1BLBbB0dlPyB5Sq45i0_",
+ "parts": [
+  {
+   "path": "Tim-Let Lumpoe/magma-backend_extracted/magma-backend",
+   "stack": "Node.js Express (Vercel serverless via api/index.js)",
+   "role": "backend",
+   "runtime": true
+  },
+  {
+   "path": "Tim-Let Lumpoe/magma-app_extracted/magma-app",
+   "stack": "React 19 + Vite 8 + Leaflet (Vercel static, /api rewrite to backend)",
+   "role": "frontend",
+   "runtime": true
+  }
+ ],
+ "doc_files": [
+  {
+   "path": "Tim-Let Lumpoe/Dokumentasi_SIGAP_Let_Lumpoe.pdf",
+   "kind": "pdf",
+   "lines_or_pages": 27
+  },
+  {
+   "path": "Tim-Let Lumpoe/magma-app_extracted/magma-app/README.md",
+   "kind": "readme",
+   "lines_or_pages": 45
+  },
+  {
+   "path": "Tim-Let Lumpoe/magma-backend_extracted/magma-backend/README.md",
+   "kind": "readme",
+   "lines_or_pages": 35
+  },
+  {
+   "path": "Tim-Let Lumpoe/magma-backend_extracted/magma-backend/.env.example",
+   "kind": "other",
+   "lines_or_pages": 16
+  },
+  {
+   "path": "Tim-Let Lumpoe/magma-app_extracted/magma-app/.env.example",
+   "kind": "other",
+   "lines_or_pages": 4
+  },
+  {
+   "path": "Tim-Let Lumpoe/link repo github dan link web tim Let Lumpoe.docx",
+   "kind": "other",
+   "lines_or_pages": 1
+  },
+  {
+   "path": "Tim-Let Lumpoe/link youtube.docx",
+   "kind": "other",
+   "lines_or_pages": 1
+  },
+  {
+   "path": "Tim-Let Lumpoe/Surat_Pernyataan_Pengalihan_Hak_Ekonomi_Tim_Let_Lumpoe.docx",
+   "kind": "other",
+   "lines_or_pages": 1
+  }
+ ],
+ "outside_links": [
+  {
+   "file": "Tim-Let Lumpoe/Dokumentasi_SIGAP_Let_Lumpoe.pdf",
+   "line": 6,
+   "target_kind": "web",
+   "note": "Dokumentasi_SIGAP_Let_Lumpoe.pdf p.6 (printed 2) Tabel 1: GitHub repos, Vercel app URL"
+  },
+  {
+   "file": "Tim-Let Lumpoe/Dokumentasi_SIGAP_Let_Lumpoe.pdf",
+   "line": 6,
+   "target_kind": "video",
+   "note": "Dokumentasi_SIGAP_Let_Lumpoe.pdf p.6 Tabel 1 and p.15 (printed 11) s5.2: YouTube demo"
+  },
+  {
+   "file": "Tim-Let Lumpoe/link repo github dan link web tim Let Lumpoe.docx",
+   "line": 1,
+   "target_kind": "web"
+  },
+  {
+   "file": "Tim-Let Lumpoe/link youtube.docx",
+   "line": 1,
+   "target_kind": "video"
+  }
+ ],
+ "env_vars_used": {
+  "per_part": [
+   {
+    "part": "backend",
+    "names": [
+     "MAGMA_APP_ID (required, default '')",
+     "MAGMA_SECRET_KEY (required, default '')",
+     "MAGMA_BEARER_TOKEN (optional)",
+     "PORT",
+     "MAGMA_UPSTREAM_BASE",
+     "CACHE_TTL_SHORT/MEDIUM/LONG",
+     "POLL_INTERVAL_SECONDS",
+     "VAPID_PUBLIC_KEY/PRIVATE_KEY/SUBJECT (optional, default '')",
+     "ALLOWED_ORIGIN (optional)",
+     "VERCEL (platform)"
+    ],
+    "template": "Tim-Let Lumpoe/magma-backend_extracted/magma-backend/.env.example (src/config.js:9-22, src/server.js:16)"
+   },
+   {
+    "part": "frontend",
+    "names": [
+     "VITE_API_BASE (default /api)",
+     "VITE_USE_DUMMY (default false)"
+    ],
+    "template": "Tim-Let Lumpoe/magma-app_extracted/magma-app/.env.example (src/api/client.js:3,7)"
+   }
+  ]
+ },
+ "magma_used_in_code": {
+  "found": true,
+  "evidence": [
+   "Tim-Let Lumpoe/magma-backend_extracted/magma-backend/src/config.js:10 MAGMA_UPSTREAM_BASE default https://vsi.esdm.go.id/data",
+   "Tim-Let Lumpoe/magma-backend_extracted/magma-backend/src/routes/magmaRoutes.js 44 proxy routes",
+   "Tim-Let Lumpoe/magma-backend_extracted/magma-backend/src/services/upstream.js:42 login 1x/hour"
+  ]
+ },
+ "direct_runtime_deps": {
+  "count": 12,
+  "manifests": [
+   "Tim-Let Lumpoe/magma-app_extracted/magma-app/package.json dependencies: 8 (@tailwindcss/vite, leaflet, lucide-react, react, react-dom, react-leaflet, react-router-dom, tailwindcss)",
+   "Tim-Let Lumpoe/magma-backend_extracted/magma-backend/package.json dependencies: 4 (cors, dotenv, express, web-push)"
+  ]
+ },
+ "component_list": {
+  "path": "Tim-Let Lumpoe/Dokumentasi_SIGAP_Let_Lumpoe.pdf pp.17-18 (printed 13-14) BAB VI Tabel 5, 7 (+ Tabel 6 devDeps, Tabel 8 services)",
+  "entries_complete": 12,
+  "coverage_pct": 100,
+  "fields_present": [
+   "name",
+   "version",
+   "source (github URL)",
+   "licence"
+  ]
+ },
+ "documented_commands": [
+  {
+   "doc": "Tim-Let Lumpoe/magma-app_extracted/magma-app/README.md:26-29",
+   "command_or_path": "cd magma-app; cp .env.example .env; npm install; npm run dev",
+   "matches_source": true,
+   "evidence": "Tim-Let Lumpoe/magma-app_extracted/magma-app/.env.example exists; package.json scripts.dev=vite"
+  },
+  {
+   "doc": "Tim-Let Lumpoe/magma-app_extracted/magma-app/README.md:35-37",
+   "command_or_path": "npm run build; npm run lint; npm audit",
+   "matches_source": true,
+   "evidence": "package.json scripts build, lint present"
+  },
+  {
+   "doc": "Tim-Let Lumpoe/magma-backend_extracted/magma-backend/README.md:8",
+   "command_or_path": "copy .env.example to .env",
+   "matches_source": true,
+   "evidence": "Tim-Let Lumpoe/magma-backend_extracted/magma-backend/.env.example exists"
+  },
+  {
+   "doc": "Tim-Let Lumpoe/magma-backend_extracted/magma-backend/README.md:10-19",
+   "command_or_path": "env names PORT, MAGMA_UPSTREAM_BASE, MAGMA_APP_ID, MAGMA_SECRET_KEY, CACHE_TTL_*, POLL_INTERVAL_SECONDS",
+   "matches_source": true,
+   "evidence": "src/config.js:9-19 reads each name"
+  },
+  {
+   "doc": "Tim-Let Lumpoe/magma-backend_extracted/magma-backend/README.md:24-25",
+   "command_or_path": "npm install; npm start",
+   "matches_source": true,
+   "evidence": "package.json scripts.start=node src/server.js"
+  },
+  {
+   "doc": "Tim-Let Lumpoe/magma-backend_extracted/magma-backend/README.md:28",
+   "command_or_path": "node src/server.js / node server.js",
+   "matches_source": true,
+   "evidence": "src/server.js and root server.js (re-export) exist"
+  },
+  {
+   "doc": "Tim-Let Lumpoe/Dokumentasi_SIGAP_Let_Lumpoe.pdf p.15 (printed 11) s5.1",
+   "command_or_path": "cd magma-backend; cp .env.example .env; npm install; npm start; cd magma-app; cp .env.example .env; npm install; npm run dev; npm run build && npm run preview",
+   "matches_source": true,
+   "evidence": "both .env.example exist; scripts start, dev, build, preview present (missing 'cd ..' between steps is UNLISTED)"
+  },
+  {
+   "doc": "Tim-Let Lumpoe/Dokumentasi_SIGAP_Let_Lumpoe.pdf p.12 (printed 8) s3.4",
+   "command_or_path": "api/index.js, vercel.json, MAGMA_BEARER_TOKEN",
+   "matches_source": true,
+   "evidence": "Tim-Let Lumpoe/magma-backend_extracted/magma-backend/api/index.js, both vercel.json exist; config.js:13 reads MAGMA_BEARER_TOKEN"
+  }
+ ],
+ "claims_checked": [
+  {
+   "doc": "Tim-Let Lumpoe/Dokumentasi_SIGAP_Let_Lumpoe.pdf p.12 (printed 8) Tabel 4",
+   "kind": "version",
+   "claim": "React 19.3.1, Vite 8.4.2, React Router 7.18.7, Tailwind 4.3.5, Leaflet 1.9.4, React Leaflet 5.0.0, Lucide 1.90.0, Express 4.22.3, cors 2.8.6, dotenv 16.6.1, web-push 4.0.0, ESLint 10.16.0",
+   "matches_source": true,
+   "evidence": "all satisfy package.json ranges and equal package-lock versions"
+  },
+  {
+   "doc": "Tim-Let Lumpoe/Dokumentasi_SIGAP_Let_Lumpoe.pdf pp.17-18 Tabel 5-7",
+   "kind": "version",
+   "claim": "component list versions and licences",
+   "matches_source": true,
+   "evidence": "lock versions/licences match (react-leaflet Hippocratic-2.1, leaflet BSD-2-Clause, lucide ISC, web-push MPL-2.0, dotenv BSD-2-Clause)"
+  },
+  {
+   "doc": "Tim-Let Lumpoe/Dokumentasi_SIGAP_Let_Lumpoe.pdf p.15 (printed 11) s5.1",
+   "kind": "version",
+   "claim": "Node.js 18 LTS or newer",
+   "matches_source": true,
+   "evidence": "no engines field in either team package.json (rule b has nothing to compare). Note: package-lock shows vite 8.4.2 engines ^20.19.0||>=22.12.0, react-router 7.18.7 >=20 — recorded as UNLISTED for juror, not D10"
+  },
+  {
+   "doc": "Tim-Let Lumpoe/magma-backend_extracted/magma-backend/README.md:11,28 and Tim-Let Lumpoe/magma-app_extracted/magma-app/README.md:23,32; PDF s5.1",
+   "kind": "port",
+   "claim": "backend 4000, frontend 5173",
+   "matches_source": true,
+   "evidence": "Tim-Let Lumpoe/magma-backend_extracted/magma-backend/src/config.js:9 default 4000; Tim-Let Lumpoe/magma-app_extracted/magma-app/vite.config.js:8 port 5173, :11 proxy localhost:4000"
+  },
+  {
+   "doc": "Tim-Let Lumpoe/Dokumentasi_SIGAP_Let_Lumpoe.pdf pp.11-12 (printed 7-8) Tabel 3",
+   "kind": "endpoint",
+   "claim": "44 backend proxy endpoints (paths listed per category)",
+   "matches_source": true,
+   "evidence": "Tim-Let Lumpoe/magma-backend_extracted/magma-backend/src/routes/magmaRoutes.js: 44 magmaRouter.get/post routes at lines 28-383, paths match"
+  },
+  {
+   "doc": "Tim-Let Lumpoe/Dokumentasi_SIGAP_Let_Lumpoe.pdf p.8-9 (printed 4-5) s2.3, s2.9",
+   "kind": "endpoint",
+   "claim": "/api/system/sigap/safety, /api/system/status, POST /api/login/stakeholder",
+   "matches_source": true,
+   "evidence": "systemRoutes.js:66, :23; magmaRoutes.js:28"
+  },
+  {
+   "doc": "Tim-Let Lumpoe/Dokumentasi_SIGAP_Let_Lumpoe.pdf p.12 s3.4; Tim-Let Lumpoe/magma-app_extracted/magma-app/README.md",
+   "kind": "platform",
+   "claim": "Vercel, two projects, /api rewrite, serverless api/index.js",
+   "matches_source": true,
+   "evidence": "Tim-Let Lumpoe/magma-app_extracted/magma-app/vercel.json rewrite /api/(.*) to magma-backend-sigma.vercel.app; Tim-Let Lumpoe/magma-backend_extracted/magma-backend/vercel.json; api/index.js"
+  },
+  {
+   "doc": "Tim-Let Lumpoe/Dokumentasi_SIGAP_Let_Lumpoe.pdf pp.12-13 s3.4 items 2-4",
+   "kind": "status",
+   "claim": "login disabled in production; storage in /tmp; polling only local",
+   "matches_source": true,
+   "evidence": "magmaRoutes.js:29; store.js:7-9; notifications.js:216; server.js:67"
+  },
+  {
+   "doc": "Tim-Let Lumpoe/magma-backend_extracted/magma-backend/README.md:32-35; PDF p.14 s4.1",
+   "kind": "other",
+   "claim": "login max 1/hour; token in data/store.json; last-known.json; poll min 30s default 120",
+   "matches_source": true,
+   "evidence": "upstream.js:42; store.js:10; lastKnown.js:10; notifications.js:219; config.js:19"
+  },
+  {
+   "doc": "Tim-Let Lumpoe/Dokumentasi_SIGAP_Let_Lumpoe.pdf p.14 (printed 10) s4.2",
+   "kind": "other",
+   "claim": "Indonesia bounds -11.5..6.5 / 94.5..141.5; shakemap filename validation",
+   "matches_source": true,
+   "evidence": "magmaRoutes.js:323, systemRoutes.js:70; bmkg.js:38 SAFE_SHAKEMAP_RE"
+  },
+  {
+   "doc": "Tim-Let Lumpoe/Dokumentasi_SIGAP_Let_Lumpoe.pdf p.11 (printed 7) s3.2",
+   "kind": "count",
+   "claim": "44 endpoints",
+   "matches_source": true,
+   "evidence": "grep count of magmaRouter.get/post = 44"
+  },
+  {
+   "doc": "Tim-Let Lumpoe/Dokumentasi_SIGAP_Let_Lumpoe.pdf pp.8-9 BAB II",
+   "kind": "structure",
+   "claim": "named components/pages (SplashScreen, OnboardingGuide, Beranda.jsx, Peta.jsx, WindEvacuationLayer, WindCompassRose, GunungApi.jsx, DetailGunung.jsx, GempaTsunami.jsx, GerakanTanah.jsx, Belajar.jsx, Riwayat.jsx, NotificationDrawer.jsx, LoginStakeholder.jsx, Layout.jsx), routes /gunung/:code, /login",
+   "matches_source": true,
+   "evidence": "all exist in src/pages and src/components; App.jsx:38,43"
+  },
+  {
+   "doc": "Tim-Let Lumpoe/Dokumentasi_SIGAP_Let_Lumpoe.pdf p.18 Tabel 8",
+   "kind": "other",
+   "claim": "Open-Meteo, Google Fonts Plus Jakarta Sans/JetBrains Mono",
+   "matches_source": true,
+   "evidence": "src/lib/windRouting.js uses open-meteo; index.html:11"
+  }
+ ],
+ "unfinished": [
+  {
+   "doc": "Tim-Let Lumpoe/magma-app_extracted/magma-app/README.md:6",
+   "kind": "broken-link",
+   "text": "[DOKUMENTASI_LOMBA.md](./DOKUMENTASI_LOMBA.md) - file not in the submitted source (find over 8_drive and unzip -l of magma-app.zip: only README.md)"
+  }
+ ],
+ "mistakes_checked": {
+  "D1": {
+   "result": "no",
+   "evidence": "Name, problem and features: PDF p.5-6 (printed 1-2) s1.1-1.4 and BAB II pp.8-10; Tim-Let Lumpoe/magma-app_extracted/magma-app/README.md:1-17"
+  },
+  "D2": {
+   "result": "no",
+   "evidence": "Both parts: PDF p.15 (printed 11) s5.1 Node.js 18+/npm with cp .env.example, npm install, npm start / npm run dev; Tim-Let Lumpoe/magma-backend_extracted/magma-backend/README.md:23-25; Tim-Let Lumpoe/magma-app_extracted/magma-app/README.md:25-29"
+  },
+  "D3": {
+   "result": "no",
+   "evidence": "Required MAGMA_APP_ID, MAGMA_SECRET_KEY (config.js:11-12, empty default) named in Tim-Let Lumpoe/magma-backend_extracted/magma-backend/README.md:13-14 and .env.example:5-6; frontend vars have defaults and are in .env.example; optional VAPID/ALLOWED_ORIGIN have defaults"
+  },
+  "D4": {
+   "result": "no",
+   "evidence": "Dokumentasi_SIGAP_Let_Lumpoe.pdf pp.11-12 (printed 7-8) s3.2 Tabel 3 lists MAGMA endpoints per page; s2.1 p.8 and s3.1 p.11 backend auth with App ID/Secret Key from .env, token, cache; Tim-Let Lumpoe/magma-backend_extracted/magma-backend/README.md:3-4,32-35"
+  },
+  "D5": {
+   "result": "no",
+   "evidence": "Dokumentasi_SIGAP_Let_Lumpoe.pdf p.11 (printed 7) s3.1 browser React -> Express proxy -> MAGMA/BMKG; p.11-12 Tabel 4 stack; p.12 s3.4 Vercel hosting with rewrite"
+  },
+  "D6": {
+   "result": "no",
+   "evidence": "Dokumentasi_SIGAP_Let_Lumpoe.pdf pp.17-18 Tabel 5 (8 frontend deps) and Tabel 7 (4 backend deps) give name, version, github source, licence: 12/12 = 100% of direct runtime deps"
+  },
+  "D7": {
+   "result": "HELD",
+   "evidence": "held by Toni 14 Dec 2026"
+  },
+  "D8": {
+   "result": "no",
+   "evidence": "All documented commands, scripts, files and env names exist (see documented_commands)"
+  },
+  "D9": {
+   "result": "no",
+   "evidence": "Dokumentasi_SIGAP_Let_Lumpoe.pdf p.14 (printed 10) s4.4: npm audit output for frontend and backend, 'found 0 vulnerabilities'"
+  },
+  "D10": {
+   "result": "no",
+   "evidence": "Versions, ports, 44-endpoint table, platform, feature statuses, structure names checked (claims_checked); none contradicted by team manifests/code. Node 18 claim vs dependency engines noted as UNLISTED"
+  },
+  "D11": {
+   "result": "yes",
+   "evidence": "Tim-Let Lumpoe/magma-app_extracted/magma-app/README.md:6 links ./DOKUMENTASI_LOMBA.md, which is not in the submitted source (find returns nothing; magma-app.zip contains only README.md as doc)"
+  }
+ },
+ "practices_checked": {
+  "Q1": {
+   "result": "no",
+   "evidence": "Dokumentasi_SIGAP_Let_Lumpoe.pdf images (pdfimages -list): p.1 cover logo (opened), pp.19-27 UI screenshots (p.19 opened); s3.1 architecture is text only; no Mermaid/ASCII diagram in READMEs"
+  },
+  "Q2": {
+   "result": "yes",
+   "evidence": "Dokumentasi_SIGAP_Let_Lumpoe.pdf pp.11-12 (printed 7-8) Tabel 3: method + path of the 44 own backend proxy endpoints with path parameters (/api/v2/volcano/var/:code/:noticenumber, /filter, /api/v2/area/provinces/:id/cities ...), plus s2.9 POST /api/login/stakeholder and /api/system/status; borderline (no example response, system routes partly listed)"
+  },
+  "Q3": {
+   "result": "yes",
+   "evidence": "Dokumentasi_SIGAP_Let_Lumpoe.pdf p.12-13 (printed 8-9) s3.4: Vercel as two projects, frontend vercel.json rewrite to backend, backend serverless entry api/index.js, production env MAGMA_BEARER_TOKEN; build command npm run build in s5.1 p.15; borderline (no click-by-click deploy steps)"
+  },
+  "Q4": {
+   "result": "yes",
+   "evidence": "Dokumentasi_SIGAP_Let_Lumpoe.pdf pp.19-27 Lampiran: 26 captioned screenshots of distinct screens (Gambar 1-26; p.19 opened: Splash Screen, Beranda 'Apakah Saya Aman?'); plus s5.2 p.15 usage steps"
+  },
+  "Q5": {
+   "result": "DROPPED",
+   "evidence": "dropped by Toni 14 Dec 2026"
+  },
+  "Q6": {
+   "result": "no",
+   "evidence": "No folder/file structure map in PDF or READMEs (BAB II only names page components inline); developer notes limited to npm run lint in Tim-Let Lumpoe/magma-app_extracted/magma-app/README.md:36"
+  },
+  "Q7": {
+   "result": "yes",
+   "evidence": "Dokumentasi_SIGAP_Let_Lumpoe.pdf pp.12-13 (printed 8-9) s3.4 items 2-4: login endpoint disabled in production; /tmp storage so cache/state can reset on cold start; background polling and full Web Push only in local mode"
+  }
+ },
+ "unlisted": [
+  "Dokumentasi_SIGAP_Let_Lumpoe.pdf p.15 (printed 11) s5.1 states Node.js 18 LTS or newer, but package-lock pins vite 8.4.2 (engines ^20.19.0||>=22.12.0), react-router 7.18.7 (>=20), eslint 10.16.0; no engines field in team manifests, so not D10 under rule (b) - juror to decide",
+  "PDF s5.1 install steps go 'cd magma-backend' then 'cd magma-app' with no 'cd ..' (folder-navigation typo)",
+  "Tim-Let Lumpoe/magma-app_extracted/magma-app/README.md:23 refers to ../magma-backend/README.md (sibling folder layout); the two parts were submitted as separate zips/repos, so the relative path holds only if the reader places them side by side",
+  "Google Maps satellite layer listed in PDF Tabel 8 (proprietary service; Implementasi flag, record only)"
+ ],
+ "flags": [
+  "DOC-OUTSIDE-REPO"
+ ],
+ "notes": [
+  "Dokumentasi_SIGAP_Let_Lumpoe.pdf page numbering: printed page N = PDF page N+4.",
+  "Implementasi facts used only as a map of parts."
+ ]
+}

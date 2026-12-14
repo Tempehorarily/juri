@@ -1,0 +1,96 @@
+{
+  "team": "PF Space",
+  "folder": "44_drive",
+  "row_original": 44,
+  "live_row": 43,
+  "commit": "drive/zip",
+  "source_url": "https://drive.google.com/file/d/1bmBbQY2ZRPfNu1-D1u8Jk0an589b-3TF/view?usp=sharing",
+  "parts": [
+    {"path": "magma-space_extracted/magma-space-frontend", "stack": "Vue 3 + Vite PWA, Vercel serverless proxy api/magma.js", "role": "frontend", "runtime": true},
+    {"path": "magma-space_extracted/magma-space-backend", "stack": "Node.js Fastify 5 + firebase-admin (RTDB)", "role": "backend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "magma-space-frontend/README.md", "kind": "readme", "lines_or_pages": 96},
+    {"path": "magma-space-frontend/API_SPEC.md", "kind": "md", "lines_or_pages": 515},
+    {"path": "magma-space-backend/README.md", "kind": "readme", "lines_or_pages": 624},
+    {"path": "magma-space-frontend/.env.example", "kind": "other", "lines_or_pages": 17},
+    {"path": "magma-space-backend/.env.example", "kind": "other", "lines_or_pages": 12},
+    {"path": "magma-space-frontend/screenshot.png", "kind": "image", "lines_or_pages": 1}
+  ],
+  "outside_links": [],
+  "env_vars_used": {"per_part": [
+    {"part": "frontend", "names": ["MAGMA_BEARER_TOKEN (api/magma.js:57, vite.config.js:14; no default)", "VITE_FIREBASE_API_KEY/AUTH_DOMAIN/PROJECT_ID/STORAGE_BUCKET/MESSAGING_SENDER_ID/APP_ID/DATABASE_URL (firebaseAuth.js:22-28, default '')", "VITE_EVAC_API_BASE (default '' -> proxy)", "VITE_EVAC_API_PROXY_TARGET (default 127.0.0.1:4000)", "VITE_MAGMA_API_BASE (default vsi.esdm.go.id/data)", "VITE_API_BASE_URL, VITE_API_TIMEOUT (defaults)", "VITE_MAGMA_APP_ID/SECRET_KEY (authApi.js:94-95, authApi exported but not used by any view)"], "template": "magma-space-frontend/.env.example (pointed to by README.md:53)"},
+    {"part": "backend", "names": ["FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY, FIREBASE_DATABASE_URL (firebase.js:123-136, required, throws)", "ALLOWED_ORIGINS (cors.js:5, default '')", "PORT, HOST, NODE_ENV, LOCATION_TTL_HOURS, FAMILY_CIRCLE_TTL_HOURS, CLEANUP_INTERVAL_MINUTES (defaults)"], "template": "magma-space-backend/.env.example (README.md:518-533, :548)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["magma-space-frontend/api/magma.js:47 upstream https://vsi.esdm.go.id/data with Bearer MAGMA_BEARER_TOKEN (:57-60)", "magma-space-frontend/vite.config.js:12 dev proxy to vsi.esdm.go.id", "vercel.json:9-16 /api/v2 and /api/public -> /api/magma"]},
+  "direct_runtime_deps": {"count": 15, "manifests": ["magma-space-frontend/package.json dependencies: 8 (axios, firebase, leaflet, gsap, pinia, three, vue, vue-router)", "magma-space-backend/package.json dependencies: 7 (@fastify/cors, @fastify/helmet, @fastify/rate-limit, dotenv, fastify, fastify-plugin, firebase-admin)"]},
+  "component_list": {"path": "magma-space-frontend/README.md:19-24 (Teknologi: names only); backend README.md:11-18 (names only)", "entries_complete": 0, "coverage_pct": 0, "fields_present": ["name"]},
+  "documented_commands": [
+    {"doc": "magma-space-frontend/README.md:48", "command_or_path": "npm install", "matches_source": true, "evidence": "package.json exists"},
+    {"doc": "magma-space-frontend/README.md:53", "command_or_path": ".env.example -> .env", "matches_source": true, "evidence": "magma-space-frontend/.env.example exists"},
+    {"doc": "magma-space-frontend/README.md:77-83", "command_or_path": "npm run dev / build / preview", "matches_source": true, "evidence": "package.json:7-9 scripts dev, build, preview"},
+    {"doc": "magma-space-frontend/README.md:57-70", "command_or_path": "env names MAGMA_BEARER_TOKEN, VITE_EVAC_API_BASE, VITE_EVAC_API_PROXY_TARGET, VITE_FIREBASE_*", "matches_source": true, "evidence": "api/magma.js:57, evacuationApi.js:15, vite.config.js:13, firebaseAuth.js:22-28"},
+    {"doc": "magma-space-frontend/README.md:88", "command_or_path": "vercel.json, api/magma.js", "matches_source": true, "evidence": "both files exist"},
+    {"doc": "magma-space-backend/README.md:548", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": "magma-space-backend/.env.example exists"},
+    {"doc": "magma-space-backend/README.md:551-557", "command_or_path": "npm install, npm run dev, npm start", "matches_source": true, "evidence": "package.json:11-12 start, dev"},
+    {"doc": "magma-space-backend/README.md:566-575", "command_or_path": "npm test, npm run test:endpoints, npm run test:live, FIREBASE_ID_TOKEN", "matches_source": true, "evidence": "package.json:13-15; scripts/test-endpoints.mjs:1-7 imports dotenv/config and reads BASE_URL, PORT, FIREBASE_ID_TOKEN"},
+    {"doc": "magma-space-backend/README.md:592-602", "command_or_path": "docker compose up -d --build / ps / logs -f api / down", "matches_source": true, "evidence": "docker-compose.yml:1-2 service 'api'"},
+    {"doc": "magma-space-backend/README.md:608", "command_or_path": "docker build --target test", "matches_source": true, "evidence": "Dockerfile:18 stage 'test'"},
+    {"doc": "magma-space-frontend/API_SPEC.md:476-505", "command_or_path": "same backend commands", "matches_source": true, "evidence": "backend package.json scripts"}
+  ],
+  "claims_checked": [
+    {"doc": "magma-space-backend/README.md:541", "kind": "version", "claim": "Node.js >= 20.0.0", "matches_source": true, "evidence": "backend package.json:7-9 engines node >=20.0.0; Dockerfile:4 node:20-alpine"},
+    {"doc": "magma-space-frontend/README.md:21", "kind": "version", "claim": "Vue 3, Tailwind CSS v4", "matches_source": true, "evidence": "package.json:19 vue ^3.5.13, :23,:26 tailwindcss ^4.0.0"},
+    {"doc": "magma-space-frontend/README.md:76", "kind": "port", "claim": "dev server http://127.0.0.1:5173", "matches_source": true, "evidence": "vite.config.js:189-190 host 127.0.0.1 port 5173"},
+    {"doc": "magma-space-backend/README.md:521", "kind": "port", "claim": "PORT=4000", "matches_source": true, "evidence": "server.js:4 default 4000; docker-compose.yml PORT ${PORT:-4000}"},
+    {"doc": "magma-space-backend/README.md:613", "kind": "port", "claim": "port follows PORT in .env, bound to 127.0.0.1", "matches_source": true, "evidence": "docker-compose.yml:18 127.0.0.1:${PORT:-4000}"},
+    {"doc": "magma-space-backend/README.md:166-492", "kind": "endpoint", "claim": "GET /health, POST auth/register-profile, auth/session-verify, POST/GET locations, GET locations/public-zones, POST locations/safe, GET/POST meeting-points, POST family-circles, /join, /revoke", "matches_source": true, "evidence": "app.js:60,103-110; auth.js:9,60; locations.js:16,74,168,268; meetingPoints.js:34,87; familyCircles.js:60,107,142"},
+    {"doc": "magma-space-backend/README.md:240,456", "kind": "other", "claim": "rate limit 8/min per uid on POST locations; 10/min on join", "matches_source": true, "evidence": "locations.js:22-23; familyCircles.js:114-115"},
+    {"doc": "magma-space-backend/README.md:434", "kind": "other", "claim": "circle code 8 chars without ambiguous chars", "matches_source": true, "evidence": "familyCircles.js:8-9"},
+    {"doc": "magma-space-backend/README.md:197-264,404-408", "kind": "other", "claim": "parameter rules (lengths, ranges, enums, defaults)", "matches_source": true, "evidence": "evacuationSchema.js:14-20,40-71,84-91,207-226"},
+    {"doc": "magma-space-backend/README.md:387-388 and :512 (also API_SPEC.md:385-386, :443)", "kind": "status", "claim": "POST /api/v1/meeting-points is [Auth Required: volunteer | officer] and returns 403 Forbidden when role === citizen", "matches_source": false, "evidence": "src/routes/meetingPoints.js:86-133: handler only uses preValidation fastify.authenticate and then writes the point; no role lookup or 403 anywhere in the file (grep 'role|403|citizen' in meetingPoints.js and app.js: no hit). The team's own test test/routes/meetingPoints.test.js:54,78 expects 403, so the documented behaviour is not implemented."},
+    {"doc": "magma-space-backend/README.md:20-62", "kind": "structure", "claim": "backend structure map", "matches_source": true, "evidence": "find: all listed files exist; 'readme.md' (:60) exists as README.md (case-only difference, not counted); src/services/magmaSafePointService.js omitted (omission, not a contradiction)"},
+    {"doc": "magma-space-frontend/README.md:28-41", "kind": "structure", "claim": "frontend structure map", "matches_source": true, "evidence": "ls: api/magma.js, public/robots.txt, public/sitemap.xml, src/app, src/composables, src/features/{information,education,evacuation}, src/shared, src/views exist"},
+    {"doc": "magma-space-backend/README.md:582,614-615", "kind": "other", "claim": "Dockerfile multi-stage node:20-alpine, non-root user node, read_only, no-new-privileges, log rotation 10m x3, restart unless-stopped, HEALTHCHECK /health, .dockerignore excludes .env", "matches_source": true, "evidence": "Dockerfile:4,30,38-39; docker-compose.yml:6,15-24; .dockerignore .env lines"},
+    {"doc": "magma-space-frontend/README.md:86-88; backend README.md:619", "kind": "platform", "claim": "frontend on Vercel; backend on VPS behind reverse proxy", "matches_source": true, "evidence": "vercel.json exists; vercel.json:4 /api/v1 rewrite to external backend host; docker-compose.yml"},
+    {"doc": "magma-space-frontend/README.md:13-14", "kind": "count", "claim": "12 3D geology phenomena; 11 emergency bag items", "matches_source": true, "evidence": "glossaryTerms.json is3DFeatured true = 12; emergencyBagItems.json items = 11"},
+    {"doc": "magma-space-frontend/README.md:16,23", "kind": "other", "claim": "Firebase Auth Email/Password & Google Sign-In", "matches_source": true, "evidence": "firebaseAuth.js:11,15,53,116"},
+    {"doc": "magma-space-backend/README.md:157", "kind": "other", "claim": "token check in preValidation", "matches_source": true, "evidence": "preValidation: [fastify.authenticate] in all auth routes"},
+    {"doc": "magma-space-backend/README.md:1-3 vs magma-space-frontend/README.md:1", "kind": "other", "claim": "backend says it serves PWA 'GEOPULSE / ARAHBUMI'; frontend calls the app 'MAGMA SPACE'", "matches_source": true, "evidence": "stale project name, not a checked category; recorded as UNLISTED"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "magma-space-frontend/README.md:1-17 name MAGMA SPACE, problem (geological disaster monitoring, education, evacuation coordination) and feature list"},
+    "D2": {"result": "no", "evidence": "frontend README.md:45-84 npm install, npm run dev/build/preview (Vite/npm); backend README.md:539-558 Node >=20, cp .env.example, npm install, npm run dev / npm start"},
+    "D3": {"result": "no", "evidence": "frontend README.md:53-71 lists MAGMA_BEARER_TOKEN and VITE_FIREBASE_* (all required vars, others have defaults) and points to .env.example; backend README.md:518-533 + :548 lists FIREBASE_* four required vars (firebase.js:123-136) and ALLOWED_ORIGINS"},
+    "D4": {"result": "no", "evidence": "frontend README.md:30 api/magma.js server-side proxy for MAGMA API v2; :56 token only server-side; :88 vercel.json proxies /api/v2; :92 MAGMA data used (volcano, VAR, VEN, VONA, earthquake, ground movement, WMS layers)"},
+    "D5": {"result": "no", "evidence": "frontend README.md:19-24 stack + Vercel serverless proxy to MAGMA, Fastify backend + Firebase RTDB/Auth; backend README.md:9-18 architecture; :613,621 VPS behind reverse proxy"},
+    "D6": {"result": "yes", "evidence": "No component list with version, source and licence: frontend README.md:19-24 and backend README.md:11-18 give names only. 0 of 15 direct runtime deps (frontend package.json:12-21 8 deps, backend package.json:17-25 7 deps) = 0%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All documented commands, scripts, files and env names exist (see documented_commands): package.json scripts, .env.example files, docker-compose service 'api', Dockerfile stage 'test', scripts/test-endpoints.mjs"},
+    "D9": {"result": "yes", "evidence": "No dependency scan result in any doc (grep audit/snyk/osv/trivy/vulnerab over all three docs: no hit)"},
+    "D10": {"result": "yes", "evidence": "magma-space-backend/README.md:387-388 (and :512; same in magma-space-frontend/API_SPEC.md:385-386, :443) state POST /api/v1/meeting-points needs role volunteer|officer and returns 403 for citizen; src/routes/meetingPoints.js:86-133 has no role check (only fastify.authenticate), any signed-in user can create a point"},
+    "D11": {"result": "no", "evidence": "No TODO/TBD/placeholder in README.md (fe, be) or API_SPEC.md; only relative link ./screenshot.png exists; '[ ]' deploy checklist (backend README.md:619-624) is a checklist, not a placeholder"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "Only image is magma-space-frontend/screenshot.png (opened: landing-page UI screenshot); no Mermaid/ASCII diagram with arrows"},
+    "Q2": {"result": "yes", "evidence": "magma-space-backend/README.md:153-492 method+path for all own endpoints with parameters and example responses; :496-514 error codes"},
+    "Q3": {"result": "yes", "evidence": "magma-space-frontend/README.md:86-88 Vercel deploy with env vars to set; magma-space-backend/README.md:580-615 production Docker compose with commands, :619-624 VPS deploy checklist"},
+    "Q4": {"result": "no", "evidence": "frontend README.md:7-17 is a feature list with routes; one screenshot only; no step-by-step user flow"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "Structure maps magma-space-frontend/README.md:26-41 and magma-space-backend/README.md:20-62 with role of each part; developer note backend README.md:560-576 (how to run unit/integration/live tests) and :608 (tests in Docker)"},
+    "Q7": {"result": "no", "evidence": "No limitations/known-issues/troubleshooting section; frontend README.md:96 single disclaimer; backend error table :496-514 is API reference"}
+  },
+  "unlisted": [
+    "magma-space-backend/README.md:1-3, package.json:4 and magma-space-frontend/API_SPEC.md:1-3 call the app 'GEOPULSE / ARAHBUMI'; frontend README.md:1 calls it 'MAGMA SPACE' (stale name)",
+    "magma-space-frontend/API_SPEC.md is an older copy of the backend README (no family-circles section, no FAMILY_CIRCLE_TTL_HOURS); omissions only",
+    "magma-space-backend/README.md:60 structure map lists readme.md, file is README.md (case only)",
+    "magma-space-frontend/.env.example:8 example proxy target port 4004 (= Dockerfile:34 default) while backend docs/code default is 4000; example value, not counted"
+  ],
+  "flags": [],
+  "notes": [
+    "No outside documentation links found.",
+    "Implementasi facts used only as a map of parts.",
+    "D10 verdict rests on a behaviour/status claim (role restriction) contradicted by code; juror may want to confirm."
+  ]
+}

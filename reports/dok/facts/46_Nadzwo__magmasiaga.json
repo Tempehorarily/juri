@@ -1,0 +1,96 @@
+{
+  "team": "Berkat Ayah Bunda Pasti  Bisa",
+  "folder": "46_Nadzwo__magmasiaga",
+  "row_original": 46,
+  "live_row": 45,
+  "commit": "ea0ad30 2026-12-13 20:21:49 +0700",
+  "parts": [
+    {"path": ". (client/ React+Vite, server/ Express, api/ Vercel adapter, shared/)", "stack": "Node.js 22 / TypeScript, React 19, Vite 6, Express 4", "role": "fullstack", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 172},
+    {"path": "docs/DEPENDENCIES.md", "kind": "md", "lines_or_pages": 100},
+    {"path": "docs/SECURITY_SCAN.md", "kind": "md", "lines_or_pages": 61},
+    {"path": "docs/AI_USAGE.md", "kind": "md", "lines_or_pages": 57},
+    {"path": "docs/DEMO_SCRIPT.md", "kind": "md", "lines_or_pages": 41},
+    {"path": "docs/MAGMA_API_REFERENCE.md", "kind": "md", "lines_or_pages": 123},
+    {"path": "docs/designs/kesiapsiagaan-keluarga-magma.md", "kind": "md", "lines_or_pages": 377},
+    {"path": "RESEARCH_KESIAPSIAGAAN_PASCA_EVAKUASI.md", "kind": "md", "lines_or_pages": 133},
+    {"path": "PROJECT_CONTEXT.md", "kind": "md", "lines_or_pages": 37},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 14}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 6, "target_kind": "web"},
+    {"file": "docs/MAGMA_API_REFERENCE.md", "line": 3, "target_kind": "web"},
+    {"file": "docs/designs/kesiapsiagaan-keluarga-magma.md", "line": 262, "target_kind": "web"},
+    {"file": "RESEARCH_KESIAPSIAGAAN_PASCA_EVAKUASI.md", "line": 17, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [{"part": "server (server/index.ts:121-127, api/index.ts:8, scripts/get-token.mjs:9-10)", "names": ["MAGMA_ACCESS_TOKEN", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "PORT (default 3000)", "ENV_FILE (default .env, token script)", "MAGMA_BASE_URL_OVERRIDE (default, token script)"], "template": ".env.example (PORT, NODE_ENV, MAGMA_ACCESS_TOKEN, MAGMA_APP_ID, MAGMA_SECRET_KEY)"}]},
+  "magma_used_in_code": {"found": true, "evidence": ["server/magma.ts:438 POST /api/login/stakeholder", "server/magma.ts:527-549 /api/v2/volcano/list, /volcano/var, /earthquake-tsunami, /ground-movement, /api/public/geohazard/my-location"]},
+  "direct_runtime_deps": {"count": 9, "manifests": ["package.json dependencies (9): @fontsource-variable/archivo, @fontsource/atkinson-hyperlegible, express, helmet, leaflet, qrcode, react, react-dom, sanitize-html"]},
+  "component_list": {"path": "docs/DEPENDENCIES.md:7-17", "entries_complete": 9, "coverage_pct": 100, "fields_present": ["name", "version", "source (GitHub URL)", "licence"]},
+  "documented_commands": [
+    {"doc": "README.md:39", "command_or_path": "npm install", "matches_source": true, "evidence": "package.json exists"},
+    {"doc": "README.md:47", "command_or_path": "Copy-Item .env.example .env", "matches_source": true, "evidence": ".env.example exists"},
+    {"doc": "README.md:56", "command_or_path": "npm run token (and -- --force, README.md:116)", "matches_source": true, "evidence": "package.json:18 token script; scripts/get-token.mjs:11 handles --force"},
+    {"doc": "README.md:64", "command_or_path": "npm run dev", "matches_source": true, "evidence": "package.json:13"},
+    {"doc": "README.md:72", "command_or_path": "npm run build", "matches_source": true, "evidence": "package.json:14"},
+    {"doc": "README.md:76", "command_or_path": "npm start", "matches_source": true, "evidence": "package.json:15"},
+    {"doc": "README.md:84", "command_or_path": "npm run typecheck", "matches_source": true, "evidence": "package.json:16"},
+    {"doc": "README.md:88", "command_or_path": "npm test", "matches_source": true, "evidence": "package.json:17"},
+    {"doc": "README.md:92", "command_or_path": "npm run audit", "matches_source": true, "evidence": "package.json:19"},
+    {"doc": "README.md:99", "command_or_path": "api/index.ts, vercel.json", "matches_source": true, "evidence": "both files exist"},
+    {"doc": "README.md:100", "command_or_path": "npx vercel@latest deploy --prod; .vercelignore", "matches_source": true, "evidence": "well-known tool; .vercelignore exists"},
+    {"doc": "README.md:106", "command_or_path": "npm ci --include=dev && npm run build; Dockerfile", "matches_source": true, "evidence": "package-lock.json and Dockerfile exist"},
+    {"doc": "README.md:101,107-108", "command_or_path": "env vars MAGMA_ACCESS_TOKEN, MAGMA_APP_ID, MAGMA_SECRET_KEY, PORT", "matches_source": true, "evidence": "server/index.ts:123-127"},
+    {"doc": "README.md:115", "command_or_path": "/api/health tokenSource", "matches_source": true, "evidence": "server/index.ts:74-75"},
+    {"doc": "docs/DEMO_SCRIPT.md:225-244", "command_or_path": "UI labels Peta, Tas Siaga, Kartu, Posko, DARURAT, Contoh: Sekitar Gunung Marapi, Hapus rekap posko, Mode Simulasi Latihan, Uji Mode Tanpa Internet, Salin kode teks, Catat kartu, Perbarui", "matches_source": true, "evidence": "Chrome.tsx:82-89, shared/preparedness.ts:465, PoskoPage.tsx:164,220, App.tsx:192,196, PreparednessTab.tsx:139, MapAndSetup.tsx:203"}
+  ],
+  "claims_checked": [
+    {"doc": "docs/DEPENDENCIES.md:9-36", "kind": "version", "claim": "installed versions and ranges of all runtime and dev deps", "matches_source": true, "evidence": "ranges equal package.json:22-46; installed versions equal package-lock.json (express 4.22.3, react 19.3.1, sanitize-html 2.18.2, vitest 5.1.2, vite 6.4.6, typescript 5.9.3 ...)"},
+    {"doc": "README.md:28", "kind": "version", "claim": "Node.js 22.12 or newer", "matches_source": true, "evidence": "package.json:8 engines node 22.x; Dockerfile:2 node:22-alpine (compatible)"},
+    {"doc": "README.md:67", "kind": "port", "claim": "client 5173, server 3000", "matches_source": true, "evidence": "vite.config.ts sets no port (Vite default 5173); server/index.ts:127 default 3000"},
+    {"doc": "README.md:147", "kind": "endpoint", "claim": "/api/health, /api/hazards/summary, /api/hazards/location", "matches_source": true, "evidence": "server/index.ts:74,78,86"},
+    {"doc": "README.md:147", "kind": "other", "claim": "cache 10 min feeds / 6 h location, login cooldown 65 min", "matches_source": true, "evidence": "server/magma.ts:27-30"},
+    {"doc": "README.md:146", "kind": "count", "claim": "3 sample locations, 1 fictional scenario", "matches_source": true, "evidence": "shared/preparedness.ts:465-467, 471-473"},
+    {"doc": "docs/SECURITY_SCAN.md:56", "kind": "count", "claim": "100 tests in 6 files", "matches_source": true, "evidence": "6 files in tests/; 69 literal it() + core.test.ts:52-56 loop 4x6=24 + proxy.test.ts:99 it.each 9 rows = 100"},
+    {"doc": "README.md:97, docs/DEPENDENCIES.md:96", "kind": "platform", "claim": "Vercel, region Singapore", "matches_source": true, "evidence": "vercel.json:7-9 sin1; consistent across docs"},
+    {"doc": "docs/DEPENDENCIES.md:82-87", "kind": "endpoint", "claim": "MAGMA endpoints used", "matches_source": true, "evidence": "server/magma.ts:527-549; WMS in client map"},
+    {"doc": "README.md:145", "kind": "structure", "claim": "package.json, tsconfig.json, vite.config.ts, Dockerfile node:22-alpine; shared/, server/, client/", "matches_source": true, "evidence": "files exist; Dockerfile:2"},
+    {"doc": "README.md:148", "kind": "status", "claim": "posko paste/scan, delete per card", "matches_source": true, "evidence": "PoskoPage.tsx:11 BarcodeDetector, :134-136 removeCard"},
+    {"doc": "docs/AI_USAGE.md:199", "kind": "other", "claim": "no AI library in package.json", "matches_source": true, "evidence": "package.json:21-31"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-3 name SIGANA and purpose, :14 problem, :18-20 main features"},
+    "D2": {"result": "no", "evidence": "README.md:26-29 Node.js+npm, :39 npm install, :64 npm run dev, :72-76 npm run build / npm start (single fullstack part)"},
+    "D3": {"result": "no", "evidence": "required vars MAGMA_ACCESS_TOKEN or MAGMA_APP_ID+MAGMA_SECRET_KEY (server/index.ts:123-125) named in README.md:50-53 and .env.example:10-14; PORT has default 3000"},
+    "D4": {"result": "no", "evidence": "README.md:147 server proxy with MAGMA_ACCESS_TOKEN + fallback login, cache; docs/DEPENDENCIES.md:82-87 lists MAGMA endpoints used; docs/MAGMA_API_REFERENCE.md:31-100 per-endpoint use in SIGANA"},
+    "D5": {"result": "no", "evidence": "README.md:133 stack React 19 + Vite 6 + TS 5 + Node 22 + Express 4; README.md:99 Vercel static + /api function; docs/designs/kesiapsiagaan-keluarga-magma.md:106-137 client -> proxy server -> MAGMA flow"},
+    "D6": {"result": "no", "evidence": "docs/DEPENDENCIES.md:7-17: 9/9 runtime deps with name, version, source URL and licence (100%)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "all documented scripts, files and env vars exist (see documented_commands)"},
+    "D9": {"result": "no", "evidence": "docs/SECURITY_SCAN.md:12-21 npm audit --omit=dev result 'found 0 vulnerabilities' with severity table"},
+    "D10": {"result": "no", "evidence": "versions, ports, own endpoints, counts (100 tests), platform, features checked; all match (see claims_checked). Design doc is a labelled plan (Status: Disetujui, 'Rencana'), not checked"},
+    "D11": {"result": "no", "evidence": "no placeholders/TODOs in README.md or docs/*.md (grep + reading); all relative links in README.md:99-137 resolve to existing files"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "docs/designs/kesiapsiagaan-keluarga-magma.md:106-137 ASCII data-flow diagram: browser/PWA -> SIGANA proxy server (Node/Express) -> MAGMA, plus HP warga -> /posko"},
+    "Q2": {"result": "yes", "evidence": "docs/designs/kesiapsiagaan-keluarga-magma.md:284-288 GET /api/health, /api/hazards/summary, /api/hazards/location?lat&lng with response shapes; README.md:115 /api/health tokenSource"},
+    "Q3": {"result": "yes", "evidence": "README.md:95-109 Vercel deploy (npx vercel deploy --prod, vercel.json, set only MAGMA_ACCESS_TOKEN in Production), plain server build/run commands, Dockerfile, HTTPS reverse proxy"},
+    "Q4": {"result": "yes", "evidence": "docs/DEMO_SCRIPT.md:223-245 step-by-step flow over Peta (sample location, map layers), Tas Siaga (checklist), Kartu (QR copy), Mode Darurat, Posko (paste card, recap)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map: README.md:145-148 and docs/designs/kesiapsiagaan-keluarga-magma.md:311-337 (file list with role of each); developer note: README.md:81-93 typecheck/test/audit commands"},
+    "Q7": {"result": "yes", "evidence": "README.md:111-118 troubleshooting table (4 symptoms with fixes, e.g. 401 -> npm run token -- --force; blank page -> build first); also README.md:102 in-memory cache not shared across instances"}
+  },
+  "unlisted": [
+    "PROJECT_CONTEXT.md:3 references a local Windows path to the rules file (team context/rules summary, not checked)",
+    "README.md:153-159 section copies competition rules (not team documentation, neutral)"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "Implementasi facts used only as a map of parts.",
+    "docs/designs/kesiapsiagaan-keluarga-magma.md is a labelled approved plan: counted for practices, not checked for D10/D11 (e.g. its vitest ^2.1.8 differs from package.json ^5.1.2, not counted).",
+    "docs/MAGMA_API_REFERENCE.md is a team summary of the MAGMA reference tailored to SIGANA; used only as supporting D4 evidence."
+  ]
+}

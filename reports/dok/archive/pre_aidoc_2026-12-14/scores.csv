@@ -1,0 +1,108 @@
+row,live_row,team,folder,Nilai dokumentasi,mistakes,practices,flags,confidence
+2,2,GEO-SIGAP AI,2_Inkayns__geo-sigap-hackathon-2026,5,"D6,D9,D10","Q1,Q4,Q7","DOC-OUTSIDE-REPO,UNLISTED",medium
+3,3,Rintis Kode,3_akhdansh1__siagamagma,8,"D10,D11","Q1,Q2,Q3,Q6,Q7",DOC-OUTSIDE-REPO,medium
+4,4,Jos Gandos,4_MHAFIDR__magma-hackaton-jos-gandos,5,,,,high
+5,5,Mesosfer,5_Mesosfer-AI__SIGAP,7,"D8,D10,D11","Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+6,6,Magma Mia!,6_wise78__rantai-siaga,9,D10,"Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,high
+7,7,你承諾的免費資料在哪裡,7_arkha10__NETRA-SIAGA,8,,"Q2,Q3,Q6",,high
+8,8,Let Lumpoe,8_drive,8,D11,"Q2,Q3,Q4,Q7",DOC-OUTSIDE-REPO,medium
+9,9,Tim Mundur,9_Maetrea-Hub__Geo-Sentinel,10,,"Q1,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,high
+10,10,USU Sang Puncak,10_secretone12__puncak-siaga,7,"D10,D11","Q1,Q2,Q3,Q4",DOC-OUTSIDE-REPO,high
+11,11,tel-iseng,11_theepar__tel-iseng,7,"D6,D10,D11","Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+12,12,Jawaban Anda,12_cyrzll__jagatara,4,"D6,D9,D10","Q2,Q6",,medium
+13,13,Jos.js,13_Ahmadnidzam__Geosiga,6,D10,"Q1,Q6",DOC-OUTSIDE-REPO,medium
+14,14,Sigap-Posko,14_NagataRafi__sigap-posko,8,"D10,D11","Q1,Q2,Q3,Q4,Q6,Q7",,high
+15,15,yang penting makan,15_nafisfhkr__ternak-siaga,9,D11,"Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+17,16,kemarin kita gagal di gdgoc itb jadi kita coba daftar disini,17_rayysss__kabarin,6,,Q1,,high
+18,17,OSSYWAY,18_bangdhidotcom__ossyway,6,"D6,D8,D10,D11","Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+19,18,Kang Rongsok,19_Bagusseptian__Magnovac,9,D6,"Q1,Q3,Q4,Q6,Q7","DOC-OUTSIDE-REPO,UNLISTED",medium
+20,19,Info Proyek Kanda?,20_westindolie__sigap,7,"D6,D8,D11","Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,high
+21,20,DOA IBU,21_dhimpi__geoforcecare,7,"D8,D10,D11","Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,high
+22,21,hore hore sebelum lulus,22_ridwanaryn__GEOFENCE-ALERT,8,"D6,D9","Q1,Q2,Q3,Q4,Q6,Q7",UNLISTED,high
+23,22,tempest,23_ArchepikaXd__possiaga,6,,Q3,,high
+24,23,NusaCode,24_waruvenantius-svg__magma_command,8,"D9,D10","Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,high
+25,24,SRAWUNG BUMI,25_drive,8,D6,"Q1,Q3,Q4,Q7",DOC-OUTSIDE-REPO,high
+26,25,kijangbuana,26_irfanferdynansyah__volcanex-kijangbuana,1,"D1,D2,D3,D4,D5,D6,D9,D10,D11",Q4,"DOC-OUTSIDE-REPO,PARTIAL-SOURCE",medium
+27,26,Sarmintong,27_dexpie__sambungdesa,7,D10,"Q3,Q4,Q7",DOC-OUTSIDE-REPO,medium
+28,27,The Blackest Anomaly V2,28_Aryadph__SEGARANAV,3,"D8,D10",,DOC-OUTSIDE-REPO,medium
+29,28,Do'a Ibu Luar Biasa,29_usernamenuh__Lava,9,D10,"Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,high
+30,29,Innama Syududu,30_NullExtra__Project-Magma,5,"D2,D9,D10","Q1,Q2,Q6",DOC-OUTSIDE-REPO,medium
+31,30,One and Only,31_vale286__kawaljalur,7,,"Q3,Q7",,medium
+32,31,Langsung Anya Ga Se,32_drive,6,"D9,D10","Q3,Q6,Q7",,medium
+33,32,jozzzjizzz,33_drive,10,,"Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+34,33,IsoTuruSangar,34_Kafiii0__Geonerva,6,"D10,D11","Q2,Q4,Q7",DOC-OUTSIDE-REPO,medium
+35,34,Cidang,35_kepinlagii__MAGMA-HACKTHON,5,"D6,D9,D10,D11","Q2,Q3,Q6,Q7",DOC-OUTSIDE-REPO,high
+36,35,PijarPoliwangi,36_LegarSuryantara__GEMA-TANGGUH-MAGMA-API-POLIWANGI,8,D10,"Q2,Q3,Q6,Q7",UNLISTED,high
+37,36,Mecara,37_8qbal__Kabarin,7,"D6,D9,D10","Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+38,37,Scott Pilgrim vs. My GPA,38_fadhilr2__magma_api_hack,9,D10,"Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+39,38,AMBATRON,39_SatriaRidhoRamadana__GeoTron,2,"D1,D2,D3,D6,D9","Q2,Q7",,medium
+40,39,Kata Ojan Harus Menang,40_KanakaPutra__Hackathon,4,"D6,D9",Q7,DOC-OUTSIDE-REPO,high
+41,40,KRAKATAU,41_drive,4,"D6,D9,D10","Q6,Q7","DOC-OUTSIDE-REPO,NO-HISTORY",medium
+42,41,K Boy,42_drive,7,"D10,D11","Q1,Q2,Q4,Q6",DOC-OUTSIDE-REPO,high
+43,42,Trio Unyu,43_phineasoy__Siaga-Geologi-MAGMA-API,1,"D1,D2,D4,D5,D6,D9",,,high
+44,43,PF Space,44_drive,5,"D6,D9,D10","Q2,Q3,Q6",,high
+45,44,Beduaan Maha,45_Hainurrr__swarabumi,5,"D2,D6","Q2,Q3",DOC-OUTSIDE-REPO,medium
+46,45,Berkat Ayah Bunda Pasti  Bisa,46_Nadzwo__magmasiaga,10,,"Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,high
+47,46,Lihat Kebunku Telyu,47_RanzyahAdinata__ESDM-TaniLereng,4,"D6,D8,D9,D10","Q1,Q4,Q6",UNLISTED,medium
+48,47,Handaru ga mau jadi ketua,48_HandaruAs__GeoTemu,7,D10,"Q3,Q6,Q7","DOC-OUTSIDE-REPO,UNLISTED",medium
+49,48,Tim dadakan,49_fathulalim958-tech__GEOCARE,7,,"Q3,Q4",,high
+50,49,BLU-MABENTI,50_KuugaDrive__morethanwords,9,D10,"Q1,Q2,Q3,Q4,Q6",,medium
+51,50,PNL After Sidang,51_Dani461-dev__Magma-ESDM,8,"D10,D11","Q1,Q2,Q3,Q4,Q6,Q7",,high
+52,51,Tangkuban Tech,52_poggymacello__jangkau,8,"D10,D11","Q1,Q2,Q3,Q4,Q6,Q7",,high
+53,52,tahu bulat dadakan,53_drive,6,"D2,D6,D9,D10","Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+54,53,PECUT EAI,54_wholabs__HACKATHON_TIMPECUTEAI,6,"D6,D9,D10","Q1,Q2,Q4,Q7",DOC-OUTSIDE-REPO,medium
+55,54,Semar Muda,55_williamu04__siagalawu,0,,,SOURCE-UNREACHABLE,high
+56,55,Cikini,56_al-Fajrii__Pandu,6,"D2,D6,D9","Q1,Q2,Q3,Q6",,medium
+57,56,Pasuka Rongawi,57_naufalraihans__gladi,7,"D6,D9,D10","Q2,Q3,Q4,Q6,Q7",,medium
+58,57,polines ijin tampil,58_gazfath12__tim-polines-ijin-tampil,6,"D8,D9,D10,D11","Q1,Q2,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+59,58,Conding,59_esuuun__magma-conding,10,,"Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+60,59,Satu Tambah Satu Sama Dengan Tiga,60_Elnathz__JagaMobileApp,8,D10,"Q1,Q2,Q3,Q4","DOC-OUTSIDE-REPO,UNLISTED",medium
+61,60,tinggal klik klik jadi,61_Hamdi-Azzahid-Nasution__tinggal_klik_klik_jadi_MAGMA,5,"D4,D6,D9,D10","Q2,Q3,Q6,Q7",,medium
+62,61,innamal a'malu binniyati,62_RusdiansyahAlief19__pulih-hackathon,8,"D6,D10","Q1,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+63,62,Kiyotaka,63_rafipramudia14-rgb__lingkar-aman,6,D6,"Q3,Q4",DOC-OUTSIDE-REPO,high
+64,63,bu ika tolong acc susulan uas kami bu,64_ayamedayoo__gethok-tular,8,"D10,D11","Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+65,64,GEDONG SQUAD,65_drive,6,"D6,D8,D10,D11","Q1,Q2,Q3,Q4,Q6,Q7","DOC-OUTSIDE-REPO,UNLISTED",medium
+66,65,Fourthree ngerjain pas demis,66_magma-app-my-cuak__magma-apps-be;66_magma-app-my-cuak__magma-apps-fe;66_magma-app-my-cuak__magma-apps-mobile,8,"D6,D9","Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,high
+67,66,Be Prepared,67_AnakBaru1__MagmaTalk,3,"D2,D6,D9,D10","Q1,Q2","DOC-OUTSIDE-REPO,UNLISTED",high
+68,67,Baru Selesai UAS Berangkat Ke Bandung,68_ZimrionVarethos__wero,9,D11,"Q1,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+69,68,Langganan Kantin Nyai,69_gitraya1400__KAMASI,6,"D6,D10","Q3,Q6,Q7","UNLISTED,PROPRIETARY",medium
+70,69,PlsJuara,70_EkinIOT__VULKARA,6,"D10,D11","Q1,Q6,Q7",,medium
+71,70,penyelamat bumi,71_Muhammad-Haikal-MH__penyelamat-bumi,4,"D2,D6,D9","Q1,Q4",,high
+72,71,RAKSA रक्षा,72_HuwaizaRafi25__raksa,4,"D8,D9,D10,D11","Q1,Q4,Q7","DOC-OUTSIDE-REPO,PARTIAL-SOURCE",medium
+73,72,Voyage,73_MohammadIzza__simpul,4,"D6,D8,D9,D10,D11","Q1,Q2,Q3,Q6",DOC-OUTSIDE-REPO,medium
+74,73,Fuad Tampoboussono,74_khalshaqzzy__MAGMA-Next,8,"D6,D9","Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+75,74,Nomor Model: BS154,75_dennis-ny__vulkas,7,"D6,D8,D9","Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,high
+76,75,bismillah kali ini menang,76_Kaizaki-NZ__Lentera-Bumi-FE;76_masean24__Lentera-Bumi-BE,9,D10,"Q1,Q2,Q3,Q6,Q7",DOC-OUTSIDE-REPO,high
+77,76,kidwuzhere,77_x3phir__LokaAkses,8,D11,"Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+78,77,Sahabat Selamanya,78_ryanmaulanabp__GEO-GUARD,4,"D9,D10,D11","Q3,Q7",,high
+79,78,ceo antropic,79_Ramane-Vision__siaga-lokal,6,"D6,D8,D10,D11","Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+80,79,tunggu deadline aja,80_ZakiLearn__lorek,7,"D10,D11","Q1,Q2,Q4,Q6",DOC-OUTSIDE-REPO,medium
+81,80,Velography,81_RyzzUnavailable__loka,8,"D10,D11","Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,high
+82,81,Tektok,82_rivzee__VolcaAlert,6,D6,"Q2,Q3","DOC-OUTSIDE-REPO,UNLISTED",high
+83,82,Josjis Horizon University,83_taufiqkurahman__SIGAP-GEO,1,"D1,D2,D3,D4,D5,D6,D9",,,high
+84,83,last game,84_NjieNjie__gema-siaga,7,D10,"Q1,Q3,Q4",DOC-OUTSIDE-REPO,medium
+85,84,Kenapa Bandung?,85_utsrale__SwaraBumi,5,"D10,D11","Q2,Q4",DOC-OUTSIDE-REPO,high
+86,85,Akatsuki,86_drive,8,"D10,D11","Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+87,86,MAGMA-GUARD,87_etdpremium__team-magma-guard,8,"D8,D10","Q1,Q2,Q3,Q4,Q6,Q7","UNLISTED,PARTIAL-SOURCE",high
+88,87,teman teman,88_wuriarynt__MAGMA_API_Project,2,"D3,D6,D8,D9,D11","Q4,Q7",DOC-OUTSIDE-REPO,medium
+89,88,sunib sprint,89_Nandra-png__jagajalur-backend;89_Nandra-png__jagajalur-frontend,5,"D8,D10,D11","Q2,Q6,Q7",PARTIAL-SOURCE,medium
+90,89,Pejioh Bala,90_DandySultana__siaga_gampong,8,,"Q1,Q4,Q6","DOC-OUTSIDE-REPO,PARTIAL-SOURCE",medium
+91,90,WASKITA,91_dapa20__waskita-magma-hack-2026,8,D10,"Q1,Q2,Q6,Q7",DOC-OUTSIDE-REPO,high
+92,91,Spectra,92_Yvetial__Kaldera,6,"D8,D10,D11","Q2,Q3,Q6,Q7",DOC-OUTSIDE-REPO,high
+93,92,Engineer from Merjosari,93_drive,4,D8,,"DOC-OUTSIDE-REPO,UNLISTED",high
+94,93,Berikan Nama Tim,94_santimelvira__geochain_magmaapi,3,"D6,D9,D10,D11","Q1,Q3",UNLISTED,medium
+95,94,Tim Hore,95_ammarzhrn__sigap-magma,5,D10,Q1,,high
+96,95,Meletop,96_drive,6,"D6,D9,D10,D11","Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+97,96,TIM YANG PRODINYA GREEN FLAG ABISSS,97_faiz-jihad__Hackathon-Kementrian-ESDM,1,"D1,D2,D3,D4,D5,D6,D9",,DOC-OUTSIDE-REPO,high
+98,97,Siap Siaga ICT,98_faridannas1196__siap-siaga,3,"D1,D4,D6,D9,D10","Q1,Q6,Q7",,medium
+99,98,HIMAFI WAHANA EXPRESS,99_drive,6,"D6,D9,D10","Q1,Q2,Q3,Q6",UNLISTED,medium
+100,99,Katanya Jago,100_zevanyyaa__Rutantara,6,"D6,D8,D9,D10","Q1,Q2,Q3,Q4,Q6,Q7","DOC-OUTSIDE-REPO,UNLISTED",high
+101,100,Boboboy magma mahu tampil,101_salfyea__caldera,8,"D2,D10","Q1,Q2,Q3,Q4,Q7",DOC-OUTSIDE-REPO,medium
+102,101,Hamba Allah,102_aditadji21-sudo__siagaku-magma,4,"D6,D10,D11","Q3,Q7","DOC-OUTSIDE-REPO,PROPRIETARY",medium
+103,102,E-BANK,103_geosense-app__geosense-app;103_geosense-app__geosense-backend,1,"D1,D2,D3,D6,D8,D9,D10",,DOC-OUTSIDE-REPO,medium
+104,103,Cyb0x1 - Terbaik,104_midasautos__selamat-api;104_najwayogi__PANDU,6,"D9,D10,D11","Q2,Q4,Q6,Q7",,medium
+105,104,Lontong Sagu,105_afrzghani__satuatap,5,D6,Q4,,high
+106,105,"semoga adam lekas pulih, feat. natha",106_kikirpl__rewindu,9,D11,"Q1,Q2,Q4,Q6,Q7",DOC-OUTSIDE-REPO,high
+107,106,Asli Ini Ijazahnya,107_rifkyseawn__lokasiaga,6,"D6,D10,D11","Q1,Q3,Q4,Q7",,high
+108,107,HADASAN,108_IkhsanDimas__magma,1,"D1,D2,D3,D4,D5,D6,D9",,,high
+109,108,NavigaSiaga,109_drive,1,"D1,D4,D5,D6,D9",,,high

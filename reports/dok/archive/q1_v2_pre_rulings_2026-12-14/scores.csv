@@ -1,0 +1,26 @@
+row,live_row,team,folder,Nilai dokumentasi,mistakes,practices,flags,confidence
+2,2,"GEO-SIGAP AI",2_Inkayns__geo-sigap-hackathon-2026,5,"D6,D9,D10","Q1,Q4,Q7","DOC-OUTSIDE-REPO,UNLISTED",medium
+3,3,"Rintis Kode",3_akhdansh1__siagamagma,8,"D10,D11","Q1,Q2,Q3,Q6,Q7",DOC-OUTSIDE-REPO,medium
+4,4,"Jos Gandos",4_MHAFIDR__magma-hackaton-jos-gandos,5,"","",,high
+5,5,"Mesosfer",5_Mesosfer-AI__SIGAP,7,"D8,D10,D11","Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+6,6,"Magma Mia!",6_wise78__rantai-siaga,9,D10,"Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,high
+7,7,"你承諾的免費資料在哪裡",7_arkha10__NETRA-SIAGA,8,"","Q2,Q3,Q6",,high
+8,8,"Let Lumpoe",8_drive,8,D11,"Q2,Q3,Q4,Q7",DOC-OUTSIDE-REPO,medium
+9,9,"Tim Mundur",9_Maetrea-Hub__Geo-Sentinel,10,,"Q1,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,high
+10,10,"USU Sang Puncak",10_secretone12__puncak-siaga,7,"D10,D11","Q1,Q2,Q3,Q4",DOC-OUTSIDE-REPO,high
+11,11,"tel-iseng",11_theepar__tel-iseng,6,"D6,D8,D10,D11","Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+12,12,"Jawaban Anda",12_cyrzll__jagatara,4,"D6,D9,D10","Q2,Q6",,medium
+13,13,"Jos.js",13_Ahmadnidzam__Geosiga,6,"D10","Q1,Q6",DOC-OUTSIDE-REPO,medium
+14,14,"Sigap-Posko",14_NagataRafi__sigap-posko,8,"D10,D11","Q1,Q2,Q3,Q4,Q6,Q7",,high
+15,15,"yang penting makan",15_nafisfhkr__ternak-siaga,8,"D10,D11","Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+17,16,"kemarin kita gagal di gdgoc itb jadi kita coba daftar disini",17_rayysss__kabarin,6,,Q1,,high
+18,17,"OSSYWAY",18_bangdhidotcom__ossyway,6,"D6,D8,D10,D11","Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,medium
+19,18,"Kang Rongsok",19_Bagusseptian__Magnovac,9,"D6","Q1,Q3,Q4,Q6,Q7","DOC-OUTSIDE-REPO,UNLISTED",medium
+20,19,"Info Proyek Kanda?",20_westindolie__sigap,7,"D6,D8,D11","Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,high
+21,20,"DOA IBU",21_dhimpi__geoforcecare,7,"D8,D10,D11","Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,high
+22,21,"hore hore sebelum lulus",22_ridwanaryn__GEOFENCE-ALERT,8,"D6,D9","Q1,Q2,Q3,Q4,Q6,Q7",UNLISTED,high
+23,22,"tempest",23_ArchepikaXd__possiaga,6,"","Q3",,high
+24,23,"NusaCode",24_waruvenantius-svg__magma_command,7,"D9,D10,D11","Q1,Q2,Q3,Q4,Q6,Q7",DOC-OUTSIDE-REPO,high
+25,24,"SRAWUNG BUMI",25_drive,8,"D6","Q1,Q3,Q4,Q7",DOC-OUTSIDE-REPO,high
+26,25,"kijangbuana",26_irfanferdynansyah__volcanex-kijangbuana,1,"D1,D2,D3,D4,D5,D6,D9,D10,D11","Q4","DOC-OUTSIDE-REPO,PARTIAL-SOURCE",medium
+27,26,"Sarmintong",27_dexpie__sambungdesa,7,"D10","Q3,Q4,Q7",DOC-OUTSIDE-REPO,medium

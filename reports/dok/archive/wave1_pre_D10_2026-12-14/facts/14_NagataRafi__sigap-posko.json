@@ -1,0 +1,86 @@
+{
+  "team": "Sigap-Posko",
+  "folder": "14_NagataRafi__sigap-posko",
+  "row_original": 14,
+  "commit": "7baeb95 2026-12-13 14:12:30 +0700",
+  "parts": [
+    {"path": "server", "stack": "Python 3.12 FastAPI + PostgreSQL/PostGIS (Docker Compose)", "role": "backend", "runtime": true},
+    {"path": "app", "stack": "Flutter (Android/iOS/Web)", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 136},
+    {"path": "app/README.md", "kind": "readme", "lines_or_pages": 26},
+    {"path": "docs/SUBMISSION.md", "kind": "md", "lines_or_pages": 124},
+    {"path": "docs/ARCHITECTURE.md", "kind": "md", "lines_or_pages": 82},
+    {"path": "docs/COMPONENTS.md", "kind": "md", "lines_or_pages": 103},
+    {"path": "docs/RELEASE.md", "kind": "md", "lines_or_pages": 109},
+    {"path": "docs/TEST_PLAN.md", "kind": "md", "lines_or_pages": 44},
+    {"path": "docs/CHECKLIST_SOURCES.md", "kind": "md", "lines_or_pages": 36},
+    {"path": "docs/AI_LOG.md", "kind": "md", "lines_or_pages": 256},
+    {"path": "docs/api/openapi.yaml", "kind": "openapi", "lines_or_pages": 1745},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 57}
+  ],
+  "outside_links": [
+    {"file": "docs/SUBMISSION.md", "line": 199, "target_kind": "web"},
+    {"file": "docs/COMPONENTS.md", "line": 13, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "server", "names": ["APP_NAME","APP_ENV","APP_VERSION","LOG_LEVEL","CORS_ORIGINS","DATABASE_URL","JWT_SECRET_KEY","JWT_ALGORITHM","JWT_EXPIRE_MINUTES","MAGMA_MODE","MAGMA_BASE_URL","MAGMA_AUTH_PATH","MAGMA_STATUS_PATH","MAGMA_GEOSERVER_URL","MAGMA_APP_ID","MAGMA_SECRET_KEY","MAGMA_TOKEN_STORE_PATH","MAGMA_SNAPSHOT_PATH","MAGMA_*_TTL/INTERVAL","ROUTING_PROVIDER","ROUTING_BASE_URL","ROUTING_API_KEY","ROUTING_CACHE_TTL_SECONDS","UPLOAD_MAX_BYTES","UPLOAD_MAX_DIMENSION","UPLOAD_DIR","SEED_ADMIN_EMAIL","SEED_ADMIN_PASSWORD"], "template": ".env.example (all Settings fields, server/app/core/config.py:20-66); every field has a default in code; MAGMA_BASE_URL/APP_ID/SECRET_KEY needed only for MAGMA_MODE=real and listed in .env.example:30-35; SEED_ADMIN_* (seed.py:66-67) have defaults and are named in docs/ARCHITECTURE.md:70"},
+    {"part": "app", "names": ["USE_MOCK","API_BASE_URL","WMS_BASE_URL"], "template": "--dart-define (app/lib/core/config/app_config.dart:18-33), all with defaults; USE_MOCK/API_BASE_URL in app/README.md:22-25, WMS_BASE_URL in docs/COMPONENTS.md:83"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["server/app/services/magma_client.py:452-458 POST login (MAGMA_AUTH_PATH /api/login/stakeholder)", "server/app/services/magma_client.py:592,620 GET MAGMA_STATUS_PATH /api/v2/volcano/var", "server/app/services/magma_client.py:691,702 geoserver pmbgi ows/wms", "app/lib/core/config/app_config.dart:14-15 public WMS default"]},
+  "direct_runtime_deps": {"count": 28, "manifests": ["server/requirements.txt (17)", "app/pubspec.yaml dependencies (11, excluding flutter sdk)"]},
+  "component_list": {"path": "docs/COMPONENTS.md", "entries_complete": 28, "coverage_pct": 100, "fields_present": ["name","version","source","licence"]},
+  "documented_commands": [
+    {"doc": "README.md:50", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": ".env.example exists at root"},
+    {"doc": "README.md:54", "command_or_path": "docker compose up --build", "matches_source": true, "evidence": "docker-compose.yml with db + server (build ./server)"},
+    {"doc": "README.md:58", "command_or_path": "docker compose exec server alembic upgrade head", "matches_source": true, "evidence": "service 'server' in docker-compose.yml:21; server/alembic.ini + migrations copied in Dockerfile:20,22"},
+    {"doc": "README.md:59", "command_or_path": "docker compose exec server python -m scripts.seed", "matches_source": true, "evidence": "server/scripts/__init__.py + seed.py; Dockerfile:23 COPY scripts"},
+    {"doc": "README.md:62-63", "command_or_path": "/api/v1/health, /docs", "matches_source": true, "evidence": "health.py:13 + router prefix /api/v1; main.py:18 docs_url=/docs"},
+    {"doc": "README.md:74", "command_or_path": "pip install -r requirements-dev.txt", "matches_source": true, "evidence": "server/requirements-dev.txt exists"},
+    {"doc": "README.md:76-79", "command_or_path": "ruff check / ruff format --check / pytest -v / pip-audit -r requirements.txt", "matches_source": true, "evidence": "tools in requirements-dev (COMPONENTS.md:41-44), server/tests exists, server/requirements.txt exists"},
+    {"doc": "README.md:84", "command_or_path": "uvicorn app.main:app --reload --port 8000", "matches_source": true, "evidence": "server/app/main.py:38 app = create_app()"},
+    {"doc": "README.md:97-101; app/README.md:16-25", "command_or_path": "cd app; flutter pub get; flutter analyze --fatal-infos; flutter test; flutter run -d chrome --dart-define=USE_MOCK/API_BASE_URL", "matches_source": true, "evidence": "app/pubspec.yaml; app/test exists; USE_MOCK, API_BASE_URL in app_config.dart:18-27"},
+    {"doc": "README.md:91; app/README.md:11", "command_or_path": ".github/workflows/app-ci.yml (Flutter 3.47.9)", "matches_source": true, "evidence": "app-ci.yml:27 flutter-version 3.47.9"},
+    {"doc": "docs/SUBMISSION.md:187,192", "command_or_path": "flutter build apk/web --dart-define=USE_MOCK=false --dart-define=API_BASE_URL=...", "matches_source": true, "evidence": "app part; dart-defines exist"},
+    {"doc": "docs/RELEASE.md:112,174,192", "command_or_path": ".github/workflows/release-android.yml, deploy-web.yml, build-ios-unsigned.yml; app/web/_redirects", "matches_source": true, "evidence": "ls .github/workflows; ls app/web shows _redirects"},
+    {"doc": "docs/RELEASE.md:150-185", "command_or_path": "secrets/vars ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD, RELEASE_USE_MOCK, API_BASE_URL, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, ENABLE_CLOUDFLARE_PAGES, CLOUDFLARE_PAGES_PROJECT, WEB_DEPLOY_TARGET", "matches_source": true, "evidence": "grep: each name found in release-android.yml / deploy-web.yml"},
+    {"doc": "docs/ARCHITECTURE.md:70,77,80", "command_or_path": "SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD, UPLOAD_MAX_BYTES, CORS_ORIGINS", "matches_source": true, "evidence": "seed.py:66-67; config.py:26,64"},
+    {"doc": "README.md:33", "command_or_path": "docs/design/ (structure map entry only, not an instruction)", "matches_source": false, "evidence": "ls docs: no design folder; descriptive tree entry, reader not told to run/edit it -> UNLISTED, not D8"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "docs/SUBMISSION.md:117 name SIGAP-Posko; :123-127 three problems; :131-139 seven main features"},
+    "D2": {"result": "no", "evidence": "server: README.md:46-60 Docker Compose (cp .env.example, docker compose up --build, alembic, seed) and README.md:68-85 Python 3.12 venv + pip install + uvicorn; app: README.md:89-102 / app/README.md:5-25 Flutter 3.47.9 + flutter pub get + flutter run; SUBMISSION.md:183-193 build commands"},
+    "D3": {"result": "no", "evidence": "server reads only pydantic Settings (config.py:20-66) all with defaults, all listed in .env.example:6-57, README.md:48-51 points to cp .env.example .env; seed vars have defaults and are named in ARCHITECTURE.md:70; app dart-defines USE_MOCK/API_BASE_URL/WMS_BASE_URL have defaults and are documented (app/README.md:22-25, COMPONENTS.md:83)"},
+    "D4": {"result": "no", "evidence": "docs/ARCHITECTURE.md:35-40 diagram RealMagmaClient (/api/login/stakeholder + /api/v2/volcano/var) behind FastAPI with cache; :50 MAGMA_APP_ID/SECRET_KEY server-only; :54 token cached, login <=1x/hour; docs/SUBMISSION.md:145 all MAGMA access server-side; COMPONENTS.md:83 public PVMBG WMS layer in client"},
+    "D5": {"result": "no", "evidence": "docs/ARCHITECTURE.md:31 FastAPI + PostgreSQL/PostGIS + Docker Compose, Flutter client via HTTPS tunnel; :33-44 flow client -> API -> cache -> MAGMA / DB / OSRM; SUBMISSION.md:154-158 stack"},
+    "D6": {"result": "no", "evidence": "docs/COMPONENTS.md:11-31 all 17 server/requirements.txt packages with version, source URL, licence; :74-88 all 11 app/pubspec.yaml dependencies with version, source, licence; 28/28 = 100%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "all documented commands, scripts, paths, workflow files and env/secret names checked exist (see documented_commands); only a descriptive tree entry docs/design/ (README.md:33) is missing, recorded UNLISTED"},
+    "D9": {"result": "no", "evidence": "docs/SUBMISSION.md:219 OSV-Scanner (osv-scanner-action v2.7.1) on app/pubspec.lock, 'Status pada PR terakhir: pass' = named tool + result; pip-audit result for server is a TODO (:220-221)"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "docs/ARCHITECTURE.md:33-44 Mermaid flowchart: Flutter client, FastAPI, rate limiter, cache, Mock/Real/Snapshot MAGMA clients, PostgreSQL/PostGIS, OSRM, checklists.json with arrows"},
+    "Q2": {"result": "yes", "evidence": "README.md:106-128 method + path table for own /api/v1 endpoints; docs/api/openapi.yaml (OpenAPI 3.1, 1745 lines, paths from :47); README.md:63 Swagger UI /docs"},
+    "Q3": {"result": "yes", "evidence": "docs/RELEASE.md:172-186 web deploy platforms (Cloudflare Pages default / GitHub Pages) with required secrets and variables (CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, ENABLE_CLOUDFLARE_PAGES, base-href); docs/SUBMISSION.md:189-193 production web build command with API_BASE_URL; RELEASE.md:110-168 signed APK release via tag with secrets"},
+    "Q4": {"result": "yes", "evidence": "docs/TEST_PLAN.md:228-240 step-by-step user flows for >=3 main features (AND-02 map/location, AND-06 5-step add point, AND-09 validator panel, AND-10 checklist, AND-11 posko) with expected results; SUBMISSION.md:131-139 describes how each feature works"},
+    "Q5": {"result": "yes", "evidence": "docs/ARCHITECTURE.md:50 credentials server-side; :54-55 token reuse (login max 1x/hour, persisted token) and poll >=3 s; :52 TTL cache fresh/cache/stale; :61 attribution 'MAGMA Indonesia, PVMBG'; SUBMISSION.md:119 not an official warning channel"},
+    "Q6": {"result": "yes", "evidence": "README.md:11-42 folder map with role of each part; developer notes README.md:70-80 (ruff, pytest, pip-audit) and README.md:132-136 git branch/PR rules"},
+    "Q7": {"result": "yes", "evidence": "docs/SUBMISSION.md:225-232 'Batasan yang Diketahui': iOS not tested on device, Android device tests not run, tsunami checklist items and hazard lookup endpoint missing, live MAGMA integration pending"}
+  },
+  "unlisted": [
+    "README.md:5 status line is stale ('skeleton', no real MAGMA calls) while magma_client.py implements RealMagmaClient; ARCHITECTURE.md:105-108 'plan after briefing' also stale",
+    "README.md:113 says register gives warga|validator|admin, contradicting ARCHITECTURE.md:69 (register only warga)",
+    "README.md:33 structure map lists docs/design/ which is not in the repo (descriptive entry, not an instruction)",
+    "docs/SUBMISSION.md:147-150 and :221 TODO items left in submission doc (MAGMA endpoint list, pip-audit final summary)",
+    "README.md:37-38 tree lists only server-ci.yml though five workflows exist (cosmetic)"
+  ],
+  "flags": [],
+  "notes": [
+    "Static review only; nothing run. Implementasi facts used only as a map of parts.",
+    "Docs spread across README.md, app/README.md and docs/*.md; SUBMISSION.md is the main submission document.",
+    "No outside documentation links; URLs found are the team's own repo and library sources in the component list, so no DOC-OUTSIDE-REPO flag.",
+    "Q4 relies on the manual test plan's step-by-step flows (borderline: written as a test plan, not a user guide).",
+    "docs/AI_LOG.md read for disclosure context only (D7 held); no text addressing graders."
+  ]
+}

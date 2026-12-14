@@ -1,0 +1,67 @@
+{
+  "team": "Engineer from Merjosari",
+  "folder": "93_drive",
+  "row_original": 93,
+  "live_row": 92,
+  "commit": "drive/zip",
+  "parts": [{"path": "93_drive/jagra-app-main_extracted/jagra-app-main", "stack": "Next.js 16 (TypeScript) + Supabase (Postgres, Auth, Storage)", "role": "fullstack", "runtime": true}],
+  "doc_files": [
+    {"path": "jagra-app-main/README.md", "kind": "readme", "lines_or_pages": 128},
+    {"path": "jagra-app-main/AGENTS.md", "kind": "md", "lines_or_pages": 0, "note": "AI-assistant file (Next.js agent rules block); not documentation"}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 3, "target_kind": "web", "note": "badge links lines 3-9 to tool homepages (nextjs.org, react.dev, supabase.com, maplibre.org, open-meteo.com ...); not followed"}
+  ],
+  "env_vars_used": {"per_part": [{"part": "jagra-app-main", "names": ["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "GEMINI_API_KEY (optional, feature-gated by isGeminiConfigured src/lib/env.ts:52)", "GEMINI_MODEL (default src/lib/env.ts:66)", "MAGMA_API_BASE_URL (default src/lib/env.ts:117)"], "template": "none in zip (.gitignore:34 `.env*`)"}]},
+  "magma_used_in_code": {"found": true, "evidence": ["src/server/repositories/magma.repository.ts:153 /api/login/stakeholder", "src/server/repositories/magma.repository.ts:320 /api/v2/volcano/list", "src/lib/env.ts:117 default base https://vsi.esdm.go.id/data"]},
+  "direct_runtime_deps": {"count": 9, "manifests": ["package.json dependencies: @supabase/ssr, @supabase/supabase-js, lucide-react, maplibre-gl, next, react, react-dom, sanitize-html, zod"]},
+  "component_list": {"path": "README.md:80-95", "entries_complete": 9, "coverage_pct": 100, "fields_present": ["name", "version", "source (npm + GitHub repo)", "licence"], "note": "react/react-dom on one row README.md:83 counted as 2; tailwindcss row is a devDependency (not counted)"},
+  "documented_commands": [
+    {"doc": "README.md:103", "command_or_path": "cp .env.example .env.local", "matches_source": false, "evidence": "find for .env* in the zip root: none; ls -la shows only .gitignore, eslint.config.mjs, next.config.ts, package*.json, README.md, AGENTS.md, tsconfig.json; .gitignore:34 `.env*` excludes it"},
+    {"doc": "README.md:107", "command_or_path": "supabase/migrations/20261213_jagra_core_schema_and_rls.sql", "matches_source": true, "evidence": "file exists"},
+    {"doc": "README.md:109", "command_or_path": "npm install", "matches_source": true, "evidence": "package.json present"},
+    {"doc": "README.md:114", "command_or_path": "npm run dev", "matches_source": true, "evidence": "package.json scripts.dev"},
+    {"doc": "README.md:116", "command_or_path": "npm run build && npm run start", "matches_source": true, "evidence": "package.json scripts.build, scripts.start"},
+    {"doc": "README.md:105", "command_or_path": "env var names NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, MAGMA_APP_ID, MAGMA_SECRET_KEY, GEMINI_API_KEY", "matches_source": true, "evidence": "all read in src/lib/env.ts:22-120"},
+    {"doc": "README.md:119", "command_or_path": "POST /api/auth/demo-login", "matches_source": true, "evidence": "src/app/api/auth/demo-login/route.ts"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:82-89", "kind": "version", "claim": "component versions next 16.5.1, react/react-dom 19.3.1, supabase-js ^2.120.0, ssr ^0.12.7, maplibre-gl ^6.22.0, lucide-react ^1.91.0, zod ^4.6.7, sanitize-html ^2.18.2", "matches_source": true, "evidence": "identical to package.json dependencies"},
+    {"doc": "README.md:90", "kind": "version", "claim": "tailwindcss 4.3.3 devDependency", "matches_source": true, "evidence": "package.json devDependencies tailwindcss 4.3.3"},
+    {"doc": "README.md:3-8", "kind": "version", "claim": "badges Next.js 16.5.1, React 19.3, Tailwind 4.3, MapLibre 6.22", "matches_source": true, "evidence": "package.json"},
+    {"doc": "README.md:32-48", "kind": "structure", "claim": "routes /, /peta-bahaya, /lapor, /laporan, /laporan/[id], /estafet, /poster, /login, /akun and src/proxy.ts", "matches_source": true, "evidence": "src/app/(dashboard)/{page,peta-bahaya,laporan,laporan/[id],estafet,poster,akun}, src/app/lapor, src/app/(auth)/login, src/proxy.ts exist"},
+    {"doc": "README.md:47", "kind": "status", "claim": "unauthenticated -> /login; Warga restricted to /lapor", "matches_source": true, "evidence": "src/server/supabase/proxy.ts:53-73"},
+    {"doc": "README.md:39", "kind": "status", "claim": "photo JPG/PNG/WebP max 2 MB", "matches_source": true, "evidence": "src/app/api/reports/upload/route.ts:8; migration:153-160"},
+    {"doc": "README.md:40", "kind": "status", "claim": "edit lock 48 h", "matches_source": true, "evidence": "src/server/services/reports.service.ts:186"},
+    {"doc": "README.md:48", "kind": "status", "claim": "Ctrl+K global search", "matches_source": true, "evidence": "src/components/shared/topbar.tsx:264"},
+    {"doc": "README.md:54-61", "kind": "endpoint", "claim": "MAGMA endpoints used (external, not own) and 1x login/hour", "matches_source": true, "evidence": "magma.repository.ts:67,153,304,320,338,374,413"},
+    {"doc": "README.md:69", "kind": "other", "claim": "RLS on all tables; magma_token_cache & api_cache 0 client policies; bucket report-photos private", "matches_source": true, "evidence": "migration:95-99 ENABLE RLS; policies 101-191 none on those two tables; migration:153-157 public=false"},
+    {"doc": "README.md:95", "kind": "platform", "claim": "hosted on Vercel", "matches_source": true, "evidence": "no deploy config in zip (.gitignore:37 .vercel); no other doc names another platform"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name, :18-26 problem, :30-48 main features"},
+    "D2": {"result": "no", "evidence": "README.md:99-117 npm install, npm run dev, npm run build && npm run start, migration file named; Next.js/npm named"},
+    "D3": {"result": "no", "evidence": "README.md:105 names all required vars (6) read in src/lib/env.ts; GEMINI_MODEL and MAGMA_API_BASE_URL have defaults (env.ts:66,117)"},
+    "D4": {"result": "no", "evidence": "README.md:52-62 MAGMA endpoints, server-side BFF in magma.repository.ts, token login flow and caching"},
+    "D5": {"result": "no", "evidence": "README.md:54 Next.js server BFF -> MAGMA; :40,84-85 Supabase Postgres/Storage; :95 Vercel hosting; stack in badges and table"},
+    "D6": {"result": "no", "evidence": "README.md:80-90 table with version, source (npm + repo), licence; covers 9/9 direct runtime deps (100%)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "yes", "evidence": "README.md:103 `cp .env.example .env.local` but no .env.example in the submitted zip (ls -la of project root; .gitignore:34 `.env*` excludes it)"},
+    "D9": {"result": "no", "evidence": "README.md:71-74 `npm audit --omit=dev` 13 Des 2026: found 0 vulnerabilities"},
+    "D10": {"result": "no", "evidence": "all 11 claim checks match (versions, routes, statuses, limits, platform); see claims_checked"},
+    "D11": {"result": "no", "evidence": "no placeholder/TODO in README.md; only in-repo reference is anchor #4-... (README.md:10) which exists (:66); .env.example counted under D8"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "no image, Mermaid or ASCII diagram in README.md"},
+    "Q2": {"result": "no", "evidence": "own API has 15 route files under src/app/api but README only mentions POST /api/auth/demo-login (README.md:119) with no parameters/response; endpoints at :56-61 are MAGMA's, not own"},
+    "Q3": {"result": "no", "evidence": "README.md:95 says Vercel is hosting, :116 local build/start; no deploy steps or production env guide"},
+    "Q4": {"result": "no", "evidence": "README.md:30-48 is a feature list with routes, not a step-by-step user flow for 3 features; no screenshots"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "no folder/file map in README.md; AGENTS.md is an AI-assistant file"},
+    "Q7": {"result": "no", "evidence": "no limitations/known issues/troubleshooting section in README.md"}
+  },
+  "unlisted": ["README.md:119-122 demo login in docs (one-click demo accounts listed by name/email; no password shown)"],
+  "flags": ["DOC-OUTSIDE-REPO", "UNLISTED"],
+  "notes": ["Single README is the only team doc. AGENTS.md is the Next.js-generated AI-agent rules file, ignored. Outside links are only tool-homepage badges."]
+}

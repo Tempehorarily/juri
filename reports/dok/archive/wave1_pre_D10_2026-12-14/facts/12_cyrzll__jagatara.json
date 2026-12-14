@@ -1,0 +1,86 @@
+{
+  "team": "Jawaban Anda",
+  "folder": "12_cyrzll__jagatara",
+  "row_original": 12,
+  "live_row": 12,
+  "commit": "7fb541f 2026-12-13 14:26:40 +0700",
+  "parts": [
+    {"path": "api/", "stack": "Bun + Hono v5 + TypeScript + Drizzle/MariaDB", "role": "backend", "runtime": true},
+    {"path": "apps/", "stack": "React 19 + Vite 8 + Tailwind v4 + Capacitor", "role": "frontend", "runtime": true},
+    {"path": "apps/android/", "stack": "Capacitor Android (Java)", "role": "mobile", "runtime": true},
+    {"path": "landing-page/", "stack": "Astro 7 + React 19", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 255},
+    {"path": "docs/PRD.md", "kind": "md", "lines_or_pages": 430},
+    {"path": "docs/TASKS.md", "kind": "md", "lines_or_pages": 482},
+    {"path": "docs/USE-CASE.md", "kind": "md", "lines_or_pages": 309},
+    {"path": "docs/magma-api.md", "kind": "md", "lines_or_pages": 2052},
+    {"path": "rules/rules-commit.md", "kind": "md", "lines_or_pages": 116},
+    {"path": "rules/rules-magma.md", "kind": "md", "lines_or_pages": 268},
+    {"path": "api/README.md", "kind": "readme", "lines_or_pages": 11},
+    {"path": "apps/README.md", "kind": "readme", "lines_or_pages": 19},
+    {"path": "landing-page/README.md", "kind": "readme", "lines_or_pages": 43},
+    {"path": "api/.env.example", "kind": "other", "lines_or_pages": 28},
+    {"path": "apps/.env.example", "kind": "other", "lines_or_pages": 2},
+    {"path": "landing-page/.env.example", "kind": "other", "lines_or_pages": 2}
+  ],
+  "outside_links": [],
+  "env_vars_used": {"per_part": [
+    {"part": "api/", "names": ["NODE_ENV(default)", "PORT(default)", "CORS_ORIGIN(optional)", "MAGMA_API_URL(default)", "MAGMA_TIMEOUT_MS(default)", "MAGMA_WMS_LAYERS(optional)", "JAGATARA_APP_ID", "JAGATARA_SECRET_KEY", "WILAYAH_BASE_URL_API(default)", "MYSQL_DB_HOST(default)", "MYSQL_DB_PORT(default)", "MYSQL_DB_USER", "MYSQL_DB_PASSWORD", "MYSQL_DB_NAME(default)", "JWT_SECRET(dev fallback, required in production)", "JWT_REFRESH_SECRET", "FCM_PROJECT_ID/FCM_CLIENT_EMAIL/FCM_PRIVATE_KEY (optional push)"], "template": "api/.env.example (all except NODE_ENV and optional FCM_*)"},
+    {"part": "apps/", "names": ["VITE_APP_API_URL", "VITE_CARTO_API_KEY"], "template": "apps/.env.example"},
+    {"part": "landing-page/", "names": ["DOWNLOAD_APP_URL", "JAGATARA_API_URL"], "template": "landing-page/.env.example"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["api/src/config/env.ts:5 DEFAULT_MAGMA_API_URL https://vsi.esdm.go.id/data", "api/src/integrations/magma/client.ts", "api/src/integrations/magma/sync.service.ts"]},
+  "direct_runtime_deps": {"count": 30, "manifests": ["api/package.json dependencies (5)", "apps/package.json dependencies (17)", "landing-page/package.json dependencies (8)"]},
+  "component_list": {"path": "README.md:207-242", "entries_complete": 0, "coverage_pct": 0, "fields_present": ["name", "version", "licence", "purpose"], "note": "Tables have columns Paket, Versi, Kegunaan, Lisensi; no source column and no registry/URL anywhere in the list. Name+version+licence cover 26/30 direct runtime deps (87%), but source is missing for the whole list, so 0 complete entries."},
+  "documented_commands": [
+    {"doc": "README.md:116", "command_or_path": "cp .env.example .env (api)", "matches_source": true, "evidence": "api/.env.example exists"},
+    {"doc": "README.md:118", "command_or_path": "bun install (api/apps/landing-page)", "matches_source": true, "evidence": "package.json in each part"},
+    {"doc": "README.md:119", "command_or_path": "bun run db:migrate", "matches_source": true, "evidence": "api/package.json scripts.db:migrate -> src/db/migrate.ts exists"},
+    {"doc": "README.md:120", "command_or_path": "bun run db:seed", "matches_source": true, "evidence": "api/package.json scripts.db:seed -> src/db/seed.ts exists"},
+    {"doc": "README.md:121", "command_or_path": "bun run dev (api)", "matches_source": true, "evidence": "api/package.json scripts.dev"},
+    {"doc": "README.md:126-130", "command_or_path": "api env var names PORT..JWT_REFRESH_SECRET", "matches_source": true, "evidence": "all in api/src/config/env.ts:13-52"},
+    {"doc": "README.md:135-138", "command_or_path": "apps: cp .env.example .env; VITE_APP_API_URL, VITE_CARTO_API_KEY; bun run dev", "matches_source": true, "evidence": "apps/.env.example; apps/src/lib/api.js:31; apps/src/lib/leaflet.js:7; apps/package.json scripts.dev"},
+    {"doc": "README.md:145-146", "command_or_path": "bun run build; bun run cap:sync", "matches_source": true, "evidence": "apps/package.json scripts.build, scripts.cap:sync"},
+    {"doc": "README.md:152-155", "command_or_path": "landing-page: cp .env.example .env; DOWNLOAD_APP_URL, JAGATARA_API_URL; bun run dev", "matches_source": true, "evidence": "landing-page/.env.example; landing-page/src/pages/index.astro:11,15; landing-page/package.json scripts.dev"},
+    {"doc": "README.md:168-180", "command_or_path": "bun run typecheck; bun test (api/apps/landing-page); bun run lint; bun run build", "matches_source": true, "evidence": "api scripts.typecheck; bun:test files in api/src/__tests__ (23), apps/src/__tests__, landing-page/src/__tests__; apps scripts.lint; build scripts in apps and landing-page"},
+    {"doc": "README.md:53", "command_or_path": "api/src/integrations/magma/{client,token-store,mapper,schemas,sync.service}.ts", "matches_source": true, "evidence": "ls api/src/integrations/magma"},
+    {"doc": "README.md:248-254", "command_or_path": "docs/*.md, rules/*.md links", "matches_source": true, "evidence": "files exist"},
+    {"doc": "docs/TASKS.md:160-166", "command_or_path": "cd api; bun install; bun run db:migrate; bun run db:seed; bun test; cd ../apps; bun install", "matches_source": true, "evidence": "same scripts as above"},
+    {"doc": "docs/TASKS.md:280", "command_or_path": "bun run cap:open:android", "matches_source": true, "evidence": "apps/package.json scripts.cap:open:android"},
+    {"doc": "docs/TASKS.md:173", "command_or_path": "bunx drizzle-kit generate", "matches_source": true, "evidence": "api/drizzle.config.ts exists"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-3 name JAGATARA; README.md:25-33 problem; README.md:37-47 feature table"},
+    "D2": {"result": "no", "evidence": "README.md:108-111 prerequisites (Bun, MariaDB, Android Studio/JDK/SDK); api README.md:113-121; apps README.md:133-147 (dev, build, cap:sync); landing-page README.md:150-156; docs/TASKS.md:280 Android APK via cap:open:android + Android Studio"},
+    "D3": {"result": "no", "evidence": "All required vars listed in templates and README points to them: api README.md:116,125-130 + api/.env.example; apps README.md:135-136 + apps/.env.example; landing README.md:152-153 + landing-page/.env.example. Not in template: FCM_* (optional, env.ts:48-51, README.md:32 says FCM optional) and NODE_ENV (default)"},
+    "D4": {"result": "no", "evidence": "README.md:51-63: login POST /api/login/stakeholder from backend only, token in magma_token refreshed max 1x/hour, Retry-After on 429, data types VAR/VEN/VONA etc. (README.md:31,44), WMS pmbgi layers; docs/PRD.md:33 lists MAGMA v2 endpoints synced"},
+    "D5": {"result": "no", "evidence": "README.md:67-89 stack per part and repo map; connections README.md:41 (landing -> JAGATARA_API_URL), 42 (apps -> /api/locations/awareness proxy to MAGMA), 44 (backend syncs MAGMA v2 into MariaDB), 56 (only backend calls MAGMA); docs/PRD.md:425-430 technical architecture"},
+    "D6": {"result": "yes", "evidence": "README.md:207-237 component tables have Paket/Versi/Kegunaan/Lisensi but no source field for any entry (no registry name or URL); source missing for the whole list -> 0/30 complete entries"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All documented commands, scripts, paths and env var names exist (see documented_commands). api/README.md:11 port 3000 vs 3001 is a port difference (UNLISTED)"},
+    "D9": {"result": "yes", "evidence": "grep audit/osv/snyk/trivy/vulnerab in README.md, docs/*.md, rules/*.md: no dependency scan result; docs/TASKS.md:278 'Audit keamanan' is a manual secret/admin-route check, no tool result"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "docs/USE-CASE.md:24-74 and 82-256 are Mermaid use-case diagrams (actors -> use cases -> external systems), docs/PRD.md:66-89 is an ERD; none shows the app's components (landing/apps/api/DB/MAGMA) and their connections"},
+    "Q2": {"result": "yes", "evidence": "docs/PRD.md:378-400: response envelope example (380-389) and method+path list of own endpoints, with query parameters e.g. GET /api/locations/awareness?lat=&lng= (395) and path params; docs/USE-CASE.md:263-309 endpoint matrix"},
+    "Q3": {"result": "no", "evidence": "No deployment guide in docs; README.md:88 only names .github/workflows/deploy.yml in the tree"},
+    "Q4": {"result": "no", "evidence": "No step-by-step user flow or captioned screenshots; README.md:37-47 is a feature table, docs/USE-CASE.md lists use cases without user steps; docs/TASKS.md step guide is for developers building the app"},
+    "Q5": {"result": "yes", "evidence": "README.md:55-56 token reuse (max 1 login/hour, stored in magma_token), Retry-After on 429, credentials only in backend; README.md:5-6 attribution MAGMA Indonesia (PVMBG) and not-an-official-warning disclaimer; README.md:62-63 timeout handling"},
+    "Q6": {"result": "yes", "evidence": "README.md:71-89 folder map with what each part does; README.md:161-181 how to run tests, typecheck and lint per part; rules/rules-commit.md branching and commit conventions"},
+    "Q7": {"result": "no", "evidence": "No limitations/known issues/troubleshooting section in README.md, docs/*.md or rules/rules-commit.md"}
+  },
+  "unlisted": [
+    "api/README.md:11 says open http://localhost:3000; server default port is 3001 (port difference)",
+    "api/README.md, apps/README.md, landing-page/README.md are framework template READMEs",
+    "AI-assistant files excluded from docs: rules/GEMINI.md, api/AGENTS.md, landing-page/AGENTS.md, .agents/skills/; README.md:95,187-190,252,255 point to them",
+    "docs/magma-api.md is a copy of the MAGMA API reference, rules/rules-magma.md a copy of the hackathon rules (not team-specific docs)"
+  ],
+  "flags": [],
+  "notes": [
+    "Implementasi facts used only as a map of parts.",
+    "Q1 borderline: use-case diagrams include external systems (MAGMA, wilayah.id, FCM) but not the app's runtime components; judged not an architecture/data-flow diagram.",
+    "Q2 borderline: endpoint list with query/path params and a generic response envelope, no per-endpoint example response."
+  ]
+}

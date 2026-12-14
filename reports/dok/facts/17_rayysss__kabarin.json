@@ -1,0 +1,75 @@
+{
+  "team": "kemarin kita gagal di gdgoc itb jadi kita coba daftar disini",
+  "folder": "17_rayysss__kabarin",
+  "row_original": 17,
+  "live_row": 16,
+  "commit": "928a913 2026-12-13 19:17:51 +0700",
+  "parts": [
+    {"path": "server.js, lib/", "stack": "Node.js (node:http, no framework)", "role": "backend", "runtime": true},
+    {"path": "public/", "stack": "plain HTML/CSS/JS PWA, served by server.js", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 92},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 17}
+  ],
+  "outside_links": [],
+  "env_vars_used": {"per_part": [
+    {"part": "server.js + lib/magma.js", "names": ["PORT (default 3000)", "DATA_DIR (default var)", "REFRESH_MINUTES (default 10)", "VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT (default)", "MAGMA_BASE_URL (unset = sample data)", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_TOKEN (optional)"], "template": ".env.example:1-17 lists all 10; README.md:77 points to it"},
+    {"part": "public/", "names": [], "template": "none needed"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["lib/magma.js:18 fetch(new URL(path, process.env.MAGMA_BASE_URL))", "lib/magma.js:30 /api/login/stakeholder", "lib/magma.js:79-82 v2 endpoints", "lib/magma.js:95 /api/public/geohazard/my-location"]},
+  "direct_runtime_deps": {"count": 3, "manifests": ["package.json:16-20 (@fontsource/plus-jakarta-sans, leaflet, web-push)"]},
+  "component_list": {"path": "README.md:57-67", "entries_complete": 3, "coverage_pct": 100, "fields_present": ["name", "version", "source", "licence"]},
+  "documented_commands": [
+    {"doc": "README.md:76", "command_or_path": "npm install", "matches_source": true, "evidence": "package.json exists"},
+    {"doc": "README.md:77", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": ".env.example exists"},
+    {"doc": "README.md:78", "command_or_path": "npm run vapid", "matches_source": true, "evidence": "package.json:14 script vapid"},
+    {"doc": "README.md:79", "command_or_path": "npm start", "matches_source": true, "evidence": "package.json:12 script start"},
+    {"doc": "README.md:80", "command_or_path": "npm test", "matches_source": true, "evidence": "package.json:13 node --test; test/core.test.js exists"},
+    {"doc": "README.md:32", "command_or_path": "lib/magma.js", "matches_source": true, "evidence": "file exists"},
+    {"doc": "README.md:51", "command_or_path": "data/sample.json, MAGMA_BASE_URL", "matches_source": true, "evidence": "data/sample.json exists; lib/magma.js:15"},
+    {"doc": "README.md:34-35", "command_or_path": "MAGMA_TOKEN, REFRESH_MINUTES", "matches_source": true, "evidence": "lib/magma.js:12; server.js:16"},
+    {"doc": "README.md:83", "command_or_path": "caddy reverse-proxy --from kabarin.example.id --to localhost:3000", "matches_source": true, "evidence": "generic tool command; example host; port 3000 matches server.js:15"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:61-63", "kind": "version", "claim": "leaflet 1.9.4, web-push 3.6.7, plus-jakarta-sans 5.3.1 with licences BSD-2-Clause/MPL-2.0/OFL-1.1", "matches_source": true, "evidence": "package.json:17-19 ^ ranges; package-lock.json same versions and licences"},
+    {"doc": "README.md:55,64", "kind": "version", "claim": "Node.js 22 / >= 22.9", "matches_source": true, "evidence": "package.json:9 engines node >=22.9"},
+    {"doc": "README.md:79", "kind": "port", "claim": "http://localhost:3000", "matches_source": true, "evidence": "server.js:15 PORT default 3000; .env.example:2"},
+    {"doc": "README.md:25-26", "kind": "endpoint", "claim": "/api/snapshot; cache in var/snapshot.json every 10 min", "matches_source": true, "evidence": "server.js:115, :14, :53, :16"},
+    {"doc": "README.md:42-47", "kind": "endpoint", "claim": "MAGMA endpoints used", "matches_source": true, "evidence": "lib/magma.js:30,79-82,95"},
+    {"doc": "README.md:15,19", "kind": "other", "claim": "radius 100 km volcano, quakes 7 days 300 km, ground 30 days 25 km", "matches_source": true, "evidence": "public/geo.js:11"},
+    {"doc": "README.md:21", "kind": "other", "claim": "stale label after 60 minutes; offline guides and emergency numbers", "matches_source": true, "evidence": "public/geo.js:12; public/app.js:63; public/index.html:64,75; public/sw.js"},
+    {"doc": "README.md:34", "kind": "other", "claim": "login at most once per hour", "matches_source": true, "evidence": "lib/magma.js:10,25"},
+    {"doc": "README.md:49", "kind": "other", "claim": "zones cached 24 h on server", "matches_source": true, "evidence": "server.js:19,103"},
+    {"doc": "README.md:88", "kind": "other", "claim": "16 KB limit, HTTPS endpoint, max 10 locations, coordinate range check", "matches_source": true, "evidence": "server.js:85; lib/validate.js:3,12,18,23"},
+    {"doc": "README.md:90", "kind": "other", "claim": "CSP, nosniff, Referrer-Policy, Permissions-Policy, path traversal guard", "matches_source": true, "evidence": "server.js:157-160,144"},
+    {"doc": "README.md:87", "kind": "other", "claim": ".env and var/ in .gitignore", "matches_source": true, "evidence": ".gitignore:2-3"},
+    {"doc": "README.md:83", "kind": "platform", "claim": "no hosting platform named (generic reverse proxy example)", "matches_source": true, "evidence": "no deploy config in repo; no contradiction"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name Kabarin, :9-11 problem, :13-22 main features"},
+    "D2": {"result": "no", "evidence": "Single Node runtime serves both parts: README.md:55 Node.js 22, :75-80 npm install / npm start (frontend static served by server.js:22-26)"},
+    "D3": {"result": "no", "evidence": "All env vars read in server.js:14-33 and lib/magma.js:12-26 are listed in .env.example:1-17; README.md:77 points to it"},
+    "D4": {"result": "no", "evidence": "README.md:30-51 endpoints table, server-side token flow, cache"},
+    "D5": {"result": "no", "evidence": "README.md:55 stack; README.md:24-28 Browser -> Server -> MAGMA flow with cache and Web Push"},
+    "D6": {"result": "no", "evidence": "README.md:59-63 lists all 3 direct runtime deps with name, version, source, licence: 3/3 = 100%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All documented commands/paths/env names exist (see documented_commands)"},
+    "D9": {"result": "no", "evidence": "README.md:71 npm audit 13 Dec 2026: found 0 vulnerabilities"},
+    "D10": {"result": "no", "evidence": "All 13 claims checked match source (versions, engines, port 3000, radii, limits, cache, headers)"},
+    "D11": {"result": "no", "evidence": "No TODO/placeholder in README.md or .env.example; no relative links to in-repo docs"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:24-28 ASCII diagram: Browser (PWA) -> Server Kabarin -> API MAGMA, Web Push back to browser, with arrows (3 components)"},
+    "Q2": {"result": "no", "evidence": "Own endpoints (/api/snapshot, /api/location, /api/push-key, /api/subscribe, /api/unsubscribe in server.js:115-135) not documented; only /api/snapshot named in the diagram with no method/params"},
+    "Q3": {"result": "no", "evidence": "README.md:83 only one sentence: run behind an HTTPS reverse proxy, Caddy example; no platform, production env or deploy steps"},
+    "Q4": {"result": "no", "evidence": "README.md:13-22 is a feature list, no step-by-step user flow or captioned screenshots"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "No folder/file map in README.md (only lib/magma.js mentioned at :32); developer note npm test at :80 exists but no structure map"},
+    "Q7": {"result": "no", "evidence": "No limitations/troubleshooting section; scattered notes (README.md:51 sample data, :83 HTTPS needed) are not a section"}
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": ["Small single-README repo (about 930 code lines). Q3 borderline: README.md:83 gives a reverse-proxy command but no deploy guide; recorded no."]
+}

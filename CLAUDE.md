@@ -13,7 +13,16 @@ Project: scoring MAGMA API Hackathon 2026 submissions as **Juri Kode**. Toni sco
 
 ## NEXT ASPECT: Dokumentasi (decided by Toni, 14 Dec 2026)
 - Implementasi is **finished and frozen**. Do not change its rules, facts, `reports/scores.csv` or `tools/agent_prompt.md`.
-- Toni now also scores **Dokumentasi** (sheet column "Nilai dokumentasi"). The starting point is the draft `aspects/dokumentasi.md`. It is not yet in the 5 + P − M model, and Toni must decide the model and the item list before any team is scored.
+- Toni now also scores **Dokumentasi** (sheet column "Nilai dokumentasi"). Model and items **decided 14 Dec 2026**, written in `aspects/dokumentasi.md` (v1) and `tools/dok_agent_prompt.md`; checker `tools/dok_check_facts.py`.
+  - Score = 5 + min(P, 5) − M; mistakes D1-D9, practices Q1-Q7. D7 (AI disclosure) is **held**, not scored.
+  - Each missing required content item counts separately (no root-cause collapse for a missing README).
+  - Only docs inside the submitted source count; outside links are not followed (flag DOC-OUTSIDE-REPO).
+  - D6 component list: name, version, source, licence covering ≥50% of direct runtime deps (tune after calibration).
+  - Indonesian = English. No licence file for the team's own project is required or rewarded.
+  - Smoke test (rows 2-6) and wave 1 (rows 2-17) done; rulings since: D2 needs no runtime version; AI-assistant files are not docs; **v2**: D10 factual inaccuracy and D11 unfinished docs added, Q5 dropped (fired for all teams). Archives in `reports/dok/archive/`.
+  - First quarter (rows 2-27, 25 teams) done under v2 + rulings of 14 Dec (generated files not D8; D6 strict incl. source column; phase-record docs not checked for D10/D11; a placeholder standing for a content item counts once). Mean 6.96, range 1-10. `reports/dok/scores.csv`.
+  - Full run **done** (rows 2-109, 107 teams; row 55 = 0): mean 6.18, range 1-10. Hand-check, extremes and double scoring (10 teams, 9 identical, row 70 kept run A) done; summary `reports/dok/full_run_2026-12-14.md`. Paste column: `python3 -I tools/dok_paste_column.py` → `reports/dok/paste_column.txt`.
+  - Toni's rulings after the full run (all in `aspects/dokumentasi.md` §10): D6 source stated once counts; D9 raw output in `docs/` counts, loose root file does not; AI-disclosure docs are not checked for D10/D11 (rows 42, 79, 107 +1; mean 6.18); D7 stays held; D6 threshold stays. Next: Toni pastes `reports/dok/paste_column.txt`.
 - Reuse the Implementasi machinery and lessons, with separate files: a `dok_` prefix (e.g. `tools/dok_agent_prompt.md`, `reports/dok/facts/`, `reports/dok/scores.csv`), the same team list, scan dirs (`i16_dirs`-style list rebuilt from `reports/scores.csv` folder column + `tools/teams_27plus.csv`), row mapping, waves of ≤10 subagents, double scoring, archive before any ruling change.
 - Dokumentasi facts may cite Implementasi facts only as a map (e.g. which part is deployed), never copy scores.
 

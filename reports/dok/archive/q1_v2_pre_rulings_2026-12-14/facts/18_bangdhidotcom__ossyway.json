@@ -1,0 +1,114 @@
+{
+  "team": "OSSYWAY", "folder": "18_bangdhidotcom__ossyway", "row_original": 18, "live_row": 17,
+  "commit": "94aff41 2026-12-13 19:00:01 +0700",
+  "parts": [
+    {"path": "./ (src/, Vite SPA)", "stack": "React 18 + TypeScript + Vite", "role": "frontend", "runtime": true},
+    {"path": "workers/ai-proxy.ts + wrangler.jsonc", "stack": "Cloudflare Worker (TypeScript) + KV", "role": "backend", "runtime": true},
+    {"path": "android/ + capacitor.config.ts", "stack": "Capacitor 9 Android wrapper of the SPA", "role": "mobile", "runtime": true},
+    {"path": "scripts/pipeline/", "stack": "Python stdlib data pipeline (+ GitHub Actions)", "role": "other", "runtime": false},
+    {"path": "video/", "stack": "Remotion demo-video project", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 277},
+    {"path": "docs/API_MAGMA_USAGE.md", "kind": "md", "lines_or_pages": 199},
+    {"path": "docs/COMPONENTS.md", "kind": "md", "lines_or_pages": 63},
+    {"path": "docs/OSSYWAY-Dokumentasi.pdf", "kind": "pdf", "lines_or_pages": 19},
+    {"path": "docs/OSSYWAY-Dokumentasi.html", "kind": "other", "lines_or_pages": 1038},
+    {"path": "docs/QA_REPORT.md", "kind": "md", "lines_or_pages": 106},
+    {"path": "docs/OSSYWAY_OPEN_QUESTIONS.md", "kind": "md", "lines_or_pages": 36},
+    {"path": "docs/BLUEPRINT_OSSYWAY.md", "kind": "md", "lines_or_pages": 949},
+    {"path": "spesifikasi_proyek_ossyway.md", "kind": "md", "lines_or_pages": 186},
+    {"path": "Spesifikasi Lengkap  Preview UI OSSYWAY.pdf", "kind": "pdf", "lines_or_pages": 4},
+    {"path": "docs/VIDEO_SCRIPT.md", "kind": "md", "lines_or_pages": 97},
+    {"path": "video/VO_SCRIPT.md", "kind": "md", "lines_or_pages": 20},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 30},
+    {"path": "wrangler.jsonc (commented deploy steps lines 2-9)", "kind": "other", "lines_or_pages": 34},
+    {"path": "shot-1440.png, audit-map-1440-v2.png, shot-1440-assistant.png, shot-1440-tab-kumpul.png, shot-390.png, shot-412.png, page-2026-12-13T08-46-09-887Z.png, desktop-home-1440.png", "kind": "image", "lines_or_pages": 8}
+  ],
+  "not_team_docs": [
+    "Peraturan_MAGMA_API_Hack_2026.pdf (competition rules copy)",
+    "video/README.md (unmodified Remotion template README)",
+    "video/samples/PILIH_SUARA.md, video/public/audio/CREDITS.md (video asset notes)",
+    "docs/BLUEPRINT_OSSYWAY.md, spesifikasi_proyek_ossyway.md, Spesifikasi Lengkap Preview UI OSSYWAY.pdf = labelled pre-build plans/specs: count for D1-D6/practices, not checked for D10/D11"
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 11, "target_kind": "web"},
+    {"file": "README.md", "line": 24, "target_kind": "gdocs"},
+    {"file": "README.md", "line": 25, "target_kind": "web"},
+    {"file": "docs/API_MAGMA_USAGE.md", "line": 5, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "frontend", "names": ["VITE_WORKER_URL (default http://localhost:8787, src/lib/magmaClient.ts:23)"], "template": ".env.production (VITE_WORKER_URL); .env.example lists WORKER_URL instead"},
+    {"part": "worker", "names": ["MAGMA_APP_ID", "MAGMA_SECRET_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "NASA_FIRMS_API_KEY", "MAGMA_BASE_URL", "MAGMA_LOGIN_PATH", "MAGMA_STATUS_PATH", "MAGMA_VOLCANO", "MAGMA_MAX_PER_MIN", "MAGMA_MAX_PER_DAY", "GEMINI_MODEL", "GROQ_MODEL", "CORS_ORIGIN", "magma_cache (KV binding)"], "template": "workers/ai-proxy.ts:50-75 Env interface; all optional with defaults or mock fallback; secrets named in README:151, docs/API_MAGMA_USAGE.md:92-93, .env.example; KV binding in wrangler.jsonc"},
+    {"part": "android", "names": [], "template": "none (no config read)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["wrangler.jsonc MAGMA_BASE_URL https://vsi.esdm.go.id/data", "workers/ai-proxy.ts:168 login path, :452 /api/v2/volcano/list"]},
+  "direct_runtime_deps": {"count": 11, "manifests": ["package.json dependencies: @capacitor/android, @capacitor/cli, @capacitor/core, @capacitor/geolocation, @capacitor/local-notifications, @turf/turf, lucide-react, maplibre-gl, react, react-dom, react-router-dom", "scripts/pipeline/requirements.txt (stdlib note, not a runtime part)"]},
+  "component_list": {"path": "docs/COMPONENTS.md", "entries_complete": 0, "coverage_pct": 0, "fields_present": ["name", "version", "licence"], "note": "All 11 runtime deps listed with name/version/licence (COMPONENTS.md:9-20, @capacitor/cli in the dev table :33); no source column for any entry. Line 4-5 says the list was generated from package.json + node_modules, which describes how it was made, not a per-entry source. Field 'source' missing for the whole list."},
+  "documented_commands": [
+    {"doc": "README.md:127", "command_or_path": "npm install", "matches_source": true, "evidence": "package.json exists"},
+    {"doc": "README.md:130", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": ".env.example exists"},
+    {"doc": "README.md:133", "command_or_path": "npm run dev", "matches_source": true, "evidence": "package.json scripts.dev"},
+    {"doc": "README.md:145", "command_or_path": "npm run worker:dev", "matches_source": true, "evidence": "package.json scripts.worker:dev"},
+    {"doc": "README.md:157-158", "command_or_path": "npm run build / npm run preview", "matches_source": true, "evidence": "package.json scripts"},
+    {"doc": "README.md:161", "command_or_path": "npm run worker:deploy", "matches_source": true, "evidence": "package.json scripts.worker:deploy"},
+    {"doc": "README.md:171-174", "command_or_path": "npx cap sync android; cd android; .\\gradlew.bat assembleDebug/assembleRelease", "matches_source": true, "evidence": "capacitor.config.ts, android/gradlew.bat exist"},
+    {"doc": "README.md:195", "command_or_path": "npm run check:data", "matches_source": true, "evidence": "package.json scripts.check:data -> scripts/check-geojson-size.mjs exists"},
+    {"doc": "README.md:140", "command_or_path": "VITE_WORKER_URL", "matches_source": true, "evidence": "src/lib/magmaClient.ts:23"},
+    {"doc": "docs/API_MAGMA_USAGE.md:165 (Contoh .env) + wrangler.jsonc:9 ('Set WORKER_URL di .env') + .env.example:20", "command_or_path": "env var WORKER_URL", "matches_source": false, "evidence": "No code reads WORKER_URL from env; frontend reads only VITE_WORKER_URL (src/lib/magmaClient.ts:23). grep: WORKER_URL appears only as a JS const in magmaClient.ts:30. Setting WORKER_URL in .env as instructed has no effect."},
+    {"doc": "README.md:13, 224", "command_or_path": "public/apk/ossyway.apk", "matches_source": true, "evidence": "ls public/apk"},
+    {"doc": "docs/API_MAGMA_USAGE.md:93", "command_or_path": "wrangler secret put (MAGMA_APP_ID, MAGMA_SECRET_KEY, NASA_FIRMS_API_KEY, LLM keys)", "matches_source": true, "evidence": "workers/ai-proxy.ts Env interface :50-60"}
+  ],
+  "claims_checked": [
+    {"doc": "docs/COMPONENTS.md:11-20,33", "kind": "version", "claim": "react 18.3.1, react-router-dom 7.18.7, maplibre-gl 5.24.1, @turf/turf 7.5.1, lucide 0.544.0, capacitor 9.x", "matches_source": true, "evidence": "all satisfy package.json ranges"},
+    {"doc": "README.md:111", "kind": "version", "claim": "React 18, TS 5.9, Vite 7, Tailwind 3.4, MapLibre 5, Turf 7, React Router 7, Capacitor 9", "matches_source": true, "evidence": "package.json"},
+    {"doc": "README.md:116", "kind": "version", "claim": "Node.js >= 18", "matches_source": true, "evidence": "no engines field in package.json; nothing to contradict (see unlisted)"},
+    {"doc": "README.md:145, 148", "kind": "port", "claim": "worker dev on 8787", "matches_source": true, "evidence": "wrangler dev default; magmaClient.ts:23 default"},
+    {"doc": "docs/API_MAGMA_USAGE.md:98-112", "kind": "endpoint", "claim": "Worker endpoints /api/volcano/{status,summary,krb,location,directory}, /api/weather, /api/firms, /api/geoip, POST /api/ai/{probe,answer}, GET /", "matches_source": true, "evidence": "workers/ai-proxy.ts:1130-1176"},
+    {"doc": "docs/OSSYWAY-Dokumentasi.html:597 (PDF p.12) and :349/:754 (PDF p.3, p.14)", "kind": "endpoint", "claim": "Client calls GET /api/magma/status; all MAGMA access via /api/magma/*; KV keys magma:reports, magma:cache_meta", "matches_source": false, "evidence": "No /api/magma route in workers/ai-proxy.ts (routes :1130-1176 are /api/volcano/*); KV status key is magma:data:status (ai-proxy.ts:278); no magma:reports / magma:cache_meta in worker"},
+    {"doc": "docs/OSSYWAY-Dokumentasi.html:618 (PDF p.12)", "kind": "other", "claim": "Cloudflare KV cache 1 jam", "matches_source": false, "evidence": "workers/ai-proxy.ts:279 DATA_TTL_S = 10*60; also contradicts docs/API_MAGMA_USAGE.md:59 (10 menit)"},
+    {"doc": "README.md:218", "kind": "structure", "claim": "components/layout/ contains Footer", "matches_source": false, "evidence": "ls src/components/layout: AppShell, Attribution, FallbackBanner, Header, Logo, StatusBar; grep 'Footer' in src: no match"},
+    {"doc": "README.md:199-234", "kind": "structure", "claim": "other structure-map entries (App.tsx, main.tsx, routes.tsx, styles/theme.css, lib/*.ts, map/, chat/, common/, pages/, public/apk, public/data, workers/, android/, capacitor.config.ts, scripts/pipeline/, .github/workflows/, docs/*)", "matches_source": true, "evidence": "ls of each folder"},
+    {"doc": "README.md:238", "kind": "count", "claim": "19 paket langsung", "matches_source": false, "evidence": "package.json has 11 dependencies + 11 devDependencies = 22 direct packages (COMPONENTS.md lists 21)"},
+    {"doc": "README.md:161, COMPONENTS.md:55-57, PDF p.12", "kind": "platform", "claim": "Cloudflare Pages + Workers + KV", "matches_source": true, "evidence": "wrangler.jsonc; .env.production"},
+    {"doc": "docs/OSSYWAY-Dokumentasi.html:418 vs same doc table (laporan lapangan 'LOKAL ... tanpa auth/DB — di perangkat')", "kind": "other", "claim": "Laporan lapangan masuk ke Worker", "matches_source": false, "evidence": "no report endpoint in workers/ai-proxy.ts routes :1130-1176; contradicted within the same doc"}
+  ],
+  "unfinished": [
+    {"doc": "docs/API_MAGMA_USAGE.md:6", "kind": "broken-link", "text": "reader told to 'lihat `.env`' for the documentation link; .env is gitignored (.gitignore '.env') and not in the source"},
+    {"doc": "docs/OSSYWAY_OPEN_QUESTIONS.md:8", "kind": "broken-link", "text": "same reference to the gitignored .env"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-3 name + description, :31-35 problems, :37-82 main features"},
+    "D2": {"result": "no", "evidence": "Frontend README.md:115-134 (Node/npm + npm install, npm run dev); Worker README.md:143-148 (npm run worker:dev); Android README.md:169-177 (cap sync + gradlew, JDK 17 + Android SDK). Pipeline/video are not runtime parts."},
+    "D3": {"result": "no", "evidence": "Frontend VITE_WORKER_URL has default (magmaClient.ts:23) and is named README.md:140; Worker vars all optional with defaults/mock fallback, secrets named README.md:151 and docs/API_MAGMA_USAGE.md:92-93, .env.example lists them; KV binding in wrangler.jsonc"},
+    "D4": {"result": "no", "evidence": "docs/API_MAGMA_USAGE.md:8-50 data/endpoints used, server-side via Worker, login -> bearer token -> KV cache flow; README.md:84-97"},
+    "D5": {"result": "no", "evidence": "README.md:111 stack; docs/API_MAGMA_USAGE.md:65-81 Browser -> Worker -> MAGMA/Open-Meteo/FIRMS with KV; PDF p.12 3-layer architecture"},
+    "D6": {"result": "yes", "evidence": "docs/COMPONENTS.md:9-20,33 lists all 11 direct runtime deps with name, version, licence, but no source field for any entry (field missing for the whole list) -> 0 complete entries, 0% of 11"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "yes", "evidence": "docs/API_MAGMA_USAGE.md:165 'Contoh .env' sets WORKER_URL, wrangler.jsonc:9 says 'Set WORKER_URL di .env', .env.example:20 lists WORKER_URL; no code reads env WORKER_URL - the frontend reads only VITE_WORKER_URL (src/lib/magmaClient.ts:23), so the instructed variable does not exist in the source"},
+    "D9": {"result": "no", "evidence": "docs/COMPONENTS.md:39 'npm audit = 0 vuln'; docs/QA_REPORT.md:67-68 'found 0 vulnerabilities'"},
+    "D10": {"result": "yes", "evidence": "README.md:218 structure map lists components/layout/Footer, no such file (ls src/components/layout; grep Footer in src = none); docs/OSSYWAY-Dokumentasi.html:597 (PDF p.12) 'GET /api/magma/status' - no /api/magma route in workers/ai-proxy.ts:1130-1176; html:618 'KV cache 1 jam' vs workers/ai-proxy.ts:279 DATA_TTL_S=10 min; README.md:238 '19 paket langsung' vs package.json 22 direct packages"},
+    "D11": {"result": "yes", "evidence": "docs/API_MAGMA_USAGE.md:6 refers the reader to `.env` ('lihat `.env`') for the API documentation link; .env is gitignored (.gitignore lists .env) and not in the submitted source; same at docs/OSSYWAY_OPEN_QUESTIONS.md:8. No TODO/TBD placeholders found."}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "docs/API_MAGMA_USAGE.md:67-81 ASCII diagram Browser/magmaClient.ts -> Worker ai-proxy.ts -> vsi.esdm.go.id (MAGMA) + Open-Meteo + FIRMS, with arrows; PDF p.12 3-layer diagram"},
+    "Q2": {"result": "yes", "evidence": "docs/API_MAGMA_USAGE.md:98-112 endpoint registry: method + path for every own Worker endpoint, params ?lat&lng, upstream and response fields (e.g. :102 directory returns ga_nama_gapi/level/since)"},
+    "Q3": {"result": "yes", "evidence": "README.md:154-161 build (npm run build -> dist/), Cloudflare Pages on push to main, worker deploy npm run worker:deploy; wrangler.jsonc:2-9 deploy steps incl. KV namespace create and wrangler secret put for each production secret; docs/API_MAGMA_USAGE.md:92-93"},
+    "Q4": {"result": "yes", "evidence": "docs/OSSYWAY-Dokumentasi.html:460-500 (PDF p.7-8) step-by-step Skenario A-D (first open, evacuation route, AI assistant, APK install); html:541+ (PDF p.10-11) 7 captioned screenshots (shot-1440.png, audit-map-1440-v2.png, shot-1440-assistant.png, shot-1440-tab-kumpul.png ...)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "README.md:197-234 structure map with a comment per main file/folder; developer notes README.md:195 data-size guard `npm run check:data`, README.md:147-148 worker quick test, README.md:265-272 contribution flow pointing to docs/BLUEPRINT_OSSYWAY.md conventions (design tokens / screen contracts)"},
+    "Q7": {"result": "yes", "evidence": "docs/OSSYWAY-Dokumentasi.html:969+ (PDF p.18) troubleshooting table with 7 problem/solution rows (e.g. route not shown -> place a pin and press Mulai Evakuasi; APK blocked -> allow unknown sources); README.md:138-141 known ERR_CONNECTION_REFUSED without the worker"}
+  },
+  "unlisted": [
+    "README.md:116 'Node.js >= 18' while Vite 7 needs Node 20.19+ (no engines field, so not a D10 check)",
+    "Pre-build plan docs (BLUEPRINT, spesifikasi) contain much outdated design (e.g. HashRouter, Supabase defer) - not checked by rule",
+    "docs/QA_REPORT.md is a dated (10 Dec) internal QA report describing an earlier state"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "D6 borderline: list is complete on name/version/licence; only the source field is missing for all entries.",
+    "D11 borderline: the only unfinished item is a reference to the gitignored .env.",
+    "PDF read via pdftotext (poppler via nix-shell) and HTML source; the PDF is the rendered HTML (same text, 19 pages).",
+    "P counted 6 (Q1,Q2,Q3,Q4,Q6,Q7), capped at 5."
+  ]
+}

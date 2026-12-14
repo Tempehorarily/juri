@@ -1,0 +1,100 @@
+{
+  "team": "kidwuzhere",
+  "folder": "77_x3phir__LokaAkses",
+  "row_original": 77,
+  "live_row": 76,
+  "commit": "6d1c545 2026-12-13 23:37:23 +0700",
+  "parts": [
+    {"path": ".", "stack": "Next.js 16 / React 19 / TypeScript + Supabase (hosted Postgres/PostGIS, Auth, Storage)", "role": "fullstack", "runtime": true},
+    {"path": "ui-kit/, map/", "stack": "static HTML prototype (generated index.html), reference only", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 63},
+    {"path": "docs/DOKUMENTASI-BEGINNER.md", "kind": "md", "lines_or_pages": 167},
+    {"path": "docs/COMPONENTS.md", "kind": "md", "lines_or_pages": 123},
+    {"path": "docs/DEPENDENCY-AUDIT.md", "kind": "md", "lines_or_pages": 31},
+    {"path": "docs/AI-USAGE.md", "kind": "md", "lines_or_pages": 10},
+    {"path": "map/README.md", "kind": "readme", "lines_or_pages": 52},
+    {"path": "ui-kit/README.md", "kind": "readme", "lines_or_pages": 47},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 18}
+  ],
+  "outside_links": [
+    {"file": "docs/COMPONENTS.md", "line": 133, "target_kind": "web"},
+    {"file": "map/README.md", "line": 183, "target_kind": "web"},
+    {"file": "ui-kit/README.md", "line": 222, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": ".", "names": ["NEXT_PUBLIC_SUPABASE_URL (required, lib/supabase/server.ts:7,19)", "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (required, proxy.ts:7)", "SUPABASE_SERVICE_ROLE_KEY (required for server ops, lib/supabase/server.ts:19)", "NEXT_PUBLIC_TILE_URL (default, lib/map-layers.ts:129)", "NEXT_PUBLIC_TILE_ATTRIBUTION (default)", "MAGMA_BASE_URL (default, lib/magma-sync-core.ts:72)", "MAGMA_APP_ID, MAGMA_SECRET_KEY (optional, sync disabled without, lib/magma-sync-core.ts:73-74)", "MAGMA_BEARER_TOKEN (optional)", "MAGMA_SYNC_INTERVAL_MIN, MAGMA_MIN_REQUEST_GAP_SEC, MAGMA_LOGIN_MIN_INTERVAL_MIN, EXPIRE_AFTER_HOUR, CHECK_AREA_RADIUS_M, SNAPSHOT_RETENTION_DAY, MAGMA_ACTIVE_EVENT_DAYS (defaults, lib/magma-sync-core.ts:81-87)", "CRON_SECRET (optional, app/api/magma/sync/route.ts:9)"], "template": ".env.example"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["lib/magma-sync-core.ts:16 DEFAULT_MAGMA_BASE_URL https://vsi.esdm.go.id/data", "lib/magma-sync-core.ts:340 login fetch", "lib/magma-sync-core.ts:409 data fetch", "app/api/magma/location, app/api/magma/wms routes"]},
+  "direct_runtime_deps": {"count": 15, "manifests": ["package.json dependencies: @base-ui/react, @supabase/ssr, @supabase/supabase-js, cn, idb, leaflet, lucide-react, motion, next, pdf-lib, server-only, shadcn, sharp, tw-animate-css, zod"]},
+  "component_list": {"path": "docs/COMPONENTS.md:55-77", "entries_complete": 15, "coverage_pct": 100, "fields_present": ["name", "version", "source (URL)", "licence"]},
+  "documented_commands": [
+    {"doc": "README.md:43-44", "command_or_path": "npm install; npm run dev", "matches_source": true, "evidence": "package.json:9 dev script"},
+    {"doc": "README.md:50", "command_or_path": "npm run build", "matches_source": true, "evidence": "package.json:10"},
+    {"doc": "README.md:38", "command_or_path": ".env.example", "matches_source": true, "evidence": "file exists"},
+    {"doc": "README.md:14-19", "command_or_path": "app/ components/ lib/ supabase/migrations/ scripts/ public/", "matches_source": true, "evidence": "ls"},
+    {"doc": "docs/DOKUMENTASI-BEGINNER.md:36", "command_or_path": "copy .env.example .env.local", "matches_source": true, "evidence": ".env.example exists"},
+    {"doc": "docs/DOKUMENTASI-BEGINNER.md:66-67", "command_or_path": "npm run seed:admin / seed:responder -- --email --name --password", "matches_source": true, "evidence": "package.json:13-14; scripts/seed-admin/index.mjs:28-50 parses --email --name --password"},
+    {"doc": "docs/DOKUMENTASI-BEGINNER.md:133-138", "command_or_path": "npm run dev/build/seed:admin/seed:responder/sync:magma/ingest", "matches_source": true, "evidence": "package.json:9-21"},
+    {"doc": "docs/DOKUMENTASI-BEGINNER.md:161-165", "command_or_path": ".env.example, supabase/migrations/, scripts/, docs/COMPONENTS.md, docs/AI-USAGE.md", "matches_source": true, "evidence": "ls"},
+    {"doc": "map/README.md:171", "command_or_path": "npm.cmd run build:ui", "matches_source": true, "evidence": "package.json:7"},
+    {"doc": "ui-kit/README.md:260-262", "command_or_path": "npm.cmd ci --ignore-scripts; npm.cmd run build:ui; npm.cmd run check:ui", "matches_source": true, "evidence": "package.json:7-8; package-lock.json exists"},
+    {"doc": "ui-kit/README.md:226-254", "command_or_path": "components/ui, lib/utils.ts, LICENSE, render.tsx, runtime.js, theme.css, mingabridge.css, workspace.js/css, overrides.css", "matches_source": true, "evidence": "ls ui-kit"},
+    {"doc": "ui-kit/README.md:265 / map/README.md:170", "command_or_path": "index.html", "matches_source": true, "evidence": "generated build output: ui-kit/build.mjs:43,56 writes index.html"}
+  ],
+  "claims_checked": [
+    {"doc": "docs/COMPONENTS.md:57-77", "kind": "version", "claim": "15 runtime deps with versions", "matches_source": true, "evidence": "each version satisfies package.json:60-74 range"},
+    {"doc": "docs/COMPONENTS.md:58-59,70-73", "kind": "other", "claim": "react, react-dom, radix-ui, cva, clsx, tailwind-merge are in devDependencies", "matches_source": true, "evidence": "package.json:41-57"},
+    {"doc": "docs/COMPONENTS.md:85-94", "kind": "version", "claim": "devDependency versions", "matches_source": true, "evidence": "satisfy package.json:42-57 ranges (radix-ui 1.8.4 vs ^1.4.3, tailwind-merge 3.7.3 vs ^3.6.0 compatible)"},
+    {"doc": "docs/COMPONENTS.md:102", "kind": "version", "claim": "Node.js 22.13.0", "matches_source": true, "evidence": "no engines field in package.json; nothing contradicts"},
+    {"doc": "docs/DOKUMENTASI-BEGINNER.md:47", "kind": "port", "claim": "localhost:3000", "matches_source": true, "evidence": "package.json:9 'next dev' default port 3000"},
+    {"doc": "README.md:57; docs/COMPONENTS.md:106", "kind": "platform", "claim": "Vercel", "matches_source": true, "evidence": "vercel.json {framework: nextjs}"},
+    {"doc": "README.md:12-20", "kind": "structure", "claim": "structure map incl. index.html", "matches_source": true, "evidence": "all dirs exist; index.html is build output of ui-kit/build.mjs:43,56 (generated)"},
+    {"doc": "docs/COMPONENTS.md:116", "kind": "count", "claim": "19 UI Stacks components", "matches_source": true, "evidence": "18 files in components/uistacks + components/ui/approval-request.tsx"},
+    {"doc": "docs/COMPONENTS.md:133,136", "kind": "structure", "claim": "lib/magma-sync-core.ts, app/api/magma/location/route.ts, app/api/magma/wms/route.ts, app/api/terrain/[z]/[x]/[y]/route.ts", "matches_source": true, "evidence": "ls"},
+    {"doc": "docs/COMPONENTS.md:134-138", "kind": "other", "claim": "OSM/OpenTopoMap/Esri tiles in lib/map-layers.ts; Open-Meteo + Terrarium in lib/landslide-impact.ts", "matches_source": true, "evidence": "lib/map-layers.ts:55-129; lib/landslide-impact.ts:165,232"},
+    {"doc": "docs/DOKUMENTASI-BEGINNER.md:53-55,100-116", "kind": "endpoint", "claim": "page routes /peta /kerentanan /data-resmi /relawan/* /koordinator/* /lapor", "matches_source": true, "evidence": "app/**/page.tsx list; /desa exists only as /desa/[id] (prefix, not counted)"},
+    {"doc": "docs/DEPENDENCY-AUDIT.md:14", "kind": "other", "claim": "npm audit --omit=dev 0 findings", "matches_source": true, "evidence": "result claim; counts as D9 result"},
+    {"doc": "map/README.md:212-213", "kind": "status", "claim": "MAGMA hazard geometry not connected in prototype estimated mode", "matches_source": true, "evidence": "scoped to the reference prototype map/engine.js (no MAGMA refs); not a claim about the Next app"}
+  ],
+  "unfinished": [
+    {"doc": "docs/DOKUMENTASI-BEGINNER.md:166", "kind": "broken-link", "text": "`docs/GUIDEBOOK-COMPLIANCE.md` listed as reference; file not in source (gitignored, .gitignore lists /docs/GUIDEBOOK-COMPLIANCE.md)"},
+    {"doc": "docs/COMPONENTS.md:153", "kind": "broken-link", "text": "`docs/DEMO-REPLAY-SADANG-MEKAR.md` referenced; not in source (gitignored)"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-3 name LokaAkses, problem (konektivitas wilayah, koordinasi respons bencana), features (peta publik, laporan relawan, verifikasi koordinator); docs/DOKUMENTASI-BEGINNER.md:3"},
+    "D2": {"result": "no", "evidence": "Single runtime part: docs/DOKUMENTASI-BEGINNER.md:23-24 Node.js + npm + Supabase project; :27-31 npm install; :44 npm run dev; README.md:43-50 install/dev/build. Supabase is a hosted service (migrations folder named README.md:53)"},
+    "D3": {"result": "no", "evidence": "Required vars NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, SUPABASE_SERVICE_ROLE_KEY all in README.md:26-36 table and .env.example:1-4; README.md:38 points to .env.example. Other vars have defaults or are optional"},
+    "D4": {"result": "no", "evidence": "docs/COMPONENTS.md:129,133 lists MAGMA v2 endpoints used (login stakeholder, volcano, ground-movement, earthquake, geohazard), server-side only, token reuse, sync in lib/magma-sync-core.ts and location/WMS proxies; README.md:33-36 MAGMA env vars"},
+    "D5": {"result": "no", "evidence": "README.md:5-10 stack (Next.js, Supabase Auth/Postgres/PostGIS/Storage, Leaflet, PWA); README.md:14-18 app/API routes, lib MAGMA integration; docs/COMPONENTS.md:129 all external API calls server-side via app/api and lib; README.md:57 Vercel hosting"},
+    "D6": {"result": "no", "evidence": "docs/COMPONENTS.md:55-77 name/version/source URL/licence for all 15 direct runtime deps of package.json:59-75 (15/15 = 100%)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All documented commands/paths exist (package.json scripts 7-21, .env.example, scripts/seed-admin args, supabase/migrations, docs files); index.html is build output of ui-kit/build.mjs:43,56"},
+    "D9": {"result": "no", "evidence": "docs/DEPENDENCY-AUDIT.md:14-28 npm audit --omit=dev result table, 0 vulnerabilities"},
+    "D10": {"result": "no", "evidence": "Checked component versions (all within ranges), Node version (no engines), port 3000 (next dev default), Vercel (vercel.json), structure map README.md:12-20, component count 19 (COMPONENTS.md:116), file paths in COMPONENTS.md, page routes in BEGINNER doc: no contradiction found"},
+    "D11": {"result": "yes", "evidence": "docs/DOKUMENTASI-BEGINNER.md:166 references `docs/GUIDEBOOK-COMPLIANCE.md` and docs/COMPONENTS.md:153 references `docs/DEMO-REPLAY-SADANG-MEKAR.md`; neither file is in the source (ls fails; both listed in .gitignore)"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "Only diagram is docs/DOKUMENTASI-BEGINNER.md:9-17, a user-role flow (Pengunjung -> Relawan -> Koordinator), not components/architecture; no diagram images referenced"},
+    "Q2": {"result": "no", "evidence": "No method/path table for own app/api routes, no OpenAPI file; COMPONENTS.md:133 lists MAGMA endpoints (not own)"},
+    "Q3": {"result": "yes", "evidence": "README.md:55-57 platform Vercel, runtime vars set in Project Settings -> Environment Variables; README.md:26-36 variable list; README.md:47-51 npm run build; vercel.json"},
+    "Q4": {"result": "yes", "evidence": "docs/DOKUMENTASI-BEGINNER.md:72-116 step-by-step flows: visitor map (5), report creation (6), ruas inspection (6), coordinator verification/priorities/sitrep/accounts/audit (7)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "Structure map README.md:12-20 (what each folder does); developer note ui-kit/README.md:257-263 how to rebuild and run the check (npm run check:ui -> ui-kit/check.mjs jsdom assertions); README.md:53 migrations and npm scripts. Borderline: check:ui covers the prototype, app tests (test:logic) not documented"},
+    "Q7": {"result": "yes", "evidence": "docs/DOKUMENTASI-BEGINNER.md:140-156 troubleshooting: 4 concrete issues with fixes; map/README.md:200-219 Limits"}
+  },
+  "unlisted": [
+    "docs/DOKUMENTASI-BEGINNER.md:53,79 mentions /desa page; only /desa/[id] exists (minor, prefix)",
+    "docs/DOKUMENTASI-BEGINNER.md:70 states a password was shared in an earlier repo version (history not reviewed)",
+    "app tests (npm run test:logic, tests/logic.test.ts) not documented",
+    "docs/AI-USAGE.md present (D7 held)"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "AGENTS.md at repo root is an AI-assistant file: ignored",
+    "map/README.md and ui-kit/README.md describe the reference prototype (README.md:20); index.html is generated by ui-kit/build.mjs",
+    "Implementasi facts used only as a parts map",
+    "Score: M=1 (D11), P=4 (Q3,Q4,Q6,Q7) -> 5+4-1 = 8"
+  ]
+}

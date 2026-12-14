@@ -1,0 +1,80 @@
+{
+  "team": "Sarmintong", "folder": "27_dexpie__sambungdesa", "row_original": 27, "live_row": 26,
+  "commit": "0c1eaa8 2026-12-13 16:49:31 +0700",
+  "parts": [
+    {"path": "/ (server.mjs, magma*.mjs, posko-store.mjs, api/handler.mjs for Vercel)", "stack": "Node.js (no framework, node:http)", "role": "fullstack", "runtime": true},
+    {"path": "public/ (static ES modules served by server.mjs / Vercel)", "stack": "HTML/CSS/JS", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 84},
+    {"path": "docs/MAGMA.md", "kind": "md", "lines_or_pages": 67},
+    {"path": "docs/VERCEL.md", "kind": "md", "lines_or_pages": 21},
+    {"path": "docs/tests.txt", "kind": "txt", "lines_or_pages": 47},
+    {"path": "docs/npm-audit-online.json", "kind": "other", "lines_or_pages": 22},
+    {"path": "docs/npm-audit-offline.json", "kind": "other", "lines_or_pages": 22},
+    {"path": "docs/vercel.sql, docs/vercel-magma.sql", "kind": "other", "lines_or_pages": 0}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 9, "target_kind": "web"},
+    {"file": "README.md", "line": 39, "target_kind": "web"},
+    {"file": "docs/MAGMA.md", "line": 23, "target_kind": "web"},
+    {"file": "docs/MAGMA.md", "line": 40, "target_kind": "web"},
+    {"file": "docs/MAGMA.md", "line": 67, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "/ local server", "names": ["MAGMA_ENABLED", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_VOLCANO_CODE", "PORT (default 4173, server.mjs:678)"], "template": ".env.example"},
+    {"part": "/ Vercel handler", "names": ["SD_STAFF_KEY", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "MAGMA_*", "VERCEL (platform-set)"], "template": "docs/VERCEL.md:7-12"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["magma.mjs:7 origin vsi.esdm.go.id", "magma.mjs:228 /data/api/login/stakeholder", "magma-public.mjs:340 /data/api/public/cap/feed"]},
+  "direct_runtime_deps": {"count": 5, "manifests": ["package.json dependencies: @fontsource-variable/plus-jakarta-sans 5.3.1, leaflet 1.9.4, lucide-static 0.468.0, qrcode-generator 2.0.4, three 0.187.0"]},
+  "component_list": {"path": "docs/MAGMA.md:35-51", "entries_complete": 5, "coverage_pct": 100, "fields_present": ["name", "version", "source", "licence"]},
+  "documented_commands": [
+    {"doc": "README.md:66", "command_or_path": "npm ci", "matches_source": true, "evidence": "package-lock.json exists"},
+    {"doc": "README.md:67", "command_or_path": "npm start", "matches_source": true, "evidence": "package.json scripts.start = node server.mjs"},
+    {"doc": "README.md:77", "command_or_path": "npm test", "matches_source": true, "evidence": "scripts.test = node --test; tests/ has 8 files"},
+    {"doc": "README.md:78", "command_or_path": "npm run build", "matches_source": true, "evidence": "scripts.build = node scripts/build.mjs (exists)"},
+    {"doc": "README.md:83, docs/MAGMA.md:12", "command_or_path": "node --env-file=.env server.mjs; .env.example", "matches_source": true, "evidence": "server.mjs and .env.example exist"},
+    {"doc": "docs/MAGMA.md:15", "command_or_path": "node --env-file=.env dist/server.mjs", "matches_source": true, "evidence": "scripts/build.mjs copies server.mjs into dist/"},
+    {"doc": "docs/MAGMA.md:9", "command_or_path": "MAGMA_APP_ID, MAGMA_SECRET_KEY, MAGMA_VOLCANO_CODE, MAGMA_ENABLED", "matches_source": true, "evidence": "magma.mjs:605-620, .env.example"},
+    {"doc": "docs/VERCEL.md:3, docs/MAGMA.md:19", "command_or_path": "docs/vercel.sql, docs/vercel-magma.sql", "matches_source": true, "evidence": "ls docs/"},
+    {"doc": "docs/VERCEL.md:7-9", "command_or_path": "SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, SD_STAFF_KEY", "matches_source": true, "evidence": "api/handler.mjs:23-24,38"},
+    {"doc": "docs/VERCEL.md:5", "command_or_path": "vercel.json", "matches_source": true, "evidence": "vercel.json exists"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:61", "kind": "version", "claim": "tested with Node.js 24.11.1", "matches_source": true, "evidence": "package.json engines node >=20"},
+    {"doc": "README.md:70", "kind": "port", "claim": "http://127.0.0.1:4173", "matches_source": true, "evidence": "server.mjs:678 PORT ?? 4173, listen 127.0.0.1"},
+    {"doc": "docs/MAGMA.md:40-48", "kind": "version", "claim": "leaflet 1.9.4, three 0.187.0, qrcode-generator 2.0.4, fontsource 5.3.1, lucide 0.468.0", "matches_source": true, "evidence": "package.json dependencies exact pins"},
+    {"doc": "docs/MAGMA.md:7,30,32", "kind": "endpoint", "claim": "GET /api/magma/volcano, POST /api/magma/confirm-training", "matches_source": true, "evidence": "server.mjs:275, server.mjs:448"},
+    {"doc": "docs/MAGMA.md:23", "kind": "other", "claim": "MAGMA endpoints used by backend", "matches_source": true, "evidence": "magma.mjs:228,273,402,431-433,489; magma-public.mjs:146,149,340,377"},
+    {"doc": "README.md:55, docs/VERCEL.md:5, docs/MAGMA.md:17", "kind": "platform", "claim": "Vercel + Supabase", "matches_source": true, "evidence": "vercel.json, api/handler.mjs:46 Supabase REST"},
+    {"doc": "docs/MAGMA.md:32", "kind": "structure", "claim": "posko simulation state persisted at ~/.sambungdesa-posko.json", "matches_source": false, "evidence": "server.mjs:679 stateFile = join(homedir(), '.sambungdesa-magma', 'sim-state.json'); grep finds .sambungdesa-posko nowhere in code"},
+    {"doc": "docs/MAGMA.md:33", "kind": "status", "claim": "no role authentication; no online demo built at this stage", "matches_source": false, "evidence": "server.mjs:184-188 hosted mode staff Bearer auth (SD_STAFF_KEY, api/handler.mjs:38); vercel.json deploy config; contradicts README.md:31 (online version asks staff code) and docs/VERCEL.md:5-16"},
+    {"doc": "docs/tests.txt", "kind": "count", "claim": "tests 35 pass", "matches_source": true, "evidence": "test output, not a prose claim; not contradicted"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name, :11-15 problem, :27-35 features"},
+    "D2": {"result": "no", "evidence": "README.md:61-72 Git/Node/npm named, npm ci + npm start; frontend served by same server"},
+    "D3": {"result": "no", "evidence": "MAGMA_* in .env.example + README.md:83/docs/MAGMA.md:9; SD_STAFF_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY in docs/VERCEL.md:7-12; PORT has default"},
+    "D4": {"result": "no", "evidence": "README.md:37-45 and docs/MAGMA.md:23-25 list public and V2 endpoints, backend login/token reuse"},
+    "D5": {"result": "no", "evidence": "README.md:47-55 stack table; README.md:43 server proxies MAGMA; docs/VERCEL.md:3 Supabase storage via server"},
+    "D6": {"result": "no", "evidence": "docs/MAGMA.md:40-48: 5/5 direct runtime deps with name, version, source, licence (100%)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "all commands, scripts, files and env vars exist (see documented_commands)"},
+    "D9": {"result": "no", "evidence": "docs/MAGMA.md:53 npm audit --omit=dev result attached docs/npm-audit-online.json (0 vulnerabilities)"},
+    "D10": {"result": "yes", "evidence": "docs/MAGMA.md:32 says state at ~/.sambungdesa-posko.json but server.mjs:679 uses ~/.sambungdesa-magma/sim-state.json; docs/MAGMA.md:33 says no role authentication and no online demo, contradicted by server.mjs:184-188 staff Bearer auth, README.md:31 and docs/VERCEL.md:5-16"},
+    "D11": {"result": "no", "evidence": "no placeholders/TODO; relative links README.md:9,83-84, docs/MAGMA.md:46-48,53 all resolve"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "no diagram image or Mermaid/ASCII diagram in README.md or docs/"},
+    "Q2": {"result": "no", "evidence": "only 2 of ~30 own routes mentioned in prose (docs/MAGMA.md:30,32); no endpoint reference/table/OpenAPI. Borderline."},
+    "Q3": {"result": "yes", "evidence": "docs/VERCEL.md:3-14: Supabase SQL setup, Vercel preset Other + vercel.json, production env vars listed"},
+    "Q4": {"result": "yes", "evidence": "README.md:21-23 step-by-step bulletin confirmation flow; README.md:31-33 per-role flows (posko, coordinator QR, warga search + copy); README.md:39 MAGMA report flow; docs/VERCEL.md:16 QR sharing steps"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "no folder/file map in any doc"},
+    "Q7": {"result": "yes", "evidence": "docs/MAGMA.md:28-33 'Tampilan dan batas' (max two reports, 5-min cache, no upload/notifications); docs/MAGMA.md:26 stale .lock troubleshooting; docs/MAGMA.md:19 concurrent ledger update fails safely, retry after seconds"}
+  },
+  "unlisted": [],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": ["Outside links are references (GitHub repo, MAGMA portal, Postman API docs, licence pages, HuggingFace/PyPI for video tools); team docs themselves are in-repo.", "Implementasi facts used only as a map of parts."]
+}

@@ -1,0 +1,102 @@
+{
+  "team": "last game",
+  "folder": "84_NjieNjie__gema-siaga",
+  "row_original": 84,
+  "live_row": 83,
+  "commit": "6149160 2026-12-13 23:45:03 +0700",
+  "parts": [
+    {"path": "server/", "stack": "Node.js + Express 5", "role": "backend", "runtime": true},
+    {"path": "worker/", "stack": "Cloudflare Worker (esbuild bundle, scripts/build-cf-output.mjs)", "role": "backend", "runtime": true},
+    {"path": "client/", "stack": "Vite + vanilla JS + Leaflet", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 146},
+    {"path": "docs/DOKUMENTASI_APLIKASI.md", "kind": "md", "lines_or_pages": 70},
+    {"path": "docs/COMPONENTS_AND_LICENSES.md", "kind": "md", "lines_or_pages": 51},
+    {"path": "docs/SECURITY_AUDIT.md", "kind": "md", "lines_or_pages": 88},
+    {"path": "docs/DEMO_GUIDE.md", "kind": "md", "lines_or_pages": 31},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 24}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 4, "target_kind": "web"},
+    {"file": "README.md", "line": 5, "target_kind": "web"},
+    {"file": "docs/DEMO_GUIDE.md", "line": 4, "target_kind": "web"},
+    {"file": "docs/DEMO_GUIDE.md", "line": 7, "target_kind": "web"},
+    {"file": "docs/DOKUMENTASI_APLIKASI.md", "line": 5, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "server/", "names": ["MAGMA_APP_ID", "MAGMA_SECRET_KEY", "DATA_MODE", "PORT", "CACHE_DIR", "MAGMA_ACCESS_TOKEN", "MAGMA_TOKEN_EXPIRES_AT", "GOOGLE_CLIENT_ID", "SESSION_SECRET", "MAGMA_TIMEOUT_MS (default 6500)", "OSRM_BASE_URL (default)", "OPENROUTER_API_KEY/LLM_API_KEY/LLM_API_URL/LLM_MODEL (optional, chat falls back)"], "template": ".env.example (server/config.js:27-47)"},
+    {"part": "worker/", "names": ["MAGMA_KV (binding)", "AI (binding)", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "SESSION_SECRET", "GOOGLE_CLIENT_ID", "OPENROUTER_API_KEY (optional)", "build-time CLOUDFLARE_KV_ID (default), CLOUDFLARE_ACCOUNT_ID (optional)"], "template": ".env.example + scripts/build-cf-output.mjs:19-50 generates bindings; README.md:136 says set MAGMA_APP_ID/MAGMA_SECRET_KEY as Worker Secret"},
+    {"part": "client/", "names": [], "template": "none needed (vite.config.js proxy to localhost:3000)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["server/magmaClient.js:463-664 (/api/v2/earthquake-tsunami, volcano, ground-movement, press-release, area/provinces, public geohazard, cap/feed)", "worker/magmaKvGateway.js:609"]},
+  "direct_runtime_deps": {"count": 7, "manifests": ["package.json dependencies: @fontsource/ibm-plex-mono, @fontsource/public-sans, @fontsource/source-serif-4, compression, express, leaflet, lucide"]},
+  "component_list": {"path": "docs/COMPONENTS_AND_LICENSES.md:11-20", "entries_complete": 7, "coverage_pct": 100, "fields_present": ["name", "version", "source (URL)", "licence"]},
+  "documented_commands": [
+    {"doc": "README.md:98", "command_or_path": "npm install", "matches_source": true, "evidence": "package.json present"},
+    {"doc": "README.md:101", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": ".env.example exists"},
+    {"doc": "README.md:102", "command_or_path": "MAGMA_APP_ID, MAGMA_SECRET_KEY, DATA_MODE", "matches_source": true, "evidence": "server/config.js:28,39,40"},
+    {"doc": "README.md:105", "command_or_path": "npm run magma:check", "matches_source": true, "evidence": "package.json script magma:check -> scripts/magma-check.mjs exists; --login handled at scripts/magma-check.mjs:10"},
+    {"doc": "README.md:108", "command_or_path": "npm run build", "matches_source": true, "evidence": "package.json script build"},
+    {"doc": "README.md:111", "command_or_path": "npm start", "matches_source": true, "evidence": "package.json script start -> server/index.js exists"},
+    {"doc": "README.md:119", "command_or_path": "npm test", "matches_source": true, "evidence": "package.json script test, tests/*.test.mjs exist"},
+    {"doc": "README.md:122-123", "command_or_path": "npm run build:worker / npm run build:cf", "matches_source": true, "evidence": "package.json scripts; esbuild in package-lock (0.25.12, via vite); scripts/build-cf-output.mjs exists"},
+    {"doc": "README.md:126", "command_or_path": "npm audit", "matches_source": true, "evidence": "package-lock.json exists"},
+    {"doc": "README.md:18-24", "command_or_path": "docs/*.md, .env.example, Dockerfile, render.yaml", "matches_source": true, "evidence": "ls: all present"},
+    {"doc": "README.md:38,58", "command_or_path": "server/magmaClient.js, server/chatAssistant.js, client/src/chatWidget.js", "matches_source": true, "evidence": "ls server client/src"},
+    {"doc": "docs/DOKUMENTASI_APLIKASI.md:24-30,70", "command_or_path": "server/app.js, impactEngine.js, sanitizer.js, magmaClient.js, worker/index.js, worker/magmaKvGateway.js", "matches_source": true, "evidence": "ls server worker"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:80-81", "kind": "version", "claim": "Express 5.3.0, Compression 1.8.2, Vite 6.4.6, Leaflet 1.9.4, Lucide 0.511.0", "matches_source": true, "evidence": "package.json ranges + package-lock.json versions identical"},
+    {"doc": "docs/COMPONENTS_AND_LICENSES.md:13-28", "kind": "version", "claim": "component versions and licences", "matches_source": true, "evidence": "package-lock.json: all 8 versions/licences match"},
+    {"doc": "README.md:90", "kind": "version", "claim": "Node.js >= 20", "matches_source": true, "evidence": "package.json engines node >=20.0.0; Dockerfile node:22-alpine"},
+    {"doc": "README.md:114", "kind": "port", "claim": "localhost:3000", "matches_source": true, "evidence": "server/config.js:30 PORT default 3000; Dockerfile EXPOSE 3000"},
+    {"doc": "README.md:139", "kind": "endpoint", "claim": "/api/earthquakes, /api/location/assess, /api/multihazard, /api/provinces, /api/ground-movement, /api/wms", "matches_source": true, "evidence": "server/app.js:469,547,617,627,636,648"},
+    {"doc": "docs/DOKUMENTASI_APLIKASI.md:55", "kind": "endpoint", "claim": "POST /api/chat", "matches_source": true, "evidence": "server/app.js:411"},
+    {"doc": "docs/DOKUMENTASI_APLIKASI.md:25", "kind": "count", "claim": "rate limiter 120 req/min API, 30 req/min assess", "matches_source": true, "evidence": "server/app.js:169,174"},
+    {"doc": "README.md:43 / docs/SECURITY_AUDIT.md:16-17", "kind": "count", "claim": "login 1x/hour, outbound budget 40 req/min", "matches_source": true, "evidence": "server/magmaClient.js:30-31"},
+    {"doc": "README.md:45 / docs/DOKUMENTASI_APLIKASI.md:51", "kind": "count", "claim": "7 official WMS layers", "matches_source": true, "evidence": "server/constants.js:11-16 six fixed layers + prakiraan_{tahun}_{bulan} = 7"},
+    {"doc": "README.md:83, README.md:118", "kind": "count", "claim": "28 tests (28 pengujian unit / Menjalankan 28 uji otomatis)", "matches_source": false, "evidence": "tests/*.test.mjs define 35 test() cases (grep test( = 35: sanitizer 7, server 5, impactEngine 6, magmaClient 5, chatAndRouting 5, authAndUx 4, worker 2, securityPentest 1); docs/DEMO_GUIDE.md:31 itself says 35/35"},
+    {"doc": "README.md:83 vs docs/DEMO_GUIDE.md:31", "kind": "other", "claim": "two team docs give different test counts (28 vs 35/35)", "matches_source": false, "evidence": "README.md:83,118 '28'; docs/DEMO_GUIDE.md:31 '35/35'"},
+    {"doc": "docs/DOKUMENTASI_APLIKASI.md:28", "kind": "count", "claim": "18 TES pesisir", "matches_source": false, "evidence": "server/impactEngine.js:12 COASTAL_SAFE_ZONES has 19 entries (id: 'tes...'); small difference, not needed for the D10 decision"},
+    {"doc": "README.md:70", "kind": "other", "claim": "MAGMA GET /api/v2/earthquake-tsunami .../latest used", "matches_source": false, "evidence": "no call to earthquake-tsunami/latest in server/ or worker/ (grep); only list, /:id and /filter at server/magmaClient.js:463-515; minor, not needed for the decision"},
+    {"doc": "docs/DEMO_GUIDE.md:16", "kind": "count", "claim": "45 coastal areas", "matches_source": true, "evidence": "server/impactEngine.js:34 QUICK_COASTAL_PRESETS 45 entries"},
+    {"doc": "docs/DEMO_GUIDE.md:19", "kind": "count", "claim": "69 volcanoes", "matches_source": true, "evidence": "client/src/volcanoCoords.js:2 header says 69 (not counted entry by entry)"},
+    {"doc": "README.md:133-136, docs/DOKUMENTASI_APLIKASI.md:70", "kind": "platform", "claim": "live on Cloudflare Workers + KV; Docker/Render alternative", "matches_source": true, "evidence": "scripts/build-cf-output.mjs (workersDev true, MAGMA_KV), render.yaml, Dockerfile; docs consistent"},
+    {"doc": "docs/DOKUMENTASI_APLIKASI.md:20-41", "kind": "structure", "claim": "architecture file names", "matches_source": true, "evidence": "server/app.js, impactEngine.js, sanitizer.js, magmaClient.js exist"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name, README.md:28-32 problems, README.md:36-61 main features"},
+    "D2": {"result": "no", "evidence": "README.md:89-111 Node.js >=20, npm install, npm run build, npm start (server+client); README.md:121-123 npm run build:worker / build:cf for the Worker part; DOKUMENTASI_APLIKASI.md:70"},
+    "D3": {"result": "no", "evidence": "Required vars (server/config.js:27-47, build-cf-output.mjs:19-50) all in .env.example:3-24, pointed to at README.md:23,101-102; README.md:136 tells to set MAGMA_APP_ID/MAGMA_SECRET_KEY as Worker Secret. Unlisted vars (MAGMA_TIMEOUT_MS, OSRM_BASE_URL, LLM_*, OPENROUTER_API_KEY, CLOUDFLARE_KV_ID) have defaults or are optional"},
+    "D4": {"result": "no", "evidence": "README.md:65-74 MAGMA endpoint table with roles; README.md:39-43 server-side login/token cache flow; DOKUMENTASI_APLIKASI.md:30-39"},
+    "D5": {"result": "no", "evidence": "README.md:78-83 stack; DOKUMENTASI_APLIKASI.md:18-41 browser -> Express -> MAGMA/OSRM; README.md:133-136 hosting"},
+    "D6": {"result": "no", "evidence": "docs/COMPONENTS_AND_LICENSES.md:11-20: 7/7 direct runtime deps with name, version, source URL, licence (100%)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "all documented commands/scripts/files exist (see documented_commands)"},
+    "D9": {"result": "no", "evidence": "docs/SECURITY_AUDIT.md:31-40 npm audit: found 0 vulnerabilities"},
+    "D10": {"result": "yes", "evidence": "README.md:83 and README.md:118 state 28 tests; tests/*.test.mjs define 35 test() cases (e.g. tests/server.test.mjs:95, tests/impactEngine.test.mjs:85, tests/chatAndRouting.test.mjs:22-169 not in the 28 list), and docs/DEMO_GUIDE.md:31 says 35/35. Also minor: DOKUMENTASI_APLIKASI.md:28 '18 TES' vs 19 in server/impactEngine.js:12; README.md:70 earthquake '.../latest' never called"},
+    "D11": {"result": "no", "evidence": "no placeholders/TODO in README.md or docs/*.md; all relative links (docs/*.md, .env.example, Dockerfile, render.yaml) exist"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "docs/DOKUMENTASI_APLIKASI.md:20-41 ASCII diagram: Browser -> Express server (rate limiter, impact engine, sanitizer, MAGMA gateway) -> vsi.esdm.go.id login/v2/public + OSRM, with arrows"},
+    "Q2": {"result": "no", "evidence": "own endpoints only named in passing (README.md:139, DOKUMENTASI_APLIKASI.md:55 POST /api/chat); no method+path table with parameters or example response, no OpenAPI"},
+    "Q3": {"result": "yes", "evidence": "README.md:131-136 platform (Cloudflare Workers + KV; Docker/Render/Railway/VPS via Dockerfile, render.yaml), production env vars MAGMA_APP_ID/MAGMA_SECRET_KEY as Worker Secret; README.md:121-123 + DOKUMENTASI_APLIKASI.md:70 build command npm run build:cf (cf deploy --prebuilt); render.yaml buildCommand/startCommand. Borderline: no explicit docker build/run commands"},
+    "Q4": {"result": "yes", "evidence": "docs/DEMO_GUIDE.md:13-31 6-step demo flow with user actions (e.g. :22 click Cek Lokasi, choose coastal area or GPS, route + Google Maps button; :25 filters; :28 asking the assistant); docs/DOKUMENTASI_APLIKASI.md:45-61 user flow for 6 features. Borderline: prose, no screenshots in docs"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "no folder/file map; file names only mentioned per feature; npm test command exists (README.md:116-119) but no structure map"},
+    "Q7": {"result": "no", "evidence": "no limitations/troubleshooting section; DOKUMENTASI_APLIKASI.md:68 describes auto fallback on TCP timeout (feature behaviour), README.md:104 diagnostic command; not 2 concrete known issues with fixes"}
+  },
+  "unlisted": [
+    "scripts/build-cf-output.mjs:19 CLOUDFLARE_KV_ID defaults to the team's own KV namespace id and is not documented; a third party deploying the Worker must know to override it",
+    "README.md:95 'cd gema-siaga' without a clone command (folder name only)",
+    "docs/DEMO_GUIDE.md:9 interactive demo guide with screenshots lives at /demo/ (client/public/demo/index.html in repo) but docs point to the web URL"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "Implementasi facts read only as a map of parts (worker runs the live app).",
+    "docs/SECURITY_AUDIT.md:48-78 is a pasted npm test output listing 28 tests dated 13 Dec; README.md current guide still states 28.",
+    "Score = 5 + min(3,5) - 1 = 7"
+  ]
+}

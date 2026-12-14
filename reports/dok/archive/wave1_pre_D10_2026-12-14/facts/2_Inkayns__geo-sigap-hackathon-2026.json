@@ -1,0 +1,75 @@
+{
+  "team": "GEO-SIGAP AI",
+  "folder": "2_Inkayns__geo-sigap-hackathon-2026",
+  "row_original": 2,
+  "live_row": 2,
+  "commit": "22789cd 2026-12-13 10:30:36 +0700",
+  "parts": [
+    {"path": "web/", "stack": "PHP Laravel 13 + Blade + MySQL", "role": "fullstack", "runtime": true},
+    {"path": "apk/source/", "stack": "Kotlin Android (Jetpack Compose), prebuilt apk/GEO-SIGAP.apk", "role": "mobile", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 147},
+    {"path": "SECURITY.md", "kind": "md", "lines_or_pages": 7},
+    {"path": "apk/README.md", "kind": "readme", "lines_or_pages": 4},
+    {"path": "Proposal Geo Sigap Ai/Laporan_GEO_SIGAP_AI_MAGMA_API_HACK_2026.pdf", "kind": "pdf", "lines_or_pages": 37},
+    {"path": "docs/preview-home.jpg", "kind": "image", "lines_or_pages": 1},
+    {"path": "web/README.md", "kind": "other", "lines_or_pages": 58},
+    {"path": "web/CLAUDE.md, web/AGENTS.md", "kind": "other", "lines_or_pages": 94}
+  ],
+  "doc_files_note": "web/README.md is the unchanged Laravel skeleton README; web/CLAUDE.md and web/AGENTS.md are Laravel Boost default agent guidelines. Neither is the team's own documentation. PDF read as text (pdftotext); page numbers below are PDF page numbers.",
+  "outside_links": [
+    {"file": "README.md", "line": 10, "target_kind": "web"},
+    {"file": "Proposal Geo Sigap Ai/Laporan_GEO_SIGAP_AI_MAGMA_API_HACK_2026.pdf", "line": 1, "target_kind": "web"}
+  ],
+  "outside_links_note": "Only the live demo (geosigap.web.id), shield badges and the GitHub repo URL; no outside documentation. Not opened.",
+  "env_vars_used": {"per_part": [
+    {"part": "web/", "names": ["APP_URL", "APP_KEY", "DB_*", "GEOSIGAP_DEMO_MODE", "GEOSIGAP_CACHE_TTL", "MAGMA_BASE_URL", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_TIMEOUT", "WA_PROVIDER", "FONNTE_TOKEN", "MAIL_HOST", "MAIL_PORT", "MAIL_USERNAME", "MAIL_PASSWORD", "MAIL_FROM_NAME", "GEONOVA_MASTER_KEY (optional; fallback key file, secret_vault.php:20-38)"], "template": "web/.env.example (lines 1-38), README.md:116 tells reader to copy it; MAGMA/Fonnte/SMTP creds alternatively entered in Admin Vault (README.md:124-127)"},
+    {"part": "apk/source/", "names": [], "template": "none needed: buildConfig=false (app/build.gradle.kts:31), no local.properties reads; server URL set in app UI (README.md:131)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["web/config/geosigap.php:9-22 MAGMA base URL and v2 endpoints", "web/app/Services/Engine/magma_client.php:15"]},
+  "direct_runtime_deps": {"count": 14, "manifests": ["web/composer.json require: laravel/framework, laravel/tinker (php platform excluded) = 2", "web/package.json: devDependencies/optionalDependencies only = 0", "apk/source/app/build.gradle.kts implementation: compose BOM, core-ktx, lifecycle-runtime-ktx, activity-compose, lifecycle-runtime-compose, lifecycle-viewmodel-compose, compose-ui, ui-tooling-preview, material3, navigation3-ui, navigation3-runtime, lifecycle-viewmodel-navigation3 = 12"]},
+  "component_list": {"path": "none", "entries_complete": 0, "coverage_pct": 0, "fields_present": [], "note": "PDF p.9 technology table names Laravel, MySQL, Leaflet, Chart.js etc. without version or licence; README badges show Laravel 13.46 only."},
+  "documented_commands": [
+    {"doc": "README.md:115", "command_or_path": "cd web", "matches_source": true, "evidence": "web/ exists"},
+    {"doc": "README.md:116", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": "web/.env.example exists"},
+    {"doc": "README.md:117", "command_or_path": "composer install", "matches_source": true, "evidence": "web/composer.json exists"},
+    {"doc": "README.md:118-120", "command_or_path": "php artisan key:generate / migrate --seed / serve", "matches_source": true, "evidence": "web/artisan exists; web/database/migrations (5 files) and seeders/DatabaseSeeder.php, GeoSigapSeeder.php exist"},
+    {"doc": "README.md:122", "command_or_path": "database/schema.sql import, web/ copied to htdocs", "matches_source": true, "evidence": "database/schema.sql and web/database/schema.sql exist; web/index.php + web/.htaccess front controller"},
+    {"doc": "README.md:130", "command_or_path": "apk/GEO-SIGAP.apk", "matches_source": true, "evidence": "file exists"},
+    {"doc": "README.md:3,18", "command_or_path": "web/public/assets/logo-mark.svg, docs/preview-home.jpg", "matches_source": true, "evidence": "ls: both exist"},
+    {"doc": "PDF p.13", "command_or_path": "APP_URL, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD in .env", "matches_source": true, "evidence": "web/.env.example:5,16-20"},
+    {"doc": "PDF p.14", "command_or_path": "npm install / npm run build", "matches_source": true, "evidence": "web/package.json scripts.build = vite build"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "Name README.md:5; problems README.md:28-30; main features README.md:34-42 (5 pillars); also PDF p.4-7"},
+    "D2": {"result": "no", "evidence": "web/: prerequisites PDF p.13 (PHP 8.2+, Composer 2, MySQL 8+, Apache/XAMPP), install+run README.md:114-122. mobile: README.md:129-131 install prebuilt apk/GEO-SIGAP.apk on Android 8.0+ and point it at the server (no build-from-source steps; borderline, accepted as concrete install/run)."},
+    "D3": {"result": "no", "evidence": "web/: all env() reads in web/config/geosigap.php:4-36 are in web/.env.example:1-38 and README.md:116 points to it; GEONOVA_MASTER_KEY has a working file fallback (secret_vault.php:28-38) so not required. mobile: no config read (build.gradle.kts:31 buildConfig=false)."},
+    "D4": {"result": "no", "evidence": "README.md:73-84 table of MAGMA v2 endpoints and their use; README.md:61 diagram MAGMA -> Laravel BFF with 1x login/hour bearer token reuse; README.md:77 login flow"},
+    "D5": {"result": "no", "evidence": "Stack README.md:26 (Laravel 13, Kotlin+Compose, MAGMA v2); parts connection README.md:59-68 (MAGMA -> BFF <-> MySQL, WA/SMTP gateways, APK <-> BFF); PDF p.9 technology table"},
+    "D6": {"result": "yes", "evidence": "No component list with name/version/source/licence in README.md, SECURITY.md, apk/README.md or PDF (PDF p.9 table has names only). 0 of 14 direct runtime deps covered (0%)."},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All 9 documented commands/paths/env names checked exist (see documented_commands)."},
+    "D9": {"result": "yes", "evidence": "No dependency scan result in any doc. SECURITY.md:3 'GIT_SECRET_LEAKS=0' is a secret-leak claim, not a dependency scan; no npm audit/composer audit/osv/Snyk output anywhere."}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:59-69 Mermaid flowchart with 8 components (MAGMA, BFF, MySQL, WA, Email, Signal, Web, APK) and arrows"},
+    "Q2": {"result": "no", "evidence": "No method/path reference for own API: README.md:98 only says '32 rute REST'; PDF admin appendix (p.30) lists endpoint hit counts from a dashboard, no methods/params/responses; no OpenAPI file."},
+    "Q3": {"result": "no", "evidence": "Only local setup (README.md:114-122, PDF p.13-14) plus one sentence 'untuk deployment Apache/Nginx, arahkan document root ke folder public' (PDF p.13); no production env vars or host steps. README.md:131 live domain alone is not a guide."},
+    "Q4": {"result": "yes", "evidence": "Laporan_GEO_SIGAP_AI_MAGMA_API_HACK_2026.pdf p.15 'Petunjuk Penggunaan' step-by-step flows (public: open Pantau map/list, select volcano, enable notifications, send safety confirmation; operator; admin) and PDF p.19-24 Lampiran 1 captioned screenshots of 7 screens (Beranda, Tim, Layanan, Peta, Cara Penggunaan, Uji Broadcast, Pratinjau)"},
+    "Q5": {"result": "yes", "evidence": "Token reuse/login frequency: README.md:77 and SECURITY.md:6 (1x login/hour, flock lock, bearer reuse). Credentials server-side: README.md:42, README.md:124-127 (vault, 0 credentials in APK/JS). Also not-official-warning disclaimer PDF p.16 and p.26."},
+    "Q6": {"result": "no", "evidence": "Structure map README.md:88-107 present, but no developer note (tests, lint, adding features, conventions) in team docs; web/CLAUDE.md/AGENTS.md are Laravel Boost defaults, not team-written."},
+    "Q7": {"result": "yes", "evidence": "Laporan_GEO_SIGAP_AI_MAGMA_API_HACK_2026.pdf p.16 'Batasan prototipe' (affected-area map needs valid spatial data; browser notifications depend on permission/connectivity) and PDF p.10 'Catatan teknis' (browser sound needs user interaction; closed-browser push needs extra push service); PDF p.8 data-source failure handling"}
+  },
+  "unlisted": [
+    "PDF p.13 says PHP 8.2 while web/composer.json requires php ^8.3 (version mismatch, not a D8 item).",
+    "PDF p.17 says repository URL 'Belum dipublikasikan' and proposes a structure with /app/Jobs, /app/Notifications, /docs that does not match the repo (proposal text, stale).",
+    "PDF p.36 notes the admin login page help panel shows a credential example (masked in the PDF); no login value copied here."
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "Implementasi facts used only as a map of parts (web/ fullstack, apk/source mobile).",
+    "PDF architecture page (p.10) is a graphic; not rendered. Q1 rests on README Mermaid diagram.",
+    "DOC-OUTSIDE-REPO recorded only for live demo / badge links; no outside documentation."
+  ]
+}

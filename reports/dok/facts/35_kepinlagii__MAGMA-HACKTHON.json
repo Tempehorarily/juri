@@ -1,0 +1,92 @@
+{
+  "team": "Cidang",
+  "folder": "35_kepinlagii__MAGMA-HACKTHON",
+  "row_original": 35,
+  "live_row": 34,
+  "commit": "fbe6a38 2026-12-14 00:20:44 +0700",
+  "parts": [{"path": ".", "stack": "Next.js 16 (React 19, TypeScript, Leaflet) with route-handler BFF", "role": "fullstack", "runtime": true}],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 66},
+    {"path": "DEPLOY.md", "kind": "md", "lines_or_pages": 58},
+    {"path": "DEPENDENCIES.md", "kind": "md", "lines_or_pages": 45},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 16}
+  ],
+  "outside_links": [
+    {"file": "DEPLOY.md", "line": 28, "target_kind": "web"},
+    {"file": "DEPLOY.md", "line": 33, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [{"part": ".", "names": ["MAGMA_APP_ID (required when not mock, client.ts:28)", "MAGMA_SECRET_KEY (required when not mock, client.ts:29)", "MAGMA_API_BASE_URL (default client.ts:3,13)", "MAGMA_USE_MOCK (default mock, client.ts:9)", "MAGMA_TOKEN_TTL_MINUTES (default 55, client.ts:17)"], "template": ".env.example (all 5 listed; README.md:16 points to it; README.md:36-42 table)"}]},
+  "magma_used_in_code": {"found": true, "evidence": ["src/lib/magma/client.ts:3 DEFAULT_BASE_URL vsi.esdm.go.id/data", "src/lib/magma/client.ts:35 /api/login/stakeholder", "src/app/api/volcanoes/nearby/route.ts:33-34 /api/v2/volcano/list, /status-date"]},
+  "direct_runtime_deps": {"count": 6, "manifests": ["package.json dependencies: @fontsource/dm-sans, @fontsource/newsreader, leaflet, next, react, react-dom"]},
+  "component_list": {"path": "DEPENDENCIES.md:5-14", "entries_complete": 0, "coverage_pct": 0, "fields_present": ["name", "version", "licence (2 of 6 are 'PERLU CEK')"]},
+  "documented_commands": [
+    {"doc": "README.md:15", "command_or_path": "npm install", "matches_source": true, "evidence": "package.json exists"},
+    {"doc": "README.md:16", "command_or_path": "cp .env.example .env.local", "matches_source": true, "evidence": ".env.example exists"},
+    {"doc": "README.md:17,49", "command_or_path": "npm run dev", "matches_source": true, "evidence": "package.json scripts.dev"},
+    {"doc": "README.md:50", "command_or_path": "npm run build", "matches_source": true, "evidence": "scripts.build"},
+    {"doc": "README.md:51", "command_or_path": "npm run lint", "matches_source": true, "evidence": "scripts.lint"},
+    {"doc": "README.md:52", "command_or_path": "npm test", "matches_source": true, "evidence": "scripts.test"},
+    {"doc": "README.md:53", "command_or_path": "npm run test:watch", "matches_source": true, "evidence": "scripts.test:watch"},
+    {"doc": "README.md:22", "command_or_path": "npx pnpm@latest install / dev", "matches_source": true, "evidence": "pnpm-lock.yaml present, scripts.dev"},
+    {"doc": "README.md:58", "command_or_path": "src/data/ven-simulation.json", "matches_source": true, "evidence": "file exists"},
+    {"doc": "README.md:36-42", "command_or_path": "env names MAGMA_APP_ID, MAGMA_SECRET_KEY, MAGMA_API_BASE_URL, MAGMA_USE_MOCK, MAGMA_TOKEN_TTL_MINUTES", "matches_source": true, "evidence": "src/lib/magma/client.ts:9,13,17,28,29"},
+    {"doc": "DEPLOY.md:9-10", "command_or_path": "npx pnpm@latest build; pnpm exec next start -H 0.0.0.0 -p 3000", "matches_source": true, "evidence": "scripts.build, next dependency"},
+    {"doc": "DEPLOY.md:8", "command_or_path": "cd \"D:\\00 COMPETITION\\MAGMA API\\magma-loka\"", "matches_source": true, "evidence": "author's local machine path; folder-name issue recorded UNLISTED / D10 structure claim"},
+    {"doc": "DEPLOY.md:37-41", "command_or_path": "Vercel env vars (5)", "matches_source": true, "evidence": "client.ts reads the same names"}
+  ],
+  "claims_checked": [
+    {"doc": "DEPENDENCIES.md:9-14", "kind": "version", "claim": "next 16.5.1, react 19.3.1, react-dom 19.3.1, leaflet 1.9.4, fontsource 5.3.1", "matches_source": true, "evidence": "package.json ^ ranges match"},
+    {"doc": "DEPENDENCIES.md:20-31", "kind": "version", "claim": "dev dependency versions", "matches_source": true, "evidence": "package.json devDependencies match"},
+    {"doc": "README.md:9", "kind": "version", "claim": "Node.js 20+", "matches_source": true, "evidence": "no engines field; compatible with Next 16"},
+    {"doc": "README.md:17", "kind": "port", "claim": "localhost:3000", "matches_source": true, "evidence": "next dev default, no port override in scripts"},
+    {"doc": "DEPLOY.md:10", "kind": "port", "claim": "-p 3000", "matches_source": true, "evidence": "explicit flag"},
+    {"doc": "README.md:29-32", "kind": "endpoint", "claim": "GET /api/volcanoes/nearby, /api/volcanoes/[id], /api/glossary, /api/notifications/ven", "matches_source": true, "evidence": "src/app/api/*/route.ts all exist; params lat,lng,limit (nearby/route.ts:12,17), simulate (ven/route.ts:10)"},
+    {"doc": "README.md:62", "kind": "structure", "claim": "src/app/api/*, src/lib/magma/, src/lib/mascot-rules.ts, src/lib/geo.ts, src/data/*.json, tests/", "matches_source": true, "evidence": "all exist in tree"},
+    {"doc": "README.md:23", "kind": "structure", "claim": "Repo masih menyimpan package-lock.json dari npm", "matches_source": false, "evidence": "no package-lock.json in tree (find), not in .gitignore; only pnpm-lock.yaml"},
+    {"doc": "DEPLOY.md:55", "kind": "structure", "claim": "repo masih punya package-lock.json dan pnpm-lock.yaml", "matches_source": false, "evidence": "same root as README.md:23 (counted once)"},
+    {"doc": "DEPENDENCIES.md:43", "kind": "status", "claim": "Dockerfile sederhana ditambahkan pada T15/T16", "matches_source": false, "evidence": "no Dockerfile anywhere in tree (find -iname 'Dockerfile*' empty)"},
+    {"doc": "DEPLOY.md:34", "kind": "structure", "claim": "Root Directory ... saat ini magma-loka", "matches_source": false, "evidence": "package.json is at repo root; no magma-loka folder"},
+    {"doc": "DEPLOY.md:26; DEPENDENCIES.md:39", "kind": "platform", "claim": "Vercel", "matches_source": true, "evidence": ".vercelignore present; consistent across docs"},
+    {"doc": "README.md:42; DEPLOY.md:39", "kind": "other", "claim": "TTL default 55; base URL vsi.esdm.go.id/data", "matches_source": true, "evidence": "client.ts:3,17"},
+    {"doc": "DEPLOY.md:50", "kind": "status", "claim": "BFF returns 200 with source MOCK + note on MAGMA failure", "matches_source": true, "evidence": "nearby/route.ts:54-58"},
+    {"doc": "README.md:31", "kind": "status", "claim": "glossary belum terverifikasi", "matches_source": true, "evidence": "src/data/glossary.json:5 verified:false"}
+  ],
+  "unfinished": [
+    {"doc": "README.md:62", "kind": "broken-link", "text": "Lihat bagian Arsitektur di PRD (no PRD file in source)"},
+    {"doc": "DEPENDENCIES.md:3", "kind": "broken-link", "text": "lihat package-lock.json (file not in source)"},
+    {"doc": "DEPENDENCIES.md:13-14", "kind": "placeholder", "text": "licence 'PERLU CEK' (stands in for D6 licence field; counted under D6 only)"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-3 name MAGMA LOKA, problem (location-based volcano preparedness, translating official MAGMA data to everyday language), features (status cards, mascot, summaries + VAR, glossary, VEN notifications)"},
+    "D2": {"result": "no", "evidence": "README.md:9-17 Node.js 20+, npm; npm install, cp .env.example, npm run dev; README.md:49-50 build"},
+    "D3": {"result": "no", "evidence": "required MAGMA_APP_ID/MAGMA_SECRET_KEY (client.ts:28-29) and the 3 defaulted vars all in README.md:36-42 and .env.example:6-16"},
+    "D4": {"result": "no", "evidence": "README.md:3 (status level, VAR, VEN from MAGMA), README.md:25 BFF server-only credentials, README.md:42 token cache / login 1x per hour, DEPLOY.md:39,57 base URL and route-handler-only credentials"},
+    "D5": {"result": "no", "evidence": "Stack: DEPLOY.md:35 Next.js, DEPENDENCIES.md:9-12 next/react/leaflet, DEPENDENCIES.md:37-39 OSM tiles, MAGMA, Vercel; connection: README.md:25 frontend -> server-only BFF -> MAGMA, README.md:62 BFF/client/token cache, DEPLOY.md:57"},
+    "D6": {"result": "yes", "evidence": "DEPENDENCIES.md:7-14 table has Paket/Versi/Lisensi but no source column (registry/URL); 0 of 6 direct runtime deps have all four fields (and 2 licences are 'PERLU CEK')"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All npm scripts, .env.example, src/data/ven-simulation.json and env names exist (documented_commands). DEPLOY.md:34 'magma-loka' folder treated as a structure claim under D10; DEPLOY.md:8 is the author's local Windows path (UNLISTED)"},
+    "D9": {"result": "yes", "evidence": "no npm audit / osv-scanner / other scan result in README.md, DEPLOY.md, DEPENDENCIES.md (grep audit|osv|snyk|vulnerab: none)"},
+    "D10": {"result": "yes", "evidence": "README.md:23 (and DEPLOY.md:55) say the repo still holds package-lock.json, but no package-lock.json exists in the tree; DEPENDENCIES.md:43 says a Dockerfile was added in T15/T16, no Dockerfile exists; DEPLOY.md:34 says package.json is in folder magma-loka, but it is at the repo root (package.json)"},
+    "D11": {"result": "yes", "evidence": "README.md:62 'Lihat bagian Arsitektur di PRD' - no PRD file in the source; DEPENDENCIES.md:3 'lihat package-lock.json' - file absent"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "no diagram image, Mermaid or ASCII diagram in README.md/DEPLOY.md/DEPENDENCIES.md"},
+    "Q2": {"result": "yes", "evidence": "README.md:27-32 own BFF endpoints with method, path and query parameters (lat, lng, limit, simulate)"},
+    "Q3": {"result": "yes", "evidence": "DEPLOY.md:26-42 Vercel deploy steps (import, framework Next.js, env vars to set in production with values); DEPLOY.md:8-10 production build + next start"},
+    "Q4": {"result": "no", "evidence": "no step-by-step user flow or captioned screenshots; README.md:3 is a feature list only"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map README.md:60-62 (src/app/api BFF, src/lib/magma client + token cache, mascot-rules, geo, data, tests) + developer note README.md:46-53 (lint, test, test:watch commands)"},
+    "Q7": {"result": "yes", "evidence": "DEPLOY.md:44-50 known issue: MAGMA WAF 403 on server login with mitigation; DEPLOY.md:56 serverless cold start resets token cache -> possible 429; DEPLOY.md:24 no browser notifications over HTTP LAN"}
+  },
+  "unlisted": [
+    "DEPLOY.md:28 points to a different repo (pindosamuderapasai/MAGMA.LOKA, branch fullstack-kevin) than the submitted one (clone URL mismatch)",
+    "DEPLOY.md:8 cd into the author's local Windows path",
+    "DEPLOY.md:30 'Saya tidak bisa login ke akun Vercel Anda' - assistant-style text addressed to the owner, not the reader"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "Single Next.js part; docs are README.md, DEPLOY.md, DEPENDENCIES.md (+ .env.example).",
+    "AGENTS.md is in .vercelignore but not in the repo; not documentation anyway.",
+    "D10 and D11 both fire on different files: package-lock.json is stated to exist (D10, README.md:23) and referenced as a source (D11, DEPENDENCIES.md:3); the PRD reference alone already makes D11."
+  ]
+}

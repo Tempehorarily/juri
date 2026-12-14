@@ -1,0 +1,90 @@
+{
+  "team": "Tektok",
+  "folder": "82_rivzee__VolcaAlert",
+  "row_original": 82,
+  "live_row": 81,
+  "commit": "3dd751b 2026-12-13 23:41:45 +0700",
+  "parts": [
+    {"path": "app/", "stack": "python FastAPI (serves app/static/index.html, Leaflet frontend)", "role": "fullstack", "runtime": true},
+    {"path": "scripts/build_figcraft.py", "stack": "python design-file generator", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 131},
+    {"path": "SECURITY_AUDIT.md", "kind": "md", "lines_or_pages": 29},
+    {"path": "DESIGN.md", "kind": "md", "lines_or_pages": 49},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 44}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 6, "target_kind": "web"},
+    {"file": "README.md", "line": 7, "target_kind": "web"},
+    {"file": "README.md", "line": 10, "target_kind": "web"},
+    {"file": "README.md", "line": 62, "target_kind": "web"},
+    {"file": "README.md", "line": 63, "target_kind": "web"},
+    {"file": "README.md", "line": 64, "target_kind": "web"},
+    {"file": "README.md", "line": 66, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "app/", "names": ["MAGMA_MODE (default demo)", "MAGMA_API_BASE_URL (default)", "MAGMA_APP_ID (default empty)", "MAGMA_SECRET_KEY (default empty)", "MAGMA_CACHE_TTL_SECONDS (default 60)", "MAGMA_MIN_POLL_INTERVAL_SECONDS (default 10)", "MAGMA_BEARER_TOKEN (optional)", "OPERATOR_ADMIN_TOKEN (default in code)", "ACTIVE_NOTIFIERS (default)", "NTFY_TOPIC", "NTFY_SERVER_URL", "MATRIX_HOMESERVER_URL", "MATRIX_ACCESS_TOKEN", "MATRIX_ROOM_ID"], "template": ".env.example (lists all; README.md:106 points to it)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["app/magma_client.py:39 base URL https://magma.esdm.go.id/api/v1", "app/magma_client.py:143 /auth/login", "app/magma_client.py:174 /var/latest"]},
+  "direct_runtime_deps": {"count": 6, "manifests": ["requirements.txt: fastapi, uvicorn, httpx, pydantic, python-dotenv, pillow"]},
+  "component_list": {"path": "README.md:58-66 (name, source, licence; no versions) and SECURITY_AUDIT.md:12-19 (name, version, licence; no source column)", "entries_complete": 0, "coverage_pct": 0, "fields_present": ["name", "source (README only)", "licence", "version (SECURITY_AUDIT only)"]},
+  "documented_commands": [
+    {"doc": "README.md:106", "command_or_path": "copy .env.example to .env", "matches_source": true, "evidence": ".env.example exists at repo root"},
+    {"doc": "README.md:109", "command_or_path": "pip install -r requirements.txt", "matches_source": true, "evidence": "requirements.txt exists"},
+    {"doc": "README.md:113", "command_or_path": "uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload", "matches_source": true, "evidence": "app/main.py:38 app = FastAPI(...); app/__init__.py exists"},
+    {"doc": "README.md:115", "command_or_path": "/docs (Swagger)", "matches_source": true, "evidence": "app/main.py:38-45 FastAPI default docs_url not disabled"},
+    {"doc": "README.md:118", "command_or_path": "vercel.json", "matches_source": true, "evidence": "vercel.json exists, builds app/main.py"},
+    {"doc": "README.md:120-122", "command_or_path": "MAGMA_MODE, OPERATOR_ADMIN_TOKEN, MAGMA_API_BASE_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY, MAGMA_BEARER_TOKEN", "matches_source": true, "evidence": "app/magma_client.py:38-45, app/main.py:48"},
+    {"doc": "README.md:54", "command_or_path": "app/volcano_catalog.py", "matches_source": true, "evidence": "file exists"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:72-89", "kind": "structure", "claim": "structure map (app/*.py, static/, assets/, vercel.json, requirements.txt, SECURITY_AUDIT.md, DESIGN.md, .env.example, .gitignore)", "matches_source": true, "evidence": "all entries present in file tree; .gitignore:8-11 excludes .env and .magma_token_cache.json, :2 video/"},
+    {"doc": "README.md:92-99", "kind": "endpoint", "claim": "8 own endpoints incl. query volcano", "matches_source": true, "evidence": "app/main.py:69,82,87,92,100,118,155,187"},
+    {"doc": "README.md:113,115", "kind": "port", "claim": "port 8000", "matches_source": true, "evidence": "given explicitly in the uvicorn command"},
+    {"doc": "README.md:6,52,83,117", "kind": "platform", "claim": "Vercel", "matches_source": true, "evidence": "vercel.json @vercel/python"},
+    {"doc": "README.md:18,38,94", "kind": "count", "claim": "68 volcanoes", "matches_source": true, "evidence": "app/volcano_catalog.py: 26 base entries + 42 in _ADDITIONAL_TYPE_A = 68"},
+    {"doc": "README.md:97", "kind": "other", "claim": "poster 900x740", "matches_source": true, "evidence": "app/poster_generator.py:94"},
+    {"doc": "README.md:28", "kind": "other", "claim": "default Tangkuban Parahu, auto refresh 60 s", "matches_source": true, "evidence": "app/static/index.html:722, 1226-1230"},
+    {"doc": "README.md:33", "kind": "count", "claim": "4 FAQ", "matches_source": true, "evidence": "app/mitigation_engine.py:118-150+ (_build_citizen_faq list)"},
+    {"doc": "README.md:51", "kind": "other", "claim": "login max 1 per 3600 s; cache TTL >= 60 s; polling >= 10 s", "matches_source": true, "evidence": "app/magma_client.py:139 (3600); :42-43 defaults 60/10 with floors 10/3 (README states the shipped defaults; SECURITY_AUDIT.md:26 states the floors; borderline, not counted)"},
+    {"doc": "README.md:52 / app/main.py:52-57", "kind": "other", "claim": "security headers nosniff, DENY, Referrer-Policy", "matches_source": true, "evidence": "app/main.py:54-56"},
+    {"doc": "SECURITY_AUDIT.md:14-19", "kind": "version", "claim": "fastapi 0.136.0, uvicorn 0.45.0, httpx 0.28.1, pydantic 2.13.3, python-dotenv 1.2.4, pillow 13.0.0", "matches_source": true, "evidence": "requirements.txt:1-6 identical"},
+    {"doc": "README.md:54", "kind": "status", "claim": "demo mode marked Mode Simulasi badge", "matches_source": true, "evidence": "app/static/index.html:347,1019; app/volcano_catalog.py:60"},
+    {"doc": "DESIGN.md:4", "kind": "status", "claim": "Agentic AI 3-stage pipeline (vs README.md:17 'Tanpa AI')", "matches_source": true, "evidence": "DESIGN.md is a design spec for the prototype frames (exports/frames), treated as a pre-build design document and not checked for D10"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-3 name+tagline, :14-18 problem, :22-42 main features"},
+    "D2": {"result": "no", "evidence": "README.md:105-115 Python/pip/uvicorn: pip install -r requirements.txt, uvicorn app.main:app ...; single runtime part"},
+    "D3": {"result": "no", "evidence": "All env reads have defaults (app/magma_client.py:38-45, app/main.py:48, app/notifiers.py:32-85); .env.example lists all and README.md:106 points to it; README.md:119-122 names them"},
+    "D4": {"result": "no", "evidence": "README.md:50-51 credentials server-only, token login cache 1x/hour, data cache; :42 backend proxy MAGMA payload; :54 live mode pulls MAGMA data; :96 VAR payload; :16 data kinds (activity level, seismicity, tremor, VONA, radius)"},
+    "D5": {"result": "no", "evidence": "README.md:62-66 stack (FastAPI, Leaflet, Pillow); :74-83 main.py server, magma_client.py backend proxy, static/ frontend, Vercel serverless; :42 backend proxy cache"},
+    "D6": {"result": "yes", "evidence": "README.md:60-66 list has source and licence but no versions; SECURITY_AUDIT.md:12-19 has versions and licences but no source column. 0 of 6 direct runtime deps (requirements.txt) have all four fields (0%)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "Every command, file and env var in README.md:106-122 exists (see documented_commands)"},
+    "D9": {"result": "no", "evidence": "SECURITY_AUDIT.md:5-9 pip-audit command and result 'No known vulnerabilities found'; linked from README.md:52"},
+    "D10": {"result": "no", "evidence": "Structure map, 8 endpoints, port, platform, 68 count, versions, poster size all match (claims_checked). DESIGN.md AI pipeline statement is a design spec, not checked"},
+    "D11": {"result": "no", "evidence": "No placeholders/TODOs in README.md, SECURITY_AUDIT.md, DESIGN.md; only relative link README.md:52 -> SECURITY_AUDIT.md exists"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "No architecture/data-flow diagram; exports/frames/*.png are UI mockups and not referenced by the docs; README.md:72-89 is a file tree, not a diagram"},
+    "Q2": {"result": "yes", "evidence": "README.md:91-99 method+path for 8 own endpoints with volcano query parameter and X-Operator-Token header; README.md:115 mentions /docs Swagger"},
+    "Q3": {"result": "yes", "evidence": "README.md:117-123 Vercel deploy: import repo, vercel.json routing, env vars to set in production (MAGMA_MODE, OPERATOR_ADMIN_TOKEN, MAGMA_*), deploy"},
+    "Q4": {"result": "no", "evidence": "README.md:22-42 describes features per tab but gives no step-by-step user flow; no captioned screenshots in the docs"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "Structure map README.md:72-89 present, but no developer note (tests, lint, how to add a feature/endpoint, conventions)"},
+    "Q7": {"result": "no", "evidence": "No limitations/known issues/troubleshooting section in README.md, SECURITY_AUDIT.md or DESIGN.md"}
+  },
+  "unlisted": [
+    ".env.example:23 and app/main.py:48 ship a fixed default value for OPERATOR_ADMIN_TOKEN (operator token in template and as code fallback); value not copied. Security matter for Implementasi (I1)",
+    "DESIGN.md:4-6,44-49 describes an 'Agentic AI 3 tahap' pipeline and screens (registration, WA distribution log) that differ from the delivered deterministic app (README.md:17); treated as design spec",
+    "README.md:51 vs SECURITY_AUDIT.md:26 vs .env.example:18 state different cache/polling minimums (60/10 vs 10/3); code app/magma_client.py:42-43 uses defaults 60/10 with floors 10/3"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO", "UNLISTED"],
+  "notes": [
+    "Implementasi facts used only as a map of parts.",
+    "Single runtime part (FastAPI serving static frontend), deployed via vercel.json.",
+    "README.md:127-131 contains AI-assistant disclosure (D7 held, not scored)."
+  ]
+}

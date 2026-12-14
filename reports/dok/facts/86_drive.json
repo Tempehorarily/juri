@@ -1,0 +1,102 @@
+{
+  "team": "Akatsuki",
+  "folder": "86_drive",
+  "row_original": 86,
+  "live_row": 85,
+  "commit": "drive/zip (REVISION.txt:2 states commit 63472e96da19)",
+  "parts": [
+    {"path": "TAPAKGEO/backend", "stack": "Go 1.27.5 (chi v5, modernc sqlite)", "role": "backend", "runtime": true},
+    {"path": "TAPAKGEO/frontend", "stack": "Next.js 16 / React 19 / pnpm", "role": "frontend", "runtime": true},
+    {"path": "TAPAKGEO/mobile", "stack": "Flutter Android", "role": "mobile", "runtime": true},
+    {"path": "TAPAKGEO/deploy", "stack": "Docker Compose, Nginx, Caddy, Cloudflare Worker", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "TAPAKGEO/README.md", "kind": "readme", "lines_or_pages": 111},
+    {"path": "TAPAKGEO/frontend/README.md", "kind": "readme", "lines_or_pages": 33},
+    {"path": "TAPAKGEO/mobile/README.md", "kind": "readme", "lines_or_pages": 33},
+    {"path": "TAPAKGEO/deploy/vps/README.md", "kind": "readme", "lines_or_pages": 18},
+    {"path": "TAPAKGEO/docs/SUBMISSION_AUDIT.md", "kind": "md", "lines_or_pages": 442},
+    {"path": "TAPAKGEO/SPEC.md", "kind": "md", "lines_or_pages": 304},
+    {"path": "TAPAKGEO/PRODUCT.md", "kind": "md", "lines_or_pages": 60},
+    {"path": "TAPAKGEO/DESIGN.md", "kind": "md", "lines_or_pages": 192},
+    {"path": "TAPAKGEO/contracts/openapi.yaml", "kind": "openapi", "lines_or_pages": 1582},
+    {"path": "TAPAKGEO/.env.example", "kind": "other", "lines_or_pages": 42},
+    {"path": "TAPAKGEO/frontend/.env.example", "kind": "other", "lines_or_pages": 4},
+    {"path": "TAPAKGEO/REVISION.txt", "kind": "txt", "lines_or_pages": 3}
+  ],
+  "outside_links": [
+    {"file": "TAPAKGEO/README.md", "line": 7, "target_kind": "web"},
+    {"file": "TAPAKGEO/README.md", "line": 63, "target_kind": "web"},
+    {"file": "TAPAKGEO/docs/SUBMISSION_AUDIT.md", "line": 34, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["PORT", "CORS_ORIGIN", "SQLITE_PATH", "TRUSTED_PROXY_CIDRS", "PUBLIC_FEED_DIR", "DEMO_POSKO", "MAGMA_API_BASE_URL", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_BEARER_TOKEN", "MAGMA_TOKEN_EXPIRED_AT", "OPERATOR_USER", "OPERATOR_PASSWORD_HASH", "SESSION_SECRET", "VALHALLA_BASE_URL", "OPENMETEO_BASE_URL", "WMS_DEFAULT_LAYER"], "template": "TAPAKGEO/.env.example (all listed; backend/internal/config/config.go:39-68)"},
+    {"part": "frontend", "names": ["BACKEND_URL (default localhost:4000, next.config.ts:3)", "NEXT_PUBLIC_USE_MOCK", "DEMO_POSKO", "ANDROID_DEMO_URL (optional, link hidden if unset)", "ANDROID_APK_URL (default)"], "template": "TAPAKGEO/frontend/.env.example; frontend/README.md:25-27"},
+    {"part": "mobile", "names": ["API_BASE_URL (default)", "DEMO_POSKO (default)", "POSKO_SMS_NUMBER (default '')"], "template": "mobile/README.md:69-73 (--dart-define); mobile/lib/core/config/env.dart:6-16"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/internal/config/config.go:58 MAGMA_API_BASE_URL default https://vsi.esdm.go.id/data", "backend/internal/magma/auth.go (login), backend/internal/magma/sync_worker.go"]},
+  "direct_runtime_deps": {"count": 37, "manifests": ["backend/go.mod (7 direct)", "mobile/pubspec.yaml dependencies (22, excl. flutter sdk)", "frontend/package.json dependencies (8)"]},
+  "component_list": {"path": "TAPAKGEO/docs/SUBMISSION_AUDIT.md:63-121 (+ appendix 159-442)", "entries_complete": 37, "coverage_pct": 100, "fields_present": ["name", "version", "source", "licence"]},
+  "documented_commands": [
+    {"doc": "README.md:69", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": "TAPAKGEO/.env.example exists"},
+    {"doc": "README.md:79-84", "command_or_path": "cd backend; go test/vet/govulncheck; go build -o bin/tapakgeo-api ./cmd/server; ./bin/tapakgeo-api", "matches_source": true, "evidence": "backend/cmd/server exists; binary produced by the documented build"},
+    {"doc": "README.md:89-93", "command_or_path": "flutter pub get/analyze/test/build apk --dart-define=API_BASE_URL,DEMO_POSKO", "matches_source": true, "evidence": "mobile/pubspec.yaml exists; env.dart:6,11 read API_BASE_URL and DEMO_POSKO"},
+    {"doc": "README.md:98-104", "command_or_path": "pnpm install --frozen-lockfile; node --experimental-strip-types --test tests/flows.test.mjs; pnpm lint; pnpm build; pnpm audit --prod; pnpm dev", "matches_source": true, "evidence": "frontend/pnpm-lock.yaml, frontend/tests/flows.test.mjs exist; package.json:8-12 scripts dev, build, lint"},
+    {"doc": "frontend/README.md:23-27", "command_or_path": "frontend/.env.local with BACKEND_URL, NEXT_PUBLIC_USE_MOCK", "matches_source": true, "evidence": "file the reader creates; next.config.ts:3, lib/api/http.ts:1 read both"},
+    {"doc": "frontend/README.md:42", "command_or_path": "pnpm typecheck, pnpm lint, node --test tests/flows.test.mjs, pnpm build", "matches_source": true, "evidence": "package.json:12 typecheck script exists"},
+    {"doc": "frontend/README.md:29", "command_or_path": "LICENSE.coss-ui", "matches_source": true, "evidence": "frontend/LICENSE.coss-ui exists"},
+    {"doc": "deploy/vps/README.md:9", "command_or_path": "deploy/Dockerfile.frontend, deploy/Dockerfile.backend", "matches_source": true, "evidence": "ls deploy: both exist"},
+    {"doc": "deploy/vps/README.md:11-13", "command_or_path": "posko.env, tunnel.env, access.conf, worker.mjs, node --test worker.test.mjs, docker compose up -d", "matches_source": true, "evidence": "env/access files are created by the reader; deploy/vps/worker.mjs, worker.test.mjs, compose.yaml exist"},
+    {"doc": "README.md:23-27,33-36", "command_or_path": "linked files backend/internal/geo/, live_test.go, pickupEvaluation.ts, pickup_evaluation.dart, MagmaComplianceBanner.tsx, command_sheet_pdf_test.dart, training_test.go, contracts/openapi.yaml, .github/workflows/ci.yml, SPEC.md", "matches_source": true, "evidence": "all exist (test -e); TestAuditRouteBlockedPointTriggersReroute at backend/internal/geo/live_test.go:432"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:65", "kind": "version", "claim": "Go 1.27.5", "matches_source": true, "evidence": "backend/go.mod:3 go 1.27.5; Dockerfile.backend:3"},
+    {"doc": "README.md:65", "kind": "version", "claim": "Node.js 22+, pnpm 12+", "matches_source": true, "evidence": "Dockerfile.frontend:3 node:22-alpine; package.json:6 pnpm@12.18.0"},
+    {"doc": "mobile/README.md:58", "kind": "version", "claim": "minSdk 24, targetSdk 35", "matches_source": true, "evidence": "mobile/android/app/build.gradle.kts:20-21"},
+    {"doc": "docs/SUBMISSION_AUDIT.md:67-121", "kind": "version", "claim": "component versions (next 16.5.1, react 19.3.1, dio 5.11.1, chi v5.5.0 ...)", "matches_source": true, "evidence": "all satisfy package.json/pubspec.yaml/go.mod constraints"},
+    {"doc": "README.md:73,107", "kind": "port", "claim": "web 5173, API 4000", "matches_source": true, "evidence": "package.json:8 next dev -p 5173; config.go:54 PORT default 4000"},
+    {"doc": "frontend/README.md:34", "kind": "port", "claim": "Nginx /api/ -> tapakgeo-api:4000, web -> tapakgeo-next:3000", "matches_source": true, "evidence": "deploy/nginx.conf:12,33"},
+    {"doc": "README.md:43", "kind": "structure", "claim": "frontend routes /, /peta, /demo, /sar, /operator", "matches_source": true, "evidence": "frontend/app has page.tsx, peta, demo, sar, operator"},
+    {"doc": "README.md:48", "kind": "structure", "claim": "structure table lists `qna.md` (rekap Q&A panitia)", "matches_source": false, "evidence": "test -e qna.md: MISSING; not anywhere in the zip"},
+    {"doc": "README.md:47", "kind": "structure", "claim": "docs/ holds the audit, competition rules and MAGMA API documentation", "matches_source": false, "evidence": "ls docs: only SUBMISSION_AUDIT.md"},
+    {"doc": "contracts/openapi.yaml:27-602", "kind": "endpoint", "claim": "19 own paths", "matches_source": true, "evidence": "all 19 defined: backend/cmd/server/main.go:131-267, magma/handlers.go:21-23, operator/handlers.go:57-66"},
+    {"doc": "README.md:111, deploy/vps/README.md:3", "kind": "platform", "claim": "single HTTPS host with VPS + Dokploy fallback via Worker", "matches_source": true, "evidence": "deploy/vps/compose.yaml, worker.mjs present; consistent between docs"},
+    {"doc": "docs/SUBMISSION_AUDIT.md:13,20,42,49", "kind": "count", "claim": "Flutter 36/35/29 tests, web 10/8 flow tests", "matches_source": true, "evidence": "not checked: dated audit snapshot record (13 Dec), treated as phase record per ruling"},
+    {"doc": "SPEC.md, PRODUCT.md, DESIGN.md", "kind": "other", "claim": "technical spec / product brief / design system", "matches_source": true, "evidence": "treated as pre-build plan/design spec (SPEC.md:3 'acuan teknis ... saat membangun'); not checked for D10/D11. Spot check: SPEC.md:298 '19 jalur' matches openapi anyway"}
+  ],
+  "unfinished": [
+    {"doc": ".env.example:16", "kind": "broken-link", "text": "'Official docs: docs/MAGMA_API_Documentation.md' — file not in the zip (test -e: MISSING; docs/ contains only SUBMISSION_AUDIT.md)"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-5 name TAPAKGEO, problem (can residents still reach shelters when a road is cut), features README.md:11-17 and 19-27"},
+    "D2": {"result": "no", "evidence": "README.md:65 prerequisites; backend README.md:77-85 build+run; mobile README.md:87-94; frontend README.md:96-105 (pnpm install, pnpm dev)"},
+    "D3": {"result": "no", "evidence": "backend vars all in .env.example:8-42 referenced from README.md:69; frontend BACKEND_URL/NEXT_PUBLIC_USE_MOCK in frontend/README.md:25-27 and frontend/.env.example; DEMO_POSKO only enables training mode (default off); mobile vars have defaults (env.dart:6-16)"},
+    "D4": {"result": "no", "evidence": "README.md:27,33 MAGMA auth and credentials only in Go backend; SPEC.md:166-177 MAGMA data per own endpoint (status-date, VAR/VEN/VONA, my-location, CAP); deploy/vps/README.md:18 token holder and caching"},
+    "D5": {"result": "no", "evidence": "README.md:33-36 Go backend handles MAGMA/cache, Next.js web and Flutter clients joined by contracts/openapi.yaml; structure table README.md:40-48; frontend/README.md:34 Nginx routing"},
+    "D6": {"result": "no", "evidence": "docs/SUBMISSION_AUDIT.md:67-121 tables with name, version, source, licence; 37/37 direct runtime deps (Go 7, Flutter 22, web 8) covered = 100%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "every command, script, file and env var checked in documented_commands exists (package.json:8-12 scripts, tests/flows.test.mjs, cmd/server, Dockerfiles, worker.test.mjs, .env.example)"},
+    "D9": {"result": "no", "evidence": "docs/SUBMISSION_AUDIT.md:30-31 govulncheck 'No vulnerabilities found.' and pnpm audit --prod 'No known vulnerabilities found'"},
+    "D10": {"result": "yes", "evidence": "README.md:48 structure table lists `qna.md`, which is not in the source (test -e qna.md: missing); README.md:47 says docs/ holds competition rules and MAGMA API docs, but ls docs/ shows only SUBMISSION_AUDIT.md"},
+    "D11": {"result": "yes", "evidence": ".env.example:16 'Official docs: docs/MAGMA_API_Documentation.md' points to an in-repo doc that is not in the source (test -e: missing); not needed to run, so D11 not D8"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "no diagram image (only logos/icons) and no Mermaid/ASCII component diagram in any doc; SPEC.md trees are file trees"},
+    "Q2": {"result": "yes", "evidence": "contracts/openapi.yaml:27-602 (19 own paths) referenced from README.md:33,45; SPEC.md:166-195 method/path tables"},
+    "Q3": {"result": "yes", "evidence": "deploy/vps/README.md:9-14 build images from deploy/Dockerfile.*, posko.env secrets, tunnel.env, docker compose up -d, verification steps"},
+    "Q4": {"result": "yes", "evidence": "README.md:11-17 step-by-step flows for route comparison, road-cut simulation, terrain/PVMBG review, pickup capacity, A4 print, Posko demo"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map README.md:38-48 and mobile/README.md:76-80; developer notes: how to run tests README.md:80,92,100 and frontend/README.md:42"},
+    "Q7": {"result": "yes", "evidence": "README.md:29 'Batas penggunaan': training tool not an official channel, results depend on route sampling/data time, car time is a one-way estimate; frontend/README.md:40 officer handling status not yet available; deploy/vps/README.md:5 sessions not replicated across servers"}
+  },
+  "unlisted": [
+    "SPEC.md:7 and PRODUCT.md:44-45 also reference AGENTS.md, docs/MAGMA_API_Documentation.md, docs/Peraturan_MAGMA_API_Hack_2026.md and qna.md, not in the zip (plan/brief docs, not checked)",
+    "docs/SUBMISSION_AUDIT.md gives several differing test counts across dated sections (36/35/29 Flutter, 10/8 web); treated as audit snapshot"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "Drive zip export of a private repo; SUBMISSION_AUDIT.md:150 says the export omits private docs, which explains the missing rules/MAGMA reference copies (not team docs anyway).",
+    "SPEC.md, PRODUCT.md, DESIGN.md treated as spec/brief/design-system docs (plans); README links SPEC.md as technical spec. Even if SPEC.md were checked, its endpoint table and '19 jalur' match the code.",
+    "D10 and D11 both touch the missing MAGMA doc copy; D10 stands on qna.md alone, D11 on the .env.example reference."
+  ]
+}

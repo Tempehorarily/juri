@@ -1,0 +1,628 @@
+{
+ "team": "bu ika tolong acc susulan uas kami bu",
+ "folder": "64_ayamedayoo__gethok-tular",
+ "folders": [
+  "64_ayamedayoo__gethok-tular"
+ ],
+ "row_original": 64,
+ "live_row": 63,
+ "commit": "4de0120 2026-12-13 23:51:08 +0700",
+ "parts": [
+  {
+   "path": "backend",
+   "stack": "Python 3.12 FastAPI + PostgreSQL/PostGIS + Valkey (Docker Compose)",
+   "role": "backend",
+   "runtime": true
+  },
+  {
+   "path": "frontend",
+   "stack": "React + Vite + TypeScript (Vercel / GitHub Pages)",
+   "role": "frontend",
+   "runtime": true
+  },
+  {
+   "path": "iot/mesh-gateway",
+   "stack": "Python gateway MQTT<->Meshtastic",
+   "role": "other",
+   "runtime": true
+  },
+  {
+   "path": "iot/node-firmware/meshtastic",
+   "stack": "stock Meshtastic firmware configured by setup_node.sh",
+   "role": "other",
+   "runtime": true
+  },
+  {
+   "path": "iot/node-firmware/kentongan_wifi",
+   "stack": "Arduino ESP32 backup firmware (optional fallback)",
+   "role": "other",
+   "runtime": false
+  },
+  {
+   "path": "infra",
+   "stack": "Docker Compose, Caddy, Mosquitto, Valhalla",
+   "role": "other",
+   "runtime": true
+  }
+ ],
+ "doc_files": [
+  {
+   "path": "README.md",
+   "kind": "readme",
+   "lines_or_pages": 155
+  },
+  {
+   "path": "backend/README.md",
+   "kind": "readme",
+   "lines_or_pages": 91
+  },
+  {
+   "path": "frontend/README.md",
+   "kind": "readme",
+   "lines_or_pages": 99
+  },
+  {
+   "path": "infra/README.md",
+   "kind": "readme",
+   "lines_or_pages": 201
+  },
+  {
+   "path": "iot/README.md",
+   "kind": "readme",
+   "lines_or_pages": 93
+  },
+  {
+   "path": "iot/node-firmware/meshtastic/README.md",
+   "kind": "readme",
+   "lines_or_pages": 30
+  },
+  {
+   "path": "backend/fixtures/README.md",
+   "kind": "readme",
+   "lines_or_pages": 22
+  },
+  {
+   "path": "CONTRIBUTING.md",
+   "kind": "md",
+   "lines_or_pages": 31
+  },
+  {
+   "path": "docs/DOKUMENTASI.md",
+   "kind": "md",
+   "lines_or_pages": 529
+  },
+  {
+   "path": "docs/DOKUMENTASI.pdf",
+   "kind": "pdf",
+   "lines_or_pages": 27
+  },
+  {
+   "path": "docs/API_USAGE.md",
+   "kind": "md",
+   "lines_or_pages": 50
+  },
+  {
+   "path": "docs/DEPENDENCIES.md",
+   "kind": "md",
+   "lines_or_pages": 158
+  },
+  {
+   "path": "docs/SECURITY_SCAN.md",
+   "kind": "md",
+   "lines_or_pages": 68
+  },
+  {
+   "path": "docs/DEPLOY_BACKEND_GRATIS.md",
+   "kind": "md",
+   "lines_or_pages": 41
+  },
+  {
+   "path": "docs/INTEGRATION.md",
+   "kind": "md",
+   "lines_or_pages": 39
+  },
+  {
+   "path": "docs/KANAL_SMS_WA.md",
+   "kind": "md",
+   "lines_or_pages": 69
+  },
+  {
+   "path": "docs/ADOPSI_BPBD.md",
+   "kind": "md",
+   "lines_or_pages": 89
+  },
+  {
+   "path": "docs/DEMO.md",
+   "kind": "md",
+   "lines_or_pages": 79
+  },
+  {
+   "path": "docs/AI_USAGE.md",
+   "kind": "md",
+   "lines_or_pages": 13
+  },
+  {
+   "path": "docs/AUDIT_RILIS.md",
+   "kind": "md",
+   "lines_or_pages": 50
+  },
+  {
+   "path": "docs/PRD.md",
+   "kind": "md",
+   "lines_or_pages": 1356
+  },
+  {
+   "path": "docs/contoh-respons/README.md (+18 example JSON responses)",
+   "kind": "md",
+   "lines_or_pages": 24
+  },
+  {
+   "path": "docs/screenshots/README.md (+ ~45 screenshots)",
+   "kind": "md",
+   "lines_or_pages": 67
+  },
+  {
+   "path": "docs/video-demo/README.md",
+   "kind": "md",
+   "lines_or_pages": 15
+  },
+  {
+   "path": "docs/video-tutorial/README.md",
+   "kind": "md",
+   "lines_or_pages": 12
+  },
+  {
+   "path": "frontend/DESIGN.md",
+   "kind": "md",
+   "lines_or_pages": 67
+  }
+ ],
+ "outside_links": [
+  {
+   "file": "README.md",
+   "line": 9,
+   "target_kind": "web"
+  },
+  {
+   "file": "README.md",
+   "line": 10,
+   "target_kind": "web"
+  },
+  {
+   "file": "README.md",
+   "line": 12,
+   "target_kind": "web"
+  },
+  {
+   "file": "README.md",
+   "line": 146,
+   "target_kind": "video"
+  },
+  {
+   "file": "README.md",
+   "line": 147,
+   "target_kind": "video"
+  },
+  {
+   "file": "docs/SECURITY_SCAN.md",
+   "line": 5,
+   "target_kind": "web"
+  },
+  {
+   "file": "docs/AUDIT_RILIS.md",
+   "line": 11,
+   "target_kind": "web"
+  },
+  {
+   "file": "docs/DEPLOY_BACKEND_GRATIS.md",
+   "line": 14,
+   "target_kind": "web"
+  }
+ ],
+ "env_vars_used": {
+  "per_part": [
+   {
+    "part": "backend",
+    "names": [
+     "all Settings fields in backend/app/core/config.py:18-112 (MAGMA_*, APP_*, DATABASE_URL, VALKEY_URL, JWT_SECRET, FERNET_KEY, SEED_DEMO_PASSWORD, SEED_JURI_PASSWORD, NTFY_*, MQTT_*, VALHALLA_*, GLADI_OSM_PATH, SMS_/WA_/KANAL_*, LAHAR_/PAPARAN_ paths, VISUAL_*, ...); all have defaults; secrets (JWT_SECRET, FERNET_KEY, SEED_DEMO_PASSWORD, MAGMA_APP_ID/SECRET_KEY) default empty"
+    ],
+    "template": ".env.example (lists them; README.md:104-105 and backend/README.md:11 point to it)"
+   },
+   {
+    "part": "frontend",
+    "names": [
+     "VITE_API_MODE",
+     "VITE_API_BASE_URL",
+     "VITE_BASEMAP_STYLE"
+    ],
+    "template": "frontend/.env.example (frontend/README.md:9)"
+   },
+   {
+    "part": "iot/mesh-gateway",
+    "names": [
+     "MQTT_GATEWAY_PASSWORD (gateway.py:130, default empty)"
+    ],
+    "template": "documented iot/README.md:40"
+   }
+  ]
+ },
+ "magma_used_in_code": {
+  "found": true,
+  "evidence": [
+   "backend/app/core/config.py:18 magma_base_url https://vsi.esdm.go.id/data",
+   "backend/app/magma/client.py (single MAGMA caller), backend/app/magma/whitelist.py"
+  ]
+ },
+ "direct_runtime_deps": {
+  "count": 43,
+  "manifests": [
+   "backend/pyproject.toml dependencies: 29",
+   "frontend/package.json dependencies: 11",
+   "iot/mesh-gateway/requirements.txt: 3"
+  ]
+ },
+ "component_list": {
+  "path": "docs/DEPENDENCIES.md",
+  "entries_complete": 43,
+  "coverage_pct": 100,
+  "fields_present": [
+   "name",
+   "version",
+   "source",
+   "licence"
+  ]
+ },
+ "documented_commands": [
+  {
+   "doc": "README.md:99",
+   "command_or_path": "docker compose -f infra/docker-compose.dev.yml up -d db valkey ntfy",
+   "matches_source": true,
+   "evidence": "infra/docker-compose.dev.yml:7,13,16 services db, valkey, ntfy"
+  },
+  {
+   "doc": "README.md:103",
+   "command_or_path": "pip install -e \".[dev]\"",
+   "matches_source": true,
+   "evidence": "backend/pyproject.toml optional-dependencies dev"
+  },
+  {
+   "doc": "README.md:104",
+   "command_or_path": "cp ../.env.example .env",
+   "matches_source": true,
+   "evidence": ".env.example exists at repo root"
+  },
+  {
+   "doc": "README.md:105",
+   "command_or_path": "python ../scripts/gen_keys.py secrets/",
+   "matches_source": true,
+   "evidence": "scripts/gen_keys.py exists"
+  },
+  {
+   "doc": "README.md:106",
+   "command_or_path": "python -m alembic upgrade head",
+   "matches_source": true,
+   "evidence": "backend/alembic.ini, backend/migrations/versions/0001..0007"
+  },
+  {
+   "doc": "README.md:107",
+   "command_or_path": "python -m app.seed --hazards",
+   "matches_source": true,
+   "evidence": "backend/app/seed.py:96 handles --hazards"
+  },
+  {
+   "doc": "README.md:108",
+   "command_or_path": "uvicorn app.main:app",
+   "matches_source": true,
+   "evidence": "backend/app/main.py exists"
+  },
+  {
+   "doc": "README.md:140",
+   "command_or_path": "python scripts/verify_log.py",
+   "matches_source": true,
+   "evidence": "scripts/verify_log.py exists"
+  },
+  {
+   "doc": "README.md:146",
+   "command_or_path": "frontend/public/demo/tutorial-gethok-tular.vtt",
+   "matches_source": true,
+   "evidence": "ls frontend/public/demo"
+  },
+  {
+   "doc": "frontend/README.md:9-19",
+   "command_or_path": "cp .env.example .env; npm run dev/build/test/lint",
+   "matches_source": true,
+   "evidence": "frontend/.env.example; package.json scripts dev, build, test, lint"
+  },
+  {
+   "doc": "frontend/README.md:99",
+   "command_or_path": "python frontend/e2e/frontend_complete.py, UI_BASE_URL; frontend/e2e/smoke.py",
+   "matches_source": true,
+   "evidence": "frontend/e2e/frontend_complete.py:11 reads UI_BASE_URL"
+  },
+  {
+   "doc": "docs/INTEGRATION.md:29-31",
+   "command_or_path": "UI_BROWSER_PATH, UI_ARTIFACT_DIR, UI_API_PROXY",
+   "matches_source": true,
+   "evidence": "frontend/e2e/smoke.py:16,23; frontend/vite.config.ts:9"
+  },
+  {
+   "doc": "backend/README.md:22-27",
+   "command_or_path": "pytest, ruff check app tests ../scripts, pip-audit",
+   "matches_source": true,
+   "evidence": "pyproject dev deps pytest, ruff, pip-audit; backend/tests exists"
+  },
+  {
+   "doc": "backend/README.md:76",
+   "command_or_path": "python -m tests.ui_server",
+   "matches_source": true,
+   "evidence": "backend/tests/ui_server.py"
+  },
+  {
+   "doc": "infra/README.md:137,165,228,243",
+   "command_or_path": "scripts/gen_keys.py, infra/docker-compose.yml services backend caddy, infra/mosquitto/gen-secrets.sh, provision-user.sh",
+   "matches_source": true,
+   "evidence": "files exist; docker-compose.yml:28 backend, :74 caddy, :65 mosquitto, :90 valhalla profile routing"
+  },
+  {
+   "doc": "infra/README.md:279",
+   "command_or_path": "scripts/clip_osm.py",
+   "matches_source": true,
+   "evidence": "scripts/clip_osm.py exists; infra/valhalla/valhalla.json is generated by Valhalla on first start (doc says so)"
+  },
+  {
+   "doc": "frontend/README.md:23 / docs/DEPLOY_BACKEND_GRATIS.md:23",
+   "command_or_path": "frontend/vercel.json, frontend/vercel.backend.example.json",
+   "matches_source": true,
+   "evidence": "both exist"
+  },
+  {
+   "doc": "iot/README.md:55-56",
+   "command_or_path": "cd iot/mesh-gateway; python gateway.py --host --port --no-tls --fake --region",
+   "matches_source": true,
+   "evidence": "gateway.py:247-256 argparse defines all flags"
+  },
+  {
+   "doc": "iot/node-firmware/meshtastic/README.md:4",
+   "command_or_path": "setup_node.sh",
+   "matches_source": true,
+   "evidence": "iot/node-firmware/meshtastic/setup_node.sh exists"
+  },
+  {
+   "doc": "iot/README.md:41",
+   "command_or_path": "secrets.h",
+   "matches_source": true,
+   "evidence": "secrets.example.h exists; secrets.h is user-created and gitignored by design"
+  },
+  {
+   "doc": "docs/ADOPSI_BPBD.md:118-125",
+   "command_or_path": "backend/seed/regions_demo.json, shelters_demo.json, users_demo.json, SEED_DIR, scripts/sync_regions.py",
+   "matches_source": true,
+   "evidence": "ls backend/seed; config.py:74 seed_dir; scripts/sync_regions.py"
+  },
+  {
+   "doc": "docs/contoh-respons/README.md:56",
+   "command_or_path": "GEN_CONTOH=1 pytest tests/test_contoh_respons.py",
+   "matches_source": true,
+   "evidence": "backend/tests/test_contoh_respons.py references GEN_CONTOH"
+  },
+  {
+   "doc": "docs/video-tutorial/README.md:7-10",
+   "command_or_path": "tangkap.mjs, buat_adegan.py",
+   "matches_source": true,
+   "evidence": "ls docs/video-tutorial"
+  },
+  {
+   "doc": "docs/KANAL_SMS_WA.md:19-28",
+   "command_or_path": "SMS_GATEWAY_*, KANAL_WEBHOOK_TOKEN, /api/kanal/sms/<token>, /api/kanal/wa",
+   "matches_source": true,
+   "evidence": "config.py:77-90; kanal/routes.py:52,73,82"
+  }
+ ],
+ "claims_checked": [
+  {
+   "doc": "backend/README.md:25",
+   "kind": "count",
+   "claim": "pytest # 68 test",
+   "matches_source": false,
+   "evidence": "backend/tests has 220 `def test_` functions plus 13 parametrize decorators (grep over backend/tests/*.py); docs/AUDIT_RILIS.md:11 itself reports 273 backend tests"
+  },
+  {
+   "doc": "docs/DEMO.md:10",
+   "kind": "other",
+   "claim": "live server accounts include desa.glagaharjo, posko.kepuharjo with SEED_DEMO_PASSWORD",
+   "matches_source": false,
+   "evidence": "backend/seed/users_demo.json usernames: admin, juri_id, bpbd.sleman, bpbd.magelang, desa.cangkringan, posko.pakem, pengamat; backend/README.md:17-18 lists desa.cangkringan/posko.pakem"
+  },
+  {
+   "doc": "docs/SECURITY_SCAN.md:41,50 vs docs/DOKUMENTASI.md:109,416",
+   "kind": "count",
+   "claim": "frontend unit tests: 57 / 54 vs 100",
+   "matches_source": false,
+   "evidence": "two team docs contradict each other; ~105 it()/test() calls counted in frontend test files (SECURITY_SCAN is a dated scan log, cited only as supporting)"
+  },
+  {
+   "doc": "docs/DOKUMENTASI.md:109",
+   "kind": "count",
+   "claim": "100 of 100 Vitest tests",
+   "matches_source": true,
+   "evidence": "~105 it()/test() calls; approximate match"
+  },
+  {
+   "doc": "docs/DEPENDENCIES.md:10-46,62-72,126-128",
+   "kind": "version",
+   "claim": "component versions",
+   "matches_source": true,
+   "evidence": "all equal to pyproject pins (ortools 9.15 vs 9.15.6755 ok), package.json minimums, requirements.txt"
+  },
+  {
+   "doc": "README.md:90,95",
+   "kind": "version",
+   "claim": "Python 3.12, Node.js 22",
+   "matches_source": true,
+   "evidence": "pyproject requires-python >=3.12; Dockerfile python:3.12-slim per DEPENDENCIES; ci.yml:56,89 node-version 22"
+  },
+  {
+   "doc": "README.md:108, frontend/README.md:11, docker-compose.dev.yml",
+   "kind": "port",
+   "claim": "8000, 5173, ntfy 8090, MQTT 8883/1883, Valhalla 8002",
+   "matches_source": true,
+   "evidence": "config.py:30-31,48,56; .env.example:38; Dockerfile:22 --port 8000; gateway.py:248"
+  },
+  {
+   "doc": "backend/README.md:61-69, README.md:76,139, infra/README.md:265,287, KANAL_SMS_WA.md:64",
+   "kind": "endpoint",
+   "claim": "own endpoints",
+   "matches_source": true,
+   "evidence": "evac/routes.py:167,197,209,218,240,308; api/public.py:54,180,411-428,501,510; dampak/routes.py:28,125; api/ops.py:30; mesh/routes.py:41"
+  },
+  {
+   "doc": "backend/README.md:32-51",
+   "kind": "structure",
+   "claim": "module map",
+   "matches_source": true,
+   "evidence": "ls backend/app/{magma,alerts,auth,simulation,recovery,visual,evac,mesh}"
+  },
+  {
+   "doc": "infra/README.md:105-110, iot/README.md:14-18",
+   "kind": "structure",
+   "claim": "file maps",
+   "matches_source": true,
+   "evidence": "ls infra, iot"
+  },
+  {
+   "doc": "README.md:9-10, frontend/README.md:21, infra/README.md",
+   "kind": "platform",
+   "claim": "frontend Vercel/GitHub Pages; backend Railway link, VPS guide",
+   "matches_source": true,
+   "evidence": "frontend/vercel.json, .github/workflows/pages.yml; backend Dockerfile deployable anywhere; no contradiction found"
+  },
+  {
+   "doc": "docs/ADOPSI_BPBD.md:146",
+   "kind": "status",
+   "claim": "migrations run automatically",
+   "matches_source": true,
+   "evidence": "backend/Dockerfile:22 alembic upgrade head in CMD"
+  }
+ ],
+ "unfinished": [
+  {
+   "doc": "docs/DOKUMENTASI.md:27",
+   "kind": "placeholder",
+   "text": "[PERLU VERIFIKASI: kutipan BPBD Jawa Timur ...]"
+  },
+  {
+   "doc": "docs/DOKUMENTASI.md:29",
+   "kind": "placeholder",
+   "text": "[PERLU DATA: angka BTS yang padam ...]"
+  },
+  {
+   "doc": "docs/DOKUMENTASI.md:111",
+   "kind": "placeholder",
+   "text": "[PERLU VERIFIKASI: status uji perangkat keras node Meshtastic]"
+  },
+  {
+   "doc": "docs/DOKUMENTASI.md:414",
+   "kind": "placeholder",
+   "text": "[PERLU DATA: nilai median dan p90 ...]"
+  },
+  {
+   "doc": "docs/DOKUMENTASI.md:505",
+   "kind": "placeholder",
+   "text": "[PERLU VERIFIKASI: nomor halaman]"
+  },
+  {
+   "doc": "docs/DOKUMENTASI.pdf (pdftotext lines 68,76,410)",
+   "kind": "placeholder",
+   "text": "same placeholders rendered in the PDF"
+  }
+ ],
+ "mistakes_checked": {
+  "D1": {
+   "result": "no",
+   "evidence": "README.md:18-20 name+description, :22-31 problems, :33-60 feature table"
+  },
+  "D2": {
+   "result": "no",
+   "evidence": "backend README.md:95-108 (Docker, Python 3.12, venv, pip install, alembic, uvicorn); frontend frontend/README.md:7-12 (npm install, npm run dev); gateway iot/README.md:53-57; Meshtastic node iot/node-firmware/meshtastic/README.md:3-5 (pip install meshtastic, setup_node.sh); production infra/README.md:128-166. Judgment: iot/node-firmware/kentongan_wifi (backup ESP32 firmware, used only if LoRa boards are missing, iot/README.md:18) has no flash/build steps in docs; treated as optional fallback, not a required runtime part"
+  },
+  "D3": {
+   "result": "no",
+   "evidence": "backend config.py:18-112 vars all listed in .env.example:5-88, pointed to by README.md:104-105; frontend VITE_* in frontend/.env.example:4-11 (frontend/README.md:9); gateway MQTT_GATEWAY_PASSWORD named iot/README.md:40"
+  },
+  "D4": {
+   "result": "no",
+   "evidence": "README.md:64-72 and docs/API_USAGE.md:5-41: endpoints, intervals, backend-only client, token reuse, quota"
+  },
+  "D5": {
+   "result": "no",
+   "evidence": "README.md:90 stack; docs/DOKUMENTASI.md:121-168 layered architecture with how parts connect (MAGMA -> backend client -> cache -> channels; frontend/PWA; gateway over MQTT/TLS)"
+  },
+  "D6": {
+   "result": "no",
+   "evidence": "docs/DEPENDENCIES.md:8-46,60-72,123-128: name, version, source URL, licence for all 43/43 direct runtime deps (backend 29, frontend 11, iot 3) = 100%"
+  },
+  "D7": {
+   "result": "HELD",
+   "evidence": "held by Toni 14 Dec 2026"
+  },
+  "D8": {
+   "result": "no",
+   "evidence": "all documented commands, scripts, paths and env names checked exist (see documented_commands)"
+  },
+  "D9": {
+   "result": "no",
+   "evidence": "docs/SECURITY_SCAN.md:9-12 pip-audit 'No known vulnerabilities found'; :50 npm audit 0 vulnerabilities; :58-61 pip-audit iot"
+  },
+  "D10": {
+   "result": "yes",
+   "evidence": "backend/README.md:25 'pytest # 68 test' vs backend/tests containing 220 test functions (+13 parametrize; docs/AUDIT_RILIS.md:11 reports 273). Also docs/DEMO.md:10 lists live accounts desa.glagaharjo/posko.kepuharjo which backend/seed/users_demo.json does not define (it has desa.cangkringan, posko.pakem). One point."
+  },
+  "D11": {
+   "result": "yes",
+   "evidence": "docs/DOKUMENTASI.md:27,29,111,414,505 '[PERLU VERIFIKASI: ...]' / '[PERLU DATA: ...]' placeholders left in the reader-facing technical document (also in docs/DOKUMENTASI.pdf). Not a stand-in for a D-item. No broken relative links (scripted check of all .md links)."
+  }
+ },
+ "practices_checked": {
+  "Q1": {
+   "result": "yes",
+   "evidence": "docs/DOKUMENTASI.md:125-164 Mermaid flowchart (MAGMA API -> client -> cache -> normaliser -> signer -> matcher -> channels / evacuation); iot/README.md:8-12 ASCII data flow"
+  },
+  "Q2": {
+   "result": "yes",
+   "evidence": "backend/README.md:61-65 method+path with query params (GET /api/ops/evac-progress?volcano_code=MER ...); docs/contoh-respons/README.md:61-73 endpoint table with example response JSON files; README.md:108 FastAPI /docs"
+  },
+  "Q3": {
+   "result": "yes",
+   "evidence": "infra/README.md:112-203 Vercel + VPS guide: DNS, ports, .env production values (:146-157), docker compose up command (:165), Vercel settings table (:179-188)"
+  },
+  "Q4": {
+   "result": "yes",
+   "evidence": "README.md:129-136 step flows for warga, perangkat desa, BPBD, latihan; frontend/README.md:42-48 6-step training flow; docs/screenshots/README.md:15+ captioned screenshots"
+  },
+  "Q5": {
+   "result": "DROPPED",
+   "evidence": "dropped by Toni 14 Dec 2026"
+  },
+  "Q6": {
+   "result": "yes",
+   "evidence": "structure map backend/README.md:30-51 (module -> content); developer notes backend/README.md:20-28 (pytest, ruff, pip-audit) and :80-91 (how to call MAGMA/mesh/SSE from new modules); CONTRIBUTING.md:12-25"
+  },
+  "Q7": {
+   "result": "yes",
+   "evidence": "docs/DOKUMENTASI.md:441-454 risk/limitation table, e.g. :447 MAGMA unreachable -> data marked stale, :448 empty ga_rek polygon -> route cannot avoid official zone; infra/README.md:286-288 Valhalla down -> 503; docs/DEPLOY_BACKEND_GRATIS.md:18 cross-site cookie limitation"
+  }
+ },
+ "unlisted": [
+  "README.md:12 and frontend/README.md:40: mock-mode local profiles accept any non-empty password (client-side demo, no real credential); not a published real login",
+  "docs/DOKUMENTASI.md:109,416 '100 frontend tests' vs docs/SECURITY_SCAN.md:41 '57' and :50 '54' (SECURITY_SCAN is a dated scan log; covered within D10 anyway)",
+  "docs/PRD.md is a labelled pre-build plan; not checked for D10/D11; docs/AUDIT_RILIS.md is an audit snapshot; not checked"
+ ],
+ "flags": [
+  "DOC-OUTSIDE-REPO"
+ ],
+ "notes": [
+  "Implementasi facts used only as map of parts.",
+  "D2 judgment: backup WiFi firmware has no flashing steps; main LoRa path documented. If Toni counts every firmware as a runtime part, D2 would flip to yes (score 7).",
+  "PDF read via pdftotext (27 pages), same content as docs/DOKUMENTASI.md."
+ ]
+}

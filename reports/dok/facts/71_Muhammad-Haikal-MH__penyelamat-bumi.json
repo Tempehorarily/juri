@@ -1,0 +1,78 @@
+{
+  "team": "penyelamat bumi",
+  "folder": "71_Muhammad-Haikal-MH__penyelamat-bumi",
+  "row_original": 71,
+  "live_row": 70,
+  "commit": "c24e517 2026-12-13 23:32:59 +0700",
+  "parts": [
+    {"path": "backend/", "stack": "Python FastAPI", "role": "backend", "runtime": true},
+    {"path": "frontend/", "stack": "Next.js (TypeScript)", "role": "frontend", "runtime": true},
+    {"path": "docker/postgres/", "stack": "PostgreSQL 17 + PostGIS + pgvector Dockerfile", "role": "other", "runtime": true},
+    {"path": "ai/", "stack": "Python training scripts", "role": "other", "runtime": false},
+    {"path": "tts/", "stack": "Python Piper TTS local server (optional)", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 109},
+    {"path": "backend/.env.example", "kind": "other", "lines_or_pages": 44},
+    {"path": "frontend/.env.example", "kind": "other", "lines_or_pages": 2}
+  ],
+  "outside_links": [],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["DATABASE_URL (required, os.environ in forecast.py:93, eruption_outlook.py:54, routing/risk_store.py:73)", "MAGMA_APP_ID", "MAGMA_SECRET_KEY (magma_service.py:53-54, needed for login; else archive mode)", "MAGMA_RATE_LIMIT_PER_MINUTE/DAY, MAGMA_REQUEST_TIMEOUT_SECONDS, MAGMA_SYNC_INTERVAL_SECONDS, MAGMA_ARCHIVE_ONLY, FRONTEND_ORIGIN, STATIC_DIR, VOICESTUDIO_* (defaults in code)"], "template": "backend/.env.example (README.md:90 points to it and names DATABASE_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY)"},
+    {"part": "frontend", "names": ["NEXT_PUBLIC_SUARABUMI_API_BASE_URL (default http://127.0.0.1:8000, frontend/src/lib/apiBase.ts:1)", "NEXT_PUBLIC_PRESENTER_VIDEO_URL (default, VirtualPresenter3D.tsx:18)", "NEXT_EXPORT (optional, next.config.ts:7)"], "template": "frontend/.env.example; README.md:103 names the variable"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/magma_service.py:13 MAGMA_BASE_URL = https://vsi.esdm.go.id/data", "backend/magma_cap.py:31 /api/public/cap/feed", "backend/magma_service.py:67 MagmaAuth login with app id/secret"]},
+  "direct_runtime_deps": {"count": 18, "manifests": ["frontend/package.json dependencies (10)", "backend/requirements.txt (8)"]},
+  "component_list": {"path": "", "entries_complete": 0, "coverage_pct": 0, "fields_present": []},
+  "documented_commands": [
+    {"doc": "README.md:83", "command_or_path": "docker build ... docker/postgres", "matches_source": true, "evidence": "docker/postgres/Dockerfile exists"},
+    {"doc": "README.md:84-85", "command_or_path": "docker run / docker exec psql CREATE EXTENSION postgis, vector", "matches_source": true, "evidence": "image FROM pgvector/pgvector:pg17 + postgresql-17-postgis-3 (Dockerfile:1-4)"},
+    {"doc": "README.md:89-90", "command_or_path": "backend/.env.example -> .env; DATABASE_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY", "matches_source": true, "evidence": "backend/.env.example lines 2-3, 9; vars read in magma_service.py:53-54,60"},
+    {"doc": "README.md:93", "command_or_path": "pip install -r requirements.txt", "matches_source": true, "evidence": "backend/requirements.txt exists"},
+    {"doc": "README.md:97", "command_or_path": "uvicorn main:app --reload", "matches_source": true, "evidence": "backend/main.py defines app (routes e.g. main.py:87)"},
+    {"doc": "README.md:99", "command_or_path": "/api/health", "matches_source": true, "evidence": "backend/main.py:87-89 returns {\"status\": \"ok\"}"},
+    {"doc": "README.md:103", "command_or_path": "frontend .env.local with NEXT_PUBLIC_SUARABUMI_API_BASE_URL", "matches_source": true, "evidence": "var read in frontend/src/lib/apiBase.ts:1; .env.local is a user-created file (gitignored by design), template frontend/.env.example"},
+    {"doc": "README.md:106", "command_or_path": "npm run dev", "matches_source": true, "evidence": "frontend/package.json scripts.dev = next dev"},
+    {"doc": "README.md:108", "command_or_path": "npm run start", "matches_source": true, "evidence": "frontend/package.json scripts.start = next start"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:99", "kind": "port", "claim": "backend at localhost:8000", "matches_source": true, "evidence": "uvicorn default 8000 (command has no --port); frontend/.env.example and apiBase.ts:1 default 127.0.0.1:8000"},
+    {"doc": "README.md:109", "kind": "port", "claim": "frontend at localhost:3000", "matches_source": true, "evidence": "next dev default 3000; backend/.env.example FRONTEND_ORIGIN uses 3000"},
+    {"doc": "README.md:84", "kind": "port", "claim": "Postgres 5432", "matches_source": true, "evidence": "backend/.env.example DATABASE_URL ...:5432"},
+    {"doc": "README.md:52", "kind": "version", "claim": "Next.js, MapLibre GL, Three.js", "matches_source": true, "evidence": "frontend/package.json deps next, maplibre-gl, three"},
+    {"doc": "README.md:53", "kind": "other", "claim": "backend is Python FastAPI; MAGMA, BMKG, Open-Meteo, USGS fetched via backend", "matches_source": true, "evidence": "requirements.txt fastapi; backend/magma_service.py, bmkg.py, volcanic_wind.py (open-meteo), usgs_catalog.py. Note: frontend calls nominatim.openstreetmap.org directly (frontend/src/lib/geoUtils.ts:207) and map tiles directly; the named services do go through the backend, so not treated as a contradiction"},
+    {"doc": "README.md:54", "kind": "structure", "claim": "docker/postgres = PostgreSQL with PostGIS", "matches_source": true, "evidence": "docker/postgres/Dockerfile installs postgresql-17-postgis-3; routing/risk_store.py:18 CREATE EXTENSION postgis"},
+    {"doc": "README.md:34-57", "kind": "structure", "claim": "folders frontend/, backend/, docker/postgres/, ai/, tts/", "matches_source": true, "evidence": "all exist; ai/train_lstm.py, train_eruption.py (training); tts/piper_server.py (TTS)"},
+    {"doc": "README.md:83", "kind": "version", "claim": "image tag pg17", "matches_source": true, "evidence": "Dockerfile FROM pgvector/pgvector:pg17"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name SuaraBumi; README.md:12-15 problem; README.md:17-22 main features"},
+    "D2": {"result": "yes", "evidence": "Frontend part has no install command: README.md:101-108 goes from cd frontend/ straight to `npm run dev` with no `npm install`/`npm ci`; backend (README.md:91-98) and database (README.md:80-86) are complete"},
+    "D3": {"result": "no", "evidence": "backend required DATABASE_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY named at README.md:90 with pointer to backend/.env.example (lists all incl. optional); frontend var has a default (apiBase.ts:1) and is named at README.md:103"},
+    "D4": {"result": "no", "evidence": "README.md:5-6 volcano activity data from MAGMA; README.md:39-40,53 backend fetches MAGMA and caches, credentials kept on server; README.md:90 MAGMA_APP_ID/MAGMA_SECRET_KEY backend-only. Endpoints not named, but which data and the path to the app are stated"},
+    "D5": {"result": "no", "evidence": "README.md:30-57 stack (Next.js, MapLibre, Three.js, FastAPI, PostgreSQL+PostGIS) and how parts connect (browser -> frontend -> backend -> MAGMA/BMKG/USGS/Open-Meteo, Postgres)"},
+    "D6": {"result": "yes", "evidence": "No component list with name/version/source/licence in any doc (README.md is the only doc); 0 of 18 direct runtime deps (frontend/package.json 10, backend/requirements.txt 8)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All 9 documented commands/paths/vars exist (see documented_commands)"},
+    "D9": {"result": "yes", "evidence": "No dependency scan result (npm audit, pip-audit, osv-scanner etc.) anywhere in README.md"},
+    "D10": {"result": "no", "evidence": "8 claims checked (ports 8000/3000/5432, stack, structure, pg17/PostGIS, health response) all match"},
+    "D11": {"result": "no", "evidence": "No placeholder/TODO in README.md; no relative links to in-repo docs; `sandi_anda` at README.md:84 is a reader fill-in value"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:30-49 ASCII diagram: browser -> frontend -> backend -> docker/postgres and ai/tts, with arrows (5 components)"},
+    "Q2": {"result": "no", "evidence": "Only /api/health mentioned (README.md:99); no reference of own endpoints (main.py defines many /api/* routes); no OpenAPI file or /docs mention"},
+    "Q3": {"result": "no", "evidence": "No deployment guide; README.md:76-109 is local run only (Docker used only for local Postgres)"},
+    "Q4": {"result": "yes", "evidence": "README.md:63-72 step-by-step user flow: open app, check location (search/GPS), topics Erupsi/Gempa/Sebaran Abu/Rute Evakuasi, presenter, accessibility (>=3 features)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "Folder map with roles at README.md:51-57, but no developer note (no test/lint command, no how-to-extend, no conventions) though backend/tests exists"},
+    "Q7": {"result": "no", "evidence": "No limitations/known-issues/troubleshooting section; README.md:5-6 disclaimer is not a list of concrete items"}
+  },
+  "unlisted": [
+    "README.md:53 says all external data requests go through the backend, but frontend/src/lib/geoUtils.ts:207 calls nominatim.openstreetmap.org directly (named examples MAGMA/BMKG/USGS/Open-Meteo do go through the backend; not counted as D10)",
+    "ai/ training scripts and tts/ server have no run instructions (treated as optional/non-runtime parts; ai/*.bat exist)",
+    "Optional backend vars (MAGMA_ARCHIVE_ONLY, STATIC_DIR, VOICESTUDIO_*) only in backend/.env.example comments"
+  ],
+  "flags": [],
+  "notes": ["Only one team doc: README.md (109 lines, Indonesian). video.mp4 and frontend/public/presenter.mp4 are media, not docs. Implementation facts used only as a map of parts."]
+}

@@ -1,0 +1,108 @@
+{
+  "team": "你承諾的免費資料在哪裡",
+  "folder": "7_arkha10__NETRA-SIAGA",
+  "row_original": 7,
+  "live_row": 7,
+  "commit": "23bb0bc 2026-12-13 15:54:08 +0700",
+  "parts": [
+    {"path": "services/api", "stack": "Python FastAPI (uv, alembic)", "role": "backend", "runtime": true},
+    {"path": "apps/mobile", "stack": "Flutter/Dart", "role": "mobile", "runtime": true},
+    {"path": "packages/api_contracts", "stack": "Dart package (DTOs), no runtime deps", "role": "other", "runtime": false},
+    {"path": "infra", "stack": "Docker Compose + Caddy (deploy config for services/api)", "role": "other", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 120},
+    {"path": "docs/deployment.md", "kind": "md", "lines_or_pages": 59},
+    {"path": "docs/security.md", "kind": "md", "lines_or_pages": 25},
+    {"path": "docs/BACKEND_DEPENDENCIES.md", "kind": "md", "lines_or_pages": 23},
+    {"path": "docs/THIRD_PARTY_NOTICES.md", "kind": "md", "lines_or_pages": 26},
+    {"path": "docs/pip_audit_report.md", "kind": "md", "lines_or_pages": 11},
+    {"path": "docs/openapi.json", "kind": "openapi", "lines_or_pages": 61},
+    {"path": "packages/api_contracts/openapi.json", "kind": "openapi", "lines_or_pages": 61},
+    {"path": "packages/api_contracts/README.md", "kind": "readme", "lines_or_pages": 15},
+    {"path": "apps/mobile/MOBILE_DEPENDENCIES.md", "kind": "md", "lines_or_pages": 53},
+    {"path": "apps/mobile/README.md", "kind": "readme", "lines_or_pages": 16},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 48}
+  ],
+  "outside_links": [
+    {"file": "docs/deployment.md", "line": 30, "target_kind": "web"},
+    {"file": "docs/BACKEND_DEPENDENCIES.md", "line": 7, "target_kind": "web"},
+    {"file": "docs/THIRD_PARTY_NOTICES.md", "line": 11, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "services/api", "names": ["APP_ENV","APP_BASE_URL","CORS_ORIGINS","DATABASE_URL","VALKEY_URL","JWT_SECRET","JWT_ACCESS_TTL_MINUTES","JWT_REFRESH_TTL_DAYS","MAGMA_BASE_URL","MAGMA_APP_ID","MAGMA_SECRET_KEY","MAGMA_ENABLED","MAGMA_SCHEDULER_ENABLED","MAGMA_RATE_LIMIT_PER_MINUTE","MAGMA_RATE_LIMIT_PER_DAY","AI_*","NTFY_*","SOS_ESCALATION_TIMEOUT_SECONDS","LOCATION_RETENTION_DAYS"], "template": ".env.example (all have defaults in services/api/app/core/config.py:15-50; MAGMA_APP_ID/SECRET_KEY default REPLACE_ME, listed in .env.example:25-26; README.md:63 and docs/deployment.md:10-11,35 point to it)"},
+    {"part": "apps/mobile", "names": ["API_BASE_URL (dart-define, default empty = mock)"], "template": "documented README.md:43-55; read at apps/mobile/lib/core/settings/app_config.dart:16-19"},
+    {"part": "infra", "names": ["POSTGRES_USER","POSTGRES_PASSWORD","POSTGRES_DB","DOMAIN","APP_ENV"], "template": ".env.example:45-48 and docs/deployment.md:35"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["services/api/app/core/config.py:29 magma_base_url https://vsi.esdm.go.id/data/api", "services/api/app/services/magma/client.py", "services/api/app/services/magma/token_provider.py"]},
+  "direct_runtime_deps": {"count": 33, "manifests": ["services/api/pyproject.toml:6-20 (13 deps)", "apps/mobile/pubspec.yaml:11-54 (20 deps excluding flutter SDK)", "packages/api_contracts/pubspec.yaml (0 runtime deps)"]},
+  "component_list": {"path": "docs/BACKEND_DEPENDENCIES.md + apps/mobile/MOBILE_DEPENDENCIES.md + docs/THIRD_PARTY_NOTICES.md", "entries_complete": 33, "coverage_pct": 100, "fields_present": ["name","version","source","license"]},
+  "documented_commands": [
+    {"doc": "README.md:38-40", "command_or_path": "cd apps/mobile; flutter pub get; flutter run", "matches_source": true, "evidence": "apps/mobile/pubspec.yaml exists"},
+    {"doc": "README.md:49-55", "command_or_path": "--dart-define=API_BASE_URL", "matches_source": true, "evidence": "apps/mobile/lib/core/settings/app_config.dart:16-19"},
+    {"doc": "README.md:61-66", "command_or_path": "cd services/api; uv sync; cp ../../.env.example .env; uv run alembic upgrade head; uv run python -m app.seed; uvicorn app.main:app", "matches_source": true, "evidence": "pyproject.toml, uv.lock, /.env.example, services/api/alembic.ini, app/seed.py, app/main.py:126 app = create_app() all exist"},
+    {"doc": "README.md:69", "command_or_path": "uv run pytest -v", "matches_source": true, "evidence": "pyproject.toml:29-33 testpaths app/tests; pytest in dev group"},
+    {"doc": "README.md:82-84", "command_or_path": "flutter analyze; flutter test", "matches_source": true, "evidence": "apps/mobile/analysis_options.yaml, apps/mobile/test/*.dart"},
+    {"doc": "README.md:73", "command_or_path": "apps/mobile/lib/core/ai/mock_ai_assistant.dart", "matches_source": true, "evidence": "file exists"},
+    {"doc": "README.md:103-112", "command_or_path": "packages/api_contracts/openapi.json, docs/openapi.json, websocket_events.json, seed_demo_fixtures.json, docs/deployment.md, docs/security.md, docs/pip_audit_report.md, docs/THIRD_PARTY_NOTICES.md, docs/BACKEND_DEPENDENCIES.md", "matches_source": true, "evidence": "all exist (git ls-files)"},
+    {"doc": "docs/deployment.md:39,43,51,52", "command_or_path": "docker compose -f infra/docker-compose.yml up/exec api ... app.seed / --profile ai / --profile push", "matches_source": true, "evidence": "infra/docker-compose.yml:31 (service api), :70 (profile ai), :96 (profile push); Dockerfile.api installs uv; app/seed.py exists"},
+    {"doc": "docs/deployment.md:47", "command_or_path": "./infra/scripts/healthcheck.sh", "matches_source": true, "evidence": "infra/scripts/healthcheck.sh exists, takes base URL arg"},
+    {"doc": "docs/deployment.md:55-56", "command_or_path": "./infra/backup/backup_postgres.sh, restore_postgres.sh", "matches_source": true, "evidence": "both exist; backup writes /var/backups/netra-siaga/netra_<stamp>.sql.gz as documented"},
+    {"doc": "docs/deployment.md:35", "command_or_path": "env JWT_SECRET, POSTGRES_PASSWORD, DOMAIN, APP_BASE_URL, CORS_ORIGINS, MAGMA_APP_ID, MAGMA_SECRET_KEY, AI_ENABLED, NTFY_ENABLED", "matches_source": true, "evidence": ".env.example lists all; config.py reads them"},
+    {"doc": "apps/mobile/MOBILE_DEPENDENCIES.md:50,53", "command_or_path": "lib/core/audio/speech_service.dart, test/speech_priority_test.dart", "matches_source": true, "evidence": "both exist under apps/mobile"}
+  ],
+  "claims_checked": [
+    {"doc": "docs/BACKEND_DEPENDENCIES.md:7-23", "kind": "version", "claim": "17 locked versions", "matches_source": true, "evidence": "all equal to services/api/uv.lock and inside pyproject.toml ranges"},
+    {"doc": "apps/mobile/MOBILE_DEPENDENCIES.md:13-32", "kind": "version", "claim": "20 versions", "matches_source": true, "evidence": "match apps/mobile/pubspec.lock and pubspec.yaml ranges (path 1.9.x, speech_to_text 7.x match 1.9.0/7.4.0)"},
+    {"doc": "README.md:31", "kind": "version", "claim": "Flutter 3.27.4+, Dart 3.6+", "matches_source": true, "evidence": "pubspec.lock:863-865 dart >=3.6.0, flutter >=3.27.0; pubspec.yaml:9 sdk >=3.4.0"},
+    {"doc": "docs/deployment.md:5", "kind": "version", "claim": "Python 3.11+", "matches_source": true, "evidence": "pyproject.toml:5 requires-python >=3.11"},
+    {"doc": "docs/THIRD_PARTY_NOTICES.md:11-22", "kind": "version", "claim": "postgis 16-3.4-alpine, valkey 8-alpine, caddy 2.9-alpine, python 3.12-slim, llama.cpp server, ntfy v2.11.0", "matches_source": true, "evidence": "infra/docker-compose.yml:3,20,51,69,95; infra/Dockerfile.api:1"},
+    {"doc": "README.md:66,49; docs/deployment.md:14,17-18", "kind": "port", "claim": "8000", "matches_source": true, "evidence": "explicit --port 8000; infra/Dockerfile.api:24,29; Caddyfile api:8000"},
+    {"doc": "docs/deployment.md:26", "kind": "port", "claim": "5432, 6379, 8080 internal", "matches_source": true, "evidence": "docker-compose.yml:40,41,78 (8080 llama), DATABASE_URL :5432, VALKEY redis :6379; only caddy publishes 80/443"},
+    {"doc": "docs/deployment.md:17-18", "kind": "endpoint", "claim": "/docs, /health/live, /health/ready", "matches_source": true, "evidence": "services/api/app/main.py:90,99 FastAPI default docs"},
+    {"doc": "docs/security.md:14,17; packages/api_contracts/README.md:13-15", "kind": "endpoint", "claim": "GET /api/v1/helpers/requests, POST /api/v1/helpers/requests/{id}/accept, POST /api/v1/sos, /api/v1/ws, /api/v1/magma/*", "matches_source": true, "evidence": "sos.py:116,527,603; ws.py:11 + main.py:122; magma.py:10"},
+    {"doc": "docs/openapi.json (= packages/api_contracts/openapi.json, identical)", "kind": "endpoint", "claim": "61 paths", "matches_source": true, "evidence": "every path has a route in app/api/v1/*.py (router decorators) or main.py:90,99"},
+    {"doc": "README.md:18-27", "kind": "structure", "claim": "apps/mobile, packages/api_contracts, services/api, infra, docs", "matches_source": true, "evidence": "all exist"},
+    {"doc": "docs/deployment.md:20; docs/THIRD_PARTY_NOTICES.md", "kind": "platform", "claim": "Oracle Cloud VM + Docker Compose + Caddy", "matches_source": true, "evidence": "infra/docker-compose.yml, Caddyfile; no other platform config or doc contradicts"},
+    {"doc": "README.md:87", "kind": "count", "claim": "mobile test coverage list (SOS state machine, idempotency, contacts, realtime stream, TTS priority, offline store, voice parser, AI mock, action button widget)", "matches_source": true, "evidence": "apps/mobile/test/mock_api_client_test.dart:21-90; speech_priority, offline_store, voice_command_parser, mock_ai_assistant, widgets/action_button tests exist"},
+    {"doc": "README.md:43", "kind": "status", "claim": "without API_BASE_URL the app uses MockApiClient", "matches_source": true, "evidence": "app_config.dart:24; providers.dart:21"},
+    {"doc": "docs/security.md:5,8,11,18", "kind": "status", "claim": "single-flight login lock 1/h, nh3 sanitization, jti revocation, security headers + HSTS prod, log redaction", "matches_source": true, "evidence": "token_provider.py:15,44; normalizer.py:4,13; deps.py:44-45, ws.py:32-33; middleware.py:40-47; logging.py:22,33"},
+    {"doc": "packages/api_contracts/README.md:12", "kind": "other", "claim": "error format {error:{code,message,request_id}}", "matches_source": true, "evidence": "services/api/app/core/errors.py:27"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name NETRA SIAGA; README.md:3 problem (O&M preparedness and evacuation help for blind people with MAGMA geohazard context); README.md:9-11 features per role"},
+    "D2": {"result": "no", "evidence": "Backend: README.md:33 Python 3 + uv, README.md:61-66 uv sync/alembic/seed/uvicorn; Mobile: README.md:31-32 Flutter/Android SDK, README.md:38-40 flutter pub get/flutter run, README.md:91-94 build APK; infra: docs/deployment.md:27-39 docker compose up"},
+    "D3": {"result": "no", "evidence": "Backend reads Settings (services/api/app/core/config.py:15-50), all with defaults; MAGMA_APP_ID/SECRET_KEY default REPLACE_ME are in .env.example:25-26 which README.md:63 and docs/deployment.md:10-11,35 point to. Mobile API_BASE_URL (app_config.dart:16) documented README.md:43-55. Compose vars in .env.example:45-48 and deployment.md:35"},
+    "D4": {"result": "no", "evidence": "Code calls MAGMA (config.py:29 vsi.esdm.go.id/data/api, services/magma/client.py). Docs: security.md:4-7 backend-only credentials, MagmaTokenProvider login once per hour, cache fallback, status levels/magnitudes/recommendations/volcano_advisory; THIRD_PARTY_NOTICES.md:25 geohazard API + pmbgi WMS layers; MOBILE_DEPENDENCIES.md:45-46 all MAGMA calls via backend; packages/api_contracts/README.md:15 and docs/openapi.json /api/v1/magma/volcano/status etc."},
+    "D5": {"result": "no", "evidence": "README.md:15-16 Flutter mobile; FastAPI, PostgreSQL/PostGIS, Valkey, MAGMA adapter, WebSocket, Docker Compose + Caddy; README.md:22,45-49 mobile -> backend via API_BASE_URL; MOBILE_DEPENDENCIES.md:45-46 MAGMA only through backend; deployment.md:20 Oracle Cloud VM"},
+    "D6": {"result": "no", "evidence": "docs/BACKEND_DEPENDENCIES.md:7-20 lists all 13 backend runtime deps (name, version, source URL, licence); apps/mobile/MOBILE_DEPENDENCIES.md:13-32 lists all 20 mobile deps (name, version, pub.dev/path, licence). 33/33 = 100%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "every command/path/env name in documented_commands exists (manifests, alembic.ini, app/seed.py, infra scripts, compose services/profiles, .env.example)"},
+    "D9": {"result": "no", "evidence": "docs/pip_audit_report.md:3-6 pip-audit 2.10.1 result 'No known vulnerabilities found' (file is UTF-16 encoded); linked from README.md:111 and security.md:22"},
+    "D10": {"result": "no", "evidence": "all claims in claims_checked match: dependency versions vs uv.lock/pubspec.lock, runtime versions, ports 8000/8080/5432/6379, 61 OpenAPI paths vs routes, structure map, Oracle Cloud platform, test coverage list, mock-mode statement, security.md control claims"},
+    "D11": {"result": "no", "evidence": "no TODO/TBD/placeholder in README.md, docs/*.md, packages/api_contracts/README.md, apps/mobile/MOBILE_DEPENDENCIES.md (grep + read); relative links security.md:22 -> pip_audit_report.md and THIRD_PARTY_NOTICES.md:6 -> BACKEND_DEPENDENCIES.md exist"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "no image in docs; README.md:18-27 is a folder tree, not a component/arrow diagram; no Mermaid"},
+    "Q2": {"result": "yes", "evidence": "docs/openapi.json (OpenAPI 3.1, 61 paths) referenced in README.md:103; docs/deployment.md:17 interactive /docs"},
+    "Q3": {"result": "yes", "evidence": "docs/deployment.md:20-48 Oracle Cloud VM provisioning, env vars to set (line 35), docker compose -f infra/docker-compose.yml up -d --build (line 39), DNS/TLS, healthcheck"},
+    "Q4": {"result": "no", "evidence": "README.md:9-11 is a feature list per role; no step-by-step user flow or captioned screenshots"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map README.md:18-27 (each folder with its role); developer notes README.md:69 (uv run pytest -v) and README.md:81-85 (flutter analyze / flutter test)"},
+    "Q7": {"result": "no", "evidence": "no limitations/known issues/troubleshooting section; only isolated notes (README.md:43 mock mode, README.md:99 signing note)"}
+  },
+  "unlisted": [
+    "apps/mobile/README.md is the unmodified Flutter template README (not team documentation)",
+    "docs/pip_audit_report.md is UTF-16LE encoded, shows garbled in plain-text viewers",
+    "README.md:15-16 and docs/deployment.md:28-30 refer to branches 1_mobile / 2_backend (git clone -b 2_backend); the shallow clone shows only main, so the branch could not be verified (clone instruction = UNLISTED)",
+    "docs/THIRD_PARTY_NOTICES.md:3 says mobile dependencies 'are merged here upon branch integration', but they remain in apps/mobile/MOBILE_DEPENDENCIES.md (not merged)",
+    "Dependency scan covers backend only; no mobile scan result"
+  ],
+  "flags": [],
+  "notes": [
+    "Outside links are only source/licence URLs and the clone URL, not documentation hosted outside the repo, so DOC-OUTSIDE-REPO not raised.",
+    "docs/security.md:24-25 contains an AI-assistance disclosure (D7 held).",
+    "Implementasi facts used only as a map of parts."
+  ]
+}

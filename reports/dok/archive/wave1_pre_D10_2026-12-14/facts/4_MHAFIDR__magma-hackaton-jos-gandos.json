@@ -1,0 +1,215 @@
+{
+  "team": "Jos Gandos",
+  "folder": "4_MHAFIDR__magma-hackaton-jos-gandos",
+  "row_original": 4,
+  "live_row": 4,
+  "commit": "0388dd6 2026-12-13 07:07:13 +0700",
+  "source_url": "https://github.com/MHAFIDR/magma-hackaton-jos-gandos.git",
+  "parts": [
+    {
+      "path": "server.js + public/",
+      "stack": "Node.js/Express backend serving static vanilla JS + Three.js frontend from public/",
+      "role": "fullstack",
+      "runtime": true
+    }
+  ],
+  "doc_files": [
+    {
+      "path": "README.md",
+      "kind": "readme",
+      "lines_or_pages": 62
+    },
+    {
+      "path": "docs/api-magma.md",
+      "kind": "md",
+      "lines_or_pages": 34
+    },
+    {
+      "path": "CLAUDE.md",
+      "kind": "md",
+      "lines_or_pages": 2
+    },
+    {
+      "path": ".claude/skills/magma-antislop/SKILL.md",
+      "kind": "md",
+      "lines_or_pages": 60
+    },
+    {
+      "path": "docs/Peraturan_MAGMA_API_Hack_2026.pdf",
+      "kind": "pdf",
+      "lines_or_pages": 9
+    }
+  ],
+  "outside_links": [
+    {
+      "file": "README.md",
+      "line": 13,
+      "target_kind": "web"
+    }
+  ],
+  "env_vars_used": {
+    "per_part": [
+      {
+        "part": "server.js",
+        "names": [
+          "PORT (default 3000)",
+          "MAGMA_API_BASE_URL (default vsi.esdm.go.id/data/api/v2)",
+          "MAGMA_APP_ID (required, default '')",
+          "MAGMA_SECRET_KEY (required, default '')",
+          "CACHE_REFRESH_MS (default 2 min)"
+        ],
+        "template": ".env.example:1-5 lists all five"
+      }
+    ]
+  },
+  "magma_used_in_code": {
+    "found": true,
+    "evidence": [
+      "server.js:16 BASE_URL vsi.esdm.go.id/data/api/v2",
+      "server.js:21 LOGIN_URL .../login/stakeholder",
+      "server.js:22-23 /volcano/list/status, /earthquake-tsunami/latest"
+    ]
+  },
+  "direct_runtime_deps": {
+    "count": 3,
+    "manifests": [
+      "package.json:20-24 dotenv, express, three"
+    ]
+  },
+  "component_list": {
+    "path": "README.md:46-52",
+    "entries_complete": 3,
+    "coverage_pct": 100,
+    "fields_present": [
+      "name",
+      "version",
+      "source",
+      "licence"
+    ]
+  },
+  "documented_commands": [
+    {
+      "doc": "README.md:20",
+      "command_or_path": "npm install",
+      "matches_source": true,
+      "evidence": "package.json exists"
+    },
+    {
+      "doc": "README.md:21",
+      "command_or_path": "cp .env.example .env",
+      "matches_source": true,
+      "evidence": ".env.example exists"
+    },
+    {
+      "doc": "README.md:21",
+      "command_or_path": "MAGMA_API_BASE_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY",
+      "matches_source": true,
+      "evidence": "server.js:16-18, .env.example:2-4"
+    },
+    {
+      "doc": "README.md:22",
+      "command_or_path": "node server.js / PORT",
+      "matches_source": true,
+      "evidence": "server.js exists; server.js:15 PORT"
+    },
+    {
+      "doc": "README.md:40-44",
+      "command_or_path": "server.js, public/app.js, public/content.js, public/scene.js, public/sound.js",
+      "matches_source": true,
+      "evidence": "ls public/: app.js content.js index.html scene.js sound.js style.css util.js"
+    },
+    {
+      "doc": "README.md:62",
+      "command_or_path": "public/index.html, public/style.css",
+      "matches_source": true,
+      "evidence": "ls public/"
+    },
+    {
+      "doc": "docs/api-magma.md:15",
+      "command_or_path": ".token-cache.json",
+      "matches_source": true,
+      "evidence": "server.js:30 writes it (runtime file, gitignored)"
+    }
+  ],
+  "mistakes_checked": {
+    "D1": {
+      "result": "no",
+      "evidence": "README.md:1 name 'Siaga Warga'; README.md:3 problem/purpose (preparedness drill for eruption and earthquake, official MAGMA status); README.md:29-34 features"
+    },
+    "D2": {
+      "result": "no",
+      "evidence": "README.md:17-23 names Node.js and gives npm install, cp .env.example .env, node server.js (no version required, ruling 14 Dec 2026)"
+    },
+    "D3": {
+      "result": "no",
+      "evidence": "Required vars MAGMA_APP_ID, MAGMA_SECRET_KEY (server.js:17-18, no working default) are named in README.md:21 and listed in .env.example:3-4, which README.md:21 points to"
+    },
+    "D4": {
+      "result": "no",
+      "evidence": "README.md:3 and README.md:27 data goes through the server proxy, cached, login max 1x/hour, client never calls MAGMA; docs/api-magma.md:3-34 login + volcano/list/status + earthquake-tsunami/latest, which match server.js:21-23"
+    },
+    "D5": {
+      "result": "no",
+      "evidence": "Stack: Node.js README.md:17, Express proxy README.md:40, Three.js README.md:32, Web Audio README.md:33. Connection: README.md:27 client -> server.js (cache) -> MAGMA; hosting Railway README.md:13"
+    },
+    "D6": {
+      "result": "no",
+      "evidence": "README.md:48-52 lists dotenv, express, three, each with version, npm and licence: 3/3 direct runtime deps in package.json:20-24 = 100%"
+    },
+    "D7": {
+      "result": "HELD",
+      "evidence": "held by Toni 14 Dec 2026"
+    },
+    "D8": {
+      "result": "no",
+      "evidence": "All documented commands, paths and env names exist (see documented_commands)"
+    },
+    "D9": {
+      "result": "no",
+      "evidence": "README.md:54 '`npm audit`: 0 kerentanan.'"
+    }
+  },
+  "practices_checked": {
+    "Q1": {
+      "result": "no",
+      "evidence": "No diagram image or Mermaid/ASCII diagram in README.md or docs/"
+    },
+    "Q2": {
+      "result": "no",
+      "evidence": "Own endpoint GET /api/disasters?type= (server.js:196) is not documented; docs/api-magma.md documents only MAGMA's endpoints"
+    },
+    "Q3": {
+      "result": "no",
+      "evidence": "README.md:11-13 only gives the deployed URL; no platform steps, build command or production env"
+    },
+    "Q4": {
+      "result": "no",
+      "evidence": "README.md:29-34 is a feature list, not a step-by-step flow; no screenshots"
+    },
+    "Q5": {
+      "result": "yes",
+      "evidence": "README.md:27 credentials only in .env/server-side, response cache, login max 1x per hour; docs/api-magma.md:15 token reuse until expired_at, 429 on >1 login/hour; README.md:58 attribution 'MAGMA Indonesia, PVMBG' + README.md:5 not-an-official-warning disclaimer"
+    },
+    "Q6": {
+      "result": "no",
+      "evidence": "Structure map README.md:36-44, but the only developer note is in .claude/skills/magma-antislop/SKILL.md (AI-assistant file, not documentation, ruling 14 Dec 2026)"
+    },
+    "Q7": {
+      "result": "no",
+      "evidence": "No limitations/troubleshooting section; there are only scattered remarks (README.md:33 sound needs a first interaction, README.md:58 scenario numbers are fictional)"
+    }
+  },
+  "unlisted": [
+    "docs/Peraturan_MAGMA_API_Hack_2026.pdf is a copy of the competition rules (9 pages, read p1), not team documentation",
+    "README.md:7-13 suggests the public link as the main way to run; local steps follow"
+  ],
+  "flags": [],
+  "notes": [
+    "Single runtime part: server.js serves public/ statically (server.js:224-225); the Implementasi facts list backend and frontend separately, but the frontend has no separate run step",
+    "README.md:13 link is the deployed app, not a doc, so no DOC-OUTSIDE-REPO",
+    "Repo CLAUDE.md/.claude SKILL.md are instructions to the team's coding assistant, not text aimed at graders: no PROMPT-INJECTION",
+    "Calibration items for Toni: D2 (Node.js with no version) and Q6 (developer note only in .claude SKILL.md). If both go the other way: M=0, P=1, score 6, so the score is the same",
+    "AI use is disclosed in README.md:60-62 (D7 held)",
+    "Main session 14 Dec 2026: D2 and Q6 changed after Toni's rulings (version not required; AI-assistant files are not docs)."
+  ]
+}

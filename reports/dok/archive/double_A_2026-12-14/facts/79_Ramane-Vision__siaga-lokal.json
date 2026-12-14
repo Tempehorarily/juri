@@ -1,0 +1,117 @@
+{
+  "team": "ceo antropic",
+  "folder": "79_Ramane-Vision__siaga-lokal",
+  "row_original": 79,
+  "live_row": 78,
+  "commit": "4681586 2026-12-13 23:41:35 +0700",
+  "parts": [
+    {"path": "app", "stack": "Flutter (web + Android)", "role": "frontend", "runtime": true},
+    {"path": "backend", "stack": "Node 20+/TypeScript, Fastify", "role": "backend", "runtime": true},
+    {"path": "safepoints", "stack": "C# ASP.NET Core 8", "role": "backend", "runtime": true},
+    {"path": "deploy + docker-compose.yml", "stack": "Docker Compose + Caddy", "role": "other", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 237},
+    {"path": "app/README.md", "kind": "readme", "lines_or_pages": 16, "note": "unmodified Flutter template README, not team doc"},
+    {"path": "docs/komponen.md", "kind": "md", "lines_or_pages": 248},
+    {"path": "docs/pengumpulan.md", "kind": "md", "lines_or_pages": 29},
+    {"path": "docs/kendala-akses-api.md", "kind": "md", "lines_or_pages": 56},
+    {"path": "docs/penggunaan-ai.md", "kind": "md", "lines_or_pages": 36},
+    {"path": "docs/demo.md", "kind": "md", "lines_or_pages": 29},
+    {"path": "docs/layanan-titik-aman.md", "kind": "md", "lines_or_pages": 95, "note": "design spec / contract for C# service (plan-like: 'Keputusan terbuka', 'Definisi selesai')"},
+    {"path": "docs/rencana-perbaikan.md", "kind": "md", "lines_or_pages": 58, "note": "plan"},
+    {"path": "docs/pembagian-tugas.md", "kind": "md", "lines_or_pages": 87, "note": "plan (task split)"},
+    {"path": "docs/jobs.md", "kind": "md", "lines_or_pages": 67, "note": "status snapshot 13 Dec 02.00, record of earlier phase"},
+    {"path": "docs/status-developer-a.md", "kind": "md", "lines_or_pages": 36, "note": "status record 13 Dec 00.00"},
+    {"path": "docs/catatan-overpass-untuk-a.md", "kind": "md", "lines_or_pages": 58, "note": "dated internal note (record)"},
+    {"path": "docs/catatan-peta-untuk-a.md", "kind": "md", "lines_or_pages": 40, "note": "dated internal note (record)"},
+    {"path": "docs/surat-ke-panitia-wms.md", "kind": "md", "lines_or_pages": 36, "note": "draft letter to committee"},
+    {"path": "docs/audit/npm-audit-backend.txt", "kind": "txt", "lines_or_pages": 51},
+    {"path": "docs/audit/pemindaian-osv-flutter-dan-node.txt", "kind": "txt", "lines_or_pages": 18},
+    {"path": "docs/fixtures/safe-points.sample.json", "kind": "other", "lines_or_pages": 0},
+    {"path": ".github/pull_request_template.md", "kind": "md", "lines_or_pages": 16},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 36},
+    {"path": "img/tampilan-hp.jpg, img/tampilan-web.jpg, img/lapisan-peta.jpg, img/demo-*.png, img/0*-*.png mockups", "kind": "image", "lines_or_pages": 0}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 8, "target_kind": "video"},
+    {"file": "README.md", "line": 9, "target_kind": "web"},
+    {"file": "docs/pengumpulan.md", "line": 12, "target_kind": "video"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["MAGMA_APP_ID (required)", "MAGMA_SECRET_KEY (required)", "MAGMA_BASE_URL", "MAGMA_TOKEN", "PORT", "HOST", "CORS_ORIGINS", "CACHE_TTL_*", "STALE_AFTER", "SAFE_POINTS_URL", "INTERNAL_KEY", "SAFE_POINTS_EXCLUDE", "ENABLE_BMKG", "ENABLE_OPENMETEO"], "template": ".env.example (README.md:149 cp ../.env.example .env)"},
+    {"part": "safepoints", "names": ["INTERNAL_KEY (required)", "NODE_BASE_URL (required)", "OVERPASS_URL", "OSRM_BASE_URL", "USER_AGENT"], "template": "docs/layanan-titik-aman.md:84-90 table; docker-compose.yml:24 sets NODE_BASE_URL; .env.example:28 INTERNAL_KEY"},
+    {"part": "app", "names": ["API_BASE (dart-define, optional: empty = mock)", "ENABLE_WMS (dart-define, default)"], "template": "README.md:141,158"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/src/config.ts:8 MAGMA_BASE_URL default https://vsi.esdm.go.id/data", "backend/src/routes/api.ts:66 magma.getJson('/api/v2/volcano/list')"]},
+  "direct_runtime_deps": {"count": 20, "manifests": ["backend/package.json dependencies: 4 (@fastify/cors, @fastify/rate-limit, fastify, zod)", "app/pubspec.yaml dependencies: 16 (flutter sdk + 15 packages incl. url_launcher)", "safepoints/SafePoints.Api/SafePoints.Api.csproj: 0 PackageReference (framework only)"]},
+  "component_list": {"path": "docs/komponen.md", "entries_complete": 0, "coverage_pct": 0, "fields_present": ["name", "version", "licence"], "note": "No table has a source column (registry name or URL); headings name only lock files (komponen.md:75, :178). url_launcher (pubspec.yaml:43) absent from the list."},
+  "documented_commands": [
+    {"doc": "README.md:136-138", "command_or_path": "cd app; flutter pub get; flutter run -d chrome --web-port 5000", "matches_source": true, "evidence": "app/pubspec.yaml exists"},
+    {"doc": "README.md:148-151", "command_or_path": "cd backend; cp ../.env.example .env; npm install; npm run dev", "matches_source": true, "evidence": ".env.example at repo root; backend/package.json:11 script dev"},
+    {"doc": "README.md:158", "command_or_path": "--dart-define=API_BASE", "matches_source": true, "evidence": "app/lib/config.dart:3"},
+    {"doc": "README.md:168", "command_or_path": "cd app && flutter test && flutter analyze", "matches_source": true, "evidence": "app/test/ exists"},
+    {"doc": "README.md:169", "command_or_path": "cd backend && npm test && npm run typecheck", "matches_source": true, "evidence": "backend/package.json scripts test, typecheck"},
+    {"doc": "README.md:170", "command_or_path": "cd safepoints && dotnet test", "matches_source": false, "evidence": "safepoints/ holds only Dockerfile, SafePoints.Api/, SafePoints.Tests/; no .sln or .csproj in safepoints/ (find -name '*.sln*' empty), so dotnet test has no project to run; CI runs 'dotnet test SafePoints.Tests' (.github/workflows/ci.yml:59)"},
+    {"doc": "README.md:176", "command_or_path": "./scripts/build-web.sh with API_BASE", "matches_source": true, "evidence": "scripts/build-web.sh:6"},
+    {"doc": "README.md:177", "command_or_path": "SITE_ADDRESS=... docker compose up -d --build", "matches_source": true, "evidence": "docker-compose.yml, deploy/Caddyfile:13 {$SITE_ADDRESS}"},
+    {"doc": "README.md:180", "command_or_path": "flutter build apk --release --split-per-abi", "matches_source": true, "evidence": "standard Flutter command, app/android exists"},
+    {"doc": "README.md:104", "command_or_path": "node scripts/capture-snapshot.mjs", "matches_source": true, "evidence": "scripts/capture-snapshot.mjs"},
+    {"doc": "README.md:110", "command_or_path": "node scripts/warm-map-tiles.mjs", "matches_source": true, "evidence": "scripts/warm-map-tiles.mjs"},
+    {"doc": "README.md:94", "command_or_path": "ENABLE_BMKG / ENABLE_OPENMETEO", "matches_source": true, "evidence": "backend/src/external.ts:100,116"},
+    {"doc": "README.md:98", "command_or_path": "app/assets/snapshot/snapshot.json", "matches_source": true, "evidence": "file exists"},
+    {"doc": "README.md:220", "command_or_path": "app/assets/fonts/ licences", "matches_source": true, "evidence": "Inter-LICENSE.txt, OFL-PlusJakartaSans.txt exist"},
+    {"doc": "docs/layanan-titik-aman.md:84-90", "command_or_path": "INTERNAL_KEY, NODE_BASE_URL, SAFE_POINTS_URL, SAFE_POINTS_EXCLUDE", "matches_source": true, "evidence": "safepoints/SafePoints.Api/Options.cs:24,27; backend/src/config.ts:20-22"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:124", "kind": "version", "claim": "Flutter 3.38", "matches_source": true, "evidence": "app/pubspec.yaml:22 sdk ^3.10.8 (Dart 3.10 = Flutter 3.38); pubspec.lock flutter >=3.38.4"},
+    {"doc": "README.md:125,131", "kind": "version", "claim": "Node 20+", "matches_source": true, "evidence": "backend/package.json engines node >=20"},
+    {"doc": "README.md:126", "kind": "version", "claim": "ASP.NET Core 8, no third-party NuGet packages", "matches_source": true, "evidence": "SafePoints.Api.csproj TargetFramework net8.0, no PackageReference"},
+    {"doc": "README.md:151", "kind": "port", "claim": "backend http://localhost:8080", "matches_source": true, "evidence": "backend/src/config.ts:11 PORT default 8080"},
+    {"doc": "README.md:161", "kind": "port", "claim": "default CORS_ORIGINS allows localhost:5000 and :8080", "matches_source": true, "evidence": ".env.example:17 (template the reader copies) lists both; code default config.ts:13 only 5000 -> not a clear contradiction"},
+    {"doc": "README.md:77-85", "kind": "endpoint", "claim": "/api/risk, /api/volcano/status, /api/volcano/report, /api/geofence, /api/latest, /api/photo/eruption, /api/map-layer/wms", "matches_source": true, "evidence": "backend/src/routes/api.ts:34,55,63,76,101; geofence.ts:135; map_layer.ts:151"},
+    {"doc": "README.md:117", "kind": "endpoint", "claim": "/api/safe-points -> C# service", "matches_source": true, "evidence": "routes/api.ts:47; safepoints Program.cs:55 MapGet /safe-points"},
+    {"doc": "README.md:187-195", "kind": "structure", "claim": "app/lib/{ui,models,state,data}, test/, backend/src/routes, src/magma, safepoints/SafePoints.Api, SafePoints.Tests, deploy/, docs/, img/, scripts/", "matches_source": true, "evidence": "ls of each path"},
+    {"doc": "README.md:127, docs/kendala-akses-api.md:29", "kind": "platform", "claim": "Docker Compose + Caddy on a VPS behind Cloudflare", "matches_source": true, "evidence": "docker-compose.yml, deploy/Caddyfile:1-9 Cloudflare trusted proxies, .github/workflows/deploy.yml VPS"},
+    {"doc": "docs/komponen.md:183-237", "kind": "version", "claim": "fastify 5.12.8, @fastify/cors 10.1.0, @fastify/rate-limit 10.3.0, zod 4.6.7", "matches_source": true, "evidence": "satisfy backend/package.json ranges ^5.1.0, ^10.0.1, ^10.1.1, ^4.6.7"},
+    {"doc": "docs/komponen.md:48-53, 71-72", "kind": "version", "claim": "qr_flutter 4.1.0, share_plus 13.3.1, printing 5.14.3, pdf 3.12.0, lucide 4.0.5, flutter_local_notifications 22.3.3, workmanager 0.10.10", "matches_source": true, "evidence": "satisfy app/pubspec.yaml:44-50 caret ranges"},
+    {"doc": "docs/demo.md:29", "kind": "status", "claim": "Video demonstrasi: belum ada.", "matches_source": false, "evidence": "contradicted by README.md:8 (demo video 3:50 listed) and docs/pengumpulan.md:12 (video demo 3 menit 50 detik, 13 Des 2026)"},
+    {"doc": "docs/pengumpulan.md:28", "kind": "count", "claim": "90 paket pub.dev scanned", "matches_source": true, "evidence": "pubspec.lock has 90 package entries"}
+  ],
+  "unfinished": [
+    {"doc": "docs/penggunaan-ai.md:18", "kind": "placeholder", "text": "(El: lengkapi) row left empty; :3 'Draf. Setiap anggota melengkapi bagiannya sendiri sebelum dikumpulkan.'; confirmed by docs/pengumpulan.md:15 'bagian El belum diisi'"},
+    {"doc": "docs/surat-ke-panitia-wms.md:3,11", "kind": "placeholder", "text": "'Draf. Isi nama tim dan kontak sebelum dikirim' and '[isi nama tim dan kontak]'"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-3 name + tagline, :17-26 problem and solution, :46-56 feature list"},
+    "D2": {"result": "no", "evidence": "app: README.md:131-141,156-158 Flutter SDK, flutter pub get/run; backend: README.md:145-152 Node 20+, npm install, npm run dev; safepoints: README.md:131,177 runs via Docker Compose (docker compose up -d --build), build in safepoints/Dockerfile"},
+    "D3": {"result": "no", "evidence": "backend required MAGMA_APP_ID/MAGMA_SECRET_KEY (config.ts:6-7) in .env.example:3-4, README.md:149 points to it; C# required INTERNAL_KEY/NODE_BASE_URL (Options.cs:24-29) in docs/layanan-titik-aman.md:84-88 and docker-compose.yml:24; app API_BASE README.md:141,158"},
+    "D4": {"result": "no", "evidence": "README.md:73-94 backend route -> MAGMA endpoint table, all calls via backend, login reuse/429 handling"},
+    "D5": {"result": "no", "evidence": "README.md:112-127 architecture diagram and technology table (Flutter -> Node/Fastify -> MAGMA, C# service, Docker Compose + Caddy)"},
+    "D6": {"result": "yes", "evidence": "docs/komponen.md:81 and :181 table headers Paket|Versi|Lisensi(|Jenis): no source column (registry or URL) in any table (also :8, :14, :46, :69); 0 of 20 direct runtime deps have all four fields; url_launcher (app/pubspec.yaml:43) not listed"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "yes", "evidence": "README.md:170 'cd safepoints && dotnet test': safepoints/ contains no .sln or .csproj (only SafePoints.Api/ and SafePoints.Tests/ subfolders), so the command has no project to run; CI uses 'dotnet test SafePoints.Tests' (.github/workflows/ci.yml:59)"},
+    "D9": {"result": "no", "evidence": "docs/audit/npm-audit-backend.txt:5 'found 0 vulnerabilities' (npm audit --omit=dev); docs/pengumpulan.md:22-28 summary; OSV scan docs/audit/pemindaian-osv-flutter-dan-node.txt:6-8"},
+    "D10": {"result": "yes", "evidence": "docs/demo.md:29 'Video demonstrasi: belum ada.' contradicts README.md:8 and docs/pengumpulan.md:12 (3:50 demo video exists, 13 Des 2026); two team docs contradict each other. All other checked claims (versions, ports, endpoints, structure, platform) match."},
+    "D11": {"result": "yes", "evidence": "docs/penggunaan-ai.md:18 '(El: lengkapi)' empty row and :3 'Draf...'; docs/surat-ke-panitia-wms.md:11 '[isi nama tim dan kontak]'. Note: the penggunaan-ai item is the AI-disclosure doc (D7 HELD, so not counted under an item); the surat placeholder stands alone."}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:114-120 ASCII diagram: Flutter -> Node backend -> MAGMA / BMKG, Open-Meteo; /api/safe-points -> C# service -> Overpass, OSRM; tiles -> OpenTopoMap (5+ components with arrows); also docs/layanan-titik-aman.md:6-11"},
+    "Q2": {"result": "yes", "evidence": "docs/layanan-titik-aman.md:20-65 own C# API GET /safe-points with parameter table, header, error codes and full example response; README.md:77-85 own backend route list"},
+    "Q3": {"result": "yes", "evidence": "README.md:173-183 build-web.sh with API_BASE, SITE_ADDRESS docker compose up -d --build, Caddy HTTPS, backend/.env; docker-compose.yml:1-2 prerequisites"},
+    "Q4": {"result": "yes", "evidence": "docs/demo.md:6-13 step-by-step flow over Beranda, Peta, Kejadian, Siaga and offline (5 features) plus captioned screenshots docs/demo.md:17-23 (img/demo-beranda.png etc.)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map README.md:185-195 with role per folder; developer note README.md:165-171 how to run tests (and docs/pembagian-tugas.md:10-27 workflow conventions)"},
+    "Q7": {"result": "yes", "evidence": "README.md:197-207 Known limits (e.g. MAGMA text truncated at source :199; WMS blocked -> use InaRISK layers :203; credential expiry :206); docs/kendala-akses-api.md:14-40 troubleshooting"}
+  },
+  "unlisted": [
+    "app/README.md is the unmodified Flutter template (not team doc)",
+    "app/pubspec.lock is stale (lacks qr_flutter, share_plus, printing, workmanager, lucide_icons_flutter, flutter_local_notifications, url_launcher that pubspec.yaml requires); komponen.md 'daftar lengkap' is built from it",
+    "README.md:161 says default CORS_ORIGINS allows 5000 and 8080; code default (backend/src/config.ts:13) allows only 5000, template .env.example:17 has both (not counted as D10)"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "Plans/records not checked for D10/D11: rencana-perbaikan.md, pembagian-tugas.md, jobs.md, status-developer-a.md, catatan-*-untuk-a.md, layanan-titik-aman.md (design spec).",
+    "Implementasi facts used only as a map of parts."
+  ]
+}

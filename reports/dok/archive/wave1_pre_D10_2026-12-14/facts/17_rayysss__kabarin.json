@@ -1,0 +1,54 @@
+{
+  "team": "kemarin kita gagal di gdgoc itb jadi kita coba daftar disini",
+  "folder": "17_rayysss__kabarin",
+  "row_original": 17,
+  "live_row": 16,
+  "commit": "928a913 2026-12-13 19:17:51 +0700",
+  "parts": [
+    {"path": "server.js, lib/ (serves public/)", "stack": "Node.js 22, built-in http", "role": "fullstack", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 92},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 17}
+  ],
+  "outside_links": [],
+  "env_vars_used": {"per_part": [{"part": "server.js, lib/magma.js", "names": ["DATA_DIR (default var)", "PORT (default 3000)", "REFRESH_MINUTES (default 10)", "VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT (default)", "MAGMA_TOKEN (optional)", "MAGMA_BASE_URL (unset = sample data)", "MAGMA_APP_ID", "MAGMA_SECRET_KEY"], "template": ".env.example:1-17 lists all 10; README.md:77 points to it"}]},
+  "magma_used_in_code": {"found": true, "evidence": ["lib/magma.js:18 fetch(new URL(path, process.env.MAGMA_BASE_URL))", "lib/magma.js:30 /api/login/stakeholder", "lib/magma.js:79-82 /api/v2/volcano/var, volcano/list/status-date, earthquake-tsunami, ground-movement", "lib/magma.js:95 /api/public/geohazard/my-location"]},
+  "direct_runtime_deps": {"count": 3, "manifests": ["package.json:16-20 (@fontsource/plus-jakarta-sans, leaflet, web-push)"]},
+  "component_list": {"path": "README.md:57-67", "entries_complete": 3, "coverage_pct": 100, "fields_present": ["name", "version", "source", "licence"]},
+  "documented_commands": [
+    {"doc": "README.md:76", "command_or_path": "npm install", "matches_source": true, "evidence": "package.json exists"},
+    {"doc": "README.md:77", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": ".env.example exists"},
+    {"doc": "README.md:78", "command_or_path": "npm run vapid", "matches_source": true, "evidence": "package.json:14 script vapid"},
+    {"doc": "README.md:79", "command_or_path": "npm start", "matches_source": true, "evidence": "package.json:12 script start"},
+    {"doc": "README.md:80", "command_or_path": "npm test", "matches_source": true, "evidence": "package.json:13 script test; test/core.test.js exists"},
+    {"doc": "README.md:32", "command_or_path": "lib/magma.js", "matches_source": true, "evidence": "file exists"},
+    {"doc": "README.md:51", "command_or_path": "data/sample.json, MAGMA_BASE_URL", "matches_source": true, "evidence": "data/sample.json exists; lib/magma.js:15"},
+    {"doc": "README.md:34-35", "command_or_path": "MAGMA_TOKEN, REFRESH_MINUTES", "matches_source": true, "evidence": "lib/magma.js:12, server.js:16"},
+    {"doc": "README.md:26", "command_or_path": "var/snapshot.json", "matches_source": true, "evidence": "runtime-generated: server.js:14 DATA_DIR default var, server.js:53 writeJson('snapshot.json'); var/ in .gitignore"},
+    {"doc": "README.md:87", "command_or_path": ".env, var/ in .gitignore", "matches_source": true, "evidence": ".gitignore lines 2-3"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name Kabarin; README.md:9-11 problem; README.md:13-22 main features"},
+    "D2": {"result": "no", "evidence": "single runtime part; README.md:55 Node.js 22; README.md:75-80 npm install, cp .env.example .env, npm start (frontend served by server)"},
+    "D3": {"result": "no", "evidence": ".env.example:1-17 lists every variable read in server.js:14-33 and lib/magma.js:12-26; README.md:77 points to it"},
+    "D4": {"result": "no", "evidence": "README.md:30-51 server-side access, login/token reuse, endpoint table, cache flow"},
+    "D5": {"result": "no", "evidence": "README.md:55 stack; README.md:24-28 Browser -> Server Kabarin -> API MAGMA, cache, Web Push"},
+    "D6": {"result": "no", "evidence": "README.md:59-63 lists leaflet, web-push, @fontsource/plus-jakarta-sans with version, npm source, licence: 3/3 = 100% of package.json:16-20"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "all documented commands, scripts, paths and env var names exist (see documented_commands)"},
+    "D9": {"result": "no", "evidence": "README.md:71 npm audit, 13 Desember 2026: found 0 vulnerabilities"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:24-28 ASCII diagram: Browser (PWA) -> Server Kabarin -> API MAGMA, Web Push back to browser, with arrows"},
+    "Q2": {"result": "no", "evidence": "own endpoints (/api/snapshot, /api/location, /api/subscribe, /api/unsubscribe, /api/push-key in server.js:115-131) are not documented; only /api/snapshot named in the diagram README.md:25"},
+    "Q3": {"result": "no", "evidence": "README.md:83 is a one-line note to run behind an HTTPS reverse proxy (caddy example); no host/platform, production env vars or build steps; not a deployment guide"},
+    "Q4": {"result": "no", "evidence": "README.md:13-22 is a feature list; no step-by-step user flow or captioned screenshots"},
+    "Q5": {"result": "yes", "evidence": "README.md:34 login at most once per hour, token reuse; README.md:35 cache every REFRESH_MINUTES (10 min); README.md:32 credentials server-side; README.md:7 attribution MAGMA Indonesia, PVMBG and not-an-official-warning disclaimer"},
+    "Q6": {"result": "no", "evidence": "no folder/file map in README.md (only lib/magma.js mentioned); npm test line README.md:80 alone is a developer note without a structure map"},
+    "Q7": {"result": "no", "evidence": "no limitations/troubleshooting section; README.md:83 HTTPS requirement and README.md:21 stale-data label are scattered statements, not a section"}
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": ["Single small Node repo; README.md is the only documentation file. Leaflet is served from /vendor (public/index.html:14,16) from the npm package."]
+}

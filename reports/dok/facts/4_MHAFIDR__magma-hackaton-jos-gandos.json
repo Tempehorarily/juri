@@ -1,0 +1,79 @@
+{
+  "team": "Jos Gandos",
+  "folder": "4_MHAFIDR__magma-hackaton-jos-gandos",
+  "row_original": 4,
+  "live_row": 4,
+  "commit": "0388dd6 2026-12-13 07:07:13 +0700",
+  "parts": [
+    {"path": ".", "stack": "Node.js + Express 5 server (server.js) serving static public/ (vanilla JS ES modules, Three.js, Web Audio)", "role": "fullstack", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 62},
+    {"path": "docs/api-magma.md", "kind": "md", "lines_or_pages": 34, "note": "copy/summary of the MAGMA Open API v2 reference (login, volcano status, earthquake latest); not team documentation"},
+    {"path": "docs/Peraturan_MAGMA_API_Hack_2026.pdf", "kind": "pdf", "lines_or_pages": 0, "note": "copy of the competition rules; not team documentation, not read"},
+    {"path": "CLAUDE.md, .claude/settings.json, .claude/skills/magma-antislop/SKILL.md", "kind": "other", "lines_or_pages": 0, "note": "AI-assistant files, not documentation"}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 13, "target_kind": "web", "note": "public app URL (deployed app), not documentation; not opened"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": ".", "names": ["PORT (default 3000, server.js:15)", "MAGMA_API_BASE_URL (default vsi.esdm.go.id/data/api/v2, server.js:16)", "MAGMA_APP_ID (required, server.js:17)", "MAGMA_SECRET_KEY (required, server.js:18)", "CACHE_REFRESH_MS (default 120000, server.js:26)"], "template": ".env.example (lists all 5)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["server.js:16 BASE_URL vsi.esdm.go.id/data/api/v2", "server.js:21 LOGIN_URL", "server.js:22-23 /volcano/list/status, /earthquake-tsunami/latest", "server.js:125 fetch(BASE_URL + apiPath)"]},
+  "direct_runtime_deps": {"count": 3, "manifests": ["package.json:20-24 dependencies: dotenv ^18.0.10, express ^5.3.0, three ^0.187.0 (no devDependencies)"]},
+  "component_list": {"path": "README.md:46-52", "entries_complete": 3, "coverage_pct": 100, "fields_present": ["name", "version", "source", "licence"], "note": "3 of 3 direct runtime deps listed with all four fields; licences match package-lock.json (dotenv BSD-2-Clause line 166, express MIT line 259, three MIT line 836)"},
+  "documented_commands": [
+    {"doc": "README.md:20", "command_or_path": "npm install", "matches_source": true, "evidence": "package.json exists"},
+    {"doc": "README.md:21", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": ".env.example exists at repo root"},
+    {"doc": "README.md:21", "command_or_path": "MAGMA_API_BASE_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY", "matches_source": true, "evidence": "read in server.js:16-18; listed in .env.example:2-4"},
+    {"doc": "README.md:22", "command_or_path": "node server.js", "matches_source": true, "evidence": "server.js exists; package.json:13 start script node server.js"},
+    {"doc": "README.md:22", "command_or_path": "PORT", "matches_source": true, "evidence": "server.js:15 process.env.PORT"},
+    {"doc": "README.md:27", "command_or_path": ".env / server.js", "matches_source": true, "evidence": ".gitignore lists .env; server.js exists"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:50-52", "kind": "version", "claim": "dotenv 18.0.10, express 5.3.0, three 0.187.0", "matches_source": true, "evidence": "package.json:21-23 ^18.0.10, ^5.3.0, ^0.187.0; lock versions identical (package-lock.json:163, 256, 833)"},
+    {"doc": "README.md:17", "kind": "version", "claim": "Perlu Node.js (no version)", "matches_source": true, "evidence": "package.json:10 engines node >=18; no version claimed"},
+    {"doc": "README.md:22,25", "kind": "port", "claim": "localhost:3000, change via PORT", "matches_source": true, "evidence": "server.js:15 Number(process.env.PORT) || 3000; .env.example:1 PORT=3000"},
+    {"doc": "README.md:38-44", "kind": "structure", "claim": "server.js, public/app.js, public/content.js, public/scene.js, public/sound.js", "matches_source": true, "evidence": "all five files exist (ls public/); descriptions fit (server.js:140-146 in-memory cache, Express)"},
+    {"doc": "README.md:13", "kind": "platform", "claim": "hosted on Railway (up.railway.app)", "matches_source": true, "evidence": "no deploy config in repo and no other team doc names a different platform; nothing contradicts"},
+    {"doc": "README.md:27", "kind": "status", "claim": "client never calls MAGMA directly; server caches and limits login to 1x/hour", "matches_source": true, "evidence": "no esdm/magma URL in public/*.js (grep); server.js:27 LOGIN_MIN_GAP_MS 1h, server.js:81-84; cache server.js:142-187"},
+    {"doc": "README.md:31", "kind": "count", "claim": "dropdown grouped per Level I-IV + Gempa; each level has a package of 3 questions ('paket 3 soal berbeda')", "matches_source": true, "evidence": "app.js:146-152 optgroup per level; each pack path visits 3 steps (content.js levelOne/levelTwo/levelThree step 1-3). Note: content.js:77 maps Level IV to the Level III pack, so Level IV has no pack of its own; README:62 itself lists only Level I/II/III scenarios. Wording is ambiguous ('3 different questions' vs 'a different pack per level'), so not counted as a contradiction"},
+    {"doc": "README.md:32", "kind": "status", "claim": "Three.js orthographic camera", "matches_source": true, "evidence": "public/scene.js:2400 THREE.OrthographicCamera"},
+    {"doc": "README.md:33", "kind": "status", "claim": "speaker button toggles sound, choice saved in localStorage", "matches_source": true, "evidence": "public/index.html:35 #sound-btn; public/sound.js:12,36 localStorage"},
+    {"doc": "README.md:34", "kind": "status", "claim": "single full screen 100dvh", "matches_source": true, "evidence": "public/style.css:95 height: 100dvh"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name 'Siaga Warga'; README.md:3 problem (eruption/earthquake preparedness training with official MAGMA status); README.md:29-34 main features"},
+    "D2": {"result": "no", "evidence": "Single runtime part. README.md:17 Node.js needed; README.md:19-23 npm install, cp .env.example .env, node server.js; README.md:25 open localhost:3000"},
+    "D3": {"result": "no", "evidence": "Required vars MAGMA_APP_ID, MAGMA_SECRET_KEY (server.js:17-18, empty default) named in README.md:21 and listed in .env.example:3-4; README points to the template. Other vars have defaults and are also in .env.example"},
+    "D4": {"result": "no", "evidence": "README.md:3 official status data from MAGMA Indonesia (PVMBG) via a server proxy; README.md:31 volcano status per level and latest earthquake; README.md:21,27 credentials in .env, client never calls MAGMA, all through server.js which caches and limits login to 1x/hour"},
+    "D5": {"result": "no", "evidence": "Stack: Node.js (README.md:17), Express proxy with in-memory cache (README.md:40), Three.js (README.md:32,43), Web Audio (README.md:33); connection: browser -> server.js -> MAGMA API (README.md:27), hosting Railway (README.md:13)"},
+    "D6": {"result": "no", "evidence": "README.md:48-52 table with name, version, source, licence for dotenv, express, three = 3 of 3 direct runtime deps (package.json:20-24), 100%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All documented commands, files and env names exist: npm install (package.json), .env.example, node server.js, MAGMA_* and PORT read in server.js:15-18 (see documented_commands)"},
+    "D9": {"result": "no", "evidence": "README.md:54 '`npm audit`: 0 kerentanan.'"},
+    "D10": {"result": "no", "evidence": "All claims checked match: dep versions vs package.json ranges, port 3000 (server.js:15), structure table files exist, Railway uncontradicted, login 1x/hour (server.js:27), orthographic camera (scene.js:2400), 100dvh (style.css:95). Borderline: README.md:31 'Setiap level punya paket 3 soal berbeda' while content.js:77 reuses the Level III pack for Level IV; ambiguous wording, not counted"},
+    "D11": {"result": "no", "evidence": "README.md read in full: no placeholder/TODO, no relative links; all backticked paths exist"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "No diagram image and no Mermaid/ASCII diagram in README.md"},
+    "Q2": {"result": "no", "evidence": "Own endpoint GET /api/disasters?type= (server.js:196) is not documented in README.md; docs/api-magma.md documents MAGMA's endpoints, not the team's"},
+    "Q3": {"result": "no", "evidence": "README.md:11-13 only gives the deployed URL; no deployment steps, platform build command or production env guidance"},
+    "Q4": {"result": "no", "evidence": "README.md:29-34 is a feature list; no step-by-step user flow or captioned screenshots"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "Structure map exists (README.md:36-44) but no developer note (no test/lint instructions, no how-to-add-feature, no conventions); AI-assistant section README.md:60-62 is a disclosure, not a developer note"},
+    "Q7": {"result": "no", "evidence": "No limitations/known issues/troubleshooting section; scattered remarks (README.md:5 not an official warning channel, README.md:33 sound after first interaction, README.md:58 fictional distances) are disclaimers, not a section of known issues"}
+  },
+  "unlisted": [
+    "docs/api-magma.md is a summary/copy of the MAGMA API reference and docs/Peraturan_MAGMA_API_Hack_2026.pdf is a copy of the competition rules: not team docs",
+    "CLAUDE.md and .claude/ are AI-assistant files: not documentation",
+    "README.md:31 vs public/content.js:77: Level IV reuses the Level III question pack although README says each level has its own pack (ambiguous wording, not counted as D10)"
+  ],
+  "flags": [],
+  "notes": [
+    "Single-part app (one package.json, server.js serves public/).",
+    "The only external link is the deployed app URL (README.md:13), not a doc, so DOC-OUTSIDE-REPO not raised.",
+    "No demo login or secret in docs."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "team": "Sahabat Selamanya",
+  "folder": "78_ryanmaulanabp__GEO-GUARD",
+  "row_original": 78,
+  "live_row": 77,
+  "commit": "a7dcdc5 2026-12-13 22:56:03 +0700",
+  "parts": [{"path": ".", "stack": "Next.js 16 (App Router, TypeScript) with server-side route handlers proxying MAGMA; deploy config vercel.json", "role": "fullstack", "runtime": true}],
+  "doc_files": [{"path": "README.md", "kind": "readme", "lines_or_pages": 272}],
+  "outside_links": [
+    {"file": "README.md", "line": 156, "target_kind": "web"},
+    {"file": "README.md", "line": 98, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [{"part": ".", "names": ["MAGMA_BASE_URL (default lib/magma-client.ts:14,71)", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_API_TOKEN (alternative to APP_ID/SECRET)", "OPENROUTER_API_KEY (app/api/assistant/route.ts:379)", "OPENROUTER_MODEL/SITE_URL/SITE_NAME (defaults route.ts:421-425)", "NEXT_PUBLIC_MAGMA_WMS_LAYER_VOLCANO/LANDSLIDE/QUAKE (optional, default null)", "AI_* in lib/ai-client.ts (file imported nowhere; not required)"], "template": ".env.example (lists MAGMA_* and OPENROUTER_*; README:123-150 points to it and also lists NEXT_PUBLIC_MAGMA_WMS_LAYER_*)"}]},
+  "magma_used_in_code": {"found": true, "evidence": ["lib/magma-client.ts:14 DEFAULT_BASE_URL https://vsi.esdm.go.id/data", "app/api/magma/volcanoes/route.ts:18 /api/v2/volcano/list"]},
+  "direct_runtime_deps": {"count": 14, "manifests": ["package.json dependencies: @base-ui/react, class-variance-authority, cn, leaflet, lucide-react, maplibre-gl, motion, next, react, react-dom, server-only, shadcn, three, tw-animate-css"]},
+  "component_list": {"path": "README.md:82-99", "entries_complete": 13, "coverage_pct": 93, "fields_present": ["name", "version", "source (GitHub URL)", "licence"], "note": "13 of 14 direct runtime deps listed with all four fields (only 'cn' missing); TypeScript, Tailwind, world-atlas, topojson-client are devDependencies"},
+  "documented_commands": [
+    {"doc": "README.md:118", "command_or_path": "npm install", "matches_source": true, "evidence": "package.json present"},
+    {"doc": "README.md:126", "command_or_path": "cp .env.example .env.local", "matches_source": true, "evidence": ".env.example exists at repo root"},
+    {"doc": "README.md:133-149", "command_or_path": "env names MAGMA_BASE_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY, MAGMA_API_TOKEN, OPENROUTER_API_KEY/MODEL/SITE_URL/SITE_NAME, NEXT_PUBLIC_MAGMA_WMS_LAYER_*", "matches_source": true, "evidence": "lib/magma-client.ts:71,237,238,320; app/api/assistant/route.ts:379,421-425; app/api/magma/wms/layers/route.ts:8-12"},
+    {"doc": "README.md:161", "command_or_path": "npm run dev (predev)", "matches_source": true, "evidence": "package.json:8,10"},
+    {"doc": "README.md:164", "command_or_path": "predev copies worker to public/maplibre/ and writes lib/indonesia-geo.json", "matches_source": true, "evidence": "package.json:7-8; scripts/extract-indonesia.mjs exists"},
+    {"doc": "README.md:176-178", "command_or_path": "npx tsc --noEmit; npm run build; npm run start", "matches_source": true, "evidence": "tsconfig.json exists; package.json:11-12"},
+    {"doc": "README.md:206", "command_or_path": "npm audit --omit=dev", "matches_source": true, "evidence": "package-lock.json exists"},
+    {"doc": "README.md:53,199", "command_or_path": "lib/magma-client.ts, lib/sanitize-html.ts", "matches_source": true, "evidence": "both files exist"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:84-97", "kind": "version", "claim": "component versions (Next 16.5.1, React 19.3.1, MapLibre 6.22.0, Leaflet 1.9.4, Three ^0.187.0, etc.)", "matches_source": true, "evidence": "package.json:15-41 all compatible"},
+    {"doc": "README.md:108", "kind": "version", "claim": "Node.js 20.x or newer", "matches_source": true, "evidence": "no engines field; @types/node ^20 (package.json:33)"},
+    {"doc": "README.md:166", "kind": "port", "claim": "http://localhost:3000", "matches_source": true, "evidence": "package.json:10 next dev with no -p (Next default 3000)"},
+    {"doc": "README.md:60-74", "kind": "endpoint", "claim": "own routes /api/magma/volcanoes, /[code], /[code]/hazards, earthquakes(/[id]), ground-movement(/[id]), highlights, dashboard, press-release(/[route]), area, my-location, wms(/layers), cap", "matches_source": true, "evidence": "all 16 route.ts files under app/api/magma/ exist"},
+    {"doc": "README.md:225-261", "kind": "structure", "claim": "directory map", "matches_source": true, "evidence": "ls app/api, components, components/layout, components/panels, lib, scripts, public/icons all match"},
+    {"doc": "README.md:183-190", "kind": "platform", "claim": "Vercel", "matches_source": true, "evidence": "vercel.json present"},
+    {"doc": "README.md:55", "kind": "status", "claim": "antrean maksimal 3 koneksi paralel ke upstream (max 3 parallel connections queue)", "matches_source": false, "evidence": "lib/magma-client.ts (548 lines; functions at 70-518) has only per-key in-flight dedup (lines 37,395,448) and no concurrency limiter/queue; grep concurr|parallel|queue|semaphore finds nothing in lib/ or app/"},
+    {"doc": "README.md:101", "kind": "status", "claim": "AI endpoint can be switched to local Ollama only by changing environment configuration (also README.md:219)", "matches_source": false, "evidence": "app/api/assistant/route.ts:20 hard-codes OPENROUTER_URL = https://openrouter.ai/api/v1/chat/completions, used at route.ts:432; the env-configurable lib/ai-client.ts (AI_BASE_URL, line 19) is imported nowhere"},
+    {"doc": "README.md:55", "kind": "other", "claim": "cache TTL 45 s to 6 h", "matches_source": true, "evidence": "cacheTtlSec values 60..6*60*60 (app/api/magma/area/route.ts:34); approximate, not counted"}
+  ],
+  "unfinished": [
+    {"doc": "README.md:13-15", "kind": "placeholder", "text": "<isi-url-repository-github-tim>, <isi-url-vercel-aplikasi>, <isi-url-video-demo>"},
+    {"doc": "README.md:267-272", "kind": "placeholder", "text": "<Isi Nama Tim>, <Isi Nama Kampus>, <Nama Ketua Tim>, <Nama Anggota 2/3>"},
+    {"doc": "README.md:210", "kind": "placeholder", "text": "npm audit output placeholder (counted only under D9)"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name GeoGuard Indonesia, README.md:19-28 problem, README.md:32-45 main features"},
+    "D2": {"result": "no", "evidence": "README.md:107-118 Node.js/npm + npm install; README.md:158-178 npm run dev / build / start"},
+    "D3": {"result": "no", "evidence": "README.md:121-150 copy .env.example and lists all required vars (MAGMA_APP_ID/SECRET_KEY or MAGMA_API_TOKEN, OPENROUTER_API_KEY); others have defaults; lib/ai-client.ts AI_* vars are in an unimported file"},
+    "D4": {"result": "no", "evidence": "README.md:49-74 server-side route handlers, login/token flow and table of MAGMA endpoints per own route"},
+    "D5": {"result": "no", "evidence": "README.md:34,49-56 stack (Next.js App Router, MapLibre/Leaflet) and flow browser -> Next.js route handlers -> MAGMA; README.md:101 OpenRouter; README.md:183 Vercel"},
+    "D6": {"result": "no", "evidence": "README.md:82-99 table with name, version, source URL, licence; 13 of 14 direct runtime deps covered (93%), only 'cn' missing"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "all documented commands, scripts, files and env var names exist (see documented_commands)"},
+    "D9": {"result": "yes", "evidence": "README.md:202-211 only asks to run npm audit; the result block README.md:210 is an unfilled placeholder, no scan result anywhere"},
+    "D10": {"result": "yes", "evidence": "README.md:101 says AI can be switched to Ollama only via env config, but app/api/assistant/route.ts:20 hard-codes the OpenRouter URL (used at route.ts:432) and the env-based lib/ai-client.ts is imported nowhere; also README.md:55 'antrean maksimal 3 koneksi paralel' but lib/magma-client.ts has no concurrency limiter (only in-flight dedup at lines 395,448)"},
+    "D11": {"result": "yes", "evidence": "README.md:13-15 placeholders <isi-url-repository-github-tim>/<isi-url-vercel-aplikasi>/<isi-url-video-demo>; README.md:267-272 <Isi Nama Tim>, <Isi Nama Kampus>, <Nama Ketua Tim>"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "no image, Mermaid or ASCII architecture diagram in README.md (only a directory tree at 225-261)"},
+    "Q2": {"result": "no", "evidence": "README.md:60-74 lists own routes with method/path and the MAGMA endpoint they wrap, but no parameters or example response for any; no OpenAPI file"},
+    "Q3": {"result": "yes", "evidence": "README.md:183-190 Vercel deploy guide: import repo, Next.js preset, list of production env vars to set, deploy"},
+    "Q4": {"result": "no", "evidence": "README.md:32-45 is a feature list; no step-by-step user flow or captioned screenshots"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "README.md:223-261 structure map with descriptions, but no developer note (tests, lint, adding a feature, conventions); README.md:176 tsc only appears as a production build step"},
+    "Q7": {"result": "yes", "evidence": "README.md:152-153 login limit 429 and token reuse; README.md:155-156 OpenRouter :free 404 fix; README.md:168-171 Windows timeout troubleshooting with ipv4first fix"}
+  },
+  "unlisted": [
+    "README.md:133 MAGMA_BASE_URL value in the env example is a broken Markdown link inside a code block ([https://...](https://...)); copying it verbatim gives an invalid URL",
+    "package.json:2 project name is 'test'",
+    "lib/ai-client.ts unused duplicate AI client with different env names (AI_*), not documented"
+  ],
+  "flags": [],
+  "notes": [
+    "Single README is the only team doc. External links (component GitHub sources, s2maps.eu, openrouter.ai settings) are not team documentation; not followed.",
+    "Implementasi facts used only as a map (single fullstack Next.js part, Vercel)."
+  ]
+}

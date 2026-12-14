@@ -1,0 +1,94 @@
+{
+  "team": "Innama Syududu",
+  "folder": "30_NullExtra__Project-Magma",
+  "row_original": 30,
+  "live_row": 29,
+  "commit": "c950c70 2026-12-13 17:37:51 +0700",
+  "parts": [
+    {"path": "backend/", "stack": "Python FastAPI + SQLite", "role": "backend", "runtime": true},
+    {"path": "frontend/", "stack": "React + Vite PWA", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 117},
+    {"path": "CONTRIBUTING.md", "kind": "md", "lines_or_pages": 78},
+    {"path": "CODING_STANDARDS.md", "kind": "md", "lines_or_pages": 62},
+    {"path": "ATURAN.md", "kind": "md", "lines_or_pages": 90},
+    {"path": "PRD.md", "kind": "md", "lines_or_pages": 95},
+    {"path": "USER_STORIES.md", "kind": "md", "lines_or_pages": 106},
+    {"path": "docs/ARCHITECTURE.md", "kind": "md", "lines_or_pages": 126},
+    {"path": "docs/CONTRACTS.md", "kind": "md", "lines_or_pages": 237},
+    {"path": "docs/API_SPEC.md", "kind": "md", "lines_or_pages": 202},
+    {"path": "docs/DESIGN_SYSTEM.md", "kind": "md", "lines_or_pages": 115},
+    {"path": "docs/OPEN_SOURCE_AUDIT.md", "kind": "md", "lines_or_pages": 108},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 45}
+  ],
+  "outside_links": [
+    {"file": "docs/API_SPEC.md", "line": 3, "target_kind": "web"},
+    {"file": "docs/OPEN_SOURCE_AUDIT.md", "line": 34, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["PVMBG_API_BASE_URL","PVMBG_APP_ID","PVMBG_SECRET_KEY","DATA_MODE","SQLITE_DB_PATH","TOKEN_CACHE_PATH","CACHE_TTL_SECONDS","OFFLINE_PACK_TTL_SECONDS","MIN_POLL_INTERVAL_SECONDS","OPEN_METEO_WEATHER_URL","OPEN_METEO_ELEVATION_URL","NOMINATIM_BASE_URL","NOMINATIM_USER_AGENT","OVERPASS_BASE_URL","OSRM_BASE_URL","BACKEND_HOST","BACKEND_PORT","CORS_ORIGINS","VERCEL","VERCEL_ENV"], "template": ".env.example (all backend Settings fields have defaults in backend/app/core/config.py:23-44; all listed in .env.example:12-37)"},
+    {"part": "frontend", "names": ["VITE_API_BASE_URL","VITE_WMS_BASE_URL"], "template": ".env.example:41-45 (both have fallbacks: shared_api_client.js:7, wms_layers_config.js:2)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/app/modules/magma/router.py upstream_path=/api/v2/home/esdm, /api/v2/volcano/list/status, /api/v2/volcano/var, ...", "backend/app/modules/magma/service.py:310 /api/public/geohazard/my-location", "backend/app/core/config.py:23 PVMBG_API_BASE_URL https://vsi.esdm.go.id/data"]},
+  "direct_runtime_deps": {"count": 14, "manifests": ["backend/requirements.txt (9: fastapi, uvicorn[standard], httpx, pydantic, pydantic-settings, python-dotenv, scikit-learn, numpy, pytest; root requirements.txt is an identical copy)", "frontend/package.json dependencies (5: dompurify, idb, leaflet, react, react-dom)"]},
+  "component_list": {"path": "docs/OPEN_SOURCE_AUDIT.md:32-61", "entries_complete": 11, "coverage_pct": 79, "fields_present": ["name","version (constraint + installed)","licence","source (GitHub URL or node_modules path; pydantic-settings, python-dotenv, numpy have only 'importlib.metadata', no URL/registry)"]},
+  "documented_commands": [
+    {"doc": "README.md:97", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": ".env.example exists at repo root"},
+    {"doc": "CONTRIBUTING.md:24-28", "command_or_path": "git checkout heru|yurradin|amirul|basir", "matches_source": true, "evidence": "branch names; shallow clone cannot verify branches (not a source file; UNLISTED at most)"},
+    {"doc": "CONTRIBUTING.md:34", "command_or_path": "Copy-Item .env.example .env", "matches_source": true, "evidence": ".env.example exists"},
+    {"doc": "docs/OPEN_SOURCE_AUDIT.md:103", "command_or_path": "cd frontend && npx license-checker --summary", "matches_source": true, "evidence": "frontend/package.json exists; generic tool command"},
+    {"doc": "docs/OPEN_SOURCE_AUDIT.md:106", "command_or_path": "cd backend && ../.venv/bin/python -m pip check", "matches_source": true, "evidence": ".venv is a local virtualenv (gitignored .gitignore:66), tool-generated like node_modules; not counted as missing"},
+    {"doc": "CODING_STANDARDS.md:36-38", "command_or_path": "backend/app/main.py, frontend/src/App.jsx, frontend/src/features/<nama_fitur>/index.js", "matches_source": true, "evidence": "all exist (ls)"},
+    {"doc": "CODING_STANDARDS.md:48", "command_or_path": ".editorconfig", "matches_source": true, "evidence": "exists at root"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:34-75", "kind": "structure", "claim": "folder map backend/app/core, modules/*, snapshots, frontend/public, shared_ui, features/*, docs, scripts, root files", "matches_source": true, "evidence": "every listed path exists (test -e); landing_page feature omitted, not a contradiction"},
+    {"doc": "README.md:40 and README.md:14", "kind": "count", "claim": "magma module 'Proxy 44 endpoint MAGMA v2' / 'Menggabungkan 44 endpoint MAGMA'", "matches_source": false, "evidence": "backend calls about 15 distinct MAGMA paths (grep upstream_path in backend/app: home/esdm, volcano/list/status, volcano/var, ven/latest, vona/latest, visual, helicorder, ground-movement/latest, earthquake-tsunami/latest, press-release, cap/feed + magma/service.py:310 my-location); magma/router.py has 18 @router.get incl. aliases"},
+    {"doc": "docs/CONTRACTS.md:94", "kind": "endpoint", "claim": "GET /api/magma/volcanoes/{ga_code}", "matches_source": false, "evidence": "no route with path param in backend/app/modules/magma/router.py (only /magma/volcanoes at :101); grep 'volcanoes/' in backend: none"},
+    {"doc": "docs/CONTRACTS.md:97", "kind": "endpoint", "claim": "GET /api/magma/press-releases/{route}", "matches_source": false, "evidence": "only /magma/press-releases list at magma/router.py:224; grep 'press-releases/' in backend: none"},
+    {"doc": "docs/CONTRACTS.md:28,40,92,95,96,98-100,103-104,138,162,172-174,194,219-220", "kind": "endpoint", "claim": "health, location-risk, magma dashboard/volcanoes/earthquakes/ground-movements/press-releases/visual/helicorder/cap-feed, geo search/evacuation-points, offline-pack(+check), family-forum, fact-check, analytics", "matches_source": true, "evidence": "main.py:55; magma/router.py:56,88,101,198,211,224,249 (visual/helicorder at /magma/volcano/visual :149 and /magma/volcano/helicorder :173 - doc says /api/magma/visual, /api/magma/helicorder: also mismatch); external_geo/router.py:32,93; offline_pack/router.py:27,49; family_forum/router.py:17,23,39; fact_check/router.py:11; analytics/router.py:39,52"},
+    {"doc": "docs/CONTRACTS.md:98-99", "kind": "endpoint", "claim": "GET /api/magma/visual, GET /api/magma/helicorder", "matches_source": false, "evidence": "routes are /magma/volcano/visual (magma/router.py:149) and /magma/volcano/helicorder (:173)"},
+    {"doc": "README.md:26, CONTRIBUTING.md:9", "kind": "version", "claim": "Python 3.11+ / >= 3.11", "matches_source": true, "evidence": "Dockerfile:1 python:3.12-slim, render.yaml PYTHON_VERSION 3.12.8"},
+    {"doc": "CONTRIBUTING.md:10", "kind": "version", "claim": "Node >= 20 LTS", "matches_source": true, "evidence": "no engines field in frontend/package.json; nothing contradicts"},
+    {"doc": ".env.example:36-37,41", "kind": "port", "claim": "BACKEND_PORT=8000, CORS http://localhost:5173, VITE_API_BASE_URL localhost:8000", "matches_source": true, "evidence": "config.py:43-44; vite.config.js:66 port 5173"},
+    {"doc": ".env.example:44-45", "kind": "platform", "claim": "backend on Render", "matches_source": true, "evidence": "render.yaml exists (web service genting-api); vercel.json/Dockerfile also present, no doc contradicts"},
+    {"doc": "docs/DESIGN_SYSTEM.md:105", "kind": "count", "claim": "24 custom SVG pictograms", "matches_source": true, "evidence": "24 exports in GentingIcons.jsx"},
+    {"doc": "docs/OPEN_SOURCE_AUDIT.md:35-55", "kind": "version", "claim": "constraints of each dependency", "matches_source": true, "evidence": "identical to backend/requirements.txt and frontend/package.json (audit doc is a dated 2026-12-13 audit snapshot anyway)"},
+    {"doc": "README.md:52 / API_SPEC 5.1", "kind": "count", "claim": "7 WMS pmbgi layers", "matches_source": true, "evidence": "wms_layers_config.js:24,32,39,46,53,60,67"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name GENTING, README.md:9 problem (signal loss, technical jargon), README.md:11-18 seven main features"},
+    "D2": {"result": "yes", "evidence": "No install or run command for either runtime part. README.md:90-98 Quick Start stops at git clone/checkout and cp .env.example .env; CONTRIBUTING.md:7-35 lists prerequisites (Python, Node, npm) but no pip install / uvicorn / npm install / npm run dev. grep of all .md for 'pip install', 'uvicorn ', 'npm install', 'npm run': no hits. Commands exist only in deploy configs (render.yaml, Dockerfile), not in docs."},
+    "D3": {"result": "no", "evidence": "All backend Settings (config.py:23-44) and frontend VITE_* vars are listed in .env.example:12-45; README.md:97 and CONTRIBUTING.md:32 tell the reader to copy it. All have working defaults anyway."},
+    "D4": {"result": "no", "evidence": "docs/CONTRACTS.md:91-100 lists which MAGMA endpoints each own /api/magma/* route aggregates; docs/ARCHITECTURE.md:63-104 token login flow (backend-only, cached token); ATURAN.md:149 backend-only access"},
+    "D5": {"result": "no", "evidence": "README.md:22-28 stack table; docs/ARCHITECTURE.md:13-59 frontend PWA -> FastAPI routers -> token vault -> MAGMA / external APIs, SQLite cache"},
+    "D6": {"result": "no", "evidence": "docs/OPEN_SOURCE_AUDIT.md:32-61 table with name, constraint+version, licence, source: 11 of 14 direct runtime deps complete (fastapi, uvicorn, httpx, pydantic, scikit-learn, pytest, react, react-dom, leaflet, idb, dompurify) = 79%; pydantic-settings, python-dotenv, numpy lack a URL/registry source"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "Every command/path the reader is told to use exists (.env.example, .editorconfig, main.py, App.jsx, features/*/index.js); '../.venv' in OPEN_SOURCE_AUDIT.md:106 is a tool-generated virtualenv (gitignored), not counted"},
+    "D9": {"result": "yes", "evidence": "No dependency vulnerability scan result in any doc. docs/OPEN_SOURCE_AUDIT.md is a licence audit only; its commands (npx license-checker, pip check, :103-106) are not vulnerability scans and no scan output is given. grep for npm audit/pip-audit/osv/snyk/trivy/vulnerab in .md: none. USER_STORIES.md:103 mentions a 'Security Scan' task only as a plan item."},
+    "D10": {"result": "yes", "evidence": "docs/CONTRACTS.md:94 GET /api/magma/volcanoes/{ga_code} and :97 GET /api/magma/press-releases/{route} have no route (backend/app/modules/magma/router.py only defines /magma/volcanoes :101 and /magma/press-releases :224); CONTRACTS.md:98-99 /api/magma/visual and /api/magma/helicorder vs routes /magma/volcano/visual :149 and /magma/volcano/helicorder :173; README.md:40 'Proxy 44 endpoint MAGMA v2' vs about 15 MAGMA paths called in backend (grep upstream_path)."},
+    "D11": {"result": "no", "evidence": "All relative links in README.md:104-117, CONTRIBUTING.md:48-77, ATURAN.md:53,88, CODING_STANDARDS.md:41 resolve to existing files; no TODO/TBD/placeholder in reader-facing docs. Unchecked '[ ] Verifikasi runtime live Hari 2' items in docs/OPEN_SOURCE_AUDIT.md:55-57 sit in a dated audit snapshot (2026-12-13, :30) and are not checked; USER_STORIES/PRD are plans."}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "docs/ARCHITECTURE.md:13-59 Mermaid flowchart with frontend, backend router, token vault, SQLite cache, PVMBG APIs, external APIs and arrows; also sequence diagram :65-104"},
+    "Q2": {"result": "yes", "evidence": "docs/CONTRACTS.md:25-220 own endpoints with method and path, query params and example JSON responses (e.g. :28-37 GET /api/health, :40-87 GET /api/location-risk)"},
+    "Q3": {"result": "no", "evidence": "No deployment guide in docs; render.yaml/Dockerfile/vercel.json/firebase.json exist but no doc explains how to deploy; .env.example:44 only mentions a Render URL"},
+    "Q4": {"result": "no", "evidence": "README.md:11-18 is a feature list; PRD.md:90-95 is a video-demo script outline, not a usage guide; no screenshots"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "README.md:34-75 annotated folder/file map; developer notes CODING_STANDARDS.md:7-19 naming conventions and :36-38 how a feature is added (export via features/<nama_fitur>/index.js, router registration in main.py)"},
+    "Q7": {"result": "no", "evidence": "No limitations/known-issues/troubleshooting section; ATURAN.md:155-158 is a secret-leak emergency protocol, API_SPEC.md:27-32 are MAGMA's error codes (reference copy)"}
+  },
+  "unlisted": [
+    "docs/API_SPEC.md sections 1-5 are largely a copy of the MAGMA API reference (not team docs); section 6 (external APIs via backend proxy) is the team's own.",
+    "CONTRIBUTING.md/README.md Quick Start are written for the 4 team members (branch checkout), not for a third party.",
+    "docs/OPEN_SOURCE_AUDIT.md:56-57 marks OpenStreetMap/Open-Meteo/OSRM as unverified ([ ]) - audit snapshot, not counted."
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "DOC-OUTSIDE-REPO recorded only for reference links (Postman MAGMA docs at API_SPEC.md:3, licence URLs); no team documentation lives outside the repo.",
+    "CONTRACTS.md treated as a current reader-facing API reference (README.md:107 'Kontrak API internal'), not a labelled pre-build plan; hence checked for D10.",
+    "Implementasi facts used only as a map of parts."
+  ]
+}

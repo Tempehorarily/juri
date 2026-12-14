@@ -1,0 +1,81 @@
+{
+  "team": "yang penting makan",
+  "folder": "15_nafisfhkr__ternak-siaga",
+  "row_original": 15,
+  "live_row": 15,
+  "commit": "9a7c887 2026-12-13 19:14:59 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python 3.11 FastAPI + SQLAlchemy/Alembic + PostgreSQL", "role": "backend", "runtime": true},
+    {"path": "frontend", "stack": "Next.js 15 / React 19 / TypeScript", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 124},
+    {"path": "CONTRIBUTING.md", "kind": "md", "lines_or_pages": 89},
+    {"path": "docs/API_CONTRACT.md", "kind": "md", "lines_or_pages": 562},
+    {"path": "docs/PRD.md", "kind": "md", "lines_or_pages": 515},
+    {"path": "docs/MAGMA_INTEGRATION_SPEC.md", "kind": "md", "lines_or_pages": 108},
+    {"path": "docs/COMPLIANCE_AND_LICENSES.md", "kind": "md", "lines_or_pages": 137},
+    {"path": ".github/pull_request_template.md", "kind": "md", "lines_or_pages": 51},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 35},
+    {"path": "frontend/.env.example", "kind": "other", "lines_or_pages": 1}
+  ],
+  "outside_links": [
+    {"file": "docs/MAGMA_INTEGRATION_SPEC.md", "line": 5, "target_kind": "web"},
+    {"file": "README.md", "line": 10, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["DATABASE_URL (default)", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "TOKEN_ENCRYPTION_KEY", "JWT_SECRET (empty default, auth fail-closed)", "DEFAULT_VOLCANO_CODE", "USE_MAGMA_MOCK", "MAGMA_SOURCE_MODE", "INVENTORY_SOURCE_MODE", "ENABLE_PETERNAK_PORTAL", "ENABLE_LOCATION_AWARENESS", "CORS_ORIGINS", "SEED_OPERATOR_PASSWORD", "SEED_COORDINATOR_PASSWORD", "TEST_DATABASE_URL", "other tunables with defaults (backend/app/config.py:31-41)"], "template": ".env.example (README.md:33 says copy it; README.md:74-83 table; README.md:66 seed vars)"},
+    {"part": "frontend", "names": ["NEXT_PUBLIC_API_BASE_URL (default localhost:8000)", "NEXT_PUBLIC_USE_MOCK_API (optional)"], "template": "frontend/.env.example; README.md:53, README.md:89"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/app/services/magma_transport.py:19 ALLOWED_HOST vsi.esdm.go.id", "backend/app/services/token_manager.py:27 /data/api/login/stakeholder", "backend/app/services/magma_adapter.py:79,84 /api/v2/volcano/list, /api/v2/volcano/var/{code}", "backend/app/services/location_awareness.py:109 /api/public/geohazard/my-location"]},
+  "direct_runtime_deps": {"count": 17, "manifests": ["backend/requirements.txt (13 runtime; pytest and ruff excluded as dev tools, also marked dev in the docs)", "frontend/package.json dependencies (4: next, react, react-dom, leaflet)"]},
+  "component_list": {"path": "docs/COMPLIANCE_AND_LICENSES.md:5-49", "entries_complete": 16, "coverage_pct": 94, "fields_present": ["name", "version", "source (section header: PyPI / npm registry, lines 7 and 35)", "licence"], "notes": "pwdlib[argon2] licence not declared (line 23), so 16/17 complete"},
+  "documented_commands": [
+    {"doc": "README.md:36", "command_or_path": "Copy-Item .env.example .env", "matches_source": true, "evidence": ".env.example exists at root; config.py:13 reads root .env"},
+    {"doc": "README.md:37", "command_or_path": "docker compose up -d db", "matches_source": true, "evidence": "docker-compose.yml has service db"},
+    {"doc": "README.md:39", "command_or_path": "pip install -r backend\\requirements.txt", "matches_source": true, "evidence": "backend/requirements.txt exists"},
+    {"doc": "README.md:41", "command_or_path": "alembic upgrade head (from backend/)", "matches_source": true, "evidence": "backend/alembic.ini, backend/alembic/ exist; alembic in requirements"},
+    {"doc": "README.md:42", "command_or_path": "uvicorn app.main:app", "matches_source": true, "evidence": "backend/app/main.py exists"},
+    {"doc": "README.md:49-50", "command_or_path": "npm ci; npm run dev", "matches_source": true, "evidence": "frontend/package-lock.json exists; scripts.dev exists"},
+    {"doc": "README.md:62-63", "command_or_path": "docker compose up --build -d; docker compose exec backend alembic upgrade head", "matches_source": true, "evidence": "service backend builds ./backend; Dockerfile copies alembic + alembic.ini"},
+    {"doc": "README.md:66", "command_or_path": "backend/app/seed.py, SEED_OPERATOR_PASSWORD, SEED_COORDINATOR_PASSWORD", "matches_source": true, "evidence": "backend/app/seed.py:191-192"},
+    {"doc": "README.md:72", "command_or_path": "backend/Dockerfile", "matches_source": true, "evidence": "exists"},
+    {"doc": "README.md:99-100", "command_or_path": "python -m ruff check .; python -m pytest -v", "matches_source": true, "evidence": "ruff, pytest in backend/requirements.txt; backend/tests exists"},
+    {"doc": "README.md:106-107", "command_or_path": "npm run typecheck; npm run build", "matches_source": true, "evidence": "package.json scripts typecheck, build"},
+    {"doc": "README.md:110", "command_or_path": ".github/workflows/ci.yml", "matches_source": true, "evidence": "exists"},
+    {"doc": "README.md:27", "command_or_path": "Alembic head 0003_raw_magma_responses", "matches_source": true, "evidence": "backend/alembic/versions/0003_raw_magma_responses.py:12"},
+    {"doc": "README.md:74-89 env names", "command_or_path": "DATABASE_URL, JWT_SECRET, MAGMA_APP_ID, MAGMA_SECRET_KEY, TOKEN_ENCRYPTION_KEY, MAGMA_SOURCE_MODE, USE_MAGMA_MOCK, INVENTORY_SOURCE_MODE, DEFAULT_VOLCANO_CODE, CORS_ORIGINS, ENABLE_PETERNAK_PORTAL, ENABLE_LOCATION_AWARENESS, NEXT_PUBLIC_API_BASE_URL, NEXT_PUBLIC_USE_MOCK_API", "matches_source": true, "evidence": "backend/app/config.py:17-28 (pydantic-settings field names); frontend/src/lib/api.ts:44,48"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-3 name TernakSiaga, decision support for aggregate livestock (cattle) evacuation logistics, features (volcano activity, inventory, verification, plan computation, approval, farmer portal); problem in docs/PRD.md:27-29"},
+    "D2": {"result": "no", "evidence": "README.md:33 prerequisites Python 3.11+, Node 20+, npm, Docker Compose/PostgreSQL; backend commands README.md:35-45; frontend README.md:47-51; Compose README.md:61-64"},
+    "D3": {"result": "no", "evidence": "Backend reads config via pydantic-settings backend/app/config.py:17-41; required JWT_SECRET and LIVE credentials listed in .env.example:24-35 and README.md:74-83; README.md:33 points to .env.example; seed vars README.md:66; frontend vars README.md:53,89 and frontend/.env.example"},
+    "D4": {"result": "no", "evidence": "README.md:12 /api/magma/latest reads stored snapshot, /api/magma/refresh does protected upstream refresh; docs/MAGMA_INTEGRATION_SPEC.md:17-46 base URL, endpoints used (volcano/list, volcano/var, my-location), bearer token login flow kept server-side; matches magma_transport.py:30-37"},
+    "D5": {"result": "no", "evidence": "README.md:17-27 stack table per part with roles, FastAPI the single app API, Vercel/Railway/Supabase hosting; docs/PRD.md:199-219 frontend -> FastAPI -> MAGMA/PostgreSQL"},
+    "D6": {"result": "no", "evidence": "docs/COMPLIANCE_AND_LICENSES.md:9-49 name/version/licence per entry, source per section (PyPI line 7, npm registry line 35); 16 of 17 direct runtime deps complete (pwdlib licence undeclared, line 23) = 94%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All commands, scripts, paths and env var names checked (see documented_commands) exist. Broken doc links to gitignored files (CONTRIBUTING.md:21 docs/implementasi plan/phase0.2.md; docs/MAGMA_INTEGRATION_SPEC.md:5 and COMPLIANCE:131 docs/MAGMA OPEN API V2.pdf; .gitignore last 2 lines) are reference links, not instructions to run/edit: recorded UNLISTED"},
+    "D9": {"result": "no", "evidence": "docs/COMPLIANCE_AND_LICENSES.md:66-70 pip-audit result (FAIL, cryptography advisories) and npm audit --omit=dev result (2 vulnerabilities)"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "docs/PRD.md:199-219 Mermaid flowchart: users -> Next.js/Vercel <-> FastAPI -> MAGMA adapter, extractor, assessment, CP-SAT, PostgreSQL, MAGMA PVMBG; also docs/API_CONTRACT.md:35-53 sequence diagram"},
+    "Q2": {"result": "yes", "evidence": "docs/API_CONTRACT.md:114-145 onward: method+path for own endpoints (GET /health, POST /api/auth/login, GET /api/magma/latest, POST /api/plans/solve ...) with request/response JSON examples and error codes (73-108)"},
+    "Q3": {"result": "yes", "evidence": "README.md:68-91 backend on Railway from backend/Dockerfile with production env var table (74-83), frontend on Vercel with NEXT_PUBLIC_* values and rebuild note (89), CORS note (91)"},
+    "Q4": {"result": "yes", "evidence": "docs/PRD.md:150-179 five Given/When/Then user journeys (farmer confirms readiness, operator verifies and clicks 'Verifikasi & Hitung Rencana', coordinator reviews and approves, re-optimization, MAGMA unavailable); docs/API_CONTRACT.md:33-55 three-step UI flow. Borderline: written as design journeys, not a how-to; P is capped anyway"},
+    "Q5": {"result": "yes", "evidence": "README.md:12 cache STALE after 300 s; README.md:85 credentials server-side + 3 s pacing; README.md:5 not-official-warning disclaimer; docs/MAGMA_INTEGRATION_SPEC.md:42-52 one login/hour, token reuse, 429 Retry-After, timeout; :35 attribution 'MAGMA Indonesia, PVMBG' + disclaimer"},
+    "Q6": {"result": "yes", "evidence": "Structure map: docs/PRD.md:420-426 files/folders with responsibilities (routers, services/extractor.py, solver.py, frontend src/app, src/lib/api.ts). Developer notes: README.md:93-110 how to run lint/tests/typecheck; CONTRIBUTING.md:79-83 code conventions and how to change the contract"},
+    "Q7": {"result": "yes", "evidence": "README.md:112-117 'Keamanan dan keterbatasan': LIVE + SIMULATION inventory still yields SIMULATION plan; STALE data must not be shown as current; recommendation field/geometry pending verification; README.md:13 recommendation_text null in LIVE adapter"}
+  },
+  "unlisted": [
+    "Broken doc links to gitignored files: CONTRIBUTING.md:21 -> docs/implementasi plan/phase0.2.md; docs/MAGMA_INTEGRATION_SPEC.md:5 and docs/COMPLIANCE_AND_LICENSES.md:131 -> docs/MAGMA OPEN API V2.pdf (both in .gitignore)",
+    "docs/API_CONTRACT.md:7 still names Render as prod base URL while README.md:10,70 says Railway (stale doc)",
+    "docs/COMPLIANCE_AND_LICENSES.md is a Phase 0.1 audit snapshot by an AI agent; README.md:117 says it needs re-review",
+    "docs/superpowers/plans/*.md is an AI-assistant plan file and docs/Peraturan_MAGMA_API_Hack_2026.md is a copy of the competition rules: neither counted as team documentation",
+    "AGENTS.md (AI-assistant file) is referenced by README.md:121 and CONTRIBUTING.md as the ownership/path map: not counted"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "Implementasi facts used only as a map of parts (backend, frontend).",
+    "Score = 5 + min(7,5) - 0 = 10."
+  ]
+}

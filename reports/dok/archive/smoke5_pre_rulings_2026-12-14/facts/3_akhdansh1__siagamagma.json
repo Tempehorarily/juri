@@ -1,0 +1,72 @@
+{
+  "team": "Rintis Kode",
+  "folder": "3_akhdansh1__siagamagma",
+  "row_original": 3,
+  "commit": "042f769 2026-12-13 08:17:15 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python 3.12 FastAPI", "role": "backend", "runtime": true},
+    {"path": "android", "stack": "Kotlin Jetpack Compose", "role": "mobile", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 102},
+    {"path": "docs/DOKUMENTASI.md", "kind": "md", "lines_or_pages": 103},
+    {"path": "docs/KOMPONEN.md", "kind": "md", "lines_or_pages": 57},
+    {"path": "docs/SPRINT_PLAN.md", "kind": "md", "lines_or_pages": 62},
+    {"path": "backend/.env.example", "kind": "other", "lines_or_pages": 27}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 41, "target_kind": "web"},
+    {"file": "README.md", "line": 58, "target_kind": "web"},
+    {"file": "docs/DOKUMENTASI.md", "line": 93, "target_kind": "web"},
+    {"file": "docs/DOKUMENTASI.md", "line": 94, "target_kind": "video"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["MAGMA_MODE", "MAGMA_BASE_URL", "MAGMA_LOGIN_PATH", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "LOGIN_MIN_INTERVAL_SECONDS", "UPSTREAM_MAX_PER_MINUTE", "CACHE_TTL_SECONDS", "DETAIL_CACHE_TTL_SECONDS", "LOCATION_CACHE_TTL_SECONDS", "STALE_AFTER_SECONDS", "TOKEN_STORE_PATH", "HTTP_TIMEOUT_SECONDS", "CORS_ORIGINS", "RATE_LIMIT_PER_MINUTE"], "template": "backend/.env.example (all have defaults in backend/app/config.py:13-38; MAGMA_APP_ID/MAGMA_SECRET_KEY required only for live mode, config.py:52-56, listed in template lines 9-10)"},
+    {"part": "android", "names": ["Gradle property SIAGA_BASE_URL (default http://10.0.2.2:18100/, app/build.gradle.kts:26)", "keystore.properties (optional, build.gradle.kts:10-13)"], "template": "documented README.md:79-86"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/app/config.py:16 magma_base_url https://vsi.esdm.go.id/data/api", "backend/app/magma_client.py"]},
+  "direct_runtime_deps": {"count": 25, "manifests": ["backend/requirements.txt (5: fastapi, uvicorn, httpx, pydantic, pydantic-settings)", "android/app/build.gradle.kts implementation (20 incl. compose BOM; debugImplementation/testImplementation excluded)"]},
+  "component_list": {"path": "docs/KOMPONEN.md:5-38", "entries_complete": 22, "coverage_pct": 88, "fields_present": ["name", "version", "source", "licence"], "notes": "Backend 5/5 matched. Android 17/20 matched (BOM, material3, core-ktx, splashscreen, activity-compose, 3 lifecycle via 'AndroidX Lifecycle', navigation, retrofit + converter, okhttp, serialization-json, osmdroid, coil, work, datastore); compose ui, ui-tooling-preview, material-icons-core not listed separately."},
+  "documented_commands": [
+    {"doc": "README.md:26", "command_or_path": "pip install -r requirements-dev.txt", "matches_source": true, "evidence": "backend/requirements-dev.txt exists"},
+    {"doc": "README.md:27", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": "backend/.env.example exists"},
+    {"doc": "README.md:28", "command_or_path": "pytest -q", "matches_source": true, "evidence": "backend/tests/test_api.py (30 tests; README says 25: cosmetic, UNLISTED)"},
+    {"doc": "README.md:29", "command_or_path": "python -m uvicorn app.main:create_app --factory", "matches_source": true, "evidence": "backend/app/main.py:45 def create_app"},
+    {"doc": "README.md:43-44", "command_or_path": "/health, /api/v1/gunungapi", "matches_source": true, "evidence": "main.py:86 @app.get('/health'); routers/disaster.py:19,62"},
+    {"doc": "README.md:48", "command_or_path": ".token_store.json", "matches_source": true, "evidence": "config.py:33 token_store_path default"},
+    {"doc": "README.md:62-70", "command_or_path": "endpoint table paths", "matches_source": true, "evidence": "routers/disaster.py:62,68,80,86,92"},
+    {"doc": "README.md:79-83", "command_or_path": "./gradlew assembleDebug/assembleRelease -PSIAGA_BASE_URL", "matches_source": true, "evidence": "android/gradlew exists; app/build.gradle.kts:26 reads SIAGA_BASE_URL"},
+    {"doc": "README.md:86", "command_or_path": "android/keystore.properties", "matches_source": true, "evidence": "app/build.gradle.kts:11 rootProject.file('keystore.properties')"},
+    {"doc": "README.md:90-93", "command_or_path": "./gradlew testDebugUnitTest -Psmoke=true; android/build/smoke/*.png", "matches_source": true, "evidence": "app/build.gradle.kts:65-69; test/ScreensTest.kt exists"},
+    {"doc": "docs/DOKUMENTASI.md:66", "command_or_path": "python -m pip install -r requirements.txt", "matches_source": true, "evidence": "backend/requirements.txt exists"},
+    {"doc": "docs/DOKUMENTASI.md:59", "command_or_path": "docs/KOMPONEN.md", "matches_source": true, "evidence": "file exists"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "docs/DOKUMENTASI.md:3-4 name+description, :6-13 problem, :15-27 feature table; README.md:96-102 features"},
+    "D2": {"result": "no", "evidence": "Backend README.md:23-30 (python venv, pip install, cp env, uvicorn run); Python 3.12 in docs/KOMPONEN.md:7. Android README.md:75-84 (Android Studio or ./gradlew assembleDebug/assembleRelease); DOKUMENTASI.md:75 Android 8.0+"},
+    "D3": {"result": "no", "evidence": "All backend settings have defaults (backend/app/config.py:13-38); live-mode creds MAGMA_APP_ID/MAGMA_SECRET_KEY in backend/.env.example:9-10, pointed to by README.md:27,42. Android SIAGA_BASE_URL documented README.md:81-83, keystore.properties README.md:86"},
+    "D4": {"result": "no", "evidence": "docs/DOKUMENTASI.md:37-55 table of MAGMA endpoints used and backend token flow; README.md:15-20"},
+    "D5": {"result": "no", "evidence": "README.md:7-20 stack (FastAPI, Kotlin+Compose) and App -> Backend -> MAGMA flow; DOKUMENTASI.md:29-35"},
+    "D6": {"result": "no", "evidence": "docs/KOMPONEN.md:5-38 table with name/version/source/licence; 22 of 25 direct runtime deps covered (88%)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All documented commands, scripts, paths, entry file and env names found in source (see documented_commands). Test count 25 vs 30 and smoke port 8765 are cosmetic/port (UNLISTED)"},
+    "D9": {"result": "no", "evidence": "docs/KOMPONEN.md:50-60 pip-audit result 'No known vulnerabilities found' and OSV querybatch result '132 dependensi diperiksa, 0 kerentanan'"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:14-20 ASCII diagram: App Android --HTTPS--> Backend (FastAPI) --Bearer token--> API MAGMA (3 components, arrows); also DOKUMENTASI.md:30-35"},
+    "Q2": {"result": "yes", "evidence": "README.md:62-72 table method+path of own endpoints, params lat/lon for /lokasi-saya, response envelope shape; Swagger /docs mentioned README.md:37"},
+    "Q3": {"result": "yes", "evidence": "README.md:39-48 production env (MAGMA_MODE=live, MAGMA_APP_ID, MAGMA_SECRET_KEY) + README.md:50-58 deploy via Tailscale Funnel with commands + README.md:82-85 release build with HTTPS base URL"},
+    "Q4": {"result": "no", "evidence": "README.md:96-102 and DOKUMENTASI.md:15-27 are feature lists / how-it-works tables, no step-by-step user flow and no captioned screenshots"},
+    "Q5": {"result": "yes", "evidence": "docs/DOKUMENTASI.md:49-55: credentials server-side, token reuse login max 1x/hour, 429 Retry-After handling, cache TTLs 5 min/30 min/24 h, attribution 'MAGMA Indonesia, PVMBG' + not-official disclaimer"},
+    "Q6": {"result": "yes", "evidence": "Structure map README.md:7-12 (backend/android/docs with roles); developer notes: run tests README.md:28 and README.md:88-93"},
+    "Q7": {"result": "no", "evidence": "No dedicated limitations/troubleshooting section. Scattered notes (README.md:31-36 port in use / Windows Smart App Control, README.md:47-48 wrong credentials lockout and reset) are borderline; marked no (does not change score: P already 5)"}
+  },
+  "unlisted": [
+    "docs/DOKUMENTASI.md:95 APK link left as placeholder '[ISI]'",
+    "README.md:28 says 25 tests; backend/tests/test_api.py has 30",
+    "README.md:92 smoke test expects backend on port 8765 while run command uses 18100 (port difference)",
+    "README.md:51-58 workstation-specific deploy notes (shared Funnel ports)"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": ["Implementasi facts used only as parts map.", "docs/SPRINT_PLAN.md is a planning checklist, not used for any item."]
+}

@@ -1,0 +1,84 @@
+{
+  "team": "BLU-MABENTI",
+  "folder": "50_KuugaDrive__morethanwords",
+  "row_original": 50,
+  "live_row": 49,
+  "commit": "drive/zip (GitHub zip snapshot, dir morethanwords-7ecf36ef0ca5b0099343153880968f1f7aedf153; no .git)",
+  "notes_paths": "All paths below are relative to source_code/50_KuugaDrive__morethanwords/morethanwords-7ecf36ef0ca5b0099343153880968f1f7aedf153/",
+  "parts": [
+    {"path": "backend", "stack": "Python FastAPI + scikit-learn + Valkey (redis-py)", "role": "backend", "runtime": true},
+    {"path": "frontend", "stack": "React 18 + Vite + Tailwind + Leaflet, served by nginx", "role": "frontend", "runtime": true},
+    {"path": "scripts", "stack": "Node + Python one-off data preprocessing", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 229},
+    {"path": "Dokumentasi/Panduan_GeoCluster-ID.pdf", "kind": "pdf", "lines_or_pages": 14},
+    {"path": "env.example", "kind": "other", "lines_or_pages": 14}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 5, "target_kind": "web", "note": "live demo URL, not documentation"},
+    {"file": "README.md", "line": 141, "target_kind": "web", "note": "magma.esdm.go.id reference; component-table source URLs (README.md:152-197) are registry/source references, not docs"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["MAGMA_API_BASE_URL", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "VALKEY_URL", "CACHE_TTL_SECONDS", "ALLOWED_ORIGINS", "USE_MOCK_DATA", "DEFAULT_EARTHQUAKE_SEARCH"], "template": "env.example (all but VALKEY_URL, which docker-compose.yml:30 sets); all have defaults in backend/app/config.py:5-18; README.md:80-86 points to env.example"},
+    {"part": "frontend", "names": ["VITE_API_BASE_URL (default '' in frontend/src/api/clusterApi.js:1, set in frontend/Dockerfile)", "API_PROXY_TARGET (default in frontend/vite.config.js:4)"], "template": "none needed (working defaults)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/app/config.py:5 magma_api_base_url https://vsi.esdm.go.id/data", "backend/app/magma_client.py (MAGMA client)"]},
+  "direct_runtime_deps": {"count": 13, "manifests": ["backend/requirements.txt: fastapi, uvicorn[standard], httpx, redis, pydantic-settings, scikit-learn, pandas, numpy (8)", "frontend/package.json dependencies: leaflet, lucide-react, react, react-dom, react-leaflet (5); devDependencies excluded"]},
+  "component_list": {"path": "README.md:148-197", "entries_complete": 13, "coverage_pct": 100, "fields_present": ["name", "version", "source (GitHub/Docker Hub URL)", "licence"], "note": "All 13 direct runtime deps listed with all four fields; extra entries (Pydantic, python-dotenv, base images, dev tools, datasets) also complete"},
+  "documented_commands": [
+    {"doc": "README.md:82", "command_or_path": "cp env.example .env", "matches_source": true, "evidence": "env.example exists at repo root"},
+    {"doc": "README.md:85", "command_or_path": "USE_MOCK_DATA, MAGMA_APP_ID, MAGMA_SECRET_KEY", "matches_source": true, "evidence": "env.example:3-7; backend/app/config.py:6-7,14"},
+    {"doc": "README.md:89", "command_or_path": "docker compose up -d --build", "matches_source": true, "evidence": "docker-compose.yml exists; backend/Dockerfile and frontend/Dockerfile exist"},
+    {"doc": "README.md:93", "command_or_path": "http://localhost:8000/docs (Swagger)", "matches_source": true, "evidence": "backend/app/main.py:19 FastAPI() with default docs_url"},
+    {"doc": "README.md:100", "command_or_path": "node scripts/preprocess_bogor.mjs", "matches_source": true, "evidence": "scripts/preprocess_bogor.mjs exists (its input data-maben/ is explicitly stated as not included, README.md:97; .gitignore:23) -> UNLISTED"},
+    {"doc": "README.md:101", "command_or_path": "python3 scripts/enrich_bogor_pvmbg.py", "matches_source": true, "evidence": "scripts/enrich_bogor_pvmbg.py exists"},
+    {"doc": "README.md:97", "command_or_path": "backend/app/data_bogor/", "matches_source": true, "evidence": "folder exists with 4 data files"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:154-157", "kind": "version", "claim": "python:3.12-slim, node:22-alpine, nginx:1.27-alpine, valkey/valkey:8-alpine", "matches_source": true, "evidence": "backend/Dockerfile:1, frontend/Dockerfile:2,15, docker-compose.yml:4"},
+    {"doc": "README.md:163-172", "kind": "version", "claim": "backend lib versions (FastAPI 0.168.0, Uvicorn 0.56.0, HTTPX 0.29.0, redis 8.2.0, pydantic-settings 2.16.4, scikit-learn 1.10.0, pandas 3.1.2, numpy 2.5.5)", "matches_source": true, "evidence": "all satisfy >= constraints in backend/requirements.txt:1-8"},
+    {"doc": "README.md:178-187", "kind": "version", "claim": "frontend lib versions (react 18.3.1, leaflet 1.9.4, react-leaflet 4.2.1, lucide 0.475.0, vite 6.4.6, plugin-react 4.7.0, tailwind 3.4.19, postcss 8.5.35, autoprefixer 10.7.1)", "matches_source": true, "evidence": "all satisfy caret ranges in frontend/package.json:11-24"},
+    {"doc": "README.md:92-93", "kind": "port", "claim": "web 5173, API 8000", "matches_source": true, "evidence": "docker-compose.yml:32,50; frontend/nginx.conf:2; backend/Dockerfile:25"},
+    {"doc": "README.md:66-72", "kind": "endpoint", "claim": "8 own GET endpoints", "matches_source": true, "evidence": "backend/app/main.py:93,155,243,321,344,373,457,482"},
+    {"doc": "README.md:108-135", "kind": "structure", "claim": "structure map", "matches_source": true, "evidence": "every listed file/folder exists (find listing)"},
+    {"doc": "README.md:48", "kind": "other", "claim": "Valkey 8 AOF, TTL 300 s", "matches_source": true, "evidence": "docker-compose.yml:8; backend/app/config.py:10"},
+    {"doc": "README.md:213-214", "kind": "other", "claim": "non-root appuser; Valkey not exposed on host", "matches_source": true, "evidence": "backend/Dockerfile:15,21; docker-compose.yml valkey service has no ports"},
+    {"doc": "README.md:--", "kind": "platform", "claim": "no hosting platform named in any doc", "matches_source": true, "evidence": "README and PDF read in full"},
+    {"doc": "Dokumentasi/Panduan_GeoCluster-ID.pdf p.2,4,6", "kind": "count", "claim": "RS 45, Pemda 135; 5.192.990 jiwa, 588.379 bangunan, 3.758 fasilitas; ZONA 183/334/295 grid", "matches_source": true, "evidence": "backend/app/data_bogor/bogor_facilities.json hospitals 45, governments 135; bogor_summary.json totals; 183+334+295=812 = bogor_grid.json cell_count"},
+    {"doc": "README.md:29 and README.md:68 vs Dokumentasi/Panduan_GeoCluster-ID.pdf p.8 (Gambar 7)", "kind": "count", "claim": "README: kecamatan ranking / deep-dive covers '41 kecamatan'; PDF: the same ranking table covers '40 kecamatan'", "matches_source": false, "evidence": "Two team docs contradict each other on the same table. Source: the deep-dive district table is built from grid cells (backend/app/bogor_analysis.py:640-661, district_summary :685-724) and backend/app/data_bogor/bogor_grid.json has 812 cells with exactly 40 distinct 'district' values, so the ranking has 40 rows (PDF right, README wrong). Note: bogor_summary.json totals.districts_identified = 41 (preprocessing count), so the README figure has some basis; borderline."}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-3 name and purpose, :9-17 problem, :21-34 main features"},
+    "D2": {"result": "no", "evidence": "README.md:76-93 Docker + Docker Compose named, cp env.example .env, docker compose up -d --build runs valkey+backend+frontend (both runtime parts); optional preprocessing commands README.md:99-102"},
+    "D3": {"result": "no", "evidence": "All backend settings have defaults (backend/app/config.py:5-18); env.example lists MAGMA_APP_ID/MAGMA_SECRET_KEY/USE_MOCK_DATA etc. and README.md:80-86 points to it; VALKEY_URL set in docker-compose.yml:30; frontend vars have working defaults"},
+    "D4": {"result": "no", "evidence": "README.md:53-62 MAGMA endpoints table with auth; README.md:40-50 flow browser -> FastAPI -> MAGMA; README.md:143 all MAGMA calls via backend with Valkey cache/token"},
+    "D5": {"result": "no", "evidence": "README.md:38-51 stack and connections (React/Vite/nginx -> FastAPI -> Valkey -> MAGMA)"},
+    "D6": {"result": "no", "evidence": "README.md:159-187 lists all 13 direct runtime deps (8 backend requirements.txt + 5 frontend package.json dependencies) with version, source URL and licence: 13/13 = 100%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All documented commands/paths exist: env.example, docker-compose.yml, scripts/preprocess_bogor.mjs, scripts/enrich_bogor_pvmbg.py, backend/app/data_bogor/, /docs (FastAPI default, backend/app/main.py:19). data-maben/ input is declared not included (README.md:97) -> UNLISTED"},
+    "D9": {"result": "no", "evidence": "README.md:201-208 pip-audit and npm audit results: 0 vulnerabilities each, dated 13 Dec 2026"},
+    "D10": {"result": "yes", "evidence": "Count contradiction between two team docs: README.md:29 ('Analisis 41 Kecamatan', ranking of kecamatan) and README.md:68 (deep-dive '812 grid dan 41 kecamatan') vs Dokumentasi/Panduan_GeoCluster-ID.pdf page 8, Gambar 7 ('tabel komparatif ... pada 40 kecamatan'). Source sides with 40: backend/app/data_bogor/bogor_grid.json has 40 distinct district values over 812 cells and backend/app/bogor_analysis.py:640-724 builds the district table from those cells. Borderline (bogor_summary.json districts_identified=41). All other checked claims (versions, ports, endpoints, structure, counts) match."},
+    "D11": {"result": "no", "evidence": "No placeholders/TODOs in README.md or PDF; env.example 'isi_app_id_disini' are fill-in values; README has no relative links to in-repo docs"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:40-51 ASCII diagram: Browser -> (nginx proxy) -> FastAPI backend (scikit-learn, data grid, Valkey) -> MAGMA API v2, with arrows"},
+    "Q2": {"result": "yes", "evidence": "README.md:64-72 own endpoints with method and path, parameters for /api/v1/clusters (algorithm, n_clusters, search, start_date, end_date) and /api/v1/bogor/exposure (lat, lon, radius_km); README.md:93 Swagger at /docs (FastAPI default, backend/app/main.py:19)"},
+    "Q3": {"result": "yes", "evidence": "Production compose with documented run command: docker-compose.yml:43-52 frontend = production Vite build served by nginx (frontend/Dockerfile:1-23 multi-stage, README.md:127 'Multi-stage build (Vite -> Nginx)'), restart policies, env_file; README.md:80-89 cp env.example .env, set USE_MOCK_DATA=false + MAGMA_APP_ID/SECRET_KEY, docker compose up -d --build. Borderline: README frames it as 'Cara Menjalankan Secara Lokal' and names no host platform; backend runs uvicorn --reload (backend/Dockerfile:25)."},
+    "Q4": {"result": "yes", "evidence": "Dokumentasi/Panduan_GeoCluster-ID.pdf pages 2-14: 13 captioned screenshots (Gambar 1-13), each with 3 numbered usage steps (e.g. p.2 Gambar 1 map mode/overlay, p.5 Gambar 4 impact simulation, p.8 Gambar 7 kecamatan ranking); page 2 image opened and confirmed as a UI screenshot"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "Structure map with descriptions README.md:106-135; developer note README.md:95-102 how to rebuild the preprocessed Bogor data (node scripts/preprocess_bogor.mjs, python3 scripts/enrich_bogor_pvmbg.py). Borderline: the dev note is a data-rebuild note, not tests/lint/conventions."},
+    "Q7": {"result": "no", "evidence": "No limitations/known-issues/troubleshooting section in README.md or PDF; PDF p.6,12 caveats on interpreting clusters are usage notes, not a limitations section"}
+  },
+  "unlisted": [
+    "README.md:97-101 optional preprocessing script needs raw data-maben/ (>100 MB, gitignored .gitignore:23) with no stated download location",
+    "README.md:219-229 AI-assistant disclosure present (D7 held)"
+  ],
+  "flags": [],
+  "notes": [
+    "No AI-assistant files present.",
+    "No demo login found in docs.",
+    "D10 and Q3/Q6 are borderline; with Q3 or Q6 removed P stays >=4 (score 8)."
+  ]
+}

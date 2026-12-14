@@ -1,0 +1,91 @@
+{
+  "team": "Conding",
+  "folder": "59_esuuun__magma-conding",
+  "row_original": 59,
+  "live_row": 58,
+  "commit": "5e97558 2026-12-13 22:52:41 +0700",
+  "parts": [
+    {"path": "apps/server", "stack": "Node.js 24 / Express / SQLite (node:sqlite)", "role": "backend", "runtime": true},
+    {"path": "apps/web", "stack": "React 19 + Vite (built, served by apps/server or Vercel static)", "role": "frontend", "runtime": true},
+    {"path": "packages/core", "stack": "TypeScript shared lib", "role": "other", "runtime": false},
+    {"path": "api/index.mjs", "stack": "Vercel serverless wrapper of apps/server", "role": "other", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 97},
+    {"path": "THIRD_PARTY.md", "kind": "md", "lines_or_pages": 3},
+    {"path": "docs/LICENSES_AND_COMPONENTS.md", "kind": "md", "lines_or_pages": 57},
+    {"path": "docs/SECURITY_AUDIT.md", "kind": "md", "lines_or_pages": 21},
+    {"path": "docs/dependency-audit.txt", "kind": "txt", "lines_or_pages": 3},
+    {"path": "docs/proposal-garis-v2.html", "kind": "other", "lines_or_pages": 280},
+    {"path": "PRD_GARIS_v2.0.pdf", "kind": "pdf", "lines_or_pages": 16},
+    {"path": "TSD_GARIS_v2.0.pdf", "kind": "pdf", "lines_or_pages": 11},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 32}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 9, "target_kind": "web"},
+    {"file": "README.md", "line": 44, "target_kind": "web"},
+    {"file": "docs/proposal-garis-v2.html", "line": 255, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "apps/server (+api/index.mjs)", "names": ["PORT","MAGMA_BASE_URL","MAGMA_APP_ID*","MAGMA_SECRET_KEY*","MAGMA_CACHED_TOKEN","MAGMA_CACHED_TOKEN_EXPIRES_AT","MAGMA_ALLOW_LOGIN","TOKEN_ENC_KEY*","JWT_SECRET*","SQLITE_PATH","PUBLIC_BASE_URL","CORS_ORIGIN","POLL_VAR_S","POLL_VISUAL_S","STALE_AFTER_S","WMS_OVERLAY","ARCHIVE_FALLBACK","EMBED_WORKER","DEMO_MANAGER_PASSWORD","PARTNER_DEMO_API_KEY","PARTNER_WEBHOOK_SECRET"], "template": ".env.example (all names listed; * = required, no default, config.ts:24,25,30,31)"},
+    {"part": "apps/web", "names": [], "template": "none needed (no import.meta.env use found)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["apps/server/src/config.ts:23 MAGMA_BASE_URL default https://vsi.esdm.go.id/data", "apps/server/src/services/magmaClient.ts:6 login cooldown; endpoints /api/login/stakeholder, /api/v2/volcano/var, /api/v2/volcano/visual, /api/public/geohazard/my-location, /api/public/geohazard/map-layer/wms in apps/server/src"]},
+  "direct_runtime_deps": {"count": 20, "manifests": ["apps/server/package.json (10 incl. @garis/core)", "apps/web/package.json (11 incl. @garis/core)", "packages/core/package.json (zod)", "root package.json (none)"]},
+  "component_list": {"path": "docs/LICENSES_AND_COMPONENTS.md:7-28", "entries_complete": 19, "coverage_pct": 95, "fields_present": ["name","version","source (npm URL)","licence"]},
+  "documented_commands": [
+    {"doc": "README.md:67", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": ".env.example exists at root"},
+    {"doc": "README.md:68", "command_or_path": "npm install", "matches_source": true, "evidence": "root package.json with workspaces"},
+    {"doc": "README.md:69", "command_or_path": "npm run build", "matches_source": true, "evidence": "package.json scripts.build"},
+    {"doc": "README.md:70", "command_or_path": "npm start", "matches_source": true, "evidence": "package.json scripts.start -> apps/server start node dist/api.js"},
+    {"doc": "README.md:71", "command_or_path": "npm test", "matches_source": true, "evidence": "package.json scripts.test -> vitest run; apps/server/src/tests/*.test.ts"},
+    {"doc": "README.md:74,81", "command_or_path": "DEMO_MANAGER_PASSWORD", "matches_source": true, "evidence": "config.ts:43, seed.ts:110"},
+    {"doc": "README.md:80", "command_or_path": "npm run magma:token", "matches_source": true, "evidence": "package.json scripts.magma:token -> scripts/magma-token.mjs exists"},
+    {"doc": "README.md:81", "command_or_path": "MAGMA_CACHED_TOKEN, MAGMA_CACHED_TOKEN_EXPIRES_AT, TOKEN_ENC_KEY, JWT_SECRET, MAGMA_APP_ID, MAGMA_SECRET_KEY", "matches_source": true, "evidence": "config.ts:24-31"},
+    {"doc": "README.md:40,84", "command_or_path": "WMS_OVERLAY, ARCHIVE_FALLBACK", "matches_source": true, "evidence": "config.ts:38,40"},
+    {"doc": "README.md:86", "command_or_path": "Dockerfile, render.yaml", "matches_source": true, "evidence": "both at repo root"},
+    {"doc": "README.md:48-50", "command_or_path": "/konsol/masuk, /konsol, /pesan, /pesanan, /tiket/:kode, /status/mar-koto-baru, /poster/mar-koto-baru, /riwayat/MAR", "matches_source": true, "evidence": "apps/web/src/App.tsx:25-39; route id mar-koto-baru in db/seed.ts:32"},
+    {"doc": "README.md:13,96-97; THIRD_PARTY.md:3; docs/SECURITY_AUDIT.md:16", "command_or_path": "docs/LICENSES_AND_COMPONENTS.md, docs/SECURITY_AUDIT.md, docs/dependency-audit.txt", "matches_source": true, "evidence": "ls docs/ shows all three"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:64", "kind": "version", "claim": "Node.js 24", "matches_source": true, "evidence": "package.json engines node >=24.0.0; Dockerfile node:24-alpine"},
+    {"doc": "README.md:70", "kind": "port", "claim": "http://localhost:3001", "matches_source": true, "evidence": "config.ts:22 PORT default 3001; app.ts:62-66 serves apps/web/dist when built"},
+    {"doc": "docs/LICENSES_AND_COMPONENTS.md:9-46", "kind": "version", "claim": "component versions (e.g. express 4.22.3, react 19.3.1, maplibre-gl 5.24.1, zod 4.6.7)", "matches_source": true, "evidence": "package-lock.json installed versions equal and within manifest ranges"},
+    {"doc": "README.md:76-86; docs/LICENSES_AND_COMPONENTS.md:54", "kind": "platform", "claim": "Vercel hosting, Docker/render alternative", "matches_source": true, "evidence": "vercel.json, Dockerfile, render.yaml present"},
+    {"doc": "README.md:78", "kind": "status", "claim": "MAGMA login disabled on Vercel", "matches_source": true, "evidence": "config.ts:29 MAGMA_ALLOW_LOGIN default false when VERCEL"},
+    {"doc": "README.md:84", "kind": "status", "claim": "archive fallback only on Vercel, snapshot 13 Dec 2026", "matches_source": true, "evidence": "config.ts:40; magmaSnapshot.ts:3 SNAPSHOT_AT 2026-12-13"},
+    {"doc": "README.md:86", "kind": "other", "claim": "DB in /tmp on Vercel", "matches_source": true, "evidence": "config.ts:32"},
+    {"doc": "README.md:34-40", "kind": "endpoint", "claim": "MAGMA endpoints used", "matches_source": true, "evidence": "all five paths found in apps/server/src (magmaClient etc.)"},
+    {"doc": "README.md:36; docs/SECURITY_AUDIT.md:6", "kind": "other", "claim": "1 login per hour / per 61 minutes", "matches_source": true, "evidence": "magmaClient.ts:6 LOGIN_COOLDOWN_MS = 61*60*1000"},
+    {"doc": "docs/SECURITY_AUDIT.md:5,10", "kind": "other", "claim": "AES-256-GCM, 100 KB body, Helmet", "matches_source": true, "evidence": "tokenVault.ts:8; app.ts:38 limit 100kb; app.ts:25 helmet"},
+    {"doc": "README.md:28", "kind": "other", "claim": "Marapi replay 3 km to 4,5 km", "matches_source": true, "evidence": "recallService.ts:193-196 radiusKm 4.5"},
+    {"doc": "README.md:52", "kind": "other", "claim": "sample manager account email", "matches_source": true, "evidence": "seed.ts:117"},
+    {"doc": "PRD/TSD PDFs, docs/proposal-garis-v2.html", "kind": "other", "claim": "plan documents (PRD, TSD 'reference for implementation until submission', proposal)", "matches_source": true, "evidence": "not checked for D10/D11 per ruling (e.g. TSD says pnpm/Drizzle/better-sqlite3, plan only)"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name GARIS; :16-20 problem (Marapi 2023, permits ignore PVMBG recommendation); :22-28 features"},
+    "D2": {"result": "no", "evidence": "README.md:62-72 Node.js 24, cp .env.example, npm install, npm run build, npm start; one npm workspace builds server+web, server serves web/dist (app.ts:62)"},
+    "D3": {"result": "no", "evidence": "required vars MAGMA_APP_ID, MAGMA_SECRET_KEY, TOKEN_ENC_KEY, JWT_SECRET (config.ts:24-31) all in .env.example:3-13; README.md:67 points to it; README.md:81 lists Vercel vars"},
+    "D4": {"result": "no", "evidence": "README.md:30-40 endpoints table, all calls through backend with SQLite cache, token login max 1/hour encrypted"},
+    "D5": {"result": "no", "evidence": "README.md:32 backend apps/server + SQLite cache; :11 apps/packages/api; :76-86 Vercel serverless vs Docker; TSD_GARIS_v2.0.pdf p.2 system overview and stack"},
+    "D6": {"result": "no", "evidence": "docs/LICENSES_AND_COMPONENTS.md:7-28 name/version/npm URL/licence for 19 of 20 direct runtime deps (only own workspace @garis/core missing) = 95%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "every command, script, env var, path and page route checked exists (see documented_commands)"},
+    "D9": {"result": "no", "evidence": "docs/SECURITY_AUDIT.md:16 'npm audit ... 0 temuan'; docs/dependency-audit.txt:1-3 'found 0 vulnerabilities'"},
+    "D10": {"result": "no", "evidence": "port 3001, Node 24, component versions, Vercel hosting, login cooldown, archive fallback, endpoints, body limit all match source (see claims_checked); PRD/TSD/proposal are plans, not checked"},
+    "D11": {"result": "no", "evidence": "no placeholder/TODO in README.md, docs/*.md, THIRD_PARTY.md; all relative links (docs/LICENSES_AND_COMPONENTS.md, docs/SECURITY_AUDIT.md, docs/dependency-audit.txt, #4-cara-mencoba) resolve"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "TSD_GARIS_v2.0.pdf p.10 Appendix B: text sequence diagram with arrows between Hiker, Contoh Booking, widget, GARIS, db, MAGMA, host webhook (plus p.2 Figure 1 component overview, opened as image; PRD p.~12 section 9 flow diagram)"},
+    "Q2": {"result": "yes", "evidence": "TSD_GARIS_v2.0.pdf p.6-7 section 7: method/path/auth table of own endpoints and 7.1 POST /api/cek-izin request + response example (plan doc counts for practices)"},
+    "Q3": {"result": "yes", "evidence": "README.md:76-86 Vercel deploy steps with production env vars to set (:81), plus Dockerfile/render.yaml alternative"},
+    "Q4": {"result": "yes", "evidence": "README.md:46-50 pages per role and :54-60 five-step scenario covering Bukti Baca signing, booking, limit change, orders view and re-read (3+ features)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map: TSD_GARIS_v2.0.pdf p.2 Figure 1 (apps/server worker/api, apps/web, packages/core, SQLite, each with its role) and README.md:11; developer note: README.md:71 'npm test' (how to run tests), TSD p.8 section 11 what is tested. Medium confidence"},
+    "Q7": {"result": "yes", "evidence": "README.md:86 'Keterbatasan: basis data di Vercel ada di /tmp ...'; docs/SECURITY_AUDIT.md:18-21 two open notes (sample password in git history, rate limiter and DB per instance on Vercel)"}
+  },
+  "unlisted": ["README.md:52 names the sample manager account email but no password (not a published login)"],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": ["PRD, TSD and docs/proposal-garis-v2.html are plan documents: used for D1-D6 and practices, not checked for D10/D11 (TSD names pnpm, Drizzle, better-sqlite3 that the code does not use).", "Q6 rests partly on a plan doc structure overview; borderline."]
+}

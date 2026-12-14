@@ -1,0 +1,102 @@
+{
+  "team": "tinggal klik klik jadi",
+  "folder": "61_Hamdi-Azzahid-Nasution__tinggal_klik_klik_jadi_MAGMA",
+  "row_original": 61,
+  "live_row": 60,
+  "commit": "026edba 2026-12-13 21:48:58 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Python FastAPI + GeoPandas (imports script/analisis_dampak_bandara.py)", "role": "backend", "runtime": true},
+    {"path": "frontend/frontend", "stack": "React + Vite + TypeScript, Nginx in Docker", "role": "frontend", "runtime": true},
+    {"path": "script", "stack": "Python GIS module + helper scripts (imported by backend)", "role": "other", "runtime": false},
+    {"path": "research/historical_validation/semeru_20211204/scripts", "stack": "Python research scripts", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 107},
+    {"path": "backend/README.md", "kind": "readme", "lines_or_pages": 53},
+    {"path": "deploy/README.md", "kind": "readme", "lines_or_pages": 43},
+    {"path": "frontend/frontend/README.md", "kind": "readme", "lines_or_pages": 37},
+    {"path": "research/historical_validation/semeru_20211204/README.md", "kind": "readme", "lines_or_pages": 12},
+    {"path": "handoff_be_fe.txt", "kind": "txt", "lines_or_pages": 72},
+    {"path": "backend/.env.example", "kind": "other", "lines_or_pages": 26},
+    {"path": "deploy/backend.env.example", "kind": "other", "lines_or_pages": 23},
+    {"path": "frontend/frontend/.env.example", "kind": "other", "lines_or_pages": 2}
+  ],
+  "outside_links": [],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["APP_NAME","APP_VERSION","APP_ENV","DEBUG","HOST","PORT","CORS_ORIGINS","MAGMA_MODE","MAGMA_FALLBACK_MODE","MAGMA_SNAPSHOT_PATH","MAGMA_BASE_URL","MAGMA_APP_ID","MAGMA_SECRET_KEY","MAGMA_TIMEOUT","MAGMA_MAX_RETRIES","WEATHER_*","AIR_QUALITY_*"], "template": "backend/.env.example (pointed to by backend/README.md:21-25); deploy/backend.env.example (deploy/README.md:10-11). All fields have defaults in backend/config.py:11-41 (magma_mode default mock), so none strictly required."},
+    {"part": "frontend/frontend", "names": ["VITE_API_BASE_URL","VITE_CARTO_API_KEY"], "template": "frontend/frontend/.env.example; both have defaults (plumeImpactService.ts:1-7 falls back to http://127.0.0.1:8000; basemap.ts:15 falls back to ''). VITE_CARTO_API_KEY documented at deploy/README.md:15-19."}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/services/magma/auth.py:80 POST /api/login/stakeholder", "backend/services/magma/volcano.py:167 GET /api/v2/volcano/list", "backend/services/magma/volcano.py:212 /api/v2/volcano/list/status", "backend/services/magma/volcano.py:269 /api/v2/volcano/list/status-date"]},
+  "direct_runtime_deps": {"count": 17, "manifests": ["backend/requirements.txt (11 entries incl. pytest, all listed as main deps)", "frontend/frontend/package.json dependencies (6)"]},
+  "component_list": {"path": "", "entries_complete": 0, "coverage_pct": 0, "fields_present": []},
+  "documented_commands": [
+    {"doc": "README.md:59", "command_or_path": "pip install geopandas shapely folium pandas", "matches_source": true, "evidence": "generic pip install of named packages"},
+    {"doc": "README.md:68", "command_or_path": "python script/ambil_data_kec.py", "matches_source": true, "evidence": "script/ambil_data_kec.py exists"},
+    {"doc": "README.md:78", "command_or_path": "from script.analisis_dampak_bandara import run_ash_impact_analysis", "matches_source": true, "evidence": "script/analisis_dampak_bandara.py:272 def run_ash_impact_analysis(ash_polygon_geojson, source_coord_lon_lat, airports_json_path, ..., district_geojson_path)"},
+    {"doc": "backend/README.md:14-16", "command_or_path": "python -m venv backend\\.venv; pip install -r backend\\requirements.txt", "matches_source": true, "evidence": "backend/requirements.txt exists"},
+    {"doc": "backend/README.md:24", "command_or_path": "Copy-Item backend\\.env.example backend\\.env", "matches_source": true, "evidence": "backend/.env.example exists"},
+    {"doc": "backend/README.md:32", "command_or_path": "uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000", "matches_source": true, "evidence": "backend/main.py:39 app = CORSMiddleware(...)"},
+    {"doc": "backend/README.md:49-51", "command_or_path": "cd frontend\\frontend; npm install; npm run dev", "matches_source": true, "evidence": "frontend/frontend/package.json scripts.dev"},
+    {"doc": "frontend/frontend/README.md:8-12", "command_or_path": "cd frontend; npm install; npm run dev; npm test; npm run build", "matches_source": true, "evidence": "package.json scripts dev/test/build exist; 'cd frontend' is a folder-name ambiguity (package.json is in frontend/frontend) -> UNLISTED"},
+    {"doc": "frontend/frontend/README.md:17-21", "command_or_path": "src/lib/geo.ts, rules.ts, analysis.ts, services/index.ts, mock.ts, context/AppContext.tsx, public/data/jatim-kabkota.geojson, scripts/prepare_data.py", "matches_source": true, "evidence": "all exist (find)"},
+    {"doc": "frontend/frontend/README.md:25-27", "command_or_path": "src/services/index.ts volcanoService, weatherService, airQualityService, airportService, regionService, DATA_SOURCE", "matches_source": true, "evidence": "src/services/index.ts:10-21"},
+    {"doc": "deploy/README.md:10", "command_or_path": "cp deploy/backend.env.example deploy/backend.env", "matches_source": true, "evidence": "deploy/backend.env.example exists; docker-compose.yml:11 env_file ./deploy/backend.env"},
+    {"doc": "deploy/README.md:17", "command_or_path": "VITE_CARTO_API_KEY", "matches_source": true, "evidence": "docker-compose.yml:44, frontend/frontend/src/lib/basemap.ts:15"},
+    {"doc": "deploy/README.md:24-25", "command_or_path": "docker compose build; docker compose up -d", "matches_source": true, "evidence": "docker-compose.yml exists"},
+    {"doc": "deploy/README.md:14", "command_or_path": "MAGMA_MODE, WEATHER_MODE, AIR_QUALITY_MODE", "matches_source": true, "evidence": "backend/config.py:20,30,37"},
+    {"doc": "handoff_be_fe.txt:43", "command_or_path": "district_geojson_path parameter", "matches_source": true, "evidence": "script/analisis_dampak_bandara.py:277"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:31,63", "kind": "status", "claim": "data/raw/batas_kecamatan_jatim.geojson (~90 MB) is ignored in Git / not committed to the GitHub repo", "matches_source": false, "evidence": "File is tracked (git ls-files lists it; committed via Git LFS, .gitattributes:1) and present in the submitted source (97 MB); backend/Dockerfile:19 copies it. Same claim in handoff_be_fe.txt:23,71. Secondary to the frontend status claim below."},
+    {"doc": "frontend/frontend/README.md:4", "kind": "status", "claim": "Status: prototipe dengan mock service (semua nilai gunung, angin, PM10/PM2.5 adalah DEMO); README:24-27 says to connect the backend by replacing services/index.ts", "matches_source": false, "evidence": "Simulation page calls the real backend: src/pages/Simulation.tsx:10-13 imports fetchBackendVolcanoesWithMeta/runPlumeAshImpact; src/services/plumeImpactService.ts:277 fetch(`${API_BASE_URL}/api/volcanoes`) and :232 fetch(`${API_BASE_URL}/api/plume/ash-impact`) (backend volcano list from MAGMA snapshot/live)"},
+    {"doc": "README.md:16 / handoff_be_fe.txt:12", "kind": "count", "claim": "12 bandara Jawa Timur", "matches_source": true, "evidence": "data/raw/bandara_jatim.json has 12 entries"},
+    {"doc": "frontend/frontend/README.md:18,19", "kind": "count", "claim": "pages/ 8 halaman; airports.json 5 bandara", "matches_source": true, "evidence": "src/pages has 8 page components; src/data/airports.json has 5 entries"},
+    {"doc": "README.md:25-49", "kind": "structure", "claim": "structure map entries (data/raw/*, output/*, script/*, testing/*, handoff_be_fe.txt)", "matches_source": true, "evidence": "all listed files exist (ls testing script output data/raw)"},
+    {"doc": "frontend/frontend/README.md:13-22", "kind": "structure", "claim": "src/lib, services, context, components, pages, data; public/data; scripts/prepare_data.py", "matches_source": true, "evidence": "find listing"},
+    {"doc": "README.md:55 / backend/README.md:6", "kind": "version", "claim": "Python 3.10+ (3.13.5)", "matches_source": true, "evidence": "backend/Dockerfile:1 python:3.13-slim; no python_requires"},
+    {"doc": "backend/README.md:32-38", "kind": "port", "claim": "backend port 8000; /api/health, /docs, /openapi.json", "matches_source": true, "evidence": "backend/config.py:16 port 8000; backend/main.py:18-23; backend/api/health.py:11 /health with /api prefix"},
+    {"doc": "backend/README.md:53 / frontend README:10", "kind": "port", "claim": "frontend http://localhost:5173", "matches_source": true, "evidence": "vite.config.ts sets no port (Vite default 5173)"},
+    {"doc": "deploy/README.md:4-5", "kind": "platform", "claim": "Nginx 1.27-alpine on port 80 proxying /api/ to backend; backend 1 worker, port 8000 not exposed", "matches_source": true, "evidence": "frontend/frontend/Dockerfile:19; nginx.conf:23-24; docker-compose.yml:22-23,47-48; backend/Dockerfile:34 --workers 1"},
+    {"doc": "deploy/README.md:32-34", "kind": "endpoint", "claim": "/api/health, /api/openapi.json, /simulation", "matches_source": true, "evidence": "nginx.conf:13-14; App.tsx:27 route simulation"},
+    {"doc": "deploy/README.md:39", "kind": "other", "claim": "batas_kecamatan_jatim.geojson ~92.9 MB", "matches_source": true, "evidence": "97405020 bytes = 92.9 MiB"},
+    {"doc": "deploy/README.md:1", "kind": "platform", "claim": "Ubuntu 24.04 VPS with Docker Compose", "matches_source": true, "evidence": "docker-compose.yml; no other doc names another host"}
+  ],
+  "unfinished": [
+    {"doc": "README.md:107", "kind": "other", "text": "README ends mid-table: last line '| `airports_json_path' with no rest (file truncated). Not one of the D11 kinds (placeholder/TODO/broken link); recorded as UNLISTED for Toni."}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name, README.md:3 purpose (ash impact on airports and districts in Jawa Timur), README.md:11-19 main features (plume polygon, airport impact, district impact, interactive map)."},
+    "D2": {"result": "no", "evidence": "Backend: backend/README.md:6 Python, :14-16 venv + pip install -r, :32 uvicorn. Frontend: frontend/frontend/README.md:3 React+Vite, :9-11 npm install/run dev/build; backend/README.md:49-51. Docker path deploy/README.md:24-25."},
+    "D3": {"result": "no", "evidence": "All backend settings have defaults (backend/config.py:11-41, mode mock); template backend/.env.example pointed to at backend/README.md:21-25 and deploy/backend.env.example at deploy/README.md:10-11. Frontend vars have defaults (plumeImpactService.ts:1-7, basemap.ts:15)."},
+    "D4": {"result": "yes", "evidence": "Code calls MAGMA (backend/services/magma/auth.py:80 /api/login/stakeholder; volcano.py:167,212,269 /api/v2/volcano/list...). No team doc says which MAGMA data/endpoints are used or the token flow: README.md, backend/README.md, frontend/frontend/README.md never mention MAGMA usage; deploy/README.md:14 only names MAGMA_MODE=snapshot. docs/*.postman_collection.json is a copy of the MAGMA reference (not team doc); BRAINSTORMING_*.md is an AI-assistant brief (not doc)."},
+    "D5": {"result": "no", "evidence": "README.md:7-19 BE/GIS/FE roles and how BE calls GIS; backend/README.md:1 FastAPI; frontend/frontend/README.md:3 React+Vite+TS+Leaflet; deploy/README.md:3-5 Nginx serves SPA and proxies /api/ to FastAPI backend on internal network."},
+    "D6": {"result": "yes", "evidence": "No component list with name/version/source/licence in any team doc. 0 of 17 direct runtime deps (backend/requirements.txt 11, frontend package.json dependencies 6) = 0%."},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All documented commands/paths/vars exist (see documented_commands). frontend/frontend/README.md:8 'cd frontend' folder ambiguity is UNLISTED."},
+    "D9": {"result": "yes", "evidence": "No result of npm audit/pip-audit/osv-scanner or similar in any team doc (grep audit/vulnerab/snyk/osv in README.md, backend/README.md, deploy/README.md, frontend/frontend/README.md, research README, handoff_be_fe.txt)."},
+    "D10": {"result": "yes", "evidence": "frontend/frontend/README.md:4 says the frontend is a prototype with mock service and all volcano values are DEMO (and :24-27 says to connect the backend by replacing services/index.ts), but src/pages/Simulation.tsx:10-13 uses src/services/plumeImpactService.ts:277 fetch /api/volcanoes and :232 fetch /api/plume/ash-impact from the real backend. Also README.md:31,63 say batas_kecamatan_jatim.geojson is not committed, but it is tracked via Git LFS (.gitattributes:1) and copied by backend/Dockerfile:19."},
+    "D11": {"result": "no", "evidence": "No placeholder/TODO/TBD/coming soon in reader-facing docs; no relative links in any doc; research README file refs (metadata/era5_request.json, event_timeline.csv, processed/gdacs_advisory_summaries.json) exist. README.md:107 truncated mid-table recorded as UNLISTED (not a listed D11 kind). frontend/frontend/README.md:34 'lihat dokumen Bagian 6 & 9' names no in-repo file (unnamed design doc) — not checked."}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "No diagram image in repo and no Mermaid/ASCII diagram with arrows in docs; README.md:7-19 is text only."},
+    "Q2": {"result": "yes", "evidence": "backend/README.md:37-38 mentions Swagger UI http://127.0.0.1:8000/docs and /openapi.json (FastAPI auto-docs, backend/main.py:18-20)."},
+    "Q3": {"result": "yes", "evidence": "deploy/README.md:1-34: Ubuntu VPS platform, copy and edit deploy/backend.env (:10-11), production env defaults (:14), build-time VITE_CARTO_API_KEY (:17), docker compose build/up -d (:24-25), health verification (:31-34); production docker-compose.yml."},
+    "Q4": {"result": "no", "evidence": "No step-by-step user flow or captioned screenshots; README.md:73-100 is a developer API example for the GIS function, not a user guide."},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "Structure map with roles README.md:25-49 and frontend/frontend/README.md:13-22; developer note frontend/frontend/README.md:11 'npm test' (what the tests cover) and :24-27 how to wire a service to the live backend."},
+    "Q7": {"result": "yes", "evidence": "deploy/README.md:37-42 section 'Catatan RAM & GIS': district analysis loads the 92.9 MB GeoJSON and can take ~600 MB-1.2 GB RAM, hence --workers 1 and no low memory limit (OOMKilled); frontend/frontend/README.md:36-37 known limits: no airport buffer yet; district points are approximate."}
+  },
+  "unlisted": [
+    "README.md:107 truncated mid-table (README ends at '| `airports_json_path').",
+    "frontend/frontend/README.md:8 'cd frontend' while package.json is in frontend/frontend (folder-name ambiguity).",
+    "docs/MAGMA - OPEN API v2 (Public).postman_collection.json is a copy of the MAGMA API reference, not team documentation.",
+    "BRAINSTORMING_BACKEND_MAGMA_ANTIGRAVITY.md is a brief written for the Antigravity AI assistant ('brief teknis untuk Antigravity', section 9 'Instruksi Kerja untuk Antigravity'): treated as an AI-assistant file, not documentation.",
+    "magma_after_headers.txt / magma_after_body.txt: captured HTTP response artefacts, not docs."
+  ],
+  "flags": [],
+  "notes": [
+    "Implementasi facts used only as a map of parts.",
+    "D10 rests mainly on the frontend README status line (feature status vs code); the LFS/geojson 'not committed' claim is a second, softer instance.",
+    "Q7 is borderline: limitations are spread over deploy README RAM notes and frontend README decision notes."
+  ]
+}

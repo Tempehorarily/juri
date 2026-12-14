@@ -1,0 +1,70 @@
+{
+  "team": "One and Only",
+  "folder": "31_vale286__kawaljalur",
+  "row_original": 31,
+  "live_row": 30,
+  "commit": "49b460a 2026-12-13 20:49:26 +0700",
+  "parts": [{"path": ".", "stack": "Next.js 16 / React 19 / TypeScript (Node 22, node:sqlite)", "role": "fullstack", "runtime": true}],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 126},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 24}
+  ],
+  "not_docs": ["AGENTS.md (AI-assistant file, excluded)"],
+  "outside_links": [],
+  "env_vars_used": {"per_part": [{"part": ".", "names": ["MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_TOKEN", "DEMO_DISPATCHER_USER", "DEMO_DISPATCHER_PASSWORD", "SESSION_SECRET", "SQLITE_DB_PATH (default)", "MAGMA_TOKEN_PATH (default)", "VERCEL/VERCEL_ENV (platform-set)", "DISABLE_SQLITE (optional)", "NEXT_PUBLIC_WMS_LAYER_KRB_GUNUNG", "NEXT_PUBLIC_WMS_LAYER_GERAKAN_TANAH", "NEXT_PUBLIC_WMS_LAYER_KRB_GEMPA", "NEXT_PUBLIC_WMS_LAYER_TSUNAMI", "KAWALJALUR_DOMAIN (compose/Caddy, default localhost)"], "template": ".env.example"}]},
+  "magma_used_in_code": {"found": true, "evidence": ["src/lib/magma-client.ts:14 BASE_URL https://vsi.esdm.go.id/data", "src/lib/magma-client.ts:18-33 /api/v2 endpoints", "scripts/sample-corridors.mjs:274 /api/public/geohazard/my-location", "src/app/api/wms/feature-info/route.ts:3 WMS"]},
+  "direct_runtime_deps": {"count": 11, "manifests": ["package.json:18-30 dependencies (@turf/along, @turf/distance, @turf/helpers, @turf/length, @turf/line-slice-along, leaflet, lucide-react, next, react, react-dom, sanitize-html)"]},
+  "component_list": {"path": "README.md:106-117", "entries_complete": 11, "coverage_pct": 100, "fields_present": ["name", "version", "source (URL)", "licence"]},
+  "documented_commands": [
+    {"doc": "README.md:76", "command_or_path": "npm ci", "matches_source": true, "evidence": "package-lock.json present"},
+    {"doc": "README.md:77", "command_or_path": "npm test", "matches_source": true, "evidence": "package.json:14 test script; tests/rules.test.mjs, tsconfig.test.json exist"},
+    {"doc": "README.md:78", "command_or_path": "npm run build", "matches_source": true, "evidence": "package.json:11"},
+    {"doc": "README.md:79", "command_or_path": "npm run start", "matches_source": true, "evidence": "package.json:12"},
+    {"doc": "README.md:81", "command_or_path": "npm run dev", "matches_source": true, "evidence": "package.json:10"},
+    {"doc": "README.md:85", "command_or_path": "npm run sample-corridors", "matches_source": true, "evidence": "package.json:15 -> scripts/sample-corridors.mjs exists"},
+    {"doc": "README.md:101", "command_or_path": "docker compose up -d --build", "matches_source": true, "evidence": "docker-compose.yml, Dockerfile, Caddyfile exist"},
+    {"doc": "README.md:55", "command_or_path": ".env.example", "matches_source": true, "evidence": "file exists"},
+    {"doc": "README.md:98", "command_or_path": "./secrets/token.json", "matches_source": true, "evidence": "reader-supplied secret, gitignored by design; docker-compose.yml:18 mounts ./secrets"},
+    {"doc": "README.md:57-66", "command_or_path": "env var names", "matches_source": true, "evidence": "all read in src/lib/env.ts:56-66, src/components/MapCanvas.tsx:58-83, docker-compose.yml:46"},
+    {"doc": "README.md:93", "command_or_path": "data/snapshot/", "matches_source": true, "evidence": "data/snapshot/ has 4 json files"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:108-116", "kind": "version", "claim": "next 16.5.1, react/react-dom 19.3.1, leaflet 1.9.4, turf 7.5.1, sanitize-html 2.18.2, lucide-react 1.91.0, TS 7.0.2, tailwind 4.3.5", "matches_source": true, "evidence": "package.json:19-38 ranges satisfied; package-lock resolves next 16.5.1, react 19.3.1, leaflet 1.9.4"},
+    {"doc": "README.md:71", "kind": "version", "claim": "Node.js v22.x", "matches_source": true, "evidence": "package.json:6 engines node 22.x; Dockerfile:1 node:22-alpine"},
+    {"doc": "README.md:81", "kind": "port", "claim": "localhost:3000", "matches_source": true, "evidence": "next start default; Dockerfile:16,35 PORT 3000; Caddyfile reverse_proxy app:3000"},
+    {"doc": "README.md:42-49", "kind": "other", "claim": "MAGMA base URL, endpoints and cache TTLs 10/15/30/30 min", "matches_source": true, "evidence": "src/lib/magma-client.ts:14-35"},
+    {"doc": "README.md:48", "kind": "other", "claim": "sample every ~2 km, pause >=3 s", "matches_source": true, "evidence": "scripts/sample-corridors.mjs:18 SEGMENT_KM=2, :19 DELAY_MS=3200"},
+    {"doc": "README.md:40", "kind": "status", "claim": "server-only token, no automatic re-login", "matches_source": true, "evidence": "src/lib/magma-client.ts:66-96 reads env/token.json only"},
+    {"doc": "README.md:93-94", "kind": "status", "claim": "on Vercel SQLite not loaded, shipments in localStorage", "matches_source": true, "evidence": "src/lib/db.ts:9; src/app/api/shipments/route.ts:16-17; src/lib/local-store.ts:10-44"},
+    {"doc": "README.md:88-104", "kind": "platform", "claim": "Vercel demo; Docker Compose + Caddy alternative", "matches_source": true, "evidence": "src/lib/env.ts:67-68 VERCEL detection; docker-compose.yml, Caddyfile"},
+    {"doc": "README.md:103-104", "kind": "structure", "claim": "volume kawaljalur_sqlite at /app/data/sqlite/kawaljalur.db; ./secrets/token.json -> /app/secrets/token.json", "matches_source": true, "evidence": "docker-compose.yml:14-18,52"},
+    {"doc": "README.md:9-19", "kind": "other", "claim": "three corridors with main/alt routes", "matches_source": true, "evidence": "data/corridors/routes.json contains Cipularang, Puncak, Boyolali, Malalak routes"},
+    {"doc": "README.md:26-29", "kind": "status", "claim": "UI features (flyToBounds, Segmen berikutnya, Telusuri rute, Data Lampau, GetFeatureInfo)", "matches_source": true, "evidence": "src/components/MapCanvas.tsx:402; ExposureProfileBar.tsx:91,101,118; HeaderBar.tsx Data Lampau; api/wms/feature-info/route.ts:25"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name, :7 problem (pre-departure decision support for logistics dispatchers/BPBD), :21-36 main features"},
+    "D2": {"result": "no", "evidence": "README.md:71 Node.js v22.x; :75-81 npm ci / npm run build / npm run start; :101 docker compose"},
+    "D3": {"result": "no", "evidence": "README.md:55-66 points to .env.example and names every variable read in src/lib/env.ts:56-66 and MapCanvas.tsx:58-83"},
+    "D4": {"result": "no", "evidence": "README.md:38-51 MAGMA endpoints table, server-only token flow, cache and fallback"},
+    "D5": {"result": "no", "evidence": "README.md:106-117 stack; :40-51 browser -> own server -> MAGMA with SQLite cache/snapshot; :88-104 hosting Vercel or Docker+Caddy"},
+    "D6": {"result": "no", "evidence": "README.md:108-113 lists all 11 direct runtime deps with version, licence and URL (11/11 = 100%)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "all documented scripts/files/env names exist (see documented_commands)"},
+    "D9": {"result": "no", "evidence": "README.md:119-121 npm audit: found 0 vulnerabilities"},
+    "D10": {"result": "no", "evidence": "versions, runtime, port, MAGMA endpoints/TTLs, hosting, volumes, feature statuses all match (see claims_checked)"},
+    "D11": {"result": "no", "evidence": "no placeholders/TODOs; only relative link README.md:55 ./.env.example exists"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "no diagram image, Mermaid or ASCII diagram in README.md"},
+    "Q2": {"result": "no", "evidence": "own routes src/app/api/{auth,decisions,overview,shipments,wms} not documented; README table lists only MAGMA endpoints"},
+    "Q3": {"result": "yes", "evidence": "README.md:88-104 Vercel (env vars to set, :92) and Docker Compose + Caddy on VPS with .env, secrets/token.json and `docker compose up -d --build` (:98-101)"},
+    "Q4": {"result": "no", "evidence": "README.md:30-34 is a 4-step flow for one feature (Simulasi); :23-29 and :35-36 are feature descriptions, not step-by-step flows for 3 features; no screenshots (borderline)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "no folder/file structure map in README.md"},
+    "Q7": {"result": "yes", "evidence": "README.md:3 known limits (not an official warning channel, no prediction, routes do not account for road closures); README.md:93-94 on Vercel SQLite not loaded and data only in browser localStorage; :51 behaviour when token expired (borderline: limits spread across notes, no titled section)"}
+  },
+  "unlisted": [],
+  "flags": [],
+  "notes": ["AGENTS.md present (AI-assistant file), not counted as documentation.", "README.md:123-126 discloses AI tools (D7 held).", "MAGMA_APP_ID/MAGMA_SECRET_KEY are read in env.ts but appear unused beyond config; documented anyway, not a doc issue."]
+}

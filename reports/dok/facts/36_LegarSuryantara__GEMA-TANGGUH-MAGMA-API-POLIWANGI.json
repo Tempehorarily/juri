@@ -1,0 +1,103 @@
+{
+  "team": "PijarPoliwangi",
+  "folder": "36_LegarSuryantara__GEMA-TANGGUH-MAGMA-API-POLIWANGI",
+  "row_original": 36,
+  "live_row": 35,
+  "commit": "8597ce1 2026-12-13 21:10:04 +0700",
+  "parts": [
+    {"path": "/", "stack": "React 18 + Vite 6 PWA (Node)", "role": "frontend", "runtime": true},
+    {"path": "backend/", "stack": "Node.js Express 5 + Knex + MySQL 8", "role": "backend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 183},
+    {"path": "backend/README.MD", "kind": "readme", "lines_or_pages": 157},
+    {"path": "LAPORAN_UJI_E2E.md", "kind": "md", "lines_or_pages": 35},
+    {"path": "npm-audit-report.txt", "kind": "txt", "lines_or_pages": 37},
+    {"path": "lisensi-runtime.csv", "kind": "other", "lines_or_pages": 33},
+    {"path": "lisensi-open-source.csv", "kind": "other", "lines_or_pages": 534},
+    {"path": "GEMA-TANGGUH.postman_collection.json", "kind": "other", "lines_or_pages": 0},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 14},
+    {"path": "backend/.env.example", "kind": "other", "lines_or_pages": 81}
+  ],
+  "outside_links": [],
+  "env_vars_used": {"per_part": [
+    {"part": "/", "names": ["VITE_API_BASE_URL (default http://localhost:8084, src/lib/api.js:7)", "VITE_USE_MOCK (default false, src/lib/api.js:11)"], "template": ".env.example"},
+    {"part": "backend/", "names": ["JWT_SECRET (required)", "DATABASE_URL (required)", "MAGMA_BASE_URL (required)", "MAGMA_APP_ID/MAGMA_SECRET_KEY/APP_DATA_KEY (required when MAGMA_MODE=live)", "others with defaults (APP_PORT, APP_CORS_ORIGINS, JWT_EXPIRE, DATABASE_SSL*, MAGMA_*, VAPID_*, NOTIFY_*, APP_UPLOAD_DIR, VOLUNTEER_REQUIRE_VERIFICATION, DATABASE_SSL_CA, DATABASE_URL_TEST, PORT)"], "template": "backend/.env.example (backend/api/config/env.config.js:12-50)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/api/config/env.config.js:23 MAGMA_BASE_URL", "backend/api/service/magma.client.service.js", "backend/api/service/magma.token.service.js", "backend/api/service/magma.poller.service.js"]},
+  "direct_runtime_deps": {"count": 23, "manifests": ["package.json dependencies: 6 (dexie, leaflet, lucide-react, react, react-dom, zod)", "backend/package.json dependencies: 17"]},
+  "component_list": {"path": "README.md:31-64 (also lisensi-runtime.csv)", "entries_complete": 23, "coverage_pct": 100, "fields_present": ["name", "version", "licence", "source (GitHub URL)"]},
+  "documented_commands": [
+    {"doc": "README.md:79-84", "command_or_path": "docker run ... mysql:8.4", "matches_source": true, "evidence": "generic docker command"},
+    {"doc": "README.md:89-90", "command_or_path": "cd backend; copy .env.example .env", "matches_source": true, "evidence": "backend/.env.example exists"},
+    {"doc": "README.md:91-95", "command_or_path": "npm install; npm run vapid; npm run migrate; npm run seed; npm run dev (backend)", "matches_source": true, "evidence": "backend/package.json scripts: vapid, migrate, seed, dev"},
+    {"doc": "README.md:113-117", "command_or_path": "copy .env.example .env; npm install; npm run dev (frontend)", "matches_source": true, "evidence": ".env.example exists; package.json script dev"},
+    {"doc": "README.md:29", "command_or_path": "npm run licenses", "matches_source": true, "evidence": "package.json scripts.licenses -> scripts/generate-licenses.mjs exists"},
+    {"doc": "README.md:163", "command_or_path": "docker compose --env-file backend/.env up -d --build", "matches_source": true, "evidence": "docker-compose.yml, deploy/frontend.Dockerfile, backend/Dockerfile exist"},
+    {"doc": "README.md:167", "command_or_path": "render.yaml", "matches_source": true, "evidence": "render.yaml exists"},
+    {"doc": "README.md:170-175", "command_or_path": "npm test (backend), npm audit, npm audit --omit=dev, npm run build", "matches_source": true, "evidence": "backend scripts.test, root scripts.build"},
+    {"doc": "README.md:114-115", "command_or_path": "env names VITE_USE_MOCK, VITE_API_BASE_URL, VITE_VAPID_PUBLIC_KEY", "matches_source": true, "evidence": "all three in .env.example:6,10,14 (VITE_VAPID_PUBLIC_KEY is never read in src: UNLISTED)"},
+    {"doc": "backend/README.MD:15-19", "command_or_path": "npx knex migrate:latest; npx knex seed:run; npm run dev", "matches_source": true, "evidence": "knex dependency, backend/knexfile.js, database/migrations, database/seeds exist"},
+    {"doc": "backend/README.MD:48,82", "command_or_path": "api/service/magma.poller.service.js, notification.dispatcher.service.js", "matches_source": true, "evidence": "ls backend/api/service"},
+    {"doc": "backend/README.MD:66", "command_or_path": "api/fixtures/magma/*.json", "matches_source": true, "evidence": "7 fixture files present"},
+    {"doc": "backend/README.MD:73-81", "command_or_path": "VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT, NOTIFY_*_RADIUS_KM", "matches_source": true, "evidence": "env.config.js:41-48"},
+    {"doc": "backend/README.MD:94-99", "command_or_path": "Render root backend, .node-version, npm ci, npm run migrate && npm start, /api/health", "matches_source": true, "evidence": "backend/.node-version = 22; scripts migrate/start; app.js:38"},
+    {"doc": "backend/README.MD:104-115", "command_or_path": "NODE_ENV, DATABASE_URL, DATABASE_SSL_CA, JWT_SECRET, APP_CORS_ORIGINS, MAGMA_MODE, MAGMA_BASE_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY, APP_DATA_KEY, APP_PORT, PORT, DATABASE_SSL_REJECT_UNAUTHORIZED", "matches_source": true, "evidence": "env.config.js:12-50,55; resolveDatabaseSsl reads DATABASE_SSL_CA"},
+    {"doc": "backend/README.MD:156", "command_or_path": "npx knex migrate:make <name>", "matches_source": true, "evidence": "knex CLI + knexfile.js"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:33-61", "kind": "version", "claim": "23 component versions (react 18.3.1, dexie 4.4.7, express 5.3.0, sharp 0.35.6, ...)", "matches_source": true, "evidence": "each satisfies the caret range in package.json / backend/package.json"},
+    {"doc": "README.md:73, README.md:27", "kind": "version", "claim": "Node.js 20+", "matches_source": true, "evidence": "backend/package.json engines node >=20"},
+    {"doc": "backend/README.MD:94,123", "kind": "version", "claim": "Node 22 from .node-version", "matches_source": true, "evidence": "backend/.node-version = 22; Dockerfile node:22-slim"},
+    {"doc": "README.md:74", "kind": "version", "claim": "MySQL 8.x / 8.4", "matches_source": true, "evidence": "docker-compose.yml:9 mysql:8.4"},
+    {"doc": "README.md:87,100", "kind": "port", "claim": "backend 8084", "matches_source": true, "evidence": "env.config.js:14 default 8084"},
+    {"doc": "README.md:110", "kind": "port", "claim": "frontend 5173", "matches_source": true, "evidence": "vite.config.js:115"},
+    {"doc": "README.md:165", "kind": "port", "claim": "docker compose app on 8080", "matches_source": true, "evidence": "docker-compose.yml:49 8080:80"},
+    {"doc": "README.md:137-155", "kind": "endpoint", "claim": "19 endpoint rows", "matches_source": true, "evidence": "app.js:38-52 and api/routes/*.routes.js define all (incl. /api/dasbor/summary at app.js:47-52)"},
+    {"doc": "backend/README.MD:127-147", "kind": "structure", "claim": "backend structure map", "matches_source": true, "evidence": "all listed files/folders present (scripts/ and tiles/ hold .gitkeep)"},
+    {"doc": "README.md:166-167; backend/README.MD:88", "kind": "platform", "claim": "Render (+Aiven MySQL)", "matches_source": true, "evidence": "render.yaml; vercel.json also present but no doc claims a different host"},
+    {"doc": "README.md:93", "kind": "count", "claim": "npm run migrate runs 10 table migrations", "matches_source": false, "evidence": "backend/database/migrations holds 12 files (20261211000100 .. 20261213001200)"},
+    {"doc": "README.md:29", "kind": "count", "claim": "533 dependency packages in lisensi-open-source.csv", "matches_source": true, "evidence": "534 lines incl. header"},
+    {"doc": "README.md:171", "kind": "count", "claim": "250+ tests", "matches_source": true, "evidence": "302 test( calls in backend/tests"},
+    {"doc": "backend/README.MD:59", "kind": "count", "claim": "about 1,900 MAGMA calls/day", "matches_source": true, "evidence": "intervals 1/5/60/15/30 min = 1896/day"},
+    {"doc": "backend/README.MD:38-39", "kind": "status", "claim": "verified-volunteer middleware for vulnerable-resident endpoints is the next task (tugas berikutnya)", "matches_source": false, "evidence": "auth.middleware.js:56 requireVerifiedRelawan exists and guards resident.routes.js:7-12"},
+    {"doc": "LAPORAN_UJI_E2E.md:5,13-16", "kind": "count", "claim": "279/21 tests, not yet deployed", "matches_source": true, "evidence": "dated test-report snapshot (12 Dec 2026), record of an earlier phase: not checked"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name, :11 problem, :13-20 main features"},
+    "D2": {"result": "no", "evidence": "README.md:72-74 Node 20+/npm/MySQL; backend install+run :88-95; frontend :112-117"},
+    "D3": {"result": "no", "evidence": "backend required vars (JWT_SECRET, DATABASE_URL, MAGMA_BASE_URL, live-mode MAGMA_APP_ID/SECRET/APP_DATA_KEY) in backend/.env.example:29,36,58-61,91 and README.md:90,98-108 points to it; frontend vars have defaults, listed in .env.example and README.md:113-115"},
+    "D4": {"result": "no", "evidence": "README.md:14-15,108 (backend cache, token manager 1x/hour, my-location); backend/README.MD:46-66 MAGMA endpoints, poller intervals, fixture mode"},
+    "D5": {"result": "no", "evidence": "README.md:3 React+Vite PWA integrated with Express 5 + Knex + MySQL 8 backend; README.md:14 MAGMA via cached backend; :26-27 stack; backend/README.MD:149 flow; :88-92 Render + Aiven"},
+    "D6": {"result": "no", "evidence": "README.md:31-61 table name@version, licence, source URL for all 23 direct runtime deps (100%)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "every documented script, file, path and env var name exists (see documented_commands)"},
+    "D9": {"result": "no", "evidence": "npm-audit-report.txt:6-10 'found 0 vulnerabilities' (npm audit), linked from README.md:66"},
+    "D10": {"result": "yes", "evidence": "README.md:93 says npm run migrate runs 10 table migrations; backend/database/migrations has 12 files. Also backend/README.MD:38-39 calls the verified-volunteer middleware a next task while auth.middleware.js:56 requireVerifiedRelawan already guards resident.routes.js:7"},
+    "D11": {"result": "no", "evidence": "no placeholders/TODOs in README.md, backend/README.MD, LAPORAN_UJI_E2E.md; all relative links (lisensi-*.csv, npm-audit-report.txt, postman json, LAPORAN_UJI_E2E.md, render.yaml) exist"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "no diagram image; only an inline layer sentence backend/README.MD:149 'routes -> controller -> service / database -> MySQL' (code layers, not a system diagram)"},
+    "Q2": {"result": "yes", "evidence": "README.md:135-155 method/path/access table; backend/README.MD:75-76 subscribe body params; backend/README.MD:61-63 hazards response fields; Postman collection linked README.md:66"},
+    "Q3": {"result": "yes", "evidence": "backend/README.MD:88-115 Render+Aiven guide (build/start commands, env table); README.md:161-167 docker compose command and render.yaml"},
+    "Q4": {"result": "no", "evidence": "README.md:13-20 is a feature list; no step-by-step user flow or captioned screenshots"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map backend/README.MD:125-147; developer notes: tests backend/README.MD:29-30, conventions :151-157 (migrate:make for schema changes)"},
+    "Q7": {"result": "yes", "evidence": "backend/README.MD:117-119 Render free-tier limits (service sleeps so poller/notifications stop; uploads/ wiped on restart); backend/README.MD:38-40 requireRole does not check isVerified, bcrypt uses only first 72 bytes"}
+  },
+  "unlisted": [
+    "README.md:126-129 and backend/README.MD:24-27: demo login in docs (seeded demo accounts)",
+    "VITE_VAPID_PUBLIC_KEY documented (README.md:115, backend/README.MD:74, .env.example:14) but never read in src (public key fetched from /api/notifications/public-key, src/state/AppContext.jsx:573)",
+    "backend/README.MD:154 refers to 'README frontend bagian 6' for the API contract; the endpoint list is section 5",
+    "backend/README.MD:114 says do not set APP_PORT on Render, but render.yaml:15-16 sets APP_PORT=8084",
+    "backend/.env.example:70 says standard polling is ~480 req/day while backend/README.MD:59 says ~1,900/day (env template comment)",
+    "README.md:41 component table lists devDependencies too (fine)"
+  ],
+  "flags": ["UNLISTED"],
+  "notes": [
+    "LAPORAN_UJI_E2E.md and npm-audit-report.txt are dated snapshots (12 Dec 2026); not checked for D10.",
+    "Q1 borderline: the one-line layer flow at backend/README.MD:149 was not counted as a diagram.",
+    "Implementasi facts used only as a map of parts."
+  ]
+}

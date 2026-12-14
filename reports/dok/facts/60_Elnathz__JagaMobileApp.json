@@ -1,0 +1,123 @@
+{
+  "team": "Satu Tambah Satu Sama Dengan Tiga",
+  "folder": "60_Elnathz__JagaMobileApp",
+  "row_original": 60,
+  "live_row": 59,
+  "commit": "415f021 2026-12-14 00:16:35 +0700",
+  "source_url": "https://github.com/Elnathz/JagaMobileApp",
+  "parts": [
+    {"path": "services/backend", "stack": "Rust axum + sqlx + PostgreSQL 16", "role": "backend", "runtime": true},
+    {"path": "apps/mobile", "stack": "Flutter/Dart (drift, riverpod, dio, flutter_map)", "role": "mobile", "runtime": true},
+    {"path": "web", "stack": "static APK download page served by nginx (infra/proxy/docker-compose.web.yml)", "role": "frontend", "runtime": true},
+    {"path": "infra + scripts", "stack": "docker compose, Caddy, bash deploy/rollback", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 172},
+    {"path": "docs/MAGMA_MAPPING.md", "kind": "md", "lines_or_pages": 54},
+    {"path": "docs/LICENSES.md", "kind": "md", "lines_or_pages": 38},
+    {"path": "docs/RELEASE_AND_ROLLBACK.md", "kind": "md", "lines_or_pages": 143},
+    {"path": "docs/HTTPS_PROXY_RUNBOOK.md", "kind": "md", "lines_or_pages": 112},
+    {"path": "docs/VPS_PREFLIGHT.md", "kind": "md", "lines_or_pages": 65},
+    {"path": "docs/CONTENT_SOURCES.md", "kind": "md", "lines_or_pages": 45},
+    {"path": "docs/AI_USAGE.md", "kind": "md", "lines_or_pages": 72},
+    {"path": "contracts/openapi.yaml", "kind": "openapi", "lines_or_pages": 4239},
+    {"path": "fixtures/README.md", "kind": "readme", "lines_or_pages": 7},
+    {"path": "docs/PRD.md", "kind": "md", "lines_or_pages": 183},
+    {"path": "docs/TDD.md", "kind": "md", "lines_or_pages": 145},
+    {"path": "docs/ARCHITECTURE_DEPLOYMENT.md", "kind": "md", "lines_or_pages": 83},
+    {"path": "docs/FLOWCHART.md", "kind": "md", "lines_or_pages": 303},
+    {"path": "docs/ROUTING_LIFECYCLE_CONTRACT.md", "kind": "md", "lines_or_pages": 86},
+    {"path": "docs/TEST_PLAN.md", "kind": "md", "lines_or_pages": 70},
+    {"path": "docs/DEMO_RUNBOOK.md", "kind": "md", "lines_or_pages": 11},
+    {"path": "docs/DECISIONS.md", "kind": "md", "lines_or_pages": 20},
+    {"path": "docs/REVIEW_RESOLUTION.md", "kind": "md", "lines_or_pages": 53},
+    {"path": "docs/DESIGN.md", "kind": "md", "lines_or_pages": 152},
+    {"path": "docs/WBS.md", "kind": "md", "lines_or_pages": 59}
+  ],
+  "doc_classification_notes": [
+    "Plans / design baselines (count for D1-D6 and practices, not checked for D10/D11): PRD.md, TDD.md, ARCHITECTURE_DEPLOYMENT.md (line 2 'design baseline, not deployed/tested'), FLOWCHART.md (line 4 'Baseline normatif rancangan, bukan hasil implementasi'), ROUTING_LIFECYCLE_CONTRACT.md (line 2 'proposed implementation contract'), TEST_PLAN.md (line 2 'All tests PLANNED'), DEMO_RUNBOOK.md (line 1 'planned, not tested'), REVIEW_RESOLUTION.md (line 2 'addressed in the specification'), DESIGN.md ('Normative proposal'), WBS.md, DECISIONS.md, docs/superpowers/specs+plans.",
+    "Not team documentation: docs/RULEBOOK.md (transcription of competition rules), apps/mobile/README.md (unmodified Flutter template), docs/STITCH_PROMPT.md (prompt for a design generator).",
+    "AI-assistant files (not documentation): AGENTS.md, services/backend/AGENTS.md, apps/mobile/AGENTS.md, apps/mobile/lib/core/AGENTS.md, apps/mobile/lib/features/AGENTS.md, docs/agents/FARROS.md, IQBAL.md, SATRIA.md (start '# AGENTS — <name>').",
+    "docs/evidence/pr-*/ PNG screenshots are PR evidence, not referenced as a usage guide from the reader-facing docs."
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 17, "target_kind": "gdocs"},
+    {"file": "docs/CONTENT_SOURCES.md", "line": 3, "target_kind": "gdocs"},
+    {"file": "docs/MAGMA_MAPPING.md", "line": 4, "target_kind": "web"},
+    {"file": "docs/WBS.md", "line": 2, "target_kind": "gdocs"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "services/backend", "names": ["DATABASE_URL (required, config.rs:126)", "BIND_ADDR (default 127.0.0.1:8080, config.rs:121)", "MAGMA_MODE (default fixture, config.rs:138)", "TRUSTED_PROXY_IP (optional)", "LEASE_SIGNING_KEY_ID/HEX (required only in live, else fixture default)", "MAGMA_LIVE_MAPPING_VERIFIED, MAGMA_BASE_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY, MAGMA_AUTH_PATH, MAGMA_VOLCANOES_PATH, MAGMA_REPORTS_PATH, MAGMA_QUOTA_PER_MINUTE, MAGMA_QUOTA_PER_DAY, MAGMA_CACHE_TTL_SECONDS (live only)", "MIGRATION_DATABASE_URL, MIGRATE_ONLY, AUTO_MIGRATE (optional, main.rs:24-34)", "DEMO_SEED_PASSWORD (seed.rs:22; fixture default)"], "template": ".env.example (README.md:112 'cp .env.example .env'); services/backend/.env.example; infra/env/*.env.example (RELEASE_AND_ROLLBACK.md:38-43)"},
+    {"part": "apps/mobile", "names": ["API_BASE_URL / API_URL dart-define (app_config.dart:43-44, optional: absent = SIMULASI)", "COMMUNITY, ENABLE_ONLINE_MAP_TILES, ENABLE_BACKGROUND_PUSH (defaults)"], "template": "README.md:134-140 documents --dart-define=API_URL"},
+    {"part": "web", "names": [], "template": "none needed (static)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["services/backend/src/config.rs (APPROVED_MAGMA_BASE_URL, live adapter, LIVE_ADAPTER_WIRED=true at config.rs:16)", "services/backend/src/api/wms.rs:29-37 (pmbgi WMS proxy)"]},
+  "direct_runtime_deps": {"count": 41, "manifests": ["apps/mobile/pubspec.yaml dependencies: flutter sdk + 20 packages = 21", "services/backend/Cargo.toml [dependencies]: 20 crates"]},
+  "component_list": {"path": "docs/LICENSES.md", "entries_complete": 21, "coverage_pct": 51, "fields_present": ["name", "version", "source", "licence"], "note": "Mobile rows LICENSES.md:7-13 give name, version (^ ranges matching pubspec), source https://pub.dev / flutter.dev and licence (grouped per row) for all 20 pubspec runtime deps + Flutter SDK = 21 complete. Backend row LICENSES.md:30 lists 15 of 20 crates with source crates.io and licence but version only 'Pinned in services/backend/Cargo.lock' (no version value) -> counted incomplete; argon2, chacha20poly1305, rand, reqwest, tokio-stream not listed. 21/41 = 51% (20/40 = 50% without the SDK row): at the 50% threshold either way."},
+  "documented_commands": [
+    {"doc": "README.md:112", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": ".env.example exists at repo root"},
+    {"doc": "README.md:115", "command_or_path": "docker compose -p jaga-dev up -d db", "matches_source": true, "evidence": "compose.yaml defines service db (env_file .env)"},
+    {"doc": "README.md:118-119", "command_or_path": "cd services/backend; cargo run --locked --bin seed", "matches_source": true, "evidence": "services/backend/src/bin/seed.rs and Cargo.lock exist; seed runs migrations (seed.rs:45 sqlx::migrate!)"},
+    {"doc": "README.md:122", "command_or_path": "cargo run --locked --bin jaga_backend", "matches_source": true, "evidence": "Cargo.toml package name jaga_backend, src/main.rs"},
+    {"doc": "README.md:125", "command_or_path": "/health, /ready; MAGMA_APP_ID, MAGMA_SECRET_KEY, MAGMA_LIVE_MAPPING_VERIFIED, LEASE_SIGNING_KEY_ID, LEASE_SIGNING_KEY_HEX", "matches_source": true, "evidence": "lib.rs:209-210 routes; config.rs reads all five env names"},
+    {"doc": "README.md:130-137", "command_or_path": "cd apps/mobile; flutter pub get; flutter run/build --dart-define=API_URL=...", "matches_source": true, "evidence": "apps/mobile/pubspec.yaml; app_config.dart:44 reads API_URL (legacy, supported)"},
+    {"doc": "README.md:169-172", "command_or_path": "links to docs/PRD.md, TDD.md, FLOWCHART.md, ROUTING_LIFECYCLE_CONTRACT.md, MAGMA_MAPPING.md, contracts/openapi.yaml, ARCHITECTURE_DEPLOYMENT.md, RELEASE_AND_ROLLBACK.md, HTTPS_PROXY_RUNBOOK.md, VPS_PREFLIGHT.md, TEST_PLAN.md, LICENSES.md, AI_USAGE.md, RULEBOOK.md", "matches_source": true, "evidence": "all files exist (link-check script over README and docs/*.md found no missing relative link)"},
+    {"doc": "docs/RELEASE_AND_ROLLBACK.md:10,20", "command_or_path": ".github/workflows/backend-release.yml; JAGA_RELEASE_GATE_CONFIGURED, JAGA_FIXTURE_AUTO_ENABLED, JAGA_VPS_HOST, JAGA_VPS_USER, JAGA_VPS_SSH_KEY, JAGA_VPS_KNOWN_HOSTS, environments jaga-release / jaga-fixture-auto", "matches_source": true, "evidence": "grep: all names in .github/workflows/backend-release.yml"},
+    {"doc": "docs/RELEASE_AND_ROLLBACK.md:22-26", "command_or_path": "/opt/jaga/scripts/ssh_release.sh; infra/env/automation-host, automation-pulih, automation-https-exposure; infra/env/.jaga-state/releases.log", "matches_source": true, "evidence": "scripts/ssh_release.sh reads these files; releases.log in scripts/preflight.sh"},
+    {"doc": "docs/RELEASE_AND_ROLLBACK.md:38-43", "command_or_path": "infra/env/release.env, db.env, migrate.env, api.env with listed variables", "matches_source": true, "evidence": "infra/env/*.env.example templates contain the same variables; infra/docker-compose.prod.yml uses them"},
+    {"doc": "docs/RELEASE_AND_ROLLBACK.md:83-84,125", "command_or_path": "bash scripts/preflight.sh / deploy.sh \"$EXPECTED_HOST\"; bash scripts/rollback.sh \"$EXPECTED_HOST\" current --schema-compatible", "matches_source": true, "evidence": "scripts exist; rollback.sh:5 accepts current|previous --schema-compatible; EXPECTED_HOST in deploy/preflight/rollback"},
+    {"doc": "docs/RELEASE_AND_ROLLBACK.md:108-113", "command_or_path": "docker compose --project-name jaga-fixture --env-file infra/env/release.env -f infra/docker-compose.prod.yml exec -T db ... < scripts/backup_restore_verify.sh", "matches_source": true, "evidence": "infra/docker-compose.prod.yml:17 service db; scripts/backup_restore_verify.sh exists"},
+    {"doc": "docs/HTTPS_PROXY_RUNBOOK.md:9-11,51-54,100,108-111", "command_or_path": "JAGA_HTTPS_EXPOSURE, TRUSTED_PROXY_IP, infra/proxy/docker-compose.pulih-edge.yml, docker-compose.web.yml, web.nginx.conf, jaga.caddy, nginx-jaga.conf, docker-compose.proxy.yml, Caddyfile, JAGA_API_DOMAIN", "matches_source": true, "evidence": "ls infra/proxy shows all files; JAGA_HTTPS_EXPOSURE in scripts/preflight.sh; JAGA_API_DOMAIN in docker-compose.proxy.yml and Caddyfile"},
+    {"doc": "docs/HTTPS_PROXY_RUNBOOK.md:17", "command_or_path": "flutter build apk --release --dart-define=API_BASE_URL=...", "matches_source": true, "evidence": "app_config.dart:43 reads API_BASE_URL"},
+    {"doc": "docs/VPS_PREFLIGHT.md:44-51", "command_or_path": "PULIH_CONTAINERS, PULIH_PRODUCTION_HEALTH_URL, PULIH_STAGING_HEALTH_URL, scripts/preflight.sh", "matches_source": true, "evidence": "grep: all in scripts/preflight.sh"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:72", "kind": "status", "claim": "App also supports views for Gempa Bumi, Potensi Tsunami and Gerakan Tanah (Longsor) from the MAGMA schema, with search and the same data-mode badges", "matches_source": false, "evidence": "grep -i 'gempa|tsunami|earthquake|quake' over apps/mobile/lib finds no such screen or string (only 'longsor' as a road-report hint at features/roads/road_report_screen.dart:908); backend public routes lib.rs:209-224 have no earthquake/tsunami/ground-movement endpoint; mobile only requests WMS layer pmbgi:KRB_GA_2023_KSP (volcano_map_screen.dart:1178). Also contradicted by the team's own docs/CONTENT_SOURCES.md:13 ('/api/v2/ground-movement, /api/v2/earthquake-tsunami ... no ... backend reference in repo yet')."},
+    {"doc": "README.md:78", "kind": "status", "claim": "Guests can view info gempa bumi, potensi tsunami, dan gerakan tanah (longsor)", "matches_source": false, "evidence": "same as README.md:72 (same wrong statement, counted once)"},
+    {"doc": "README.md:121", "kind": "port", "claim": "server default http://127.0.0.1:18081", "matches_source": true, "evidence": ".env.example:8 BIND_ADDR=127.0.0.1:18081 (the template the README tells the reader to copy at README.md:112); code fallback 8080 (config.rs:121) only applies without .env"},
+    {"doc": "README.md:114", "kind": "version", "claim": "PostgreSQL 16", "matches_source": true, "evidence": "compose.yaml image postgres:16-alpine"},
+    {"doc": "README.md:102", "kind": "version", "claim": "Flutter SDK (>= 3.10)", "matches_source": true, "evidence": "pubspec.yaml:7 sdk '>=3.10.0 <4.0.0' (Dart constraint; doc wording conflates Flutter and Dart version; not counted as a contradiction)"},
+    {"doc": "README.md:93,161", "kind": "count", "claim": "79+ integration tests backend", "matches_source": true, "evidence": "71 test attributes in services/backend/tests + 17 in src = 88; approximate '+' wording, not counted"},
+    {"doc": "contracts/openapi.yaml (75 paths)", "kind": "endpoint", "claim": "every path in the OpenAPI file", "matches_source": true, "evidence": "comm of openapi paths vs route strings in services/backend/src/lib.rs: no openapi path missing from the router"},
+    {"doc": "docs/HTTPS_PROXY_RUNBOOK.md:77-80", "kind": "endpoint", "claim": "/health, /ready, /api/v1/public/volcanoes, /api/v1/stream", "matches_source": true, "evidence": "lib.rs:102,209-211"},
+    {"doc": "README.md:158-167", "kind": "structure", "claim": "apps/mobile, services/backend, contracts, infra, scripts, fixtures, docs", "matches_source": true, "evidence": "ls repo root: all present"},
+    {"doc": "docs/LICENSES.md:7-14,30-31", "kind": "version", "claim": "component versions", "matches_source": true, "evidence": "all mobile ranges identical to pubspec.yaml; cupertino_icons 1.0.9 satisfies ^1.0.8; tower 0.5 matches dev-dependency"},
+    {"doc": "docs/RELEASE_AND_ROLLBACK.md:7-8", "kind": "platform", "claim": "VPS with Docker Compose, API bind 127.0.0.1:18081, PostgreSQL 16", "matches_source": true, "evidence": "infra/env/release.env.example JAGA_HOST_PORT=18081; infra/docker-compose.prod.yml"},
+    {"doc": "docs/MAGMA_MAPPING.md:6,22-25", "kind": "other", "claim": "base URL and upstream paths", "matches_source": true, "evidence": ".env.example:19-24 and config.rs APPROVED_* constants"},
+    {"doc": "README.md:50", "kind": "status", "claim": "route corridor map uses SIMULASI data", "matches_source": true, "evidence": "LICENSES.md:37 and fixtures/README.md consistent; synthetic graph"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-5 name JAGA and purpose; README.md:21-28 problems; README.md:32-60 main features per phase."},
+    "D2": {"result": "no", "evidence": "Backend: README.md:99-123 tools (Docker, Rust/cargo) + concrete commands (cp, docker compose up db, cargo run seed, cargo run jaga_backend). Mobile: README.md:102,129-137 flutter pub get / flutter run / flutter build apk. Web static page: HTTPS_PROXY_RUNBOOK.md:11 says it is served by nginx via infra/proxy/docker-compose.web.yml + web.nginx.conf."},
+    "D3": {"result": "no", "evidence": "Backend required DATABASE_URL (config.rs:126) is in .env.example:9, which README.md:112 tells the reader to copy; live vars listed in .env.example:17-29 and README.md:125; production env files in RELEASE_AND_ROLLBACK.md:38-43 + infra/env/*.example. Mobile API_URL/API_BASE_URL documented README.md:134-140, HTTPS_PROXY_RUNBOOK.md:17; other dart-defines have defaults."},
+    "D4": {"result": "no", "evidence": "README.md:92 (server-side connection to vsi.esdm.go.id, token encrypted, quotas, cache); docs/MAGMA_MAPPING.md:18-28 endpoint table (login, volcano list, status, VAR, WMS) and flow through backend."},
+    "D5": {"result": "no", "evidence": "README.md:86-93: Flutter + drift SQLite mobile, sync via REST+SSE to Rust axum/sqlx backend with PostgreSQL 16, backend-only MAGMA integration, Docker + Caddy/Nginx."},
+    "D6": {"result": "no", "evidence": "docs/LICENSES.md:5-13 table with name, version, source (pub.dev/flutter.dev), licence covers all 20 pubspec runtime deps + Flutter SDK = 21 of 41 direct runtime deps (51%). Backend row LICENSES.md:30 has no version value ('Pinned in Cargo.lock') and omits 5 crates, so counted incomplete. Borderline: exactly at the 50% threshold."},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All commands, scripts, files and env var names in README.md, RELEASE_AND_ROLLBACK.md, HTTPS_PROXY_RUNBOOK.md and VPS_PREFLIGHT.md exist in source (see documented_commands)."},
+    "D9": {"result": "no", "evidence": "docs/RELEASE_AND_ROLLBACK.md:12 names cargo audit / cargo deny and states the current findings carried as exceptions (RUSTSEC-2026-0620 curve25519-dalek, RUSTSEC-2026-0459 and RUSTSEC-2023-0071 in SQLx driver deps). Borderline: backend only, no Flutter scan result."},
+    "D10": {"result": "yes", "evidence": "README.md:72 (repeated README.md:78) claims the app shows Gempa Bumi, Potensi Tsunami and Gerakan Tanah views from MAGMA with search; no such screen or string exists in apps/mobile/lib (grep), backend routes services/backend/src/lib.rs:209-224 have no such endpoint, mobile only uses WMS layer pmbgi:KRB_GA_2023_KSP (apps/mobile/lib/features/maps/volcano_map_screen.dart:1178), and the team's own docs/CONTENT_SOURCES.md:13 says /api/v2/ground-movement and /api/v2/earthquake-tsunami have no backend reference yet."},
+    "D11": {"result": "no", "evidence": "No TODO/TBD/placeholder in reader-facing docs (README, MAGMA_MAPPING, LICENSES, RELEASE_AND_ROLLBACK, HTTPS_PROXY_RUNBOOK, VPS_PREFLIGHT, CONTENT_SOURCES, AI_USAGE, fixtures/README); link-check of every relative link in README.md and docs/*.md found none missing. '<domain-server-jaga>' (README.md:137) is a reader fill-in value."}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "docs/FLOWCHART.md:271-288 Mermaid 'System architecture': MAGMA API -> Rust adapter -> PostgreSQL, Flutter UI -> Riverpod/Dio -> Axum API, SSE wake -> client, Drift cache (well over 3 components with arrows). Plan doc, counts for practices."},
+    "Q2": {"result": "yes", "evidence": "contracts/openapi.yaml (OpenAPI 3.1, 75 paths, request/response schemas, e.g. contracts/openapi.yaml:375-413), linked from README.md:170; all paths exist in services/backend/src/lib.rs."},
+    "Q3": {"result": "yes", "evidence": "docs/RELEASE_AND_ROLLBACK.md:5-10 platform (VPS + Docker Compose, image built by GitHub Actions to GHCR), :38-43 production env files and variables, :47-75 env bootstrap, :82-85 deploy commands, :124-127 rollback; docs/HTTPS_PROXY_RUNBOOK.md:43-62 Caddy exposure steps."},
+    "Q4": {"result": "yes", "evidence": "docs/FLOWCHART.md:93-113 step flow for warga (confirm info, request help, choose posko), :116-141 relawan/posko check-in flow, :170-198 road-closure report and verification flow; docs/DEMO_RUNBOOK.md:3-8 numbered demo walkthrough across features. Borderline: design-level flows rather than a screen-by-screen manual."},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "Structure map README.md:156-167 exists, but no developer note in team docs: no command to run tests/lint (README.md:93 only names CI tools), no how-to-add-feature or conventions outside AI-assistant AGENTS.md files (not documentation)."},
+    "Q7": {"result": "no", "evidence": "No limitations/known issues/troubleshooting section. Known limits are scattered as status notes (README.md:50 simulated route data, LICENSES.md:25 APK size over target, HTTPS_PROXY_RUNBOOK.md:7 shared login limit, TEST_PLAN.md:45-47) but not gathered in a section."}
+  },
+  "unlisted": [
+    "README.md:144: demo login in docs (seed default password published with usernames README.md:149-152); for the committee (Implementasi I1 territory).",
+    "README.md:15 download domain 'jaga.mulaipullih.my.id' vs infra/proxy/jaga.caddy:1 and HTTPS_PROXY_RUNBOOK.md:17 'mulaipulih' (domain typo, external link not checked).",
+    "README.md:64-70 describes UI badges 'DATA ARSIP' / 'DATA DEMO'; grep finds no such literal label in apps/mobile/lib (not pursued further; D10 already yes).",
+    "apps/mobile/README.md is the unmodified Flutter template."
+  ],
+  "flags": ["DOC-OUTSIDE-REPO", "UNLISTED"],
+  "notes": [
+    "Large doc set (~25 md files) dominated by pre-build plans; the reader-facing current docs are README, MAGMA_MAPPING, LICENSES, RELEASE_AND_ROLLBACK, HTTPS_PROXY_RUNBOOK, VPS_PREFLIGHT, CONTENT_SOURCES, AI_USAGE, openapi.yaml.",
+    "Implementasi facts used only as a map of parts."
+  ]
+}

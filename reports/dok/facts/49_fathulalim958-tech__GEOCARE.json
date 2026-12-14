@@ -1,0 +1,72 @@
+{
+  "team": "Tim dadakan", "folder": "49_fathulalim958-tech__GEOCARE", "row_original": 49, "live_row": 48,
+  "commit": "473e27c 2026-12-13 19:09:37 +0700",
+  "parts": [{"path": ".", "stack": "Next.js 15 / React 19 / TypeScript (App Router + Route Handlers)", "role": "fullstack", "runtime": true}],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 128},
+    {"path": "THIRD_PARTY_LICENSES.md", "kind": "md", "lines_or_pages": 32},
+    {"path": "SECURITY_AUDIT.txt", "kind": "txt", "lines_or_pages": 26},
+    {"path": "DESIGN.md", "kind": "md", "lines_or_pages": 30}
+  ],
+  "outside_links": [],
+  "env_vars_used": {"per_part": [{"part": ".", "names": ["USE_MOCK_MAGMA","MAGMA_API_BASE_URL","MAGMA_BASE_URL(alt, default)","MAGMA_BEARER_TOKEN(optional)","MAGMA_VOLCANO_LIST_ENDPOINT(default)","MAGMA_VOLCANO_ENDPOINT","MAGMA_ERUPTION_ENDPOINT","MAGMA_EARTHQUAKE_ENDPOINT","MAGMA_LANDSLIDE_ENDPOINT","MAGMA_APP_ID","MAGMA_SECRET_KEY","MAGMA_CACHE_TTL_MS","MAGMA_LOCATION_CACHE_TTL_MS","MAGMA_MIN_POLL_INTERVAL_MS","REPORT_JWT_SECRET","AI_PROVIDER","AI_API_KEY","AI_MODEL","AI_BASE_URL","OPENSKY_CLIENT_ID","OPENSKY_CLIENT_SECRET","OPENSKY_REFRESH_SECONDS","OPENSKY_ANONYMOUS_REFRESH_SECONDS(default)","VERCEL/NODE_ENV(platform)"], "template": "no .env.example; README.md:80-108 env block names every required variable (src/services/magma/tokenManager.ts:30,210-211; client.ts:446-454,607; cache.ts:12-22; lib/auth.ts:26; ai/orchestrator.ts:33-46; flights/openSky.ts:27-28,65-66). Undocumented ones have defaults or are optional."}]},
+  "magma_used_in_code": {"found": true, "evidence": ["src/services/magma/tokenManager.ts:21 DEFAULT_BASE_URL https://vsi.esdm.go.id/data", "src/services/magma/client.ts:446-454 /api/v2/volcano/*, /api/v2/ground-movement"]},
+  "direct_runtime_deps": {"count": 8, "manifests": ["package.json dependencies: clsx, lucide-react, maplibre-gl, next, react, react-dom, tailwind-merge, zod"]},
+  "component_list": {"path": "THIRD_PARTY_LICENSES.md:7-20", "entries_complete": 8, "coverage_pct": 100, "fields_present": ["name","version","licence","source (GitHub repo URL)"]},
+  "documented_commands": [
+    {"doc": "README.md:78", "command_or_path": "npm install", "matches_source": true, "evidence": "package.json + package-lock.json exist"},
+    {"doc": "README.md:80", "command_or_path": ".env in project root", "matches_source": true, "evidence": "user-created file; .gitignore lists .env"},
+    {"doc": "README.md:83-107", "command_or_path": "env var names (17)", "matches_source": true, "evidence": "all names read via process.env in src (grep listing)"},
+    {"doc": "README.md:111", "command_or_path": "npm run dev", "matches_source": true, "evidence": "package.json scripts.dev"},
+    {"doc": "README.md:117-119", "command_or_path": "npm run typecheck / npm run build / npm start", "matches_source": true, "evidence": "package.json scripts typecheck, build, start"},
+    {"doc": "README.md:53-57", "command_or_path": "src/services/magma/tokenManager.ts, src/app/api/geology/route.ts, src/services/magma/cache.ts, src/services/magma/client.ts, src/app/api/magma/, src/components/hud/BottomAttributionBar.tsx", "matches_source": true, "evidence": "all present in file tree"},
+    {"doc": "README.md:114", "command_or_path": "/simulator", "matches_source": true, "evidence": "src/app/simulator/page.tsx"}
+  ],
+  "claims_checked": [
+    {"doc": "THIRD_PARTY_LICENSES.md:9-20", "kind": "version", "claim": "next 15.5.29, react/react-dom 19.3.1, maplibre-gl 5.24.1, zod 3.25.76, lucide-react 0.475.0, clsx 2.1.1, tailwind-merge 3.7.3, tailwindcss 3.4.19, typescript 5.9.3, postcss 8.5.34, autoprefixer 10.7.1", "matches_source": true, "evidence": "package.json ranges satisfied; identical to package-lock.json versions"},
+    {"doc": "README.md:63-64", "kind": "version", "claim": "Next.js 15, React 19, MapLibre GL JS 5", "matches_source": true, "evidence": "package.json next 15.5.29, react ^19.0.0, maplibre-gl ^5.1.0"},
+    {"doc": "README.md:73", "kind": "version", "claim": "Node.js v20+, npm v10+", "matches_source": true, "evidence": "no engines field; compatible with next 15"},
+    {"doc": "README.md:113-114", "kind": "port", "claim": "localhost:3000", "matches_source": true, "evidence": "next dev default, no -p in package.json scripts"},
+    {"doc": "README.md:34", "kind": "endpoint", "claim": "/api/simulator/history", "matches_source": true, "evidence": "src/app/api/simulator/history/route.ts"},
+    {"doc": "README.md:126", "kind": "platform", "claim": "Vercel", "matches_source": true, "evidence": "no deploy config; code checks process.env.VERCEL (openSky.ts:20); no other doc names another host"},
+    {"doc": "README.md:55", "kind": "other", "claim": "cache 3 min, client poll <3 s rejected 429", "matches_source": true, "evidence": "src/services/magma/cache.ts:13,23"},
+    {"doc": "README.md:54", "kind": "other", "claim": "MAGMA login 1x per hour with expiresAtMs", "matches_source": true, "evidence": "tokenManager.ts:18,156,221,263"},
+    {"doc": "README.md:25", "kind": "other", "claim": "Open-Meteo wind cache 10 min", "matches_source": true, "evidence": "src/app/api/weather/wind/route.ts:69"},
+    {"doc": "README.md:26", "kind": "other", "claim": "fallback adsb.lol/airplanes.live/adsb.fi, adsbdb metadata", "matches_source": true, "evidence": "src/services/flights/openSky.ts:630; src/app/api/flights/metadata/route.ts"},
+    {"doc": "README.md:32", "kind": "status", "claim": "Tsunami Tier 2 not available; 36 DEM points", "matches_source": true, "evidence": "tsunamiEngine.ts:17,237-239"},
+    {"doc": "README.md:33", "kind": "other", "claim": "landslide grid 5x5", "matches_source": true, "evidence": "landslideEngine.ts:17"},
+    {"doc": "README.md:31", "kind": "other", "claim": "BJF97 / Youngs 1997 / Worden 2012", "matches_source": true, "evidence": "earthquakeEngine.ts:11-19"},
+    {"doc": "README.md:43", "kind": "other", "claim": "JPEG/PNG/WebP max 2 MB magic bytes", "matches_source": true, "evidence": "src/app/api/reports/route.ts:10-14,72-91"},
+    {"doc": "README.md:66", "kind": "other", "claim": "JWT HMAC-SHA256 HttpOnly SameSite=Lax", "matches_source": true, "evidence": "src/lib/auth.ts:61-66; reports/auth/route.ts:92-93"},
+    {"doc": "README.md:21", "kind": "status", "claim": "sidebars closed initially, DEM topo + wind on", "matches_source": true, "evidence": "CommandCenterShell.tsx:137,140,153-154; GeologicalMapCanvas.tsx:96-135 hypsometric on esri-world-topo"},
+    {"doc": "README.md:128", "kind": "other", "claim": ".cache/magma-token.json, simulation-history.json; reports in-memory", "matches_source": true, "evidence": "tokenManager.ts:22; historyStore.ts:6; reports/store.ts class in-memory"},
+    {"doc": "SECURITY_AUDIT.txt:23", "kind": "count", "claim": "3 vulnerabilities", "matches_source": true, "evidence": "scan output, not re-run (static)"},
+    {"doc": "DESIGN.md:26,29", "kind": "other", "claim": "Plus Jakarta Sans + JetBrains Mono; OSM + Esri basemap", "matches_source": true, "evidence": "src/app/layout.tsx:31; GeologicalMapCanvas.tsx:38-39"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-3 name GEoCARE + purpose; problems README.md:9-14; features README.md:18-43"},
+    "D2": {"result": "no", "evidence": "README.md:72-120 Node.js v20+/npm, npm install, npm run dev, build/start"},
+    "D3": {"result": "no", "evidence": "README.md:80-108 env block names all required vars read in code; unlisted ones (MAGMA_BASE_URL, MAGMA_BEARER_TOKEN, MAGMA_VOLCANO_LIST_ENDPOINT, OPENSKY_ANONYMOUS_REFRESH_SECONDS) have defaults or are optional"},
+    "D4": {"result": "no", "evidence": "README.md:47-57 server-only MAGMA proxy, token login 1x/hour, data used (volcano list/status, eruption, earthquake, ground movement, location-awareness, WMS KRB) with files"},
+    "D5": {"result": "no", "evidence": "README.md:61-66 stack; README.md:49 browser -> Next.js Route Handlers -> MAGMA; README.md:126-128 Vercel hosting, in-memory store/.cache"},
+    "D6": {"result": "no", "evidence": "THIRD_PARTY_LICENSES.md:7-20 name, version, licence, repo URL for all 8 direct runtime deps (100%)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "all commands exist in package.json scripts; all cited files/paths and env names exist (documented_commands)"},
+    "D9": {"result": "no", "evidence": "SECURITY_AUDIT.txt:1-26 npm audit output (3 vulnerabilities: 1 moderate, 2 high)"},
+    "D10": {"result": "no", "evidence": "19 claims checked (versions, port, endpoint, platform, statuses, parameters); none contradicted"},
+    "D11": {"result": "no", "evidence": "no TODO/TBD/placeholders in README, THIRD_PARTY_LICENSES, SECURITY_AUDIT, DESIGN; no relative in-repo links; <...> values in env block are reader fill-ins"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "no image, Mermaid or ASCII diagram in any doc"},
+    "Q2": {"result": "no", "evidence": "own routes (src/app/api/*) not documented with method/path/params; README.md:34,56 only name /api/simulator/history and src/app/api/magma/; no OpenAPI file"},
+    "Q3": {"result": "yes", "evidence": "README.md:126-128 Vercel deploy: import repo, set all .env vars in Settings -> Environment Variables, ephemeral storage note; README.md:115-119 production build (npm run build, npm start); env list README.md:80-108"},
+    "Q4": {"result": "yes", "evidence": "README.md:122-124 step flow: open panels from navbar, Cek GPS/Klik Peta for safe distance, enable Pesawat & Jalur and click aircraft for details, simulator: pick hazard type, location, params, run (4+ features)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "no folder/file map; README.md:51-57 table names some files per mechanism only; typecheck command alone, no structure map"},
+    "Q7": {"result": "no", "evidence": "no limitations/troubleshooting section; only scattered notes (README.md:32 Tier 2 unavailable, README.md:128 ephemeral storage on serverless)"}
+  },
+  "unlisted": ["DESIGN.md is a design record (dials, palette, decision log), not run/extend documentation; checked lightly, no contradictions found"],
+  "flags": [],
+  "notes": ["Implementasi facts used only as a map (single fullstack Next.js part).", "SECURITY_AUDIT.txt not referenced from README but is an in-repo doc file with named tool output."]
+}

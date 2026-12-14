@@ -1,0 +1,112 @@
+{
+  "team": "semoga adam lekas pulih, feat. natha",
+  "folder": "106_kikirpl__rewindu",
+  "row_original": 106,
+  "live_row": 105,
+  "commit": "8c1516d 2026-12-13 23:08:13 +0700 (shallow git)",
+  "parts": [
+    {"path": "apps/server", "stack": "Node.js/TypeScript, Fastify, Socket.IO, node:sqlite", "role": "backend", "runtime": true},
+    {"path": "apps/web", "stack": "TypeScript, Vite, MapLibre GL (built and served by apps/server)", "role": "frontend", "runtime": true},
+    {"path": "packages/shared", "stack": "TypeScript library (zod schemas)", "role": "other", "runtime": false},
+    {"path": "tools", "stack": "TypeScript/Node scripts (asset download, content tools)", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 246},
+    {"path": "docs/KOMPONEN.md", "kind": "md", "lines_or_pages": 60},
+    {"path": "docs/DATA_LICENSES.md", "kind": "md", "lines_or_pages": 31},
+    {"path": "docs/SECURITY_AUDIT.md", "kind": "md", "lines_or_pages": 21},
+    {"path": "docs/API_MAGMA.md", "kind": "md", "lines_or_pages": 63},
+    {"path": "docs/PANDUAN_DATA_MAGMA.md", "kind": "md", "lines_or_pages": 63},
+    {"path": "docs/PANDUAN_FASILITATOR.md", "kind": "md", "lines_or_pages": 39},
+    {"path": "docs/PANDUAN_DEMO_JURI.md", "kind": "md", "lines_or_pages": 158},
+    {"path": "docs/AI_USAGE.md", "kind": "md", "lines_or_pages": 61},
+    {"path": "docs/REVIEW_AKHIR.md", "kind": "md", "lines_or_pages": 101},
+    {"path": "docs/sbom.json", "kind": "other", "lines_or_pages": 11762},
+    {"path": "docs/tasks/*.md (19 task explanation files + _TEMPLATE.md)", "kind": "md", "lines_or_pages": 0},
+    {"path": "tools/extract-basemap.md", "kind": "md", "lines_or_pages": 118},
+    {"path": "tools/konten-semeru/README.md", "kind": "readme", "lines_or_pages": 45},
+    {"path": "PROGRESS.md", "kind": "md", "lines_or_pages": 180},
+    {"path": "specs/001-replay-erupsi/plan.md (pre-build plan)", "kind": "md", "lines_or_pages": 503},
+    {"path": "specs/001-replay-erupsi/spec.md, tasks.md, tasks/*.md (pre-build plan)", "kind": "md", "lines_or_pages": 0},
+    {"path": "docs/referensi/** (rules copy + pre-build research notes; not team docs for D10/D11)", "kind": "md", "lines_or_pages": 0},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 9}
+  ],
+  "outside_links": [
+    {"file": "docs/KOMPONEN.md", "line": 54, "target_kind": "web"},
+    {"file": "docs/DATA_LICENSES.md", "line": 23, "target_kind": "web"},
+    {"file": "tools/extract-basemap.md", "line": 39, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "apps/server", "names": ["PORT", "HOST", "DB_PATH", "SCENARIO_DIR", "TILES_DIR", "MAGMA_BASE_URL", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "STATUS_TTL_MENIT"], "template": ".env.example (all 9 listed; all have defaults or are optional in apps/server/src/config.ts:5-15; README.md:72-75 points to it)"},
+    {"part": "apps/web", "names": [], "template": "none needed (no env read)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["apps/server/src/config.ts:11 MAGMA_BASE_URL default https://vsi.esdm.go.id/data/api", "apps/server/src/magma/ (client, token manager)", "apps/server/src/cli/magma.ts:124-131 snapshot / status:refresh commands"]},
+  "direct_runtime_deps": {"count": 16, "manifests": [
+    "apps/server/package.json dependencies: @fastify/cookie, @fastify/helmet, @fastify/rate-limit, @fastify/static, fastify, qrcode, socket.io, zod (+ workspace @rewindu/shared, excluded)",
+    "apps/web/package.json dependencies: @protomaps/basemaps, @turf/circle, @turf/distance, @turf/line-slice-along, @turf/sector, maplibre-gl, pmtiles, qrcode (dup), socket.io-client (+ workspace @rewindu/shared, excluded)",
+    "packages/shared and tools: devDependencies only"
+  ]},
+  "component_list": {"path": "docs/KOMPONEN.md:7-25", "entries_complete": 16, "coverage_pct": 100, "fields_present": ["name", "version", "source (npmjs URL)", "licence"]},
+  "documented_commands": [
+    {"doc": "README.md:65-67", "command_or_path": "npm install / npm run build / npm test", "matches_source": true, "evidence": "package.json:5-7 scripts build, test"},
+    {"doc": "README.md:72", "command_or_path": ".env.example -> .env", "matches_source": true, "evidence": ".env.example exists"},
+    {"doc": "README.md:80", "command_or_path": "npx tsx tools/fetch-dem-tiles.ts", "matches_source": true, "evidence": "tools/fetch-dem-tiles.ts exists; tsx in tools/package.json devDependencies"},
+    {"doc": "README.md:77", "command_or_path": "tools/extract-basemap.md", "matches_source": true, "evidence": "file exists"},
+    {"doc": "README.md:88-89", "command_or_path": "npm run admin -- validate / publish --id semeru-2021-12-04", "matches_source": true, "evidence": "package.json:9 admin script; apps/server/src/cli/skenario.ts:81 validate, publish; scenarios/semeru-2021-12-04.json exists"},
+    {"doc": "README.md:97,103-104", "command_or_path": "npm run admin -- code:create --label --hari / code:list / code:revoke --id", "matches_source": true, "evidence": "apps/server/src/cli/index.ts:46-48; kode.ts:10,27 options label, hari, id"},
+    {"doc": "README.md:110", "command_or_path": "npm run admin -- status:refresh --kode SMR", "matches_source": true, "evidence": "apps/server/src/cli/magma.ts:104-129"},
+    {"doc": "README.md:123", "command_or_path": "npm start", "matches_source": true, "evidence": "package.json:8 start -> apps/server/dist/index.js (built by npm run build)"},
+    {"doc": "docs/PANDUAN_DATA_MAGMA.md:39,43,51,59,62", "command_or_path": "magma:status, snapshot --kode --mulai --selesai --jenis, magma:reset-tidak-aktif, db:salin-tanpa-token, snapshot:list", "matches_source": true, "evidence": "apps/server/src/cli/magma.ts:124-131; cli/db.ts:38"},
+    {"doc": "tools/konten-semeru/README.md:15-16,38-39", "command_or_path": "node tools/konten-semeru/{siapkan-sumber,susun-skenario,uji-sesi,uji-layar}.mjs", "matches_source": true, "evidence": "ls tools/konten-semeru: all four .mjs present"},
+    {"doc": "README.md:190,224,228,242-246", "command_or_path": "docs/PANDUAN_FASILITATOR.md, API_MAGMA.md, KOMPONEN.md, DATA_LICENSES.md, sbom.json, SECURITY_AUDIT.md, PANDUAN_DEMO_JURI.md, PANDUAN_DATA_MAGMA.md, specs/001-replay-erupsi/, docs/tasks/, PROGRESS.md, docs/AI_USAGE.md", "matches_source": true, "evidence": "relative-link check over all non-AI .md files: no missing target"}
+  ],
+  "claims_checked": [
+    {"doc": "docs/KOMPONEN.md:10-25", "kind": "version", "claim": "16 runtime deps with versions (zod 4.6.7, fastify 5.12.8, maplibre-gl 6.22.0, ...)", "matches_source": true, "evidence": "each equals the ^ constraint in apps/server/package.json:30-40 and apps/web/package.json:352-363"},
+    {"doc": "README.md:58,228", "kind": "version", "claim": "Node.js >= 22.13", "matches_source": true, "evidence": "package.json engines node >=22.13"},
+    {"doc": "README.md:72,126", "kind": "port", "claim": "port 3000", "matches_source": true, "evidence": "apps/server/src/config.ts:6 PORT default 3000; .env.example PORT=3000"},
+    {"doc": "README.md:137", "kind": "other", "claim": "more than five login attempts per minute blocked", "matches_source": true, "evidence": "apps/server/src/routes/fasil.ts:24 rateLimit max 5 / 1 minute"},
+    {"doc": "README.md:156", "kind": "count", "claim": "one room up to 60 participants", "matches_source": true, "evidence": "apps/server/src/session/store.ts:10 MAKS_PESERTA = 60"},
+    {"doc": "README.md:177", "kind": "other", "claim": "voting timer 60 seconds", "matches_source": true, "evidence": "apps/server/src/session/store.ts:129 timerDetik ?? 60"},
+    {"doc": "README.md:140", "kind": "count", "claim": "Semeru scenario 6 stages", "matches_source": true, "evidence": "scenarios/semeru-2021-12-04.json: 7 tahap incl. t0-pembuka without question; UI counts voting stages (apps/web/src/fasil/main.ts:173 jumlahTahapVoting)"},
+    {"doc": "docs/PANDUAN_DEMO_JURI.md:25,111", "kind": "count", "claim": "424 tests", "matches_source": true, "evidence": "332 it/test call sites in 29 test files plus test.each and loop expansions (t04f.test.ts:33, magma.test.ts:66,170, session.test.ts:239-240 ...); exact runtime count not statically verifiable, not contradicted"},
+    {"doc": "README.md:40,216", "kind": "platform", "claim": "no hosting; one laptop is the server; MAGMA calls only from backend CLI, not during sessions", "matches_source": true, "evidence": "no deploy config in repo; apps/server/src/routes/status.ts:6 reads cache only; cli/magma.ts status:refresh"},
+    {"doc": "docs/KOMPONEN.md:31", "kind": "status", "claim": "own workspace packages have no license field yet", "matches_source": true, "evidence": "package.json files have no license field"},
+    {"doc": "README.md (no structure map); docs/tasks structure-like notes", "kind": "structure", "claim": "only structure map is in specs/001-replay-erupsi/plan.md (pre-build plan, not checked)", "matches_source": true, "evidence": "plan.md:150-185 labelled Implementation Plan dated 2026-12-10"}
+  ],
+  "unfinished": [
+    {"doc": "docs/tasks/T08-server-realtime.md:4", "kind": "placeholder", "text": "Penanggung jawab di tim (yang menjelaskan ke juri): <diisi tim> (same placeholder in 13 task explanation files: T02b, T04, T05, T06, T07, T08, T09, T10, T11, T13, T14; '<isi nama>' in T01, T02, T03)"},
+    {"doc": "docs/SECURITY_AUDIT.md:3", "kind": "todo", "text": "Wajib diulang 13 Des 2026 setelah feature freeze dan hasilnya diganti di sini (result still dated 11 Dec; not a stand-in for the D9 result, which is present)"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name Rewindu; README.md:27-29 problem; README.md:31-38 main features"},
+    "D2": {"result": "no", "evidence": "Single runtime (server serves built web). README.md:58 Node.js >=22.13; README.md:62-68 git clone, npm install, npm run build, npm test; README.md:120-124 npm start; scenario publish README.md:88-89"},
+    "D3": {"result": "no", "evidence": "All 9 vars in apps/server/src/config.ts:5-15 have defaults or are optional; .env.example lists all; README.md:72-75 tells reader to copy it and explains MAGMA_APP_ID/MAGMA_SECRET_KEY"},
+    "D4": {"result": "no", "evidence": "README.md:214-224 MAGMA data used (VAR, VEN, volcano list), backend CLI, one login/hour, token reuse, snapshots; docs/API_MAGMA.md:10-20 endpoint table"},
+    "D5": {"result": "no", "evidence": "README.md:226-228 stack named; README.md:40 one laptop server, phones over LAN; README.md:216 MAGMA via backend CLI to snapshots; plan.md:103-131 architecture diagram"},
+    "D6": {"result": "no", "evidence": "docs/KOMPONEN.md:7-25: 16 of 16 direct runtime deps listed with name, version, npmjs URL source and licence (100%)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All documented commands, admin subcommands, scripts and paths exist (see documented_commands); data/ contents are generated by the documented tools and gitignored"},
+    "D9": {"result": "no", "evidence": "docs/SECURITY_AUDIT.md:5-15 npm audit --omit=dev and npm audit: found 0 vulnerabilities"},
+    "D10": {"result": "no", "evidence": "Component versions, Node version, port 3000, login limit 5/min, 60 participants, 60 s timer, stage count, hosting statements all match source (see claims_checked). Test count 424 not contradicted. Plan/spec, REVIEW_AKHIR.md (review snapshot), PROGRESS.md (progress log) and AI files not checked"},
+    "D11": {"result": "yes", "evidence": "docs/tasks/T08-server-realtime.md:4 'Penanggung jawab di tim (yang menjelaskan ke juri): <diisi tim>' placeholder left in 13 reader-facing task explanation files linked from README.md:244 ('Penjelasan per task untuk juri'); also docs/SECURITY_AUDIT.md:3 unfulfilled 'wajib diulang 13 Des ... hasilnya diganti di sini'"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "specs/001-replay-erupsi/plan.md:103-131 Mermaid flowchart: fasil screen, phone, admin CLI, Fastify REST, Socket.IO, session engine, scenario loader, MagmaClient, SQLite, MAGMA API with arrows (pre-build plan counts for practices)"},
+    "Q2": {"result": "yes", "evidence": "specs/001-replay-erupsi/plan.md:335-344 own REST table: method+path, role, request/response e.g. POST /api/fasil/login {kode} -> cookie, POST /api/fasil/sessions {scenarioId} -> {sessionId, roomCode, joinUrl}; all match apps/server/src/routes/fasil.ts:24-61, peserta.ts:10, status.ts:14"},
+    "Q3": {"result": "no", "evidence": "No hosted deployment guide or production Dockerfile; plan.md:174-177 deploy/ listed as optional and absent. Laptop-server setup in README.md:54-132 is the install/run guide (D2)"},
+    "Q4": {"result": "yes", "evidence": "README.md:134-198 step-by-step flow: login and create session (C), participants join (D), run each stage with phase table (E), debrief/export/close (F); docs/PANDUAN_DEMO_JURI.md:36-100"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "Structure map with roles specs/001-replay-erupsi/plan.md:150-185; developer notes README.md:230-237 (build order, npm test for all workspaces, admin CLI) and tools/konten-semeru/README.md:12-21 (how to regenerate/edit the scenario)"},
+    "Q7": {"result": "yes", "evidence": "README.md:202-212 'Bila ada masalah' table with 7 symptom/cause/fix items (QR not opening, access code rejected, no scenario, flat map, ...); docs/PANDUAN_DEMO_JURI.md:137-148"}
+  },
+  "unlisted": [
+    "Many AI-assistant/tool files (CLAUDE.md, AGENTS.md, .claude/agents/, .specify/, .impeccable/, docs/PROMPTS.md, PRODUCT.md/DESIGN.md impeccable schema) are not counted as docs",
+    "docs/referensi/peraturan-hackathon.md is a copy of the competition rules (not team docs)"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "Outside links are only source/reference links (MAGMA Postman docs, BNPB/ESDM pages, go-pmtiles releases); all team docs are in the repo. Not followed.",
+    "docs/tasks/*.md treated as current reader-facing explanations (README.md:244 'Penjelasan per task untuk juri'), not phase records, so checked for D11; REVIEW_AKHIR.md and PROGRESS.md treated as review/progress records (not checked for D10/D11).",
+    "Implementasi facts used only as a map of parts."
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "team": "hore hore sebelum lulus",
+  "folder": "22_ridwanaryn__GEOFENCE-ALERT",
+  "row_original": 22,
+  "live_row": 21,
+  "commit": "7aa8d00 2026-12-13 21:10:19 +0700",
+  "source_url": "https://github.com/ridwanaryn/GEOFENCE-ALERT",
+  "parts": [
+    {"path": "backend", "stack": "Node.js/TypeScript Fastify + PostgreSQL/PostGIS (or in-memory)", "role": "backend", "runtime": true},
+    {"path": "web", "stack": "Next.js 15 + Leaflet", "role": "frontend", "runtime": true},
+    {"path": "mobile", "stack": "Flutter (Android/iOS/web preview)", "role": "mobile", "runtime": true},
+    {"path": "scripts/verify-magma-once.mjs", "stack": "Node script", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 213},
+    {"path": "API_INTEGRATION.md", "kind": "md", "lines_or_pages": 148},
+    {"path": "PRD.md", "kind": "md", "lines_or_pages": 234},
+    {"path": "ARCHITECTURE.md", "kind": "md", "lines_or_pages": 507},
+    {"path": "DESIGN.md", "kind": "md", "lines_or_pages": 265},
+    {"path": "EXECUTION.md", "kind": "md", "lines_or_pages": 220},
+    {"path": "docs/images/mobile-danger-zone-alarm.jpg", "kind": "image", "lines_or_pages": 1},
+    {"path": "docs/images/web-sos-and-breach-monitoring.jpg", "kind": "image", "lines_or_pages": 1},
+    {"path": "docs/images/web-emergency-broadcast.jpg", "kind": "image", "lines_or_pages": 1},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 30}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 5, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["PORT", "NODE_ENV", "DATABASE_URL", "USE_MEMORY_DB", "JWT_SECRET", "MAGMA_BASE_URL", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_MAX_CALLS_PER_HOUR", "BMKG_BASE_URL", "DEMO_MODE", "FIREBASE_SERVICE_ACCOUNT_PATH"], "template": ".env.example (all have defaults in backend/src/config/env.ts:18-33; MAGMA creds optional with DEMO_MODE default true)"},
+    {"part": "web", "names": ["NEXT_PUBLIC_API_URL", "NEXT_PUBLIC_WS_URL"], "template": ".env.example:29-30 (defaults web/src/lib/api.ts:3, web/src/lib/socket.ts:6)"},
+    {"part": "mobile", "names": ["API_URL (--dart-define)"], "template": "none (default mobile/lib/core/network/api_client.dart:68-70)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/src/ingestion/magmaV2Client.ts:202 /api/login/stakeholder", "backend/src/ingestion/magmaV2Client.ts:265 /api/v2/volcano/list", "backend/src/ingestion/magmaPublicClient.ts:34 my-location", "backend/src/config/env.ts:26 MAGMA_BASE_URL default https://vsi.esdm.go.id/data", "web/src/components/HazardMap.tsx:99 MAGMA WMS"]},
+  "direct_runtime_deps": {"count": 40, "manifests": ["backend/package.json dependencies: 13", "web/package.json dependencies: 7", "mobile/pubspec.yaml dependencies: 20 (incl. flutter and flutter_localizations sdk entries)"]},
+  "component_list": {"path": "", "entries_complete": 0, "coverage_pct": 0, "fields_present": []},
+  "documented_commands": [
+    {"doc": "README.md:163", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": ".env.example exists at root"},
+    {"doc": "README.md:164", "command_or_path": "MAGMA_APP_ID, MAGMA_SECRET_KEY, DEMO_MODE", "matches_source": true, "evidence": "backend/src/config/env.ts:27-31"},
+    {"doc": "README.md:171-172", "command_or_path": "npm --prefix backend install; USE_MEMORY_DB=true npm --prefix backend run dev", "matches_source": true, "evidence": "backend/package.json scripts.dev; USE_MEMORY_DB at env.ts:24"},
+    {"doc": "README.md:175-176", "command_or_path": "npm --prefix web install; npm --prefix web run dev", "matches_source": true, "evidence": "web/package.json scripts.dev"},
+    {"doc": "README.md:180-181", "command_or_path": "docker compose up -d --build; npm --prefix backend run seed", "matches_source": true, "evidence": "docker-compose.yml, backend/Dockerfile, web/Dockerfile exist; scripts.seed -> backend/src/db/seeds/seed.ts exists"},
+    {"doc": "README.md:186-188", "command_or_path": "cd mobile; flutter pub get; flutter run -d chrome", "matches_source": true, "evidence": "mobile/pubspec.yaml, mobile/web/manifest.json exist"},
+    {"doc": "README.md:193-196", "command_or_path": "npm --prefix backend run build / test; npm --prefix web run build; flutter test", "matches_source": true, "evidence": "backend scripts build/test, web script build; backend/tests/*.test.ts and mobile/test/geofence_engine_test.dart exist"},
+    {"doc": "README.md:213", "command_or_path": "scripts/verify-magma-once.mjs", "matches_source": true, "evidence": "file exists"},
+    {"doc": "API_INTEGRATION.md:40,53,64,74,146-148", "command_or_path": "referenced source files", "matches_source": true, "evidence": "all relative links resolved to existing files (scripted check)"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:7,211", "kind": "version", "claim": "Next.js 15", "matches_source": true, "evidence": "web/package.json next ^15.1.0"},
+    {"doc": "README.md:121", "kind": "version", "claim": "PostgreSQL 16 + PostGIS", "matches_source": true, "evidence": "docker-compose.yml:3 postgis/postgis:16-3.4"},
+    {"doc": "README.md:170", "kind": "port", "claim": "backend http://localhost:4000", "matches_source": true, "evidence": "backend/src/config/env.ts:19 default 4000; docker-compose.yml:34-36"},
+    {"doc": "README.md:174", "kind": "port", "claim": "web http://localhost:3000", "matches_source": true, "evidence": "web/package.json dev 'next dev -p 3000'"},
+    {"doc": "README.md:75", "kind": "endpoint", "claim": "PATCH /api/v1/admin/zones/:id", "matches_source": true, "evidence": "backend/src/routes/admin.ts:156"},
+    {"doc": "API_INTEGRATION.md:132-140", "kind": "endpoint", "claim": "own endpoint table (sync/snapshot, geohazard/check, events/breach, sos, sos/:id, devices/register, auth/login, admin/zones CRUD, admin/broadcasts, admin/demo/scenario, incidents/*, PATCH incidents/sos/:id)", "matches_source": true, "evidence": "backend/src/routes/publicMobile.ts:56,108,118,133,168,202; auth.ts:46; admin.ts:96,129,156,182,193,224,231,240,273"},
+    {"doc": "API_INTEGRATION.md:100", "kind": "endpoint", "claim": "GET /api/v1/admin/overview exposes quota_status", "matches_source": true, "evidence": "backend/src/routes/admin.ts:73,91"},
+    {"doc": "README.md:203-213", "kind": "structure", "claim": "structure table: PRD/ARCHITECTURE/DESIGN/EXECUTION/API_INTEGRATION.md, backend/, web/, mobile/ AlarmBridge.kt + AlarmBridge.swift, scripts/verify-magma-once.mjs", "matches_source": true, "evidence": "all exist (find: mobile/android/app/src/main/kotlin/com/geofencealert/AlarmBridge.kt, mobile/ios/Runner/AlarmBridge.swift)"},
+    {"doc": "README.md:82", "kind": "count", "claim": "9-table spatial schema", "matches_source": true, "evidence": "backend/src/db/migrations/001_init_postgis.sql has 9 CREATE TABLE"},
+    {"doc": "API_INTEGRATION.md:36", "kind": "count", "claim": "10 core MAGMA endpoints", "matches_source": true, "evidence": "6 in table 3.1 + 4 in table 3.2, used in magmaV2Client.ts/magmaPublicClient.ts/HazardMap.tsx"},
+    {"doc": "API_INTEGRATION.md:27-29", "kind": "other", "claim": "base URLs vsi.esdm.go.id/data and BMKG TEWS", "matches_source": true, "evidence": "backend/src/config/env.ts:26,30"},
+    {"doc": "API_INTEGRATION.md:99", "kind": "other", "claim": "MAGMA_MAX_CALLS_PER_HOUR default 30", "matches_source": true, "evidence": "backend/src/config/env.ts:29"},
+    {"doc": "API_INTEGRATION.md:102", "kind": "status", "claim": "backoff 5 -> 15 -> 30 min", "matches_source": true, "evidence": "backend/src/ingestion/rateLimiter.ts:10"},
+    {"doc": "API_INTEGRATION.md:45-49,68", "kind": "status", "claim": "polling every 15 min", "matches_source": true, "evidence": "backend/src/ingestion/scheduler.ts:126 '*/15 * * * *'"},
+    {"doc": "API_INTEGRATION.md:59", "kind": "status", "claim": "CAP fallback top 3 entries", "matches_source": true, "evidence": "backend/src/ingestion/scheduler.ts:73 slice(0, 3)"},
+    {"doc": "API_INTEGRATION.md:60", "kind": "status", "claim": "WMS layer stakeholder_pvmbg:Jabar_Zonasi on web and mobile", "matches_source": true, "evidence": "web/src/components/HazardMap.tsx:99-100; mobile/lib/features/map_home/map_home_screen.dart:631-632"},
+    {"doc": "README.md:54", "kind": "status", "claim": "FCM broadcasts", "matches_source": true, "evidence": "backend/src/services/fcmService.ts:78; mobile/lib/core/network/fcm_handler.dart"},
+    {"doc": "README.md:31", "kind": "status", "claim": "iOS Critical Alerts / .timeSensitive", "matches_source": true, "evidence": "mobile/ios/Runner/AlarmBridge.swift:7-8"},
+    {"doc": "README.md:69", "kind": "status", "claim": "112 SMS fallback", "matches_source": true, "evidence": "mobile/lib/features/sos/sos_screen.dart:237,393"},
+    {"doc": "README.md (all)", "kind": "platform", "claim": "no hosting platform named; local/Docker only", "matches_source": true, "evidence": "docker-compose.yml; no other deploy config"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-3 name + tagline, :13-21 problem, :62-82 main features"},
+    "D2": {"result": "no", "evidence": "README.md:161-197: backend/web via npm (install + run dev, or docker compose), mobile via flutter pub get + flutter run; concrete commands for all three runtime parts"},
+    "D3": {"result": "no", "evidence": "All backend vars have working defaults (backend/src/config/env.ts:18-33); web vars default (web/src/lib/api.ts:3, socket.ts:6); mobile API_URL defaults (api_client.dart:68-70). Template .env.example lists backend+web vars and README.md:163-164 points to it"},
+    "D4": {"result": "no", "evidence": "API_INTEGRATION.md:15-19 backend-proxy flow, :38-60 MAGMA endpoints with fields and usage, :44 stakeholder login/token flow; README.md:33,80"},
+    "D5": {"result": "no", "evidence": "README.md:104-146 mermaid architecture (MAGMA/BMKG -> Fastify ingestion -> PostGIS -> mobile/web) plus stack at README.md:210-212"},
+    "D6": {"result": "yes", "evidence": "No component list with name/version/source/licence in any doc (grep licen/lisensi in all docs: no hits). 0 of 40 direct runtime deps (backend 13, web 7, mobile 20) = 0%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "Every documented command, script, path and env var exists (see documented_commands): scripts dev/build/test/seed in backend/package.json, dev/build in web/package.json, .env.example, docker-compose.yml, scripts/verify-magma-once.mjs, all API_INTEGRATION.md source links"},
+    "D9": {"result": "yes", "evidence": "No dependency scan result (npm audit, osv-scanner, etc.) in README.md, API_INTEGRATION.md or the plan docs (grep audit/osv/snyk/trivy/vulnerab: only 'audit rows' of api_sync_logs at API_INTEGRATION.md:102)"},
+    "D10": {"result": "no", "evidence": "All checked claims in README.md and API_INTEGRATION.md match (versions, ports 4000/3000, own endpoint table vs routes, structure table, 9-table count, 10 MAGMA endpoints, backoff, cron cadence, WMS layer). PRD/ARCHITECTURE/DESIGN/EXECUTION are labelled pre-build specs (dated 12 Dec, 'Hackathon Prototype Specification'/'Roadmap') and not checked"},
+    "D11": {"result": "no", "evidence": "No TODO/TBD/placeholder in README.md or API_INTEGRATION.md; every relative link (README.md:43,50,57,205-209; API_INTEGRATION.md:7,18,40,53,64,74,146-148) resolves to an existing file"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:106-146 mermaid flowchart with 4 subgraphs, >10 components and arrows (MAGMA_V2 --> INGEST, API <--> Mobile/Web); also ARCHITECTURE.md:13+"},
+    "Q2": {"result": "yes", "evidence": "API_INTEGRATION.md:130-140 own endpoint table with method + path and parameters (GET /api/v1/geohazard/check?lat=&lng=, GET /api/v1/sync/snapshot?since=, GET /api/v1/sos/:id?device_id=); ARCHITECTURE.md:397-433 REST/WebSocket spec"},
+    "Q3": {"result": "yes", "evidence": "README.md:178-182 'docker compose up -d --build' + seed; docker-compose.yml with production Dockerfiles (backend/Dockerfile npm run build + npm start; web/Dockerfile build args NEXT_PUBLIC_* + next build/start); ARCHITECTURE.md:501-507 single-VPS compose topology"},
+    "Q4": {"result": "yes", "evidence": "README.md:150-155 step-by-step demo flow over 4 features (command center, geofence breach alarm, SOS + triage, zone override/quake simulation); README.md:39-58 three captioned screenshots (docs/images/mobile-danger-zone-alarm.jpg, web-sos-and-breach-monitoring.jpg, web-emergency-broadcast.jpg)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "Structure map README.md:201-213 (each path with description; fuller tree ARCHITECTURE.md:76-134) and developer note README.md:191-197 (how to run backend/web/mobile tests and builds)"},
+    "Q7": {"result": "yes", "evidence": "EXECUTION.md:213-220 'Critical-Path Risks & Hackathon Mitigations' table with concrete known limits and fixes: EXECUTION.md:217 Apple Critical Alerts entitlement -> .timeSensitive fallback; EXECUTION.md:219 OEM battery optimisation kills background GPS -> exemption prompt + foreground service. Borderline (plan document risk table); score-neutral because P is already capped at 5"}
+  },
+  "unlisted": [
+    "README.md:152 demo login in docs (UNLISTED; values not copied)",
+    "EXECUTION.md:5 links to absolute local paths file:///Users/... (plan doc, not checked for D11)",
+    "README.md:163-172: .env is created at repo root, but 'npm --prefix backend run dev' runs with cwd backend/ and dotenv/config (backend/src/config/env.ts:1) reads backend/.env, so root .env values (e.g. MAGMA creds) are likely ignored in Fast Local Mode; app still runs on defaults. Static reasoning only, not counted"
+  ],
+  "flags": ["UNLISTED"],
+  "notes": [
+    "PRD.md, ARCHITECTURE.md, DESIGN.md, EXECUTION.md are labelled pre-build specs (12 Dec 2026, 'MVP / Hackathon Prototype Specification' / 'Roadmap'): counted for D1-D6 and practices, not for D10/D11.",
+    "README.md and API_INTEGRATION.md (13 Dec, 'Implemented in ...') treated as reader-facing delivered docs.",
+    "Implementasi facts used only as a map of parts (backend/web/mobile)."
+  ]
+}

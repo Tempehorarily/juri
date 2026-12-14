@@ -1,0 +1,466 @@
+{
+  "team": "K Boy",
+  "folder": "42_drive",
+  "row_original": 42,
+  "live_row": 41,
+  "commit": "drive/zip",
+  "source_url": "https://drive.google.com/drive/folders/1lohaghTXg6-RdTEcs6jz7hzScNclGWZ6?usp=sharing",
+  "scan_dirs": [
+    "42_drive/sourcecode-siagalapis_extracted"
+  ],
+  "parts": [
+    {
+      "path": "cekmagma-main/backend",
+      "stack": "Python 3.12 FastAPI + uvicorn, SQLite, APScheduler worker (uv)",
+      "role": "backend",
+      "runtime": true
+    },
+    {
+      "path": "cekmagma-main/frontend",
+      "stack": "React 19 + Vite 6 PWA, MapLibre (npm)",
+      "role": "frontend",
+      "runtime": true
+    },
+    {
+      "path": "cekmagma-main/bot.py + backend/telegram_bot.py",
+      "stack": "Python Telegram bot",
+      "role": "other",
+      "runtime": true
+    },
+    {
+      "path": "cekmagma-main/run.py",
+      "stack": "Python launcher for backend, web (vite dev), bot, optional worker",
+      "role": "other",
+      "runtime": true
+    }
+  ],
+  "doc_files": [
+    {
+      "path": "cekmagma-main/README.md",
+      "kind": "readme",
+      "lines_or_pages": 153
+    },
+    {
+      "path": "cekmagma-main/docs/ARSITEKTUR.md",
+      "kind": "md",
+      "lines_or_pages": 81
+    },
+    {
+      "path": "cekmagma-main/docs/AUDIT.md",
+      "kind": "md",
+      "lines_or_pages": 49
+    },
+    {
+      "path": "cekmagma-main/docs/KOMPONEN-LISENSI.md",
+      "kind": "md",
+      "lines_or_pages": 137
+    },
+    {
+      "path": "cekmagma-main/docs/PENGGUNAAN-AI.md",
+      "kind": "md",
+      "lines_or_pages": 17
+    },
+    {
+      "path": "cekmagma-main/Manual Book CekMagma.docx",
+      "kind": "other",
+      "lines_or_pages": 331
+    },
+    {
+      "path": "cekmagma-main/.env.example",
+      "kind": "other",
+      "lines_or_pages": 12
+    },
+    {
+      "path": "cekmagma-main/REFERENSI.md",
+      "kind": "md",
+      "lines_or_pages": 539
+    }
+  ],
+  "outside_links": [
+    {
+      "file": "cekmagma-main/README.md",
+      "line": 69,
+      "target_kind": "web"
+    },
+    {
+      "file": "cekmagma-main/README.md",
+      "line": 75,
+      "target_kind": "web"
+    },
+    {
+      "file": "cekmagma-main/REFERENSI.md",
+      "line": 6,
+      "target_kind": "web"
+    },
+    {
+      "file": "cekmagma-main/REFERENSI.md",
+      "line": 537,
+      "target_kind": "web"
+    }
+  ],
+  "env_vars_used": {
+    "per_part": [
+      {
+        "part": "backend (app/config.py pydantic Settings, routes/account.py)",
+        "names": [
+          "MAGMA_URL(default)",
+          "MAGMA_APP_ID",
+          "MAGMA_SECRET_KEY",
+          "MAGMA_FETCH_ENABLED(default false)",
+          "MAGMA_WMS_LAYERS(default)",
+          "DATABASE_PATH(default)",
+          "PUBLIC_APP_URL(default)",
+          "CORS_ORIGINS(default)",
+          "VAPID_*(default empty, not used elsewhere)",
+          "TELEGRAM_ENABLED/TELEGRAM_WEBHOOK_SECRET(default, not used elsewhere)",
+          "PVMBG_ADMIN_CODE"
+        ],
+        "template": "cekmagma-main/.env.example"
+      },
+      {
+        "part": "bot (backend/telegram_bot.py:36-38)",
+        "names": [
+          "TELEGRAM_BOT_TOKEN",
+          "EXA_API_KEY",
+          "NARA_API_KEY",
+          "MAGMA_FETCH_ENABLED"
+        ],
+        "template": "cekmagma-main/.env.example"
+      },
+      {
+        "part": "run.py:59-63",
+        "names": [
+          "TELEGRAM_BOT_TOKEN",
+          "EXA_API_KEY",
+          "NARA_API_KEY",
+          "MAGMA_APP_ID/MAGMA_SECRET_KEY/MAGMA_FETCH_ENABLED with --with-magma"
+        ],
+        "template": "cekmagma-main/.env.example"
+      },
+      {
+        "part": "frontend (vite.config.ts:37)",
+        "names": [
+          "SIAGA_API (default http://127.0.0.1:8000)"
+        ],
+        "template": "none needed (default)"
+      }
+    ]
+  },
+  "magma_used_in_code": {
+    "found": true,
+    "evidence": [
+      "backend/app/config.py:17 magma_url https://vsi.esdm.go.id/data",
+      "backend/app/magma/client.py (MAGMA client)",
+      "backend/app/ingest/ worker jobs"
+    ]
+  },
+  "direct_runtime_deps": {
+    "count": 14,
+    "manifests": [
+      "backend/pyproject.toml:7-18 (10: fastapi, uvicorn, httpx, apscheduler, pydantic, pydantic-settings, rapidfuzz, pillow, pywebpush, python-telegram-bot)",
+      "frontend/package.json:14-19 dependencies (4: idb, maplibre-gl, react, react-dom)"
+    ]
+  },
+  "component_list": {
+    "path": "cekmagma-main/docs/KOMPONEN-LISENSI.md",
+    "entries_complete": 14,
+    "coverage_pct": 100,
+    "fields_present": [
+      "name",
+      "version",
+      "source (pypi.org / npmjs.com URL)",
+      "licence"
+    ]
+  },
+  "documented_commands": [
+    {
+      "doc": "README.md:77",
+      "command_or_path": "cp .env.example .env",
+      "matches_source": true,
+      "evidence": ".env.example exists at repo root"
+    },
+    {
+      "doc": "README.md:79",
+      "command_or_path": "cd backend && uv sync --locked",
+      "matches_source": true,
+      "evidence": "backend/pyproject.toml + backend/uv.lock exist"
+    },
+    {
+      "doc": "README.md:80",
+      "command_or_path": "cd frontend && npm ci --ignore-scripts && npm run build",
+      "matches_source": true,
+      "evidence": "frontend/package-lock.json exists; package.json:9 script build"
+    },
+    {
+      "doc": "README.md:82-83",
+      "command_or_path": "python3 run.py [--with-magma]",
+      "matches_source": true,
+      "evidence": "run.py exists; run.py:54 --with-magma argument"
+    },
+    {
+      "doc": "README.md:95-100",
+      "command_or_path": "env names TELEGRAM_BOT_TOKEN, EXA_API_KEY, NARA_API_KEY, MAGMA_FETCH_ENABLED, MAGMA_APP_ID, MAGMA_SECRET_KEY, PVMBG_ADMIN_CODE",
+      "matches_source": true,
+      "evidence": "read in telegram_bot.py:36-39, run.py:59-61, config.py:18-20, account.py:144; all in .env.example"
+    },
+    {
+      "doc": "README.md:108-109",
+      "command_or_path": "cd backend; .venv/bin/python -m unittest tests/test_factcheck_25.py tests/test_bot_guardrails.py -v",
+      "matches_source": true,
+      "evidence": "both test files exist in backend/tests; .venv created by uv sync"
+    },
+    {
+      "doc": "README.md:119-125",
+      "command_or_path": "backend/app/magma/, .gitleaks.toml, frontend/src/components/Atribusi.tsx, docs/*.md, deploy/",
+      "matches_source": true,
+      "evidence": "all exist (find listing)"
+    },
+    {
+      "doc": "README.md:148",
+      "command_or_path": "Manual%20Book%20CekMagma.docx",
+      "matches_source": true,
+      "evidence": "file exists at repo root"
+    },
+    {
+      "doc": "docs/AUDIT.md:9-11,26-29",
+      "command_or_path": "uv export ...; uv run pip-audit; npm ci; npm audit --omit=dev",
+      "matches_source": true,
+      "evidence": "pip-audit in pyproject.toml:23 dev group; generic npm commands, lockfile exists"
+    },
+    {
+      "doc": "docs/AUDIT.md:45",
+      "command_or_path": "gitleaks detect --source . ...",
+      "matches_source": true,
+      "evidence": "generic tool; .gitleaks.toml exists"
+    },
+    {
+      "doc": "docs/KOMPONEN-LISENSI.md:131",
+      "command_or_path": "npx license-checker --summary in frontend",
+      "matches_source": true,
+      "evidence": "generic npx tool; frontend folder exists"
+    },
+    {
+      "doc": ".env.example:1",
+      "command_or_path": "copy to .env in folder V2",
+      "matches_source": false,
+      "evidence": "no folder V2; folder-name typo -> UNLISTED, not D8"
+    },
+    {
+      "doc": "Manual Book CekMagma.docx:69-104",
+      "command_or_path": "same commands as README (clone, cp .env.example, uv sync, npm ci/build, run.py)",
+      "matches_source": true,
+      "evidence": "as README"
+    }
+  ],
+  "claims_checked": [
+    {
+      "doc": "README.md:86",
+      "kind": "port",
+      "claim": "web at localhost:5180, API at 127.0.0.1:8000",
+      "matches_source": true,
+      "evidence": "frontend/vite.config.ts:36 port 5180; run.py:80 uvicorn --port 8000"
+    },
+    {
+      "doc": "README.md:69-70",
+      "kind": "version",
+      "claim": "Python 3.12+, Node.js 20+",
+      "matches_source": true,
+      "evidence": "backend/pyproject.toml:5 requires-python >=3.12; no engines field (no conflict)"
+    },
+    {
+      "doc": "docs/KOMPONEN-LISENSI.md:41-77,120-123",
+      "kind": "version",
+      "claim": "fastapi 0.167.0, uvicorn 0.56.0, httpx 0.28.1, APScheduler 3.11.3, pydantic 2.14.4, pydantic-settings 2.16.4, RapidFuzz 3.14.7, pillow 13.0.0, pywebpush 2.5.0, python-telegram-bot 22.8, react 19.3.1, maplibre-gl 5.24.1, idb 8.0.4",
+      "matches_source": true,
+      "evidence": "all satisfy pyproject.toml:8-17 and package.json:15-18 ranges (apscheduler <4 ok)"
+    },
+    {
+      "doc": "docs/ARSITEKTUR.md:70",
+      "kind": "endpoint",
+      "claim": "GET /api/radar?lat&lng&radius",
+      "matches_source": false,
+      "evidence": "backend/app/routes/data.py:30 defines POST /api/radar (no GET)"
+    },
+    {
+      "doc": "docs/ARSITEKTUR.md:72",
+      "kind": "endpoint",
+      "claim": "GET /api/events/recent",
+      "matches_source": false,
+      "evidence": "data.py:212 /events/watch and :228 /events/{event_id} only; no recent route"
+    },
+    {
+      "doc": "docs/ARSITEKTUR.md:75-76",
+      "kind": "endpoint",
+      "claim": "GET /api/push/vapid-public-key; POST/PUT/DELETE /api/push/subscription",
+      "matches_source": false,
+      "evidence": "main.py:97 includes only data, wms, factcheck, answer, account routers; no push route anywhere (grep vapid only in config.py)"
+    },
+    {
+      "doc": "docs/ARSITEKTUR.md:78",
+      "kind": "endpoint",
+      "claim": "POST /api/telegram/webhook",
+      "matches_source": false,
+      "evidence": "no webhook route in backend/app/routes/*; grep webhook only config.py"
+    },
+    {
+      "doc": "docs/ARSITEKTUR.md:81",
+      "kind": "status",
+      "claim": "Tidak ada endpoint admin atau upload",
+      "matches_source": false,
+      "evidence": "backend/app/routes/account.py:267,280,303 /api/account/admin/responsibilities and /admin/bot-settings; Manual Book CekMagma.docx:258-261 describes the Admin PVMBG menu (two docs contradict)"
+    },
+    {
+      "doc": "docs/ARSITEKTUR.md:41",
+      "kind": "other",
+      "claim": "limiter API 10/menit",
+      "matches_source": false,
+      "evidence": "backend/app/config.py:31 magma_api_rpm = 120, used at main.py:49"
+    },
+    {
+      "doc": "docs/ARSITEKTUR.md:28-29",
+      "kind": "other",
+      "claim": "stale limit ven/quake 10 menit",
+      "matches_source": false,
+      "evidence": "backend/app/config.py:53-54 ven/quake 90*60 s, used by freshness.py:12"
+    },
+    {
+      "doc": "docs/PENGGUNAAN-AI.md:17",
+      "kind": "count",
+      "claim": "80 tes otomatis",
+      "matches_source": false,
+      "evidence": "backend/tests has 2 files, 7 test methods (test_factcheck_25.py:116,129; test_bot_guardrails.py:21,35,57,80,86), 25 fact-check cases + 19 subTest prompts; nowhere near 80"
+    },
+    {
+      "doc": "README.md:129-142",
+      "kind": "structure",
+      "claim": "structure map (run.py, bot.py, backend/app, telegram_bot.py, storage.py, tests/, frontend/src/pages+components, deploy/, docs/)",
+      "matches_source": true,
+      "evidence": "all exist; pages Beranda, DataBencana, CekFakta, Pengingat, Akun, KartuAksi, PanduanBot exist"
+    },
+    {
+      "doc": "docs/ARSITEKTUR.md:21,37,50",
+      "kind": "structure",
+      "claim": "backend/app/ingest/, backend/app/magma/ (adapters), backend/app/features/factcheck/",
+      "matches_source": true,
+      "evidence": "all exist"
+    },
+    {
+      "doc": "README.md:125; docs/ARSITEKTUR.md:4",
+      "kind": "platform",
+      "claim": "VPS with Caddy + Let's Encrypt, systemd",
+      "matches_source": true,
+      "evidence": "deploy/Caddyfile, deploy/deploy.sh, deploy/systemd/*.service"
+    },
+    {
+      "doc": "docs/AUDIT.md:49",
+      "kind": "count",
+      "claim": "25 kasus Cek Fakta",
+      "matches_source": true,
+      "evidence": "test_factcheck_25.py:117 assertEqual(len(CASES), 25)"
+    },
+    {
+      "doc": "README.md:96-97",
+      "kind": "other",
+      "claim": "EXA_API_KEY/NARA_API_KEY needed only for Tanya Asisten",
+      "matches_source": false,
+      "evidence": "run.py:59-63 refuses to start unless TELEGRAM_BOT_TOKEN, EXA_API_KEY, NARA_API_KEY are set (recorded; D10 already yes)"
+    }
+  ],
+  "unfinished": [
+    {
+      "doc": "docs/PENGGUNAAN-AI.md:16",
+      "kind": "broken-link",
+      "text": "Fixture di backend/tests/fixtures/ ... : folder does not exist (backend/tests holds only test_bot_guardrails.py and test_factcheck_25.py; no 'fixtures' string in tests)"
+    }
+  ],
+  "mistakes_checked": {
+    "D1": {
+      "result": "no",
+      "evidence": "README.md:5-8 name and tagline, :24-32 problem, :34-45 feature table"
+    },
+    "D2": {
+      "result": "no",
+      "evidence": "README.md:67-86 prerequisites (Python 3.12+/uv, Node 20+/npm), install (uv sync, npm ci, npm run build) and run (python3 run.py) for backend, frontend and bot via run.py; same in Manual Book CekMagma.docx:64-104"
+    },
+    "D3": {
+      "result": "no",
+      "evidence": "README.md:77,91-100 table of required vars + .env.example lists all required (MAGMA_APP_ID/SECRET, TELEGRAM_BOT_TOKEN, EXA/NARA keys, PVMBG_ADMIN_CODE); other settings in config.py have defaults; frontend SIAGA_API has default"
+    },
+    "D4": {
+      "result": "no",
+      "evidence": "README.md:58-59,119 backend-only MAGMA access, token reuse; docs/ARSITEKTUR.md:21-48 endpoints per job, token/login flow, limiter, quota"
+    },
+    "D5": {
+      "result": "no",
+      "evidence": "README.md:10-15 stack, :47-61 mermaid flow PWA/Telegram -> FastAPI -> SQLite, worker -> MAGMA; docs/ARSITEKTUR.md:3-19 VPS, Caddy, systemd"
+    },
+    "D6": {
+      "result": "no",
+      "evidence": "docs/KOMPONEN-LISENSI.md:33-80,118-123 name/version/source URL/licence for all 14 direct runtime deps (10 Python + 4 npm) = 100%"
+    },
+    "D7": {
+      "result": "HELD",
+      "evidence": "held by Toni 14 Dec 2026"
+    },
+    "D8": {
+      "result": "no",
+      "evidence": "every documented command/path/env var exists (see documented_commands); .env.example:1 'folder V2' is a folder-name typo -> UNLISTED"
+    },
+    "D9": {
+      "result": "no",
+      "evidence": "docs/AUDIT.md:5-20 pip-audit 'No known vulnerabilities found'; :22-37 npm audit 'found 0 vulnerabilities'"
+    },
+    "D10": {
+      "result": "yes",
+      "evidence": "docs/ARSITEKTUR.md:70 GET /api/radar vs backend/app/routes/data.py:30 POST; ARSITEKTUR.md:75-78 /api/push/* and /api/telegram/webhook not defined (main.py:97 routers data,wms,factcheck,answer,account only); ARSITEKTUR.md:81 'no admin endpoint' vs routes/account.py:267-303 admin routes; ARSITEKTUR.md:41 API limiter 10/min vs config.py:31 120 (PENGGUNAAN-AI.md claim dropped: AI-disclosure doc, 14 Dec ruling)"
+    },
+    "D11": {
+      "result": "no",
+      "evidence": "Only hit was docs/PENGGUNAAN-AI.md:16 (AI-usage disclosure doc, not checked under the 14 Dec ruling); no other placeholder or broken in-repo link in team docs. Ruling 14 Dec 2026 (AI-disclosure docs not checked for D10/D11)."
+    }
+  },
+  "practices_checked": {
+    "Q1": {
+      "result": "yes",
+      "evidence": "README.md:49-56 mermaid flowchart with 5 components and arrows (Warga PWA/Telegram, FastAPI, SQLite, Worker, MAGMA API, web search+LLM); docs/ARSITEKTUR.md:3-12 ASCII diagram"
+    },
+    "Q2": {
+      "result": "yes",
+      "evidence": "docs/ARSITEKTUR.md:66-79 table of own endpoints with method/path and parameters for /api/radar?lat&lng&radius (several entries inaccurate, counted under D10)"
+    },
+    "Q3": {
+      "result": "no",
+      "evidence": "README.md:125,140 only point to deploy/ (Caddy, systemd, deploy script) without steps or commands; deploy steps exist only as comments in deploy/deploy.sh:2-4 (script, not docs); Manual Book CekMagma.docx:62-104 covers local run only"
+    },
+    "Q4": {
+      "result": "yes",
+      "evidence": "Manual Book CekMagma.docx:219-223 step-by-step Cek Fakta, :123-131 register/login steps, :304-307 bot usage, plus captioned screenshots Gambar 1-40 (e.g. word/media/image22.jpg opened: Cek Fakta screen)"
+    },
+    "Q5": {
+      "result": "DROPPED",
+      "evidence": "dropped by Toni 14 Dec 2026"
+    },
+    "Q6": {
+      "result": "yes",
+      "evidence": "README.md:127-142 structure map with purpose of each part; developer note README.md:105-112 how to run the tests"
+    },
+    "Q7": {
+      "result": "no",
+      "evidence": "no limitations/troubleshooting section; only README.md:88-89 tip and Manual Book CekMagma.docx:189 note about missing EXA/NARA keys (scattered, not a section with 2 items)"
+    }
+  },
+  "unlisted": [
+    ".env.example:1 says copy to .env 'di folder V2' (no V2 folder; folder-name typo)",
+    "REFERENSI.md is mostly a copy of the competition rules and MAGMA API reference (not team documentation, not checked); B14 cites 'PLAN §6.3' which is not in the source (plan/reference doc, not checked for D11)",
+    "README.md:96-97 says EXA/NARA keys are only for Tanya Asisten but run.py:59-63 refuses to start without them (recorded under claims, D10 already yes)",
+    "Drive folder (outside the scan dir) also holds ManualBook-siagalapis.pdf and a demo video; the in-repo Manual Book CekMagma.docx was read instead"
+  ],
+  "flags": [
+    "DOC-OUTSIDE-REPO"
+  ],
+  "notes": [
+    "Static review only; nothing run. Implementasi facts used only as a map of parts/deploy.",
+    "Manual Book .docx text extracted with unzip into the scratchpad; paragraph numbers in Manual Book citations are extracted-paragraph indices, not page numbers.",
+    "Q2 granted on the endpoint table even though several rows are wrong; the inaccuracy is D10."
+  ]
+}

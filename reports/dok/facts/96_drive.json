@@ -1,0 +1,116 @@
+{
+  "team": "Meletop",
+  "folder": "96_drive",
+  "row_original": 96,
+  "live_row": 95,
+  "commit": "drive/zip",
+  "scan_dir": "96_drive/Menanjak_Meletop_MAGMA-API-Hack-2026_extracted (paths below relative to menanjak/)",
+  "parts": [
+    {"path": "apps/web (+ packages/ui, packages/utils)", "stack": "Next.js 16.5.1 / React 19 / Node 24 (npm workspaces)", "role": "frontend", "runtime": true},
+    {"path": "services/api (cmd/api, cmd/worker)", "stack": "Go 1.26 stdlib net/http, pgx, goose, go-redis", "role": "backend", "runtime": true},
+    {"path": "deploy", "stack": "Docker Compose (web, api, worker, postgres:17, valkey:8, caddy:2)", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 51},
+    {"path": "services/api/README.md", "kind": "readme", "lines_or_pages": 60},
+    {"path": "docs/ci-cd.md", "kind": "md", "lines_or_pages": 100},
+    {"path": "DESIGN.md", "kind": "md", "lines_or_pages": 922},
+    {"path": "data/sample/README.md", "kind": "readme", "lines_or_pages": 15},
+    {"path": "docs/drafts/README.md", "kind": "readme", "lines_or_pages": 5},
+    {"path": "docs/decisions/0001-fullstack-architecture.md", "kind": "md", "lines_or_pages": 56},
+    {"path": "docs/decisions/0002-summit-forecast-cache.md", "kind": "md", "lines_or_pages": 34},
+    {"path": "docs/proposal.md (plan, not checked for D10/D11)", "kind": "md", "lines_or_pages": 55},
+    {"path": "docs/plans/*.md (roadmap, reference, m0-m5, i18n plan; plans, not checked for D10/D11)", "kind": "md", "lines_or_pages": 381},
+    {"path": "docs/specs/*.md (design specs; plans)", "kind": "md", "lines_or_pages": 379},
+    {"path": "docs/drafts/REAL_WORLD_IMPROVEMENT_PLAN.v1.md (plan)", "kind": "md", "lines_or_pages": 338},
+    {"path": ".env.example, deploy/.env.example (commented templates)", "kind": "other", "lines_or_pages": 154},
+    {"path": "docs/panduan-darurat/*.md (in-app emergency guide content, not technical docs)", "kind": "md", "lines_or_pages": 0},
+    {"path": "EXCLUDED AI-assistant files: AGENTS.md, CLAUDE.md, apps/web/AGENTS.md, .claude/, .agents/, skills-lock.json", "kind": "other", "lines_or_pages": 0}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 46, "target_kind": "web"},
+    {"file": "README.md", "line": 47, "target_kind": "web"},
+    {"file": "docs/decisions/0002-summit-forecast-cache.md", "line": 18, "target_kind": "web"},
+    {"file": "docs/proposal.md", "line": 9, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "apps/web", "names": ["API_BASE_URL", "PUBLIC_BASE_URL", "ASSET_BASE (apps/web/proxy.ts:12)", "NODE_ENV"], "template": ".env.example:8-11, deploy/.env.example:87; all optional (without API_BASE_URL the web uses bundled sample data, apps/web/app/_lib/volcano-list.ts:1-24)"},
+    {"part": "services/api", "names": ["CACHE_TTL_S", "POLL_INTERVAL_S", "LOGIN_MIN_INTERVAL_S", "WEATHER_REFRESH_S", "OPEN_METEO_URL", "OPEN_METEO_API_KEY", "API_PORT/PORT", "SMTP_*", "CRON_SEND_HOUR", "TRIPWATCH_*", "ENABLE_SIMULATE_API", "APP_ENV", "DATA_MODE", "PUBLIC_BASE_URL", "SHORT_HOST", "TRUSTED_PROXIES", "IP_HASH_SALT", "MAGMA_BASE_URL", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_*_PER_*", "S3_*", "DATABASE_URL", "VALKEY_URL", "INTERNAL_SYNC_SECRET", "NOTIFY_WEBHOOK_URL"], "template": "services/api/internal/config/config.go:124-326 read; all have defaults or are optional; listed in .env.example and deploy/.env.example (NOTIFY_WEBHOOK_URL optional, named in services/api/README.md:33)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["services/api/internal/magma (sole MAGMA gateway)", "services/api/cmd/worker flags -check-v1/-sync-once (cmd/worker main.go:20-22)", ".env.example:29 MAGMA_BASE_URL"]},
+  "direct_runtime_deps": {"count": 14, "manifests": [
+    "apps/web/package.json dependencies: next, qrcode-generator, react, react-dom (+ own workspaces @menanjak/ui, @menanjak/utils not counted)",
+    "packages/ui/package.json dependencies: @radix-ui/react-dialog, @radix-ui/react-slot, class-variance-authority, motion, vaul",
+    "packages/utils/package.json dependencies: cn",
+    "services/api/go.mod direct runtime: pgx/v5, goose/v3, go-redis/v9, golang.org/x/sync (testcontainers-go x3 test-only, excluded)"
+  ]},
+  "component_list": {"path": "none in the submitted source (docs/ci-cd.md:13 says CI generates components-inventory.md, not committed)", "entries_complete": 0, "coverage_pct": 0, "fields_present": []},
+  "documented_commands": [
+    {"doc": "README.md:10-11", "command_or_path": "npm ci; npm run dev", "matches_source": true, "evidence": "package-lock.json exists; package.json scripts.dev"},
+    {"doc": "README.md:38-41", "command_or_path": "make check, npm run build, make licenses, make up", "matches_source": true, "evidence": "Makefile:57,59,63; package.json scripts.build"},
+    {"doc": "README.md:26-33", "command_or_path": "apps/web/public/assets, public/medan, public/sw.js, data/sample, data/fixture, scripts/fixture-data.py, data/assets, deploy/web.Dockerfile, deploy/caddy/Caddyfile, deploy/.env.example, .github/workflows/ci.yml", "matches_source": true, "evidence": "all exist (test -e)"},
+    {"doc": "data/sample/README.md:11-13,15", "command_or_path": "3 test files, .env.example, deploy/.env.example", "matches_source": true, "evidence": "all exist"},
+    {"doc": "services/api/README.md:50-57", "command_or_path": "make backend, make dev-web, make db, make dev-api, make dev-worker, go vet/test", "matches_source": true, "evidence": "Makefile:12,15,18,21,24"},
+    {"doc": "services/api/README.md:8,12,22", "command_or_path": "worker flags -check-v1 -reset-login -sync-once; make catalog; make sqlc", "matches_source": true, "evidence": "services/api/cmd/worker main.go:20-22; Makefile:27,30"},
+    {"doc": "services/api/README.md:7-33", "command_or_path": "env names WEATHER_REFRESH_S, CACHE_TTL_S, POLL_INTERVAL_S, LOGIN_MIN_INTERVAL_S, APP_ENV, PUBLIC_BASE_URL, IP_HASH_SALT, VALKEY_URL, DATA_MODE, INTERNAL_SYNC_SECRET, NOTIFY_WEBHOOK_URL, DATABASE_URL", "matches_source": true, "evidence": "services/api/internal/config/config.go:129-322"},
+    {"doc": "docs/ci-cd.md:52-69", "command_or_path": "node --test scripts/ci/ci-scripts.test.mjs; npm run typecheck; npm test; check-licenses.mjs --out-dir --strict; check-compliance.mjs --bundle-dir --fail-on-nda --submission; generate-report.mjs --in-dir --submission-checklist", "matches_source": true, "evidence": "scripts exist; flags parsed at check-licenses.mjs:672-678, check-compliance.mjs:746-749, generate-report.mjs:449-451; package.json scripts"},
+    {"doc": "docs/ci-cd.md:80-92", "command_or_path": "DEPLOY_ENABLED, PROD_BASE_URL, PROD_STATUS_URL, DEPLOY_HOST/USER/SSH_KEY/PATH/SSH_KNOWN_HOSTS", "matches_source": true, "evidence": "grep: .github/workflows/cd.yml, status-monitor.yml"},
+    {"doc": "docs/decisions/0002-summit-forecast-cache.md:21,33", "command_or_path": "API_BASE_URL, OPEN_METEO_URL, OPEN_METEO_API_KEY", "matches_source": true, "evidence": "volcano-list.ts / config.go:160,313"},
+    {"doc": "docs/decisions/0001-fullstack-architecture.md:55", "command_or_path": "make api-deps", "matches_source": false, "evidence": "no api-deps target in Makefile (targets listed by grep). Dated ADR (2026-12-12) consequence note describing a past step; recorded as UNLISTED, not D8 (see notes)"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:7, docs/ci-cd.md:17", "kind": "version", "claim": "Node.js 24", "matches_source": true, "evidence": "package.json engines node >=24 <25; .nvmrc 24"},
+    {"doc": "README.md:26, docs/decisions/0001:26", "kind": "version", "claim": "Next.js 16, React 19, Tailwind 4", "matches_source": true, "evidence": "apps/web/package.json next 16.5.1, react 19.3.1, tailwindcss ^4.3.5"},
+    {"doc": "services/api/README.md:23", "kind": "version", "claim": "PostgreSQL 17 and Valkey 8", "matches_source": true, "evidence": "deploy/compose.yaml:18,34"},
+    {"doc": "README.md:14", "kind": "port", "claim": "localhost:3000", "matches_source": true, "evidence": "next dev default 3000; no override in apps/web/package.json"},
+    {"doc": "services/api/README.md:7,50", "kind": "port", "claim": "API :8080", "matches_source": true, "evidence": "services/api/internal/config/config.go:19 DefaultPort = \"8080\""},
+    {"doc": "services/api/README.md:29-45", "kind": "endpoint", "claim": "endpoint table (healthz, health/status, weather, volcanoes, changes ingest, perubahan x3, briefing, pantau, snapshot, konten x5, internal konten x3)", "matches_source": true, "evidence": "all present: internal/httpapi/server.go, konten.go, internal/briefing/http.go, internal/pantau/http.go"},
+    {"doc": "services/api/README.md:38", "kind": "status", "claim": "push answers 501 until Web Push enabled", "matches_source": true, "evidence": "internal/pantau/service.go:495,519"},
+    {"doc": "services/api/README.md:5-23", "kind": "structure", "claim": "cmd/api, cmd/worker, internal/{app,briefing,pantau,fixture,weather,config,httpapi,konten,magma,volcano,pvmbg,changes,cache,db,store,integration}", "matches_source": true, "evidence": "ls services/api/internal"},
+    {"doc": "README.md:24-33", "kind": "structure", "claim": "project structure map", "matches_source": true, "evidence": "all paths exist"},
+    {"doc": "services/api/README.md:12, docs/decisions/0002:13", "kind": "count", "claim": "68 summits", "matches_source": true, "evidence": "internal/weather/volcanoes.json list length 68"},
+    {"doc": "docs/ci-cd.md:22-35", "kind": "count", "claim": "ten-rule compliance guard COMP-01..10", "matches_source": true, "evidence": "scripts/ci/check-compliance.mjs defines COMP-01..COMP-10"},
+    {"doc": "docs/ci-cd.md:12, deploy/.env.example:80", "kind": "platform", "claim": "VPS via SSH + Docker Compose; S3 images on Coolify RustFS", "matches_source": true, "evidence": ".github/workflows/cd.yml uses DEPLOY_HOST/SSH; no contradiction (different components)"},
+    {"doc": "README.md:22", "kind": "status", "claim": "Live MAGMA updates, offline storage, and a standalone basecamp kiosk are planned", "matches_source": false, "evidence": "Offline saving is built: apps/web/app/_lib/offline-brief.ts:1-8 ('Simpan offline' saves brief into BRIEF_CACHE, served by public/sw.js:13); basecamp kiosk is built: apps/web/app/pos/[code]/page.tsx:2-8 (layar pos, full-screen read-only board refreshing every 5 min, imports ./kiosk); live MAGMA path is built: services/api/README.md:8,16-17 (worker MAGMA sync, internal/magma gateway) and apps/web/app/_lib/volcano-list.ts:2-5,22-26 (web reads live list from Go API). Also contradicts team docs DESIGN.md:568 (Simpan offline) and DESIGN.md:735-739 (layar pos)"}
+  ],
+  "unfinished": [
+    {"doc": "README.md:48", "kind": "broken-link", "text": "[photo credits](apps/web/public/assets/mountains/CREDITS.md) -> file not in source (find -iname 'CREDITS*' returns nothing)"},
+    {"doc": "services/api/README.md:37", "kind": "broken-link", "text": "reference to SPEC-tautan-briefing.md -> not in source"},
+    {"doc": "docs/ci-cd.md:33,35,98", "kind": "broken-link", "text": "references to 13-rancangan-sistem.md -> not in source"},
+    {"doc": "DESIGN.md:739", "kind": "broken-link", "text": "reference to SPEC-layar-pos.md -> not in source (docs/specs/layar-pos.md exists under another name)"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "Name README.md:1 (Menanjak); problem and users README.md:3 + docs/proposal.md:9 (recommendation can change after the briefing); features README.md:3,18-22 and DESIGN.md:3 (brief, re-check, basecamp board)"},
+    "D2": {"result": "no", "evidence": "web: README.md:7-12 (Node.js 24, npm ci, npm run dev); Go API/worker: services/api/README.md:49-57 (make backend in Docker, or make db && make dev-api / make dev-worker; go vet/test); full stack README.md:41 make up. Makefile targets exist"},
+    "D3": {"result": "no", "evidence": "Config read in services/api/internal/config/config.go:124-326 and apps/web (API_BASE_URL, ASSET_BASE); all variables have defaults or are optional and are listed in .env.example and deploy/.env.example, which data/sample/README.md:15 and README.md:31 point to"},
+    "D4": {"result": "no", "evidence": "services/api/README.md:7-8,16-17 (worker-only MAGMA credentials, scheduled sync of level/report/eruption/press_release, login cap, internal/magma gateway) and :32 (API serves /api/volcanoes from synced data); docs/plans/reference.md:26-28 (web -> API -> MAGMA); README.md:46"},
+    "D5": {"result": "no", "evidence": "Stack README.md:26-31; connections docs/decisions/0001-fullstack-architecture.md:24-36,54 and docs/plans/reference.md:26-28 (Caddy -> web:3000 and /api -> api:8080, API/worker -> PostgreSQL, Valkey, MAGMA)"},
+    "D6": {"result": "yes", "evidence": "No component list with name, version, source and licence in the source; docs/ci-cd.md:13,41 only say CI generates components-inventory.md (not committed). 0 of 14 direct runtime deps covered (0%)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "All commands, make targets, scripts, script flags, paths and env names the current docs tell the reader to use exist (see documented_commands). Only ADR-0001:55 'make api-deps' is missing, in a dated decision record's consequence note: recorded UNLISTED for the juror"},
+    "D9": {"result": "yes", "evidence": "No scan result in any doc; docs/ci-cd.md:11,13 only say CI runs npm audit/govulncheck and writes npm-audit.txt/govulncheck.txt (not in the source)"},
+    "D10": {"result": "yes", "evidence": "README.md:22 says live MAGMA updates, offline storage and a standalone basecamp kiosk are planned, but offline saving is built (apps/web/app/_lib/offline-brief.ts:1-8, apps/web/public/sw.js:13), the basecamp kiosk is built (apps/web/app/pos/[code]/page.tsx:2-8), and live MAGMA sync is built and documented as such in services/api/README.md:8 and DESIGN.md:3,568,735"},
+    "D11": {"result": "yes", "evidence": "Broken in-repo references: README.md:48 links apps/web/public/assets/mountains/CREDITS.md (missing); services/api/README.md:37 SPEC-tautan-briefing.md (missing); docs/ci-cd.md:33 13-rancangan-sistem.md (missing)"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "No diagram image in docs; no Mermaid/ASCII component diagram (arrows in DESIGN.md/specs are UI flows); ADR-0001 is a table"},
+    "Q2": {"result": "yes", "evidence": "services/api/README.md:27-45 endpoint table with method, path, query params (:34-36) and response shape (:29 {\"status\":\"ok\"}, :31 {code, source, fetched_at, ...})"},
+    "Q3": {"result": "yes", "evidence": "Production compose (deploy/compose.yaml) run by README.md:41 'make up'; docs/ci-cd.md:12,74-92 CD over SSH with Docker Compose and the variables/secrets to set; deploy/.env.example:15-28 production requirements (APP_ENV=production, IP_HASH_SALT, https PUBLIC_BASE_URL); docs/ci-cd.md:98 MAGMA creds in server deploy/.env"},
+    "Q4": {"result": "yes", "evidence": "README.md:16-20 'Try the demo' numbered steps over 3 features: volcano catalogue search (:18), volcano brief with source timestamps and terrain/trail (:19), re-check comparison 'Coba cek ulang' (:20)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "Structure map README.md:24-33 and services/api/README.md:5-23; developer notes README.md:35-42 (make check = typecheck + vet + tests), services/api/README.md:22 (make sqlc after editing migrations/queries), :56-57 (go test, integration tests need Docker), docs/ci-cd.md:48-69"},
+    "Q7": {"result": "yes", "evidence": "data/sample/README.md:3-13: organiser NDA sample data not included, three named unit tests fail in this package (:11-13); services/api/README.md:60 without DATABASE_URL/VALKEY_URL memory-only, never for production"}
+  },
+  "unlisted": [
+    "docs/decisions/0001-fullstack-architecture.md:55 tells the reader 'make api-deps' installs Go deps; no such Makefile target (dated ADR; juror may treat as D8)",
+    "README.md:29 and data/sample/README.md: organiser sample data excluded for NDA; web uses synthetic fixture",
+    "DESIGN.md section 17 placed after 26 (ordering only)"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "DOC-OUTSIDE-REPO: only attribution/reference web links (README.md:46-47, ADR-0002:18, proposal.md:9); no documentation lives outside the repo.",
+    "AI-assistant files (AGENTS.md, CLAUDE.md, apps/web/AGENTS.md, .claude/, .agents/) excluded.",
+    "Implementasi facts used only as a map of parts.",
+    "Plans (proposal, docs/plans, docs/specs, docs/drafts) not checked for D10/D11; roadmap.md is a dated status table (11 Dec)."
+  ]
+}

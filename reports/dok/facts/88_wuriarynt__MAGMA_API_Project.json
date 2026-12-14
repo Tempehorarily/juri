@@ -1,0 +1,86 @@
+{
+  "team": "teman teman",
+  "folder": "88_wuriarynt__MAGMA_API_Project",
+  "row_original": 88,
+  "live_row": 87,
+  "commit": "792a78c 2026-12-13 23:59:17 +0700",
+  "parts": [
+    {"path": ".", "stack": "Python 3 / Streamlit (app.py, tampilan/, src/) plus offline data-update scripts (src/export_data.py, src/download_ven_all.py, src/fetch_extra.py, magma_data/*.py)", "role": "fullstack", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 46},
+    {"path": "docs/index.html", "kind": "other", "lines_or_pages": 280},
+    {"path": "docs/PANDUAN_ANALISIS.md", "kind": "md", "lines_or_pages": 69},
+    {"path": "docs/pip-audit.txt", "kind": "txt", "lines_or_pages": 0},
+    {"path": "PASANG.txt", "kind": "txt", "lines_or_pages": 11}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 42, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": ".", "names": ["MAGMA_APP_ID (required, src/config.py:9,13-14 raises if missing; used by data-update scripts via src/magma_client.py:8)", "MAGMA_SECRET_KEY (required, src/config.py:10,13-14)", "KENALI_BUMI_URL (default \"\", tampilan/darurat.py:9, not required)"], "template": "none in repo (README.md:26 points to .env.example, which does not exist)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["src/magma_client.py:11 BASE_URL https://vsi.esdm.go.id/data/api", "src/magma_client.py:20 login/stakeholder", "src/export_data.py:20 get_data('volcano/var')", "runtime Streamlit app (app.py, tampilan/) does not import magma_client/config; it reads archives in data/"]},
+  "direct_runtime_deps": {"count": 41, "manifests": ["requirements.txt (pip-freeze style, 41 pinned entries; true top-level imports are about 7: streamlit, pandas, numpy, plotly, requests, python-dotenv, pydeck/altair)"]},
+  "component_list": {"path": "README.md:40-42", "entries_complete": 0, "coverage_pct": 0, "fields_present": ["name", "licence (only for OpenStreetMap, wilayah, fonts)", "source (only wilayah URL)"]},
+  "documented_commands": [
+    {"doc": "README.md:23", "command_or_path": "pip install -r requirements.txt", "matches_source": true, "evidence": "requirements.txt exists"},
+    {"doc": "README.md:24", "command_or_path": "streamlit run app.py", "matches_source": true, "evidence": "app.py exists at root"},
+    {"doc": "README.md:26", "command_or_path": "copy .env.example to .env", "matches_source": false, "evidence": "no .env.example anywhere in repo (ls -a root shows no env file; find gives none); .gitignore ignores only .env"},
+    {"doc": "README.md:27", "command_or_path": "src.export_data script", "matches_source": true, "evidence": "src/export_data.py:41 __main__ block"},
+    {"doc": "README.md:33-35", "command_or_path": "app.py, src/, tampilan/, data/, requirements.txt, docs/pip-audit.txt", "matches_source": true, "evidence": "all exist (docs/pip-audit.txt exists but is 0 bytes)"},
+    {"doc": "PASANG.txt:2-3", "command_or_path": "extract 'ZIP ini' in project root, then streamlit run app.py", "matches_source": false, "evidence": "no .zip in repo (find -name '*.zip' empty); file is a leftover patch-install note"},
+    {"doc": "docs/PANDUAN_ANALISIS.md:23,25,49", "command_or_path": "src.dashboard_stats.hitungan_harian, src.ven_service.load_ven_data, column data_parsial", "matches_source": true, "evidence": "src/dashboard_stats.py:38, src/ven_service.py:12, src/build_ven_dataset.py:44"},
+    {"doc": "docs/PANDUAN_ANALISIS.md:9,29", "command_or_path": "tampilkan_analisis(ctx), ringkasan_lanjutan(code, harian) in src/analysis.py", "matches_source": true, "evidence": "src/analysis.py:215, 250"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:15", "kind": "status", "claim": "app runs from archive in data/ and does not call the API at runtime", "matches_source": true, "evidence": "no import of src.config/src.magma_client in app.py or tampilan/*.py"},
+    {"doc": "README.md:30 / docs/index.html:248", "kind": "other", "claim": "eruption archive January 2025 to 10 December 2026; Ibu incomplete", "matches_source": true, "evidence": "data/ven_all_combined.csv local_date min 2025-01-01, max 2026-12-10; data_parsial column"},
+    {"doc": "README.md:12 / docs/index.html:231", "kind": "status", "claim": "Analisis offers CSV/PNG download", "matches_source": true, "evidence": "src/analysis.py:203,208 download_button CSV and PNG"},
+    {"doc": "docs/index.html:224", "kind": "count", "claim": "bar chart shows ten volcanoes with most eruptions", "matches_source": true, "evidence": "tampilan/peta.py:73 head(10)"},
+    {"doc": "docs/index.html:250", "kind": "other", "claim": "emergency numbers 112/117/115 shown in sidebar", "matches_source": true, "evidence": "tampilan/darurat.py:12-14"},
+    {"doc": "PASANG.txt:9", "kind": "status", "claim": "gaya.py footer contains DISCLAIMER; Google Fonts removed", "matches_source": true, "evidence": "tampilan/gaya.py:9,260; no googleapis in gaya.py"},
+    {"doc": "PASANG.txt:10", "kind": "count", "claim": "6 analysis CSV files in data/analisis", "matches_source": true, "evidence": "describes ZIP contents (not in repo); data/analisis now has 7 CSV; not treated as contradiction of the repo"},
+    {"doc": "docs/PANDUAN_ANALISIS.md:67", "kind": "count", "claim": "only 11 volcanoes have eruption records", "matches_source": true, "evidence": "data/ven_all/ has 11 files; combined CSV has 12 codes incl. partial IBU (PANDUAN:26 names Ibu as partial). Data finding, borderline; not counted"},
+    {"doc": "README.md", "kind": "platform", "claim": "no hosting platform named", "matches_source": true, "evidence": "nothing to compare"}
+  ],
+  "unfinished": [
+    {"doc": "README.md:37", "kind": "placeholder", "text": "Demonstrasi: ISI_TAUTAN_ATAU_LOKASI"},
+    {"doc": "README.md:38", "kind": "placeholder", "text": "Repositori: ISI_TAUTAN"},
+    {"doc": "README.md:46", "kind": "placeholder", "text": "ISI_ASISTEN_LAIN_JIKA_ADA"},
+    {"doc": "README.md:36", "kind": "broken-link", "text": "docs/KOMPONEN.md referenced; not in repo (docs/ holds only index.html, PANDUAN_ANALISIS.md, pip-audit.txt)"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name MAGMARA, :7 problem, :9-12 features"},
+    "D2": {"result": "no", "evidence": "README.md:23-24 pip install -r requirements.txt, streamlit run app.py; Python named README.md:41"},
+    "D3": {"result": "yes", "evidence": "src/config.py:9-14 reads MAGMA_APP_ID and MAGMA_SECRET_KEY with no default (raises ValueError), needed by the documented update script (README.md:26-27, src/magma_client.py:8). Docs never name the variables; the template they point to (.env.example) does not exist"},
+    "D4": {"result": "no", "evidence": "README.md:18-20 VAR and VEN fetched server-side and stored as archive; README.md:26-27 credentials/token; docs/index.html:238-246 flow MAGMA API -> fetch script -> archive -> app"},
+    "D5": {"result": "no", "evidence": "README.md:41 stack (Python, Streamlit, Pandas, Plotly, Requests); README.md:14-20 and docs/index.html:238-246 how parts connect (MAGMA -> server-side scripts -> data/ archive -> Streamlit app)"},
+    "D6": {"result": "yes", "evidence": "README.md:40-42 names only, no versions, licence/source for few entries; 0 of 41 requirements.txt deps have all four fields (0%). docs/KOMPONEN.md referenced at README.md:36 does not exist"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "yes", "evidence": "README.md:26 tells reader to copy .env.example: no such file in repo. Also PASANG.txt:2 'Ekstrak ZIP ini': no zip in repo"},
+    "D9": {"result": "yes", "evidence": "README.md:35 points to docs/pip-audit.txt as scan result, but the file is 0 bytes; no scan result anywhere in docs"},
+    "D10": {"result": "no", "evidence": "claims_checked: archive range, runtime no-API, CSV/PNG download, top-10 bar chart, emergency numbers all match; no versions/ports/endpoints/structure map with wrong entries; PANDUAN 11-volcano count borderline (Ibu partial), not counted"},
+    "D11": {"result": "yes", "evidence": "README.md:37 ISI_TAUTAN_ATAU_LOKASI, README.md:38 ISI_TAUTAN, README.md:46 ISI_ASISTEN_LAIN_JIKA_ADA; README.md:36 docs/KOMPONEN.md missing"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "docs/index.html:240-245 'alur' is four numbered HTML boxes in a grid (CSS :71-74), no arrows; no image, Mermaid or ASCII diagram"},
+    "Q2": {"result": "no", "evidence": "no own API (Streamlit app only)"},
+    "Q3": {"result": "no", "evidence": "no deployment guide; no hosting platform, Dockerfile or production steps in docs"},
+    "Q4": {"result": "yes", "evidence": "docs/index.html:155-233 step-by-step user guide: choose city/volcano (:156-163), read Beranda (:175-181), detail tabs (:191-195, TAB :128-133), Peta and Analisis (:219-233)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "README.md:32-38 lists locations but lumps app.py, src/, tampilan/ as 'Kode sumber' without saying what each does; docs/PANDUAN_ANALISIS.md is a developer note, but no structure map with roles"},
+    "Q7": {"result": "yes", "evidence": "docs/index.html:237-251 'Cara kerja dan keterbatasan': data only as fresh as last fetch, archive range Jan 2025-10 Dec 2026 (:248), Ibu data incomplete and excluded from rate comparison (:249), not an early-warning channel (:251); README.md:16,29-30"}
+  },
+  "unlisted": [
+    "PASANG.txt is a leftover patch-install note describing a ZIP that is not in the repo",
+    "docs/PANDUAN_ANALISIS.md:67 says only 11 volcanoes have eruption records; data has 12 codes incl. partial IBU (borderline, not counted)",
+    "docs/PANDUAN_ANALISIS.md:45-60 skeleton code with 'hitung model di sini' placeholder comments (developer template, not counted)"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "Implementasi facts used only as a map (single Python/Streamlit part; MAGMA calls only in offline scripts).",
+    "D3 judged on the single part '.': the update scripts in the same part require MAGMA_APP_ID/MAGMA_SECRET_KEY; the Streamlit UI itself needs no config. Borderline if update scripts were treated as non-runtime.",
+    "docs/index.html read as a static text source (not run)."
+  ]
+}

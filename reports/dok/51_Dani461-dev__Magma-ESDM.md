@@ -1,0 +1,14 @@
+### PNL After Sidang (folder 51_Dani461-dev__Magma-ESDM)
+Type: git   Parts: backend (FastAPI, live via Railway) + frontend (React/Vite/Capacitor) + lensa/ data-science service and modules   Stack: Python 3.12, FastAPI, SQLite, React 19, Vite   Commit: 81c23a2 2026-12-13 22:44:38 +0700
+Aspect: Dokumentasi
+
+| Kolom | Mistakes (ids) | Practices (ids) | Skor (5 + min(P,5) - M) | Evidence |
+|---|---|---|---|---|
+| Dokumentasi | D10,D11 | Q1,Q2,Q3,Q4,Q6,Q7 | 8 | D10: README.md:148 "57 tes backend" vs 88 test functions in backend/tests and docs/KOMPONEN.md:6 "55"; README.md:148 "409 tes modul data" vs docs/DATA_SCIENCE.md:176 "285 uji"; docs/BACKEND_ARCHITECTURE.md:43 "similar, quake parser API belum diaktifkan" vs lensa/app/routers/reports.py:140,172 (mounted main.py:87); docs/DATA_SCIENCE.md:32 cek titik "menunggu disambungkan" vs backend/app/routers/cek_titik.py:58; docs/DATA_SCIENCE.md:121 Python 3.11 vs README.md:143 3.12. D11: README.md:18 "_diisi setelah video diunggah_"; docs/compliance.md:44 open "[ ] Sertakan video"; docs/DATA_SCIENCE.md:30,103,107,117 relative links resolve to missing docs/docs/*.md and docs/AI_USAGE.md. Q1 README.md:51-59 ASCII diagram; Q2 docs/ENDPOINTS.md:9-75 + docs/API_LENSA.md:256-262,396-434; Q3 README.md:173-179 (docker-compose.prod.yml + env vars), docs/RUNBOOK.md:47-56; Q4 docs/demo-script.md:3-18 (8 screens); Q6 README.md:206-214 map + 183-190 test/lint commands; Q7 README.md:96-102 limits, docs/RUNBOOK.md:74-75,85-86 |
+
+D1-D6, D8, D9 not fired: README.md:1-47 (name, problem, features); README.md:152-169 + docs/RUNBOOK.md:94-110 (install/run per part); backend/.env.example + frontend/.env.example + .env.example cover every required variable; README.md:69-82 (MAGMA endpoints, server-side token); README.md:49-59,139-147 (stack + architecture); docs/KOMPONEN.md 26/27 direct runtime deps with name, version, source, licence (only pywebpush missing); every documented command/script exists; docs/AUDIT_DEPENDENSI.md pip-audit + npm audit output.
+
+Flags: none (UNLISTED: docs/API_LENSA.md:93 personal absolute path; frontend/README.md unmodified Vite template; AI_USAGE.md:48,51 "(diisi D1/D2)" placeholders in the AI disclosure, D7 held; README.md:171 says data/ is not in git, but part of it is committed)
+Strength: Very complete doc set: component list with licences, real scan output, own API reference with examples, runbook, deploy guide, honest limitations.
+Weakness: Many overlapping docs written at different phases and never reconciled: test counts, feature status and Python version disagree, and the demo video placeholder is still in the README.
+Confidence: high   Not verified: exact pytest-collected counts (parametrize not expanded; the backend 57 vs 88 functions gap is clear anyway); whether README.md:171 `python scripts/import_snapshot.py` is meant to be run from backend/ (taken as backend-relative, as in RUNBOOK).

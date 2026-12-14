@@ -1,0 +1,104 @@
+{
+  "team": "Mesosfer",
+  "folder": "5_Mesosfer-AI__SIGAP",
+  "row_original": 5,
+  "live_row": 5,
+  "commit": "401461c 2026-12-13 23:35:24 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Rust (Axum, sqlx/PostgreSQL, redis/Valkey)", "role": "backend", "runtime": true},
+    {"path": "frontend", "stack": "React + TypeScript + Vite PWA (Bun), served by nginx", "role": "frontend", "runtime": true},
+    {"path": "scripts", "stack": "Python/Node tooling (region packs, KRB importer, posko relay)", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 138},
+    {"path": "docs/README.md", "kind": "md", "lines_or_pages": 97},
+    {"path": "FEATURE-MAP.md", "kind": "md", "lines_or_pages": 48},
+    {"path": "SECURITY.md", "kind": "md", "lines_or_pages": 26},
+    {"path": "docs/POSKO-OFFLINE.md", "kind": "md", "lines_or_pages": 82},
+    {"path": "docs/compliance/README.md", "kind": "md", "lines_or_pages": 36},
+    {"path": "docs/compliance/AUDIT.md", "kind": "md", "lines_or_pages": 29},
+    {"path": "docs/compliance/components.csv", "kind": "other", "lines_or_pages": 773},
+    {"path": "docs/compliance/bun-audit.json", "kind": "other", "lines_or_pages": 1},
+    {"path": "docs/compliance/osv.json", "kind": "other", "lines_or_pages": 183},
+    {"path": "backend/src/hazard/krb_data/README.md", "kind": "md", "lines_or_pages": 20},
+    {"path": "frontend/DESIGN.md", "kind": "md", "lines_or_pages": 120},
+    {"path": "docs/prd/01..06 (PRD, MAGMA integration, system architecture, UI/UX flows, execution plan, critical findings)", "kind": "md", "lines_or_pages": 1143},
+    {"path": "docs/collection/magma-openapi-v2.postman_collection.json", "kind": "other", "lines_or_pages": 4136}
+  ],
+  "outside_links": [
+    {"file": "SECURITY.md", "line": 17, "target_kind": "gdocs"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["SIGAP_ENV", "BIND_ADDR (default 0.0.0.0:8080)", "MAGMA_BASE_URL (default)", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "REPORT_ADMIN_TOKEN", "DATABASE_URL", "REDIS_URL", "REGION_PACK_DIR (default ./data/packs)", "SIGAP_BUNDLED_GRAPH_DIR (optional)", "SSL_CERT_FILE (optional)"], "template": "backend/.env.example (backend/src/config/settings.rs:43-52)"},
+    {"part": "frontend", "names": ["VITE_POSKO_PUBLIC_KEY (optional, default empty)", "VITE_POSKO_URL (optional, default empty)"], "template": "docs/README.md:20; .env.example has FRONTEND_PORT"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/src/config/settings.rs:5 DEFAULT_MAGMA_BASE_URL https://vsi.esdm.go.id/data", "backend/src/magma/client.rs", "backend/src/magma/auth.rs"]},
+  "direct_runtime_deps": {"count": 30, "manifests": ["backend/Cargo.toml [dependencies]: 22", "frontend/package.json dependencies: 8", "(scripts/requirements-tools.txt: 4 optional tooling deps, also all listed)"]},
+  "component_list": {"path": "docs/compliance/components.csv", "entries_complete": 30, "coverage_pct": 100, "fields_present": ["name", "version", "source", "license"]},
+  "documented_commands": [
+    {"doc": "README.md:44", "command_or_path": "Copy backend/.env.example -> backend/.env", "matches_source": true, "evidence": "backend/.env.example exists"},
+    {"doc": "README.md:62", "command_or_path": "docker compose up -d --build --wait", "matches_source": true, "evidence": "docker-compose.yml exists"},
+    {"doc": "README.md:59/68", "command_or_path": "SIGAP_PACK_DIR, FRONTEND_PORT", "matches_source": true, "evidence": "docker-compose.yml uses ${SIGAP_PACK_DIR} and ${FRONTEND_PORT}"},
+    {"doc": "README.md:82", "command_or_path": "python scripts/build_region_packs.py --regions merapi semeru", "matches_source": true, "evidence": "build_region_packs.py:1061 --regions"},
+    {"doc": "README.md:97-98", "command_or_path": "docker compose up -d redis; cargo run --locked --manifest-path backend/Cargo.toml", "matches_source": true, "evidence": "compose service redis; backend/Cargo.toml"},
+    {"doc": "README.md:105-106", "command_or_path": "bun install --frozen-lockfile; bun run dev", "matches_source": true, "evidence": "frontend/bun.lock; package.json scripts.dev"},
+    {"doc": "README.md:114-118", "command_or_path": "cargo test --lib --test bff_integration; bun run typecheck; bun test; bun run build", "matches_source": true, "evidence": "backend/src/lib.rs, backend/tests/bff_integration.rs; package.json scripts typecheck/test/build"},
+    {"doc": "docs/README.md:78-80", "command_or_path": "import_pvmbg_krb.py --codes --staging-dir; build_region_packs.py --definitions --output-dir --regions; bun frontend/scripts/check-zone-exits.ts", "matches_source": true, "evidence": "import_pvmbg_krb.py:150-151; build_region_packs.py:1067-1068; frontend/scripts/check-zone-exits.ts exists"},
+    {"doc": "docs/README.md:83", "command_or_path": "python scripts/check_staged_regions.py staging-packs --jobs 4 --samples 60 --regions", "matches_source": true, "evidence": "check_staged_regions.py:54-58"},
+    {"doc": "docs/README.md:70-71", "command_or_path": "DATABASE_URL, REDIS_URL, MAGMA_APP_ID, MAGMA_SECRET_KEY, REPORT_ADMIN_TOKEN, REGION_PACK_DIR", "matches_source": true, "evidence": "settings.rs:47-52"},
+    {"doc": "docs/POSKO-OFFLINE.md:14-45", "command_or_path": "node scripts/posko_server.mjs keygen/graph-id/find-edge/issue/serve", "matches_source": true, "evidence": "posko_server.mjs:206-233"},
+    {"doc": "docs/POSKO-OFFLINE.md:57", "command_or_path": "bun run posko:qr", "matches_source": true, "evidence": "package.json scripts posko:qr -> scripts/posko-qr.ts exists"},
+    {"doc": "docs/POSKO-OFFLINE.md:70-72", "command_or_path": "python scripts/posko_meshtastic.py send/listen --port --channel --token --feed --public-key", "matches_source": true, "evidence": "posko_meshtastic.py:240-258"},
+    {"doc": "docs/README.md:42-45", "command_or_path": "Import Postman Environment ../magma-openapi-v2.postman_environment.json (and collection at ../magma-openapi-v2.postman_collection.json)", "matches_source": false, "evidence": "find -iname '*postman_environment*' returns nothing; the collection exists only at docs/collection/, not at the repo root"}
+  ],
+  "claims_checked": [
+    {"doc": "docs/compliance/components.csv", "kind": "version", "claim": "direct deps versions (axum 0.8.9, tokio 1.54.1, utoipa 6.0.0, react 18.3.1, maplibre-gl 6.22.0 ...)", "matches_source": true, "evidence": "all satisfy Cargo.toml / package.json constraints"},
+    {"doc": "docs/README.md:75", "kind": "version", "claim": "PyShp 2.3.1", "matches_source": false, "evidence": "scripts/requirements-tools.txt:1 pyshp==3.1.14; components.csv lists pyshp 3.1.14"},
+    {"doc": "README.md:93", "kind": "version", "claim": "Rust edition 2024, Bun, Node 24", "matches_source": true, "evidence": "Cargo.toml edition = 2024; frontend/Dockerfile node:24, oven/bun:1"},
+    {"doc": "README.md:66", "kind": "port", "claim": "localhost:8081", "matches_source": true, "evidence": "docker-compose.yml FRONTEND_PORT:-8081"},
+    {"doc": "README.md:109", "kind": "port", "claim": "Vite 5173, backend 8080", "matches_source": true, "evidence": "vite.config.ts:7 proxy 127.0.0.1:8080; settings.rs:4"},
+    {"doc": "docs/README.md:69", "kind": "other", "claim": "image uses SIGAP_ENV=production by default", "matches_source": true, "evidence": "backend/Dockerfile ENV SIGAP_ENV=production"},
+    {"doc": "FEATURE-MAP.md:17", "kind": "endpoint", "claim": "GET /bff/v1/hazards/simulations?region= returns 200 with 3 scenarios", "matches_source": false, "evidence": "no route in backend/src/routes/mod.rs:31-74; backend/tests/bff_integration.rs:921-930 test simulations_are_not_served asserts 404"},
+    {"doc": "FEATURE-MAP.md:42", "kind": "structure", "claim": "entry file frontend/src/components/SimulatorPanel.tsx", "matches_source": false, "evidence": "file not in frontend/src/components (ls)"},
+    {"doc": "FEATURE-MAP.md:48 vs docs/compliance/AUDIT.md:24", "kind": "count", "claim": "bun test 16 pass vs frontend 58 tests", "matches_source": false, "evidence": "two team docs contradict; source has about 63 test()/it() calls in frontend/src/__tests__"},
+    {"doc": "FEATURE-MAP.md:46", "kind": "count", "claim": "19 operations across 18 mounted routes", "matches_source": false, "evidence": "routes/mod.rs:31-74 mounts 26 paths incl. /bff/v1/sites*, /volcanoes* not counted"},
+    {"doc": "README.md / docs/README.md", "kind": "platform", "claim": "Docker Compose + nginx; no named cloud platform", "matches_source": true, "evidence": "docker-compose.yml, scripts/deploy.sh uses docker compose"}
+  ],
+  "unfinished": [
+    {"doc": "docs/README.md:31-36", "kind": "broken-link", "text": "links 01-PRD.md ... 06-MAGMA-API-CRITICAL-FINDINGS.md relative to docs/; files are in docs/prd/ (docs/01-PRD.md missing)"},
+    {"doc": "docs/README.md:59-61", "kind": "broken-link", "text": "same broken relative links to 02-/03-/06-/01-/05- docs"},
+    {"doc": "docs/README.md:44", "kind": "broken-link", "text": "../magma-openapi-v2.postman_collection.json missing at repo root (exists in docs/collection/)"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:5-7 name SIGAP-Rute, problem (residents' position vs volcano hazard zones, finding a way out), features README.md:20-35"},
+    "D2": {"result": "no", "evidence": "Docker: README.md:39-64; backend cargo run README.md:93-98; frontend bun install / bun run dev README.md:103-107"},
+    "D3": {"result": "no", "evidence": "backend vars in backend/.env.example and README.md:49-55, docs/README.md:70; frontend VITE_* optional with empty default, named in docs/README.md:20"},
+    "D4": {"result": "no", "evidence": "README.md:32-33 status from MAGMA catalog, recommendations via backend cache; docs/README.md:53 BFF aggregator with login 1/hour and quota; FEATURE-MAP.md:9,22 /api/v2/volcano/list, /api/v2/area/provinces through BFF; docs/prd/02 endpoint mapping"},
+    "D5": {"result": "no", "evidence": "README.md:133-134 stack per part; README.md:68 nginx forwards /bff/ and /packs/ to Rust backend; PostgreSQL, Valkey README.md:53,66; docs/prd/03-SYSTEM-ARCHITECTURE.md:11-53"},
+    "D6": {"result": "no", "evidence": "docs/compliance/components.csv: 30/30 direct runtime deps (22 Cargo + 8 npm) with name, version, source, licence = 100%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "yes", "evidence": "docs/README.md:42-45 tells the reader to import the Postman Environment ../magma-openapi-v2.postman_environment.json; no *postman_environment* file exists anywhere in the source (find). Borderline: instruction is for API testing, not running the app."},
+    "D9": {"result": "no", "evidence": "docs/compliance/AUDIT.md:9-10 bun audit and OSV querybatch results with findings"},
+    "D10": {"result": "yes", "evidence": "FEATURE-MAP.md:17 documents GET /bff/v1/hazards/simulations (200, 3 scenarios) but no route defines it (backend/src/routes/mod.rs:31-74) and backend/tests/bff_integration.rs:921-930 asserts 404; also FEATURE-MAP.md:42 SimulatorPanel.tsx missing, docs/README.md:75 PyShp 2.3.1 vs scripts/requirements-tools.txt:1 pyshp==3.1.14, FEATURE-MAP.md:48 '16 pass' vs docs/compliance/AUDIT.md:24 '58 tes'"},
+    "D11": {"result": "yes", "evidence": "docs/README.md:31-36 and 59-61 link 01-PRD.md etc. relative to docs/ but the files are in docs/prd/ (docs/01-PRD.md missing); docs/README.md:44 ../magma-openapi-v2.postman_collection.json missing at root"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "docs/prd/03-SYSTEM-ARCHITECTURE.md:11-53 Mermaid flowchart MAGMA -> scheduler -> BFF -> SW/IndexedDB -> Web Worker -> UI (plan doc, counts for practices)"},
+    "Q2": {"result": "yes", "evidence": "FEATURE-MAP.md:9-30 own BFF endpoints with method, path, params and expected responses; Swagger UI /docs and OpenAPI FEATURE-MAP.md:29-30; README.md:135"},
+    "Q3": {"result": "yes", "evidence": "docs/README.md:63-71 production release: bun run build, serve frontend/dist on HTTPS, run BFF from backend/Dockerfile, production env vars via secret store; scripts/deploy.sh"},
+    "Q4": {"result": "yes", "evidence": "README.md:22-24 GPS/auto route flow steps; README.md:89 offline pack download (Paket -> Unduh Paket Offline); docs/README.md:95-97 volunteer post proposal/verification flow; docs/POSKO-OFFLINE.md:48 posko sync"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure: README.md:131-136 (frontend/, backend/, routes, krb_data, scripts) and docs/prd/03-SYSTEM-ARCHITECTURE.md:221-240 tree with roles; developer note: README.md:111-119 how to run tests/typecheck"},
+    "Q7": {"result": "yes", "evidence": "README.md:28-35 coverage limits (offline packs only Merapi and Semeru; exit search needs zone boundary and connected road graph); docs/compliance/AUDIT.md:15-19 open follow-ups (Python transitive deps, image not scanned)"}
+  },
+  "unlisted": [
+    "FEATURE-MAP.md:46 route count (19 operations / 18 routes) outdated vs routes/mod.rs (sites and volcanoes routes added) - covered by D10",
+    "frontend/DESIGN.md and docs/prd/* are plan/design docs: not checked for D10/D11",
+    "CLAUDE.md is an AI-assistant file: ignored"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "Implementasi facts used only as a map of parts.",
+    "D8 is borderline: the missing file is a Postman environment the reader is told to import for testing MAGMA endpoints, not for running the app."
+  ]
+}

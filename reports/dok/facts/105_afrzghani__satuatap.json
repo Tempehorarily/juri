@@ -1,0 +1,84 @@
+{
+  "team": "Lontong Sagu",
+  "folder": "105_afrzghani__satuatap",
+  "row_original": 105,
+  "live_row": 104,
+  "commit": "bd79d73 2026-12-13 23:39:59 +0700",
+  "parts": [
+    {"path": "backend/", "stack": "Node.js / Express 5", "role": "backend", "runtime": true},
+    {"path": "frontend/", "stack": "React 19 + Vite + Leaflet (built and served by backend)", "role": "frontend", "runtime": true}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 33},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 28},
+    {"path": "docs/npm-audit.json", "kind": "other", "lines_or_pages": 22},
+    {"path": "work/visuals/sigap-paket-rumah.html", "kind": "other", "lines_or_pages": 0}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 3, "target_kind": "web"},
+    {"file": "README.md", "line": 33, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_ACCESS_TOKEN", "MAGMA_REQUEST_BUDGET", "GEMINI_API_KEY", "GEMINI_MODEL", "OLLAMA_MODEL", "VAPID_SUBJECT", "PHOTON_SEARCH_URL", "PORT", "HOST", "SIGAP_DATA_DIR", "TLS_CERT_FILE", "TLS_KEY_FILE"], "template": ".env.example (lists all 14; README.md:27 points to it)"},
+    {"part": "frontend", "names": [], "template": "none needed (only import.meta.env.PROD, frontend/src/offline.js:74)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/volcano.js:7 base https://vsi.esdm.go.id/data/api/", "backend/volcano.js:30-31 MAGMA_ACCESS_TOKEN / MAGMA_APP_ID login", "backend/monitor.js:14 magma.esdm.go.id links"]},
+  "direct_runtime_deps": {"count": 5, "manifests": ["package.json:14-20 (express, leaflet, react, react-dom, web-push); vite is devDependency"]},
+  "component_list": {"path": "none (README.md:33 only names React, Leaflet, Vite, Express without version/source/licence)", "entries_complete": 0, "coverage_pct": 0, "fields_present": ["name"]},
+  "documented_commands": [
+    {"doc": "README.md:20", "command_or_path": "npm ci", "matches_source": true, "evidence": "package-lock.json present"},
+    {"doc": "README.md:21", "command_or_path": "npm run build", "matches_source": true, "evidence": "package.json:10 build script; frontend/build-worker.js exists"},
+    {"doc": "README.md:22", "command_or_path": "npm start", "matches_source": true, "evidence": "package.json:12; backend/server.js exists"},
+    {"doc": "README.md:25", "command_or_path": "npm run dev", "matches_source": true, "evidence": "package.json:9"},
+    {"doc": "README.md:25", "command_or_path": "npm test", "matches_source": true, "evidence": "package.json:11; backend/test/*.test.js (7 files)"},
+    {"doc": "README.md:27", "command_or_path": ".env.example -> .env", "matches_source": true, "evidence": ".env.example exists; package.json scripts use --env-file-if-exists=.env"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:17", "kind": "version", "claim": "Node.js 22.12 or later", "matches_source": true, "evidence": "package.json:5-7 engines node >=22.12.0"},
+    {"doc": "README.md:25", "kind": "port", "claim": "http://127.0.0.1:5173/", "matches_source": true, "evidence": "backend/server.js:92-93 PORT default 5173, HOST default 127.0.0.1; .env.example:24"},
+    {"doc": "README.md:33", "kind": "other", "claim": "built with React, Leaflet, Vite, Express", "matches_source": true, "evidence": "package.json:15-22"},
+    {"doc": "README.md:31", "kind": "other", "claim": "address search via Photon/OpenStreetMap", "matches_source": true, "evidence": "backend/address-search.js:1 photon.komoot.io"},
+    {"doc": "README.md:31", "kind": "status", "claim": "family plans stored in the browser", "matches_source": true, "evidence": "localStorage/IndexedDB in frontend/src/offline.js and others (grep)"},
+    {"doc": "README.md:27", "kind": "status", "claim": "offline needs production build on localhost or HTTPS", "matches_source": true, "evidence": "frontend/src/offline.js:74-80"},
+    {"doc": "README.md:9-11", "kind": "status", "claim": "Latihan bersama / Coba ingat bersama / Buka kartu keluarga features", "matches_source": true, "evidence": "frontend/src/FamilyPlan.jsx:121,126; FamilyExercise.jsx:79"},
+    {"doc": ".env.example:8", "kind": "other", "claim": "MAGMA_REQUEST_BUDGET default 4500", "matches_source": true, "evidence": "backend/quota.js:4"},
+    {"doc": ".env.example:13", "kind": "other", "claim": "GEMINI_MODEL default gemini-4-hydrogen", "matches_source": true, "evidence": "backend/report-summary.js:33"},
+    {"doc": ".env.example:15", "kind": "port", "claim": "Ollama at 127.0.0.1:11434", "matches_source": true, "evidence": "backend/report-summary.js:13"},
+    {"doc": "README.md (all)", "kind": "platform", "claim": "no hosting platform named", "matches_source": true, "evidence": "nothing to contradict vercel.json"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name Satu Atap; :5 problem (families separated in disasters) ; :9-13 features (latihan, kartu, lokasi, paket rumah, pantau)"},
+    "D2": {"result": "no", "evidence": "README.md:17-25 Node.js 22.12+/npm, npm ci, npm run build, npm start (single root package covers backend and frontend)"},
+    "D3": {"result": "no", "evidence": "README.md:27 points to .env.example, which lists all 14 env vars read in backend (volcano.js, quota.js, server.js, report-summary.js, notifications.js, address-search.js, storage.js)"},
+    "D4": {"result": "no", "evidence": "README.md:5 geology reports from MAGMA/PVMBG; :27 MAGMA credentials in backend .env; :31 coordinates processed by backend through MAGMA; .env.example:3-9 login/token/request budget"},
+    "D5": {"result": "no", "evidence": "README.md:31-33 stack (React, Leaflet, Vite, Express) and flow: browser storage, backend calls MAGMA with chosen coordinates, Photon/OSM for address search (minimal but present)"},
+    "D6": {"result": "yes", "evidence": "No component list: README.md:33 names 4 technologies without version, source or licence; 0 of 5 direct runtime deps (package.json:14-20) covered"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "all documented commands/files exist (see documented_commands)"},
+    "D9": {"result": "no", "evidence": "docs/npm-audit.json: attached npm audit output, metadata.vulnerabilities total 0 (lines 4-11)"},
+    "D10": {"result": "no", "evidence": "11 claims checked (Node version, port, stack, Photon, storage, offline, features, env defaults); all match"},
+    "D11": {"result": "no", "evidence": "no placeholder/TODO in README.md or .env.example; only relative link .env.example (README.md:27) exists"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "no", "evidence": "no diagram image or Mermaid/ASCII diagram in README.md"},
+    "Q2": {"result": "no", "evidence": "backend has own /api routes but README lists no endpoint, no OpenAPI file"},
+    "Q3": {"result": "no", "evidence": "README gives local run only; vercel.json exists but no deployment guide in docs"},
+    "Q4": {"result": "yes", "evidence": "README.md:9-11 numbered user flow for 3 features (Latihan bersama, Coba ingat bersama, Buka kartu keluarga) plus :13 Lokasi/Paket rumah/Pantau"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "no", "evidence": "no folder/file map; only a one-line 'npm test' note (README.md:25)"},
+    "Q7": {"result": "no", "evidence": "no limitations/troubleshooting section; scattered notes (README.md:3 boundary accuracy, :27 offline needs HTTPS/localhost) are not a section"}
+  },
+  "unlisted": [
+    "vercel.json:6-10,23 references function api/dispatch.js, which is not in the submitted source (no api/ folder); not referenced by the docs, so not D8",
+    ".gitignore:9-10 ignores README.private.md and HANDOVER.md (not referenced by reader-facing docs)",
+    "README.md:33 states Codex was used in development (AI disclosure, D7 held)",
+    "work/visuals/sigap-paket-rumah.html is a UI design mockup, not documentation"
+  ],
+  "flags": [],
+  "notes": [
+    "Outside links in README.md:3 and :33 are data-source/licence attributions (geoBoundaries, CC BY, MAGMA, BNPB), not app documentation; recorded, DOC-OUTSIDE-REPO not raised.",
+    "D9 counted from docs/npm-audit.json (attached output in docs/), though README does not reference it.",
+    "Q7 borderline: README has 2+ concrete limits scattered but no dedicated section; recorded no."
+  ]
+}

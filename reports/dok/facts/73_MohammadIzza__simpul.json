@@ -1,0 +1,92 @@
+{
+  "team": "Voyage",
+  "folder": "73_MohammadIzza__simpul",
+  "row_original": 73,
+  "live_row": 72,
+  "commit": "2391b71 2026-12-13 23:28:44 +0700",
+  "parts": [
+    {"path": "api/", "stack": "Python 3.12 FastAPI (Docker)", "role": "backend", "runtime": true},
+    {"path": "web/", "stack": "vanilla JS MapLibre served by nginx (Docker)", "role": "frontend", "runtime": true},
+    {"path": "db/", "stack": "PostgreSQL 16 + PostGIS 3.4 (Docker image)", "role": "other", "runtime": true},
+    {"path": "etl/", "stack": "Python 3.12 offline ETL (Docker, profile etl)", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 684},
+    {"path": "SIMPUL - Spesifikasi Analisis Data dan API.md", "kind": "md", "lines_or_pages": 712},
+    {"path": "docs/cover.jpg", "kind": "image", "lines_or_pages": 1},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 44}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 33, "target_kind": "web"},
+    {"file": "README.md", "line": 586, "target_kind": "web"},
+    {"file": "README.md", "line": 587, "target_kind": "web"},
+    {"file": "README.md", "line": 588, "target_kind": "web"},
+    {"file": "README.md", "line": 590, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "api", "names": ["APP_ENV","LOG_LEVEL","DATABASE_URL","DB_POOL_MIN_SIZE","DB_POOL_MAX_SIZE","MAGMA_BASE_URL","MAGMA_APP_ID","MAGMA_SECRET_KEY","MAGMA_MIN_INTERVAL_SECONDS","MAGMA_SYNC_INTERVAL_MINUTES","MAGMA_CACHE_TTL_SECONDS","MAGMA_TIMEOUT_SECONDS","ADMIN_TOKEN","TILE_CACHE_MAX_AGE"], "template": ".env.example (README.md:374 cp .env.example .env); required without working default: MAGMA_APP_ID, MAGMA_SECRET_KEY (api/app/settings.py:31-32 default empty), both in .env.example:23-24"},
+    {"part": "db", "names": ["POSTGRES_DB","POSTGRES_USER","POSTGRES_PASSWORD","TZ"], "template": ".env.example:14-16; compose defaults docker-compose.yml:15-17"},
+    {"part": "etl", "names": ["PG_DSN","DATA_DIR","OSM_PBF_FILE","DESA_FILE","WORLDPOP_FILE","AOI_CONFIG","API_URL","ADMIN_TOKEN"], "template": "all with defaults in etl/common.py:14-22 and docker-compose.yml:108-116"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["api/app/magma_client.py:35 MAGMA_ENDPOINTS allowlist", "api/app/settings.py:30 magma_base_url https://vsi.esdm.go.id/data"]},
+  "direct_runtime_deps": {"count": 19, "manifests": ["api/requirements.txt (8: fastapi, uvicorn[standard], pydantic-settings, psycopg[binary,pool], httpx, networkx, apscheduler, orjson)", "etl/requirements.txt (11: pyrosm, osmnx, geopandas, shapely, rasterio, sqlalchemy, geoalchemy2, networkx, psycopg[binary], pyogrio, numpy)"]},
+  "component_list": {"path": "README.md:343-353 (also plan doc 'Lisensi komponen runtime')", "entries_complete": 0, "coverage_pct": 0, "fields_present": ["name", "licence"]},
+  "documented_commands": [
+    {"doc": "README.md:374", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": ".env.example exists"},
+    {"doc": "README.md:375", "command_or_path": "env vars MAGMA_KEY, MAGMA_SECRET, DB_PASSWORD (to fill in .env)", "matches_source": false, "evidence": ".env.example:15-24 and api/app/settings.py:31-32 use MAGMA_APP_ID, MAGMA_SECRET_KEY, POSTGRES_PASSWORD; grep for MAGMA_KEY/MAGMA_SECRET/DB_PASSWORD in api, etl, compose: no hits"},
+    {"doc": "README.md:408-414", "command_or_path": "env table MAGMA_KEY, MAGMA_SECRET, MAGMA_MIN_INTERVAL_S, DB_PASSWORD", "matches_source": false, "evidence": "code reads MAGMA_APP_ID, MAGMA_SECRET_KEY, MAGMA_MIN_INTERVAL_SECONDS (settings.py:31-33), POSTGRES_PASSWORD (docker-compose.yml:17)"},
+    {"doc": "README.md:381", "command_or_path": "docker compose up -d db", "matches_source": true, "evidence": "docker-compose.yml:8 service db"},
+    {"doc": "README.md:387-390", "command_or_path": "docker compose run --rm etl python 01..04_*.py", "matches_source": true, "evidence": "etl service docker-compose.yml:100, scripts exist and copied in etl/Dockerfile:44"},
+    {"doc": "README.md:396", "command_or_path": "docker compose up -d api web", "matches_source": true, "evidence": "docker-compose.yml:31,74"},
+    {"doc": "README.md:548", "command_or_path": "docker compose run --rm api pytest -q", "matches_source": false, "evidence": "pytest not in api/requirements.txt; tests are unittest (CI .github/workflows/ci.yml uses python -m unittest); api/tests/test_constraints.py:6 says 'jika pytest terpasang'"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:15", "kind": "version", "claim": "Python 3.12", "matches_source": true, "evidence": "api/Dockerfile:1 python:3.12-slim"},
+    {"doc": "README.md:17-18", "kind": "version", "claim": "PostgreSQL 16, PostGIS 3.4", "matches_source": true, "evidence": "docker-compose.yml:9 postgis/postgis:16-3.4"},
+    {"doc": "README.md:399", "kind": "port", "claim": "http://localhost:8080", "matches_source": true, "evidence": "docker-compose.yml:79 ${WEB_PORT:-8080}:80"},
+    {"doc": "README.md:427-443", "kind": "endpoint", "claim": "15 endpoints", "matches_source": true, "evidence": "all present: umum.py:31,55,102,120; gunung_api.py:44,65; spasial.py:43,66,99,162,184; analisis.py:56,181,194,225"},
+    {"doc": "README.md:573", "kind": "structure", "claim": "api/app/tests/", "matches_source": false, "evidence": "tests live in api/tests/ (find); no api/app/tests"},
+    {"doc": "README.md:577", "kind": "structure", "claim": "web/basemap/aoi.pmtiles", "matches_source": false, "evidence": "only web/basemap/.gitkeep; .gitignore 'web/basemap/*.pmtiles'"},
+    {"doc": "README.md:597-600", "kind": "status", "claim": "roadmap unchecked: road graph + precompute, single-segment simulation, priority list with adjustable weights, MAGMA integration", "matches_source": false, "evidence": "implemented: api/app/graf.py, analisis.py:56 POST /simulasi, analisis.py:181 /prioritas with w_* weights used by web/main.js:427-431, api/app/magma_client.py:35"},
+    {"doc": "README.md:540", "kind": "other", "claim": "MIN_INTERVAL_S = max(3.0, config)", "matches_source": true, "evidence": "magma_client.py:47,81 MIN_INTERVAL_FLOOR_S, max(...) (name approximate)"},
+    {"doc": "README.md:541", "kind": "other", "claim": "allowlist MAGMA_ENDPOINTS", "matches_source": true, "evidence": "magma_client.py:35,250"},
+    {"doc": "README.md:543", "kind": "other", "claim": "daftar lisensi dibangkitkan otomatis", "matches_source": false, "evidence": "no generated licence list in repo (only vendor LICENSE/OFL files); not counted separately, D10 already yes"},
+    {"doc": "README.md:353", "kind": "other", "claim": "ETL libs not in runtime", "matches_source": true, "evidence": "etl under compose profile etl, docker-compose.yml:105"}
+  ],
+  "unfinished": [
+    {"doc": "README.md:589", "kind": "placeholder", "text": "Batas dan penduduk desa | _isi sumber yang dipakai_"},
+    {"doc": "README.md:632-666", "kind": "placeholder", "text": "<!-- Isi link GitHub/LinkedIn --> with href USERNAME_GITHUB and LINK_LINKEDIN (x5)"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:7-11 name SIMPUL + tagline; problem README.md:55-64; features README.md:68-112"},
+    "D2": {"result": "no", "evidence": "README.md:361-399: prerequisites Docker Engine + Compose, concrete commands for db, etl, api, web (all parts via compose)"},
+    "D3": {"result": "no", "evidence": "required api vars MAGMA_APP_ID/MAGMA_SECRET_KEY (settings.py:31-32, empty default) listed in .env.example:23-24, README.md:374 points to template; other vars have defaults. (Wrong var names in README are D8.)"},
+    "D4": {"result": "no", "evidence": "README.md:74-79 backend-only integration, hourly login, timestamped cache; README.md:186-211 token/cache flow; status data README.md:431,486-507"},
+    "D5": {"result": "no", "evidence": "stack README.md:334, 343-353; connection flow README.md:118-147 (MAGMA->magma_client->PostGIS->FastAPI->browser)"},
+    "D6": {"result": "yes", "evidence": "README.md:343-353 licence table has name + licence only, no version and no source column; 0 of 19 direct runtime deps complete (0%)"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "yes", "evidence": "README.md:375 and 408-414 tell the reader to set MAGMA_KEY, MAGMA_SECRET, MAGMA_MIN_INTERVAL_S, DB_PASSWORD; code/template use MAGMA_APP_ID, MAGMA_SECRET_KEY, MAGMA_MIN_INTERVAL_SECONDS (api/app/settings.py:31-33), POSTGRES_PASSWORD (.env.example:16, docker-compose.yml:17). Also README.md:548 'pytest' not installed in api image (api/requirements.txt)"},
+    "D9": {"result": "yes", "evidence": "grep audit/osv/snyk/trivy/vulnerab in README.md, spec doc, CI: no scan result"},
+    "D10": {"result": "yes", "evidence": "README.md:573 structure map 'api/app/tests/' but tests are in api/tests/; README.md:597-600 roadmap marks graph, simulation, priority list and MAGMA integration as not done, contradicted by api/app/graf.py, api/app/routers/analisis.py:56,181, api/app/magma_client.py:35"},
+    "D11": {"result": "yes", "evidence": "README.md:589 placeholder '_isi sumber yang dipakai_'; README.md:632-666 'Isi link GitHub/LinkedIn' with USERNAME_GITHUB / LINK_LINKEDIN placeholders"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:118-144 Mermaid flowchart: MAGMA API, OSM, WorldPop -> magma_client/ETL -> PostGIS -> FastAPI -> Browser with arrows; plus sequence diagrams README.md:154-210"},
+    "Q2": {"result": "yes", "evidence": "README.md:427-443 method+path table for own API; example request/response README.md:446-531"},
+    "Q3": {"result": "yes", "evidence": "production compose (docker-compose.yml: APP_ENV production, restart unless-stopped, nginx web on WEB_PORT) with documented run commands README.md:371-399 and env to set README.md:406-414 (borderline: no hosting platform named; deploy/auto-deploy.sh not documented)"},
+    "Q4": {"result": "no", "evidence": "README.md:68-112 is a feature list; no step-by-step user flow for 3 features, no captioned screenshots (sequence diagram covers one flow only)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map with descriptions README.md:555-578; developer note how to run tests README.md:545-549"},
+    "Q7": {"result": "no", "evidence": "no limitations/known-issues/troubleshooting section; README.md:32-33 and 290-291 are disclaimers, roadmap README.md:594-603 is future work"}
+  },
+  "unlisted": [
+    "ETL input data (Java OSM PBF, desa boundaries, WorldPop tif in ./data/raw, etl/common.py:19-21) is not explained in README: no download steps",
+    "README.md:390 runs 04_dampak_skor.py (calls API /api/admin/hitung-ulang, etl/04_dampak_skor.py:30) before README.md:396 starts the api",
+    "README.md:367 clone URL placeholder <username>/<nama-repo>",
+    "deploy/ (auto-deploy.sh, systemd timer) not documented",
+    "Plan doc 'SIMPUL - Spesifikasi Analisis Data dan API.md' is a labelled pre-build spec ([ASUMSI]/[CEK], 'Rencana kerja sehari'); not checked for D10/D11",
+    "CLAUDE.md is an AI-assistant file, ignored as documentation"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": ["Outside links are attribution/source links (MAGMA, OSM, WorldPop, Protomaps), not opened."]
+}

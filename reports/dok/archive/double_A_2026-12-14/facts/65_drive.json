@@ -1,0 +1,133 @@
+{
+  "team": "GEDONG SQUAD",
+  "folder": "65_drive",
+  "row_original": 65,
+  "live_row": 64,
+  "commit": "drive/zip (zip contains .git: 4d3a80b 2026-12-13 13:39:17 +0700); Drive folder also holds Dokumentasi_Aplikasi_RANTARA.docx (read)",
+  "parts": [
+    {"path": "rantara/apps/api", "stack": "Go (chi, pgx, go-redis)", "role": "backend", "runtime": true},
+    {"path": "rantara/apps/web", "stack": "Next.js 15 / React 19 (pnpm workspace)", "role": "frontend", "runtime": true},
+    {"path": "rantara/apps/ml", "stack": "Python FastAPI", "role": "backend", "runtime": true},
+    {"path": "rantara/packages/{contracts,ui,config}", "stack": "TS workspace packages", "role": "other", "runtime": false},
+    {"path": "rantara/deploy", "stack": "Docker Compose + Caddy", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "rantara/README.md", "kind": "readme", "lines_or_pages": 195},
+    {"path": "rantara/SPEC.md", "kind": "md", "lines_or_pages": 257, "note": "labelled spec 'final, disetujui untuk implementasi', 9 Des: plan doc (D1-D6 + practices only)"},
+    {"path": "rantara/docs/README.md", "kind": "md", "lines_or_pages": 38},
+    {"path": "rantara/docs/komponen.md", "kind": "md", "lines_or_pages": 79},
+    {"path": "rantara/docs/audit-dependensi.md", "kind": "md", "lines_or_pages": 110},
+    {"path": "rantara/docs/atribusi.md", "kind": "md", "lines_or_pages": 67},
+    {"path": "rantara/docs/panduan-demo.md", "kind": "md", "lines_or_pages": 91},
+    {"path": "rantara/docs/penggunaan-ai.md", "kind": "md", "lines_or_pages": 88},
+    {"path": "rantara/docs/admin/audit-viewer.md", "kind": "md", "lines_or_pages": 102},
+    {"path": "rantara/docs/admin/demo-script.md", "kind": "md", "lines_or_pages": 122},
+    {"path": "rantara/docs/simulasi/*.md (README, inventaris-data, alokasi-shelter, skenario-penutupan, perbandingan-skenario, latihan-sekolah)", "kind": "md", "lines_or_pages": 901},
+    {"path": "rantara/apps/api/README.md", "kind": "readme", "lines_or_pages": 47},
+    {"path": "rantara/apps/api/internal/**/README.md (16 module READMEs) + cmd/loadcheck/README.md", "kind": "readme", "lines_or_pages": 170},
+    {"path": "rantara/apps/web/README.md", "kind": "readme", "lines_or_pages": 40},
+    {"path": "rantara/apps/web/src/app/aksi/README.md", "kind": "readme", "lines_or_pages": 17},
+    {"path": "rantara/apps/ml/README.md", "kind": "readme", "lines_or_pages": 43},
+    {"path": "rantara/deploy/README.md", "kind": "readme", "lines_or_pages": 66},
+    {"path": "rantara/db/README.md", "kind": "readme", "lines_or_pages": 31},
+    {"path": "rantara/packages/{contracts,ui,config}/README.md", "kind": "readme", "lines_or_pages": 45},
+    {"path": "rantara/packages/contracts/openapi.yaml", "kind": "openapi", "lines_or_pages": 3055},
+    {"path": "rantara/tester/README.md", "kind": "readme", "lines_or_pages": 46},
+    {"path": "65_drive/Dokumentasi_Aplikasi_RANTARA.docx", "kind": "other", "lines_or_pages": 283, "note": "paragraph count; in the submitted Drive folder, read via document.xml text"},
+    {"path": "rantara/docs/ideas/*, rantara/docs/superpowers/{specs,plans}/*", "kind": "md", "lines_or_pages": 5000, "note": "labelled ideas/specs/plans: plan docs, not checked for D10/D11"},
+    {"path": "rantara/second_brain/**", "kind": "md", "lines_or_pages": 10000, "note": "team knowledge base: sprint plans, logs, standards (plans / phase records), not checked for D10/D11"}
+  ],
+  "not_docs": ["rantara/CLAUDE.md, rantara/.agents/, rantara/.cursorrules, rantara/.windsurfrules (AI-assistant files)", "rantara/Peraturan_MAGMA_API_Hack_2026.md (copy of competition rules)", "rantara/apps/ml/.pytest_cache/README.md (tool generated)"],
+  "outside_links": [
+    {"file": "rantara/README.md", "line": 7, "target_kind": "web"},
+    {"file": "65_drive/Dokumentasi_Aplikasi_RANTARA.docx", "line": 3, "target_kind": "web"},
+    {"file": "65_drive/Dokumentasi_Aplikasi_RANTARA.docx", "line": 96, "target_kind": "web"},
+    {"file": "65_drive/Dokumentasi_Aplikasi_RANTARA.docx", "line": 199, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "apps/api", "names": ["DATABASE_URL (required, no default; config.go:64,82)", "APP_ENCRYPTION_KEY (optional in code, main.go:84)", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "others with defaults: APP_ENV, HTTP_ADDR, REDIS_URL, MAGMA_BASE_URL, MAGMA_LOGIN_PATH, MAGMA_ALLOWED_HOSTS, DEFAULT_TENANT_CODE, CORS_ALLOWED_ORIGINS, ML_BASE_URL, UPLOAD_STORAGE_DIR, SESSION_*, DEMO_*_PASSWORD"], "template": "deploy/.env.example (pointed to by README.md:98, deploy/README.md:38); apps/api/.env.example; DATABASE_URL for host run given at deploy/README.md:29-33"},
+    {"part": "apps/web", "names": ["NEXT_PUBLIC_API_URL (default api.ts:2)", "NEXT_PUBLIC_WS_URL (default api.ts:5)", "NEXT_PUBLIC_DEFAULT_TENANT (default)", "NEXT_PUBLIC_REALTIME_TRANSPORT (optional)"], "template": "apps/web/.env.example"},
+    {"part": "apps/ml", "names": [], "template": "none; no os.environ/getenv in apps/ml/app"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["apps/api/internal/config/config.go:67 MAGMA_BASE_URL default https://vsi.esdm.go.id/data", "apps/api/internal/magma/adapter.go"]},
+  "direct_runtime_deps": {"count": 20, "manifests": ["apps/web/package.json dependencies: 8", "packages/ui/package.json dependencies: 2", "apps/api/go.mod direct require: 6", "apps/ml/pyproject.toml dependencies: 4"]},
+  "component_list": {"path": "rantara/docs/komponen.md:10-53 (+ docx §8 para 97-146)", "entries_complete": 0, "coverage_pct": 0, "fields_present": ["name", "licence"], "note": "komponen.md tables have Komponen/Lisensi/Peran, no version and no source column; docx §8 has Sumber+Lisensi but no versions ('Versi perlu diisi dari go.mod, package.json, dan requirements.txt', para 98) and several empty licence cells"},
+  "documented_commands": [
+    {"doc": "README.md:97-101", "command_or_path": "pnpm install; cp deploy/.env.example deploy/.env; pnpm docker:up; pnpm db:migrate; pnpm db:seed", "matches_source": true, "evidence": "package.json:19-22 scripts exist; deploy/.env.example exists"},
+    {"doc": "README.md:107-110", "command_or_path": "docker compose -f deploy/docker-compose.yml up -d postgres redis; pnpm dev:api/dev:web/dev:ml", "matches_source": true, "evidence": "package.json:11-13; compose services postgres, redis"},
+    {"doc": "README.md:119-125", "command_or_path": "pnpm dev/build/lint/typecheck/test/audit/contracts:generate/docker:up/down", "matches_source": true, "evidence": "package.json:10-23"},
+    {"doc": "apps/api/README.md:35-39", "command_or_path": "go run ./cmd/api; go test ./...; go vet ./...", "matches_source": true, "evidence": "apps/api/cmd/api exists"},
+    {"doc": "apps/web/README.md:29-31", "command_or_path": "pnpm --filter @rantara/web dev/typecheck/lint", "matches_source": true, "evidence": "apps/web/package.json:6-10"},
+    {"doc": "apps/web/README.md:15-16", "command_or_path": "src/components/table, src/lib/query-keys.ts", "matches_source": true, "evidence": "both exist"},
+    {"doc": "apps/ml/README.md:21-26", "command_or_path": "pip install -e .[dev]; uvicorn app.main:app --port 8090; pytest", "matches_source": true, "evidence": "pyproject.toml:17-21 dev extra; apps/ml/app/main.py; apps/ml/tests"},
+    {"doc": "packages/contracts/README.md:16", "command_or_path": "pnpm --filter @rantara/contracts generate", "matches_source": true, "evidence": "packages/contracts/package.json scripts.generate"},
+    {"doc": "deploy/README.md:21-25", "command_or_path": "docker compose ... exec -T postgres psql ... -f /tmp/0001_init.sql", "matches_source": false, "evidence": "No volume or copy puts 0001_init.sql at /tmp in the postgres container: deploy/docker-compose.yml:11-12 mounts only pgdata; docker-compose.dev.yml:17-23 overrides only ports. The file exists only at db/migrations/0001_init.sql on the host."},
+    {"doc": "deploy/README.md:38-53", "command_or_path": "cp deploy/.env.example deploy/.env; pnpm docker:up; db/migrations/000*.sql; db/seeds/000*.sql", "matches_source": true, "evidence": "db/migrations 0001-0008, db/seeds 0001-0002 exist"},
+    {"doc": "docs/admin/demo-script.md:97-103", "command_or_path": "go test -run TestAdminConfig / TestAdminRBACMatrixAndAuditEndpoints / TestIntegration|TestAdminIntegration", "matches_source": true, "evidence": "admin_config_test.go, admin_rbac_audit_test.go, integration/service_test.go, admin_integration_test.go"},
+    {"doc": "docs/admin/demo-script.md:106", "command_or_path": "go test ./internal/http -run TestAdminAudit -count=1", "matches_source": false, "evidence": "grep -rn 'TestAdminAudit' apps/api: no match anywhere; the command selects no test"},
+    {"doc": "docs/admin/audit-viewer.md:94", "command_or_path": "go test ./internal/http -run TestAdminRBACMatrixAndAuditEndpoints", "matches_source": true, "evidence": "apps/api/internal/http/admin_rbac_audit_test.go"},
+    {"doc": "docs/simulasi/README.md:111-118", "command_or_path": "go test ./internal/domain/simulation; -run TestHandleSimulation; pnpm --filter @rantara/contracts generate; web typecheck/build", "matches_source": true, "evidence": "simulation_test.go; scripts exist"},
+    {"doc": "docs/audit-dependensi.md:103-106", "command_or_path": "pnpm audit; govulncheck; pip-audit", "matches_source": true, "evidence": "well-known tools; dirs exist"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:94", "kind": "version", "claim": "Prasyarat Go 1.23+", "matches_source": false, "evidence": "apps/api/go.mod:3 'go 1.25.0' (minimum 1.25; toolchain go1.27.4 at :5); Dockerfile golang:1.27.4-alpine"},
+    {"doc": "README.md:94", "kind": "version", "claim": "Node 22+, pnpm 11+, Python 3.11+", "matches_source": true, "evidence": "package.json engines node>=22, packageManager pnpm@11.7.0; pyproject requires-python >=3.11"},
+    {"doc": "README.md:56", "kind": "other", "claim": "Frontend stack includes MapLibre (also komponen.md:20 'MapLibre GL JS ... Peta vektor')", "matches_source": false, "evidence": "apps/web/package.json:13-22 has no maplibre; no maplibre/leaflet import in apps/web/src; map is custom SVG projection (components/map/volcano-map.tsx, geo-project.ts)"},
+    {"doc": "README.md:57", "kind": "other", "claim": "Backend Go (chi, sqlc, pgx)", "matches_source": false, "evidence": "no sqlc in apps/api (go.mod direct deps chi, websocket, pgx, go-redis, x/crypto, x/sync; grep sqlc: none)"},
+    {"doc": "apps/web/README.md:23", "kind": "structure", "claim": "src/hooks/ hook data (useActions, useRantai, ...)", "matches_source": false, "evidence": "apps/web/src contains only app, components, lib; ls apps/web/src/hooks: no such directory"},
+    {"doc": "README.md:67-84", "kind": "structure", "claim": "repo map apps/web, api, ml, packages/contracts, ui, config, db/migrations, db/seeds, deploy, second_brain, docs, tester, .agents", "matches_source": true, "evidence": "all exist"},
+    {"doc": "apps/api/README.md:15-23", "kind": "structure", "claim": "cmd/api, internal/config, http, auth, crypto, magma, store, domain, realtime", "matches_source": true, "evidence": "ls apps/api/internal"},
+    {"doc": "docs/atribusi.md:66", "kind": "count", "claim": "Ekspor memuat atribusi: tests TestBuildGeoJSONValidAndAttributed, TestBuildExposureCSVSanitizesFormulasAndIncludesAttribution 'Lulus (go test)'", "matches_source": false, "evidence": "no such test functions; actual names domain/export/rantai_test.go:14 TestExportGeoJSONContainsValidFeaturesAndAttribution, :66 TestExportCSVIncludesAttributionDisclaimerAndSanitizesFormula"},
+    {"doc": "Dokumentasi_Aplikasi_RANTARA.docx para 48-74, 287-289", "kind": "platform", "claim": "API on 127.0.0.1:8085, web on 127.0.0.1:3010, three systemd services on a VPS", "matches_source": false, "evidence": "README.md:61 and SPEC.md:108 'Deploy: Docker Compose + Caddy'; deploy/README.md:9-11 web:3000, api:8080; config.go:63 HTTP_ADDR default :8080; apps/web/package.json:6,8 -p 3000; no systemd unit in the source"},
+    {"doc": "deploy/README.md:9-11,28", "kind": "port", "claim": "web:3000, api:8080, ml:8090; local Postgres 55432, Redis 56379", "matches_source": true, "evidence": "Caddyfile, docker-compose.dev.yml:19,23, config.go:63"},
+    {"doc": "apps/ml/README.md:32-33", "kind": "endpoint", "claim": "GET /healthz, POST /extract", "matches_source": true, "evidence": "apps/ml/app/main.py:16,21"},
+    {"doc": "docs/simulasi/README.md:22-26", "kind": "endpoint", "claim": "GET /v1/simulations/inventory|allocation|comparison|drill", "matches_source": true, "evidence": "router.go:142-145"},
+    {"doc": "docs/admin/audit-viewer.md:5", "kind": "endpoint", "claim": "GET /v1/admin/audit", "matches_source": true, "evidence": "router.go:173"},
+    {"doc": "apps/web/src/app/aksi/README.md:5-6", "kind": "endpoint", "claim": "POST /v1/actions/from-report, POST /v1/actions/{id}/evidence, GET /v1/actions/export", "matches_source": true, "evidence": "router.go:124,126,128"},
+    {"doc": "apps/web/src/app/aksi/README.md:10", "kind": "count", "claim": "Katalog 25 template aksi", "matches_source": true, "evidence": "db/seeds/0001_demo.sql:355 INSERT INTO action_template: 25 rows"},
+    {"doc": "deploy/README.md:43", "kind": "count", "claim": "Migrasi 0001-0008", "matches_source": true, "evidence": "db/migrations 0001..0008"},
+    {"doc": "docs/komponen.md:40-41", "kind": "version", "claim": "PostGIS 3.4, Redis 7, PostgreSQL 16", "matches_source": true, "evidence": "docker-compose.yml:5 postgis/postgis:16-3.4, :22 redis:7-alpine"},
+    {"doc": "docs/audit-dependensi.md:71-72", "kind": "version", "claim": "go.mod toolchain go1.27.4, Dockerfile golang:1.27.4-alpine", "matches_source": true, "evidence": "go.mod:5, apps/api/Dockerfile:2"},
+    {"doc": "README.md:23", "kind": "status", "claim": "Tahap: implementasi Sprint 1 (fondasi)", "matches_source": false, "evidence": "Sprint 2-4 features are implemented (router.go:141-145 rantai export and simulations; aksi workflow router.go:122-129); supporting note only"},
+    {"doc": "docs/panduan-demo.md:32 vs docs/admin/demo-script.md:22-26", "kind": "other", "claim": "'Kata sandi demo hanya di deploy/.env di server, tidak pernah di repo' vs a password column in demo-script.md", "matches_source": false, "evidence": "two team docs contradict (supporting note only; values not copied)"}
+  ],
+  "unfinished": [
+    {"doc": "docs/panduan-demo.md:63", "kind": "broken-link", "text": "Ganti ke rekaman demo (`docs/demo/`) — docs/demo does not exist (ls: no such directory)"},
+    {"doc": "docs/panduan-demo.md:66", "kind": "broken-link", "text": "tunjuk screenshot di `docs/demo/` — missing"},
+    {"doc": "Dokumentasi_Aplikasi_RANTARA.docx para 98", "kind": "placeholder", "text": "'Versi perlu diisi dari go.mod, package.json, dan requirements.txt' — stands in for D6 versions, counted under D6 only"}
+  ],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-17 name RANTARA, problem (official status -> impact chain/action), features Rantai/Aksi/Simulasi; SPEC.md:14-28; docx para 5-33"},
+    "D2": {"result": "no", "evidence": "README.md:94-111 prerequisites Node/pnpm/Go/Python/Docker + pnpm install, docker:up, dev:api/web/ml; apps/ml/README.md:21-26 pip install -e .[dev] + uvicorn; apps/api/README.md:35-37; apps/web/README.md:29"},
+    "D3": {"result": "no", "evidence": "API: only DATABASE_URL required (config.go:64,82); README.md:98 points to deploy/.env.example (lists APP_ENCRYPTION_KEY, MAGMA_*), compose sets DATABASE_URL; host run DATABASE_URL given in deploy/README.md:29-33. Web: all vars have defaults (api.ts:2,5). ML reads no env."},
+    "D4": {"result": "no", "evidence": "README.md:7-14,167-170 (MAGMA status/reports used; backend-only; login max 1x/hour, token stored/reused; cache); apps/api/internal/magma/README.md:3-15 (adapter, endpoint example /v1/gunung-api/tingkat-aktivitas, login, stale cache); docx para 36-43 (app_id/secret_key set in Admin, Redis cache, feeds Rantai/Aksi/Simulasi)"},
+    "D5": {"result": "no", "evidence": "README.md:43-61 diagram web -> Go API -> Postgres/Redis/ML + stack table; SPEC.md:82-108"},
+    "D6": {"result": "yes", "evidence": "docs/komponen.md:10-53 tables have name + licence only (no version, no source column); docx §8 para 97-146 has source+licence but versions left 'perlu diisi' (para 98). 0 of 20 direct runtime deps have all four fields (0%)."},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "yes", "evidence": "docs/admin/demo-script.md:106 'go test ./internal/http -run TestAdminAudit' — no test named TestAdminAudit* anywhere in apps/api (grep). Also deploy/README.md:25 'psql ... -f /tmp/0001_init.sql' inside the postgres container — no mount/copy provides it (docker-compose.yml:11-12, docker-compose.dev.yml:17-23)."},
+    "D9": {"result": "no", "evidence": "docs/audit-dependensi.md:10-14,29,55-60,91: pnpm audit (0 high/critical), govulncheck ('No vulnerabilities found'), pip-audit ('No known vulnerabilities found')"},
+    "D10": {"result": "yes", "evidence": "README.md:94 'Go 1.23+' vs apps/api/go.mod:3 'go 1.25.0'; README.md:56 + komponen.md:20 MapLibre vs apps/web/package.json:13-22 (no maplibre, custom SVG map); README.md:57 'sqlc' not used; apps/web/README.md:23 'src/hooks/' does not exist; docs/atribusi.md:66 cites test names that do not exist (actual rantai_test.go:14,66); docx para 50,53,73,289 (API 8085, web 3010, systemd VPS) vs README.md:61 Docker Compose + Caddy, config.go:63 :8080, web -p 3000"},
+    "D11": {"result": "yes", "evidence": "docs/panduan-demo.md:63,66 refer to `docs/demo/` (demo recording/screenshots) — directory not in the submitted source"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:45-52 ASCII diagram: Next.js -> Go API -> PostgreSQL+PostGIS / Redis / Python ML with arrows; also deploy/README.md:7-12, docs/simulasi/README.md:30-42"},
+    "Q2": {"result": "yes", "evidence": "packages/contracts/openapi.yaml (3055 lines) named in README.md:74 and packages/contracts/README.md:4; docs/admin/audit-viewer.md:13-26 GET /v1/admin/audit params + example response :55-62; docs/simulasi/README.md:20-26 endpoint table; apps/ml/README.md:29-36"},
+    "Q3": {"result": "yes", "evidence": "deploy/README.md:35-54 production: cp .env.example, which vars to fill (APP_ENCRYPTION_KEY, POSTGRES_PASSWORD, DOMAIN, MAGMA), pnpm docker:up (compose + Caddy), migrations/seeds loop; topology :6-12"},
+    "Q4": {"result": "yes", "evidence": "docs/admin/demo-script.md:32-89 step-by-step flows for config dry-run, publish, RBAC, integration test; apps/web/src/app/aksi/README.md:12-17 action flow; docx para 79-93 user flow per role"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure maps README.md:67-85, apps/api/README.md:13-24; developer notes apps/api/README.md:26-31 (conventions) and :38-39 (go test/vet), packages/contracts/README.md:6-12 (how to add an endpoint)"},
+    "Q7": {"result": "yes", "evidence": "docs/simulasi/README.md:94-106 'Batasan yang Diketahui': no capacity redistribution, Dijkstra O(V^2) only for one regency, RBAC self-lockout risk, etc."}
+  },
+  "unlisted": [
+    "Demo login in docs: docs/admin/demo-script.md:22-26 (password column) — demo login in docs, values not copied",
+    "Demo login in docs: 65_drive/Dokumentasi_Aplikasi_RANTARA.docx §9.2 (para 154-191) lists production account passwords — demo login in docs, values not copied",
+    "docs/admin/demo-script.md:25 operator email domain differs from seed (db/seeds/0001_demo.sql:196) — typo-level",
+    "Docx §8 refers to requirements.txt; ML uses pyproject.toml"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO", "UNLISTED"],
+  "notes": [
+    "SPEC.md, docs/ideas, docs/superpowers and second_brain treated as plan/phase-record docs (not checked for D10/D11).",
+    "The docx sits in the submitted Drive folder next to the zip; counted as submitted documentation.",
+    "Implementasi facts used only as a map of parts."
+  ]
+}

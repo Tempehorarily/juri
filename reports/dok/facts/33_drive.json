@@ -1,0 +1,123 @@
+{
+  "team": "jozzzjizzz",
+  "folder": "33_drive",
+  "row_original": 33,
+  "live_row": 32,
+  "commit": "3bedfc0 2026-12-13 18:19:55 +0700 (Drive zip source-code.zip with .git)",
+  "base": "33_drive/JOZZZJIZZZ_EvakuAksi_extracted/JOZZZJIZZZ_EvakuAksi/source-code_extracted/evakuaksi (paths below relative to this unless prefixed drive:)",
+  "parts": [
+    {"path": "backend", "stack": "Node 22 / Express 5 / TypeScript / node:sqlite", "role": "backend", "runtime": true},
+    {"path": "frontend", "stack": "React 19 / Vite 7 / TypeScript / Tailwind 4 PWA", "role": "frontend", "runtime": true},
+    {"path": "packages/contracts", "stack": "TypeScript types (workspace)", "role": "other", "runtime": false},
+    {"path": "infra", "stack": "nginx + systemd + Cloudflare Tunnel configs", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 149},
+    {"path": "frontend/README.md", "kind": "readme", "lines_or_pages": 5},
+    {"path": "packages/contracts/API.md", "kind": "md", "lines_or_pages": 100},
+    {"path": "docs/submission.md", "kind": "md", "lines_or_pages": 43},
+    {"path": "docs/architecture.md", "kind": "md", "lines_or_pages": 60},
+    {"path": "docs/demo-script.md", "kind": "md", "lines_or_pages": 17},
+    {"path": "docs/security-privacy.md", "kind": "md", "lines_or_pages": 30},
+    {"path": "docs/final-acceptance.md", "kind": "md", "lines_or_pages": 28},
+    {"path": "docs/ai-disclosure.md", "kind": "md", "lines_or_pages": 35},
+    {"path": "docs/third-party-components.md", "kind": "md", "lines_or_pages": 98},
+    {"path": "docs/infrastructure.md", "kind": "md", "lines_or_pages": 38},
+    {"path": "docs/backend-integration.md", "kind": "md", "lines_or_pages": 224},
+    {"path": "docs/frontend-integration.md", "kind": "md", "lines_or_pages": 364},
+    {"path": "docs/frontend-deployment.md", "kind": "md", "lines_or_pages": 264},
+    {"path": "docs/integration-readiness.md", "kind": "md", "lines_or_pages": 181},
+    {"path": "docs/magma-credential-recovery.md", "kind": "md", "lines_or_pages": 166},
+    {"path": "docs/evidence/npm-components.csv", "kind": "other", "lines_or_pages": 397},
+    {"path": "docs/evidence/npm-audit-production.json, npm-audit-full.json, *-scan-summary.json, license-review.json, *.txt", "kind": "other", "lines_or_pages": 0},
+    {"path": "backend/.env.example", "kind": "other", "lines_or_pages": 6},
+    {"path": "drive:README.txt (Drive folder, beside source-code.zip)", "kind": "txt", "lines_or_pages": 8}
+  ],
+  "doc_status_notes": "README.md:145 says earlier engineering docs are historical records. backend-integration.md:3-7 (Status: Backend MVP frozen, Verified 2026-12-11, baseline e366f73), frontend-integration.md:1-7 (Foundation handoff guide, baseline 4af84e6), frontend-deployment.md:3-10 (Release status: Foundation preview, not the final integrated application, source d06d53b), integration-readiness.md:267-271 (Verification date 2026-12-12, foundation readiness, final acceptance pending), infrastructure.md:1-3 (Infrastructure baseline, Date 2026-12-11), magma-credential-recovery.md:3-6 (Checkpoint CP-07, baseline 00c1c01) are self-labelled phase records -> counted for D1-D6/practices, not checked for D10/D11. packages/contracts/API.md:3-4 'Status: Proposed baseline from Notion' = pre-build plan -> not checked for D10/D11.",
+  "outside_links": [
+    {"file": "README.md", "line": 11, "target_kind": "web"},
+    {"file": "README.md", "line": 133, "target_kind": "web"},
+    {"file": "docs/architecture.md", "line": 31, "target_kind": "web"},
+    {"file": "docs/final-acceptance.md", "line": 22, "target_kind": "web"},
+    {"file": "packages/contracts/API.md", "line": 322, "target_kind": "notion"},
+    {"file": "docs/third-party-components.md", "line": 15, "target_kind": "web"},
+    {"file": "drive:README.txt", "line": 7, "target_kind": "other"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["NODE_ENV (default development)", "HOST (default 127.0.0.1)", "PORT (default 3201)", "FIXTURE_REVISION (default v1)", "MAGMA_MODE (default disabled)"], "template": "backend/.env.example (all 5 names); README.md:102 names them; live mode also reads token file $HOME/runtime/evakuaksi/secrets/magma-token.json (docs/magma-credential-recovery.md:20-27)"},
+    {"part": "frontend", "names": [], "template": "only Vite built-ins import.meta.env.PROD/DEV/MODE (register.ts:86, RuntimeNotice.tsx:11-13); modes documented README.md:108, frontend-integration.md:50-95"},
+    {"part": "scripts (operator tooling, not runtime)", "names": ["MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_BASE_URL", "WSL_DISTRO_NAME"], "template": "not documented by name (UNLISTED)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/src/magma/upstream-client.ts:14-15 BASE https://vsi.esdm.go.id/data", "upstream-client.ts:334 /api/public/geohazard/my-location, :345 /api/v2/volcano/list, :358 /api/v2/volcano/var/", "scripts/magma-login.mjs:68 /api/login/stakeholder"]},
+  "direct_runtime_deps": {"count": 12, "manifests": ["backend/package.json dependencies: @evakuaksi/contracts (own workspace), express, helmet, zod", "frontend/package.json dependencies: @evakuaksi/contracts, clsx, leaflet, lucide-react, react, react-dom, react-router, tailwind-merge, tailwindcss", "unique: 11 third-party + 1 own workspace package"]},
+  "component_list": {"path": "docs/evidence/npm-components.csv (linked README.md:43, docs/third-party-components.md:3) + docs/third-party-components.md:7-21 (non-npm)", "entries_complete": 11, "coverage_pct": 92, "fields_present": ["name", "version", "source (registry.npmjs.org tarball URL)", "license"], "note": "11/11 third-party direct runtime deps present with all four fields (csv lines 188,235,265,286,303,339,340,342,369,370,397); only own workspace @evakuaksi/contracts missing -> 11/12 = 92% (100% of third-party)"},
+  "documented_commands": [
+    {"doc": "README.md:92-94", "command_or_path": "nvm use; npm ci; npm run build --workspace=@evakuaksi/backend", "matches_source": true, "evidence": ".nvmrc 22.24.0; package-lock.json; backend/package.json scripts.build"},
+    {"doc": "README.md:102", "command_or_path": "NODE_ENV/MAGMA_MODE/FIXTURE_REVISION/HOST/PORT npm run start --workspace=@evakuaksi/backend", "matches_source": true, "evidence": "backend/package.json scripts.start; env names in backend/src/config/env.ts:4-28"},
+    {"doc": "README.md:108", "command_or_path": "npm run dev:fixture --workspace=@evakuaksi/frontend", "matches_source": true, "evidence": "frontend/package.json scripts.dev:fixture"},
+    {"doc": "README.md:118-120", "command_or_path": "npm run verify (frontend), npm run test (backend)", "matches_source": true, "evidence": "frontend scripts.verify, backend scripts.test"},
+    {"doc": "README.md:123", "command_or_path": "scripts/qa/verify-workspace.sh; npm run preview --workspace=@evakuaksi/frontend", "matches_source": true, "evidence": "ls scripts/qa/verify-workspace.sh; frontend scripts.preview"},
+    {"doc": "README.md:111", "command_or_path": "backend/.env.example, docs/frontend-deployment.md, docs/backend-integration.md, docs/magma-credential-recovery.md", "matches_source": true, "evidence": "all exist"},
+    {"doc": "docs/backend-integration.md:85-90", "command_or_path": "npm run dev --workspace=@evakuaksi/backend", "matches_source": true, "evidence": "backend scripts.dev"},
+    {"doc": "docs/frontend-integration.md:76-97", "command_or_path": "dev:local, dev:remote, build, preview", "matches_source": true, "evidence": "frontend/package.json scripts"},
+    {"doc": "docs/frontend-integration.md:104-150,190,251", "command_or_path": "src/services/api/, src/services/pwa/, scripts/generate-sw.mjs, src/features/*, src/components/ui|layout, src/services/storage/, src/hooks, src/app, public, tests, frontend/src/services/api/index.ts, frontend/src/services/storage/index.ts", "matches_source": true, "evidence": "ls: all exist; magmaClient.ts:19,57,64 location/volcanoes/activity; localStorageAdapter.ts:26,113 LocalPersistenceError/getPlan"},
+    {"doc": "docs/frontend-deployment.md:50-51,60-69", "command_or_path": "infra/nginx/evakuaksi.runtime.conf, infra/systemd/evakuaksi-nginx.service.d/50-runtime-config.conf, npm audit, node --check frontend/dist/sw.js", "matches_source": true, "evidence": "files exist; dist/sw.js generated by frontend build (scripts/generate-sw.mjs)"},
+    {"doc": "docs/integration-readiness.md:364-374", "command_or_path": "bash scripts/qa/verify-workspace.sh; python3 scripts/release/test_publish_assets.py; python3 scripts/release/test_nginx_assets.py", "matches_source": true, "evidence": "ls scripts/qa, scripts/release"},
+    {"doc": "docs/backend-integration.md:37", "command_or_path": "packages/contracts/index.ts", "matches_source": true, "evidence": "exists"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:86", "kind": "version", "claim": "Node.js 22.24.0, npm 10.9.9", "matches_source": true, "evidence": ".nvmrc 22.24.0; package.json engines >=22 <23, packageManager npm@10.9.9; ci.yml:40,44"},
+    {"doc": "docs/third-party-components.md:9-10", "kind": "version", "claim": "Node 22.24.0, npm 10.9.9", "matches_source": true, "evidence": "same; docs/evidence/runtime-versions.txt"},
+    {"doc": "docs/evidence/npm-components.csv", "kind": "version", "claim": "react 19.3.1, react-router 7.18.7, lucide-react 1.90.0, express 5.3.0, helmet 8.3.1, zod 4.6.7, leaflet 1.9.4, tailwindcss 4.3.5, tailwind-merge 3.7.3, clsx 2.1.1", "matches_source": true, "evidence": "all satisfy frontend/package.json and backend/package.json constraints"},
+    {"doc": "README.md:102,111,123", "kind": "port", "claim": "backend dev 3201, Vite 5183, preview 4183", "matches_source": true, "evidence": "backend/src/config/env.ts:17 default 3201; frontend/vite.config.ts:18 5183, :32 4183"},
+    {"doc": "docs/architecture.md:10,12", "kind": "port", "claim": "Nginx loopback 8280, Express loopback 3200", "matches_source": true, "evidence": "infra/nginx/evakuaksi.conf:43 listen 127.0.0.1:8280, :61 proxy_pass 127.0.0.1:3200; infra/systemd/evakuaksi-backend.service:19 PORT=3200"},
+    {"doc": "docs/architecture.md:24-29", "kind": "endpoint", "claim": "GET /api/health, /api/hazards/location, /api/volcanoes, /api/volcanoes/:code/activity and upstream paths", "matches_source": true, "evidence": "backend/src/app.ts:88; routes/magma.ts:73,102,119; upstream-client.ts:334,345,358"},
+    {"doc": "docs/architecture.md:31", "kind": "other", "claim": "base upstream https://vsi.esdm.go.id/data; stakeholder login server-side", "matches_source": true, "evidence": "upstream-client.ts:14-15; scripts/magma-login.mjs:68 (server-side operator script)"},
+    {"doc": "docs/architecture.md:50", "kind": "other", "claim": "TTL location/activity 300 s, volcano list 3600 s", "matches_source": true, "evidence": "backend/src/magma/envelope.ts:10-14"},
+    {"doc": "README.md:60-70", "kind": "structure", "claim": "frontend, backend, packages/contracts, infra, scripts, docs/evidence", "matches_source": true, "evidence": "ls root"},
+    {"doc": "frontend/README.md:5", "kind": "structure", "claim": "modules dashboard, disasters, preparedness, family-plan, simulation, emergency-card; src/services; scripts/generate-sw.mjs", "matches_source": true, "evidence": "ls frontend/src/features, frontend/src/services, frontend/scripts"},
+    {"doc": "README.md:55; docs/architecture.md:9-12; docs/submission.md:35", "kind": "platform", "claim": "Nginx, systemd, Cloudflare Tunnel", "matches_source": true, "evidence": "infra/nginx/*.conf, infra/systemd/evakuaksi-backend.service, evakuaksi-tunnel.service; all docs agree"},
+    {"doc": "README.md:134-135", "kind": "count", "claim": "Dependency inventory 396 records; 320 notice files", "matches_source": true, "evidence": "npm-components.csv 397 lines incl. header; find docs/evidence/third-party-notices -type f = 320"},
+    {"doc": "README.md:130", "kind": "count", "claim": "Frontend regression 196/196", "matches_source": true, "evidence": "159 static it/test calls in frontend/tests plus 3 it.each tables; plausible, a run count cannot be confirmed statically (not a contradiction)"},
+    {"doc": "docs/final-acceptance.md:9", "kind": "count", "claim": "Backend regression 219/219 (earlier accepted baseline)", "matches_source": true, "evidence": "207 static test() calls in backend/tests (15 files); runner count cannot be confirmed statically; labelled as an earlier baseline result -> UNVERIFIABLE, not counted"},
+    {"doc": "docs/submission.md:39; docs/architecture.md:22-29", "kind": "status", "claim": "dedicated earthquake/ground-movement feeds not part of MVP", "matches_source": true, "evidence": "routes/magma.ts has only the 3 MAGMA routes"},
+    {"doc": "docs/final-acceptance.md:26", "kind": "status", "claim": "react-leaflet removed, native Leaflet", "matches_source": true, "evidence": "frontend/package.json dependencies: leaflet 1.9.4, no react-leaflet"},
+    {"doc": "docs/security-privacy.md:6-7", "kind": "status", "claim": "loopback binding, rate/quota limits, no upload/admin", "matches_source": true, "evidence": "env.ts:10 HOST literal 127.0.0.1; app.ts:112-120 admission control; routes only GET"},
+    {"doc": "docs/frontend-deployment.md:256; integration-readiness.md:402; infrastructure.md:38", "kind": "status", "claim": "emergency card placeholder; production HTTPS pending", "matches_source": false, "evidence": "outdated vs code (emergency-card feature implemented) but these docs are self-labelled phase records (foundation preview / dated baselines; README.md:145 calls earlier engineering docs historical) -> not checked for D10"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:5 name EvakuAksi, :19 problem/solution (bridge official hazard info to family preparedness action), :74-82 feature table; docs/submission.md:5-11 background and solution"},
+    "D2": {"result": "no", "evidence": "README.md:86 Node.js 22.24.0, npm 10.9.9, Git; :92-94 nvm use, npm ci, build backend; :102 backend start command; :108 frontend dev:fixture; :111 production refers to docs/frontend-deployment.md:56-63 (npm ci, verify/build) -> both runtime parts have install + run commands"},
+    "D3": {"result": "no", "evidence": "backend reads only NODE_ENV, HOST, PORT, FIXTURE_REVISION, MAGMA_MODE (backend/src/config/env.ts:4-28), all with defaults, all listed in backend/.env.example and README.md:102; live token file location documented docs/magma-credential-recovery.md:20-27; frontend reads only Vite built-in mode flags"},
+    "D4": {"result": "no", "evidence": "docs/architecture.md:24-31 internal route -> MAGMA upstream path table, server-side stakeholder login, credentials not in frontend; docs/submission.md:21-23 which MAGMA data (location hazard context, volcano list, VAR reports, public WMS) and through backend gateway"},
+    "D5": {"result": "no", "evidence": "README.md:46-56 stack table; docs/architecture.md:7-18 browser -> Cloudflare Tunnel -> Nginx -> Express -> MAGMA API / SQLite, WMS/OSM tiles, localStorage"},
+    "D6": {"result": "no", "evidence": "docs/evidence/npm-components.csv (linked README.md:43) columns package,version,source,license; all 11 third-party direct runtime deps present with all four fields (csv:188,235,265,286,303,339,340,342,369,370,397); 11/12 = 92% incl. own workspace package (100% of third-party) >= 50%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "every command, script and path checked (documented_commands): README scripts exist in backend/frontend package.json; scripts/qa/verify-workspace.sh, scripts/release/test_*.py, infra/nginx/evakuaksi.runtime.conf, infra/systemd/evakuaksi-nginx.service.d/50-runtime-config.conf, frontend/src/services/api/index.ts, storage/index.ts and all frontend-integration.md folders exist; env names match env.ts"},
+    "D9": {"result": "no", "evidence": "docs/security-privacy.md:16-20 Gitleaks and npm audit full/production: 0 vulnerabilities; output attached docs/evidence/npm-audit-production.json (metadata.vulnerabilities total 0)"},
+    "D10": {"result": "no", "evidence": "current docs checked (claims_checked): Node/npm versions, component versions, ports 3201/5183/4183/8280/3200, endpoint table, upstream paths, TTLs, structure maps, hosting platform, inventory counts all match. Outdated status lines (emergency card placeholder, HTTPS pending) only in self-labelled phase-record docs (frontend-deployment.md:5-10, integration-readiness.md:267-271, infrastructure.md:1-3; README.md:145 'Dokumentasi engineering terdahulu merupakan catatan historis'), not checked. Backend 219 test count UNVERIFIABLE statically."},
+    "D11": {"result": "no", "evidence": "grep TODO/TBD/coming soon/lorem/[ISI] in README.md, frontend/README.md, docs/*.md: no hit; every relative link in README.md:3,11,29-44 and frontend/README.md:3 resolves (all docs/*.md, packages/contracts/API.md, docs/evidence/, npm-components.csv, third-party-notices/, frontend/public/icons/icon.svg exist)"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "docs/architecture.md:7-18 Mermaid flowchart: Browser PWA -> Cloudflare Tunnel -> Nginx -> Express -> MAGMA API, SQLite, WMS/OSM, LocalStorage, service worker (9 components, arrows); also :35-48 data-flow diagram"},
+    "Q2": {"result": "yes", "evidence": "docs/architecture.md:24-29 GET endpoints with query parameters lat=&lng= and :code; packages/contracts/API.md:232-237 method/path/response type table; docs/backend-integration.md:47-55 status codes"},
+    "Q3": {"result": "yes", "evidence": "docs/frontend-deployment.md:15-27 platform (Cloudflare Tunnel -> Nginx 8280 -> Express 3200), :56-76 build and verification commands, :78-117 release staging/activation, :226-243 rollback; production env in infra/systemd/evakuaksi-backend.service:16-20 (repo snapshots named frontend-deployment.md:49-51)"},
+    "Q4": {"result": "yes", "evidence": "docs/submission.md:13-19 numbered user flow over 5 features (Informasi lookup, Persiapan checklist, Rencana Keluarga, Kartu Darurat/Simulasi, Beranda)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "README.md:58-70 project structure map with role per folder; developer note README.md:113-123 how to run tests (build, verify, test, scripts/qa/verify-workspace.sh); also docs/frontend-integration.md:99-150 folder ownership"},
+    "Q7": {"result": "yes", "evidence": "docs/submission.md:37-39 Batasan MVP (no prediction, no account/cloud sync, offline needs cached shell, local data not encrypted); README.md:115 stop the fixture server before regression because tests use ports 3201/3202; docs/integration-readiness.md:419-428 operational limitations"}
+  },
+  "unlisted": [
+    "Live-mode token acquisition: scripts/magma-login.mjs:40-42 reads MAGMA_APP_ID, MAGMA_SECRET_KEY, MAGMA_BASE_URL; no doc names these variables or the command to create magma-token.json (docs/magma-credential-recovery.md:95-97 says acquisition is a separately reviewed operator sequence). Operator tooling, not a runtime part, so not D3.",
+    "README.md:89 clone URL github.com/AsterisXxX/evakuaksi may need access (README.md:97); source submitted as zip.",
+    "Several engineering docs linked as current guides from README (Deployment Guide -> docs/frontend-deployment.md, README.md:111) are foundation-phase records with outdated status (emergency card placeholder frontend-deployment.md:256); treated as phase records per README.md:145.",
+    "docs/security-privacy.md:22 and final-acceptance.md:28 say 27 reachable commits; repo now has 30 (git rev-list, drive:reachable-commit-count.txt = 30) after later doc commits; time-scoped statement."
+  ],
+  "flags": ["DOC-OUTSIDE-REPO"],
+  "notes": [
+    "Drive folder also has README.txt, SHA256SUMS.txt, gitleaks logs and reachable-commit-count.txt beside source-code.zip.",
+    "No PROMPT-INJECTION text found.",
+    "Score 10 is an extreme: hand-check the phase-record treatment of frontend-deployment.md / integration-readiness.md / infrastructure.md (if any is ruled a current guide, D10 fires on outdated status lines and the score becomes 9)."
+  ]
+}

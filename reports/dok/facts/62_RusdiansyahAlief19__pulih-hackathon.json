@@ -1,0 +1,510 @@
+{
+ "team": "innamal a'malu binniyati",
+ "folder": "62_RusdiansyahAlief19__pulih-hackathon",
+ "row_original": 62,
+ "live_row": 61,
+ "commit": "c8655ad 2026-12-13 19:58:27 +0700",
+ "parts": [
+  {
+   "path": "app/ (FastAPI + Jinja2 templates + static JS, worker app/worker.py)",
+   "stack": "python (FastAPI, SQLAlchemy), vanilla JS",
+   "role": "fullstack",
+   "runtime": true
+  }
+ ],
+ "doc_files": [
+  {
+   "path": "README.md",
+   "kind": "readme",
+   "lines_or_pages": 369
+  },
+  {
+   "path": "SECURITY.md",
+   "kind": "md",
+   "lines_or_pages": 30
+  },
+  {
+   "path": "docs/KEAMANAN.md",
+   "kind": "md",
+   "lines_or_pages": 113
+  },
+  {
+   "path": "docs/DEPLOY_MINIPC.md",
+   "kind": "md",
+   "lines_or_pages": 191
+  },
+  {
+   "path": "docs/UJI_LAPANGAN.md",
+   "kind": "md",
+   "lines_or_pages": 92
+  },
+  {
+   "path": "docs/KOMPONEN_LISENSI.md",
+   "kind": "md",
+   "lines_or_pages": 15
+  },
+  {
+   "path": "docs/pip-audit.txt",
+   "kind": "txt",
+   "lines_or_pages": 4
+  },
+  {
+   "path": "docs/AI_USAGE.md",
+   "kind": "md",
+   "lines_or_pages": 22
+  },
+  {
+   "path": ".env.example",
+   "kind": "other",
+   "lines_or_pages": 70
+  },
+  {
+   "path": ".github/pull_request_template.md",
+   "kind": "md",
+   "lines_or_pages": 15
+  }
+ ],
+ "outside_links": [
+  {
+   "file": "README.md",
+   "line": 103,
+   "target_kind": "web"
+  },
+  {
+   "file": "README.md",
+   "line": 204,
+   "target_kind": "web"
+  },
+  {
+   "file": "README.md",
+   "line": 230,
+   "target_kind": "web"
+  },
+  {
+   "file": "README.md",
+   "line": 231,
+   "target_kind": "web"
+  },
+  {
+   "file": "docs/UJI_LAPANGAN.md",
+   "line": 204,
+   "target_kind": "web"
+  },
+  {
+   "file": "docs/UJI_LAPANGAN.md",
+   "line": 269,
+   "target_kind": "web"
+  },
+  {
+   "file": "docs/KOMPONEN_LISENSI.md",
+   "line": 15,
+   "target_kind": "web"
+  }
+ ],
+ "env_vars_used": {
+  "per_part": [
+   {
+    "part": "app",
+    "names": [
+     "MAGMA_MODE",
+     "MAGMA_BASE_URL",
+     "MAGMA_APP_ID",
+     "MAGMA_SECRET_KEY",
+     "FERNET_KEY",
+     "POLL_SECONDS",
+     "STALE_SECONDS",
+     "SECRET_KEY",
+     "SESSION_HTTPS_ONLY",
+     "DATABASE_URL",
+     "ADMIN_EMAIL",
+     "ADMIN_PASSWORD",
+     "SMS_WEBHOOK_TOKEN",
+     "SMSGATE_URL",
+     "SMSGATE_USER",
+     "SMSGATE_PASSWORD",
+     "SMS_PER_MENIT",
+     "NTFY_URL",
+     "ABSEN_MENIT",
+     "TUGAS_MENIT",
+     "WORKER_EMBEDDED",
+     "SEED_DEMO",
+     "DESA_SLUG",
+     "DESA_NAMA",
+     "DESA_KODE_GUNUNG",
+     "DESA_ZONA_WAKTU",
+     "KRB_WMS_LAYER",
+     "PUBLIC_BASE_URL",
+     "LOKASI_PUBLIK_LIVE",
+     "RENDER_EXTERNAL_URL"
+    ],
+    "template": ".env.example (all names except RENDER_EXTERNAL_URL, which has a default and is set by Render); app/config.py:13-74 all fields have defaults; production-required set app/config.py:96-104 is named in docs/DEPLOY_MINIPC.md:81-83"
+   }
+  ]
+ },
+ "magma_used_in_code": {
+  "found": true,
+  "evidence": [
+   "app/magma/client.py:42-49 TTL per MAGMA data kind",
+   "app/config.py:19 magma_base_url https://vsi.esdm.go.id/data",
+   "app/magma/client.py:220 GET /api/v2/volcano/list/status-date"
+  ]
+ },
+ "direct_runtime_deps": {
+  "count": 15,
+  "manifests": [
+   "requirements.txt:1-14 (14 deps)",
+   "requirements-postgres.txt:2 psycopg[binary] (1)"
+  ]
+ },
+ "component_list": {
+  "path": "README.md:335-364 (+ docs/KOMPONEN_LISENSI.md:6-13 for fonts/UI assets)",
+  "entries_complete": 0,
+  "coverage_pct": 0,
+  "fields_present": [
+   "name",
+   "version",
+   "licence"
+  ],
+  "note": "README table columns are Komponen | Versi | Lisensi (README.md:337); no source column (registry or URL) for any Python dependency. KOMPONEN_LISENSI names a source only for the Inter/Sora fonts (Google Fonts), not manifest deps."
+ },
+ "documented_commands": [
+  {
+   "doc": "README.md:98",
+   "command_or_path": "jalankan.bat",
+   "matches_source": true,
+   "evidence": "ls: jalankan.bat exists"
+  },
+  {
+   "doc": "README.md:99",
+   "command_or_path": "./jalankan.sh",
+   "matches_source": true,
+   "evidence": "ls: jalankan.sh exists (venv, pip install -r requirements.txt, scripts/siapkan_env.py, uvicorn app.main:app)"
+  },
+  {
+   "doc": "README.md:116",
+   "command_or_path": "pip install -r requirements-dev.txt",
+   "matches_source": true,
+   "evidence": "requirements-dev.txt exists"
+  },
+  {
+   "doc": "README.md:117",
+   "command_or_path": "python scripts/siapkan_env.py",
+   "matches_source": true,
+   "evidence": "scripts/siapkan_env.py exists, reads .env.example"
+  },
+  {
+   "doc": "README.md:118",
+   "command_or_path": "uvicorn app.main:app --reload",
+   "matches_source": true,
+   "evidence": "app/main.py exists"
+  },
+  {
+   "doc": "README.md:121",
+   "command_or_path": "WORKER_EMBEDDED=true (bawaan .env.example); docker compose up -d",
+   "matches_source": true,
+   "evidence": ".env.example WORKER_EMBEDDED=true; docker-compose.yml services web, worker, db, caddy"
+  },
+  {
+   "doc": "README.md:180",
+   "command_or_path": "POST localhost:8000/sms/masuk, header X-Sigap-Token, SMS_WEBHOOK_TOKEN",
+   "matches_source": true,
+   "evidence": "app/web/sms_masuk.py:39 @router.post(\"/sms/masuk\"); config.py:39 sms_webhook_token"
+  },
+  {
+   "doc": "README.md:208",
+   "command_or_path": "SMSGATE_URL, SMSGATE_USER, SMSGATE_PASSWORD, SMS_PER_MENIT",
+   "matches_source": true,
+   "evidence": "app/config.py:41-46"
+  },
+  {
+   "doc": "README.md:239-241",
+   "command_or_path": "MAGMA_MODE, app/magma/fixtures/, MAGMA_APP_ID, MAGMA_SECRET_KEY, FERNET_KEY, MAGMA_BASE_URL",
+   "matches_source": true,
+   "evidence": "app/config.py:18-24; app/magma/fixtures/*.json present"
+  },
+  {
+   "doc": "README.md:250",
+   "command_or_path": "cek_magma.bat / python scripts/cek_magma.py",
+   "matches_source": true,
+   "evidence": "both files exist"
+  },
+  {
+   "doc": "README.md:155",
+   "command_or_path": "KRB_WMS_LAYER",
+   "matches_source": true,
+   "evidence": "app/config.py:65"
+  },
+  {
+   "doc": "README.md:279",
+   "command_or_path": "python -m app.worker",
+   "matches_source": true,
+   "evidence": "app/worker.py:128 if __name__ == \"__main__\""
+  },
+  {
+   "doc": "README.md:311",
+   "command_or_path": "pytest -q",
+   "matches_source": true,
+   "evidence": "tests/ with 7 test files; pyproject.toml testpaths"
+  },
+  {
+   "doc": "docs/DEPLOY_MINIPC.md:50",
+   "command_or_path": "docker-compose.prod.yml, db-init/10-create-app-role.sh",
+   "matches_source": true,
+   "evidence": "both exist"
+  },
+  {
+   "doc": "docs/DEPLOY_MINIPC.md:110-157",
+   "command_or_path": "podman compose -f docker-compose.yml -f docker-compose.prod.yml -f docker-compose.quick.yml; services cloudflared, db, web, worker",
+   "matches_source": true,
+   "evidence": "files exist; services: web/worker/db in docker-compose.yml, cloudflared in docker-compose.quick.yml:7"
+  },
+  {
+   "doc": "docs/DEPLOY_MINIPC.md:145",
+   "command_or_path": "scripts/cek_magma.py KODE_GUNUNG",
+   "matches_source": true,
+   "evidence": "scripts/cek_magma.py:98 reads sys.argv[1]"
+  },
+  {
+   "doc": "docs/DEPLOY_MINIPC.md:172",
+   "command_or_path": "deploy/pulih-prod.service",
+   "matches_source": true,
+   "evidence": "exists"
+  },
+  {
+   "doc": "docs/DEPLOY_MINIPC.md:185",
+   "command_or_path": "sh scripts/backup_db.sh; CONTAINER_RUNTIME",
+   "matches_source": true,
+   "evidence": "scripts/backup_db.sh:9 CONTAINER_RUNTIME"
+  },
+  {
+   "doc": "docs/UJI_LAPANGAN.md:239",
+   "command_or_path": "scripts\\nomor_uji.py <nomor>",
+   "matches_source": true,
+   "evidence": "scripts/nomor_uji.py:54 main(sys.argv[1:])"
+  }
+ ],
+ "claims_checked": [
+  {
+   "doc": "README.md:6,103",
+   "kind": "version",
+   "claim": "Python 3.10+",
+   "matches_source": true,
+   "evidence": "pyproject.toml requires-python >=3.10; jalankan.sh:6; Dockerfile python:3.12-slim satisfies"
+  },
+  {
+   "doc": "README.md:339-352",
+   "kind": "version",
+   "claim": "component versions FastAPI 0.162.5 ... tzdata 2026.6, psycopg 3.3.10",
+   "matches_source": true,
+   "evidence": "requirements.txt:1-14 and requirements-postgres.txt:2 pin the same versions"
+  },
+  {
+   "doc": "README.md:353-359",
+   "kind": "version",
+   "claim": "Leaflet 1.9.4, Chart.js 4.6.3, Bootstrap 5.3.9",
+   "matches_source": true,
+   "evidence": "headers of app/static/vendor/leaflet/leaflet.js, chartjs/chart.umd.min.js, bootstrap/bootstrap.min.css"
+  },
+  {
+   "doc": "README.md:361-362",
+   "kind": "version",
+   "claim": "PostgreSQL 16, Caddy 2",
+   "matches_source": true,
+   "evidence": "docker-compose.yml:74 postgres:16, :83 caddy:2"
+  },
+  {
+   "doc": "README.md:102,106",
+   "kind": "port",
+   "claim": "localhost:8000",
+   "matches_source": true,
+   "evidence": "jalankan.sh:12 --port 8000; Dockerfile:10"
+  },
+  {
+   "doc": "README.md:124-138",
+   "kind": "endpoint",
+   "claim": "own page routes /d/{slug}, /rumah, /cetak, /layar, /g/{kode}/perubahan, /admin/login, /admin/desa/{slug}/pengumuman, /perubahan, /dashboard, /data, /toa/{token}, /pantau/{token}",
+   "matches_source": true,
+   "evidence": "app/web/publik.py:52,70,75,93,173,229,250; admin_pulih.py:35,145; admin_aktivasi.py:69; admin_setup.py:19; admin.py:25,80"
+  },
+  {
+   "doc": "README.md:143",
+   "kind": "endpoint",
+   "claim": "/admin/desa/<slug>/api/dasbor and /api/nasional",
+   "matches_source": true,
+   "evidence": "app/web/pusat_kendali.py:23,37"
+  },
+  {
+   "doc": "README.md:272-291",
+   "kind": "structure",
+   "claim": "structure map files",
+   "matches_source": true,
+   "evidence": "ls app/: aktivasi.py aturan.py worker.py notifier.py pesan.py dasbor.py sms.py kabar.py perubahan.py pengumuman.py pasca.py magma/client.py; app/static: sw.js pulih.js kartu-rumah.js pusat-kendali.js; app/web/"
+  },
+  {
+   "doc": "README.md:262-267",
+   "kind": "other",
+   "claim": "cache intervals volcano/list 60 s, ven 5 min, var 15 min, press 30 min",
+   "matches_source": true,
+   "evidence": "app/magma/client.py:42-49 TTL volcano_list 60, ven 300, var 900, press 1800"
+  },
+  {
+   "doc": "README.md:306",
+   "kind": "other",
+   "claim": "5 login attempts per 15 min",
+   "matches_source": true,
+   "evidence": "app/keamanan.py:13-14 BATAS_PERCOBAAN=5, JENDELA_DETIK=15*60"
+  },
+  {
+   "doc": "README.md:307",
+   "kind": "other",
+   "claim": "toa/pantau tokens random 128 bit",
+   "matches_source": true,
+   "evidence": "app/models.py:21 secrets.token_urlsafe(16)"
+  },
+  {
+   "doc": "README.md:205",
+   "kind": "other",
+   "claim": "dry mode logs SMS to table pesan",
+   "matches_source": true,
+   "evidence": "app/models.py:173 __tablename__ = \"pesan\""
+  },
+  {
+   "doc": "README.md:331",
+   "kind": "status",
+   "claim": "create_all still used (Alembic not yet)",
+   "matches_source": true,
+   "evidence": "app/db.py:28 Base.metadata.create_all"
+  },
+  {
+   "doc": "docs/KEAMANAN.md:65-72; SECURITY.md:12-18",
+   "kind": "other",
+   "claim": "Security gate runs gitleaks, pip-audit, bandit, CodeQL, weekly Monday",
+   "matches_source": true,
+   "evidence": ".github/workflows/security.yml:8,15,25,36,47"
+  },
+  {
+   "doc": "docs/KEAMANAN.md:74-83",
+   "kind": "count",
+   "claim": "listed security tests in tests/test_keamanan.py",
+   "matches_source": true,
+   "evidence": "tests/test_keamanan.py:54-175 has matching tests"
+  },
+  {
+   "doc": "docs/KEAMANAN.md:9, README.md:94, docs/DEPLOY_MINIPC.md",
+   "kind": "platform",
+   "claim": "deploy via Docker/Podman Compose + Cloudflare Tunnel on mini PC",
+   "matches_source": true,
+   "evidence": "deploy/pulih-prod.service uses podman compose + docker-compose.quick.yml (cloudflared). render.yaml also exists but no doc names another platform as the deploy"
+  },
+  {
+   "doc": "docs/KEAMANAN.md:59",
+   "kind": "other",
+   "claim": "status cache 5 min",
+   "matches_source": true,
+   "evidence": "app/magma/client.py:45 status_date 300 (volcano_list 60) - ambiguous wording, not counted"
+  },
+  {
+   "doc": "README.md:324 vs docs/UJI_LAPANGAN.md:273",
+   "kind": "status",
+   "claim": "README lists as NOT done '[ ] Cocokkan status dan teks rekomendasi di Halaman Posko dengan magma.esdm.go.id sebelum merekam video'; UJI_LAPANGAN records the same check on /d/desa-contoh ('Status sama dengan MAGMA, rekomendasi utuh') as 'Lolos 13/12/2026 10.02 WIB'",
+   "matches_source": false,
+   "evidence": "two team docs contradict each other on the same check's status"
+  },
+  {
+   "doc": "README.md:330 vs docs/KEAMANAN.md:69",
+   "kind": "status",
+   "claim": "README '[ ] gitleaks sebelum repo dikumpulkan' (not done) vs KEAMANAN gitleaks whole history result 'Tidak ada rahasia'",
+   "matches_source": true,
+   "evidence": "README item can be read as a re-run before submission; not counted"
+  }
+ ],
+ "unfinished": [],
+ "mistakes_checked": {
+  "D1": {
+   "result": "no",
+   "evidence": "README.md:3-4 name PULIH; :14-18 problem (info reaching evacuees when internet is down, hoaxes); :19-39 main features"
+  },
+  "D2": {
+   "result": "no",
+   "evidence": "README.md:96-103 jalankan.bat/jalankan.sh + Python 3.10+; README.md:112-122 venv, pip install -r requirements-dev.txt, siapkan_env.py, uvicorn app.main:app, docker compose up -d"
+  },
+  "D3": {
+   "result": "no",
+   "evidence": "all Settings fields have defaults (app/config.py:18-74); .env.example lists every name; README.md:121,295 point to .env.example; production-required vars (app/config.py:96-104) named in docs/DEPLOY_MINIPC.md:81-83"
+  },
+  "D4": {
+   "result": "no",
+   "evidence": "README.md:237-270 modes, token/login flow (1x per hour, token stored encrypted), endpoint table; README.md:144 browser never calls MAGMA; docs/KEAMANAN.md:11"
+  },
+  "D5": {
+   "result": "no",
+   "evidence": "README.md:87-94 stack table by layer; README.md:142-144 browser -> own API -> cached MAGMA; docs/KEAMANAN.md:8-13 architecture"
+  },
+  "D6": {
+   "result": "yes",
+   "evidence": "README.md:337 component table columns Komponen | Versi | Lisensi, no source column; 0 of 15 direct runtime deps (requirements.txt:1-14, requirements-postgres.txt:2) have all four fields (0%). docs/KOMPONEN_LISENSI.md:6-13 covers only fonts/UI assets"
+  },
+  "D7": {
+   "result": "HELD",
+   "evidence": "held by Toni 14 Dec 2026"
+  },
+  "D8": {
+   "result": "no",
+   "evidence": "every command, script, file and env var checked exists (see documented_commands: jalankan.*, scripts/*.py/.sh, requirements-dev.txt, compose files, deploy/pulih-prod.service, db-init, app.worker __main__)"
+  },
+  "D9": {
+   "result": "no",
+   "evidence": "docs/pip-audit.txt:1-4 pip-audit result 'No known vulnerabilities found' (13/12/2026); docs/KEAMANAN.md:70"
+  },
+  "D10": {
+   "result": "yes",
+   "evidence": "README.md:324 lists '[ ] Cocokkan status dan teks rekomendasi di Halaman Posko dengan magma.esdm.go.id' as not done (section 'Belum dikerjakan', README.md:318), while docs/UJI_LAPANGAN.md:273 records the same check on /d/desa-contoh (status same as MAGMA, rekomendasi utuh) as 'Lolos 13/12/2026 10.02 WIB'. Two team docs contradict each other on a status. All source-vs-doc checks (versions, ports, routes, structure map, TTLs, platform) matched. Borderline: rests on a stale checklist item."
+  },
+  "D11": {
+   "result": "no",
+   "evidence": "all relative links resolve (README.md:212,315-316,360; SECURITY.md:23; docs/KEAMANAN.md:4,70,112); no placeholder/TODO/TBD text. README.md:318-333 'Belum dikerjakan' is an open-work list of the app (limitations/roadmap), not unfinished doc text; UJI_LAPANGAN 'Belum' cells are test-result status"
+  }
+ },
+ "practices_checked": {
+  "Q1": {
+   "result": "yes",
+   "evidence": "docs/KEAMANAN.md:8-13 ASCII diagram with arrows: Warga -> Cloudflare Tunnel -> PULIH (FastAPI) -> PostgreSQL; SMS -> HP Android SMSGate -> PULIH; PULIH worker -> API MAGMA; Petugas -> Panel"
+  },
+  "Q2": {
+   "result": "no",
+   "evidence": "README.md:124-138 lists own page paths without methods; README.md:143 names /api/dasbor and /api/nasional without method or response; README.md:179-181 curl example for POST /sms/masuk is a demo, not an API reference; no OpenAPI/Swagger mention. Borderline"
+  },
+  "Q3": {
+   "result": "yes",
+   "evidence": "docs/DEPLOY_MINIPC.md:10-191 platform (Fedora mini PC, Podman, Cloudflare Quick Tunnel), production env vars :72-88, commands :109-157, systemd unit :167-176, backup :182-187"
+  },
+  "Q4": {
+   "result": "yes",
+   "evidence": "README.md:163-175 step-by-step demo flow over 6 features (Halaman Posko, rekomendasi berubah/Pantau Perubahan, Kartu Rumah, offline + SMS INFO, Lembar Posko, Pusat Kendali); also README.md:105-107"
+  },
+  "Q5": {
+   "result": "DROPPED",
+   "evidence": "dropped by Toni 14 Dec 2026"
+  },
+  "Q6": {
+   "result": "yes",
+   "evidence": "structure map README.md:272-291 (file -> purpose); developer note README.md:311 'Tes: pytest -q' and docs/DEPLOY_MINIPC.md:56-58"
+  },
+  "Q7": {
+   "result": "yes",
+   "evidence": "docs/UJI_LAPANGAN.md:259-261 troubleshooting: '401 token webhook salah' = Signing Key mismatch or clock skew >5 min; no POST /sms/masuk line = webhook not registered or adb reverse not running. Also known limits README.md:321-323 (ven/filter rejects end_date) and README.md:252-256 (login 1x/hour)"
+  }
+ },
+ "unlisted": [
+  "docs/AI_USAGE.md:7,15 mention design.md and PROGRES-ANCA.md which are not in the repo (log text, not links)",
+  "render.yaml (Render + Neon) deploy config exists but no doc describes it; docs describe the mini PC + Cloudflare Tunnel deploy",
+  "README.md:307 says webhook must carry X-Sigap-Token, README.md:210 and code also accept SMSGate HMAC (simplification)"
+ ],
+ "flags": [
+  "DOC-OUTSIDE-REPO"
+ ],
+ "notes": [
+  "Implementasi facts used only as a map (single fullstack part, deploy via deploy/pulih-prod.service).",
+  "D10 rests on README.md:324 vs docs/UJI_LAPANGAN.md:273 (stale checklist); juror may wish to confirm. Q2 borderline no."
+ ]
+}

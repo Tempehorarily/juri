@@ -1,0 +1,93 @@
+{
+  "team": "MAGMA-GUARD",
+  "folder": "87_etdpremium__team-magma-guard",
+  "row_original": 87,
+  "live_row": 86,
+  "commit": "56ebf9e 2026-12-13 23:05:17 +0700",
+  "parts": [
+    {"path": "apps/server", "stack": "Node 22 + TypeScript, Hono, node:sqlite", "role": "backend", "runtime": true},
+    {"path": "apps/web", "stack": "React 19 + Vite 6 + Leaflet (built and served by the server in production)", "role": "frontend", "runtime": true},
+    {"path": "packages/shared", "stack": "TypeScript library (zod)", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 388},
+    {"path": "DEPLOYMENT.md", "kind": "md", "lines_or_pages": 65},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 49}
+  ],
+  "outside_links": [],
+  "env_vars_used": {"per_part": [
+    {"part": "apps/server (apps/server/src/env.ts:62-97)", "names": ["MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_BASE_URL", "MAGMA_POLL_INTERVAL_SEC", "WA_ACCESS_TOKEN", "WA_PHONE_NUMBER_ID", "WA_ENABLED", "NOTIFY_PROVIDER", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "GROQ_API_KEY", "GROQ_MODEL", "GROQ_MODEL_FAST", "ELEVENLABS_API_KEY", "ELEVENLABS_MODEL", "ELEVENLABS_VOICE_ID", "OSRM_BASE_URL", "PORT", "NODE_ENV", "DATA_SOURCE", "DB_PATH", "SNAPSHOT_DIR", "MAGMA_WMS_LAYERS", "PUBLIC_BASE_URL", "ADMIN_PASSWORD", "SESSION_SECRET", "CORS_ORIGIN"], "template": ".env.example"},
+    {"part": "apps/web", "names": [], "template": "none (no env read; vite.config.ts proxies /api to :3000)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["apps/server/src/env.ts:66 default MAGMA base https://vsi.esdm.go.id/data/api", "apps/server/src/magma/client.ts:143 login/stakeholder", "apps/server/src/magma/client.ts:234 /v2/volcano/list/status-date"]},
+  "direct_runtime_deps": {"count": 7, "manifests": ["package.json (@hono/node-server, leaflet)", "apps/server/package.json (@hono/node-server, hono, zod; @magma-guard/shared is own workspace)", "apps/web/package.json (react, react-dom, react-router-dom; @magma-guard/shared own)", "packages/shared/package.json (zod)"]},
+  "component_list": {"path": "README.md:154-168", "entries_complete": 7, "coverage_pct": 100, "fields_present": ["name", "version", "source (GitHub URL)", "licence"]},
+  "documented_commands": [
+    {"doc": "README.md:114", "command_or_path": "cp .env.example .env", "matches_source": true, "evidence": ".env.example exists at root"},
+    {"doc": "README.md:115,308", "command_or_path": "npm install", "matches_source": true, "evidence": "package.json + package-lock.json exist"},
+    {"doc": "README.md:116,309", "command_or_path": "npm run db:migrate", "matches_source": true, "evidence": "package.json:23; apps/server/src/scripts/migrate.ts exists"},
+    {"doc": "README.md:117,310", "command_or_path": "npm run seed", "matches_source": true, "evidence": "package.json:21; apps/server/src/scripts/seed.ts"},
+    {"doc": "README.md:118,311", "command_or_path": "npm run dev", "matches_source": true, "evidence": "package.json:14"},
+    {"doc": "README.md:120,312", "command_or_path": "npm run build && npm start", "matches_source": true, "evidence": "package.json:18-19"},
+    {"doc": "README.md:313", "command_or_path": "npm run typecheck", "matches_source": true, "evidence": "package.json:24"},
+    {"doc": "README.md:314", "command_or_path": "npm run demo", "matches_source": true, "evidence": "package.json:22; apps/server/package.json demo script; apps/server/src/scripts/demo.ts"},
+    {"doc": "README.md:315", "command_or_path": "(in apps/server) npm run backfill", "matches_source": false, "evidence": "apps/server/package.json scripts are dev, build, typecheck, start, db:migrate, seed, demo only; root package.json has no backfill either; grep 'backfill' finds only the HTTP route apps/server/src/http/app.ts:266, no script file"},
+    {"doc": "DEPLOYMENT.md:13", "command_or_path": "node --env-file=.env apps/server/dist/index.js", "matches_source": true, "evidence": "build output of apps/server (tsc to dist, apps/server/package.json main dist/index.js); generated on build"},
+    {"doc": "DEPLOYMENT.md:29", "command_or_path": "docker compose up -d", "matches_source": true, "evidence": "docker-compose.yml + Dockerfile exist"},
+    {"doc": "README.md:227,229", "command_or_path": "apps/server/src/notify/composer.ts, apps/server/src/notify/tts.ts", "matches_source": true, "evidence": "both files exist"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:97", "kind": "version", "claim": "Node.js 22", "matches_source": true, "evidence": "package.json:32 engines node >=22.5.0; Dockerfile:2 node:22-slim"},
+    {"doc": "README.md:156-168", "kind": "version", "claim": "component versions (hono ^4.13.24, zod ^4.6.7, react ^19.0.0, react-router-dom ^7.1.1, leaflet ^1.9.4, vite ^6.0.7 ...)", "matches_source": true, "evidence": "identical to apps/server/package.json:16-19, apps/web/package.json, package.json:35-36"},
+    {"doc": "README.md:118,123", "kind": "port", "claim": "server :3000, web :5173", "matches_source": true, "evidence": "apps/server/src/env.ts:81 PORT default 3000; apps/web/vite.config.ts port 5173"},
+    {"doc": "DEPLOYMENT.md:12,30", "kind": "port", "claim": "port 3000", "matches_source": true, "evidence": "docker-compose.yml ports 3000:3000; Dockerfile EXPOSE 3000"},
+    {"doc": "README.md:259-278", "kind": "endpoint", "claim": "own API table (15 routes)", "matches_source": true, "evidence": "all present in apps/server/src/http/app.ts:40-629 (health, daftar, masuk, resident, pantau, evakuasi, evakuasi status, admin login/state/simulate/backfill/mode GET+POST/realtime-test/export, sse)"},
+    {"doc": "README.md:268", "kind": "other", "claim": "admin routes require x-admin-token", "matches_source": true, "evidence": "apps/server/src/http/app.ts:215,238,267,284,290,336 read x-admin-token"},
+    {"doc": "README.md:240", "kind": "structure", "claim": "data/magma-replay/ (real MAGMA snapshots 10-11 Dec 2026)", "matches_source": false, "evidence": "no data/ folder in the repo (ls of root); .gitignore line 'data/' excludes it; code expects it (apps/server/src/scripts/demo.ts:36, apps/server/src/engine/poller.ts:37)"},
+    {"doc": "README.md:241", "kind": "structure", "claim": "docs/ (npm audit report)", "matches_source": false, "evidence": "no docs/ folder in the repo (ls of root, find)"},
+    {"doc": "README.md:237-239", "kind": "structure", "claim": "packages/shared, apps/server, apps/web", "matches_source": true, "evidence": "folders exist"},
+    {"doc": "README.md:108,193 / DEPLOYMENT.md:3,26", "kind": "platform", "claim": "Cloudflare Tunnel (or Docker/VPS)", "matches_source": true, "evidence": "consistent across both docs; Dockerfile/docker-compose.yml present; no other deploy config"},
+    {"doc": "README.md:290", "kind": "other", "claim": "DATA_SOURCE default live", "matches_source": true, "evidence": "apps/server/src/env.ts:83"},
+    {"doc": "README.md:292", "kind": "other", "claim": "NOTIFY_PROVIDER default whatsapp", "matches_source": true, "evidence": "apps/server/src/env.ts:71"},
+    {"doc": "README.md:92-93,142", "kind": "other", "claim": "poll >=60 s, throttle >=3.2 s", "matches_source": true, "evidence": "apps/server/src/engine/poller.ts:50,160; apps/server/src/magma/client.ts:117 minIntervalMs = 3200"},
+    {"doc": "README.md:45", "kind": "other", "claim": "routes >15% through ash sector rejected", "matches_source": true, "evidence": "apps/server/src/routing/engine.ts:44 MAX_CONTAMINATION = 0.15"},
+    {"doc": "README.md:67", "kind": "other", "claim": "R2 cooldown 30 minutes", "matches_source": true, "evidence": "apps/server/src/engine/state.ts:30"},
+    {"doc": "README.md:198,299", "kind": "other", "claim": "admin password random if ADMIN_PASSWORD unset", "matches_source": true, "evidence": "apps/server/src/env.ts:94"},
+    {"doc": "README.md:46", "kind": "other", "claim": "Leaflet raster OSM tiles, no WebGL", "matches_source": true, "evidence": "apps/web/src/components/LeafletMap.tsx:81"},
+    {"doc": "README.md:136", "kind": "status", "claim": "WhatsApp and Telegram providers both implemented", "matches_source": true, "evidence": "apps/server/src/notify/whatsapp.ts and telegram.ts exist"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1-14 name+description, :22-36 problems, :38-49 feature table"},
+    "D2": {"result": "no", "evidence": "README.md:97 Node.js 22; README.md:112-121 and :307-316 concrete npm install / db:migrate / seed / dev / build / start; web part built by root build and served by server; DEPLOYMENT.md:28-31 docker compose"},
+    "D3": {"result": "no", "evidence": "README.md:280-303 table lists all vars read in apps/server/src/env.ts:62-97 except MAGMA_WMS_LAYERS (has default, env.ts:86); README.md:282 points to .env.example; web part reads no env"},
+    "D4": {"result": "no", "evidence": "README.md:74-93 MAGMA endpoints table, server-side calls, token caching, snapshot fallback"},
+    "D5": {"result": "no", "evidence": "README.md:95-108 stack; README.md:53-63 flow MAGMA API -> poller -> state engine -> WA/SSE, OSRM routing; README.md:97 monolith single process; :103 SQLite"},
+    "D6": {"result": "no", "evidence": "README.md:154-168 table name/version/source(GitHub URL)/licence; covers 7 of 7 direct external runtime deps (@hono/node-server, leaflet, hono, zod, react, react-dom, react-router-dom) = 100%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "yes", "evidence": "README.md:315 tells the reader to run `npm run backfill` in apps/server; apps/server/package.json scripts (dev, build, typecheck, start, db:migrate, seed, demo) and root package.json:11-25 have no backfill script; grep finds only the HTTP route app.ts:266"},
+    "D9": {"result": "no", "evidence": "README.md:151-152 and :201 `npm audit`: 0 kerentanan (named tool + result)"},
+    "D10": {"result": "yes", "evidence": "Structure map README.md:240 lists data/magma-replay/ and README.md:241 lists docs/; neither exists in the submitted source (root listing: apps, packages, DEPLOYMENT.md, Dockerfile, docker-compose.yml, README.md ...; .gitignore excludes data/)"},
+    "D11": {"result": "no", "evidence": "no TODO/TBD/placeholder in README.md or DEPLOYMENT.md; relative file references (apps/server/src/notify/composer.ts, tts.ts) exist; missing docs/ and data/ structure entries counted under D10; masked demo number at README.md:130,339 is a redacted login, not a content placeholder (UNLISTED)"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:53-63 ASCII flow diagram: MAGMA API, Poller, State Engine, Indikator, Notifikasi WA, SSE, Snapshot, Warga, OSRM with arrows"},
+    "Q2": {"result": "yes", "evidence": "README.md:257-278 method+path table for own API, with body params e.g. README.md:260 POST /api/daftar {phone, name, lat, lng, voice}, :261 {phone} -> {token}"},
+    "Q3": {"result": "yes", "evidence": "DEPLOYMENT.md:3-31 Cloudflare Tunnel steps with build/run commands and DATA_SOURCE env, plus docker compose; README.md:120 production command; docker-compose.yml present"},
+    "Q4": {"result": "yes", "evidence": "README.md:324-337 step-by-step demo flow of 5 features (daftar, pantau, admin, evakuasi, notifikasi)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "README.md:236-242 structure map with roles; developer note README.md:313 `npm run typecheck` (type check), README.md:318-322 re-seed note"},
+    "Q7": {"result": "yes", "evidence": "README.md:342-350 troubleshooting table: SNAPSHOT badge cause/fix, admin login rejected due to random password, map not shown, voice note not sent"}
+  },
+  "unlisted": [
+    "Demo login in docs: README.md:131 and README.md:340 (admin demo password published) - demo login in docs (value not copied)",
+    "README.md:130,339 masked demo WhatsApp number (redacted)",
+    "Replay snapshot data (data/magma-replay) recommended for judging in DEPLOYMENT.md:39-43 is not in the submitted source (gitignored data/)"
+  ],
+  "flags": ["UNLISTED", "PARTIAL-SOURCE"],
+  "notes": [
+    "Implementasi facts used only as a map of parts.",
+    "Single combined runtime in production (server serves web build); D2/D3 checked for server and web.",
+    "No external doc links (no DOC-OUTSIDE-REPO)."
+  ]
+}

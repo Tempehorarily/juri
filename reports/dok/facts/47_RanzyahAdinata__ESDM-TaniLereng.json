@@ -1,0 +1,86 @@
+{
+  "team": "Lihat Kebunku Telyu",
+  "folder": "47_RanzyahAdinata__ESDM-TaniLereng",
+  "row_original": 47,
+  "live_row": 46,
+  "commit": "ea3bea5 2026-12-13 18:52:34 +0700",
+  "parts": [
+    {"path": "frontend", "stack": "React 19 + Vite 6 (node)", "role": "frontend", "runtime": true},
+    {"path": "backend", "stack": "Node.js + Express", "role": "backend", "runtime": true},
+    {"path": "api/index.js", "stack": "node (re-exports backend app)", "role": "other", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 272},
+    {"path": "docs/COMPLIANCE_CHECKLIST.md", "kind": "md", "lines_or_pages": 30},
+    {"path": "docs/screenshots/*.png|*.jpg (8 files, UI screenshots referenced README:94-104)", "kind": "image", "lines_or_pages": 8},
+    {"path": "backend/.env.example", "kind": "other", "lines_or_pages": 19},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 29}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 14, "target_kind": "web"},
+    {"file": "README.md", "line": 48, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["NODE_ENV (default)", "PORT (default 3001)", "CORS_ORIGIN (default)", "MAGMA_API_BASE_URL (default)", "MAGMA_APP_ID (required)", "MAGMA_SECRET_KEY (required)", "MAGMA_BEARER_TOKEN (optional alt)", "MAGMA_CACHE_TTL_SECONDS (default)", "SUPABASE_URL (required)", "SUPABASE_ANON_KEY (optional)", "SUPABASE_SERVICE_ROLE_KEY (required)", "JWT_SECRET (required)"], "template": "backend/.env.example (pointed to by README.md:214); read in backend/src/config/env.js:12-31"},
+    {"part": "frontend", "names": ["VITE_API_BASE_URL (default '/api', frontend/src/services/api.js:8)"], "template": "frontend/.env.example"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/src/config/env.js:18 MAGMA base https://vsi.esdm.go.id/data/api", "backend/src/services/magmaService.js:18 MAGMA_ORIGIN", "backend/src/routes/magma.js:486 /zona, :675 /laporan, :882 /wms"]},
+  "direct_runtime_deps": {"count": 17, "manifests": ["backend/package.json dependencies (9): @supabase/supabase-js, bcryptjs, cors, dotenv, express, express-rate-limit, helmet, jsonwebtoken, zod", "frontend/package.json dependencies (8): framer-motion, idb, leaflet, lucide-react, maplibre-gl, react, react-dom, react-router-dom", "root package.json: devDependencies only (concurrently)"]},
+  "component_list": {"path": "README.md:243-257", "entries_complete": 5, "coverage_pct": 29, "fields_present": ["name", "version (only some rows)", "source", "licence"], "note": "Rows with all four fields matching a manifest dep: react (React 19), react-router-dom (React Router 7), framer-motion (12), leaflet (1.9), maplibre-gl (5). No version for Lucide, idb, Express/Helmet/CORS/Zod/Bcryptjs/JWT, Supabase JS; react-dom, dotenv, express-rate-limit not listed. 5/17 = 29% < 50%."},
+  "documented_commands": [
+    {"doc": "README.md:210", "command_or_path": "npm install", "matches_source": true, "evidence": "root package.json with workspaces frontend, backend"},
+    {"doc": "README.md:214", "command_or_path": "cp backend/.env.example backend/.env", "matches_source": true, "evidence": "backend/.env.example exists"},
+    {"doc": "README.md:216", "command_or_path": "env vars MAGMA_EMAIL / MAGMA_PASSWORD", "matches_source": false, "evidence": "grep for MAGMA_EMAIL|MAGMA_PASSWORD matches only README.md:216; code reads MAGMA_APP_ID / MAGMA_SECRET_KEY (backend/src/config/env.js:19-20), template backend/.env.example has MAGMA_APP_ID / MAGMA_SECRET_KEY"},
+    {"doc": "README.md:216", "command_or_path": "SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, JWT_SECRET", "matches_source": true, "evidence": "backend/src/config/env.js:25,27,30"},
+    {"doc": "README.md:218", "command_or_path": "supabase/ SQL scripts", "matches_source": true, "evidence": "supabase/migrations/001-003 *.sql"},
+    {"doc": "README.md:221", "command_or_path": "npm run dev", "matches_source": true, "evidence": "root package.json scripts.dev"},
+    {"doc": "README.md:227", "command_or_path": "npm run build", "matches_source": true, "evidence": "root package.json scripts.build"},
+    {"doc": "README.md:228", "command_or_path": "npm run audit:deps", "matches_source": true, "evidence": "root package.json scripts.audit:deps"}
+  ],
+  "claims_checked": [
+    {"doc": "README.md:251", "kind": "version", "claim": "MapLibre GL JS 5", "matches_source": false, "evidence": "frontend/package.json maplibre-gl ^6.22.0; frontend/package-lock.json:2320 version 6.22.0 (5 does not satisfy ^6.22.0)"},
+    {"doc": "README.md:246", "kind": "version", "claim": "React 19 & React Router 7", "matches_source": true, "evidence": "react ^19.0.0, react-router-dom ^7.2.0"},
+    {"doc": "README.md:247", "kind": "version", "claim": "Vite 6 & Tailwind v4", "matches_source": true, "evidence": "vite ^6.2.0, tailwindcss ^4.0.9"},
+    {"doc": "README.md:248", "kind": "version", "claim": "Framer Motion 12", "matches_source": true, "evidence": "framer-motion ^12.4.7"},
+    {"doc": "README.md:250", "kind": "version", "claim": "Leaflet 1.9", "matches_source": true, "evidence": "leaflet ^1.9.4"},
+    {"doc": "README.md:199", "kind": "version", "claim": "Node.js >= 20.0.0", "matches_source": true, "evidence": "package.json engines.node >=20.0.0"},
+    {"doc": "README.md:223-224", "kind": "port", "claim": "frontend 5173, backend 3001 /api/health", "matches_source": true, "evidence": "frontend/vite.config.js server.port 5173; backend/src/config/env.js:14 PORT default 3001; routes/health.js:7 /health under /api"},
+    {"doc": "README.md:143-146", "kind": "endpoint", "claim": "/api/zona, /laporan, /wms, /cuaca, /lokasi/*, /workspace/*, /auth", "matches_source": true, "evidence": "backend/src/routes/magma.js:85,188,355,486,675,882,992; app.js:53-56"},
+    {"doc": "README.md:157-182", "kind": "structure", "claim": "directory map (api, backend/src/config|middleware|routes|services, frontend components/context/data/pages/services/utils, docs/screenshots, supabase, vercel.json)", "matches_source": true, "evidence": "ls of each folder; all named files exist (routes list omits health.js, a subset)"},
+    {"doc": "README.md:14,127,180", "kind": "platform", "claim": "Vercel", "matches_source": true, "evidence": "vercel.json services frontend/backend"},
+    {"doc": "README.md:238", "kind": "other", "claim": "cache TTL zona 7 days, laporan 1 h, detail 24 h", "matches_source": true, "evidence": "backend/src/routes/magma.js:504 SEVEN_DAYS, :776 ONE_HOUR, :836 ONE_DAY"}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "Name README.md:5, problem README.md:26-29, main features README.md:53-84"},
+    "D2": {"result": "no", "evidence": "README.md:198-229: Node.js/npm named, npm install, cp env, Supabase SQL, npm run dev (both parts via workspaces), npm run build"},
+    "D3": {"result": "no", "evidence": "Required backend vars (env.js:19-30) are all in backend/.env.example, which README.md:214 points to; frontend VITE_API_BASE_URL has a default"},
+    "D4": {"result": "no", "evidence": "README.md:32,56,58 name MAGMA ZKGT zones, WMS layers pmbgi:zkgt_indonesia/prakiraan, landslide reports; README.md:236-238 and diagram README.md:144,148 say all via backend proxy with token reuse"},
+    "D5": {"result": "no", "evidence": "Stack README.md:121-138 and how parts connect (frontend -> /api proxy -> MAGMA/Open-Meteo/OSM, Supabase) README.md:141-152"},
+    "D6": {"result": "yes", "evidence": "README.md:243-257: only 5 of 17 direct runtime deps have name+version+source+licence (29% < 50%); versions missing for Lucide, idb, Express/Helmet/CORS/Zod/Bcryptjs/JWT, Supabase JS; react-dom, dotenv, express-rate-limit not listed"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "yes", "evidence": "README.md:216 tells the reader to fill MAGMA_EMAIL/MAGMA_PASSWORD in backend/.env; these names exist nowhere in the source; code reads MAGMA_APP_ID/MAGMA_SECRET_KEY (backend/src/config/env.js:19-20)"},
+    "D9": {"result": "yes", "evidence": "README.md:225-229 only gives the command npm run audit:deps; no result anywhere. docs/COMPLIANCE_CHECKLIST.md:17 leaves 'Lampirkan hasil npm audit' unchecked"},
+    "D10": {"result": "yes", "evidence": "README.md:251 'MapLibre GL JS 5' vs frontend/package.json maplibre-gl ^6.22.0 (lock frontend/package-lock.json:2320 = 6.22.0)"},
+    "D11": {"result": "no", "evidence": "README.md read in full: no placeholders/TODOs; relative links (logo, 8 screenshots) all exist. docs/COMPLIANCE_CHECKLIST.md treated as a development-phase plan (line 3 'panduan wajib selama pengembangan', line 29 'nantinya'), so its unchecked items are not checked for D11"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:119-153 Mermaid flowchart with client, backend modules, MAGMA, Open-Meteo, OSM, Supabase and arrows"},
+    "Q2": {"result": "no", "evidence": "Only path prefixes in the diagram README.md:143-146; no methods/parameters/example response, no OpenAPI file"},
+    "Q3": {"result": "no", "evidence": "Vercel named (README.md:14,180) and vercel.json exists, but no deploy steps or production env var instructions"},
+    "Q4": {"result": "yes", "evidence": "README.md:110-115 step-by-step user flow over 5 main features; plus captioned screenshots README.md:92-104 (8 screens)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "Structure map with roles README.md:157-182; developer notes: dependency audit command README.md:225-228 and convention 'validate all input with zod on every new endpoint' docs/COMPLIANCE_CHECKLIST.md:15"},
+    "Q7": {"result": "no", "evidence": "No limitations/known issues/troubleshooting section in README.md or docs/COMPLIANCE_CHECKLIST.md (disclaimer README.md:20 is not a known issue)"}
+  },
+  "unlisted": [
+    "README.md:190-192 demo login in docs",
+    "docs/COMPLIANCE_CHECKLIST.md:14 says body size limit 1mb; backend/src/app.js:45 uses 3mb (doc treated as development plan, not checked for D10)",
+    "README.md:178 says docs/*.md hold compliance and architecture docs; only COMPLIANCE_CHECKLIST.md exists"
+  ],
+  "flags": ["UNLISTED"],
+  "notes": [
+    "docs/COMPLIANCE_CHECKLIST.md classified as a development-phase checklist/plan (line 3, line 29 'nantinya'); if it were treated as reader-facing current docs, its unchecked items (lines 15-17, 25-26) would make D11 yes.",
+    "Implementasi facts used only as a map of parts."
+  ]
+}

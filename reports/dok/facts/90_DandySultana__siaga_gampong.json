@@ -1,0 +1,92 @@
+{
+  "team": "Pejioh Bala",
+  "folder": "90_DandySultana__siaga_gampong",
+  "row_original": 90,
+  "live_row": 89,
+  "commit": "29b7ed0 2026-12-13 23:45:50 +0700",
+  "parts": [
+    {"path": "backend", "stack": "Node.js + Express 5 + TypeScript", "role": "backend", "runtime": true},
+    {"path": "mobile", "stack": "React Native + Expo 58 + TypeScript (Android APK via EAS, web via vercel.json)", "role": "mobile", "runtime": true},
+    {"path": "landing", "stack": "static landing page (per README:153); only a git submodule pointer (mode 160000, no .gitmodules), no content submitted", "role": "frontend", "runtime": false}
+  ],
+  "doc_files": [
+    {"path": "README.md", "kind": "readme", "lines_or_pages": 225},
+    {"path": "DEPENDENCIES.md", "kind": "md", "lines_or_pages": 54},
+    {"path": "SECURITY-SCAN.txt", "kind": "txt", "lines_or_pages": 91},
+    {"path": "docs/DEPENDENCIES_AND_LICENSES.md", "kind": "md", "lines_or_pages": 65},
+    {"path": "docs/SECURITY_AUDIT.md", "kind": "md", "lines_or_pages": 52},
+    {"path": ".env.example", "kind": "other", "lines_or_pages": 27},
+    {"path": "backend/.env.example", "kind": "other", "lines_or_pages": 33},
+    {"path": "mobile/.env.example", "kind": "other", "lines_or_pages": 9}
+  ],
+  "outside_links": [
+    {"file": "README.md", "line": 11, "target_kind": "web"},
+    {"file": "README.md", "line": 12, "target_kind": "video"},
+    {"file": "README.md", "line": 13, "target_kind": "web"}
+  ],
+  "env_vars_used": {"per_part": [
+    {"part": "backend", "names": ["PORT", "NODE_ENV", "ALLOWED_ORIGINS", "MAGMA_API_BASE_URL", "MAGMA_APP_ID", "MAGMA_SECRET_KEY", "MAGMA_BEARER_TOKEN", "POLL_INTERVAL_SECONDS", "CACHE_TTL_SECONDS", "ENABLE_PUBLIC_GEOHAZARD_LIVE", "ENABLE_OPEN_METEO_LIVE", "FIREBASE_SERVICE_ACCOUNT_PATH", "FIREBASE_SERVICE_ACCOUNT_BASE64", "ADMIN_API_KEY"], "template": "backend/.env.example (all 14 listed; all have zod defaults in backend/src/config/env.ts:6-30; MAGMA credentials needed for live data, README:170-171 says to fill them)"},
+    {"part": "mobile", "names": ["EXPO_PUBLIC_API_BASE_URL", "EXPO_PUBLIC_USE_MOCK_DATA"], "template": "mobile/.env.example (both listed; both have defaults in mobile/src/services/apiClient.ts:13-46)"}
+  ]},
+  "magma_used_in_code": {"found": true, "evidence": ["backend/src/config/env.ts:12 MAGMA_API_BASE_URL default https://vsi.esdm.go.id/data", "backend/src/services/magmaClient.ts:158 /api/login/stakeholder", "backend/src/services/magmaClient.ts:310-409 /api/v2/volcano/*, ground-movement, earthquake-tsunami, area"]},
+  "direct_runtime_deps": {"count": 26, "manifests": ["backend/package.json dependencies: 7", "mobile/package.json dependencies: 19"]},
+  "component_list": {"path": "DEPENDENCIES.md:7-36 (also docs/DEPENDENCIES_AND_LICENSES.md:21-63)", "entries_complete": 26, "coverage_pct": 100, "fields_present": ["name", "version", "source (GitHub URL)", "licence"]},
+  "documented_commands": [
+    {"doc": "README.md:169-170", "command_or_path": "cd backend; cp .env.example .env", "matches_source": true, "evidence": "backend/.env.example exists"},
+    {"doc": "README.md:171", "command_or_path": "MAGMA_APP_ID, MAGMA_SECRET_KEY in backend/.env", "matches_source": true, "evidence": "backend/src/config/env.ts:13-14"},
+    {"doc": "README.md:172-173", "command_or_path": "npm install; npm run dev", "matches_source": true, "evidence": "backend/package.json scripts.dev"},
+    {"doc": "README.md:179-181", "command_or_path": "npm run typecheck / build / test:smoke", "matches_source": true, "evidence": "backend/package.json scripts typecheck, build, test:smoke; backend/src/scripts/smokeTest.ts exists"},
+    {"doc": "README.md:187-188", "command_or_path": "cd mobile; cp .env.example .env", "matches_source": true, "evidence": "mobile/.env.example exists"},
+    {"doc": "README.md:189", "command_or_path": "EXPO_PUBLIC_API_BASE_URL", "matches_source": true, "evidence": "mobile/src/services/apiClient.ts:13"},
+    {"doc": "README.md:190-193", "command_or_path": "npm install; npm start; npm run web", "matches_source": true, "evidence": "mobile/package.json scripts start, web"},
+    {"doc": "README.md:199-201", "command_or_path": "npx expo prebuild --platform android; npx expo run:android", "matches_source": true, "evidence": "generic Expo CLI; expo dependency in mobile/package.json, app.json exists"},
+    {"doc": "README.md:208-210", "command_or_path": "DEPENDENCIES.md, SECURITY-SCAN.txt, .env.example", "matches_source": true, "evidence": "all three files exist at repo root"}
+  ],
+  "claims_checked": [
+    {"doc": "DEPENDENCIES.md:10-35", "kind": "version", "claim": "26 component versions (Express 5.3.0, zod 4.6.7, expo 58.1.2, react-native 0.88.2, react-native-svg 15.16.0, etc.)", "matches_source": true, "evidence": "all satisfy backend/package.json and mobile/package.json ranges (^5.1.0, ^4.6.7, ~58.1.2, 0.88.2, 15.16.0, ...)"},
+    {"doc": "DEPENDENCIES.md:9 / README.md:163", "kind": "version", "claim": "Node.js 24.x (LTS >= 20) / Node.js >= 20", "matches_source": true, "evidence": "mobile/package.json engines node >=20.0.0"},
+    {"doc": "README.md:189", "kind": "port", "claim": "backend on :4000", "matches_source": true, "evidence": "backend/src/config/env.ts:7 PORT default 4000"},
+    {"doc": "README.md:102", "kind": "other", "claim": "polling >= 60 s, MAGMA base vsi.esdm.go.id/data", "matches_source": true, "evidence": "backend/src/config/env.ts:12,17"},
+    {"doc": "README.md:104,107", "kind": "other", "claim": "Express 5 backend, REST JSON validated with Zod", "matches_source": true, "evidence": "backend/package.json express ^5.1.0, zod; backend/src/app.ts"},
+    {"doc": "README.md:108", "kind": "status", "claim": "push via FCM / modular NotificationProvider on update", "matches_source": true, "evidence": "backend/src/services/poller.ts:4,36 notificationProvider.sendTopicAlert"},
+    {"doc": "README.md:116-123", "kind": "other", "claim": "MAGMA endpoints used in magmaClient.ts", "matches_source": true, "evidence": "backend/src/services/magmaClient.ts:158,286,310-409 all listed paths present"},
+    {"doc": "README.md:129-155", "kind": "structure", "claim": "structure map (backend/src/config, services, scripts, app.ts, server.ts; mobile/App.tsx, src/theme, data, services, components, screens, widget; landing/; docs/)", "matches_source": true, "evidence": "git ls-files: all listed files/folders exist; landing/ exists only as a gitlink (content not submitted, see PARTIAL-SOURCE)"},
+    {"doc": "README.md:151", "kind": "count", "claim": "19 screens incl. 5 elderly screens", "matches_source": true, "evidence": "mobile/src/screens has 19 *.tsx files, 5 Elderly*Screen.tsx"},
+    {"doc": "README.md:72", "kind": "count", "claim": "5 emergency-bag items", "matches_source": true, "evidence": "mobile/src/data/guides.ts:94-99 items present (Senter & baterai, Dokumen penting ...)"},
+    {"doc": "README.md:29", "kind": "status", "claim": "offline label 'Data tersimpan (offline)'", "matches_source": true, "evidence": "mobile/src/components/AttributionFooter.tsx:34"},
+    {"doc": "README.md:58", "kind": "status", "claim": "OpenStreetMap map on detail page", "matches_source": true, "evidence": "mobile/src/components/RegionMapCard.tsx:17-20"},
+    {"doc": "README.md:209", "kind": "count", "claim": "backend 0 vulnerabilities; mobile 0 critical, 0 high", "matches_source": true, "evidence": "SECURITY-SCAN.txt:17,80 (7 moderate)"},
+    {"doc": "README.md:153 / DEPENDENCIES.md", "kind": "platform", "claim": "landing deployed on Vercel", "matches_source": true, "evidence": "mobile/vercel.json exists; no other doc names a different host"},
+    {"doc": "docs/SECURITY_AUDIT.md:18", "kind": "other", "claim": "'Panduan deploy HTTPS disertakan di README.md'", "matches_source": false, "evidence": "README.md has no deploy section; NOT counted: README.md:154 labels docs/ as 'Arsip catatan audit teknis tambahan' (audit archive), treated as a record of an earlier phase. Borderline, noted for juror."}
+  ],
+  "unfinished": [],
+  "mistakes_checked": {
+    "D1": {"result": "no", "evidence": "README.md:1 name, README.md:17-22 problem, README.md:24-31 six main features"},
+    "D2": {"result": "no", "evidence": "README.md:161-164 Node.js >= 20 + npm, Expo Go/Android SDK; backend README.md:168-174 (npm install, npm run dev); mobile README.md:186-194 (npm install, npm start / npm run web), README.md:198-202 native build. landing/ content not submitted (no runtime part in source)"},
+    "D3": {"result": "no", "evidence": "all backend vars have defaults (backend/src/config/env.ts:6-30) and are listed in backend/.env.example:4-33 referenced by README.md:170-171,210; mobile vars listed in mobile/.env.example, README.md:188-189"},
+    "D4": {"result": "no", "evidence": "README.md:97-123 server-side auth via /api/login/stakeholder with token reuse, endpoints used, flow MAGMA -> backend -> mobile"},
+    "D5": {"result": "no", "evidence": "README.md:97-114 stack (Node/Express 5, React Native Expo, AsyncStorage, FCM, Open-Meteo, OSM) and how parts connect"},
+    "D6": {"result": "no", "evidence": "DEPENDENCIES.md:7-36 name/version/source URL/licence for all 26 direct runtime deps (7 backend + 19 mobile) = 100%"},
+    "D7": {"result": "HELD", "evidence": "held by Toni 14 Dec 2026"},
+    "D8": {"result": "no", "evidence": "every command/script/file in README.md:168-202 and 208-210 exists (see documented_commands)"},
+    "D9": {"result": "no", "evidence": "SECURITY-SCAN.txt:7-84 npm audit output for backend (0) and mobile (7 moderate); README.md:209 summary"},
+    "D10": {"result": "no", "evidence": "versions, runtime, port, structure map, counts, statuses, platform all match (see claims_checked). docs/SECURITY_AUDIT.md:18 'deploy HTTPS guide in README' is false but docs/ is labelled an audit archive at README.md:154, so not checked (borderline)"},
+    "D11": {"result": "no", "evidence": "no TODO/TBD/placeholder in README.md, DEPENDENCIES.md, SECURITY-SCAN.txt, docs/*; relative links README.md:208-210 all resolve"}
+  },
+  "practices_checked": {
+    "Q1": {"result": "yes", "evidence": "README.md:101-114 ASCII diagram: MAGMA API, Open-Meteo, Backend, Mobile app, FCM with arrows"},
+    "Q2": {"result": "no", "evidence": "own backend routes (backend/src/app.ts:84-196 /api/health, /api/regions, /api/summary, /api/detail, /api/my-location) are not documented; README.md:116-123 lists MAGMA endpoints only"},
+    "Q3": {"result": "no", "evidence": "no deploy guide; README.md:11 only gives the deployed URL; mobile/eas.json and mobile/vercel.json are not described in any doc"},
+    "Q4": {"result": "yes", "evidence": "README.md:35-93 step-by-step flows for setup, dashboard, guide, emergency, emergency bag, settings, widget, elderly mode (8+ features)"},
+    "Q5": {"result": "DROPPED", "evidence": "dropped by Toni 14 Dec 2026"},
+    "Q6": {"result": "yes", "evidence": "structure map README.md:129-155 with purpose per folder; developer note README.md:176-182 (typecheck, build, smoke test)"},
+    "Q7": {"result": "no", "evidence": "no limitations/known issues/troubleshooting section in README.md or other docs (SECURITY-SCAN.txt:86-91 explains audit findings only)"}
+  },
+  "unlisted": [
+    "landing/ is a git submodule pointer (160000) with no .gitmodules; the landing page and APK named at README.md:153 are not in the submitted source",
+    "docs/SECURITY_AUDIT.md:18 claims an HTTPS deploy guide is in README.md; there is none (docs/ treated as audit archive per README.md:154, so not D10; borderline for juror)",
+    "docs/DEPENDENCIES_AND_LICENSES.md duplicates DEPENDENCIES.md with partly different source URLs (consistent, no contradiction)"
+  ],
+  "flags": ["DOC-OUTSIDE-REPO", "PARTIAL-SOURCE"],
+  "notes": ["Implementasi facts used only as a map of parts.", "M=0, P=3 (Q1,Q4,Q6)."]
+}
